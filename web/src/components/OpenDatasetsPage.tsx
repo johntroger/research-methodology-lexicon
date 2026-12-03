@@ -162,6 +162,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
   const [onlyVietnam, setOnlyVietnam] = useState(false);
   const [sortBy, setSortBy] = useState<SortMode>("relevance");
   const [showAllTopics, setShowAllTopics] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // Phân trang
   const [currentPage, setCurrentPage] = useState(1);
@@ -637,218 +638,283 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           </div>
         </div>
 
-        {/* 3. BỘ LỌC TỐI ƯU: TÌM KIẾM + 6 NHÓM NGÀNH + BỘ LỌC NHANH + CHỦ ĐỀ RÚT GỌN */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-          {/* Ô tìm kiếm song ngữ Việt-Anh */}
-          <div className="relative flex items-center">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 pointer-events-none" />
-            <input
-              ref={inputRef}
-              type="text"
-              value={searchTerm}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder={
-                isEn
-                  ? "Search by dataset name, domain, or keyword (e.g., marketing, ESG, Vietnam, Fama-French, WBES, climate)..."
-                  : "Tìm nhanh song ngữ Việt–Anh (vd: marketing, quản trị, Việt Nam, ESG, khởi nghiệp, tài chính, hành vi tiêu dùng, PCI)..."
-              }
-              className="w-full pl-12 pr-12 py-3 text-sm sm:text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/90 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition shadow-inner"
-            />
-            {searchTerm && (
+        {/* 3. BỐ CỤC 2 CỘT: SIDEBAR BỘ LỌC BÊN TRÁI + KHU VỰC TÌM KIẾM & KẾT QUẢ BÊN PHẢI */}
+        <div className="flex flex-col lg:flex-row gap-6 items-start">
+          {/* Nút bật/tắt bộ lọc trên mobile/tablet */}
+          <div className="w-full lg:hidden flex items-center justify-between gap-2">
+            <button
+              onClick={() => setMobileFiltersOpen((v) => !v)}
+              className="flex-1 flex items-center justify-between px-4 py-2.5 rounded-xl bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-800 dark:text-slate-100 shadow-2xs cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Filter size={15} className="text-emerald-600 dark:text-emerald-400" />
+                <span>{isEn ? "Filters & Topics" : "Bộ lọc Ngành & Chủ đề"}</span>
+                {hasActiveFilter && (
+                  <span className="px-2 py-0.5 rounded-full text-[11px] bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold">
+                    {filteredItems.length}
+                  </span>
+                )}
+              </span>
+              {mobileFiltersOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+
+            {hasActiveFilter && (
               <button
-                onClick={() => handleSearchChange("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer"
-                title="Xóa từ khóa"
+                onClick={handleResetFilters}
+                className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 cursor-pointer"
               >
-                <X size={16} />
+                <RotateCcw size={13} />
+                <span>{isEn ? "Reset" : "Đặt lại"}</span>
               </button>
             )}
           </div>
 
-          {/* Gợi ý tìm kiếm nhanh */}
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-slate-500 dark:text-slate-400 font-medium mr-1">
-              {isEn ? "Popular:" : "Tìm nhanh:"}
-            </span>
-            {(isEn ? QUICK_SEARCH_SUGGESTIONS_EN : QUICK_SEARCH_SUGGESTIONS_VI).map((kw) => (
-              <button
-                key={kw}
-                onClick={() => handleQuickSearch(kw)}
-                className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 border border-transparent hover:border-emerald-200 dark:hover:border-emerald-800 transition cursor-pointer"
-              >
-                {kw}
-              </button>
-            ))}
-          </div>
-
-          {/* Tab Nhóm ngành lớn */}
-          <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                <Filter size={13} className="text-emerald-600 dark:text-emerald-400" />
-                <span>{isEn ? "Filter by Domain" : "Nhóm ngành nghiên cứu"}</span>
-              </div>
-
-              {/* Bộ lọc nhanh dạng pill: Q1 Pick / VN Data / Public */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                <button
-                  onClick={() => setOnlyFeatured((v) => !v)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
-                    onlyFeatured
-                      ? "bg-amber-500 text-white border-amber-500 shadow-2xs"
-                      : "bg-amber-50/70 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/70 hover:bg-amber-100 dark:hover:bg-amber-950/60"
-                  }`}
-                >
-                  <Star size={12} className={onlyFeatured ? "fill-white" : ""} />
-                  <span>{isEn ? "Q1 Curated" : "Tuyển chọn Q1"}</span>
-                </button>
-
-                <button
-                  onClick={() => setOnlyVietnam((v) => !v)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
-                    onlyVietnam
-                      ? "bg-rose-600 text-white border-rose-600 shadow-2xs"
-                      : "bg-rose-50/70 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-950/60"
-                  }`}
-                >
-                  <span>🇻🇳</span>
-                  <span>{isEn ? "Vietnam Data" : "Có dữ liệu VN"}</span>
-                </button>
-
-                <button
-                  onClick={() => setOnlyPublic((v) => !v)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
-                    onlyPublic
-                      ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-                      : "bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/70 hover:bg-emerald-100 dark:hover:bg-emerald-950/60"
-                  }`}
-                >
-                  <LockOpen size={12} />
-                  <span>{isEn ? "Open / Free" : "Mở / Miễn phí"}</span>
-                </button>
-
+          {/* SIDEBAR TRÁI: BỘ LỌC NGÀNH, TIÊU CHÍ & CHỦ ĐỀ */}
+          <aside
+            className={`${
+              mobileFiltersOpen ? "block" : "hidden"
+            } lg:block w-full lg:w-72 xl:w-80 shrink-0 lg:sticky lg:top-20 space-y-4`}
+          >
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+              {/* Header Sidebar */}
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider">
+                  <Filter size={14} className="text-emerald-600 dark:text-emerald-400" />
+                  <span>{isEn ? "Filter Datasets" : "Bộ lọc dữ liệu"}</span>
+                </div>
                 {hasActiveFilter && (
                   <button
                     onClick={handleResetFilters}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 transition cursor-pointer"
                   >
-                    <RotateCcw size={12} />
+                    <RotateCcw size={11} />
                     <span>{isEn ? "Reset" : "Đặt lại"}</span>
                   </button>
                 )}
               </div>
-            </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2">
-              {DOMAIN_GROUPS.map((dom) => {
-                const active = activeDomain === dom.key;
-                const count = domainCounts[dom.key] || 0;
-                return (
+              {/* 1. Bộ lọc nhanh (Tiêu chí nổi bật) */}
+              <div className="space-y-2">
+                <div className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                  {isEn ? "Quick Criteria" : "Tiêu chí nổi bật"}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
                   <button
-                    key={dom.key}
-                    onClick={() => handleDomainSelect(dom.key)}
-                    className={`px-2.5 py-2 rounded-xl text-left border transition flex items-center justify-between gap-1.5 cursor-pointer ${
-                      active
-                        ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
-                        : "bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600"
+                    onClick={() => setOnlyFeatured((v) => !v)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                      onlyFeatured
+                        ? "bg-amber-500 text-white border-amber-500 shadow-2xs"
+                        : "bg-amber-50/70 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/70 hover:bg-amber-100 dark:hover:bg-amber-950/60"
                     }`}
                   >
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span
-                        className={
-                          active ? "text-emerald-100 shrink-0" : "text-emerald-600 dark:text-emerald-400 shrink-0"
-                        }
+                    <Star size={12} className={onlyFeatured ? "fill-white" : ""} />
+                    <span>{isEn ? "Q1 Curated" : "Tuyển chọn Q1"}</span>
+                  </button>
+
+                  <button
+                    onClick={() => setOnlyVietnam((v) => !v)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                      onlyVietnam
+                        ? "bg-rose-600 text-white border-rose-600 shadow-2xs"
+                        : "bg-rose-50/70 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-950/60"
+                    }`}
+                  >
+                    <span>🇻🇳</span>
+                    <span>{isEn ? "Vietnam Data" : "Có dữ liệu VN"}</span>
+                  </button>
+
+                  <button
+                    onClick={() => setOnlyPublic((v) => !v)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                      onlyPublic
+                        ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
+                        : "bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/70 hover:bg-emerald-100 dark:hover:bg-emerald-950/60"
+                    }`}
+                  >
+                    <LockOpen size={12} />
+                    <span>{isEn ? "Open / Free" : "Mở / Miễn phí"}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* 2. Nhóm ngành nghiên cứu (Danh sách dọc rõ ràng, không bị cắt chữ) */}
+              <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                  {isEn ? "Research Domains" : "Nhóm ngành nghiên cứu"}
+                </div>
+                <div className="space-y-1">
+                  {DOMAIN_GROUPS.map((dom) => {
+                    const active = activeDomain === dom.key;
+                    const count = domainCounts[dom.key] || 0;
+                    return (
+                      <button
+                        key={dom.key}
+                        onClick={() => handleDomainSelect(dom.key)}
+                        className={`w-full px-3 py-2 rounded-xl text-left border transition flex items-center justify-between gap-2 cursor-pointer ${
+                          active
+                            ? "bg-emerald-600 text-white border-emerald-600 shadow-sm"
+                            : "bg-slate-50/70 dark:bg-slate-900/50 text-slate-700 dark:text-slate-300 border-transparent hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-50/50 dark:hover:bg-slate-800/70"
+                        }`}
                       >
-                        {DOMAIN_ICONS[dom.key]}
-                      </span>
-                      <span className="text-xs font-semibold truncate">
-                        {isEn ? dom.short_en : dom.short_vi}
-                      </span>
-                    </div>
-                    <span
-                      className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold shrink-0 ${
-                        active
-                          ? "bg-white/20 text-white"
-                          : "bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
-                      }`}
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={
+                              active
+                                ? "text-emerald-100 shrink-0"
+                                : "text-emerald-600 dark:text-emerald-400 shrink-0"
+                            }
+                          >
+                            {DOMAIN_ICONS[dom.key]}
+                          </span>
+                          <span className="text-xs font-semibold truncate">
+                            {isEn ? dom.short_en : dom.short_vi}
+                          </span>
+                        </div>
+                        <span
+                          className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold shrink-0 ${
+                            active
+                              ? "bg-white/20 text-white"
+                              : "bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 3. Chủ đề chuyên sâu */}
+              <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                    {isEn ? `Topics (${visibleCategories.length})` : `Chủ đề (${visibleCategories.length})`}
+                  </span>
+                  {activeCat !== "all" && (
+                    <button
+                      onClick={() => handleCategorySelect("all")}
+                      className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
                     >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+                      {isEn ? "All" : "Tất cả"}
+                    </button>
+                  )}
+                </div>
 
-          {/* Dải Chip Chủ đề (có thu gọn/mở rộng thông minh) */}
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                onClick={() => handleCategorySelect("all")}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-                  activeCat === "all"
-                    ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white"
-                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400"
-                }`}
-              >
-                {isEn ? "All Topics" : "Tất cả chủ đề"} ({visibleCategories.length})
-              </button>
-
-              {displayedCategories.map((cat) => {
-                const isSelected = activeCat === cat.key;
-                const label = isEn ? cat.name : cat.name_vi || CAT_VI[cat.key] || cat.name;
-                return (
+                <div className="space-y-1 max-h-[340px] overflow-y-auto pr-1">
                   <button
-                    key={cat.key}
-                    onClick={() => handleCategorySelect(cat.key)}
-                    title={`${cat.name_vi || CAT_VI[cat.key] || cat.name} — ${cat.name}`}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition inline-flex items-center gap-1.5 cursor-pointer ${
-                      isSelected
-                        ? "bg-emerald-600 text-white border-emerald-600 shadow-xs font-semibold"
-                        : "bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300"
+                    onClick={() => handleCategorySelect("all")}
+                    className={`w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center justify-between cursor-pointer ${
+                      activeCat === "all"
+                        ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white"
+                        : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400"
                     }`}
                   >
-                    <span>{label}</span>
-                    <span
-                      className={`text-[10px] font-mono px-1 py-0.2 rounded ${
-                        isSelected
-                          ? "bg-white/20 text-white"
-                          : "bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
-                      }`}
-                    >
-                      {cat.count}
-                    </span>
+                    <span>{isEn ? "All Topics" : "Tất cả chủ đề"}</span>
+                    <span className="text-[10px] font-mono opacity-80">{visibleCategories.length}</span>
                   </button>
-                );
-              })}
 
-              {hiddenTopicsCount > 0 && (
-                <button
-                  onClick={() => setShowAllTopics(true)}
-                  className="px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <span>
-                    {isEn ? `+${hiddenTopicsCount} more` : `Xem thêm (+${hiddenTopicsCount} chủ đề)`}
-                  </span>
-                  <ChevronDown size={13} />
-                </button>
-              )}
+                  {displayedCategories.map((cat) => {
+                    const isSelected = activeCat === cat.key;
+                    const label = isEn ? cat.name : cat.name_vi || CAT_VI[cat.key] || cat.name;
+                    return (
+                      <button
+                        key={cat.key}
+                        onClick={() => handleCategorySelect(cat.key)}
+                        title={`${cat.name_vi || CAT_VI[cat.key] || cat.name} — ${cat.name}`}
+                        className={`w-full px-2.5 py-1.5 rounded-lg text-xs font-medium border transition flex items-center justify-between gap-2 text-left cursor-pointer ${
+                          isSelected
+                            ? "bg-emerald-600 text-white border-emerald-600 shadow-xs font-semibold"
+                            : "bg-slate-50/70 dark:bg-slate-900/50 text-slate-700 dark:text-slate-300 border-transparent hover:border-emerald-300 dark:hover:border-emerald-700 hover:text-emerald-700 dark:hover:text-emerald-300"
+                        }`}
+                      >
+                        <span className="truncate">{label}</span>
+                        <span
+                          className={`text-[10px] font-mono px-1.5 py-0.2 rounded shrink-0 ${
+                            isSelected
+                              ? "bg-white/20 text-white"
+                              : "bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+                          }`}
+                        >
+                          {cat.count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-              {showAllTopics && activeDomain === "all" && visibleCategories.length > COLLAPSED_TOPICS_LIMIT && (
-                <button
-                  onClick={() => setShowAllTopics(false)}
-                  className="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <span>{isEn ? "Show less" : "Thu gọn chủ đề"}</span>
-                  <ChevronUp size={13} />
-                </button>
-              )}
+                {hiddenTopicsCount > 0 && (
+                  <button
+                    onClick={() => setShowAllTopics(true)}
+                    className="w-full py-1.5 rounded-lg text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition flex items-center justify-center gap-1 cursor-pointer"
+                  >
+                    <span>
+                      {isEn ? `+${hiddenTopicsCount} more topics` : `Xem thêm (+${hiddenTopicsCount} chủ đề)`}
+                    </span>
+                    <ChevronDown size={13} />
+                  </button>
+                )}
+
+                {showAllTopics && activeDomain === "all" && visibleCategories.length > COLLAPSED_TOPICS_LIMIT && (
+                  <button
+                    onClick={() => setShowAllTopics(false)}
+                    className="w-full py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center gap-1 cursor-pointer"
+                  >
+                    <span>{isEn ? "Show less" : "Thu gọn chủ đề"}</span>
+                    <ChevronUp size={13} />
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
+          </aside>
 
-        {/* 4. THANH TRẠNG THÁI, SẮP XẾP & PHÂN TRANG ĐẦU DANH SÁCH */}
-        <section ref={resultsTopRef} className="space-y-4 scroll-mt-20">
+          {/* CỘT PHẢI: THANH TÌM KIẾM + KẾT QUẢ PHÂN TRANG */}
+          <div className="flex-1 min-w-0 w-full space-y-5">
+            {/* Ô tìm kiếm song ngữ Việt-Anh + Gợi ý nhanh */}
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+              <div className="relative flex items-center">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 pointer-events-none" />
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => handleSearchChange(e.target.value)}
+                  placeholder={
+                    isEn
+                      ? "Search by dataset name, domain, or keyword (e.g., marketing, ESG, Vietnam, Fama-French, WBES, climate)..."
+                      : "Tìm nhanh song ngữ Việt–Anh (vd: marketing, quản trị, Việt Nam, ESG, khởi nghiệp, tài chính, hành vi tiêu dùng, PCI)..."
+                  }
+                  className="w-full pl-12 pr-12 py-3 text-sm sm:text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/90 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition shadow-inner"
+                />
+                {searchTerm && (
+                  <button
+                    onClick={() => handleSearchChange("")}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer"
+                    title="Xóa từ khóa"
+                  >
+                    <X size={16} />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="text-slate-500 dark:text-slate-400 font-medium mr-1">
+                  {isEn ? "Popular:" : "Tìm nhanh:"}
+                </span>
+                {(isEn ? QUICK_SEARCH_SUGGESTIONS_EN : QUICK_SEARCH_SUGGESTIONS_VI).map((kw) => (
+                  <button
+                    key={kw}
+                    onClick={() => handleQuickSearch(kw)}
+                    className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 border border-transparent hover:border-emerald-200 dark:hover:border-emerald-800 transition cursor-pointer"
+                  >
+                    {kw}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 4. THANH TRẠNG THÁI, SẮP XẾP & PHÂN TRANG ĐẦU DANH SÁCH */}
+            <section ref={resultsTopRef} className="space-y-4 scroll-mt-20">
           <div className="flex flex-wrap items-center justify-between gap-3 px-1">
             <div className="text-sm text-slate-600 dark:text-slate-300">
               {filteredItems.length > 0 ? (
@@ -914,7 +980,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           {/* 5. LƯỚI THẺ DỮ LIỆU (ĐÃ PHÂN TRANG) */}
           {paginatedItems.length > 0 ? (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 sm:gap-5">
                 {paginatedItems.map((item: DatasetItem, idx: number) => {
                   const accessBadge = getAccessBadgeStyle(item.access);
                   const hostname = getHostname(item.url);
@@ -1144,6 +1210,8 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
             </div>
           )}
         </section>
+          </div>
+        </div>
 
         {/* 6. FOOTER CARD KẾT NỐI ZALO BOT KÈM MÃ QR CODE */}
         <section className="pt-4">
