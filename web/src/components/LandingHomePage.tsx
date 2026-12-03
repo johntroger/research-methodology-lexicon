@@ -415,8 +415,12 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               className="flex items-center gap-2.5 group"
               title={isEn ? "Open Dictionary Workspace" : "Mở Không gian Tra cứu Từ điển"}
             >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-md shadow-blue-900/20 font-bold text-base shrink-0">
-                R
+              <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0">
+                <img
+                  src="/images/logo.png"
+                  alt="VNEconomics Research Methodology Lexicon"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div className="whitespace-nowrap">
                 <span className="text-[10px] font-mono tracking-widest text-blue-600 dark:text-blue-400 block uppercase leading-none mb-0.5">

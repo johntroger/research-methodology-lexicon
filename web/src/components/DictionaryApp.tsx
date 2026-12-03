@@ -754,10 +754,14 @@ export default function DictionaryApp({
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <Link
               href="/home"
-              className="w-8 h-8 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center font-bold text-base sm:text-lg shadow-sm shrink-0 transition"
+              className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 hover:border-blue-400 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 transition"
               title={languageMode === "en" ? "Overview & Introduction (/home)" : "Trang chủ Giới thiệu Từ điển (/home)"}
             >
-              R
+              <img
+                src="/images/logo.png"
+                alt="VNEconomics Research Methodology Lexicon"
+                className="w-full h-full object-contain"
+              />
             </Link>
             <div className="min-w-0 flex items-center gap-2">
               <h1 className="font-bold text-xs sm:text-sm md:text-base tracking-tight text-slate-900 dark:text-white truncate">

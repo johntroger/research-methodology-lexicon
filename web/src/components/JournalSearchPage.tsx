@@ -180,10 +180,14 @@ function JournalSearchContent() {
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
           <Link
             href="/"
-            className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0 hover:scale-105 transition"
+            className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 hover:scale-105 transition"
             title="Quay lại Từ điển Phương pháp Nghiên cứu"
           >
-            R
+            <img
+              src="/images/logo.png"
+              alt="VNEconomics Research Methodology Lexicon"
+              className="w-full h-full object-contain"
+            />
           </Link>
 
           <div className="min-w-0">
