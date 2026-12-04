@@ -1054,12 +1054,37 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
             </div>
           </div>
 
-          <div className="w-full max-w-[1720px] mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div>
-              © {new Date().getFullYear()} Research Methodology Lexicon ·{" "}
-              <a href="https://vnresearch-dictionary.vercel.app" className="text-slate-700 dark:text-slate-300 hover:underline">
-                vnresearch-dictionary.vercel.app
-              </a>
+          <div className="w-full max-w-[1720px] mx-auto pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 dark:border-slate-700 flex items-center justify-center p-0.5 shrink-0">
+                  <img
+                    src="/images/logo.png"
+                    alt="VNEconomics Research Methodology Lexicon"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div>
+                  <span className="font-semibold text-slate-800 dark:text-slate-200 block leading-tight">
+                    Research Methodology Lexicon
+                  </span>
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                    © {new Date().getFullYear()} ·{" "}
+                    <a href="https://vnresearch-dictionary.vercel.app" className="text-slate-700 dark:text-slate-300 hover:underline">
+                      vnresearch-dictionary.vercel.app
+                    </a>
+                  </span>
+                </div>
+              </div>
+              <div>
+                <Link
+                  href="/founder"
+                  className="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline font-medium"
+                >
+                  <span>{isEn ? "Admin & Founder: Tran Thanh Tung, MBA (/founder)" : "Admin & Nhà sáng lập: ThS. Trần Thanh Tùng (/founder)"}</span>
+                  <ArrowRight size={12} />
+                </Link>
+              </div>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
               <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition">Từ điển (/)</Link>
@@ -1067,6 +1092,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               <Link href="/data" className="hover:text-slate-900 dark:hover:text-white transition">Kho Dữ liệu Mở (/data)</Link>
               <Link href="/home" className="hover:text-slate-900 dark:hover:text-white transition">Trang chủ (/home)</Link>
               <Link href="/gioi-thieu" className="hover:text-slate-900 dark:hover:text-white transition">Giới thiệu (/gioi-thieu)</Link>
+              <Link href="/founder" className="hover:text-slate-900 dark:hover:text-white transition">Nhà sáng lập (/founder)</Link>
               <Link href="/hall-of-fame" className="hover:text-slate-900 dark:hover:text-white transition">Vinh danh Học giả</Link>
               <Link href="/my-contributions" className="hover:text-slate-900 dark:hover:text-white transition">Đóng góp của tôi</Link>
             </div>

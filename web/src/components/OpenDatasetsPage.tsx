@@ -1300,6 +1300,10 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           <Link href="/hall-of-fame" className="hover:text-blue-600 transition">
             Bảng Vinh danh Học giả
           </Link>
+          <span>•</span>
+          <Link href="/founder" className="hover:text-blue-600 transition">
+            Admin / Founder (/founder)
+          </Link>
         </div>
       </footer>
     </div>
