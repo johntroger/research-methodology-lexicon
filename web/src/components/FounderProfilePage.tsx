@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   ArrowLeft,
   ArrowRight,
@@ -160,15 +161,7 @@ export default function FounderProfilePage() {
       if (savedLang === "en" || savedLang === "vi") {
         setLanguageMode(savedLang);
       }
-      const savedTheme = localStorage.getItem("rv_theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initialDark = savedTheme === "dark" || (!savedTheme && prefersDark);
-      setIsDarkMode(initialDark);
-      if (initialDark) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
+      setIsDarkMode(initDocumentTheme());
     }
   }, []);
 
@@ -182,14 +175,7 @@ export default function FounderProfilePage() {
   const handleToggleTheme = () => {
     const nextDark = !isDarkMode;
     setIsDarkMode(nextDark);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("rv_theme", nextDark ? "dark" : "light");
-      if (nextDark) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    }
+    applyDocumentTheme(nextDark, nextDark ? "dark" : "light");
   };
 
   const isEn = languageMode === "en";

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
+import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   Search,
   BookOpen,
@@ -164,15 +165,7 @@ export default function DictionaryApp({
         setLanguageMode(savedLang);
       }
 
-      const savedTheme = localStorage.getItem("rv_theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initialDark = savedTheme === "dark" || (!savedTheme && prefersDark);
-      setIsDarkMode(initialDark);
-      if (initialDark) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
+      setIsDarkMode(initDocumentTheme());
     }
 
     const unsubscribe = subscribeToAuth((user) => {
@@ -187,14 +180,7 @@ export default function DictionaryApp({
   const handleToggleTheme = () => {
     const nextDark = !isDarkMode;
     setIsDarkMode(nextDark);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("rv_theme", nextDark ? "dark" : "light");
-      if (nextDark) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    }
+    applyDocumentTheme(nextDark, nextDark ? "dark" : "light");
   };
 
   const handleToggleLanguage = (mode: "vi" | "en") => {
