@@ -17,7 +17,8 @@ import {
   Bookmark,
   BookmarkCheck,
   NotebookPen,
-  XCircle
+  XCircle,
+  BarChart3
 } from "lucide-react";
 import { JournalItemResult } from "@/lib/journal-search";
 import {
@@ -38,6 +39,7 @@ interface JournalVerificationCardProps {
   savedStatus?: SubmissionStatus;
   onToggleSave?: (item: JournalItemResult) => void;
   onOpenTracker?: (item: JournalItemResult) => void;
+  onOpenInsights?: (item: JournalItemResult) => void;
   criteria?: JournalCriteria;
 }
 
@@ -50,6 +52,7 @@ export default function JournalVerificationCard({
   savedStatus,
   onToggleSave,
   onOpenTracker,
+  onOpenInsights,
   criteria
 }: JournalVerificationCardProps) {
   const [copied, setCopied] = useState(false);
@@ -382,24 +385,37 @@ export default function JournalVerificationCard({
           </div>
         </section>
 
-        {/* THANH KIỂM CHỨNG NGOÀI (EXTERNAL VERIFICATION LINKS) */}
-        <section className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center gap-2 text-[11px]">
-          <span className="font-semibold text-slate-500 dark:text-slate-400">
-            Kiểm chứng ngoài:
-          </span>
-          {externalLinks.map((lnk) => (
-            <a
-              key={lnk.label}
-              href={lnk.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={lnk.title}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-blue-950/50 text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-300 border border-slate-200 dark:border-slate-700 font-medium transition"
+        {/* THANH KIỂM CHỨNG NGOÀI & PHÂN TÍCH SÂU */}
+        <section className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-slate-500 dark:text-slate-400">
+              Kiểm chứng ngoài:
+            </span>
+            {externalLinks.map((lnk) => (
+              <a
+                key={lnk.label}
+                href={lnk.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={lnk.title}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-blue-950/50 text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-300 border border-slate-200 dark:border-slate-700 font-medium transition"
+              >
+                <span>{lnk.label}</span>
+                <ExternalLink size={10} />
+              </a>
+            ))}
+          </div>
+
+          {onOpenInsights && (
+            <button
+              onClick={() => onOpenInsights(item)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/50 dark:hover:bg-teal-900/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 font-semibold transition cursor-pointer"
+              title="Xem phí APC, mô hình Open Access, tốc độ phản biện (Crossref) và biểu đồ xu hướng liêm chính (OpenAlex)"
             >
-              <span>{lnk.label}</span>
-              <ExternalLink size={10} />
-            </a>
-          ))}
+              <BarChart3 size={12} />
+              <span>Phân tích sâu (APC & Phản biện)</span>
+            </button>
+          )}
         </section>
 
       </div>

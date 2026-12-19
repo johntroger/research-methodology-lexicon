@@ -51,6 +51,7 @@ import {
 import JournalVerificationCard from "./JournalVerificationCard";
 import JournalCompareModal from "./JournalCompareModal";
 import JournalTrackerModal from "./JournalTrackerModal";
+import JournalInsightsModal from "./JournalInsightsModal";
 
 function JournalSearchContent() {
   const router = useRouter();
@@ -83,6 +84,7 @@ function JournalSearchContent() {
   const [compareItems, setCompareItems] = useState<JournalItemResult[]>([]);
   const [showCompareModal, setShowCompareModal] = useState(false);
   const [trackerTarget, setTrackerTarget] = useState<JournalItemResult | null>(null);
+  const [insightsTarget, setInsightsTarget] = useState<JournalItemResult | null>(null);
   const [criteria, setCriteria] = useState<JournalCriteria>(DEFAULT_CRITERIA);
 
   const isEn = languageMode === "en";
@@ -918,6 +920,7 @@ function JournalSearchContent() {
                           savedStatus={entry.submissionStatus}
                           onToggleSave={handleToggleSave}
                           onOpenTracker={setTrackerTarget}
+                          onOpenInsights={setInsightsTarget}
                           criteria={criteria}
                         />
                       </div>
@@ -963,6 +966,7 @@ function JournalSearchContent() {
                       savedStatus={savedEntry?.submissionStatus}
                       onToggleSave={handleToggleSave}
                       onOpenTracker={setTrackerTarget}
+                      onOpenInsights={setInsightsTarget}
                       criteria={criteria}
                     />
                   );
@@ -1129,6 +1133,14 @@ function JournalSearchContent() {
           onSave={(data) => handleSaveTracker(trackerTarget, data)}
           onDelete={() => handleDeleteSavedKey(getJournalKey(trackerTarget))}
           onClose={() => setTrackerTarget(null)}
+        />
+      )}
+
+      {/* Deep Insights Modal (OpenAlex + Crossref) */}
+      {insightsTarget && (
+        <JournalInsightsModal
+          item={insightsTarget}
+          onClose={() => setInsightsTarget(null)}
         />
       )}
     </div>
