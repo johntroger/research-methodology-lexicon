@@ -52,6 +52,7 @@ import JournalVerificationCard from "./JournalVerificationCard";
 import JournalCompareModal from "./JournalCompareModal";
 import JournalTrackerModal from "./JournalTrackerModal";
 import JournalInsightsModal from "./JournalInsightsModal";
+import JournalMatcherModal from "./JournalMatcherModal";
 
 function JournalSearchContent() {
   const router = useRouter();
@@ -85,6 +86,7 @@ function JournalSearchContent() {
   const [showCompareModal, setShowCompareModal] = useState(false);
   const [trackerTarget, setTrackerTarget] = useState<JournalItemResult | null>(null);
   const [insightsTarget, setInsightsTarget] = useState<JournalItemResult | null>(null);
+  const [showMatcherModal, setShowMatcherModal] = useState(false);
   const [criteria, setCriteria] = useState<JournalCriteria>(DEFAULT_CRITERIA);
 
   const isEn = languageMode === "en";
@@ -642,6 +644,15 @@ function JournalSearchContent() {
             </button>
 
             <button
+              onClick={() => setShowMatcherModal(true)}
+              className="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer border flex items-center gap-1.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white border-violet-600 shadow-xs"
+              title="Dán tiêu đề & tóm tắt bản thảo để tìm tạp chí phù hợp và kiểm định liêm chính tự động"
+            >
+              <Sparkles size={14} />
+              <span>Gợi ý từ Bản thảo</span>
+            </button>
+
+            <button
               onClick={() => {
                 const listToExport =
                   activeFilter === "saved"
@@ -1141,6 +1152,19 @@ function JournalSearchContent() {
         <JournalInsightsModal
           item={insightsTarget}
           onClose={() => setInsightsTarget(null)}
+        />
+      )}
+
+      {/* Abstract Matcher Modal */}
+      {showMatcherModal && (
+        <JournalMatcherModal
+          compareKeys={new Set(compareItems.map(getJournalKey))}
+          compareFull={compareItems.length >= 4}
+          savedKeys={new Set(savedEntries.map((e) => e.key))}
+          onToggleCompare={handleToggleCompare}
+          onToggleSave={handleToggleSave}
+          onOpenInsights={(item) => setInsightsTarget(item)}
+          onClose={() => setShowMatcherModal(false)}
         />
       )}
     </div>
