@@ -100,10 +100,51 @@ export interface JournalItemResult {
   report?: JournalReportSection;
 }
 
+export interface JournalSearchFilters {
+  quartile?: "Q1" | "Q2" | "Q3" | "Q4" | "all";
+  abdc?: "A*" | "A" | "B" | "C" | "any" | "all";
+  council?: string;
+  minHdgsPoints?: number;
+  status?: "all" | "safe" | "warning" | "danger";
+  sort?: "relevance" | "sjr_desc" | "hdgs_desc" | "title_asc";
+  limit?: number;
+}
+
+export const HDGS_COUNCILS: string[] = [
+  "Chăn nuôi - Thú y - Thủy sản",
+  "Công nghệ thông tin",
+  "Cơ học",
+  "Cơ khí - Động lực",
+  "Dược học",
+  "Giao thông vận tải",
+  "Hóa học - Công nghệ thực phẩm",
+  "Khoa học Trái đất - Mỏ",
+  "Khoa học an ninh",
+  "Khoa học giáo dục",
+  "Khoa học quân sự",
+  "Kinh tế",
+  "Luật học",
+  "Ngôn ngữ học",
+  "Nông nghiệp - Lâm nghiệp",
+  "Sinh học",
+  "Sử học - Khảo cổ - Dân tộc - Nhân học",
+  "Thủy lợi",
+  "Toán học",
+  "Triết học - Chính trị - Xã hội học",
+  "Tâm lý học",
+  "Văn hóa - Nghệ thuật - TDTT",
+  "Văn học",
+  "Vật lý",
+  "Xây dựng - Kiến trúc",
+  "Y học",
+  "Điện - Điện tử - Tự động hóa"
+];
+
 export interface JournalSearchResponse {
   query: string;
   scopusVersion: string;
   totalFound: number;
+  totalMatched?: number;
   results: JournalItemResult[];
   didYouMean?: string[];
   stats: {
@@ -230,7 +271,88 @@ function formatIssn(issn?: string): string {
   return issn;
 }
 
-export function searchJournals(query: string, mode?: string): JournalSearchResponse {
+function parseMaxHdgsScore(hdgsEntry: any): number {
+  if (!hdgsEntry || !Array.isArray(hdgsEntry.scores)) return 0;
+  let maxVal = 0;
+  for (const s of hdgsEntry.scores) {
+    if (typeof s.max_score === "number" && !isNaN(s.max_score)) {
+      if (s.max_score > maxVal) maxVal = s.max_score;
+    } else if (s.points !== undefined && s.points !== null) {
+      const str = String(s.points).replace(/,/g, ".");
+      const nums = str.match(/\d+(?:\.\d+)?/g);
+      if (nums) {
+        for (const n of nums) {
+          const val = parseFloat(n);
+          if (!isNaN(val) && val <= 5 && val > maxVal) maxVal = val;
+        }
+      }
+    }
+  }
+  return maxVal;
+}
+
+function getAbdcRating(abdcEntry: any): string | undefined {
+  if (!abdcEntry) return undefined;
+  return abdcEntry.abdc || abdcEntry.rating || abdcEntry.rank || undefined;
+}
+
+function matchesFilters(item: JournalItemResult, filters?: JournalSearchFilters): boolean {
+  if (!filters) return true;
+
+  if (filters.quartile && filters.quartile !== "all") {
+    if (item.scopus?.quartile !== filters.quartile) return false;
+  }
+
+  if (filters.abdc && filters.abdc !== "all") {
+    const rating = item.abdc?.rating;
+    if (filters.abdc === "any") {
+      if (!rating) return false;
+    } else if (rating !== filters.abdc) {
+      return false;
+    }
+  }
+
+  if (filters.council && filters.council !== "all") {
+    const hasCouncil = item.hdgsnn?.councils?.some((c) => c.council === filters.council);
+    if (!hasCouncil) return false;
+  }
+
+  if (typeof filters.minHdgsPoints === "number" && filters.minHdgsPoints > 0) {
+    const rawMax = item.hdgsnn?.maxPoints;
+    const numericMax = typeof rawMax === "number" ? rawMax : parseFloat(String(rawMax || "").replace(",", "."));
+    if (isNaN(numericMax) || numericMax < filters.minHdgsPoints) return false;
+  }
+
+  if (filters.status && filters.status !== "all") {
+    const isDanger = item.status === "discontinued" || item.status === "wos_delisted" || item.status === "hijacked";
+    const isWarning = item.status === "predatory" || (item.retraction && item.retraction.count >= 5);
+    if (filters.status === "danger" && !isDanger) return false;
+    if (filters.status === "warning" && !isWarning) return false;
+    if (filters.status === "safe" && (isDanger || isWarning)) return false;
+  }
+
+  return true;
+}
+
+function sortJournalResults(items: JournalItemResult[], sort?: JournalSearchFilters["sort"]): JournalItemResult[] {
+  if (!sort || sort === "relevance") return items;
+  const copy = [...items];
+  if (sort === "sjr_desc") {
+    copy.sort((a, b) => (Number(b.scopus?.sjr) || 0) - (Number(a.scopus?.sjr) || 0));
+  } else if (sort === "hdgs_desc") {
+    copy.sort((a, b) => (Number(b.hdgsnn?.maxPoints) || 0) - (Number(a.hdgsnn?.maxPoints) || 0));
+  } else if (sort === "title_asc") {
+    copy.sort((a, b) => a.title.localeCompare(b.title));
+  }
+  return copy;
+}
+
+export function searchJournals(
+  query: string,
+  mode?: string,
+  filters?: JournalSearchFilters,
+  issns?: string[]
+): JournalSearchResponse {
   const lookupDb = getLookupDatabase();
   const rawScopusVer = lookupDb.scopus_version || "Scopus Discontinued Titles Sep. 2026";
   const scopusVer = mode === "discontinued_biz"
@@ -526,7 +648,7 @@ export function searchJournals(query: string, mode?: string): JournalSearchRespo
         abdc: abdcDesc,
         quartile: matchedSjr?.quartile,
         sjr: matchedSjr?.sjr,
-        abdcRating: matchedAbdc?.rating || matchedAbdc?.abdc
+        abdcRating: getAbdcRating(matchedAbdc)
       },
       integrityChecks: {
         scopusStatus,
@@ -540,61 +662,232 @@ export function searchJournals(query: string, mode?: string): JournalSearchRespo
     };
   }
 
+  // Helper tạo JournalItemResult chuẩn từ các bản ghi đã khớp
+  function buildJournalItem(params: {
+    id: string;
+    primaryTitle: string;
+    finalIssn: string;
+    eissn?: string;
+    orgPublisher?: string;
+    country?: string;
+    acronymDecoded?: string;
+    matchedDisc?: any;
+    matchedHijacked?: any;
+    matchedWosDelisted?: any;
+    matchedBeallJournal?: any;
+    matchedBeallPublisher?: any;
+    matchedSjr?: any;
+    matchedAbdc?: any;
+    matchedVn?: any;
+    matchedHdgs?: any;
+    matchedAci?: any;
+    matchedNafostedNational?: any;
+    retractionCount?: number;
+  }): JournalItemResult {
+    const retCount = params.retractionCount ?? (retractionMap[params.primaryTitle.toLowerCase()] || 0);
+    const fullReport = buildZaloReport({
+      finalTitle: params.primaryTitle,
+      finalIssn: formatIssn(params.finalIssn),
+      orgPublisher: params.orgPublisher || "",
+      acronymDecoded: params.acronymDecoded,
+      matchedDisc: params.matchedDisc,
+      matchedHijacked: params.matchedHijacked,
+      matchedWosDelisted: params.matchedWosDelisted,
+      matchedBeallJournal: params.matchedBeallJournal,
+      matchedBeallPublisher: params.matchedBeallPublisher,
+      matchedSjr: params.matchedSjr,
+      matchedAbdc: params.matchedAbdc,
+      matchedVn: params.matchedVn,
+      matchedHdgs: params.matchedHdgs,
+      matchedAci: params.matchedAci,
+      matchedNafostedNational: params.matchedNafostedNational,
+      retractionCount: retCount
+    });
+
+    const hdgsCouncils: Array<{ council: string; points: string | number }> = [];
+    let maxPoints: string | number = "N/A";
+    if (params.matchedHdgs && Array.isArray(params.matchedHdgs.scores)) {
+      for (const s of params.matchedHdgs.scores) {
+        hdgsCouncils.push({ council: s.council, points: s.points });
+      }
+      const computedMax = parseMaxHdgsScore(params.matchedHdgs);
+      if (computedMax > 0) maxPoints = computedMax;
+    }
+
+    let finalStatus: JournalItemResult["status"] = "active";
+    if (params.matchedDisc) finalStatus = "discontinued";
+    else if (params.matchedHijacked) finalStatus = "hijacked";
+    else if (params.matchedWosDelisted) finalStatus = "wos_delisted";
+    else if (params.matchedBeallJournal || params.matchedBeallPublisher) finalStatus = "predatory";
+
+    const abdcRating = getAbdcRating(params.matchedAbdc);
+
+    return {
+      id: params.id,
+      title: params.primaryTitle,
+      issn: formatIssn(params.finalIssn),
+      eissn: params.eissn ? formatIssn(params.eissn) : undefined,
+      publisher: params.orgPublisher || undefined,
+      country: params.country || (params.matchedSjr ? params.matchedSjr.country : params.matchedVn ? "Vietnam" : undefined),
+      status: finalStatus,
+      statusBadge: {
+        label: fullReport.verdictBadges[0] || (params.matchedDisc ? "BỊ LOẠI KHỎI SCOPUS" : "ĐẠT CHUẨN KHOA HỌC"),
+        variant: fullReport.verdictLevel === "danger" ? "danger" : fullReport.verdictLevel === "warning" ? "warning" : "success",
+        detail: fullReport.verdictBadges.slice(1).join(" • ")
+      },
+      scopus: params.matchedSjr
+        ? {
+            quartile: params.matchedSjr.quartile,
+            sjr: params.matchedSjr.sjr,
+            hIndex: params.matchedSjr.h_index
+          }
+        : undefined,
+      abdc: params.matchedAbdc && abdcRating
+        ? {
+            rating: abdcRating,
+            field: params.matchedAbdc.field || params.matchedAbdc.for_field
+          }
+        : undefined,
+      hdgsnn:
+        hdgsCouncils.length > 0
+          ? {
+              maxPoints,
+              councils: hdgsCouncils
+            }
+          : undefined,
+      discontinuedInfo: params.matchedDisc
+        ? {
+            coverage: params.matchedDisc.coverage,
+            reason: params.matchedDisc.reason || "Publication Concerns / Metrics",
+            year: params.matchedDisc.discontinued_info,
+            publisher: params.matchedDisc.publisher
+          }
+        : undefined,
+      wosDelistedInfo: params.matchedWosDelisted
+        ? {
+            category: params.matchedWosDelisted.category,
+            date: params.matchedWosDelisted.date,
+            reason: params.matchedWosDelisted.reason
+          }
+        : undefined,
+      hijackedInfo: params.matchedHijacked
+        ? {
+            fakeUrl: params.matchedHijacked.fake_url || params.matchedHijacked.hijacked_url,
+            realUrl: params.matchedHijacked.real_url || params.matchedHijacked.authentic_url,
+            notes: params.matchedHijacked.notes
+          }
+        : undefined,
+      beallInfo: params.matchedBeallJournal
+        ? {
+            type: "standalone",
+            name: params.matchedBeallJournal.name,
+            url: params.matchedBeallJournal.url
+          }
+        : undefined,
+      retraction: {
+        count: retCount,
+        warningLevel: retCount >= 5 ? "high" : retCount > 0 ? "low" : "none"
+      },
+      vietnamNational: params.matchedVn
+        ? {
+            stt: params.matchedVn.stt,
+            org: params.matchedVn.org,
+            isScopus16: Boolean(params.matchedVn.intl || params.matchedVn.stt <= 16)
+          }
+        : undefined,
+      aci: !!params.matchedAci,
+      nafosted: !!(
+        params.matchedNafostedNational ||
+        (params.matchedSjr && ["Q1", "Q2", "Q3"].includes(params.matchedSjr.quartile))
+      ),
+      report: fullReport
+    };
+  }
+
+  // Helper xây dựng index ISSN -> SJR / ABDC / Disc một lần khi duyệt lọc đa chiều
+  const hasActiveFilter = Boolean(
+    filters && (
+      (filters.quartile && filters.quartile !== "all") ||
+      (filters.abdc && filters.abdc !== "all") ||
+      (filters.council && filters.council !== "all") ||
+      (typeof filters.minHdgsPoints === "number" && filters.minHdgsPoints > 0) ||
+      (filters.status && filters.status !== "all")
+    )
+  );
+
+  // 0. Chế độ tra cứu theo danh sách ISSN (cho link chia sẻ So sánh)
+  if (mode === "by_issns" && Array.isArray(issns) && issns.length > 0) {
+    const cleanList = issns
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 4);
+    const items: JournalItemResult[] = [];
+    for (const issnStr of cleanList) {
+      const res = searchJournals(issnStr);
+      if (res.results.length > 0) {
+        items.push(res.results[0]);
+      }
+    }
+    return {
+      query: cleanList.join(", "),
+      scopusVersion: scopusVer,
+      totalFound: items.length,
+      results: items,
+      stats
+    };
+  }
+
   // 1. Chế độ xem đặc biệt: Danh sách 16 Tạp chí Việt Nam trong Scopus/WoS
   if (mode === "vn16") {
     const intlVn = vnList.filter((item: any) => item.intl || item.stt <= 16);
-    const results: JournalItemResult[] = intlVn.map((j: any) => {
+    const rawResults: JournalItemResult[] = intlVn.map((j: any) => {
       const tLower = j.title.toLowerCase();
+      const normIssn = normalizeIssn(j.issn);
+      const normEissn = normalizeIssn(j.eissn);
       const sjrInfo = sjrMap[tLower] || null;
-      const issnFmt = formatIssn(j.issn);
-      const eissnFmt = formatIssn(j.eissn);
-      const rep = buildZaloReport({
-        finalTitle: toTitleCase(j.title),
-        finalIssn: issnFmt,
-        orgPublisher: j.org || j.publisher || "Cơ quan chủ quản Việt Nam",
+      const abdcInfo = abdcMap[tLower] || null;
+      const hdgsInfo =
+        (normIssn && hdgsByIssn[normIssn]) ||
+        (normEissn && hdgsByIssn[normEissn]) ||
+        hdgsByTitle[cleanVnJournalName(j.title)] ||
+        null;
+      const aciInfo =
+        aciByTitle[cleanVnJournalName(j.title)] ||
+        (normIssn && aciByIssn[normIssn]) ||
+        true;
+      const nafInfo =
+        nafostedByTitle[cleanVnJournalName(j.title)] ||
+        (normIssn && nafostedByIssn[normIssn]) ||
+        true;
+
+      return buildJournalItem({
+        id: `vn16-${j.stt}`,
+        primaryTitle: toTitleCase(j.title),
+        finalIssn: j.issn || j.eissn || "",
+        eissn: j.eissn,
+        orgPublisher: j.publisher || j.org || "Cơ quan chủ quản Việt Nam",
+        country: "Vietnam",
         matchedVn: j,
         matchedSjr: sjrInfo,
-        matchedAci: aciByTitle[cleanVnJournalName(j.title)] || (j.issn && aciByIssn[normalizeIssn(j.issn)]),
-        matchedNafostedNational: nafostedByTitle[cleanVnJournalName(j.title)] || (j.issn && nafostedByIssn[normalizeIssn(j.issn)]),
+        matchedAbdc: abdcInfo,
+        matchedHdgs: hdgsInfo,
+        matchedAci: aciInfo,
+        matchedNafostedNational: nafInfo,
         retractionCount: retractionMap[tLower] || 0
       });
-
-      return {
-        id: `vn16-${j.stt}`,
-        title: toTitleCase(j.title),
-        issn: issnFmt,
-        eissn: eissnFmt,
-        publisher: j.publisher || j.org,
-        country: "Vietnam",
-        status: "active",
-        statusBadge: {
-          label: sjrInfo ? `Scopus ${sjrInfo.quartile || "Active"}` : "Scopus / WoS Quốc tế",
-          variant: "success",
-          detail: "Tạp chí thuộc danh mục 16 Tạp chí Khoa học Việt Nam đạt chuẩn Scopus/WoS Quốc tế"
-        },
-        scopus: sjrInfo
-          ? {
-              quartile: sjrInfo.quartile,
-              sjr: sjrInfo.sjr,
-              hIndex: sjrInfo.h_index
-            }
-          : undefined,
-        vietnamNational: {
-          stt: j.stt,
-          org: j.org,
-          isScopus16: true
-        },
-        aci: true,
-        nafosted: true,
-        report: rep
-      };
     });
+
+    const filteredResults = sortJournalResults(
+      rawResults.filter((item) => matchesFilters(item, filters)),
+      filters?.sort
+    );
 
     return {
       query: "Top 16 Tạp chí Việt Nam trong Scopus / WoS",
       scopusVersion: scopusVer,
-      totalFound: results.length,
-      results,
+      totalFound: filteredResults.length,
+      totalMatched: filteredResults.length,
+      results: filteredResults,
       stats
     };
   }
@@ -623,42 +916,212 @@ export function searchJournals(query: string, mode?: string): JournalSearchRespo
       String(b.discontinued_info || "").localeCompare(String(a.discontinued_info || ""))
     );
 
-    const results: JournalItemResult[] = filtered.slice(0, 25).map((item: any, idx: number) => {
-      const rep = buildZaloReport({
-        finalTitle: item.title,
-        finalIssn: formatIssn(item.issn),
+    const rawResults: JournalItemResult[] = filtered.slice(0, 60).map((item: any, idx: number) =>
+      buildJournalItem({
+        id: `disc-biz-${idx}`,
+        primaryTitle: item.title,
+        finalIssn: item.issn || item.eissn || "",
+        eissn: item.eissn,
         orgPublisher: item.publisher || "NXB Quốc tế",
+        country: item.country,
         matchedDisc: item,
         retractionCount: retractionMap[(item.title || "").toLowerCase()] || 0
-      });
+      })
+    );
 
-      return {
-        id: `disc-biz-${idx}`,
-        title: item.title,
-        issn: formatIssn(item.issn),
-        eissn: formatIssn(item.eissn),
-        publisher: item.publisher,
-        country: item.country,
-        status: "discontinued",
-        statusBadge: {
-          label: "ĐÃ BỊ SCOPUS LOẠI",
-          variant: "danger",
-          detail: `Ngừng chỉ mục Scopus: ${item.discontinued_info || "Gần đây"}`
-        },
-        discontinuedInfo: {
-          year: item.discontinued_info,
-          coverage: item.coverage,
-          reason: item.reason || "Publication Concerns / Metrics"
-        },
-        report: rep
-      };
-    });
+    const filteredResults = sortJournalResults(
+      rawResults.filter((item) => matchesFilters(item, filters)),
+      filters?.sort
+    ).slice(0, Math.min(filters?.limit || 40, 100));
 
     return {
       query: "Tạp chí Khối Kinh tế - Quản trị bị loại khỏi Scopus",
       scopusVersion: scopusVer,
-      totalFound: results.length,
-      results,
+      totalFound: filteredResults.length,
+      totalMatched: filtered.length,
+      results: filteredResults,
+      stats
+    };
+  }
+
+  // 2b. Chế độ lọc đa chiều toàn CSDL (khi chọn filter mà không nhập từ khóa)
+  if (mode === "filter" || (!query?.trim() && hasActiveFilter)) {
+    const limit = Math.min(Math.max(filters?.limit || 36, 1), 100);
+    const qFilter = filters?.quartile && filters.quartile !== "all" ? filters.quartile : undefined;
+    const abdcFilter = filters?.abdc && filters.abdc !== "all" ? filters.abdc : undefined;
+    const councilFilter = filters?.council && filters.council !== "all" ? filters.council : undefined;
+    const minHdgs = typeof filters?.minHdgsPoints === "number" && filters.minHdgsPoints > 0 ? filters.minHdgsPoints : 0;
+    const statusFilter = filters?.status && filters.status !== "all" ? filters.status : undefined;
+
+    // Tạo map ISSN nhanh để ghép chéo
+    const sjrByIssn = new Map<string, { title: string; info: any }>();
+    for (const [title, info] of Object.entries<any>(sjrMap)) {
+      if (!info?.issn) continue;
+      for (const raw of String(info.issn).split(",")) {
+        const clean = normalizeIssn(raw);
+        if (clean.length === 8 && !sjrByIssn.has(clean)) {
+          sjrByIssn.set(clean, { title, info });
+        }
+      }
+    }
+
+    const abdcByIssn = new Map<string, { title: string; info: any }>();
+    for (const [title, info] of Object.entries<any>(abdcMap)) {
+      if (!info?.issn) continue;
+      for (const raw of String(info.issn).split(",")) {
+        const clean = normalizeIssn(raw);
+        if (clean.length === 8 && !abdcByIssn.has(clean)) {
+          abdcByIssn.set(clean, { title, info });
+        }
+      }
+    }
+
+    const discByIssn = new Map<string, any>();
+    for (const d of discList) {
+      const i1 = normalizeIssn(d.issn);
+      const i2 = normalizeIssn(d.eissn);
+      if (i1.length === 8) discByIssn.set(i1, d);
+      if (i2.length === 8) discByIssn.set(i2, d);
+    }
+
+    const candidates: JournalItemResult[] = [];
+    const seenIds = new Set<string>();
+
+    const pushCandidate = (item: JournalItemResult) => {
+      if (seenIds.has(item.id)) return;
+      if (!matchesFilters(item, filters)) return;
+      seenIds.add(item.id);
+      candidates.push(item);
+    };
+
+    const maxScan = 500;
+
+    if (councilFilter || minHdgs > 0) {
+      // Quét từ HĐGSNN (nhỏ gọn, 663 tạp chí)
+      for (const [issnKey, hdgsEntry] of Object.entries<any>(hdgsByIssn)) {
+        const title = toTitleCase(hdgsEntry.title || issnKey);
+        const titleLower = (hdgsEntry.title || "").toLowerCase();
+        const sjrHit = sjrByIssn.get(issnKey)?.info || sjrMap[titleLower] || null;
+        const abdcHit = abdcByIssn.get(issnKey)?.info || abdcMap[titleLower] || null;
+        const discHit = discByIssn.get(issnKey) || null;
+        const aciHit = aciByIssn[issnKey] || aciByTitle[cleanVnJournalName(title)] || null;
+        const nafHit = nafostedByIssn[issnKey] || nafostedByTitle[cleanVnJournalName(title)] || null;
+
+        pushCandidate(
+          buildJournalItem({
+            id: `hdgs-${issnKey}`,
+            primaryTitle: title,
+            finalIssn: issnKey,
+            orgPublisher: hdgsEntry.publisher || sjrHit?.publisher || "",
+            country: sjrHit?.country || "Vietnam",
+            matchedHdgs: hdgsEntry,
+            matchedSjr: sjrHit,
+            matchedAbdc: abdcHit,
+            matchedDisc: discHit,
+            matchedAci: aciHit,
+            matchedNafostedNational: nafHit
+          })
+        );
+      }
+    } else if (statusFilter === "danger") {
+      // Quét từ Discontinued / Hijacked / WoS Delisted
+      for (let idx = 0; idx < discList.length && candidates.length < maxScan; idx++) {
+        const d = discList[idx];
+        const normIssn = normalizeIssn(d.issn || d.eissn);
+        const tLower = (d.title || "").toLowerCase();
+        const abdcHit = (normIssn && abdcByIssn.get(normIssn)?.info) || abdcMap[tLower] || null;
+        pushCandidate(
+          buildJournalItem({
+            id: `disc-${normIssn || idx}`,
+            primaryTitle: d.title || "Unknown Journal",
+            finalIssn: d.issn || d.eissn || "",
+            eissn: d.eissn,
+            orgPublisher: d.publisher || "NXB Quốc tế",
+            country: d.country,
+            matchedDisc: d,
+            matchedAbdc: abdcHit
+          })
+        );
+      }
+      if (candidates.length < maxScan) {
+        for (let idx = 0; idx < hijackedList.length && candidates.length < maxScan; idx++) {
+          const h = hijackedList[idx];
+          const hTitle = h.title || h.journal_title || "Hijacked Journal";
+          pushCandidate(
+            buildJournalItem({
+              id: `hijacked-${idx}-${normalizeIssn(h.issn) || "x"}`,
+              primaryTitle: hTitle,
+              finalIssn: h.issn || "",
+              orgPublisher: h.publisher || "",
+              matchedHijacked: h
+            })
+          );
+        }
+      }
+    } else if (abdcFilter) {
+      // Quét từ ABDC
+      for (const [title, info] of Object.entries<any>(abdcMap)) {
+        const rating = getAbdcRating(info);
+        if (abdcFilter !== "any" && rating !== abdcFilter) continue;
+        const issnFirst = info.issn ? normalizeIssn(String(info.issn).split(",")[0]) : "";
+        const sjrHit = (issnFirst && sjrByIssn.get(issnFirst)?.info) || sjrMap[title] || null;
+        const hdgsHit = (issnFirst && hdgsByIssn[issnFirst]) || null;
+        const discHit = (issnFirst && discByIssn.get(issnFirst)) || null;
+        pushCandidate(
+          buildJournalItem({
+            id: `abdc-${issnFirst || title.replace(/[^a-z0-9]/g, "-")}`,
+            primaryTitle: toTitleCase(title),
+            finalIssn: issnFirst,
+            orgPublisher: sjrHit?.publisher || "",
+            country: sjrHit?.country,
+            matchedAbdc: info,
+            matchedSjr: sjrHit,
+            matchedHdgs: hdgsHit,
+            matchedDisc: discHit
+          })
+        );
+        if (candidates.length >= maxScan) break;
+      }
+    } else {
+      // Quét từ SJR Rankings (mặc định sắp xếp sẵn theo SJR cao → thấp)
+      const entries = Object.entries<any>(sjrMap);
+      for (let i = 0; i < entries.length; i++) {
+        const [title, info] = entries[i];
+        if (qFilter && info?.quartile !== qFilter) continue;
+        const issnFirst = info.issn ? normalizeIssn(String(info.issn).split(",")[0]) : "";
+        const abdcHit = (issnFirst && abdcByIssn.get(issnFirst)?.info) || abdcMap[title] || null;
+        const hdgsHit = (issnFirst && hdgsByIssn[issnFirst]) || null;
+        const discHit = (issnFirst && discByIssn.get(issnFirst)) || null;
+        pushCandidate(
+          buildJournalItem({
+            id: `sjr-${issnFirst || title.replace(/[^a-z0-9]/g, "-")}`,
+            primaryTitle: toTitleCase(title),
+            finalIssn: issnFirst,
+            orgPublisher: info.publisher || "",
+            country: info.country,
+            matchedSjr: info,
+            matchedAbdc: abdcHit,
+            matchedHdgs: hdgsHit,
+            matchedDisc: discHit
+          })
+        );
+        if (candidates.length >= limit && (!filters?.sort || filters.sort === "relevance")) break;
+        if (candidates.length >= maxScan) break;
+      }
+    }
+
+    const effectiveSort = filters?.sort && filters.sort !== "relevance"
+      ? filters.sort
+      : (councilFilter || minHdgs > 0) ? "hdgs_desc" : "sjr_desc";
+    const sorted = sortJournalResults(candidates, effectiveSort);
+    const sliced = sorted.slice(0, limit);
+
+    return {
+      query: "Kết quả lọc đa chiều",
+      scopusVersion: scopusVer,
+      totalFound: sliced.length,
+      totalMatched: sorted.length,
+      results: sliced,
       stats
     };
   }
@@ -1004,12 +1467,10 @@ export function searchJournals(query: string, mode?: string): JournalSearchRespo
     for (const s of matchedHdgs.scores) {
       hdgsCouncils.push({ council: s.council, points: s.points });
     }
-    const numericScores = matchedHdgs.scores
-      .map((s: any) => parseFloat(s.points))
-      .filter((n: number) => !isNaN(n));
-    if (numericScores.length > 0) {
-      maxPoints = Math.max(...numericScores);
-    }
+  const computedMax = matchedHdgs ? parseMaxHdgsScore(matchedHdgs) : 0;
+  if (computedMax > 0) {
+    maxPoints = computedMax;
+  }
   }
 
   let finalStatus: "active" | "discontinued" | "wos_delisted" | "hijacked" | "predatory" | "neutral" = "active";
@@ -1040,7 +1501,7 @@ export function searchJournals(query: string, mode?: string): JournalSearchRespo
       : undefined,
     abdc: matchedAbdc
       ? {
-          rating: matchedAbdc.rating || matchedAbdc.rank || "Listed",
+          rating: getAbdcRating(matchedAbdc) || "Listed",
           field: matchedAbdc.field || matchedAbdc.for_field
         }
       : undefined,

@@ -7,28 +7,50 @@ import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   Search,
   X,
-  BookOpen,
-  Award,
-  Flame,
-  CheckCircle2,
   Info,
   QrCode,
   Sparkles,
   RefreshCw,
   Globe,
   FileWarning,
-  AlertTriangle,
   ExternalLink,
   ArrowLeft,
   Sun,
   Moon,
   Share2,
-  Copy,
   Check,
-  Database
+  Database,
+  SlidersHorizontal,
+  Download,
+  GitCompare,
+  Bookmark,
+  RotateCcw,
+  NotebookPen
 } from "lucide-react";
-import { JournalItemResult, JournalSearchResponse } from "@/lib/journal-search";
+import {
+  HDGS_COUNCILS,
+  JournalItemResult,
+  JournalSearchFilters,
+  JournalSearchResponse
+} from "@/lib/journal-search";
+import {
+  DEFAULT_CRITERIA,
+  exportJournalsToCsv,
+  getJournalKey,
+  JournalCriteria,
+  loadCompareJournals,
+  loadJournalCriteria,
+  loadSavedJournals,
+  saveCompareJournals,
+  SavedJournalEntry,
+  saveJournalCriteria,
+  saveSavedJournals,
+  SUBMISSION_STATUS_META,
+  SubmissionStatus
+} from "@/lib/journal-storage";
 import JournalVerificationCard from "./JournalVerificationCard";
+import JournalCompareModal from "./JournalCompareModal";
+import JournalTrackerModal from "./JournalTrackerModal";
 
 function JournalSearchContent() {
   const router = useRouter();
@@ -37,15 +59,42 @@ function JournalSearchContent() {
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(false);
   const [searchResponse, setSearchResponse] = useState<JournalSearchResponse | null>(null);
-  const [activeFilter, setActiveFilter] = useState<"all" | "vn16" | "discontinued_biz">("all");
+  const [activeFilter, setActiveFilter] = useState<"all" | "vn16" | "discontinued_biz" | "filter" | "saved">("all");
   const [languageMode, setLanguageMode] = useState<"vi" | "en">("vi");
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Advanced Multi-Filter State
+  const [showFiltersDrawer, setShowFiltersDrawer] = useState(false);
+  const [advFilters, setAdvFilters] = useState<JournalSearchFilters>({
+    quartile: "all",
+    abdc: "all",
+    council: "all",
+    minHdgsPoints: 0,
+    status: "all",
+    sort: "relevance",
+    limit: 36
+  });
+
+  // Personal Saved List, Compare & Criteria State (localStorage)
+  const [savedEntries, setSavedEntries] = useState<SavedJournalEntry[]>([]);
+  const [savedStatusFilter, setSavedStatusFilter] = useState<"all" | SubmissionStatus>("all");
+  const [compareItems, setCompareItems] = useState<JournalItemResult[]>([]);
+  const [showCompareModal, setShowCompareModal] = useState(false);
+  const [trackerTarget, setTrackerTarget] = useState<JournalItemResult | null>(null);
+  const [criteria, setCriteria] = useState<JournalCriteria>(DEFAULT_CRITERIA);
+
   const isEn = languageMode === "en";
 
-  // Khởi tạo Theme & Ngôn ngữ từ localStorage
+  const activeAdvFilterCount =
+    (advFilters.quartile && advFilters.quartile !== "all" ? 1 : 0) +
+    (advFilters.abdc && advFilters.abdc !== "all" ? 1 : 0) +
+    (advFilters.council && advFilters.council !== "all" ? 1 : 0) +
+    (advFilters.minHdgsPoints && advFilters.minHdgsPoints > 0 ? 1 : 0) +
+    (advFilters.status && advFilters.status !== "all" ? 1 : 0);
+
+  // Khởi tạo Theme, Ngôn ngữ & LocalStorage lists
   useEffect(() => {
     if (typeof window !== "undefined") {
       const savedLang = localStorage.getItem("rv_lexicon_mode");
@@ -54,8 +103,107 @@ function JournalSearchContent() {
       }
 
       setIsDarkMode(initDocumentTheme());
+      setSavedEntries(loadSavedJournals());
+      setCompareItems(loadCompareJournals());
+      setCriteria(loadJournalCriteria());
     }
   }, []);
+
+  const handleUpdateCriteria = (next: JournalCriteria) => {
+    setCriteria(next);
+    saveJournalCriteria(next);
+  };
+
+  const handleToggleCompare = (item: JournalItemResult) => {
+    const key = getJournalKey(item);
+    setCompareItems((prev) => {
+      const exists = prev.some((p) => getJournalKey(p) === key);
+      let next: JournalItemResult[];
+      if (exists) {
+        next = prev.filter((p) => getJournalKey(p) !== key);
+      } else {
+        if (prev.length >= 4) return prev;
+        next = [...prev, item];
+      }
+      saveCompareJournals(next);
+      return next;
+    });
+  };
+
+  const handleRemoveCompareKey = (key: string) => {
+    setCompareItems((prev) => {
+      const next = prev.filter((p) => getJournalKey(p) !== key);
+      saveCompareJournals(next);
+      return next;
+    });
+  };
+
+  const handleClearCompare = () => {
+    setCompareItems([]);
+    saveCompareJournals([]);
+  };
+
+  const handleToggleSave = (item: JournalItemResult) => {
+    const key = getJournalKey(item);
+    setSavedEntries((prev) => {
+      const exists = prev.some((e) => e.key === key);
+      const now = new Date().toISOString();
+      const next = exists
+        ? prev.filter((e) => e.key !== key)
+        : [
+            {
+              key,
+              item,
+              submissionStatus: "interested" as SubmissionStatus,
+              savedAt: now,
+              updatedAt: now
+            },
+            ...prev
+          ];
+      saveSavedJournals(next);
+      return next;
+    });
+  };
+
+  const handleSaveTracker = (
+    item: JournalItemResult,
+    data: {
+      submissionStatus: SubmissionStatus;
+      submittedDate?: string;
+      decisionDate?: string;
+      notes?: string;
+    }
+  ) => {
+    const key = getJournalKey(item);
+    const now = new Date().toISOString();
+    setSavedEntries((prev) => {
+      const exists = prev.find((e) => e.key === key);
+      const next = exists
+        ? prev.map((e) =>
+            e.key === key ? { ...e, ...data, item, updatedAt: now } : e
+          )
+        : [
+            {
+              key,
+              item,
+              ...data,
+              savedAt: now,
+              updatedAt: now
+            },
+            ...prev
+          ];
+      saveSavedJournals(next);
+      return next;
+    });
+  };
+
+  const handleDeleteSavedKey = (key: string) => {
+    setSavedEntries((prev) => {
+      const next = prev.filter((e) => e.key !== key);
+      saveSavedJournals(next);
+      return next;
+    });
+  };
 
   const handleToggleTheme = () => {
     const nextDark = !isDarkMode;
@@ -70,9 +218,30 @@ function JournalSearchContent() {
     }
   };
 
-  const handleSearch = async (queryText: string, mode?: string, updateUrl = true) => {
+  const buildFilterQueryString = (filters?: JournalSearchFilters): string => {
+    if (!filters) return "";
+    const params = new URLSearchParams();
+    if (filters.quartile && filters.quartile !== "all") params.set("quartile", filters.quartile);
+    if (filters.abdc && filters.abdc !== "all") params.set("abdc", filters.abdc);
+    if (filters.council && filters.council !== "all") params.set("council", filters.council);
+    if (filters.minHdgsPoints && filters.minHdgsPoints > 0) params.set("minHdgs", String(filters.minHdgsPoints));
+    if (filters.status && filters.status !== "all") params.set("status", filters.status);
+    if (filters.sort && filters.sort !== "relevance") params.set("sort", filters.sort);
+    if (filters.limit) params.set("limit", String(filters.limit));
+    return params.toString();
+  };
+
+  const handleSearch = async (
+    queryText: string,
+    mode?: string,
+    updateUrl = true,
+    filtersOverride?: JournalSearchFilters
+  ) => {
     const q = queryText.trim();
-    if (!q && !mode) {
+    const effectiveFilters = filtersOverride ?? advFilters;
+    const filterQs = buildFilterQueryString(effectiveFilters);
+
+    if (!q && !mode && !filterQs) {
       setSearchResponse(null);
       if (updateUrl && typeof window !== "undefined") {
         window.history.replaceState(null, "", "/tap-chi");
@@ -82,13 +251,28 @@ function JournalSearchContent() {
 
     setLoading(true);
     try {
-      const url = mode
-        ? `/api/journals/search?mode=${encodeURIComponent(mode)}`
-        : `/api/journals/search?q=${encodeURIComponent(q)}`;
+      const apiParams = new URLSearchParams();
+      if (mode) apiParams.set("mode", mode);
+      if (q) apiParams.set("q", q);
+      if (effectiveFilters.quartile && effectiveFilters.quartile !== "all") apiParams.set("quartile", effectiveFilters.quartile);
+      if (effectiveFilters.abdc && effectiveFilters.abdc !== "all") apiParams.set("abdc", effectiveFilters.abdc);
+      if (effectiveFilters.council && effectiveFilters.council !== "all") apiParams.set("council", effectiveFilters.council);
+      if (effectiveFilters.minHdgsPoints && effectiveFilters.minHdgsPoints > 0) apiParams.set("minHdgs", String(effectiveFilters.minHdgsPoints));
+      if (effectiveFilters.status && effectiveFilters.status !== "all") apiParams.set("status", effectiveFilters.status);
+      if (effectiveFilters.sort && effectiveFilters.sort !== "relevance") apiParams.set("sort", effectiveFilters.sort);
+      if (effectiveFilters.limit) apiParams.set("limit", String(effectiveFilters.limit));
+
+      const url = `/api/journals/search?${apiParams.toString()}`;
 
       if (updateUrl && typeof window !== "undefined") {
-        const nextQuery = mode ? `?mode=${encodeURIComponent(mode)}` : `?q=${encodeURIComponent(q)}`;
-        window.history.replaceState(null, "", `/tap-chi${nextQuery}`);
+        const nextUrlParams = new URLSearchParams();
+        if (mode && mode !== "filter") nextUrlParams.set("mode", mode);
+        if (q) nextUrlParams.set("q", q);
+        if (nextUrlParams.toString()) {
+          window.history.replaceState(null, "", `/tap-chi?${nextUrlParams.toString()}`);
+        } else {
+          window.history.replaceState(null, "", "/tap-chi");
+        }
       }
 
       const res = await fetch(url);
@@ -107,6 +291,20 @@ function JournalSearchContent() {
   useEffect(() => {
     const initialQuery = searchParams.get("q");
     const initialMode = searchParams.get("mode");
+    const initialCompare = searchParams.get("compare");
+
+    if (initialCompare) {
+      fetch(`/api/journals/search?mode=by_issns&issns=${encodeURIComponent(initialCompare)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: JournalSearchResponse | null) => {
+          if (data?.results && data.results.length > 0) {
+            setCompareItems(data.results.slice(0, 4));
+            saveCompareJournals(data.results.slice(0, 4));
+            setShowCompareModal(true);
+          }
+        })
+        .catch((err) => console.error("Lỗi nạp link so sánh:", err));
+    }
 
     if (initialMode === "vn16" || initialMode === "discontinued_biz") {
       setActiveFilter(initialMode);
@@ -121,6 +319,7 @@ function JournalSearchContent() {
       setActiveFilter("vn16");
       handleSearch("", "vn16", false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   // Debounced search khi người dùng gõ
@@ -133,12 +332,46 @@ function JournalSearchContent() {
       handleSearch(q, undefined, true);
     }, 350);
     return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchTerm, activeFilter]);
 
   const handleQuickFilter = (mode: "vn16" | "discontinued_biz") => {
     setActiveFilter(mode);
     setSearchTerm("");
     handleSearch("", mode, true);
+  };
+
+  const handleApplyAdvancedFilters = (nextFilters?: JournalSearchFilters) => {
+    const f = nextFilters ?? advFilters;
+    setAdvFilters(f);
+    if (activeFilter === "saved") setActiveFilter("filter");
+    if (searchTerm.trim().length >= 2) {
+      handleSearch(searchTerm.trim(), undefined, true, f);
+    } else if (activeFilter === "vn16" || activeFilter === "discontinued_biz") {
+      handleSearch("", activeFilter, true, f);
+    } else {
+      setActiveFilter("filter");
+      handleSearch("", "filter", false, f);
+    }
+  };
+
+  const handleClearAdvancedFilters = () => {
+    const cleared: JournalSearchFilters = {
+      quartile: "all",
+      abdc: "all",
+      council: "all",
+      minHdgsPoints: 0,
+      status: "all",
+      sort: "relevance",
+      limit: 36
+    };
+    setAdvFilters(cleared);
+    if (searchTerm.trim().length >= 2) {
+      handleSearch(searchTerm.trim(), undefined, true, cleared);
+    } else {
+      setActiveFilter("vn16");
+      handleSearch("", "vn16", true, cleared);
+    }
   };
 
   const handleResetSearch = () => {
@@ -334,11 +567,11 @@ function JournalSearchContent() {
             )}
           </div>
 
-          {/* Quick Filter Tags */}
+          {/* Quick Filter Tags & Utility Controls */}
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-1 flex items-center gap-1">
               <Sparkles size={13} className="text-amber-500" />
-              Chế độ xem nhanh:
+              Chế độ xem:
             </span>
 
             <button
@@ -350,7 +583,7 @@ function JournalSearchContent() {
               }`}
             >
               <span>🇻🇳</span>
-              <span>16 Tạp chí VN trong Scopus / WoS</span>
+              <span>16 Tạp chí VN (Scopus/WoS)</span>
             </button>
 
             <button
@@ -362,83 +595,413 @@ function JournalSearchContent() {
               }`}
             >
               <FileWarning size={14} />
-              <span>Tạp chí Kinh tế bị Scopus loại</span>
+              <span>Kinh tế bị Scopus loại</span>
             </button>
 
-            {/* Keyword chips */}
-            <div className="hidden lg:flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500 ml-auto">
-              <span>Gợi ý tra cứu:</span>
-              {["JABES", "JBR", "0148-2963", "VJCS", "Kinh tế và Phát triển"].map((kw) => (
-                <button
-                  key={kw}
-                  onClick={() => {
-                    setSearchTerm(kw);
-                    setActiveFilter("all");
-                    handleSearch(kw);
-                  }}
-                  className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 dark:hover:text-blue-400 font-mono text-[11px] transition cursor-pointer"
-                >
-                  {kw}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+            <button
+              onClick={() => setShowFiltersDrawer((v) => !v)}
+              className={`px-3 py-1.5 rounded-lg font-medium transition cursor-pointer border flex items-center gap-1.5 ${
+                showFiltersDrawer || activeAdvFilterCount > 0
+                  ? "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700 font-semibold"
+                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400"
+              }`}
+            >
+              <SlidersHorizontal size={14} />
+              <span>Bộ lọc nâng cao</span>
+              {activeAdvFilterCount > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full bg-indigo-600 text-white text-[10px] font-bold">
+                  {activeAdvFilterCount}
+                </span>
+              )}
+            </button>
 
-        {/* 3. VÙNG KẾT QUẢ TRA CỨU */}
-        <section className="space-y-4">
-          {searchResponse && (
-            <div className="flex items-center justify-between text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-1">
+            <button
+              onClick={() => setActiveFilter(activeFilter === "saved" ? "vn16" : "saved")}
+              className={`px-3 py-1.5 rounded-lg font-medium transition cursor-pointer border flex items-center gap-1.5 ${
+                activeFilter === "saved"
+                  ? "bg-amber-500 text-white border-amber-500 shadow-xs font-semibold"
+                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400"
+              }`}
+            >
+              <Bookmark size={14} />
+              <span>Đã lưu ({savedEntries.length})</span>
+            </button>
+
+            <button
+              onClick={() => setShowCompareModal(true)}
+              className={`px-3 py-1.5 rounded-lg font-medium transition cursor-pointer border flex items-center gap-1.5 ${
+                compareItems.length > 0
+                  ? "bg-indigo-600 text-white border-indigo-600 shadow-xs font-semibold"
+                  : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400"
+              }`}
+            >
+              <GitCompare size={14} />
+              <span>So sánh ({compareItems.length}/4)</span>
+            </button>
+
+            <button
+              onClick={() => {
+                const listToExport =
+                  activeFilter === "saved"
+                    ? savedEntries.map((e) => e.item)
+                    : searchResponse?.results || [];
+                if (listToExport.length > 0) {
+                  exportJournalsToCsv(listToExport);
+                }
+              }}
+              disabled={
+                activeFilter === "saved"
+                  ? savedEntries.length === 0
+                  : !searchResponse?.results?.length
+              }
+              className="px-3 py-1.5 rounded-lg font-medium transition cursor-pointer border flex items-center gap-1.5 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/60 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 disabled:opacity-45 disabled:cursor-not-allowed ml-auto"
+              title="Xuất danh sách kết quả hiện tại ra tệp CSV (hỗ trợ mở tiếng Việt bằng Excel)"
+            >
+              <Download size={14} />
               <span>
-                Tìm thấy <strong className="text-slate-900 dark:text-white font-bold">{searchResponse.totalFound}</strong> kết quả tạp chí
+                Xuất CSV (
+                {activeFilter === "saved"
+                  ? savedEntries.length
+                  : searchResponse?.results?.length || 0}
+                )
               </span>
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {activeFilter === "discontinued_biz"
-                  ? "Danh mục Scopus Discontinued (T9/2026)"
-                  : "Dữ liệu CSDL: Cập nhật T9/2026"}
-              </span>
+            </button>
+          </div>
+
+          {/* Expandable Multi-Filter Drawer */}
+          {showFiltersDrawer && (
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 text-xs">
+                <label className="space-y-1">
+                  <span className="font-semibold text-slate-600 dark:text-slate-400">Scopus Quartile</span>
+                  <select
+                    value={advFilters.quartile || "all"}
+                    onChange={(e) =>
+                      setAdvFilters((p) => ({
+                        ...p,
+                        quartile: e.target.value as JournalSearchFilters["quartile"]
+                      }))
+                    }
+                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                  >
+                    <option value="all">Tất cả phân vị</option>
+                    <option value="Q1">Q1</option>
+                    <option value="Q2">Q2</option>
+                    <option value="Q3">Q3</option>
+                    <option value="Q4">Q4</option>
+                  </select>
+                </label>
+
+                <label className="space-y-1">
+                  <span className="font-semibold text-slate-600 dark:text-slate-400">Xếp hạng ABDC</span>
+                  <select
+                    value={advFilters.abdc || "all"}
+                    onChange={(e) =>
+                      setAdvFilters((p) => ({
+                        ...p,
+                        abdc: e.target.value as JournalSearchFilters["abdc"]
+                      }))
+                    }
+                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                  >
+                    <option value="all">Tất cả</option>
+                    <option value="any">Có trong ABDC</option>
+                    <option value="A*">A*</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                  </select>
+                </label>
+
+                <label className="space-y-1">
+                  <span className="font-semibold text-slate-600 dark:text-slate-400">Hội đồng HĐGSNN</span>
+                  <select
+                    value={advFilters.council || "all"}
+                    onChange={(e) =>
+                      setAdvFilters((p) => ({ ...p, council: e.target.value }))
+                    }
+                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                  >
+                    <option value="all">Tất cả 27 hội đồng</option>
+                    {HDGS_COUNCILS.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="space-y-1">
+                  <span className="font-semibold text-slate-600 dark:text-slate-400">Điểm HĐGSNN tối thiểu</span>
+                  <select
+                    value={advFilters.minHdgsPoints || 0}
+                    onChange={(e) =>
+                      setAdvFilters((p) => ({
+                        ...p,
+                        minHdgsPoints: parseFloat(e.target.value) || 0
+                      }))
+                    }
+                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                  >
+                    <option value={0}>Không giới hạn</option>
+                    <option value={0.5}>≥ 0,50 điểm</option>
+                    <option value={0.75}>≥ 0,75 điểm</option>
+                    <option value={1}>≥ 1,00 điểm</option>
+                  </select>
+                </label>
+
+                <label className="space-y-1">
+                  <span className="font-semibold text-slate-600 dark:text-slate-400">Trạng thái Liêm chính</span>
+                  <select
+                    value={advFilters.status || "all"}
+                    onChange={(e) =>
+                      setAdvFilters((p) => ({
+                        ...p,
+                        status: e.target.value as JournalSearchFilters["status"]
+                      }))
+                    }
+                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                  >
+                    <option value="all">Tất cả trạng thái</option>
+                    <option value="safe">An toàn (Đang hoạt động)</option>
+                    <option value="warning">Cảnh báo (Beall / Retraction)</option>
+                    <option value="danger">Bị loại / Giả mạo (Hijacked)</option>
+                  </select>
+                </label>
+
+                <label className="space-y-1">
+                  <span className="font-semibold text-slate-600 dark:text-slate-400">Sắp xếp theo</span>
+                  <select
+                    value={advFilters.sort || "relevance"}
+                    onChange={(e) =>
+                      setAdvFilters((p) => ({
+                        ...p,
+                        sort: e.target.value as JournalSearchFilters["sort"]
+                      }))
+                    }
+                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                  >
+                    <option value="relevance">Mặc định</option>
+                    <option value="sjr_desc">SJR cao → thấp</option>
+                    <option value="hdgs_desc">HĐGSNN cao → thấp</option>
+                    <option value="title_asc">Tên tạp chí A → Z</option>
+                  </select>
+                </label>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500">
+                  <span>Gợi ý tra cứu:</span>
+                  {["JABES", "JBR", "0148-2963", "VJCS", "Kinh tế và Phát triển"].map((kw) => (
+                    <button
+                      key={kw}
+                      onClick={() => {
+                        setSearchTerm(kw);
+                        setActiveFilter("all");
+                        handleSearch(kw);
+                      }}
+                      className="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 font-mono text-[11px] transition cursor-pointer"
+                    >
+                      {kw}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleClearAdvancedFilters}
+                    className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1 transition cursor-pointer"
+                  >
+                    <RotateCcw size={13} />
+                    <span>Xóa bộ lọc</span>
+                  </button>
+                  <button
+                    onClick={() => handleApplyAdvancedFilters()}
+                    className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-xs"
+                  >
+                    <Search size={13} />
+                    <span>Áp dụng lọc</span>
+                  </button>
+                </div>
+              </div>
             </div>
           )}
+        </div>
 
-          {/* Lưới kết quả Responsive Grid 2 cột trên màn hình rộng */}
-          {searchResponse?.results && searchResponse.results.length > 0 ? (
-            <div className={searchResponse.results.length > 1 ? "grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6" : "space-y-4"}>
-              {searchResponse.results.map((item) => (
-                <JournalVerificationCard key={item.id} item={item} />
-              ))}
+        {/* 3. VÙNG KẾT QUẢ TRA CỨU / DANH SÁCH ĐÃ LƯU */}
+        {activeFilter === "saved" ? (
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+              <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                Danh sách tạp chí đã lưu trên trình duyệt: <strong className="text-slate-900 dark:text-white">{savedEntries.length}</strong>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <button
+                  onClick={() => setSavedStatusFilter("all")}
+                  className={`px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${
+                    savedStatusFilter === "all"
+                      ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900"
+                      : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+                  }`}
+                >
+                  Tất cả ({savedEntries.length})
+                </button>
+                {(Object.keys(SUBMISSION_STATUS_META) as SubmissionStatus[]).map((st) => {
+                  const count = savedEntries.filter((e) => e.submissionStatus === st).length;
+                  if (count === 0) return null;
+                  return (
+                    <button
+                      key={st}
+                      onClick={() => setSavedStatusFilter(st)}
+                      className={`px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${
+                        savedStatusFilter === st
+                          ? "bg-blue-600 text-white border-blue-600"
+                          : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+                      }`}
+                    >
+                      {SUBMISSION_STATUS_META[st].labelVi} ({count})
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          ) : searchResponse && searchResponse.totalFound === 0 ? (
-            <div className="text-center py-16 px-4 bg-white dark:bg-[#0c1222] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
-              <Info className="w-10 h-10 text-slate-400 mx-auto mb-2" />
-              <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">
-                Không tìm thấy tạp chí nào khớp với từ khóa
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                Hãy thử kiểm tra lại mã số ISSN (vd: 0148-2963), tên viết tắt tiếng Anh (JABES, JBR) hoặc một phần tên tạp chí.
-              </p>
 
-              {searchResponse.didYouMean && searchResponse.didYouMean.length > 0 && (
-                <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto">
-                  <span className="text-xs text-slate-500 mr-2">Gợi ý gần đúng:</span>
-                  <div className="inline-flex flex-wrap gap-2 mt-2">
-                    {searchResponse.didYouMean.map((title, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => {
-                          setSearchTerm(title);
-                          handleSearch(title);
-                        }}
-                        className="px-3 py-1 rounded-lg text-xs bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 font-medium transition cursor-pointer"
-                      >
-                        {title}
-                      </button>
-                    ))}
+            {savedEntries.length === 0 ? (
+              <div className="text-center py-16 px-4 bg-white dark:bg-[#0c1222] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+                <Bookmark className="w-10 h-10 text-slate-400 mx-auto mb-2" />
+                <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">
+                  Chưa có tạp chí nào được lưu
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                  Bấm nút <strong>Lưu</strong> hoặc <strong>Ghi chú</strong> trên bất kỳ thẻ tạp chí nào để theo dõi tiến độ nộp bài (lưu cục bộ, không cần đăng nhập).
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
+                {savedEntries
+                  .filter((e) => savedStatusFilter === "all" || e.submissionStatus === savedStatusFilter)
+                  .map((entry) => {
+                    const key = entry.key;
+                    const isCompared = compareItems.some((c) => getJournalKey(c) === key);
+                    return (
+                      <div key={key} className="space-y-2">
+                        {(entry.notes || entry.submittedDate || entry.decisionDate) && (
+                          <div className="px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-xs text-amber-950 dark:text-amber-200 flex items-start justify-between gap-2">
+                            <div className="space-y-0.5">
+                              {entry.submittedDate && (
+                                <span className="inline-block mr-3 font-mono">
+                                  Ngày nộp: <strong>{entry.submittedDate}</strong>
+                                </span>
+                              )}
+                              {entry.decisionDate && (
+                                <span className="inline-block font-mono">
+                                  Kết quả: <strong>{entry.decisionDate}</strong>
+                                </span>
+                              )}
+                              {entry.notes && <p className="text-slate-700 dark:text-slate-200">{entry.notes}</p>}
+                            </div>
+                            <button
+                              onClick={() => setTrackerTarget(entry.item)}
+                              className="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 font-semibold shrink-0 flex items-center gap-1 cursor-pointer"
+                            >
+                              <NotebookPen size={11} />
+                              Sửa
+                            </button>
+                          </div>
+                        )}
+                        <JournalVerificationCard
+                          item={entry.item}
+                          isCompared={isCompared}
+                          compareFull={compareItems.length >= 4}
+                          onToggleCompare={handleToggleCompare}
+                          isSaved={true}
+                          savedStatus={entry.submissionStatus}
+                          onToggleSave={handleToggleSave}
+                          onOpenTracker={setTrackerTarget}
+                          criteria={criteria}
+                        />
+                      </div>
+                    );
+                  })}
+              </div>
+            )}
+          </section>
+        ) : (
+          <section className="space-y-4">
+            {searchResponse && (
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-1">
+                <span>
+                  Hiển thị <strong className="text-slate-900 dark:text-white font-bold">{searchResponse.totalFound}</strong>
+                  {searchResponse.totalMatched && searchResponse.totalMatched > searchResponse.totalFound
+                    ? ` / ${searchResponse.totalMatched}`
+                    : ""}{" "}
+                  kết quả tạp chí
+                </span>
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  {activeFilter === "discontinued_biz"
+                    ? "Danh mục Scopus Discontinued (T9/2026)"
+                    : "Dữ liệu CSDL: Cập nhật T9/2026"}
+                </span>
+              </div>
+            )}
+
+            {/* Lưới kết quả Responsive Grid 2 cột trên màn hình rộng */}
+            {searchResponse?.results && searchResponse.results.length > 0 ? (
+              <div className={searchResponse.results.length > 1 ? "grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6" : "space-y-4"}>
+                {searchResponse.results.map((item) => {
+                  const key = getJournalKey(item);
+                  const savedEntry = savedEntries.find((e) => e.key === key);
+                  const isCompared = compareItems.some((c) => getJournalKey(c) === key);
+                  return (
+                    <JournalVerificationCard
+                      key={item.id}
+                      item={item}
+                      isCompared={isCompared}
+                      compareFull={compareItems.length >= 4}
+                      onToggleCompare={handleToggleCompare}
+                      isSaved={Boolean(savedEntry)}
+                      savedStatus={savedEntry?.submissionStatus}
+                      onToggleSave={handleToggleSave}
+                      onOpenTracker={setTrackerTarget}
+                      criteria={criteria}
+                    />
+                  );
+                })}
+              </div>
+            ) : searchResponse && searchResponse.totalFound === 0 ? (
+              <div className="text-center py-16 px-4 bg-white dark:bg-[#0c1222] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+                <Info className="w-10 h-10 text-slate-400 mx-auto mb-2" />
+                <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">
+                  Không tìm thấy tạp chí nào khớp với từ khóa hoặc bộ lọc
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                  Hãy thử kiểm tra lại mã số ISSN (vd: 0148-2963), tên viết tắt tiếng Anh (JABES, JBR) hoặc nới lỏng bộ lọc nâng cao.
+                </p>
+
+                {searchResponse.didYouMean && searchResponse.didYouMean.length > 0 && (
+                  <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto">
+                    <span className="text-xs text-slate-500 mr-2">Gợi ý gần đúng:</span>
+                    <div className="inline-flex flex-wrap gap-2 mt-2">
+                      {searchResponse.didYouMean.map((title, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => {
+                            setSearchTerm(title);
+                            setActiveFilter("all");
+                            handleSearch(title);
+                          }}
+                          className="px-3 py-1 rounded-lg text-xs bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 font-medium transition cursor-pointer"
+                        >
+                          {title}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-          ) : null}
-        </section>
+                )}
+              </div>
+            ) : null}
+          </section>
+        )}
 
         {/* 4. FOOTER CARD KẾT NỐI ZALO BOT KÈM MÃ QR CODE */}
         <section className="pt-4">
@@ -522,6 +1085,52 @@ function JournalSearchContent() {
           </a>
         </div>
       </footer>
+
+      {/* Floating Compare Bar khi đã chọn ít nhất 1 tạp chí */}
+      {compareItems.length > 0 && !showCompareModal && (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-indigo-950 text-white shadow-2xl border border-indigo-500/40 flex items-center gap-3 text-xs sm:text-sm max-w-[94vw]">
+          <GitCompare size={16} className="text-indigo-300 shrink-0" />
+          <span className="font-semibold truncate">
+            Đã chọn <strong>{compareItems.length}/4</strong> tạp chí để so sánh
+          </span>
+          <button
+            onClick={() => setShowCompareModal(true)}
+            className="px-3 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs transition shrink-0 cursor-pointer"
+          >
+            Mở bảng so sánh
+          </button>
+          <button
+            onClick={handleClearCompare}
+            className="p-1 text-slate-400 hover:text-white rounded shrink-0 cursor-pointer"
+            title="Xóa danh sách so sánh"
+          >
+            <X size={15} />
+          </button>
+        </div>
+      )}
+
+      {/* Compare Modal */}
+      {showCompareModal && (
+        <JournalCompareModal
+          items={compareItems}
+          criteria={criteria}
+          onChangeCriteria={handleUpdateCriteria}
+          onRemoveItem={handleRemoveCompareKey}
+          onClearAll={handleClearCompare}
+          onClose={() => setShowCompareModal(false)}
+        />
+      )}
+
+      {/* Personal Submission Tracker Modal */}
+      {trackerTarget && (
+        <JournalTrackerModal
+          item={trackerTarget}
+          existing={savedEntries.find((e) => e.key === getJournalKey(trackerTarget))}
+          onSave={(data) => handleSaveTracker(trackerTarget, data)}
+          onDelete={() => handleDeleteSavedKey(getJournalKey(trackerTarget))}
+          onClose={() => setTrackerTarget(null)}
+        />
+      )}
     </div>
   );
 }

@@ -5,29 +5,57 @@ import {
   ShieldCheck,
   AlertTriangle,
   Award,
-  Flame,
   CheckCircle2,
   Copy,
   Check,
   BookOpen,
   Building,
-  GraduationCap,
-  Scale,
   ExternalLink,
   ShieldAlert,
   FileCheck2,
-  Sparkles
+  GitCompare,
+  Bookmark,
+  BookmarkCheck,
+  NotebookPen,
+  XCircle
 } from "lucide-react";
 import { JournalItemResult } from "@/lib/journal-search";
+import {
+  buildExternalVerificationLinks,
+  evaluateJournalCriteria,
+  JournalCriteria,
+  SubmissionStatus,
+  SUBMISSION_STATUS_META
+} from "@/lib/journal-storage";
 
 interface JournalVerificationCardProps {
   item: JournalItemResult;
   isCompact?: boolean;
+  isCompared?: boolean;
+  compareFull?: boolean;
+  onToggleCompare?: (item: JournalItemResult) => void;
+  isSaved?: boolean;
+  savedStatus?: SubmissionStatus;
+  onToggleSave?: (item: JournalItemResult) => void;
+  onOpenTracker?: (item: JournalItemResult) => void;
+  criteria?: JournalCriteria;
 }
 
-export default function JournalVerificationCard({ item, isCompact = false }: JournalVerificationCardProps) {
+export default function JournalVerificationCard({
+  item,
+  isCompared = false,
+  compareFull = false,
+  onToggleCompare,
+  isSaved = false,
+  savedStatus,
+  onToggleSave,
+  onOpenTracker,
+  criteria
+}: JournalVerificationCardProps) {
   const [copied, setCopied] = useState(false);
   const rep = item.report;
+  const externalLinks = buildExternalVerificationLinks(item);
+  const criteriaEval = criteria ? evaluateJournalCriteria(item, criteria) : null;
 
   const handleCopyReport = () => {
     if (rep?.rawReportText) {
@@ -78,10 +106,10 @@ export default function JournalVerificationCard({ item, isCompact = false }: Jou
         )}
       </div>
 
-      {/* Pill summary badges dưới Header */}
-      {rep?.verdictBadges && rep.verdictBadges.length > 0 && (
-        <div className="px-4 sm:px-6 py-2 bg-slate-100/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center gap-2 text-xs">
-          {rep.verdictBadges.map((badge, idx) => (
+      {/* Pill summary badges + Quick Actions dưới Header */}
+      <div className="px-4 sm:px-6 py-2.5 bg-slate-100/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+          {rep?.verdictBadges?.map((badge, idx) => (
             <span
               key={idx}
               className="px-2.5 py-0.5 rounded-md font-medium text-[11px] bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shadow-2xs"
@@ -89,8 +117,76 @@ export default function JournalVerificationCard({ item, isCompact = false }: Jou
               {badge}
             </span>
           ))}
+          {criteriaEval?.active && (
+            <span
+              className={`px-2 py-0.5 rounded-md font-semibold text-[11px] border inline-flex items-center gap-1 ${
+                criteriaEval.pass
+                  ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800"
+                  : "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800"
+              }`}
+              title={criteriaEval.pass ? "Đạt bộ tiêu chí đang áp dụng" : `Chưa đạt: ${criteriaEval.failures.join(" • ")}`}
+            >
+              {criteriaEval.pass ? <CheckCircle2 size={12} /> : <XCircle size={12} />}
+              <span>{criteriaEval.pass ? "Đạt tiêu chí" : "Chưa đạt tiêu chí"}</span>
+            </span>
+          )}
+          {savedStatus && (
+            <span className={`px-2 py-0.5 rounded-md font-semibold text-[11px] border ${SUBMISSION_STATUS_META[savedStatus].badgeClass}`}>
+              {SUBMISSION_STATUS_META[savedStatus].labelVi}
+            </span>
+          )}
         </div>
-      )}
+
+        {(onToggleCompare || onToggleSave || onOpenTracker) && (
+          <div className="flex items-center gap-1.5 shrink-0">
+            {onToggleCompare && (
+              <button
+                onClick={() => onToggleCompare(item)}
+                disabled={!isCompared && compareFull}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition flex items-center gap-1 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+                  isCompared
+                    ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
+                    : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300"
+                }`}
+                title={
+                  isCompared
+                    ? "Bỏ khỏi danh sách so sánh"
+                    : compareFull
+                    ? "Đã chọn tối đa 4 tạp chí để so sánh"
+                    : "Thêm vào bảng so sánh (tối đa 4 tạp chí)"
+                }
+              >
+                <GitCompare size={12} />
+                <span>{isCompared ? "Đang so sánh" : "So sánh"}</span>
+              </button>
+            )}
+            {onToggleSave && (
+              <button
+                onClick={() => onToggleSave(item)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition flex items-center gap-1 cursor-pointer ${
+                  isSaved
+                    ? "bg-amber-500 text-white border-amber-500 shadow-xs"
+                    : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-400 hover:text-amber-600 dark:hover:text-amber-300"
+                }`}
+                title={isSaved ? "Bỏ lưu tạp chí này" : "Lưu tạp chí vào danh sách theo dõi cá nhân"}
+              >
+                {isSaved ? <BookmarkCheck size={12} /> : <Bookmark size={12} />}
+                <span>{isSaved ? "Đã lưu" : "Lưu"}</span>
+              </button>
+            )}
+            {onOpenTracker && (
+              <button
+                onClick={() => onOpenTracker(item)}
+                className="px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-300 transition flex items-center gap-1 cursor-pointer"
+                title="Ghi chú & theo dõi tiến độ nộp bài (lưu trên trình duyệt)"
+              >
+                <NotebookPen size={12} />
+                <span className="hidden sm:inline">Ghi chú</span>
+              </button>
+            )}
+          </div>
+        )}
+      </div>
 
       {/* MAIN BODY: 5 PHẦN THẨM ĐỊNH HỌC THUẬT */}
       <div className="p-4 sm:p-6 space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
@@ -284,6 +380,26 @@ export default function JournalVerificationCard({ item, isCompact = false }: Jou
               </p>
             </div>
           </div>
+        </section>
+
+        {/* THANH KIỂM CHỨNG NGOÀI (EXTERNAL VERIFICATION LINKS) */}
+        <section className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center gap-2 text-[11px]">
+          <span className="font-semibold text-slate-500 dark:text-slate-400">
+            Kiểm chứng ngoài:
+          </span>
+          {externalLinks.map((lnk) => (
+            <a
+              key={lnk.label}
+              href={lnk.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={lnk.title}
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-blue-50 dark:bg-slate-800 dark:hover:bg-blue-950/50 text-slate-700 hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-300 border border-slate-200 dark:border-slate-700 font-medium transition"
+            >
+              <span>{lnk.label}</span>
+              <ExternalLink size={10} />
+            </a>
+          ))}
         </section>
 
       </div>
