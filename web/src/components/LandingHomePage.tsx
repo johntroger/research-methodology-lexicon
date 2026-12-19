@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
+import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import {
   BookOpen,
   Search,
@@ -1062,7 +1063,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   </span>
                 </div>
               </div>
-              <div>
+              <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/founder"
                   className="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline font-medium"
@@ -1070,6 +1071,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   <span>{isEn ? "Admin & Founder: Tran Thanh Tung, MBA (/founder)" : "Admin & Nhà sáng lập: ThS. Trần Thanh Tùng (/founder)"}</span>
                   <ArrowRight size={12} />
                 </Link>
+              </div>
+              <div className="pt-0.5">
+                <BuyMeCoffeeButton languageMode={languageMode} size="sm" />
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">

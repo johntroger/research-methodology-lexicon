@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
+import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import {
   ArrowLeft,
   ArrowRight,
@@ -369,6 +370,7 @@ export default function FounderProfilePage() {
                     <span>{isEn ? "NTTU Digital Economics" : "Bộ môn Kinh tế số NTTU"}</span>
                     <ExternalLink size={12} />
                   </a>
+                  <BuyMeCoffeeButton languageMode={languageMode} size="sm" />
                 </div>
               </div>
             </section>
@@ -540,9 +542,12 @@ export default function FounderProfilePage() {
         {/* FOOTER */}
         <footer className="px-4 sm:px-8 xl:px-12 py-8 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
           <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <img src="/images/logo.png" alt="VNEconomics Logo" className="w-7 h-7 object-contain rounded bg-white p-0.5 border border-slate-200" />
-              <span>© {new Date().getFullYear()} Research Methodology Lexicon · VNEconomics</span>
+            <div className="flex flex-col items-center sm:items-start gap-2">
+              <div className="flex items-center gap-3">
+                <img src="/images/logo.png" alt="VNEconomics Logo" className="w-7 h-7 object-contain rounded bg-white p-0.5 border border-slate-200" />
+                <span>© {new Date().getFullYear()} Research Methodology Lexicon · VNEconomics</span>
+              </div>
+              <BuyMeCoffeeButton languageMode={languageMode} size="sm" />
             </div>
             <div className="flex flex-wrap items-center gap-5">
               <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition">Từ điển (/)</Link>

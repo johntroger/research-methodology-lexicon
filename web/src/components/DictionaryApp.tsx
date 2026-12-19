@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
+import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import {
   Search,
   BookOpen,
@@ -1166,6 +1167,13 @@ export default function DictionaryApp({
                 );
               })
             )}
+          </div>
+          <div className="p-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/80 shrink-0">
+            <BuyMeCoffeeButton
+              languageMode={languageMode}
+              size="sm"
+              className="w-full justify-center"
+            />
           </div>
         </aside>
 

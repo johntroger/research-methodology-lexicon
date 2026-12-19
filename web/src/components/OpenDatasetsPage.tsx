@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo, useRef, Suspense } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
+import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import { useSearchParams } from "next/navigation";
 import {
   Search,
@@ -1290,6 +1291,9 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           <Link href="/founder" className="hover:text-blue-600 transition">
             Admin / Founder (/founder)
           </Link>
+        </div>
+        <div className="pt-2 flex justify-center">
+          <BuyMeCoffeeButton languageMode={languageMode} size="sm" />
         </div>
       </footer>
     </div>

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
+import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import {
   Search,
   X,
@@ -1096,6 +1097,9 @@ function JournalSearchContent() {
           >
             <span>Zalo Bot ↗</span>
           </a>
+        </div>
+        <div className="pt-2 flex justify-center">
+          <BuyMeCoffeeButton languageMode={languageMode} size="sm" />
         </div>
       </footer>
 
