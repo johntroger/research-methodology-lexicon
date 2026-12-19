@@ -826,6 +826,12 @@ export default function DictionaryApp({
               <span className="hidden sm:inline">{t.feedback_button}</span>
             </button>
 
+            <BuyMeCoffeeButton
+              languageMode={languageMode}
+              size="sm"
+              labelClassName="hidden xl:inline"
+            />
+
             {/* Chế độ Sáng / Tối */}
             <button
               onClick={handleToggleTheme}

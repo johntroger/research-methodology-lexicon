@@ -540,6 +540,12 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
             </button>
           </div>
 
+          <BuyMeCoffeeButton
+            languageMode={languageMode}
+            size="sm"
+            labelClassName="hidden lg:inline"
+          />
+
           <button
             onClick={handleToggleTheme}
             className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"

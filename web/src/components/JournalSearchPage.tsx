@@ -477,6 +477,12 @@ function JournalSearchContent() {
             </button>
           </div>
 
+          <BuyMeCoffeeButton
+            languageMode={languageMode}
+            size="sm"
+            labelClassName="hidden lg:inline"
+          />
+
           {/* Nút Đổi Sáng / Tối */}
           <button
             onClick={handleToggleTheme}

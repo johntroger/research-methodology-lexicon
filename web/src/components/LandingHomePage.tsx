@@ -470,6 +470,12 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               </button>
             </div>
 
+            <BuyMeCoffeeButton
+              languageMode={languageMode}
+              size="sm"
+              labelClassName="hidden 2xl:inline"
+            />
+
             {/* Dark / Light Mode Toggle Button */}
             <button
               onClick={handleToggleTheme}
