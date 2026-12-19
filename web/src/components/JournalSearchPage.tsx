@@ -604,7 +604,7 @@ function JournalSearchContent() {
 
             <button
               onClick={() => setShowFiltersDrawer((v) => !v)}
-              className={`px-3 py-1.5 rounded-lg font-medium transition cursor-pointer border flex items-center gap-1.5 ${
+              className={`lg:hidden px-3 py-1.5 rounded-lg font-medium transition cursor-pointer border flex items-center gap-1.5 ${
                 showFiltersDrawer || activeAdvFilterCount > 0
                   ? "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700 font-semibold"
                   : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400"
@@ -681,130 +681,143 @@ function JournalSearchContent() {
             </button>
           </div>
 
-          {/* Expandable Multi-Filter Drawer */}
-          {showFiltersDrawer && (
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-3">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 text-xs">
-                <label className="space-y-1">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">Scopus Quartile</span>
-                  <select
-                    value={advFilters.quartile || "all"}
-                    onChange={(e) =>
-                      setAdvFilters((p) => ({
-                        ...p,
-                        quartile: e.target.value as JournalSearchFilters["quartile"]
-                      }))
-                    }
-                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
-                  >
-                    <option value="all">Tất cả phân vị</option>
-                    <option value="Q1">Q1</option>
-                    <option value="Q2">Q2</option>
-                    <option value="Q3">Q3</option>
-                    <option value="Q4">Q4</option>
-                  </select>
-                </label>
+        </div>
 
-                <label className="space-y-1">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">Xếp hạng ABDC</span>
-                  <select
-                    value={advFilters.abdc || "all"}
-                    onChange={(e) =>
-                      setAdvFilters((p) => ({
-                        ...p,
-                        abdc: e.target.value as JournalSearchFilters["abdc"]
-                      }))
-                    }
-                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
-                  >
-                    <option value="all">Tất cả</option>
-                    <option value="any">Có trong ABDC</option>
-                    <option value="A*">A*</option>
-                    <option value="A">A</option>
-                    <option value="B">B</option>
-                    <option value="C">C</option>
-                  </select>
-                </label>
-
-                <label className="space-y-1">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">Hội đồng HĐGSNN</span>
-                  <select
-                    value={advFilters.council || "all"}
-                    onChange={(e) =>
-                      setAdvFilters((p) => ({ ...p, council: e.target.value }))
-                    }
-                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
-                  >
-                    <option value="all">Tất cả 27 hội đồng</option>
-                    {HDGS_COUNCILS.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label className="space-y-1">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">Điểm HĐGSNN tối thiểu</span>
-                  <select
-                    value={advFilters.minHdgsPoints || 0}
-                    onChange={(e) =>
-                      setAdvFilters((p) => ({
-                        ...p,
-                        minHdgsPoints: parseFloat(e.target.value) || 0
-                      }))
-                    }
-                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
-                  >
-                    <option value={0}>Không giới hạn</option>
-                    <option value={0.5}>≥ 0,50 điểm</option>
-                    <option value={0.75}>≥ 0,75 điểm</option>
-                    <option value={1}>≥ 1,00 điểm</option>
-                  </select>
-                </label>
-
-                <label className="space-y-1">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">Trạng thái Liêm chính</span>
-                  <select
-                    value={advFilters.status || "all"}
-                    onChange={(e) =>
-                      setAdvFilters((p) => ({
-                        ...p,
-                        status: e.target.value as JournalSearchFilters["status"]
-                      }))
-                    }
-                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
-                  >
-                    <option value="all">Tất cả trạng thái</option>
-                    <option value="safe">An toàn (Đang hoạt động)</option>
-                    <option value="warning">Cảnh báo (Beall / Retraction)</option>
-                    <option value="danger">Bị loại / Giả mạo (Hijacked)</option>
-                  </select>
-                </label>
-
-                <label className="space-y-1">
-                  <span className="font-semibold text-slate-600 dark:text-slate-400">Sắp xếp theo</span>
-                  <select
-                    value={advFilters.sort || "relevance"}
-                    onChange={(e) =>
-                      setAdvFilters((p) => ({
-                        ...p,
-                        sort: e.target.value as JournalSearchFilters["sort"]
-                      }))
-                    }
-                    className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
-                  >
-                    <option value="relevance">Mặc định</option>
-                    <option value="sjr_desc">SJR cao → thấp</option>
-                    <option value="hdgs_desc">HĐGSNN cao → thấp</option>
-                    <option value="title_asc">Tên tạp chí A → Z</option>
-                  </select>
-                </label>
+        {/* 2b. SIDEBAR BỘ LỌC (bên trái) + KẾT QUẢ */}
+        <div className="flex flex-col lg:flex-row gap-6 items-start">
+          <aside
+            className={`${showFiltersDrawer ? "block" : "hidden"} lg:block w-full lg:w-72 xl:w-80 shrink-0 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto`}
+          >
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                  <SlidersHorizontal size={15} className="text-indigo-600" />
+                  <span>Bộ lọc</span>
+                  {activeAdvFilterCount > 0 && (
+                    <span className="px-1.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold">{activeAdvFilterCount}</span>
+                  )}
+                </h3>
+                <button
+                  onClick={() => setShowFiltersDrawer(false)}
+                  className="lg:hidden p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  aria-label="Đóng bộ lọc"
+                >
+                  <X size={16} />
+                </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500">
-                  <span>Gợi ý tra cứu:</span>
+              <label className="block space-y-1">
+                <span className="font-semibold text-slate-600 dark:text-slate-400 text-xs">Scopus Quartile</span>
+                <select
+                  value={advFilters.quartile || "all"}
+                  onChange={(e) => setAdvFilters((p) => ({ ...p, quartile: e.target.value as JournalSearchFilters["quartile"] }))}
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs"
+                >
+                  <option value="all">Tất cả phân vị</option>
+                  <option value="Q1">Q1</option>
+                  <option value="Q2">Q2</option>
+                  <option value="Q3">Q3</option>
+                  <option value="Q4">Q4</option>
+                </select>
+              </label>
+
+              <label className="block space-y-1">
+                <span className="font-semibold text-slate-600 dark:text-slate-400 text-xs">Xếp hạng ABDC</span>
+                <select
+                  value={advFilters.abdc || "all"}
+                  onChange={(e) => setAdvFilters((p) => ({ ...p, abdc: e.target.value as JournalSearchFilters["abdc"] }))}
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs"
+                >
+                  <option value="all">Tất cả</option>
+                  <option value="any">Có trong ABDC</option>
+                  <option value="A*">A*</option>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                </select>
+              </label>
+
+              <label className="block space-y-1">
+                <span className="font-semibold text-slate-600 dark:text-slate-400 text-xs">Hội đồng HĐGSNN</span>
+                <select
+                  value={advFilters.council || "all"}
+                  onChange={(e) => setAdvFilters((p) => ({ ...p, council: e.target.value }))}
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs"
+                >
+                  <option value="all">Tất cả 27 hội đồng</option>
+                  {HDGS_COUNCILS.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="block space-y-1">
+                <span className="font-semibold text-slate-600 dark:text-slate-400 text-xs">Điểm HĐGSNN tối thiểu</span>
+                <select
+                  value={advFilters.minHdgsPoints || 0}
+                  onChange={(e) => setAdvFilters((p) => ({ ...p, minHdgsPoints: parseFloat(e.target.value) || 0 }))}
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs"
+                >
+                  <option value={0}>Không giới hạn</option>
+                  <option value={0.5}>≥ 0,50 điểm</option>
+                  <option value={0.75}>≥ 0,75 điểm</option>
+                  <option value={1}>≥ 1,00 điểm</option>
+                </select>
+              </label>
+
+              <label className="block space-y-1">
+                <span className="font-semibold text-slate-600 dark:text-slate-400 text-xs">Trạng thái Liêm chính</span>
+                <select
+                  value={advFilters.status || "all"}
+                  onChange={(e) => setAdvFilters((p) => ({ ...p, status: e.target.value as JournalSearchFilters["status"] }))}
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs"
+                >
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="safe">An toàn (Đang hoạt động)</option>
+                  <option value="warning">Cảnh báo (Beall / Retraction)</option>
+                  <option value="danger">Bị loại / Giả mạo (Hijacked)</option>
+                </select>
+              </label>
+
+              <label className="block space-y-1">
+                <span className="font-semibold text-slate-600 dark:text-slate-400 text-xs">Sắp xếp theo</span>
+                <select
+                  value={advFilters.sort || "relevance"}
+                  onChange={(e) => setAdvFilters((p) => ({ ...p, sort: e.target.value as JournalSearchFilters["sort"] }))}
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs"
+                >
+                  <option value="relevance">Mặc định</option>
+                  <option value="sjr_desc">SJR cao → thấp</option>
+                  <option value="hdgs_desc">HĐGSNN cao → thấp</option>
+                  <option value="title_asc">Tên tạp chí A → Z</option>
+                </select>
+              </label>
+
+              <div className="flex items-center gap-2 pt-1">
+                <button
+                  onClick={handleClearAdvancedFilters}
+                  className="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-center gap-1 transition cursor-pointer"
+                >
+                  <RotateCcw size={13} />
+                  <span>Xóa lọc</span>
+                </button>
+                <button
+                  onClick={() => {
+                    handleApplyAdvancedFilters();
+                    setShowFiltersDrawer(false);
+                  }}
+                  className="flex-1 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-xs"
+                >
+                  <Search size={13} />
+                  <span>Áp dụng</span>
+                </button>
+              </div>
+
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+                <span className="text-[11px] text-slate-400 dark:text-slate-500">Gợi ý tra cứu:</span>
+                <div className="flex flex-wrap gap-1.5">
                   {["JABES", "JBR", "0148-2963", "VJCS", "Kinh tế và Phát triển"].map((kw) => (
                     <button
                       key={kw}
@@ -813,210 +826,195 @@ function JournalSearchContent() {
                         setActiveFilter("all");
                         handleSearch(kw);
                       }}
-                      className="px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 font-mono text-[11px] transition cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 font-mono text-[11px] transition cursor-pointer"
                     >
                       {kw}
                     </button>
                   ))}
                 </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={handleClearAdvancedFilters}
-                    className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1 transition cursor-pointer"
-                  >
-                    <RotateCcw size={13} />
-                    <span>Xóa bộ lọc</span>
-                  </button>
-                  <button
-                    onClick={() => handleApplyAdvancedFilters()}
-                    className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer shadow-xs"
-                  >
-                    <Search size={13} />
-                    <span>Áp dụng lọc</span>
-                  </button>
-                </div>
               </div>
             </div>
-          )}
-        </div>
+          </aside>
 
-        {/* 3. VÙNG KẾT QUẢ TRA CỨU / DANH SÁCH ĐÃ LƯU */}
-        {activeFilter === "saved" ? (
-          <section className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-              <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                Danh sách tạp chí đã lưu trên trình duyệt: <strong className="text-slate-900 dark:text-white">{savedEntries.length}</strong>
-              </div>
-              <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <button
-                  onClick={() => setSavedStatusFilter("all")}
-                  className={`px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${
-                    savedStatusFilter === "all"
-                      ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900"
-                      : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
-                  }`}
-                >
-                  Tất cả ({savedEntries.length})
-                </button>
-                {(Object.keys(SUBMISSION_STATUS_META) as SubmissionStatus[]).map((st) => {
-                  const count = savedEntries.filter((e) => e.submissionStatus === st).length;
-                  if (count === 0) return null;
-                  return (
+          <div className="flex-1 min-w-0 space-y-6">
+            {/* 3. VÙNG KẾT QUẢ TRA CỨU / DANH SÁCH ĐÃ LƯU */}
+            {activeFilter === "saved" ? (
+              <section className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+                  <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    Danh sách tạp chí đã lưu trên trình duyệt: <strong className="text-slate-900 dark:text-white">{savedEntries.length}</strong>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
                     <button
-                      key={st}
-                      onClick={() => setSavedStatusFilter(st)}
+                      onClick={() => setSavedStatusFilter("all")}
                       className={`px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${
-                        savedStatusFilter === st
-                          ? "bg-blue-600 text-white border-blue-600"
+                        savedStatusFilter === "all"
+                          ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900"
                           : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                       }`}
                     >
-                      {SUBMISSION_STATUS_META[st].labelVi} ({count})
+                      Tất cả ({savedEntries.length})
                     </button>
-                  );
-                })}
-              </div>
-            </div>
+                    {(Object.keys(SUBMISSION_STATUS_META) as SubmissionStatus[]).map((st) => {
+                      const count = savedEntries.filter((e) => e.submissionStatus === st).length;
+                      if (count === 0) return null;
+                      return (
+                        <button
+                          key={st}
+                          onClick={() => setSavedStatusFilter(st)}
+                          className={`px-2.5 py-1 rounded-lg border font-semibold cursor-pointer ${
+                            savedStatusFilter === st
+                              ? "bg-blue-600 text-white border-blue-600"
+                              : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+                          }`}
+                        >
+                          {SUBMISSION_STATUS_META[st].labelVi} ({count})
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
-            {savedEntries.length === 0 ? (
-              <div className="text-center py-16 px-4 bg-white dark:bg-[#0c1222] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
-                <Bookmark className="w-10 h-10 text-slate-400 mx-auto mb-2" />
-                <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">
-                  Chưa có tạp chí nào được lưu
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                  Bấm nút <strong>Lưu</strong> hoặc <strong>Ghi chú</strong> trên bất kỳ thẻ tạp chí nào để theo dõi tiến độ nộp bài (lưu cục bộ, không cần đăng nhập).
-                </p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
-                {savedEntries
-                  .filter((e) => savedStatusFilter === "all" || e.submissionStatus === savedStatusFilter)
-                  .map((entry) => {
-                    const key = entry.key;
-                    const isCompared = compareItems.some((c) => getJournalKey(c) === key);
-                    return (
-                      <div key={key} className="space-y-2">
-                        {(entry.notes || entry.submittedDate || entry.decisionDate) && (
-                          <div className="px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-xs text-amber-950 dark:text-amber-200 flex items-start justify-between gap-2">
-                            <div className="space-y-0.5">
-                              {entry.submittedDate && (
-                                <span className="inline-block mr-3 font-mono">
-                                  Ngày nộp: <strong>{entry.submittedDate}</strong>
-                                </span>
-                              )}
-                              {entry.decisionDate && (
-                                <span className="inline-block font-mono">
-                                  Kết quả: <strong>{entry.decisionDate}</strong>
-                                </span>
-                              )}
-                              {entry.notes && <p className="text-slate-700 dark:text-slate-200">{entry.notes}</p>}
-                            </div>
-                            <button
-                              onClick={() => setTrackerTarget(entry.item)}
-                              className="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 font-semibold shrink-0 flex items-center gap-1 cursor-pointer"
-                            >
-                              <NotebookPen size={11} />
-                              Sửa
-                            </button>
+                {savedEntries.length === 0 ? (
+                  <div className="text-center py-16 px-4 bg-white dark:bg-[#0c1222] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+                    <Bookmark className="w-10 h-10 text-slate-400 mx-auto mb-2" />
+                    <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">
+                      Chưa có tạp chí nào được lưu
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                      Bấm nút <strong>Lưu</strong> hoặc <strong>Ghi chú</strong> trên bất kỳ thẻ tạp chí nào để theo dõi tiến độ nộp bài (lưu cục bộ, không cần đăng nhập).
+                    </p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
+                    {savedEntries
+                      .filter((e) => savedStatusFilter === "all" || e.submissionStatus === savedStatusFilter)
+                      .map((entry) => {
+                        const key = entry.key;
+                        const isCompared = compareItems.some((c) => getJournalKey(c) === key);
+                        return (
+                          <div key={key} className="space-y-2">
+                            {(entry.notes || entry.submittedDate || entry.decisionDate) && (
+                              <div className="px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-xs text-amber-950 dark:text-amber-200 flex items-start justify-between gap-2">
+                                <div className="space-y-0.5">
+                                  {entry.submittedDate && (
+                                    <span className="inline-block mr-3 font-mono">
+                                      Ngày nộp: <strong>{entry.submittedDate}</strong>
+                                    </span>
+                                  )}
+                                  {entry.decisionDate && (
+                                    <span className="inline-block font-mono">
+                                      Kết quả: <strong>{entry.decisionDate}</strong>
+                                    </span>
+                                  )}
+                                  {entry.notes && <p className="text-slate-700 dark:text-slate-200">{entry.notes}</p>}
+                                </div>
+                                <button
+                                  onClick={() => setTrackerTarget(entry.item)}
+                                  className="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 font-semibold shrink-0 flex items-center gap-1 cursor-pointer"
+                                >
+                                  <NotebookPen size={11} />
+                                  Sửa
+                                </button>
+                              </div>
+                            )}
+                            <JournalVerificationCard
+                              item={entry.item}
+                              isCompared={isCompared}
+                              compareFull={compareItems.length >= 4}
+                              onToggleCompare={handleToggleCompare}
+                              isSaved={true}
+                              savedStatus={entry.submissionStatus}
+                              onToggleSave={handleToggleSave}
+                              onOpenTracker={setTrackerTarget}
+                              onOpenInsights={setInsightsTarget}
+                              criteria={criteria}
+                            />
                           </div>
-                        )}
+                        );
+                      })}
+                  </div>
+                )}
+              </section>
+            ) : (
+              <section className="space-y-4">
+                {searchResponse && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-1">
+                    <span>
+                      Hiển thị <strong className="text-slate-900 dark:text-white font-bold">{searchResponse.totalFound}</strong>
+                      {searchResponse.totalMatched && searchResponse.totalMatched > searchResponse.totalFound
+                        ? ` / ${searchResponse.totalMatched}`
+                        : ""}{" "}
+                      kết quả tạp chí
+                    </span>
+                    <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      {activeFilter === "discontinued_biz"
+                        ? "Danh mục Scopus Discontinued (T9/2026)"
+                        : "Dữ liệu CSDL: Cập nhật T9/2026"}
+                    </span>
+                  </div>
+                )}
+
+                {/* Lưới kết quả Responsive Grid 2 cột trên màn hình rộng */}
+                {searchResponse?.results && searchResponse.results.length > 0 ? (
+                  <div className={searchResponse.results.length > 1 ? "grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6" : "space-y-4"}>
+                    {searchResponse.results.map((item) => {
+                      const key = getJournalKey(item);
+                      const savedEntry = savedEntries.find((e) => e.key === key);
+                      const isCompared = compareItems.some((c) => getJournalKey(c) === key);
+                      return (
                         <JournalVerificationCard
-                          item={entry.item}
+                          key={item.id}
+                          item={item}
                           isCompared={isCompared}
                           compareFull={compareItems.length >= 4}
                           onToggleCompare={handleToggleCompare}
-                          isSaved={true}
-                          savedStatus={entry.submissionStatus}
+                          isSaved={Boolean(savedEntry)}
+                          savedStatus={savedEntry?.submissionStatus}
                           onToggleSave={handleToggleSave}
                           onOpenTracker={setTrackerTarget}
                           onOpenInsights={setInsightsTarget}
                           criteria={criteria}
                         />
-                      </div>
-                    );
-                  })}
-              </div>
-            )}
-          </section>
-        ) : (
-          <section className="space-y-4">
-            {searchResponse && (
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-1">
-                <span>
-                  Hiển thị <strong className="text-slate-900 dark:text-white font-bold">{searchResponse.totalFound}</strong>
-                  {searchResponse.totalMatched && searchResponse.totalMatched > searchResponse.totalFound
-                    ? ` / ${searchResponse.totalMatched}`
-                    : ""}{" "}
-                  kết quả tạp chí
-                </span>
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {activeFilter === "discontinued_biz"
-                    ? "Danh mục Scopus Discontinued (T9/2026)"
-                    : "Dữ liệu CSDL: Cập nhật T9/2026"}
-                </span>
-              </div>
-            )}
-
-            {/* Lưới kết quả Responsive Grid 2 cột trên màn hình rộng */}
-            {searchResponse?.results && searchResponse.results.length > 0 ? (
-              <div className={searchResponse.results.length > 1 ? "grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6" : "space-y-4"}>
-                {searchResponse.results.map((item) => {
-                  const key = getJournalKey(item);
-                  const savedEntry = savedEntries.find((e) => e.key === key);
-                  const isCompared = compareItems.some((c) => getJournalKey(c) === key);
-                  return (
-                    <JournalVerificationCard
-                      key={item.id}
-                      item={item}
-                      isCompared={isCompared}
-                      compareFull={compareItems.length >= 4}
-                      onToggleCompare={handleToggleCompare}
-                      isSaved={Boolean(savedEntry)}
-                      savedStatus={savedEntry?.submissionStatus}
-                      onToggleSave={handleToggleSave}
-                      onOpenTracker={setTrackerTarget}
-                      onOpenInsights={setInsightsTarget}
-                      criteria={criteria}
-                    />
-                  );
-                })}
-              </div>
-            ) : searchResponse && searchResponse.totalFound === 0 ? (
-              <div className="text-center py-16 px-4 bg-white dark:bg-[#0c1222] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
-                <Info className="w-10 h-10 text-slate-400 mx-auto mb-2" />
-                <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">
-                  Không tìm thấy tạp chí nào khớp với từ khóa hoặc bộ lọc
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                  Hãy thử kiểm tra lại mã số ISSN (vd: 0148-2963), tên viết tắt tiếng Anh (JABES, JBR) hoặc nới lỏng bộ lọc nâng cao.
-                </p>
-
-                {searchResponse.didYouMean && searchResponse.didYouMean.length > 0 && (
-                  <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto">
-                    <span className="text-xs text-slate-500 mr-2">Gợi ý gần đúng:</span>
-                    <div className="inline-flex flex-wrap gap-2 mt-2">
-                      {searchResponse.didYouMean.map((title, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => {
-                            setSearchTerm(title);
-                            setActiveFilter("all");
-                            handleSearch(title);
-                          }}
-                          className="px-3 py-1 rounded-lg text-xs bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 font-medium transition cursor-pointer"
-                        >
-                          {title}
-                        </button>
-                      ))}
-                    </div>
+                      );
+                    })}
                   </div>
-                )}
-              </div>
-            ) : null}
-          </section>
-        )}
+                ) : searchResponse && searchResponse.totalFound === 0 ? (
+                  <div className="text-center py-16 px-4 bg-white dark:bg-[#0c1222] rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+                    <Info className="w-10 h-10 text-slate-400 mx-auto mb-2" />
+                    <h3 className="font-bold text-base text-slate-800 dark:text-slate-200">
+                      Không tìm thấy tạp chí nào khớp với từ khóa hoặc bộ lọc
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                      Hãy thử kiểm tra lại mã số ISSN (vd: 0148-2963), tên viết tắt tiếng Anh (JABES, JBR) hoặc nới lỏng bộ lọc nâng cao.
+                    </p>
+
+                    {searchResponse.didYouMean && searchResponse.didYouMean.length > 0 && (
+                      <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 max-w-lg mx-auto">
+                        <span className="text-xs text-slate-500 mr-2">Gợi ý gần đúng:</span>
+                        <div className="inline-flex flex-wrap gap-2 mt-2">
+                          {searchResponse.didYouMean.map((title, idx) => (
+                            <button
+                              key={idx}
+                              onClick={() => {
+                                setSearchTerm(title);
+                                setActiveFilter("all");
+                                handleSearch(title);
+                              }}
+                              className="px-3 py-1 rounded-lg text-xs bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900 font-medium transition cursor-pointer"
+                            >
+                              {title}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : null}
+              </section>
+            )}
+          </div>
+        </div>
 
         {/* 4. FOOTER CARD KẾT NỐI ZALO BOT KÈM MÃ QR CODE */}
         <section className="pt-4">
