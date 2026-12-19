@@ -70,6 +70,8 @@ export default function JournalVerificationCard({
 
   const isDanger = item.status === "discontinued" || item.status === "wos_delisted" || item.status === "hijacked";
   const isWarning = item.status === "predatory" || (item.retraction && item.retraction.count >= 5);
+  const oa = item.openalexOnly;
+  const isUnverified = Boolean(oa);
 
   return (
     <article
@@ -88,12 +90,14 @@ export default function JournalVerificationCard({
             ? "bg-red-600 text-white border-red-700"
             : isWarning
             ? "bg-amber-600 text-white border-amber-700"
+            : isUnverified
+            ? "bg-slate-600 dark:bg-slate-700 text-white border-slate-700"
             : "bg-emerald-600 dark:bg-emerald-700 text-white border-emerald-700"
         }`}
       >
         <div className="flex items-center gap-2 font-bold text-xs sm:text-sm tracking-tight">
-          {isDanger ? <AlertTriangle size={16} /> : isWarning ? <ShieldAlert size={16} /> : <CheckCircle2 size={16} />}
-          <span>{rep?.verdictTitle || item.statusBadge.label}</span>
+          {isDanger ? <AlertTriangle size={16} /> : isWarning || isUnverified ? <ShieldAlert size={16} /> : <CheckCircle2 size={16} />}
+          <span>{isUnverified ? "CHƯA KIỂM ĐỊNH: chỉ có dữ liệu mở OpenAlex" : rep?.verdictTitle || item.statusBadge.label}</span>
         </div>
 
         {/* Nút Sao chép toàn văn Báo cáo Thẩm định */}
@@ -333,7 +337,34 @@ export default function JournalVerificationCard({
           </section>
         )}
 
+        {/* DỮ LIỆU MỞ OPENALEX (tạp chí không có trong CSDL kiểm định cục bộ) */}
+        {oa && (
+          <section className="space-y-1.5 pt-1">
+            <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-teal-700 dark:text-teal-400">
+              <BarChart3 size={14} />
+              <span>Dữ liệu mở (OpenAlex)</span>
+            </div>
+            <div className="pl-4 border-l-2 border-teal-400 dark:border-teal-600 space-y-1 text-xs">
+              <p>• Truy cập mở: <strong>{oa.isOa ? (oa.apcUsd === 0 ? "Diamond OA (miễn phí APC)" : "Open Access") : "Không (hoặc Hybrid)"}</strong>{oa.isInDoaj ? " • Có trong DOAJ" : ""}</p>
+              <p>• Phí APC niêm yết: <strong>{oa.apcUsd === null ? "Chưa công bố" : oa.apcUsd === 0 ? "$0" : `$${oa.apcUsd.toLocaleString()}`}</strong></p>
+              <p>• Trích dẫn TB 2 năm: <strong>{oa.twoYearMeanCitedness ?? "—"}</strong> • h-index: <strong>{oa.hIndex ?? "—"}</strong> • Số công bố: <strong>{oa.worksCount?.toLocaleString() ?? "—"}</strong></p>
+              {oa.homepageUrl && (
+                <p>
+                  • Trang chủ:{" "}
+                  <a href={oa.homepageUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline break-all">
+                    {oa.homepageUrl}
+                  </a>
+                </p>
+              )}
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Tạp chí này <strong>không có</strong> trong CSDL kiểm định của hệ thống (Scopus, ABDC, HĐGSNN, danh sách loại/giả mạo/săn mồi). Chưa có phân vị Q1–Q4 hay điểm HĐGSNN và chưa được kiểm tra rủi ro liêm chính. Hãy đối chiếu qua các liên kết kiểm chứng bên dưới trước khi nộp bài.
+            </div>
+          </section>
+        )}
+
         {/* PHẦN 4: KIỂM ĐỊNH LIÊM CHÍNH & RỦI RO */}
+        {!oa && (
         <section className="space-y-1.5 pt-1">
           <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
             <ShieldCheck size={14} />
@@ -353,8 +384,10 @@ export default function JournalVerificationCard({
             </p>
           </div>
         </section>
+        )}
 
         {/* PHẦN 5: KHUYẾN NGHỊ NỘP BÀI (VERDICT) */}
+        {!oa && (
         <section className="pt-2">
           <div
             className={`p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 ${
@@ -384,6 +417,7 @@ export default function JournalVerificationCard({
             </div>
           </div>
         </section>
+        )}
 
         {/* THANH KIỂM CHỨNG NGOÀI & PHÂN TÍCH SÂU */}
         <section className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">

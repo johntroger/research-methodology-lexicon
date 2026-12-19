@@ -98,6 +98,18 @@ export interface JournalItemResult {
   aci?: boolean;
   nafosted?: boolean;
   report?: JournalReportSection;
+  /** Chỉ có khi tạp chí không nằm trong CSDL kiểm định cục bộ mà được tìm thấy qua OpenAlex */
+  openalexOnly?: {
+    id: string;
+    homepageUrl?: string;
+    isOa: boolean;
+    isInDoaj: boolean;
+    apcUsd: number | null;
+    twoYearMeanCitedness: number | null;
+    hIndex: number | null;
+    worksCount: number | null;
+    sourceType?: string;
+  };
 }
 
 export interface JournalSearchFilters {

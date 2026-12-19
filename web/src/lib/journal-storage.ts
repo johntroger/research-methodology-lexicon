@@ -216,6 +216,10 @@ export function evaluateJournalCriteria(
 
   const failures: string[] = [];
 
+  if (criteria.requireSafe && item.openalexOnly) {
+    failures.push("Chưa được kiểm định (không có trong CSDL liêm chính)");
+  }
+
   if (criteria.requireSafe) {
     if (
       item.status === "discontinued" ||

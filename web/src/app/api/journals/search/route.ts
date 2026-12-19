@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { searchJournals, JournalSearchFilters } from "@/lib/journal-search";
+import { hasLocalEvidence, searchOpenAlexJournals } from "@/lib/openalex-search";
 
 export async function GET(request: NextRequest) {
   try {
@@ -34,6 +35,18 @@ export async function GET(request: NextRequest) {
       : undefined;
 
     const data = searchJournals(query, mode, filters, issns);
+
+    // Dự phòng OpenAlex: khi CSDL kiểm định cục bộ không có dấu vết nào của tạp chí
+    const trimmedQuery = query.trim();
+    if (!mode && trimmedQuery.length >= 2) {
+      const first = data.results[0];
+      if (!first || !hasLocalEvidence(first)) {
+        const oaResults = await searchOpenAlexJournals(trimmedQuery);
+        data.results = oaResults;
+        data.totalFound = oaResults.length;
+      }
+    }
+
     return NextResponse.json(data);
   } catch (error: any) {
     console.error("Error in /api/journals/search:", error);
