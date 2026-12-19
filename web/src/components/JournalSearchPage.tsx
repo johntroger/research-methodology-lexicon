@@ -27,8 +27,8 @@ import {
   RotateCcw,
   NotebookPen
 } from "lucide-react";
+import { HDGS_COUNCILS } from "@/lib/journal-constants";
 import {
-  HDGS_COUNCILS,
   JournalItemResult,
   JournalSearchFilters,
   JournalSearchResponse
