@@ -2,13 +2,29 @@
 
 import React, { useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Printer, ExternalLink, CheckCircle2 } from "lucide-react";
+import {
+  Printer,
+  ExternalLink,
+  CheckCircle2,
+  FolderKanban,
+  Plus,
+  Download,
+  Trash2,
+} from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import PccLabView from "@/components/marketing-lab/PccLabView";
 import BooleanLabView from "@/components/marketing-lab/BooleanLabView";
 import DatabaseLabView from "@/components/marketing-lab/DatabaseLabView";
+import ActiveScreeningLabView from "@/components/marketing-lab/ActiveScreeningLabView";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import { LabTab, HandoffPayload } from "@/lib/marketing-lab-data";
+import {
+  SavedLabProject,
+  ScreeningDoc,
+  buildPrismaProtocolMarkdown,
+} from "@/lib/marketing-lab-algorithms";
+
+const STORAGE_PROJECTS_KEY = "rv_mkt_lab_projects_v1";
 
 const METHODOLOGY_LINKS = [
   {
@@ -37,6 +53,21 @@ const METHODOLOGY_LINKS = [
   },
 ];
 
+function createDefaultProject(index = 1): SavedLabProject {
+  return {
+    id: `proj-${Date.now()}-${index}`,
+    name: index === 1 ? "Dự án Marketing #1" : `Dự án Marketing #${index}`,
+    updatedAt: new Date().toISOString(),
+    pccTopicText: "",
+    booleanQuery: "",
+    lastLiveHits: null,
+    prismaIdentified: 0,
+    prismaDuplicates: 0,
+    screeningIncluded: 0,
+    screeningExcluded: 0,
+  };
+}
+
 function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -45,7 +76,14 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [activeLab, setActiveLab] = useState<LabTab>(initialLab);
   const [handoffPayload, setHandoffPayload] = useState<HandoffPayload | null>(null);
+  const [screeningDocs, setScreeningDocs] = useState<ScreeningDoc[] | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  // Persistent Project Workspace (up to 5 projects in localStorage)
+  const [projects, setProjects] = useState<SavedLabProject[]>([
+    createDefaultProject(1),
+  ]);
+  const [activeProjectId, setActiveProjectId] = useState<string>("");
 
   useEffect(() => {
     const dark = initDocumentTheme();
@@ -54,14 +92,67 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
     if (savedLang === "en" || savedLang === "vi") {
       setLanguageMode(savedLang);
     }
+
+    try {
+      const raw = localStorage.getItem(STORAGE_PROJECTS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setProjects(parsed);
+          setActiveProjectId(parsed[0].id);
+          return;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    const def = createDefaultProject(1);
+    setProjects([def]);
+    setActiveProjectId(def.id);
   }, []);
 
   useEffect(() => {
     const labParam = searchParams.get("lab");
-    if (labParam === "boolean" || labParam === "pcc" || labParam === "database") {
+    if (
+      labParam === "boolean" ||
+      labParam === "pcc" ||
+      labParam === "database" ||
+      labParam === "screening"
+    ) {
       setActiveLab(labParam);
     }
   }, [searchParams]);
+
+  const persistProjects = useCallback((next: SavedLabProject[]) => {
+    setProjects(next);
+    try {
+      localStorage.setItem(STORAGE_PROJECTS_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const activeProject =
+    projects.find((p) => p.id === activeProjectId) || projects[0];
+
+  const updateActiveProject = useCallback(
+    (patch: Partial<SavedLabProject>) => {
+      setProjects((prev) => {
+        const next = prev.map((p) =>
+          p.id === (activeProjectId || prev[0]?.id)
+            ? { ...p, ...patch, updatedAt: new Date().toISOString() }
+            : p
+        );
+        try {
+          localStorage.setItem(STORAGE_PROJECTS_KEY, JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        return next;
+      });
+    },
+    [activeProjectId]
+  );
 
   const handleToggleLanguage = (mode: "vi" | "en") => {
     setLanguageMode(mode);
@@ -99,9 +190,62 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
     [router]
   );
 
-  const handleClearHandoff = useCallback(() => {
-    setHandoffPayload(null);
-  }, []);
+  const handleSendToScreening = useCallback(
+    (docs: ScreeningDoc[]) => {
+      setScreeningDocs(docs);
+      setActiveLab("screening");
+      router.replace("/marketing-lab?lab=screening", { scroll: false });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(
+        languageMode === "en"
+          ? `Loaded ${docs.length} papers into Active Screening (TF-IDF)`
+          : `Đã nạp ${docs.length} bài vào Xưởng Sàng lọc TF-IDF`
+      );
+    },
+    [router, languageMode, showToast]
+  );
+
+  const handleCreateProject = () => {
+    if (projects.length >= 5) {
+      showToast(
+        languageMode === "en"
+          ? "Maximum 5 saved projects reached"
+          : "Tối đa 5 dự án lưu cục bộ"
+      );
+      return;
+    }
+    const created = createDefaultProject(projects.length + 1);
+    const next = [...projects, created];
+    persistProjects(next);
+    setActiveProjectId(created.id);
+    showToast(
+      languageMode === "en" ? "Created new project slot" : "Đã tạo dự án mới"
+    );
+  };
+
+  const handleDeleteProject = () => {
+    if (projects.length <= 1) return;
+    const next = projects.filter((p) => p.id !== activeProject.id);
+    persistProjects(next);
+    setActiveProjectId(next[0].id);
+    showToast(languageMode === "en" ? "Deleted project" : "Đã xóa dự án");
+  };
+
+  const handleExportProtocolPack = () => {
+    const md = buildPrismaProtocolMarkdown(activeProject, languageMode);
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `PRISMA-S-Protocol-${activeProject.id}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(
+      languageMode === "en"
+        ? "Exported PRISMA-S Protocol Pack (.md)"
+        : "Đã xuất Hồ sơ PRISMA-S trọn gói (.md)"
+    );
+  };
 
   const isEn = languageMode === "en";
 
@@ -116,9 +260,9 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
           onToggleTheme={handleToggleTheme}
         />
 
-        {/* Dual-Lab Sub-Header */}
-        <div className="no-print border-b border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/80 backdrop-blur-sm sticky top-16 z-40">
-          <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        {/* 4-Step Pipeline Sub-Header */}
+        <div className="no-print border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/90 backdrop-blur-sm sticky top-16 z-40">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div
                 className={`w-9 h-9 rounded-xl font-mono font-bold text-base flex items-center justify-center text-white shadow-sm shrink-0 ${
@@ -126,76 +270,74 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
                     ? "bg-gradient-to-br from-blue-600 to-purple-600"
                     : activeLab === "boolean"
                       ? "bg-gradient-to-br from-teal-600 to-blue-600"
-                      : "bg-gradient-to-br from-[#087f79] to-[#173b50]"
+                      : activeLab === "database"
+                        ? "bg-gradient-to-br from-[#087f79] to-[#173b50]"
+                        : "bg-gradient-to-br from-cyan-600 to-indigo-600"
                 }`}
               >
-                {activeLab === "pcc" ? "p•" : activeLab === "boolean" ? "&" : "db"}
+                {activeLab === "pcc"
+                  ? "01"
+                  : activeLab === "boolean"
+                    ? "02"
+                    : activeLab === "database"
+                      ? "03"
+                      : "04"}
               </div>
               <div className="min-w-0">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-purple-600 dark:text-purple-400 font-bold leading-none mb-0.5">
-                  {isEn ? "Marketing Research Practice Space" : "Không gian Thực hành Nghiên cứu Marketing"}
+                  {isEn
+                    ? "Algorithm-Powered Marketing Research Workbench"
+                    : "Xưởng Nghiên cứu Marketing Tương tác Cao"}
                 </div>
                 <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
                   {activeLab === "pcc"
                     ? isEn
-                      ? "PCC Lab · Research Question & Keyword Builder"
-                      : "PCC Lab · Thực hành câu hỏi nghiên cứu Marketing"
+                      ? "01. PCC Lab · Auto-Extractor & Keyword Builder"
+                      : "01. PCC Lab · Tách PCC tự động & Câu hỏi nghiên cứu"
                     : activeLab === "boolean"
                       ? isEn
-                        ? "Boolean Lab · Operators, Precision & Search Log"
-                        : "Boolean Lab · Hiểu toán tử, tìm đúng phạm vi"
-                      : isEn
-                        ? "Database Lab · Bibliometric Sources & Metadata"
-                        : "Database Lab · Hiểu nguồn dữ liệu & xuất metadata"}
+                        ? "02. Boolean Lab · AST Linter & Live OpenAlex Search"
+                        : "02. Boolean Lab · Kiểm lỗi AST & Chạy thử 250M+ bài thật"
+                      : activeLab === "database"
+                        ? isEn
+                          ? "03. Database Lab · Deduplication, Thesaurus & PRISMA"
+                          : "03. Database Lab · Khử trùng Scopus/WoS & PRISMA 2020"
+                        : isEn
+                          ? "04. Screening Lab · Active Learning (TF-IDF + Cosine)"
+                          : "04. Screening Lab · Sàng lọc Học máy (TF-IDF + Cosine)"}
                 </h1>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 overflow-x-auto max-w-full">
               <div
                 role="tablist"
                 aria-label={isEn ? "Switch practice lab" : "Chuyển đổi phòng thực hành"}
                 className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold"
               >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeLab === "pcc"}
-                  onClick={() => switchLab("pcc")}
-                  className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${
-                    activeLab === "pcc"
-                      ? "bg-white dark:bg-purple-600 text-purple-700 dark:text-white shadow-xs"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                  }`}
-                >
-                  PCC Lab
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeLab === "boolean"}
-                  onClick={() => switchLab("boolean")}
-                  className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${
-                    activeLab === "boolean"
-                      ? "bg-white dark:bg-teal-600 text-teal-700 dark:text-white shadow-xs"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                  }`}
-                >
-                  Boolean Lab
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeLab === "database"}
-                  onClick={() => switchLab("database")}
-                  className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${
-                    activeLab === "database"
-                      ? "bg-white dark:bg-[#087f79] text-[#087f79] dark:text-white shadow-xs"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                  }`}
-                >
-                  Database Lab
-                </button>
+                {(
+                  [
+                    { id: "pcc", label: "01. PCC Lab", active: "bg-white dark:bg-purple-600 text-purple-700 dark:text-white shadow-xs" },
+                    { id: "boolean", label: "02. Boolean & Live", active: "bg-white dark:bg-teal-600 text-teal-700 dark:text-white shadow-xs" },
+                    { id: "database", label: "03. Data & PRISMA", active: "bg-white dark:bg-[#087f79] text-[#087f79] dark:text-white shadow-xs" },
+                    { id: "screening", label: "04. Screening AI", active: "bg-white dark:bg-cyan-600 text-cyan-700 dark:text-white shadow-xs" },
+                  ] as const
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeLab === t.id}
+                    onClick={() => switchLab(t.id)}
+                    className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
+                      activeLab === t.id
+                        ? t.active
+                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
               </div>
 
               <button
@@ -208,26 +350,129 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
               </button>
             </div>
           </div>
+
+          {/* Persistent Project Workspace Bar */}
+          <div className="border-t border-slate-100 dark:border-slate-800/70 bg-slate-50/80 dark:bg-slate-900/60">
+            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300">
+                  <FolderKanban size={13} className="text-purple-600" />
+                  <span>{isEn ? "Saved Project:" : "Dự án tự lưu:"}</span>
+                </span>
+                <select
+                  value={activeProject.id}
+                  onChange={(e) => setActiveProjectId(e.target.value)}
+                  className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold"
+                >
+                  {projects.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={handleCreateProject}
+                  className="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-purple-400 inline-flex items-center gap-1 font-semibold cursor-pointer"
+                >
+                  <Plus size={12} />
+                  <span>{isEn ? "New" : "Mới"}</span>
+                </button>
+                {projects.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={handleDeleteProject}
+                    title={isEn ? "Delete project" : "Xóa dự án"}
+                    className="p-1 text-slate-400 hover:text-rose-500 cursor-pointer"
+                  >
+                    <Trash2 size={13} />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                <span>
+                  OpenAlex:{" "}
+                  <strong className="text-slate-800 dark:text-slate-200">
+                    {activeProject.lastLiveHits !== null
+                      ? activeProject.lastLiveHits.toLocaleString()
+                      : "—"}
+                  </strong>
+                </span>
+                <span>
+                  PRISMA:{" "}
+                  <strong className="text-slate-800 dark:text-slate-200">
+                    {activeProject.prismaIdentified} / −{activeProject.prismaDuplicates} dup
+                  </strong>
+                </span>
+                <span>
+                  Screening:{" "}
+                  <strong className="text-emerald-700 dark:text-emerald-400">
+                    {activeProject.screeningIncluded} ✓
+                  </strong>{" "}
+                  /{" "}
+                  <strong className="text-rose-600 dark:text-rose-400">
+                    {activeProject.screeningExcluded} ✗
+                  </strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={handleExportProtocolPack}
+                  className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-purple-600 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Download size={11} />
+                  <span>{isEn ? "PRISMA-S Pack (.md)" : "Xuất PRISMA-S (.md)"}</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Main Workspace */}
-        <main className="flex-1 max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {activeLab === "pcc" ? (
             <PccLabView
               languageMode={languageMode}
               onToast={showToast}
               onHandoffToBoolean={handleHandoffToBoolean}
+              savedTopicText={activeProject.pccTopicText}
+              onSaveTopicText={(txt) => updateActiveProject({ pccTopicText: txt })}
             />
           ) : activeLab === "boolean" ? (
             <BooleanLabView
               languageMode={languageMode}
               onToast={showToast}
               handoffPayload={handoffPayload}
-              onClearHandoff={handleClearHandoff}
+              onClearHandoff={() => setHandoffPayload(null)}
+              savedBooleanQuery={activeProject.booleanQuery}
+              onSaveBooleanQuery={(q) => updateActiveProject({ booleanQuery: q })}
+              onLiveHitsRecorded={(hits) =>
+                updateActiveProject({ lastLiveHits: hits })
+              }
+              onSendToScreening={handleSendToScreening}
             />
-          ) : (
+          ) : activeLab === "database" ? (
             <DatabaseLabView
               languageMode={languageMode}
+              onToast={showToast}
+              onPrismaUpdated={({ identified, duplicates }) =>
+                updateActiveProject({
+                  prismaIdentified: identified,
+                  prismaDuplicates: duplicates,
+                })
+              }
+              onSendToScreening={handleSendToScreening}
+            />
+          ) : (
+            <ActiveScreeningLabView
+              languageMode={languageMode}
+              incomingDocs={screeningDocs}
+              onStatsUpdated={({ included, excluded }) =>
+                updateActiveProject({
+                  screeningIncluded: included,
+                  screeningExcluded: excluded,
+                })
+              }
               onToast={showToast}
             />
           )}
@@ -235,7 +480,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
 
         {/* Methodology Footer */}
         <footer className="no-print border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 mt-12">
-          <div className="max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {isEn
@@ -244,16 +489,26 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
               </div>
               <button
                 type="button"
-                onClick={() => switchLab(activeLab === "pcc" ? "boolean" : "pcc")}
+                onClick={() =>
+                  switchLab(
+                    activeLab === "pcc"
+                      ? "boolean"
+                      : activeLab === "boolean"
+                        ? "database"
+                        : activeLab === "database"
+                          ? "screening"
+                          : "pcc"
+                  )
+                }
                 className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
               >
-                {activeLab === "pcc"
+                {activeLab === "screening"
                   ? isEn
-                    ? "Switch to Boolean Lab →"
-                    : "Chuyển sang Boolean Lab →"
+                    ? "← Back to 01. PCC Lab"
+                    : "← Quay về 01. PCC Lab"
                   : isEn
-                    ? "← Back to PCC Lab"
-                    : "← Quay về PCC Lab"}
+                    ? "Next pipeline step →"
+                    : "Sang bước tiếp theo →"}
               </button>
             </div>
             <div className="flex flex-wrap gap-2">

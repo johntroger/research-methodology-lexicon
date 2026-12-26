@@ -39,10 +39,14 @@ import {
   buildSearchLogTemplateCsv,
   buildQuizResultCsv,
 } from "@/lib/marketing-database-lab-data";
+import { ScreeningDoc } from "@/lib/marketing-lab-algorithms";
+import DataCleaningPrismaView from "@/components/marketing-lab/DataCleaningPrismaView";
 
 interface DatabaseLabViewProps {
   languageMode: "vi" | "en";
   onToast: (msg: string) => void;
+  onPrismaUpdated?: (stats: { identified: number; duplicates: number }) => void;
+  onSendToScreening?: (docs: ScreeningDoc[]) => void;
 }
 
 type StepNum = 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -115,7 +119,12 @@ function triggerDownload(content: string, filename: string, mime: string) {
   URL.revokeObjectURL(url);
 }
 
-export default function DatabaseLabView({ languageMode, onToast }: DatabaseLabViewProps) {
+export default function DatabaseLabView({
+  languageMode,
+  onToast,
+  onPrismaUpdated,
+  onSendToScreening,
+}: DatabaseLabViewProps) {
   const isEn = languageMode === "en";
 
   const [step, setStep] = useState<StepNum>(1);
@@ -250,6 +259,14 @@ export default function DatabaseLabView({ languageMode, onToast }: DatabaseLabVi
 
   return (
     <div className="space-y-6">
+      {/* Real Client-Side Deduplication, Metadata Audit & VOSviewer Thesaurus */}
+      <DataCleaningPrismaView
+        languageMode={languageMode}
+        onPrismaUpdated={onPrismaUpdated}
+        onSendToScreening={onSendToScreening}
+        onToast={onToast}
+      />
+
       {/* Hero Banner */}
       <div className="p-5 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-2 max-w-2xl">

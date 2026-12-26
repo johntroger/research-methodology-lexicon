@@ -34,11 +34,14 @@ import {
   formatGroupBoolean,
 } from "@/lib/marketing-lab-data";
 import { removeVietnameseTones } from "@/lib/vietnamese-normalizer";
+import PccAutoExtractorPanel from "@/components/marketing-lab/PccAutoExtractorPanel";
 
 interface PccLabViewProps {
   languageMode: "vi" | "en";
   onToast: (msg: string) => void;
   onHandoffToBoolean: (payload: HandoffPayload) => void;
+  savedTopicText?: string;
+  onSaveTopicText?: (text: string) => void;
 }
 
 interface ComboboxProps {
@@ -281,6 +284,8 @@ export default function PccLabView({
   languageMode,
   onToast,
   onHandoffToBoolean,
+  savedTopicText = "",
+  onSaveTopicText,
 }: PccLabViewProps) {
   const isEn = languageMode === "en";
 
@@ -683,6 +688,24 @@ export default function PccLabView({
 
   return (
     <div className="space-y-8">
+      {/* Algorithmic Bilingual PCC Auto-Extractor */}
+      <PccAutoExtractorPanel
+        languageMode={languageMode}
+        topicText={savedTopicText}
+        onChangeTopicText={(txt) => onSaveTopicText?.(txt)}
+        onApplyExtracted={({ population, concept, context }) => {
+          if (concept) applyEntryDefaults("concept", concept);
+          if (population) applyEntryDefaults("population", population);
+          if (context) applyEntryDefaults("context", context);
+          setStep(1);
+          onToast(
+            isEn
+              ? "Auto-filled extracted P–C–C into Builder!"
+              : "Đã tự động điền P–C–C vào PCC Builder!"
+          );
+        }}
+      />
+
       {/* Step Progress Bar */}
       <div className="no-print flex flex-wrap items-center justify-center gap-2 sm:gap-4 p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
         {[

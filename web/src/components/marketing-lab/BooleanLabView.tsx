@@ -38,12 +38,18 @@ import {
   generateSearchLogCsv,
   searchTermEntries,
 } from "@/lib/marketing-lab-data";
+import { ScreeningDoc } from "@/lib/marketing-lab-algorithms";
+import BooleanLiveWorkbench from "@/components/marketing-lab/BooleanLiveWorkbench";
 
 interface BooleanLabViewProps {
   languageMode: "vi" | "en";
   onToast: (msg: string) => void;
   handoffPayload: HandoffPayload | null;
   onClearHandoff: () => void;
+  savedBooleanQuery?: string;
+  onSaveBooleanQuery?: (q: string) => void;
+  onLiveHitsRecorded?: (hits: number) => void;
+  onSendToScreening?: (docs: ScreeningDoc[]) => void;
 }
 
 type BoolTab = 1 | 2 | 3 | 4 | 5;
@@ -94,6 +100,10 @@ export default function BooleanLabView({
   onToast,
   handoffPayload,
   onClearHandoff,
+  savedBooleanQuery = "",
+  onSaveBooleanQuery,
+  onLiveHitsRecorded,
+  onSendToScreening,
 }: BooleanLabViewProps) {
   const isEn = languageMode === "en";
 
@@ -514,6 +524,25 @@ export default function BooleanLabView({
 
   return (
     <div className="space-y-6">
+      {/* Algorithmic Boolean AST Linter + Live OpenAlex Sandbox */}
+      <BooleanLiveWorkbench
+        languageMode={languageMode}
+        queryText={savedBooleanQuery || liveQuery}
+        onChangeQueryText={(q) => onSaveBooleanQuery?.(q)}
+        targetDb={db}
+        onSyncFromBuilder={() => {
+          onSaveBooleanQuery?.(liveQuery);
+          onToast(
+            isEn
+              ? "Synced query from Boolean Builder!"
+              : "Đã đồng bộ chuỗi từ Boolean Builder!"
+          );
+        }}
+        onLiveHitsRecorded={onLiveHitsRecorded}
+        onSendToScreening={onSendToScreening}
+        onToast={onToast}
+      />
+
       {/* Compact Hero */}
       <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white border border-slate-800 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-2 max-w-2xl">
