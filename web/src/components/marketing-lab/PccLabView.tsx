@@ -1,0 +1,1494 @@
+"use client";
+
+import React, { useState, useMemo, useRef, useEffect } from "react";
+import {
+  Search,
+  ChevronDown,
+  ChevronUp,
+  ArrowRight,
+  ArrowLeft,
+  Check,
+  Copy,
+  Plus,
+  Download,
+  Printer,
+  AlertTriangle,
+  Sparkles,
+  BookOpen,
+  Info,
+  X,
+} from "lucide-react";
+import {
+  ResearchMode,
+  DatabaseSyntax,
+  TermEntry,
+  MarketingExample,
+  HandoffPayload,
+  MKT_CATEGORIES,
+  MKT_CONCEPTS,
+  MKT_POPULATIONS,
+  MKT_CONTEXTS,
+  MKT_EXAMPLES,
+  MKT_QUESTION_ANGLES,
+  searchTermEntries,
+  formatGroupBoolean,
+} from "@/lib/marketing-lab-data";
+import { removeVietnameseTones } from "@/lib/vietnamese-normalizer";
+
+interface PccLabViewProps {
+  languageMode: "vi" | "en";
+  onToast: (msg: string) => void;
+  onHandoffToBoolean: (payload: HandoffPayload) => void;
+}
+
+interface ComboboxProps {
+  label: string;
+  badge: string;
+  required?: boolean;
+  accent: "purple" | "blue" | "teal";
+  entries: TermEntry[];
+  value: string;
+  selectedEntry: TermEntry | null;
+  onChangeText: (text: string) => void;
+  onSelectEntry: (entry: TermEntry) => void;
+  onClear: () => void;
+  placeholder: string;
+  isEn: boolean;
+  guideTitle: string;
+}
+
+const ACCENT_STYLES = {
+  purple: {
+    card: "border-purple-200 dark:border-purple-800/70 bg-white dark:bg-slate-900",
+    header: "bg-purple-50/80 dark:bg-purple-950/40 border-purple-100 dark:border-purple-900/60",
+    badge: "bg-purple-600 text-white",
+    pill: "bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800 hover:bg-purple-100 dark:hover:bg-purple-900/70",
+    activeRing: "focus-within:ring-purple-500/30 focus-within:border-purple-500",
+    text: "text-purple-700 dark:text-purple-300",
+  },
+  blue: {
+    card: "border-blue-200 dark:border-blue-800/70 bg-white dark:bg-slate-900",
+    header: "bg-blue-50/80 dark:bg-blue-950/40 border-blue-100 dark:border-blue-900/60",
+    badge: "bg-blue-600 text-white",
+    pill: "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/70",
+    activeRing: "focus-within:ring-blue-500/30 focus-within:border-blue-500",
+    text: "text-blue-700 dark:text-blue-300",
+  },
+  teal: {
+    card: "border-teal-200 dark:border-teal-800/70 bg-white dark:bg-slate-900",
+    header: "bg-teal-50/80 dark:bg-teal-950/40 border-teal-100 dark:border-teal-900/60",
+    badge: "bg-teal-600 text-white",
+    pill: "bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800 hover:bg-teal-100 dark:hover:bg-teal-900/70",
+    activeRing: "focus-within:ring-teal-500/30 focus-within:border-teal-500",
+    text: "text-teal-700 dark:text-teal-300",
+  },
+};
+
+function TermCombobox({
+  label,
+  badge,
+  required,
+  accent,
+  entries,
+  value,
+  selectedEntry,
+  onChangeText,
+  onSelectEntry,
+  onClear,
+  placeholder,
+  isEn,
+  guideTitle,
+}: ComboboxProps) {
+  const [open, setOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const s = ACCENT_STYLES[accent];
+
+  const suggestions = useMemo(() => {
+    if (value.trim().length < 2) return [];
+    return searchTermEntries(entries, value).slice(0, 8);
+  }, [entries, value]);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
+  }, []);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!open || suggestions.length === 0) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % suggestions.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev - 1 + suggestions.length) % suggestions.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      onSelectEntry(suggestions[activeIndex]);
+      setOpen(false);
+    } else if (e.key === "Escape") {
+      setOpen(false);
+    }
+  };
+
+  return (
+    <div ref={wrapRef} className={`rounded-2xl border overflow-visible shadow-2xs ${s.card}`}>
+      <div className={`px-4 py-3 border-b rounded-t-2xl flex items-center justify-between gap-2 ${s.header}`}>
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className={`w-7 h-7 rounded-lg font-mono font-bold text-xs flex items-center justify-center shrink-0 ${s.badge}`}>
+            {badge}
+          </span>
+          <div className="min-w-0">
+            <h3 className="font-bold text-sm text-slate-900 dark:text-white truncate">
+              {label} {required && <span className="text-rose-500">*</span>}
+            </h3>
+          </div>
+        </div>
+        {!required && (
+          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0">
+            {isEn ? "Optional" : "Tùy chọn"}
+          </span>
+        )}
+      </div>
+
+      <div className="p-4 space-y-3">
+        <div className="relative">
+          <div className={`flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 focus-within:ring-2 transition ${s.activeRing}`}>
+            <Search size={15} className="text-slate-400 shrink-0" />
+            <input
+              type="text"
+              value={value}
+              onChange={(e) => {
+                onChangeText(e.target.value);
+                setOpen(true);
+                setActiveIndex(0);
+              }}
+              onFocus={() => {
+                if (value.trim().length >= 2) setOpen(true);
+              }}
+              onKeyDown={handleKeyDown}
+              placeholder={placeholder}
+              className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
+            />
+            {value && (
+              <button
+                type="button"
+                onClick={onClear}
+                aria-label={isEn ? "Clear input" : "Xóa nội dung"}
+                className="p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+
+          {open && suggestions.length > 0 && (
+            <ul
+              role="listbox"
+              className="absolute z-30 left-0 right-0 mt-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"
+            >
+              {suggestions.map((entry, idx) => (
+                <li key={entry.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSelectEntry(entry);
+                      setOpen(false);
+                    }}
+                    className={`w-full text-left px-3.5 py-2.5 text-sm transition flex items-center justify-between gap-2 cursor-pointer ${
+                      idx === activeIndex
+                        ? "bg-slate-100 dark:bg-slate-800"
+                        : "hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                    }`}
+                  >
+                    <div>
+                      <div className="font-semibold text-slate-900 dark:text-white">{isEn ? entry.en : entry.vi}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">{isEn ? entry.vi : entry.en}</div>
+                    </div>
+                    <span className="text-[11px] font-mono text-slate-400 shrink-0">
+                      {entry.terms.length} terms
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {/* Mapped English preview pills */}
+        {selectedEntry && (
+          <div className="space-y-1.5">
+            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              {isEn ? "Mapped English search terms:" : "Từ khóa tiếng Anh gợi ý:"}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {selectedEntry.terms.map((t) => (
+                <span
+                  key={t.term}
+                  className={`px-2 py-0.5 rounded-md border text-[11px] font-mono ${s.pill}`}
+                >
+                  {t.term}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Quick-fill Accordion */}
+        <div className="pt-1 border-t border-slate-100 dark:border-slate-800">
+          <button
+            type="button"
+            onClick={() => setGuideOpen((v) => !v)}
+            className={`w-full flex items-center justify-between text-xs font-semibold py-1 cursor-pointer ${s.text}`}
+          >
+            <span>{guideTitle} ({entries.length})</span>
+            {guideOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+          {guideOpen && (
+            <div className="mt-2 flex flex-wrap gap-1.5 max-h-44 overflow-y-auto pr-1">
+              {entries.map((entry) => (
+                <button
+                  key={entry.id}
+                  type="button"
+                  onClick={() => {
+                    onSelectEntry(entry);
+                    setOpen(false);
+                  }}
+                  className={`px-2.5 py-1 rounded-full border text-xs transition cursor-pointer ${
+                    selectedEntry?.id === entry.id
+                      ? `${s.badge} border-transparent font-semibold`
+                      : s.pill
+                  }`}
+                >
+                  {isEn ? entry.en : entry.vi}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function PccLabView({
+  languageMode,
+  onToast,
+  onHandoffToBoolean,
+}: PccLabViewProps) {
+  const isEn = languageMode === "en";
+
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [mode, setMode] = useState<ResearchMode>("bibliometric");
+  const [showPccTheory, setShowPccTheory] = useState(false);
+
+  // Example Library filters
+  const [exQuery, setExQuery] = useState("");
+  const [exCategory, setExCategory] = useState("all");
+  const [exVisibleCount, setExVisibleCount] = useState(6);
+
+  // PCC Selections
+  const [conceptText, setConceptText] = useState("");
+  const [populationText, setPopulationText] = useState("");
+  const [contextText, setContextText] = useState("");
+  const [conceptEntry, setConceptEntry] = useState<TermEntry | null>(null);
+  const [populationEntry, setPopulationEntry] = useState<TermEntry | null>(null);
+  const [contextEntry, setContextEntry] = useState<TermEntry | null>(null);
+
+  // Custom term fallback
+  const [showCustomNotice, setShowCustomNotice] = useState(false);
+  const [customAck, setCustomAck] = useState(false);
+
+  // Step 2: Question
+  const [selectedAngleId, setSelectedAngleId] = useState("angle-01");
+  const [anglesVisible, setAnglesVisible] = useState(3);
+  const [questionText, setQuestionText] = useState("");
+  const [showAngleGuide, setShowAngleGuide] = useState(false);
+
+  // Step 3: Keyword Builder
+  const [enabledGroups, setEnabledGroups] = useState({
+    concept: true,
+    population: true,
+    context: true,
+    sub: true,
+  });
+  const [selectedConceptTerms, setSelectedConceptTerms] = useState<string[]>([]);
+  const [selectedPopulationTerms, setSelectedPopulationTerms] = useState<string[]>([]);
+  const [selectedContextTerms, setSelectedContextTerms] = useState<string[]>([]);
+  const [selectedSubTerms, setSelectedSubTerms] = useState<string[]>([]);
+  const [customInputs, setCustomInputs] = useState({
+    concept: "",
+    population: "",
+    context: "",
+    sub: "",
+  });
+  const [activeDb, setActiveDb] = useState<DatabaseSyntax>("scopus");
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [showCheckTips, setShowCheckTips] = useState(false);
+  const [showMethodFoundation, setShowMethodFoundation] = useState(false);
+
+  // Filtered Examples
+  const filteredExamples = useMemo(() => {
+    const q = removeVietnameseTones(exQuery.trim().toLowerCase());
+    return MKT_EXAMPLES.filter((ex) => {
+      if (exCategory !== "all" && ex.category !== exCategory) return false;
+      if (!q) return true;
+      const hay = removeVietnameseTones(
+        `${ex.titleVi} ${ex.titleEn} ${ex.questionVi} ${ex.questionEn}`.toLowerCase()
+      );
+      return hay.includes(q);
+    });
+  }, [exQuery, exCategory]);
+
+  const applyEntryDefaults = (
+    kind: "concept" | "population" | "context",
+    entry: TermEntry
+  ) => {
+    const defaults = entry.terms.filter((t) => t.defaultSelected !== false).map((t) => t.term);
+    if (kind === "concept") {
+      setConceptEntry(entry);
+      setConceptText(isEn ? entry.en : entry.vi);
+      setSelectedConceptTerms(defaults.length > 0 ? defaults : [entry.terms[0].term]);
+    } else if (kind === "population") {
+      setPopulationEntry(entry);
+      setPopulationText(isEn ? entry.en : entry.vi);
+      setSelectedPopulationTerms(defaults.length > 0 ? defaults : [entry.terms[0].term]);
+    } else {
+      setContextEntry(entry);
+      setContextText(isEn ? entry.en : entry.vi);
+      setSelectedContextTerms(defaults.length > 0 ? defaults : [entry.terms[0].term]);
+      if (entry.subFeature) {
+        const subDefaults = entry.subFeature.terms
+          .filter((t) => t.defaultSelected !== false)
+          .map((t) => t.term);
+        setSelectedSubTerms(subDefaults.length > 0 ? subDefaults : [entry.subFeature.terms[0].term]);
+      } else {
+        setSelectedSubTerms([]);
+      }
+    }
+  };
+
+  const handleApplyExample = (ex: MarketingExample) => {
+    setMode(ex.mode);
+    const c = MKT_CONCEPTS.find((x) => x.id === ex.conceptId);
+    const p = MKT_POPULATIONS.find((x) => x.id === ex.populationId);
+    const ctx = MKT_CONTEXTS.find((x) => x.id === ex.contextId);
+    if (c) applyEntryDefaults("concept", c);
+    if (p) applyEntryDefaults("population", p);
+    if (ctx) applyEntryDefaults("context", ctx);
+    setQuestionText(isEn ? ex.questionEn : ex.questionVi);
+    onToast(
+      isEn
+        ? `Loaded example: ${ex.titleEn}`
+        : `Đã điền ví dụ: ${ex.titleVi}`
+    );
+  };
+
+  const activeConceptLabel = conceptText.trim() || (isEn ? "your concept" : "khái niệm nghiên cứu");
+  const activePopulationLabel = populationText.trim();
+  const activeContextLabel = contextText.trim();
+
+  const currentAngle =
+    MKT_QUESTION_ANGLES.find((a) => a.id === selectedAngleId) || MKT_QUESTION_ANGLES[0];
+
+  const handleGoToStep2 = () => {
+    if (!conceptText.trim()) {
+      onToast(
+        isEn
+          ? "Please enter or choose a Concept (C) first."
+          : "Vui lòng nhập hoặc chọn Khái niệm (C) trước."
+      );
+      return;
+    }
+    if (!conceptEntry && !customAck) {
+      setShowCustomNotice(true);
+      onToast(
+        isEn
+          ? "Please confirm custom term acknowledgment below."
+          : "Vui lòng xác nhận dùng nội dung tự nhập bên dưới."
+      );
+      return;
+    }
+    if (!questionText.trim()) {
+      const generated = isEn
+        ? currentAngle.templateEn[mode](activeConceptLabel, activePopulationLabel, activeContextLabel)
+        : currentAngle.templateVi[mode](activeConceptLabel, activePopulationLabel, activeContextLabel);
+      setQuestionText(generated);
+    }
+    setStep(2);
+    window.scrollTo({ top: 140, behavior: "smooth" });
+  };
+
+  const handleSelectAngle = (angleId: string) => {
+    setSelectedAngleId(angleId);
+    const ang = MKT_QUESTION_ANGLES.find((a) => a.id === angleId);
+    if (ang) {
+      setQuestionText(
+        isEn
+          ? ang.templateEn[mode](activeConceptLabel, activePopulationLabel, activeContextLabel)
+          : ang.templateVi[mode](activeConceptLabel, activePopulationLabel, activeContextLabel)
+      );
+    }
+  };
+
+  const handleGoToStep3 = () => {
+    if (!questionText.trim()) {
+      onToast(isEn ? "Please enter a research question." : "Vui lòng nhập câu hỏi nghiên cứu.");
+      return;
+    }
+    if (!conceptEntry && selectedConceptTerms.length === 0 && conceptText.trim()) {
+      setSelectedConceptTerms([`"${conceptText.trim()}"`]);
+    }
+    if (!populationEntry && selectedPopulationTerms.length === 0 && populationText.trim()) {
+      setSelectedPopulationTerms([`"${populationText.trim()}"`]);
+    }
+    if (!contextEntry && selectedContextTerms.length === 0 && contextText.trim()) {
+      setSelectedContextTerms([`"${contextText.trim()}"`]);
+    }
+    setStep(3);
+    window.scrollTo({ top: 140, behavior: "smooth" });
+  };
+
+  const toggleTerm = (
+    list: string[],
+    setList: React.Dispatch<React.SetStateAction<string[]>>,
+    term: string
+  ) => {
+    setList((prev) =>
+      prev.includes(term) ? prev.filter((x) => x !== term) : [...prev, term]
+    );
+  };
+
+  const addCustomTerm = (
+    key: "concept" | "population" | "context" | "sub",
+    setList: React.Dispatch<React.SetStateAction<string[]>>
+  ) => {
+    const raw = customInputs[key].trim();
+    if (!raw) return;
+    const formatted = raw.includes(" ") && !raw.startsWith('"') ? `"${raw}"` : raw;
+    setList((prev) => (prev.includes(formatted) ? prev : [...prev, formatted]));
+    setCustomInputs((prev) => ({ ...prev, [key]: "" }));
+  };
+
+  // Query construction
+  const conceptGroupStr = enabledGroups.concept ? formatGroupBoolean(selectedConceptTerms) : "";
+  const popGroupStr = enabledGroups.population ? formatGroupBoolean(selectedPopulationTerms) : "";
+  const ctxGroupStr = enabledGroups.context ? formatGroupBoolean(selectedContextTerms) : "";
+  const subGroupStr =
+    contextEntry?.subFeature && enabledGroups.sub ? formatGroupBoolean(selectedSubTerms) : "";
+
+  const combinedBoolean = [conceptGroupStr, popGroupStr, ctxGroupStr, subGroupStr]
+    .filter(Boolean)
+    .map((g) => `(${g})`)
+    .join(" AND ");
+
+  const fullDatabaseQuery = combinedBoolean
+    ? activeDb === "scopus"
+      ? `TITLE-ABS-KEY(${combinedBoolean})`
+      : `TS=(${combinedBoolean})`
+    : "";
+
+  const copyText = (id: string, text: string) => {
+    if (!text) return;
+    navigator.clipboard.writeText(text);
+    setCopiedId(id);
+    onToast(isEn ? "Copied to clipboard!" : "Đã sao chép vào bộ nhớ tạm!");
+    setTimeout(() => setCopiedId(null), 1800);
+  };
+
+  const handleDownloadTxt = () => {
+    const content = [
+      `=== MARKETING PCC LAB REPORT ===`,
+      `Mode: ${mode === "bibliometric" ? "Bibliometric" : "Scoping Review"}`,
+      `Concept (C): ${conceptText}`,
+      `Population (P): ${populationText || "-"}`,
+      `Context (C): ${contextText || "-"}`,
+      ``,
+      `Research Question:`,
+      questionText,
+      ``,
+      `Database Query (${activeDb === "scopus" ? "Scopus" : "Web of Science"}):`,
+      fullDatabaseQuery,
+      ``,
+      `Manual Boolean Groups:`,
+      combinedBoolean,
+    ].join("\n");
+
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "marketing-pcc-query.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const renderTermGroupCard = ({
+    groupKey,
+    badge,
+    title,
+    accent,
+    entry,
+    selected,
+    setSelected,
+    customVal,
+    subTerms,
+  }: {
+    groupKey: "concept" | "population" | "context" | "sub";
+    badge: string;
+    title: string;
+    accent: "purple" | "blue" | "teal";
+    entry: TermEntry | null;
+    selected: string[];
+    setSelected: React.Dispatch<React.SetStateAction<string[]>>;
+    customVal: string;
+    subTerms?: { term: string; warningVi?: string; warningEn?: string }[];
+  }) => {
+    const s = ACCENT_STYLES[accent];
+    const isEnabled = enabledGroups[groupKey];
+    const baseOptions: { term: string; warningVi?: string; warningEn?: string }[] =
+      subTerms ||
+      entry?.terms ||
+      selected.map((term) => ({ term }));
+    const allTerms = Array.from(
+      new Set([...baseOptions.map((o) => o.term), ...selected])
+    );
+
+    const warnings = baseOptions.filter(
+      (o) => selected.includes(o.term) && (o.warningVi || o.warningEn)
+    );
+
+    return (
+      <div
+        className={`rounded-2xl border p-4 sm:p-5 transition ${
+          isEnabled
+            ? `${s.card} shadow-2xs`
+            : "border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/40 opacity-80"
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2.5">
+            <span className={`px-2 py-0.5 rounded-md font-mono font-bold text-xs ${s.badge}`}>
+              {badge}
+            </span>
+            <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+              {title}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              setEnabledGroups((prev) => ({ ...prev, [groupKey]: !prev[groupKey] }))
+            }
+            className={`px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
+              isEnabled
+                ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
+                : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-blue-400"
+            }`}
+          >
+            {isEnabled
+              ? isEn
+                ? "✓ Included in query"
+                : "✓ Đang dùng trong chuỗi"
+              : isEn
+                ? "+ Include in query"
+                : "+ Thêm vào chuỗi"}
+          </button>
+        </div>
+
+        <div className="flex flex-wrap gap-2 mb-3">
+          {allTerms.map((term) => {
+            const active = selected.includes(term);
+            const opt = baseOptions.find((o) => o.term === term);
+            const hasWarn = Boolean(opt?.warningVi || opt?.warningEn);
+            return (
+              <button
+                key={term}
+                type="button"
+                onClick={() => toggleTerm(selected, setSelected, term)}
+                className={`px-3 py-1.5 rounded-lg border text-xs font-mono transition flex items-center gap-1.5 cursor-pointer ${
+                  active
+                    ? `${s.badge} border-transparent font-semibold shadow-2xs`
+                    : "bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400"
+                }`}
+              >
+                {active ? <Check size={12} /> : <Plus size={12} />}
+                <span>{term}</span>
+                {hasWarn && (
+                  <AlertTriangle
+                    size={12}
+                    className={active ? "text-amber-200" : "text-amber-500"}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {warnings.length > 0 && (
+          <div className="mb-3 space-y-1.5">
+            {warnings.map((w) => (
+              <div
+                key={w.term}
+                className="flex items-start gap-2 text-xs text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-lg px-3 py-2"
+              >
+                <AlertTriangle size={14} className="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                <span>
+                  <strong className="font-mono">{w.term}:</strong>{" "}
+                  {isEn ? w.warningEn || w.warningVi : w.warningVi}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <input
+            type="text"
+            value={customVal}
+            onChange={(e) =>
+              setCustomInputs((prev) => ({ ...prev, [groupKey]: e.target.value }))
+            }
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                addCustomTerm(groupKey, setSelected);
+              }
+            }}
+            placeholder={
+              isEn
+                ? "Add custom English term (e.g., \"brand equity\")"
+                : "Thêm từ khóa tiếng Anh (VD: \"brand equity\")"
+            }
+            className="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+          />
+          <button
+            type="button"
+            onClick={() => addCustomTerm(groupKey, setSelected)}
+            className="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition cursor-pointer shrink-0 flex items-center gap-1"
+          >
+            <Plus size={13} />
+            <span>{isEn ? "Add" : "Thêm"}</span>
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="space-y-8">
+      {/* Step Progress Bar */}
+      <div className="no-print flex flex-wrap items-center justify-center gap-2 sm:gap-4 p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        {[
+          { num: 1 as const, code: "01", vi: "Xác định PCC", en: "Define PCC", color: "bg-blue-600" },
+          { num: 2 as const, code: "02", vi: "Chọn câu hỏi", en: "Select Question", color: "bg-purple-600" },
+          { num: 3 as const, code: "03", vi: "Chọn từ khóa", en: "Build Keywords", color: "bg-teal-600" },
+        ].map((item, idx) => {
+          const isCurrent = step === item.num;
+          const isPast = step > item.num;
+          const canJump = item.num === 1 || (item.num === 2 && conceptText.trim()) || (item.num === 3 && questionText.trim());
+          return (
+            <React.Fragment key={item.num}>
+              <button
+                type="button"
+                disabled={!canJump}
+                onClick={() => canJump && setStep(item.num)}
+                className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+                  isCurrent
+                    ? "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white ring-1 ring-slate-300 dark:ring-slate-600"
+                    : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                }`}
+              >
+                <span
+                  className={`w-6 h-6 rounded-full text-[11px] font-mono font-bold text-white flex items-center justify-center ${
+                    isPast ? "bg-emerald-600" : isCurrent ? item.color : "bg-slate-400 dark:bg-slate-600"
+                  }`}
+                >
+                  {isPast ? <Check size={13} /> : item.code}
+                </span>
+                <span>{isEn ? item.en : item.vi}</span>
+              </button>
+              {idx < 2 && (
+                <ArrowRight size={14} className="text-slate-300 dark:text-slate-600 hidden sm:block" />
+              )}
+            </React.Fragment>
+          );
+        })}
+      </div>
+
+      {/* ================= STEP 01 ================= */}
+      {step === 1 && (
+        <div className="space-y-6">
+          {/* Intro + Research Mode */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
+              <div>
+                <span className="text-[11px] font-mono font-bold tracking-widest uppercase text-blue-600 dark:text-blue-400">
+                  {isEn ? "Step 01 · Scope your Marketing review" : "Bước 01 · Khoanh vùng đề tài Marketing"}
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+                  {isEn ? "Choose research type & PCC components" : "Chọn loại nghiên cứu và xác định PCC"}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup">
+                <button
+                  type="button"
+                  onClick={() => setMode("bibliometric")}
+                  className={`text-left p-4 rounded-xl border-2 transition cursor-pointer ${
+                    mode === "bibliometric"
+                      ? "border-blue-600 bg-blue-50/70 dark:bg-blue-950/40"
+                      : "border-slate-200 dark:border-slate-700 hover:border-blue-300"
+                  }`}
+                >
+                  <div className="font-bold text-sm text-slate-900 dark:text-white">
+                    {isEn ? "Bibliometric analysis" : "Trắc lượng thư mục"}
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    {isEn
+                      ? "Trends, citation networks, co-occurrence clusters (Donthu et al., 2021)."
+                      : "Xu hướng, mạng lưới đồng trích dẫn, cụm chủ đề (Donthu et al., 2021)."}
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode("scoping")}
+                  className={`text-left p-4 rounded-xl border-2 transition cursor-pointer ${
+                    mode === "scoping"
+                      ? "border-purple-600 bg-purple-50/70 dark:bg-purple-950/40"
+                      : "border-slate-200 dark:border-slate-700 hover:border-purple-300"
+                  }`}
+                >
+                  <div className="font-bold text-sm text-slate-900 dark:text-white">
+                    {isEn ? "Scoping / SLR review" : "Tổng quan phạm vi (Scoping)"}
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    {isEn
+                      ? "Concepts, scales, mechanisms, evidence gaps (JBI & SPAR-4-SLR)."
+                      : "Khái niệm, thang đo, cơ chế, bằng chứng & khoảng trống (JBI & SPAR-4-SLR)."}
+                  </p>
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-blue-50 via-purple-50/60 to-teal-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 border border-blue-200/70 dark:border-slate-800 flex flex-col justify-between">
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setShowPccTheory((v) => !v)}
+                  className="w-full flex items-center justify-between text-left cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
+                    <Info size={16} className="text-blue-600 dark:text-blue-400" />
+                    <span>{isEn ? "What is the PCC framework?" : "PCC là gì?"}</span>
+                  </span>
+                  {showPccTheory ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </button>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  {isEn
+                    ? "Developed by JBI for scoping reviews and adapted effectively to bibliometric marketing queries: Concept (what), Population (who), and Context (where/which channel)."
+                    : "Khung do Viện Joanna Briggs (JBI) đề xuất cho tổng quan phạm vi và rất hữu ích để thiết kế câu hỏi trắc lượng thư mục Marketing: Khái niệm (C), Đối tượng (P), Bối cảnh (C)."}
+                </p>
+                {showPccTheory && (
+                  <ul className="mt-3 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 border-t border-slate-200/70 dark:border-slate-800 pt-3">
+                    <li><strong className="text-purple-700 dark:text-purple-300">C · Concept:</strong> {isEn ? "Core construct (e.g., Brand Trust, Impulse Buying)." : "Biến/khái niệm trung tâm (VD: Niềm tin thương hiệu, Mua bốc đồng)."}</li>
+                    <li><strong className="text-blue-700 dark:text-blue-300">P · Population:</strong> {isEn ? "Target consumers or firms (e.g., Gen Z, SMEs)." : "Nhóm khách hàng/doanh nghiệp (VD: Gen Z, B2B buyers)."}</li>
+                    <li><strong className="text-teal-700 dark:text-teal-300">C · Context:</strong> {isEn ? "Channel, industry, or market (e.g., Live Commerce, Vietnam)." : "Kênh, ngành hàng, thị trường (VD: Live Commerce, Việt Nam)."}</li>
+                  </ul>
+                )}
+              </div>
+              <div className="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800 flex items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <Sparkles size={13} className="text-amber-500" />
+                <span>
+                  {isEn
+                    ? "36 Marketing examples · 65 bilingual terms"
+                    : "36 ví dụ Marketing · 65 thuật ngữ song ngữ"}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Searchable Example Library */}
+          <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                  <BookOpen size={17} className="text-blue-600 dark:text-blue-400" />
+                  <span>{isEn ? "Marketing Example Library" : "Tìm ví dụ Marketing"}</span>
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  {isEn
+                    ? `Showing ${Math.min(exVisibleCount, filteredExamples.length)} / ${filteredExamples.length} examples — click any card to autofill PCC.`
+                    : `Hiển thị ${Math.min(exVisibleCount, filteredExamples.length)} / ${filteredExamples.length} ví dụ — bấm để điền nhanh vào 3 ô PCC.`}
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <div className="relative">
+                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={exQuery}
+                    onChange={(e) => {
+                      setExQuery(e.target.value);
+                      setExVisibleCount(6);
+                    }}
+                    placeholder={isEn ? "Search topic..." : "Tìm chủ đề..."}
+                    className="pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 w-full sm:w-52"
+                  />
+                </div>
+                <select
+                  value={exCategory}
+                  onChange={(e) => {
+                    setExCategory(e.target.value);
+                    setExVisibleCount(6);
+                  }}
+                  aria-label={isEn ? "Filter by Marketing category" : "Lọc nhóm chủ đề Marketing"}
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                >
+                  <option value="all">{isEn ? "All categories (10)" : "Tất cả nhóm (10)"}</option>
+                  {MKT_CATEGORIES.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {isEn ? cat.en : cat.vi}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {filteredExamples.slice(0, exVisibleCount).map((ex) => {
+                const cat = MKT_CATEGORIES.find((c) => c.id === ex.category);
+                return (
+                  <button
+                    key={ex.id}
+                    type="button"
+                    onClick={() => handleApplyExample(ex)}
+                    className="text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-blue-400 dark:hover:border-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-950/30 transition cursor-pointer group"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-300 truncate">
+                        {isEn ? cat?.en : cat?.vi}
+                      </span>
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                        {ex.mode === "bibliometric" ? "Biblio" : "Scoping"}
+                      </span>
+                    </div>
+                    <div className="font-semibold text-sm text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-300 transition">
+                      {isEn ? ex.titleEn : ex.titleVi}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {filteredExamples.length > exVisibleCount && (
+              <div className="text-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => setExVisibleCount((c) => c + 6)}
+                  className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                >
+                  {isEn
+                    ? `Show 6 more (${filteredExamples.length - exVisibleCount} left)`
+                    : `Xem thêm 6 ví dụ (còn ${filteredExamples.length - exVisibleCount})`}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* 3 PCC Combobox Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <TermCombobox
+              label={isEn ? "Concept (Core construct)" : "Concept (Khái niệm)"}
+              badge="C"
+              required
+              accent="purple"
+              entries={MKT_CONCEPTS}
+              value={conceptText}
+              selectedEntry={conceptEntry}
+              onChangeText={(t) => {
+                setConceptText(t);
+                if (conceptEntry && t !== (isEn ? conceptEntry.en : conceptEntry.vi)) {
+                  setConceptEntry(null);
+                }
+              }}
+              onSelectEntry={(entry) => applyEntryDefaults("concept", entry)}
+              onClear={() => {
+                setConceptText("");
+                setConceptEntry(null);
+                setSelectedConceptTerms([]);
+              }}
+              placeholder={isEn ? "e.g., brand trust, impulse buying..." : "VD: niềm tin thương hiệu, mua bốc đồng..."}
+              isEn={isEn}
+              guideTitle={isEn ? "Browse Concepts" : "Định hướng C"}
+            />
+            <TermCombobox
+              label={isEn ? "Population (Target group)" : "Population (Đối tượng)"}
+              badge="P"
+              accent="blue"
+              entries={MKT_POPULATIONS}
+              value={populationText}
+              selectedEntry={populationEntry}
+              onChangeText={(t) => {
+                setPopulationText(t);
+                if (populationEntry && t !== (isEn ? populationEntry.en : populationEntry.vi)) {
+                  setPopulationEntry(null);
+                }
+              }}
+              onSelectEntry={(entry) => applyEntryDefaults("population", entry)}
+              onClear={() => {
+                setPopulationText("");
+                setPopulationEntry(null);
+                setSelectedPopulationTerms([]);
+              }}
+              placeholder={isEn ? "e.g., Gen Z, SMEs, online shoppers..." : "VD: Gen Z, SMEs, người mua online..."}
+              isEn={isEn}
+              guideTitle={isEn ? "Browse Populations" : "Định hướng P"}
+            />
+            <TermCombobox
+              label={isEn ? "Context (Channel / Market)" : "Context (Bối cảnh)"}
+              badge="C"
+              accent="teal"
+              entries={MKT_CONTEXTS}
+              value={contextText}
+              selectedEntry={contextEntry}
+              onChangeText={(t) => {
+                setContextText(t);
+                if (contextEntry && t !== (isEn ? contextEntry.en : contextEntry.vi)) {
+                  setContextEntry(null);
+                  setSelectedSubTerms([]);
+                }
+              }}
+              onSelectEntry={(entry) => applyEntryDefaults("context", entry)}
+              onClear={() => {
+                setContextText("");
+                setContextEntry(null);
+                setSelectedContextTerms([]);
+                setSelectedSubTerms([]);
+              }}
+              placeholder={isEn ? "e.g., live commerce, TikTok, Vietnam..." : "VD: live commerce, TikTok, Việt Nam..."}
+              isEn={isEn}
+              guideTitle={isEn ? "Browse Contexts" : "Định hướng C"}
+            />
+          </div>
+
+          {/* Custom fallback notice */}
+          <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70">
+            <button
+              type="button"
+              onClick={() => setShowCustomNotice((v) => !v)}
+              className="w-full flex items-center justify-between text-xs font-semibold text-amber-900 dark:text-amber-200 cursor-pointer"
+            >
+              <span>
+                {isEn
+                  ? "My topic is not listed in suggestions"
+                  : "Vấn đề của tôi chưa có trong gợi ý"}
+              </span>
+              {showCustomNotice ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            </button>
+            {showCustomNotice && (
+              <div className="mt-2.5 space-y-2 text-xs text-amber-900 dark:text-amber-200">
+                <p>
+                  {isEn
+                    ? "You can type any custom Marketing concept directly into the PCC inputs above. Please double-check English synonyms before searching Scopus/Web of Science."
+                    : "Bạn hoàn toàn có thể nhập thuật ngữ riêng vào 3 ô PCC bên trên. Hãy tự kiểm chứng từ đồng nghĩa tiếng Anh chuẩn học thuật trước khi chạy trên Scopus/Web of Science."}
+                </p>
+                <label className="flex items-center gap-2 cursor-pointer font-medium">
+                  <input
+                    type="checkbox"
+                    checked={customAck}
+                    onChange={(e) => setCustomAck(e.target.checked)}
+                    className="rounded border-amber-400"
+                  />
+                  <span>
+                    {isEn
+                      ? "I want to use my custom term and will verify English keywords myself."
+                      : "Tôi muốn dùng nội dung này và sẽ tự kiểm tra thuật ngữ tiếng Anh."}
+                  </span>
+                </label>
+              </div>
+            )}
+          </div>
+
+          {/* Primary CTA */}
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={handleGoToStep2}
+              className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>{isEn ? "Explore research questions" : "Khám phá câu hỏi"}</span>
+              <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ================= STEP 02 ================= */}
+      {step === 2 && (
+        <div className="space-y-6">
+          {/* Summary bar */}
+          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200">
+                {mode === "bibliometric"
+                  ? isEn ? "Bibliometric" : "Trắc lượng thư mục"
+                  : isEn ? "Scoping Review" : "Tổng quan phạm vi"}
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-medium">
+                C: {activeConceptLabel}
+              </span>
+              {activePopulationLabel && (
+                <span className="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-medium">
+                  P: {activePopulationLabel}
+                </span>
+              )}
+              {activeContextLabel && (
+                <span className="px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 font-medium">
+                  C: {activeContextLabel}
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
+            >
+              <ArrowLeft size={13} />
+              <span>{isEn ? "Edit PCC" : "Chỉnh PCC"}</span>
+            </button>
+          </div>
+
+          {/* 12 Question Angles */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                {isEn ? "Choose a research question angle" : "Chọn góc nhìn câu hỏi nghiên cứu"}
+              </h2>
+              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                {Math.min(anglesVisible, MKT_QUESTION_ANGLES.length)} / {MKT_QUESTION_ANGLES.length}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {MKT_QUESTION_ANGLES.slice(0, anglesVisible).map((ang) => {
+                const selected = selectedAngleId === ang.id;
+                const qPreview = isEn
+                  ? ang.templateEn[mode](activeConceptLabel, activePopulationLabel, activeContextLabel)
+                  : ang.templateVi[mode](activeConceptLabel, activePopulationLabel, activeContextLabel);
+                return (
+                  <button
+                    key={ang.id}
+                    type="button"
+                    onClick={() => handleSelectAngle(ang.id)}
+                    className={`text-left p-4 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between gap-2 ${
+                      selected
+                        ? "border-purple-600 bg-purple-50/70 dark:bg-purple-950/40 shadow-sm"
+                        : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-purple-300"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold ${selected ? "bg-purple-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"}`}>
+                        {ang.code}
+                      </span>
+                      <span className="font-bold text-sm text-slate-900 dark:text-white">
+                        {isEn ? ang.labelEn : ang.labelVi}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {qPreview}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex justify-center gap-2">
+              {anglesVisible < MKT_QUESTION_ANGLES.length && (
+                <button
+                  type="button"
+                  onClick={() => setAnglesVisible((v) => Math.min(v + 3, MKT_QUESTION_ANGLES.length))}
+                  className="px-4 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                >
+                  {isEn ? "Show 3 more angles" : "Xem thêm 3 góc nhìn"}
+                </button>
+              )}
+              {anglesVisible > 3 && (
+                <button
+                  type="button"
+                  onClick={() => setAnglesVisible(3)}
+                  className="px-4 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
+                >
+                  {isEn ? "Collapse" : "Thu gọn câu hỏi"}
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Editable Question Box */}
+          <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
+            <label className="block text-xs font-mono font-bold tracking-wider uppercase text-purple-700 dark:text-purple-400">
+              {isEn ? "Your research question" : "Câu hỏi của bạn"}
+            </label>
+            <textarea
+              rows={3}
+              value={questionText}
+              onChange={(e) => setQuestionText(e.target.value)}
+              className="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm sm:text-base text-slate-900 dark:text-white focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20"
+            />
+
+            <div className="border-t border-slate-100 dark:border-slate-800 pt-3">
+              <button
+                type="button"
+                onClick={() => setShowAngleGuide((v) => !v)}
+                className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer"
+              >
+                <Info size={14} className="text-purple-600 dark:text-purple-400" />
+                <span>{isEn ? "Goal, data needed, approach & limitations" : "Mục tiêu, dữ liệu và giới hạn"}</span>
+                {showAngleGuide ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+              </button>
+              {showAngleGuide && (
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div className="font-bold text-slate-900 dark:text-white mb-1">{isEn ? "Goal" : "Mục tiêu"}</div>
+                    <p className="text-slate-600 dark:text-slate-400">{isEn ? currentAngle.goalEn : currentAngle.goalVi}</p>
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div className="font-bold text-slate-900 dark:text-white mb-1">{isEn ? "Data needed" : "Dữ liệu cần có"}</div>
+                    <p className="text-slate-600 dark:text-slate-400">{isEn ? currentAngle.dataNeededEn : currentAngle.dataNeededVi}</p>
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div className="font-bold text-slate-900 dark:text-white mb-1">{isEn ? "Approach" : "Cách tiếp cận"}</div>
+                    <p className="text-slate-600 dark:text-slate-400">{isEn ? currentAngle.approachEn : currentAngle.approachVi}</p>
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div className="font-bold text-slate-900 dark:text-white mb-1">{isEn ? "Limitations" : "Giới hạn kết luận"}</div>
+                    <p className="text-slate-600 dark:text-slate-400">{isEn ? currentAngle.limitationsEn : currentAngle.limitationsVi}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="flex justify-end pt-2">
+              <button
+                type="button"
+                onClick={handleGoToStep3}
+                className="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-md transition flex items-center gap-2 cursor-pointer"
+              >
+                <span>{isEn ? "Suggest keywords" : "Đề xuất từ khóa"}</span>
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ================= STEP 03 ================= */}
+      {step === 3 && (
+        <div className="space-y-6">
+          {/* Selected Question Banner */}
+          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400 font-bold mb-1">
+                {isEn ? "Selected research question" : "Câu hỏi đang xây dựng từ khóa"}
+              </div>
+              <p className="font-serif text-base sm:text-lg text-slate-900 dark:text-white font-semibold">
+                {questionText}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setStep(2)}
+              className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 shrink-0 cursor-pointer"
+            >
+              <ArrowLeft size={13} />
+              <span>{isEn ? "Change question" : "Đổi hoặc sửa câu hỏi"}</span>
+            </button>
+          </div>
+
+          {/* Advisory Notice */}
+          <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 flex items-start gap-3 text-xs sm:text-sm text-amber-900 dark:text-amber-100">
+            <AlertTriangle size={18} className="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+            <div>
+              <strong>{isEn ? "Methodological note:" : "Lưu ý phương pháp:"}</strong>{" "}
+              {isEn
+                ? "Toggle individual English synonyms carefully. Broad terms may require an extra Context block (AND) to keep Marketing relevance high. Always pilot your query and inspect the first 20–30 titles."
+                : "Hãy bật/tắt từng từ đồng nghĩa tiếng Anh cẩn thận. Các từ rộng nên đi kèm nhóm Bối cảnh (AND) để giữ đúng phạm vi Marketing. Luôn chạy thử và đọc nhanh 20–30 tiêu đề đầu tiên."}
+            </div>
+          </div>
+
+          {/* Keyword Group Cards */}
+          <div className="space-y-4">
+            {renderTermGroupCard({
+              groupKey: "concept",
+              badge: "C",
+              title: isEn ? `Concept: ${activeConceptLabel}` : `Concept · Khái niệm: ${activeConceptLabel}`,
+              accent: "purple",
+              entry: conceptEntry,
+              selected: selectedConceptTerms,
+              setSelected: setSelectedConceptTerms,
+              customVal: customInputs.concept,
+            })}
+            {(populationEntry || selectedPopulationTerms.length > 0 || populationText.trim()) &&
+              renderTermGroupCard({
+                groupKey: "population",
+                badge: "P",
+                title: isEn ? `Population: ${activePopulationLabel}` : `Population · Đối tượng: ${activePopulationLabel}`,
+                accent: "blue",
+                entry: populationEntry,
+                selected: selectedPopulationTerms,
+                setSelected: setSelectedPopulationTerms,
+                customVal: customInputs.population,
+              })}
+            {(contextEntry || selectedContextTerms.length > 0 || contextText.trim()) &&
+              renderTermGroupCard({
+                groupKey: "context",
+                badge: "C",
+                title: isEn ? `Context: ${activeContextLabel}` : `Context · Bối cảnh: ${activeContextLabel}`,
+                accent: "teal",
+                entry: contextEntry,
+                selected: selectedContextTerms,
+                setSelected: setSelectedContextTerms,
+                customVal: customInputs.context,
+              })}
+            {contextEntry?.subFeature &&
+              renderTermGroupCard({
+                groupKey: "sub",
+                badge: "C+",
+                title: isEn ? contextEntry.subFeature.labelEn : contextEntry.subFeature.labelVi,
+                accent: "teal",
+                entry: null,
+                selected: selectedSubTerms,
+                setSelected: setSelectedSubTerms,
+                customVal: customInputs.sub,
+                subTerms: contextEntry.subFeature.terms,
+              })}
+          </div>
+
+          {/* Output Format 01: Full Database Query */}
+          <div className="p-5 sm:p-6 rounded-2xl bg-slate-900 dark:bg-slate-950 text-white border border-slate-800 shadow-lg space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="text-[11px] font-mono tracking-widest uppercase text-teal-400 font-bold">
+                  {isEn ? "Format 01 · Ready for database" : "Dạng 01 · Dùng trên cơ sở dữ liệu"}
+                </div>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  {isEn ? "Paste directly into Advanced Search." : "Dán trực tiếp vào ô Advanced Search."}
+                </p>
+              </div>
+              <div className="flex items-center rounded-lg bg-slate-800 p-1 border border-slate-700 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setActiveDb("scopus")}
+                  className={`px-3 py-1 rounded-md transition cursor-pointer ${
+                    activeDb === "scopus" ? "bg-teal-600 text-white" : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  Scopus
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveDb("wos")}
+                  className={`px-3 py-1 rounded-md transition cursor-pointer ${
+                    activeDb === "wos" ? "bg-blue-600 text-white" : "text-slate-300 hover:text-white"
+                  }`}
+                >
+                  Web of Science
+                </button>
+              </div>
+            </div>
+
+            <pre className="p-4 rounded-xl bg-black/50 border border-slate-800 text-xs sm:text-sm font-mono text-emerald-300 whitespace-pre-wrap break-words leading-relaxed">
+              {fullDatabaseQuery || (isEn ? "(Select at least one keyword)" : "(Chọn ít nhất một từ khóa)")}
+            </pre>
+
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => copyText("full", fullDatabaseQuery)}
+                className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
+              >
+                {copiedId === "full" ? <Check size={14} /> : <Copy size={14} />}
+                <span>
+                  {copiedId === "full"
+                    ? isEn ? "Copied" : "Đã sao chép"
+                    : isEn ? "Copy full query" : "Sao chép chuỗi đầy đủ"}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Output Format 02: Manual Group-by-Group */}
+          <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-[11px] font-mono tracking-widest uppercase text-slate-500 dark:text-slate-400 font-bold">
+                {isEn ? "Format 02 · Manual copy by group" : "Dạng 02 · Sao chép và ghép thủ công"}
+              </div>
+              <button
+                type="button"
+                onClick={() => copyText("manual", combinedBoolean)}
+                className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
+              >
+                {copiedId === "manual" ? <Check size={13} /> : <Copy size={13} />}
+                <span>{isEn ? "Copy combined string" : "Sao chép bộ từ khóa"}</span>
+              </button>
+            </div>
+            <div className="space-y-2.5">
+              {[
+                { id: "g-c", label: "Concept", value: conceptGroupStr },
+                { id: "g-p", label: "Population", value: popGroupStr },
+                { id: "g-ctx", label: "Context", value: ctxGroupStr },
+                { id: "g-sub", label: "Context+", value: subGroupStr },
+              ]
+                .filter((g) => Boolean(g.value))
+                .map((g, idx, arr) => (
+                  <div key={g.id}>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-bold uppercase text-slate-500 dark:text-slate-400 block mb-0.5">
+                          {g.label}
+                        </span>
+                        <code className="text-xs font-mono text-slate-800 dark:text-slate-200 break-words">
+                          ({g.value})
+                        </code>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => copyText(g.id, `(${g.value})`)}
+                        className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 shrink-0 cursor-pointer flex items-center gap-1"
+                      >
+                        {copiedId === g.id ? <Check size={12} /> : <Copy size={12} />}
+                        <span>{isEn ? "Copy" : "Sao chép nhóm"}</span>
+                      </button>
+                    </div>
+                    {idx < arr.length - 1 && (
+                      <div className="text-center text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 py-1">
+                        AND
+                      </div>
+                    )}
+                  </div>
+                ))}
+            </div>
+          </div>
+
+          {/* Footer Action Bar */}
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setShowCheckTips((v) => !v)}
+              className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 cursor-pointer"
+            >
+              <Info size={14} />
+              <span>{isEn ? "Search verification checklist" : "Kiểm tra chuỗi tìm kiếm"}</span>
+              {showCheckTips ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            </button>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleDownloadTxt}
+                className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer"
+              >
+                <Download size={14} />
+                <span>{isEn ? "Download (.txt)" : "Tải kết quả"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer"
+              >
+                <Printer size={14} />
+                <span>{isEn ? "Print / PDF" : "In / Lưu PDF"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onHandoffToBoolean({
+                    conceptLabel: activeConceptLabel,
+                    populationLabel: activePopulationLabel,
+                    contextLabel: activeContextLabel,
+                    conceptTerms: enabledGroups.concept ? selectedConceptTerms : [],
+                    populationTerms: enabledGroups.population ? selectedPopulationTerms : [],
+                    contextTerms: enabledGroups.context ? selectedContextTerms : [],
+                    subTerms: enabledGroups.sub ? selectedSubTerms : [],
+                    subLabel: contextEntry?.subFeature
+                      ? isEn
+                        ? contextEntry.subFeature.labelEn
+                        : contextEntry.subFeature.labelVi
+                      : undefined,
+                    question: questionText,
+                  })
+                }
+                className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm cursor-pointer transition"
+              >
+                <span>{isEn ? "Continue in Boolean Lab" : "Tiếp tục với Boolean"}</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+
+          {showCheckTips && (
+            <ul className="p-4 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 space-y-1.5 list-disc pl-8">
+              <li>{isEn ? "Verify every OR synonym block is wrapped in parentheses." : "Kiểm tra mọi nhóm từ đồng nghĩa OR đều đã được bọc trong ngoặc đơn ( )."}</li>
+              <li>{isEn ? "Check that at least 3–5 known seminal marketing papers appear in the hits." : "Đảm bảo 3–5 bài báo kinh điển bạn đã biết đều nằm trong kết quả trả về."}</li>
+              <li>{isEn ? "Export the exact string, database name, run date, and hit count to Boolean Lab Tab 04." : "Lưu lại nguyên văn chuỗi, CSDL, ngày chạy và số kết quả ở tab Nhật ký tìm kiếm của Boolean Lab."}</li>
+            </ul>
+          )}
+        </div>
+      )}
+
+      {/* Expandable Methodological Foundation */}
+      <div className="no-print border-t border-slate-200 dark:border-slate-800 pt-6">
+        <button
+          type="button"
+          onClick={() => setShowMethodFoundation((v) => !v)}
+          className="w-full flex items-center justify-between text-left py-2 cursor-pointer"
+        >
+          <span className="font-serif font-bold text-lg text-slate-900 dark:text-white">
+            {isEn
+              ? "Methodological Foundation: JBI, PCC & SPAR-4-SLR in Marketing"
+              : "Cơ sở phương pháp JBI, PCC & SPAR-4-SLR trong Marketing"}
+          </span>
+          {showMethodFoundation ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+        </button>
+        {showMethodFoundation && (
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div className="font-mono text-[11px] font-bold text-blue-600 dark:text-blue-400">01 · SCOPING & SLR</div>
+              <h4 className="font-bold text-slate-900 dark:text-white">{isEn ? "Review transparency" : "Với nghiên cứu tổng quan"}</h4>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                {isEn
+                  ? "Paul et al. (2021) SPAR-4-SLR stresses clear assembly, arrangement, and assessment protocols. Scoping reviews map conceptual evidence before narrow meta-analyses."
+                  : "Giao thức SPAR-4-SLR (Paul et al., 2021) yêu cầu quy trình thu thập, sàng lọc và tổng hợp minh bạch để bài tổng quan Marketing đạt chuẩn Q1."}
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div className="font-mono text-[11px] font-bold text-purple-600 dark:text-purple-400">02 · PCC FORMULA</div>
+              <h4 className="font-bold text-slate-900 dark:text-white">{isEn ? "Balanced query design" : "Với công thức PCC"}</h4>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                {isEn
+                  ? "Unlike clinical PICO, PCC avoids forcing an intervention/comparator when researching constructs such as Brand Love, eWOM, or AI Personalization."
+                  : "Khác PICO của y khoa, PCC không ép phải có biến can thiệp/đối chứng nên rất phù hợp với các khái niệm Marketing như Tình yêu thương hiệu, eWOM hay Cá nhân hóa AI."}
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div className="font-mono text-[11px] font-bold text-teal-600 dark:text-teal-400">03 · BIBLIOMETRICS</div>
+              <h4 className="font-bold text-slate-900 dark:text-white">{isEn ? "Corpus integrity" : "Với trắc lượng thư mục"}</h4>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                {isEn
+                  ? "Donthu et al. (2021) caution that bibliometric maps are only as reliable as the search string: missing synonyms distort thematic clusters."
+                  : "Donthu et al. (2021) nhấn mạnh chất lượng bản đồ VOSviewer/Bibliometrix phụ thuộc trực tiếp vào độ chuẩn của chuỗi từ khóa Boolean đầu vào."}
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookMarked, BookOpen, Database, Trophy } from "lucide-react";
+import { Home, BookMarked, BookOpen, Database, Trophy, FlaskConical } from "lucide-react";
 
 interface SiteNavTabsProps {
   languageMode?: "vi" | "en";
@@ -58,6 +58,17 @@ const NAV_ITEMS = [
     activeColor:
       "bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
     iconColor: "text-emerald-600 dark:text-emerald-400",
+  },
+  {
+    id: "marketing-lab",
+    href: "/marketing-lab",
+    labelVi: "Thực hành Marketing",
+    labelEn: "Marketing Lab",
+    icon: FlaskConical,
+    match: (p: string) => p.startsWith("/marketing-lab"),
+    activeColor:
+      "bg-white dark:bg-slate-800 text-purple-700 dark:text-purple-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
+    iconColor: "text-purple-600 dark:text-purple-400",
   },
   {
     id: "hall-of-fame",

@@ -25,6 +25,7 @@ import {
   Trophy,
   Scale,
   Database,
+  FlaskConical,
   GitBranch,
   Award,
   Terminal,
@@ -772,7 +773,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   Integrated Academic Toolkit
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                  {isEn ? "Three Core Pillars of the Ecosystem" : "3 Trụ cột của Hệ sinh thái Nghiên cứu"}
+                  {isEn ? "Four Core Pillars of the Ecosystem" : "4 Trụ cột của Hệ sinh thái Nghiên cứu"}
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">
@@ -782,7 +783,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
               <Link
                 href={`/tra-cuu-tu-dien?lang=${languageMode}`}
                 className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
@@ -863,6 +864,34 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                 </div>
                 <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                   <span>{isEn ? "Explore Datasets" : "Khám phá Kho Dữ liệu Mở"}</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+
+              <Link
+                href="/marketing-lab"
+                className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-purple-50 dark:bg-purple-950/70 border border-purple-200 dark:border-purple-800 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                      <FlaskConical size={20} />
+                    </div>
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800">
+                      /marketing-lab
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition mb-2">
+                    {isEn ? "Marketing Research Lab" : "Thực hành Marketing (PCC & Boolean)"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {isEn
+                      ? "Dual interactive workshop: scope Marketing questions via JBI PCC and craft Scopus/WoS Boolean strings with 36 examples, 65 bilingual terms, and a PRISMA-S log."
+                      : "Phòng thực hành kép: xây dựng câu hỏi Marketing theo khung JBI PCC, ghép chuỗi Boolean chuẩn Scopus/WoS với 36 ví dụ, 65 thuật ngữ và nhật ký PRISMA-S."}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
+                  <span>{isEn ? "Open Marketing Lab" : "Mở Thực hành Marketing"}</span>
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
