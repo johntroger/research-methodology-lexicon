@@ -1166,6 +1166,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               <Link href="/tap-chi" className="hover:text-slate-900 dark:hover:text-white transition">Tra cứu Tạp chí (/tap-chi)</Link>
               <Link href="/data" className="hover:text-slate-900 dark:hover:text-white transition">Kho Dữ liệu Mở (/data)</Link>
               <Link href="/ai-nghien-cuu" className="hover:text-slate-900 dark:hover:text-white transition">AI trong Nghiên cứu (/ai-nghien-cuu)</Link>
+              <Link href="/phuong-phap-nghien-cuu" className="hover:text-slate-900 dark:hover:text-white transition">Phương pháp nghiên cứu (/phuong-phap-nghien-cuu)</Link>
               <Link href="/founder" className="hover:text-slate-900 dark:hover:text-white transition">Nhà sáng lập (/founder)</Link>
               <Link href="/hall-of-fame" className="hover:text-slate-900 dark:hover:text-white transition">Vinh danh Học giả</Link>
               <Link href="/my-contributions" className="hover:text-slate-900 dark:hover:text-white transition">Đóng góp của tôi</Link>

@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { getAllTerms, getAllAcronyms } from "@/lib/data-loader";
+import { RESEARCH_METHODS } from "@/lib/research-methods-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://vnresearch-dictionary.vercel.app";
@@ -121,6 +122,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.88,
     },
+    {
+      url: `${baseUrl}/phuong-phap-nghien-cuu`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.94,
+    },
+    {
+      url: `${baseUrl}/research-methods`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.89,
+    },
+    ...RESEARCH_METHODS.map((m) => ({
+      url: `${baseUrl}/phuong-phap-nghien-cuu/${m.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
     {
       url: `${baseUrl}/my-contributions`,
       lastModified: now,

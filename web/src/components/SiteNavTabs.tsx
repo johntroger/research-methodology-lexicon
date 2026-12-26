@@ -8,7 +8,7 @@ import {
   BookMarked,
   BookOpen,
   Database,
-  Trophy,
+  Compass,
   FlaskConical,
   Sparkles,
   ChevronDown,
@@ -145,15 +145,17 @@ const NAV_ITEMS = [
     iconColor: "text-cyan-600 dark:text-cyan-400",
   },
   {
-    id: "hall-of-fame",
-    href: "/hall-of-fame",
-    labelVi: "Vinh danh",
-    labelEn: "Hall of Fame",
-    icon: Trophy,
-    match: (p: string) => p.startsWith("/hall-of-fame"),
+    id: "research-methods",
+    href: "/phuong-phap-nghien-cuu",
+    labelVi: "Phương pháp NC",
+    labelEn: "Methods",
+    icon: Compass,
+    match: (p: string) =>
+      p.startsWith("/phuong-phap-nghien-cuu") ||
+      p.startsWith("/research-methods"),
     activeColor:
       "bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
-    iconColor: "text-amber-500 dark:text-amber-400",
+    iconColor: "text-amber-600 dark:text-amber-400",
   },
 ];
 
