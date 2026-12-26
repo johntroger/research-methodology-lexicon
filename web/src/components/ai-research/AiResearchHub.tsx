@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, Suspense } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Printer,
   ExternalLink,
@@ -27,25 +28,26 @@ import {
   OFFICIAL_AI_POLICY_LINKS,
 } from "@/lib/ai-research-data";
 
-const VALID_TABS: AiHubTab[] = [
-  "workflow",
-  "tools",
-  "prompts",
-  "disclosure",
-  "guides",
-];
+export const TAB_ROUTES: Record<AiHubTab, string> = {
+  workflow: "/ai-nghien-cuu/hoach-dinh",
+  tools: "/ai-nghien-cuu/cong-cu",
+  prompts: "/ai-nghien-cuu/prompt",
+  disclosure: "/ai-nghien-cuu/khai-bao",
+  guides: "/ai-nghien-cuu/cam-nang",
+};
 
 const TAB_CONFIG: {
   id: AiHubTab;
+  href: string;
   labelVi: string;
   labelEn: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
 }[] = [
-  { id: "workflow", labelVi: "Hoạch định AI", labelEn: "AI Planner", icon: GitBranch },
-  { id: "tools", labelVi: "Gợi ý Công cụ", labelEn: "Tool Finder", icon: Wrench },
-  { id: "prompts", labelVi: "Xưởng Prompt", labelEn: "Prompt Studio", icon: Terminal },
-  { id: "disclosure", labelVi: "Tuân thủ & Khai báo", labelEn: "Compliance", icon: Scale },
-  { id: "guides", labelVi: "Kiểm tra & Cẩm nang", labelEn: "Auditor & Guides", icon: BookOpen },
+  { id: "workflow", href: TAB_ROUTES.workflow, labelVi: "Hoạch định AI", labelEn: "AI Planner", icon: GitBranch },
+  { id: "tools", href: TAB_ROUTES.tools, labelVi: "Gợi ý Công cụ", labelEn: "Tool Finder", icon: Wrench },
+  { id: "prompts", href: TAB_ROUTES.prompts, labelVi: "Xưởng Prompt", labelEn: "Prompt Studio", icon: Terminal },
+  { id: "disclosure", href: TAB_ROUTES.disclosure, labelVi: "Tuân thủ & Khai báo", labelEn: "Compliance", icon: Scale },
+  { id: "guides", href: TAB_ROUTES.guides, labelVi: "Kiểm tra & Cẩm nang", labelEn: "Auditor & Guides", icon: BookOpen },
 ];
 
 const DEFAULT_PROJECT_CONTEXT: ResearchProjectContext = {
@@ -57,17 +59,21 @@ const DEFAULT_PROJECT_CONTEXT: ResearchProjectContext = {
   outputGoal: "q1",
 };
 
+const STORAGE_CONTEXT_KEY = "rv_ai_project_context";
+const STORAGE_STAGE_KEY = "rv_ai_tool_stage_filter";
+const STORAGE_PROMPT_FOCUS_KEY = "rv_ai_focused_prompt";
+const STORAGE_HANDOFF_TOOLS_KEY = "rv_ai_handoff_tools";
+
 function AiResearchHubContent({
   initialTab = "workflow",
 }: {
   initialTab?: AiHubTab;
 }) {
-  const searchParams = useSearchParams();
   const router = useRouter();
 
   const [languageMode, setLanguageMode] = useState<"vi" | "en">("vi");
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [activeTab, setActiveTab] = useState<AiHubTab>(initialTab);
+  const [activeTab] = useState<AiHubTab>(initialTab);
   const [toolStageFilter, setToolStageFilter] = useState<StageId | "all">("all");
   const [projectContext, setProjectContext] = useState<ResearchProjectContext>(
     DEFAULT_PROJECT_CONTEXT
@@ -83,14 +89,53 @@ function AiResearchHubContent({
     if (savedLang === "en" || savedLang === "vi") {
       setLanguageMode(savedLang);
     }
-  }, []);
 
-  useEffect(() => {
-    const tabParam = searchParams.get("tab") as AiHubTab | null;
-    if (tabParam && VALID_TABS.includes(tabParam)) {
-      setActiveTab(tabParam);
+    // Hydrate cross-route context & one-shot handoff data from sessionStorage
+    try {
+      const savedCtx = sessionStorage.getItem(STORAGE_CONTEXT_KEY);
+      if (savedCtx) {
+        const parsed = JSON.parse(savedCtx);
+        if (parsed && typeof parsed === "object") {
+          setProjectContext({ ...DEFAULT_PROJECT_CONTEXT, ...parsed });
+        }
+      }
+      if (initialTab === "tools") {
+        const savedStage = sessionStorage.getItem(STORAGE_STAGE_KEY);
+        if (savedStage) {
+          setToolStageFilter(savedStage as StageId);
+          sessionStorage.removeItem(STORAGE_STAGE_KEY);
+        }
+      }
+      if (initialTab === "prompts") {
+        const savedPrompt = sessionStorage.getItem(STORAGE_PROMPT_FOCUS_KEY);
+        if (savedPrompt) {
+          setFocusedPromptId(savedPrompt);
+          sessionStorage.removeItem(STORAGE_PROMPT_FOCUS_KEY);
+        }
+      }
+      if (initialTab === "disclosure") {
+        const savedTools = sessionStorage.getItem(STORAGE_HANDOFF_TOOLS_KEY);
+        if (savedTools) {
+          const parsedTools = JSON.parse(savedTools);
+          if (Array.isArray(parsedTools) && parsedTools.length > 0) {
+            setHandoffToolIds(parsedTools);
+          }
+          sessionStorage.removeItem(STORAGE_HANDOFF_TOOLS_KEY);
+        }
+      }
+    } catch {
+      // Ignore storage parsing errors
     }
-  }, [searchParams]);
+  }, [initialTab]);
+
+  const handleUpdateContext = useCallback((ctx: ResearchProjectContext) => {
+    setProjectContext(ctx);
+    try {
+      sessionStorage.setItem(STORAGE_CONTEXT_KEY, JSON.stringify(ctx));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, []);
 
   const handleToggleLanguage = (mode: "vi" | "en") => {
     setLanguageMode(mode);
@@ -113,41 +158,31 @@ function AiResearchHubContent({
     return () => clearTimeout(t);
   }, [toast]);
 
-  const switchTab = (tab: AiHubTab) => {
-    setActiveTab(tab);
-    if (tab !== "tools") {
-      setToolStageFilter("all");
-    }
-    if (tab !== "prompts") {
-      setFocusedPromptId(null);
-    }
-    router.replace(`/ai-nghien-cuu?tab=${tab}`, { scroll: false });
-  };
-
   const handleJumpToToolsForStage = (stageId: StageId) => {
-    setToolStageFilter(stageId);
-    setActiveTab("tools");
-    router.replace("/ai-nghien-cuu?tab=tools", { scroll: false });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    try {
+      sessionStorage.setItem(STORAGE_STAGE_KEY, stageId);
+    } catch {
+      // Ignore
+    }
+    router.push(TAB_ROUTES.tools);
   };
 
   const handleJumpToPrompt = (promptId: string) => {
-    setFocusedPromptId(promptId);
-    setActiveTab("prompts");
-    router.replace("/ai-nghien-cuu?tab=prompts", { scroll: false });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    try {
+      sessionStorage.setItem(STORAGE_PROMPT_FOCUS_KEY, promptId);
+    } catch {
+      // Ignore
+    }
+    router.push(TAB_ROUTES.prompts);
   };
 
   const handleHandoffToolsToDisclosure = (toolIds: string[]) => {
-    setHandoffToolIds(toolIds);
-    setActiveTab("disclosure");
-    router.replace("/ai-nghien-cuu?tab=disclosure", { scroll: false });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    showToast(
-      languageMode === "en"
-        ? "Loaded recommended tools into AI Disclosure Builder"
-        : "Đã nạp bộ công cụ gợi ý vào Trình tạo Khai báo AI"
-    );
+    try {
+      sessionStorage.setItem(STORAGE_HANDOFF_TOOLS_KEY, JSON.stringify(toolIds));
+    } catch {
+      // Ignore
+    }
+    router.push(TAB_ROUTES.disclosure);
   };
 
   const isEn = languageMode === "en";
@@ -165,7 +200,7 @@ function AiResearchHubContent({
           onToggleTheme={handleToggleTheme}
         />
 
-        {/* Sub-Header */}
+        {/* Sub-Header with real URL links */}
         <div className="no-print border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/90 backdrop-blur-sm sticky top-16 z-40">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
@@ -188,7 +223,6 @@ function AiResearchHubContent({
 
             <div className="flex items-center gap-2 overflow-x-auto max-w-full">
               <div
-                role="tablist"
                 aria-label={isEn ? "AI Hub sections" : "Các phân khu AI Hub"}
                 className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold"
               >
@@ -196,13 +230,11 @@ function AiResearchHubContent({
                   const Icon = tab.icon;
                   const active = activeTab === tab.id;
                   return (
-                    <button
+                    <Link
                       key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => switchTab(tab.id)}
-                      className={`px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                      href={tab.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap ${
                         active
                           ? "bg-white dark:bg-cyan-600 text-cyan-700 dark:text-white shadow-xs"
                           : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -210,7 +242,7 @@ function AiResearchHubContent({
                     >
                       <Icon size={13} className="shrink-0" />
                       <span>{isEn ? tab.labelEn : tab.labelVi}</span>
-                    </button>
+                    </Link>
                   );
                 })}
               </div>
@@ -233,7 +265,7 @@ function AiResearchHubContent({
             <WorkflowMapView
               languageMode={languageMode}
               projectContext={projectContext}
-              onChangeContext={setProjectContext}
+              onChangeContext={handleUpdateContext}
               onJumpToToolsForStage={handleJumpToToolsForStage}
               onJumpToPrompt={handleJumpToPrompt}
               onToast={showToast}
@@ -250,7 +282,7 @@ function AiResearchHubContent({
             <PromptLibraryView
               languageMode={languageMode}
               projectContext={projectContext}
-              onChangeContext={setProjectContext}
+              onChangeContext={handleUpdateContext}
               focusedPromptId={focusedPromptId}
               onClearFocus={() => setFocusedPromptId(null)}
               onToast={showToast}
@@ -278,15 +310,14 @@ function AiResearchHubContent({
                   ? "Official International AI Publishing Guidelines:"
                   : "Nguồn chính sách AI xuất bản quốc tế chính thức:"}
               </div>
-              <button
-                type="button"
-                onClick={() => switchTab("disclosure")}
-                className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline cursor-pointer"
+              <Link
+                href={TAB_ROUTES.disclosure}
+                className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline"
               >
                 {isEn
                   ? "Open Compliance & Disclosure →"
                   : "Mở Kiểm tra Tuân thủ & Khai báo →"}
-              </button>
+              </Link>
             </div>
             <div className="flex flex-wrap gap-2">
               {OFFICIAL_AI_POLICY_LINKS.map((link) => (

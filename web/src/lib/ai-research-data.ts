@@ -478,12 +478,12 @@ export const WORKFLOW_STAGES: WorkflowStage[] = [
       {
         labelVi: "Mở Trình tạo Khai báo AI",
         labelEn: "Open AI Disclosure Builder",
-        href: "/ai-nghien-cuu?tab=disclosure",
+        href: "/ai-nghien-cuu/khai-bao",
       },
       {
         labelVi: "Đọc cẩm nang Kiểm chứng trích dẫn",
         labelEn: "Read Citation Verification Guide",
-        href: "/ai-nghien-cuu?tab=guides",
+        href: "/ai-nghien-cuu/cam-nang",
       },
     ],
   },
