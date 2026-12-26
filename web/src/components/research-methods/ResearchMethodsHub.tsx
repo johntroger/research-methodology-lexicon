@@ -323,7 +323,7 @@ export default function ResearchMethodsHub() {
 
         {/* Sub-Header: 5 Interactive Labs + Persistent Workspace Bar */}
         <div className="no-print border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/90 backdrop-blur-sm sticky top-16 z-40">
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-sm shrink-0">
                 <Compass size={18} />
@@ -374,7 +374,7 @@ export default function ResearchMethodsHub() {
 
           {/* Saved Methodology Workspace Strip */}
           <div className="border-t border-slate-100 dark:border-slate-800/70 bg-slate-50/80 dark:bg-slate-900/60">
-            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+            <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1 font-bold text-amber-700 dark:text-amber-400">
                   <Bookmark size={12} />
@@ -408,7 +408,7 @@ export default function ResearchMethodsHub() {
           </div>
         </div>
 
-        <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
           {viewMode === "power" && (
             <SampleSizeCalculatorView
               languageMode={languageMode}

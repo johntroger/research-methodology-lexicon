@@ -195,7 +195,7 @@ export default function FounderProfilePage() {
 
         {/* MAIN CONTENT */}
         <main className="flex-1 px-4 sm:px-8 xl:px-12 py-10 sm:py-14">
-          <div className="max-w-5xl mx-auto space-y-10">
+          <div className="w-full space-y-10">
             {/* HERO PROFILE CARD */}
             <section className="rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/60 dark:shadow-2xl overflow-hidden">
               <div className="h-28 sm:h-36 bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 relative">
@@ -475,7 +475,7 @@ export default function FounderProfilePage() {
 
         {/* FOOTER */}
         <footer className="px-4 sm:px-8 xl:px-12 py-8 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
-          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex flex-col items-center sm:items-start gap-2">
               <div className="flex items-center gap-3">
                 <img src="/images/logo.png" alt="VNEconomics Logo" className="w-7 h-7 object-contain rounded bg-white p-0.5 border border-slate-200" />

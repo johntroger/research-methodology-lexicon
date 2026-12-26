@@ -1145,13 +1145,9 @@ export default function DictionaryApp({
             style={{ width: `${readingProgress}%` }}
           />
 
-          {/* KHUNG NỘI DUNG TỐI ƯU CÔNG THÁI HỌC */}
+          {/* KHUNG NỘI DUNG FULL-SCREEN */}
           <div
-            className={`w-full ${
-              isSidebarCollapsed
-                ? "max-w-5xl lg:max-w-6xl xl:max-w-7xl"
-                : "max-w-4xl lg:max-w-5xl xl:max-w-6xl"
-            } mx-auto space-y-6 ${getFontSizeClass()} print-clean`}
+            className={`w-full space-y-6 ${getFontSizeClass()} print-clean`}
           >
             {/* Thanh điều hướng tức thì trên Mobile (Mobile Instant Navigation Header) */}
             <div className="no-print sm:hidden flex items-center justify-between pb-3 mb-2 border-b border-slate-200 dark:border-slate-800">

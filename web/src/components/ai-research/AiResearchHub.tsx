@@ -202,7 +202,7 @@ function AiResearchHubContent({
 
         {/* Sub-Header with real URL links */}
         <div className="no-print border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/90 backdrop-blur-sm sticky top-16 z-40">
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-600 to-teal-600 flex items-center justify-center text-white shadow-sm shrink-0">
                 <Sparkles size={18} />
@@ -260,7 +260,7 @@ function AiResearchHubContent({
         </div>
 
         {/* Main Workspace */}
-        <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8">
           {activeTab === "workflow" && (
             <WorkflowMapView
               languageMode={languageMode}
@@ -303,7 +303,7 @@ function AiResearchHubContent({
 
         {/* Official References Footer */}
         <footer className="no-print border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 mt-12">
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {isEn

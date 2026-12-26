@@ -250,7 +250,7 @@ export default function ResearchMethodDetailView({
           onToggleTheme={handleToggleTheme}
         />
 
-        <main className="flex-1 max-w-[1160px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
           {/* Breadcrumb & Actions */}
           <div className="no-print flex flex-wrap items-center justify-between gap-3">
             <nav className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">

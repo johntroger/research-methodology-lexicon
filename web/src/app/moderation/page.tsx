@@ -368,7 +368,7 @@ export default function ModerationPage() {
         </div>
       ) : (
         /* 3. BẢNG ĐIỀU KHIỂN CHÍNH (MAIN DASHBOARD) */
-        <main className="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 md:p-8 space-y-6">
+        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-6 md:py-8 space-y-6">
           {/* Hàng Thống kê nhanh */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div className="p-4 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/50 dark:bg-blue-950/20">

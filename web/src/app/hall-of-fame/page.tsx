@@ -159,7 +159,7 @@ export default function HallOfFamePage() {
       />
 
       {/* 2. Khung Nội Dung Chính */}
-      <main className="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 md:p-8 space-y-8">
+      <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-6 md:py-8 space-y-8">
         {/* Hero Banner */}
         <div className="text-center max-w-2xl mx-auto space-y-3 pt-2">
           <div className="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900 text-amber-500 flex items-center justify-center mx-auto shadow-sm">

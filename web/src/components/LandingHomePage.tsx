@@ -413,7 +413,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
         {/* 2. FULL-SCREEN HERO COCKPIT (Edge-to-edge layout) */}
         <section className="relative px-4 sm:px-8 xl:px-12 pt-8 pb-14 border-b border-slate-200 dark:border-slate-800/80 bg-[radial-gradient(ellipse_80%_70%_at_50%_-20%,rgba(59,130,246,0.12),rgba(255,255,255,0))] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(30,58,138,0.35),rgba(7,11,20,0))]">
-          <div className="w-full max-w-[1720px] mx-auto">
+          <div className="w-full">
             
             {/* Top Stat Banner */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-slate-200/80 dark:border-slate-800/70">
@@ -766,7 +766,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
         {/* 2.5. ECOSYSTEM CORE PILLARS (3 Main Modules) */}
         <section id="ecosystem" className="px-4 sm:px-8 xl:px-12 py-12 border-b border-slate-200 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#080C17]">
-          <div className="w-full max-w-[1720px] mx-auto">
+          <div className="w-full">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
               <div>
                 <span className="text-xs font-mono text-indigo-600 dark:text-indigo-400 uppercase tracking-widest block mb-1.5 font-semibold">
@@ -929,7 +929,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
         {/* 3. METHODOLOGICAL TAXONOMY ATLAS (Full-width grid) */}
         <section id="taxonomy" className="px-4 sm:px-8 xl:px-12 py-16 border-b border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0A0F1D]">
-          <div className="w-full max-w-[1720px] mx-auto">
+          <div className="w-full">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
               <div>
                 <span className="text-xs font-mono text-blue-600 dark:text-blue-400 uppercase tracking-widest block mb-2 font-semibold">
@@ -997,7 +997,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
         {/* 4. SCHOLARLY INTEGRITY & Q1 STANDARDS (Full-width grid) */}
         <section id="rigor" className="px-4 sm:px-8 xl:px-12 py-16 border-b border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-[#070B14]">
-          <div className="w-full max-w-[1720px] mx-auto">
+          <div className="w-full">
             <div className="max-w-3xl mb-12">
               <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 uppercase tracking-widest block mb-2 font-semibold">
                 Scholarly Rigor & Provenance
@@ -1094,7 +1094,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
         {/* 5. FULL-WIDTH CALL TO ACTION FOOTER */}
         <footer className="px-4 sm:px-8 xl:px-12 py-12 bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800">
-          <div className="w-full max-w-[1720px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
+          <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
             <div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                 {isEn ? "Ready to dive into the full Lexicon?" : "Sẵn sàng tra cứu toàn bộ Từ điển?"}
@@ -1125,7 +1125,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
             </div>
           </div>
 
-          <div className="w-full max-w-[1720px] mx-auto pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+          <div className="w-full pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
             <div className="space-y-2">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-white border border-slate-200 dark:border-slate-700 flex items-center justify-center p-0.5 shrink-0">

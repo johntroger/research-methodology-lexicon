@@ -461,7 +461,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
       />
 
       {/* 2. BODY CHÍNH */}
-      <main className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-5 sm:py-7 space-y-5">
+      <main className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-7 space-y-5">
         {/* Hero Banner (Gọn gàng hơn để người dùng thấy bộ lọc & kết quả ngay) */}
         <div className="bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-950 text-white rounded-2xl p-5 sm:p-7 shadow-xl relative overflow-hidden border border-emerald-800/40">
           <div className="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none" />

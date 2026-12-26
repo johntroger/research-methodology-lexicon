@@ -410,7 +410,7 @@ function JournalSearchContent() {
       />
 
       {/* 2. BODY CHÍNH (Full width, rộng mở tối đa màn hình) */}
-      <main className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-6 sm:py-8 space-y-6">
+      <main className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-6 sm:py-8 space-y-6">
         
         {/* Banner tiêu đề giới thiệu */}
         <div className="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-950 text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden border border-blue-800/40">

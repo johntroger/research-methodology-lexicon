@@ -262,7 +262,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
 
         {/* 4-Step Pipeline Sub-Header */}
         <div className="no-print border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/90 backdrop-blur-sm sticky top-16 z-40">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div
                 className={`w-9 h-9 rounded-xl font-mono font-bold text-base flex items-center justify-center text-white shadow-sm shrink-0 ${
@@ -353,7 +353,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
 
           {/* Persistent Project Workspace Bar */}
           <div className="border-t border-slate-100 dark:border-slate-800/70 bg-slate-50/80 dark:bg-slate-900/60">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300">
                   <FolderKanban size={13} className="text-purple-600" />
@@ -429,7 +429,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
         </div>
 
         {/* Main Workspace */}
-        <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8">
           {activeLab === "pcc" ? (
             <PccLabView
               languageMode={languageMode}
@@ -480,7 +480,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
 
         {/* Methodology Footer */}
         <footer className="no-print border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 mt-12">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 {isEn
