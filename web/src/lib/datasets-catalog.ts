@@ -1,3 +1,9 @@
+import { EXTRA_BUSINESS_MARKETING_DATASETS } from "./datasets/extra-business-marketing";
+import { EXTRA_ECONOMICS_FINANCE_DATASETS } from "./datasets/extra-economics-finance";
+import { EXTRA_VIETNAM_ASIA_DATASETS } from "./datasets/extra-vietnam-asia";
+import { EXTRA_SOCIETY_EDUCATION_HEALTH_DATASETS } from "./datasets/extra-society-education-health";
+import { EXTRA_GOV_AI_REPOS_DATASETS } from "./datasets/extra-gov-ai-repos";
+
 export interface DatasetItem {
   name: string;
   url: string;
@@ -58,9 +64,12 @@ export const CAT_VI: Record<string, string> = {
   // Nhóm chủ đề mới bổ sung (Business, Management, Marketing, VN/ASEAN, Repos)
   management_and_esg: "Quản trị, Khởi nghiệp & ESG",
   marketing_and_consumer: "Marketing & Hành vi tiêu dùng",
+  tourism_and_hospitality: "Du lịch & Khách sạn",
   vietnam_and_asean: "Việt Nam & ASEAN",
   trade_and_development: "Thương mại & Phát triển toàn cầu",
+  agriculture_and_food: "Nông nghiệp & Lương thực",
   academic_repositories: "Kho dữ liệu Bài báo & Khảo sát",
+  ai_and_data_science: "AI, NLP & Dữ liệu Mở",
 
   // 34 chủ đề gốc từ scopus-wos-bot
   finance: "Tài chính",
@@ -117,6 +126,7 @@ export const DOMAIN_GROUPS: DomainGroupConfig[] = [
     categories: [
       "management_and_esg",
       "marketing_and_consumer",
+      "tourism_and_hospitality",
       "businesses",
       "shopping",
       "patents",
@@ -141,6 +151,7 @@ export const DOMAIN_GROUPS: DomainGroupConfig[] = [
       "personal_finance",
       "macroeconomics",
       "trade_and_development",
+      "agriculture_and_food",
       "working",
       "real_estate",
       "inflation_and_cost_of_living",
@@ -188,6 +199,7 @@ export const DOMAIN_GROUPS: DomainGroupConfig[] = [
     short_en: "Gov & Repos",
     categories: [
       "academic_repositories",
+      "ai_and_data_science",
       "government",
       "politics_and_voting",
       "law",
@@ -1144,6 +1156,11 @@ export const CURATED_EXTRA_DATASETS: DatasetItem[] = [
     featured: true,
     has_vietnam: true,
   },
+  ...EXTRA_BUSINESS_MARKETING_DATASETS,
+  ...EXTRA_ECONOMICS_FINANCE_DATASETS,
+  ...EXTRA_VIETNAM_ASIA_DATASETS,
+  ...EXTRA_SOCIETY_EDUCATION_HEALTH_DATASETS,
+  ...EXTRA_GOV_AI_REPOS_DATASETS,
 ];
 
 export const CAT_ALIASES: Record<string, string[]> = {
@@ -1166,7 +1183,18 @@ export const CAT_ALIASES: Record<string, string[]> = {
   "thuong mai": ["trade_and_development"],
   "xuat nhap khau": ["trade_and_development"],
   "phat trien": ["trade_and_development"],
-  "kho du lieu": ["academic_repositories"],
+  "kho du lieu": ["academic_repositories", "ai_and_data_science"],
+  ai: ["ai_and_data_science"],
+  nlp: ["ai_and_data_science"],
+  "hoc may": ["ai_and_data_science"],
+  "machine learning": ["ai_and_data_science"],
+  "du lich": ["tourism_and_hospitality"],
+  tourism: ["tourism_and_hospitality"],
+  hospitality: ["tourism_and_hospitality"],
+  "nong nghiep": ["agriculture_and_food"],
+  agriculture: ["agriculture_and_food"],
+  "luong thuc": ["agriculture_and_food"],
+  food: ["agriculture_and_food"],
   replication: ["academic_repositories"],
   likert: ["academic_repositories", "marketing_and_consumer"],
   sem: ["academic_repositories", "marketing_and_consumer"],
@@ -1339,8 +1367,16 @@ export const VI_TOKENS: Record<string, string[]> = {
   "chuyen doi so": ["technology", "digital", "fat", "vecom", "ebi"],
   "nha hang": ["restaurant", "vlsp", "yelp", "hospitality"],
   "muc song": ["vhlss", "living standards", "tvsep", "varhs"],
-  tmdt: ["ecommerce", "vecom", "uit", "visfd", "amazon", "olist"],
-  ewom: ["review", "reviews", "visfd", "vlsp", "amazon", "yelp"],
+  tmdt: ["ecommerce", "vecom", "uit", "visfd", "amazon", "olist", "taobao", "retailrocket"],
+  ewom: ["review", "reviews", "visfd", "vlsp", "amazon", "yelp", "tripadvisor", "goodreads"],
+  "dinh gia": ["damodaran", "valuation", "beta", "wacc", "shiller", "pricing"],
+  "trai phieu": ["bond", "bonds", "treasury", "debt", "asianbondsonline"],
+  "thien tai": ["disaster", "em dat", "flood", "climate"],
+  "mat rung": ["forest", "deforestation", "eudr"],
+  "hai quan": ["customs", "tariff", "trade", "wits"],
+  "nang luong tai tao": ["renewable", "irena", "solar", "wind", "energy"],
+  "du lieu lon": ["bigquery", "aws", "common crawl", "gdelt", "kaggle"],
+  "tieng viet": ["vietnam", "vietnamese", "uit", "vlsp", "huggingface", "common voice"],
 
   // Token gốc
   "bien doi khi hau": ["weather", "temperature", "environmental", "precipitation"],
