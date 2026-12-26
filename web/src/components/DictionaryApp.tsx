@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
-import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
+import SiteHeader from "@/components/SiteHeader";
 import {
   Search,
   BookOpen,
@@ -98,18 +98,16 @@ export default function DictionaryApp({
   initialTerms,
   initialAcronyms
 }: DictionaryAppProps) {
-  // State tìm kiếm & danh sách
+  // State tìm kiếm & danh sách (mặc định không tự động nhảy vào mục từ nào khi mở /tra-cuu-tu-dien)
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedId, setSelectedId] = useState<string>(
-    initialTerms[0]?.id || ""
-  );
+  const [selectedId, setSelectedId] = useState<string>("");
   const [filterType, setFilterType] = useState<"term" | "acronym" | "saved">("term");
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isZenMode, setIsZenMode] = useState(false);
   const [fontSizeLevel, setFontSizeLevel] = useState<number>(0);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
-  const [mobileTab, setMobileTab] = useState<"list" | "detail">("detail");
+  const [mobileTab, setMobileTab] = useState<"list" | "detail">("list");
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [isCitationModalOpen, setIsCitationModalOpen] = useState(false);
   const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
@@ -190,8 +188,10 @@ export default function DictionaryApp({
     if (typeof window !== "undefined") {
       localStorage.setItem("rv_lexicon_mode", mode);
       const currentUrl = new URL(window.location.href);
-      currentUrl.searchParams.set("lang", mode);
-      window.history.replaceState(null, "", currentUrl.toString());
+      if (currentUrl.searchParams.has("term") || currentUrl.searchParams.has("q")) {
+        currentUrl.searchParams.set("lang", mode);
+        window.history.replaceState(null, "", currentUrl.toString());
+      }
     }
   };
 
@@ -307,24 +307,30 @@ export default function DictionaryApp({
           );
         if (exists) {
           setSelectedId(termParam);
+          setMobileTab("detail");
         }
       }
     }
   }, [initialTerms, initialAcronyms]);
 
-  // CẬP NHẬT URL KHI CHỌN TỪ (Không reload trang)
+  // CẬP NHẬT URL KHI NGƯỜI DÙNG CHỦ ĐỘNG CHỌN TỪ HOẶC TÌM KIẾM (Không tự nhảy vào cụm từ khi mở /tra-cuu-tu-dien)
   useEffect(() => {
-    if (typeof window !== "undefined" && selectedId) {
-      const currentUrl = new URL(window.location.href);
+    if (typeof window === "undefined") return;
+    if (!selectedId && !searchQuery.trim()) return;
+
+    const currentUrl = new URL(window.location.href);
+    if (selectedId) {
       currentUrl.searchParams.set("term", selectedId);
-      currentUrl.searchParams.set("lang", languageMode);
-      if (searchQuery) {
-        currentUrl.searchParams.set("q", searchQuery);
-      } else {
-        currentUrl.searchParams.delete("q");
-      }
-      window.history.replaceState(null, "", currentUrl.toString());
+    } else {
+      currentUrl.searchParams.delete("term");
     }
+    if (searchQuery.trim()) {
+      currentUrl.searchParams.set("q", searchQuery.trim());
+    } else {
+      currentUrl.searchParams.delete("q");
+    }
+    currentUrl.searchParams.set("lang", languageMode);
+    window.history.replaceState(null, "", currentUrl.toString());
   }, [selectedId, searchQuery, languageMode]);
 
   // LUÔN CUỘN LÊN ĐỈNH KHI CHỌN MỤC TỪ MỚI
@@ -735,171 +741,117 @@ export default function DictionaryApp({
         isDarkMode ? "dark bg-slate-950 text-slate-100" : "bg-slate-50 text-slate-900"
       }`}
     >
-      {/* 1. THANH HEADER TOÀN TRANG */}
+      {/* 1. THANH HEADER DÙNG CHUNG TOÀN WEBSITE + THANH CÔNG CỤ TỪ ĐIỂN */}
       {!isZenMode && (
         <>
-        <header className="no-print h-16 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-3 sm:px-4 xl:px-6 flex items-center justify-between gap-2">
-          {/* Logo & Tên từ điển */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Link
-              href="/"
-              className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 hover:border-blue-400 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 transition"
-              title={languageMode === "en" ? "Research Methodology Ecosystem Home (/)" : "Trang chủ Hệ sinh thái Phương pháp Nghiên cứu (/)"}
-            >
-              <img
-                src="/images/logo.png"
-                alt="Hệ sinh thái Phương pháp Nghiên cứu"
-                className="w-full h-full object-contain"
-              />
-            </Link>
-            <div className="min-w-0">
-              <h1 className="font-bold text-xs sm:text-sm md:text-base tracking-tight text-slate-900 dark:text-white truncate">
-                {t.app_title}
-              </h1>
+          <SiteHeader
+            languageMode={languageMode}
+            onToggleLanguage={handleToggleLanguage}
+            isDarkMode={isDarkMode}
+            onToggleTheme={handleToggleTheme}
+          />
+          <div className="no-print border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 px-3 sm:px-6 xl:px-10 py-1.5 flex items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 min-w-0">
+              <BookOpen size={14} className="text-blue-600 dark:text-blue-400 shrink-0" />
+              <span className="font-semibold text-slate-700 dark:text-slate-200 truncate">
+                {languageMode === "en"
+                  ? "Methodology Dictionary Workspace"
+                  : "Không gian Tra cứu Từ điển Thuật ngữ"}
+              </span>
+              <span className="hidden md:inline text-[11px] font-mono text-slate-400 dark:text-slate-500">
+                · {initialTerms.length.toLocaleString(languageMode === "en" ? "en-US" : "vi-VN")}{" "}
+                {languageMode === "en" ? "terms" : "thuật ngữ"} ·{" "}
+                {Object.keys(initialAcronyms).length}{" "}
+                {languageMode === "en" ? "acronyms" : "từ viết tắt"}
+              </span>
             </div>
-          </div>
 
-          {/* Thanh tab điều hướng đồng bộ toàn hệ sinh thái */}
-          <SiteNavTabs languageMode={languageMode} />
-
-          {/* Thanh công cụ phải: Bộ chuyển ngôn ngữ Realtime, Góp ý, Phông chữ, Theme, Zen, Auth */}
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-            {/* Realtime Language Switcher Pill [ 🇻🇳 Anh - Việt | 🌐 English ] */}
-            <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 p-0.5 bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold mr-1">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
-                onClick={() => handleToggleLanguage("vi")}
-                className={`px-2 py-1 rounded-md transition flex items-center gap-1 ${
-                  languageMode === "vi"
-                    ? "bg-white dark:bg-slate-700 text-blue-700 dark:text-blue-300 shadow-xs font-bold"
-                    : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
-                }`}
-                title="Chuyển sang ấn bản Song ngữ Anh - Việt"
+                onClick={() => setIsFeedbackModalOpen(true)}
+                className="px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 rounded-lg transition flex items-center gap-1 cursor-pointer"
+                title={t.feedback_tooltip}
               >
-                <span>🇻🇳</span>
-                <span className="hidden md:inline">Anh - Việt</span>
+                <MessageSquarePlus size={13} />
+                <span className="hidden sm:inline">{t.feedback_button}</span>
               </button>
+
               <button
-                onClick={() => handleToggleLanguage("en")}
-                className={`px-2 py-1 rounded-md transition flex items-center gap-1 ${
+                onClick={() => setIsZenMode(true)}
+                className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition hidden md:inline-flex cursor-pointer"
+                title={t.zen_tooltip}
+              >
+                <Maximize2 size={14} />
+              </button>
+
+              <button
+                onClick={() => window.print()}
+                className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition hidden md:inline-flex cursor-pointer"
+                title={t.print_tooltip}
+              >
+                <Printer size={14} />
+              </button>
+
+              <Link
+                href="/moderation"
+                className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 dark:hover:text-blue-400 transition hidden sm:inline-flex"
+                title={
                   languageMode === "en"
-                    ? "bg-blue-600 text-white shadow-xs font-bold"
-                    : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
-                }`}
-                title="Switch to Monolingual Academic English Edition"
+                    ? "Editorial Moderation Dashboard"
+                    : "Bảng điều khiển Kiểm duyệt Học thuật"
+                }
               >
-                <Globe size={12} className={languageMode === "en" ? "text-white" : "text-slate-500"} />
-                <span className="hidden md:inline">English</span>
-              </button>
-            </div>
+                <ShieldCheck size={14} className="text-blue-600 dark:text-blue-400" />
+              </Link>
 
-            {/* Nút Góp ý học thuật toàn trang */}
-            <button
-              onClick={() => setIsFeedbackModalOpen(true)}
-              className="px-2 py-1 sm:px-2.5 sm:py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 rounded-lg transition flex items-center gap-1"
-              title={t.feedback_tooltip}
-            >
-              <MessageSquarePlus size={14} />
-              <span className="hidden sm:inline">{t.feedback_button}</span>
-            </button>
-
-            <BuyMeCoffeeButton
-              languageMode={languageMode}
-              size="sm"
-              labelClassName="hidden xl:inline"
-            />
-
-            {/* Chế độ Sáng / Tối */}
-            <button
-              onClick={handleToggleTheme}
-              className="p-1.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
-              title={isDarkMode ? t.mode_light : t.mode_dark}
-            >
-              {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-
-            {/* Chế độ Zen Mode */}
-            <button
-              onClick={() => setIsZenMode(true)}
-              className="p-1.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition hidden md:inline-flex"
-              title={t.zen_tooltip}
-            >
-              <Maximize2 size={16} />
-            </button>
-
-            {/* In ấn Ctrl + P */}
-            <button
-              onClick={() => window.print()}
-              className="p-1.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition hidden md:inline-flex"
-              title={t.print_tooltip}
-            >
-              <Printer size={16} />
-            </button>
-
-            {/* Bảng Vinh danh Học giả (Scholarly Hall of Fame Phase 4) */}
-            <Link
-              href="/hall-of-fame"
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800 transition flex items-center gap-1 text-xs font-semibold"
-              title={languageMode === "en" ? "Scholarly Hall of Fame" : "Bảng Vinh Danh Học Giả"}
-            >
-              <Trophy size={14} className="text-amber-500" />
-              <span className="hidden md:inline">{languageMode === "en" ? "Hall of Fame" : "Vinh danh"}</span>
-            </Link>
-
-            {/* Bảng điều khiển Kiểm duyệt Học thuật (Wiki Moderation Phase 2) */}
-            <Link
-              href="/moderation"
-              className="p-1.5 sm:p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 dark:hover:text-blue-400 transition hidden sm:inline-flex"
-              title={languageMode === "en" ? "Editorial Moderation Dashboard" : "Bảng điều khiển Kiểm duyệt Học thuật (Editorial Moderation Dashboard)"}
-            >
-              <ShieldCheck size={16} className="text-blue-600 dark:text-blue-400" />
-            </Link>
-
-            {/* Google Authentication (Login / Profile) */}
-            <div className="border-l border-slate-200 dark:border-slate-800 pl-1 sm:pl-1.5 ml-0.5">
-              {currentUser ? (
-                <div className="flex items-center gap-1.5">
-                  {currentUser.photoURL ? (
-                    <img
-                      src={currentUser.photoURL}
-                      alt={currentUser.displayName || "User"}
-                      className="w-7 h-7 rounded-full border border-blue-500 shadow-xs"
-                      title={currentUser.displayName || currentUser.email || "User"}
-                    />
-                  ) : (
-                    <div className="w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-xs">
-                      {currentUser.email ? currentUser.email[0].toUpperCase() : "U"}
-                    </div>
-                  )}
-                  <Link
-                    href="/my-contributions"
-                    className="p-1 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition"
-                    title={languageMode === "en" ? "My Submissions & Certificates" : "Hồ sơ Đóng góp & Chứng nhận của tôi"}
-                  >
-                    <FileText size={15} />
-                  </Link>
+              <div className="border-l border-slate-200 dark:border-slate-700 pl-1.5 ml-0.5">
+                {currentUser ? (
+                  <div className="flex items-center gap-1.5">
+                    {currentUser.photoURL ? (
+                      <img
+                        src={currentUser.photoURL}
+                        alt={currentUser.displayName || "User"}
+                        className="w-6 h-6 rounded-full border border-blue-500 shadow-xs"
+                        title={currentUser.displayName || currentUser.email || "User"}
+                      />
+                    ) : (
+                      <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-[11px]">
+                        {currentUser.email ? currentUser.email[0].toUpperCase() : "U"}
+                      </div>
+                    )}
+                    <Link
+                      href="/my-contributions"
+                      className="p-1 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition"
+                      title={
+                        languageMode === "en"
+                          ? "My Submissions & Certificates"
+                          : "Hồ sơ Đóng góp & Chứng nhận của tôi"
+                      }
+                    >
+                      <FileText size={14} />
+                    </Link>
+                    <button
+                      onClick={handleLogout}
+                      className="p-1 rounded-lg text-slate-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer"
+                      title={t.logout_tooltip}
+                    >
+                      <LogOut size={14} />
+                    </button>
+                  </div>
+                ) : (
                   <button
-                    onClick={handleLogout}
-                    className="p-1 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
-                    title={t.logout_tooltip}
+                    onClick={() => setIsLoginModalOpen(true)}
+                    disabled={authLoading}
+                    className="px-2.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg transition flex items-center gap-1 shadow-2xs cursor-pointer"
+                    title={t.login_tooltip}
                   >
-                    <LogOut size={15} />
+                    <LogIn size={13} className="text-blue-600 dark:text-blue-400" />
+                    <span className="hidden sm:inline">{authLoading ? "..." : t.login_button}</span>
                   </button>
-                </div>
-              ) : (
-                <button
-                  onClick={() => setIsLoginModalOpen(true)}
-                  disabled={authLoading}
-                  className="px-2 py-1 sm:px-2.5 sm:py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition flex items-center gap-1 shadow-xs"
-                  title={t.login_tooltip}
-                >
-                  <LogIn size={13} className="text-blue-600 dark:text-blue-400" />
-                  <span className="hidden sm:inline">{authLoading ? "..." : t.login_button}</span>
-                </button>
-              )}
+                )}
+              </div>
             </div>
           </div>
-        </header>
-        <MobileSiteNavBar languageMode={languageMode} />
         </>
       )}
 
@@ -1969,6 +1921,80 @@ export default function DictionaryApp({
                   </section>
                 )}
               </article>
+            )}
+
+            {/* TRẠNG THÁI CHỜ KHI CHƯA CHỌN MỤC TỪ NÀO (/tra-cuu-tu-dien sạch) */}
+            {!activeTerm && !activeAcronym && (
+              <div className="max-w-2xl mx-auto py-8 sm:py-12 space-y-6">
+                <div className="text-center space-y-3">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold">
+                    <BookOpen size={14} />
+                    <span>
+                      {languageMode === "en"
+                        ? `${initialTerms.length.toLocaleString("en-US")} Terms · ${Object.keys(initialAcronyms).length} Acronyms`
+                        : `${initialTerms.length.toLocaleString("vi-VN")} Thuật ngữ · ${Object.keys(initialAcronyms).length} Từ viết tắt`}
+                    </span>
+                  </div>
+                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                    {languageMode === "en"
+                      ? "Select or search a methodology term"
+                      : "Chọn hoặc tìm kiếm thuật ngữ phương pháp nghiên cứu"}
+                  </h2>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {languageMode === "en"
+                      ? "Browse the index on the left, press Ctrl + K to open quick search, or jump directly to one of the foundational Q1 concepts below."
+                      : "Chọn một mục từ ở danh sách bên trái, nhấn Ctrl + K để tìm kiếm nhanh, hoặc mở trực tiếp một khái niệm nền tảng chuẩn Q1 bên dưới."}
+                  </p>
+                </div>
+
+                <div className="flex justify-center">
+                  <button
+                    onClick={() => setIsCommandPaletteOpen(true)}
+                    className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-sm text-slate-600 dark:text-slate-300 shadow-xs transition cursor-pointer"
+                  >
+                    <Search size={16} className="text-blue-600 dark:text-blue-400" />
+                    <span>
+                      {languageMode === "en"
+                        ? "Quick search terms, acronyms, cutoffs..."
+                        : "Tìm nhanh thuật ngữ, từ viết tắt, ngưỡng kiểm định..."}
+                    </span>
+                    <kbd className="px-1.5 py-0.5 text-[11px] font-mono rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500">
+                      Ctrl + K
+                    </kbd>
+                  </button>
+                </div>
+
+                <div className="pt-2">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 text-center mb-3">
+                    {languageMode === "en"
+                      ? "Popular Foundational Concepts"
+                      : "Khái niệm nền tảng tra cứu nhiều nhất"}
+                  </div>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {[
+                      { id: "construct-validity", label: "Construct Validity" },
+                      { id: "endogeneity", label: "Endogeneity (IV / 2SLS)" },
+                      { id: "discriminant-validity-htmt", label: "HTMT Ratio" },
+                      { id: "difference-in-differences", label: "Difference-in-Differences" },
+                      { id: "common-method-bias", label: "Common Method Bias" },
+                      { id: "gioia-methodology", label: "Gioia Methodology" },
+                      { id: "critical-realism", label: "Critical Realism" },
+                      { id: "systematic-literature-review", label: "PRISMA 2020" },
+                    ].map((item) => (
+                      <button
+                        key={item.id}
+                        onClick={() => {
+                          setSelectedId(item.id);
+                          setMobileTab("detail");
+                        }}
+                        className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-700 dark:hover:text-blue-300 transition shadow-2xs cursor-pointer"
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
             )}
           </div>
         </main>

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo, useRef, Suspense } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
-import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
+import SiteHeader from "@/components/SiteHeader";
 import { useSearchParams } from "next/navigation";
 import {
   Search,
@@ -452,105 +452,13 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           : "min-h-screen bg-slate-50 text-slate-900"
       }
     >
-      {/* 1. TOP HEADER */}
-      <header className="sticky top-0 z-40 h-16 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070B14]/95 backdrop-blur px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <Link
-            href="/"
-            className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 hover:scale-105 transition"
-            title="Trang chủ Hệ sinh thái Phương pháp Nghiên cứu"
-          >
-            <img
-              src="/images/logo.png"
-              alt="VNEconomics Research Methodology Lexicon"
-              className="w-full h-full object-contain"
-            />
-          </Link>
-
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold uppercase block">
-                OPEN RESEARCH DATASETS
-              </span>
-              <span className="hidden sm:inline-block px-2 py-0.2 rounded-full text-[9px] font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-700 uppercase">
-                {catalog.total} Datasets
-              </span>
-            </div>
-            <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
-              {isEn
-                ? "Open Datasets Directory for Social Science, Business & Marketing"
-                : "Kho Dữ liệu Mở cho Nghiên cứu Khoa học, Kinh tế & Quản trị"}
-            </h1>
-          </div>
-        </div>
-
-        {/* Thanh tab điều hướng đồng bộ toàn hệ sinh thái */}
-        <SiteNavTabs languageMode={languageMode} />
-
-        {/* Action Controls */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={handleCopyShareLink}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition cursor-pointer"
-            title="Sao chép liên kết kết quả lọc hiện tại"
-          >
-            {copiedShareLink ? (
-              <Check size={14} className="text-emerald-500" />
-            ) : (
-              <Share2 size={14} />
-            )}
-            <span>
-              {copiedShareLink
-                ? isEn
-                  ? "Copied!"
-                  : "Đã chép!"
-                : isEn
-                  ? "Share"
-                  : "Chia sẻ"}
-            </span>
-          </button>
-
-          <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 p-0.5 bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold">
-            <button
-              onClick={() => handleToggleLanguage("vi")}
-              className={`px-2.5 py-1 rounded-md transition flex items-center gap-1 cursor-pointer ${
-                languageMode === "vi"
-                  ? "bg-white dark:bg-emerald-600 text-emerald-700 dark:text-white shadow-xs font-bold"
-                  : "text-slate-500 hover:text-slate-800 dark:text-slate-400"
-              }`}
-            >
-              <span>🇻🇳</span>
-              <span className="hidden md:inline">Song ngữ</span>
-            </button>
-            <button
-              onClick={() => handleToggleLanguage("en")}
-              className={`px-2.5 py-1 rounded-md transition flex items-center gap-1 cursor-pointer ${
-                languageMode === "en"
-                  ? "bg-emerald-600 text-white shadow-xs font-bold"
-                  : "text-slate-500 hover:text-slate-800 dark:text-slate-400"
-              }`}
-            >
-              <Globe size={12} />
-              <span className="hidden md:inline">English</span>
-            </button>
-          </div>
-
-          <BuyMeCoffeeButton
-            languageMode={languageMode}
-            size="sm"
-            labelClassName="hidden lg:inline"
-          />
-
-          <button
-            onClick={handleToggleTheme}
-            className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
-            title={isDarkMode ? "Chuyển sang chế độ Sáng" : "Chuyển sang chế độ Tối"}
-          >
-            {isDarkMode ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} />}
-          </button>
-        </div>
-      </header>
-      <MobileSiteNavBar languageMode={languageMode} />
+      {/* 1. UNIFIED SITE HEADER */}
+      <SiteHeader
+        languageMode={languageMode}
+        onToggleLanguage={handleToggleLanguage}
+        isDarkMode={isDarkMode}
+        onToggleTheme={handleToggleTheme}
+      />
 
       {/* 2. BODY CHÍNH */}
       <main className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-5 sm:py-7 space-y-5">

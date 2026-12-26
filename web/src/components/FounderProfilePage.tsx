@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
-import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
+import SiteHeader from "@/components/SiteHeader";
 import {
   ArrowLeft,
   ArrowRight,
@@ -185,73 +185,13 @@ export default function FounderProfilePage() {
   return (
     <div className={isDarkMode ? "dark w-full min-h-screen" : "w-full min-h-screen"}>
       <div className="w-full min-h-screen bg-slate-50 dark:bg-[#070B14] text-slate-900 dark:text-slate-100 transition-colors duration-200 flex flex-col">
-        {/* TOP HEADER */}
-        <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-[#070B14]/90 backdrop-blur-md px-4 sm:px-6 xl:px-10 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/"
-              className="flex items-center gap-2.5 group"
-              title={isEn ? "Back to Home (/)" : "Quay lại Trang chủ (/)"}
-            >
-              <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0">
-                <img
-                  src="/images/logo.png"
-                  alt="VNEconomics Research Methodology Lexicon"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div className="whitespace-nowrap">
-                <span className="text-[10px] font-mono tracking-widest text-blue-600 dark:text-blue-400 block uppercase leading-none mb-0.5">
-                  Founder &amp; Lead Editor
-                </span>
-                <span className="font-serif font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight block leading-tight">
-                  {isEn ? "Tran Thanh Tung, MBA" : "ThS. Trần Thanh Tùng"}
-                </span>
-              </div>
-            </Link>
-          </div>
-
-          <SiteNavTabs languageMode={languageMode} />
-
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 p-0.5 bg-slate-100 dark:bg-slate-900/80 text-xs font-semibold whitespace-nowrap">
-              <button
-                onClick={() => handleToggleLanguage("vi")}
-                className={`px-2.5 py-1 rounded-md transition flex items-center gap-1.5 cursor-pointer ${
-                  !isEn ? "bg-white dark:bg-blue-600 text-blue-700 dark:text-white shadow-xs font-bold" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-                }`}
-              >
-                <span>🇻🇳</span>
-                <span className="hidden sm:inline">Tiếng Việt</span>
-              </button>
-              <button
-                onClick={() => handleToggleLanguage("en")}
-                className={`px-2.5 py-1 rounded-md transition flex items-center gap-1.5 cursor-pointer ${
-                  isEn ? "bg-blue-600 text-white shadow-xs font-bold" : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-                }`}
-              >
-                <Globe size={13} />
-                <span className="hidden sm:inline">English</span>
-              </button>
-            </div>
-
-            <BuyMeCoffeeButton
-              languageMode={languageMode}
-              size="sm"
-              labelClassName="hidden md:inline"
-            />
-
-            <button
-              onClick={handleToggleTheme}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shadow-2xs shrink-0"
-              title={isDarkMode ? (isEn ? "Switch to Light Mode" : "Chuyển sang Chế độ Sáng") : (isEn ? "Switch to Dark Mode" : "Chuyển sang Chế độ Tối")}
-              aria-label="Toggle theme mode"
-            >
-              {isDarkMode ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-slate-600" />}
-            </button>
-          </div>
-        </header>
-        <MobileSiteNavBar languageMode={languageMode} />
+        {/* UNIFIED SITE HEADER */}
+        <SiteHeader
+          languageMode={languageMode}
+          onToggleLanguage={handleToggleLanguage}
+          isDarkMode={isDarkMode}
+          onToggleTheme={handleToggleTheme}
+        />
 
         {/* MAIN CONTENT */}
         <main className="flex-1 px-4 sm:px-8 xl:px-12 py-10 sm:py-14">

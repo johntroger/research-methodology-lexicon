@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
+import SiteHeader from "@/components/SiteHeader";
 import { 
   Trophy, 
   ArrowLeft, 
@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { ScholarContributor } from "@/lib/types";
 import { fetchHallOfFameScholars } from "@/lib/firebase-service";
+import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 
 export default function HallOfFamePage() {
   const [scholars, setScholars] = useState<ScholarContributor[]>([]);
@@ -32,16 +33,24 @@ export default function HallOfFamePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedBadge, setSelectedBadge] = useState<"all" | "senior_fellow" | "contributing_scholar" | "peer_reviewer">("all");
   const [languageMode, setLanguageMode] = useState<"vi" | "en">("vi");
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
-  // Đọc ngôn ngữ lưu sẵn
+  // Đọc ngôn ngữ & theme lưu sẵn
   useEffect(() => {
     if (typeof window !== "undefined") {
       const savedLang = localStorage.getItem("rv_lexicon_mode");
       if (savedLang === "en" || savedLang === "vi") {
         setLanguageMode(savedLang);
       }
+      setIsDarkMode(initDocumentTheme());
     }
   }, []);
+
+  const handleToggleTheme = () => {
+    const nextDark = !isDarkMode;
+    setIsDarkMode(nextDark);
+    applyDocumentTheme(nextDark, nextDark ? "dark" : "light");
+  };
 
   const isEn = languageMode === "en";
 
@@ -141,55 +150,13 @@ export default function HallOfFamePage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans">
-      {/* 1. Header Điều hướng */}
-      <header className="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-4 sm:px-6 xl:px-8 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <Link
-            href="/"
-            className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 hover:scale-105 transition"
-            title="Trang chủ Hệ sinh thái Phương pháp Nghiên cứu"
-          >
-            <img
-              src="/images/logo.png"
-              alt="Hệ sinh thái Phương pháp Nghiên cứu"
-              className="w-full h-full object-contain"
-            />
-          </Link>
-          <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2 truncate">
-            <Trophy size={17} className="text-amber-500 shrink-0" />
-            <span className="truncate">{t.title}</span>
-          </h1>
-        </div>
-
-        <SiteNavTabs languageMode={languageMode} />
-
-        {/* Nút Chuyển đổi Ngôn ngữ */}
-        <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 p-0.5 bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold">
-          <button
-            onClick={() => handleToggleLang("vi")}
-            className={`px-2 py-1 rounded-md transition flex items-center gap-1 ${
-              languageMode === "vi"
-                ? "bg-white dark:bg-slate-700 text-blue-700 dark:text-blue-300 shadow-xs font-bold"
-                : "text-slate-500 hover:text-slate-800"
-            }`}
-          >
-            <span>🇻🇳</span>
-            <span className="hidden md:inline">Anh - Việt</span>
-          </button>
-          <button
-            onClick={() => handleToggleLang("en")}
-            className={`px-2 py-1 rounded-md transition flex items-center gap-1 ${
-              languageMode === "en"
-                ? "bg-blue-600 text-white shadow-xs font-bold"
-                : "text-slate-500 hover:text-slate-800"
-            }`}
-          >
-            <Globe size={12} className={languageMode === "en" ? "text-white" : "text-slate-500"} />
-            <span className="hidden md:inline">English</span>
-          </button>
-        </div>
-      </header>
-      <MobileSiteNavBar languageMode={languageMode} />
+      {/* 1. UNIFIED SITE HEADER */}
+      <SiteHeader
+        languageMode={languageMode}
+        onToggleLanguage={handleToggleLang}
+        isDarkMode={isDarkMode}
+        onToggleTheme={handleToggleTheme}
+      />
 
       {/* 2. Khung Nội Dung Chính */}
       <main className="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 md:p-8 space-y-8">
