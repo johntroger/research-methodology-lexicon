@@ -19,6 +19,7 @@ import {
   Database,
   ShieldCheck,
   Lightbulb,
+  Bookmark,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
@@ -65,8 +66,9 @@ export default function ResearchMethodDetailView({
   const [loadingApply, setLoadingApply] = useState(false);
   const [applyResult, setApplyResult] = useState<ApplyMethodResult | null>(null);
 
-  // Interactive Reporting Checklist state
+  // Interactive Reporting Checklist state (persisted in localStorage)
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
+  const [isShortlisted, setIsShortlisted] = useState(false);
 
   useEffect(() => {
     const dark = initDocumentTheme();
@@ -75,7 +77,43 @@ export default function ResearchMethodDetailView({
     if (savedLang === "en" || savedLang === "vi") {
       setLanguageMode(savedLang);
     }
-  }, []);
+    try {
+      const rawChecks = localStorage.getItem("rv_method_checklists_v1");
+      if (rawChecks) {
+        const parsed = JSON.parse(rawChecks);
+        if (Array.isArray(parsed?.[method.slug])) {
+          setCheckedItems(parsed[method.slug]);
+        }
+      }
+      const rawWs = localStorage.getItem("rv_methodology_workspace_v1");
+      if (rawWs) {
+        const ws = JSON.parse(rawWs);
+        if (Array.isArray(ws?.shortlistSlugs)) {
+          setIsShortlisted(ws.shortlistSlugs.includes(method.slug));
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, [method.slug]);
+
+  const toggleShortlist = () => {
+    try {
+      const rawWs = localStorage.getItem("rv_methodology_workspace_v1");
+      const ws = rawWs
+        ? JSON.parse(rawWs)
+        : { shortlistSlugs: [], lastSampleSummary: "", lastDagFormula: "", lastCsvSummary: "" };
+      const list: string[] = Array.isArray(ws.shortlistSlugs) ? ws.shortlistSlugs : [];
+      const next = list.includes(method.slug)
+        ? list.filter((s) => s !== method.slug)
+        : [...list, method.slug];
+      ws.shortlistSlugs = next;
+      localStorage.setItem("rv_methodology_workspace_v1", JSON.stringify(ws));
+      setIsShortlisted(next.includes(method.slug));
+    } catch {
+      // ignore
+    }
+  };
 
   const handleToggleLanguage = (mode: "vi" | "en") => {
     setLanguageMode(mode);
@@ -179,9 +217,20 @@ export default function ResearchMethodDetailView({
   };
 
   const toggleCheck = (idx: number) => {
-    setCheckedItems((prev) =>
-      prev.includes(idx) ? prev.filter((x) => x !== idx) : [...prev, idx]
-    );
+    setCheckedItems((prev) => {
+      const next = prev.includes(idx)
+        ? prev.filter((x) => x !== idx)
+        : [...prev, idx];
+      try {
+        const raw = localStorage.getItem("rv_method_checklists_v1");
+        const map = raw ? JSON.parse(raw) : {};
+        map[method.slug] = next;
+        localStorage.setItem("rv_method_checklists_v1", JSON.stringify(map));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
   };
 
   const shiftBadgeCls =
@@ -222,6 +271,18 @@ export default function ResearchMethodDetailView({
             </nav>
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleShortlist}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition ${
+                  isShortlisted
+                    ? "border-amber-400 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300"
+                    : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200"
+                }`}
+              >
+                <Bookmark size={13} className={isShortlisted ? "fill-current" : ""} />
+                <span>{isShortlisted ? (isEn ? "Shortlisted" : "Đã lưu") : (isEn ? "Shortlist" : "Lưu phương pháp")}</span>
+              </button>
               <button
                 type="button"
                 onClick={handleCopyUrl}
