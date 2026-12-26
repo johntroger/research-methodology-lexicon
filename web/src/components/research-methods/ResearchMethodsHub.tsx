@@ -13,6 +13,9 @@ import {
   X,
   AlertTriangle,
   Wrench,
+  Loader2,
+  Copy,
+  Check,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
@@ -25,8 +28,11 @@ import {
   MethodGoalTag,
   MethodDataTag,
   AiPreference,
-  recommendMethods,
 } from "@/lib/research-methods-data";
+import {
+  getMethodEnrichment,
+  scoreMethodsFromText,
+} from "@/lib/research-methods-enrichment";
 
 const QUICK_COMPARE_PAIRS: {
   label: string;
@@ -39,6 +45,52 @@ const QUICK_COMPARE_PAIRS: {
   { label: "SLR vs. Bibliometrics", a: "systematic-literature-review", b: "bibliometric-analysis" },
 ];
 
+const SAMPLE_TOPICS = [
+  {
+    labelVi: "Khảo sát Greenwashing (PLS-SEM)",
+    labelEn: "Greenwashing Survey (PLS-SEM)",
+    textVi: "Tôi muốn khảo sát 400 Gen Z bằng bảng hỏi Likert để kiểm định mô hình trung gian Greenwashing đến niềm tin thương hiệu xanh",
+    goal: "test-model" as MethodGoalTag,
+    dataType: "survey" as MethodDataTag,
+  },
+  {
+    labelVi: "Đánh giá chính sách ESG (DID)",
+    labelEn: "ESG Policy Evaluation (DID)",
+    textVi: "Đánh giá tác động nhân quả của chính sách bắt buộc công bố ESG lên chi phí vốn của dữ liệu bảng doanh nghiệp niêm yết ASEAN",
+    goal: "causal" as MethodGoalTag,
+    dataType: "panel-secondary" as MethodDataTag,
+  },
+  {
+    labelVi: "Phỏng vấn nhân viên dùng AI (Gioia)",
+    labelEn: "Employee AI Adoption (Gioia)",
+    textVi: "Phỏng vấn sâu 25 nhân viên ngân hàng để khám phá trải nghiệm thích ứng và lo ngại mất việc khi triển khai AI tạo sinh",
+    goal: "explore" as MethodGoalTag,
+    dataType: "text-interview" as MethodDataTag,
+  },
+  {
+    labelVi: "Tổng quan 3.000 bài báo (SLR)",
+    labelEn: "Review 3,000 Papers (SLR)",
+    textVi: "Tổng quan hệ thống PRISMA và bản đồ tri thức cho 3.000 bài báo Scopus về Live-stream Commerce giai đoạn 2020–2026",
+    goal: "synthesize" as MethodGoalTag,
+    dataType: "papers" as MethodDataTag,
+  },
+];
+
+interface RecommendApiResult {
+  summary: string;
+  recommended: {
+    slug: string;
+    name: string;
+    matchScore: number;
+    whyFit: string;
+    aiRoleForTopic: string;
+    keyRisk: string;
+  }[];
+  designSuggestions: string[];
+  engine: "gemini" | "rule-engine";
+  modelUsed?: string;
+}
+
 export default function ResearchMethodsHub() {
   const [languageMode, setLanguageMode] = useState<"vi" | "en">("vi");
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -47,9 +99,13 @@ export default function ResearchMethodsHub() {
   const [viewMode, setViewMode] = useState<"directory" | "compare">("directory");
 
   // Interactive Method Selector
+  const [topicText, setTopicText] = useState("");
   const [goal, setGoal] = useState<MethodGoalTag>("test-model");
   const [dataType, setDataType] = useState<MethodDataTag>("survey");
   const [aiPref, setAiPref] = useState<AiPreference>("balanced");
+  const [loadingAdvice, setLoadingAdvice] = useState(false);
+  const [adviceResult, setAdviceResult] = useState<RecommendApiResult | null>(null);
+  const [copiedAdvice, setCopiedAdvice] = useState(false);
 
   // Directory Filters
   const [query, setQuery] = useState("");
@@ -83,8 +139,8 @@ export default function ResearchMethodsHub() {
   const isEn = languageMode === "en";
 
   const recommendations = useMemo(
-    () => recommendMethods(goal, dataType, aiPref),
-    [goal, dataType, aiPref]
+    () => scoreMethodsFromText(topicText, goal, dataType, aiPref),
+    [topicText, goal, dataType, aiPref]
   );
 
   const filteredMethods = useMemo(() => {
@@ -107,6 +163,55 @@ export default function ResearchMethodsHub() {
       return hay.includes(q);
     });
   }, [query, groupFilter, shiftFilter]);
+
+  const handleAnalyzeTopic = async () => {
+    const trimmed = topicText.trim();
+    if (!trimmed) return;
+    setLoadingAdvice(true);
+    try {
+      const res = await fetch("/api/research-methods/advisor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "recommend",
+          topicText: trimmed,
+          goal,
+          dataType,
+          aiPref,
+          language: languageMode,
+        }),
+      });
+      const data = await res.json();
+      if (data?.success && data?.result) {
+        setAdviceResult(data.result);
+      }
+    } catch {
+      // ignore
+    } finally {
+      setLoadingAdvice(false);
+    }
+  };
+
+  const handleCopyAdvice = async () => {
+    if (!adviceResult) return;
+    const text = [
+      adviceResult.summary,
+      "",
+      ...adviceResult.recommended.map(
+        (r, i) =>
+          `${i + 1}. ${r.name} (${r.matchScore}%)\n- ${r.whyFit}\n- AI: ${r.aiRoleForTopic}\n- Benchmark/Risk: ${r.keyRisk}`
+      ),
+      "",
+      ...adviceResult.designSuggestions.map((d) => `• ${d}`),
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedAdvice(true);
+      setTimeout(() => setCopiedAdvice(false), 2000);
+    } catch {
+      // ignore
+    }
+  };
 
   const methodA =
     RESEARCH_METHODS.find((m) => m.slug === compareA) ?? RESEARCH_METHODS[0];
@@ -146,8 +251,8 @@ export default function ResearchMethodsHub() {
               <div className="min-w-0">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400 font-bold leading-none mb-0.5">
                   {isEn
-                    ? "Traditional vs. AI-Augmented Methods"
-                    : "Truyền thống ↔ Khi Tích hợp AI"}
+                    ? "Interactive Advisor · Traditional vs. AI-Augmented"
+                    : "Cố vấn Tương tác · Truyền thống ↔ Khi Tích hợp AI"}
                 </div>
                 <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
                   {isEn
@@ -187,25 +292,81 @@ export default function ResearchMethodsHub() {
         </div>
 
         <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-          {/* INTERACTIVE METHOD SELECTOR */}
+          {/* INTERACTIVE TOPIC-TO-METHOD ADVISOR */}
           <section className="rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/90 dark:border-amber-900/60 shadow-sm overflow-hidden">
-            <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/60 dark:from-amber-950/30 dark:via-slate-900 dark:to-orange-950/20">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-amber-700 dark:text-amber-400 mb-1">
+            <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/60 dark:from-amber-950/30 dark:via-slate-900 dark:to-orange-950/20 space-y-2.5">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-amber-700 dark:text-amber-400">
                 <Sparkles size={13} />
                 <span>
                   {isEn
-                    ? "Interactive Method Selector"
-                    : "Bộ Gợi ý Chọn Phương pháp Thông minh"}
+                    ? "Interactive Method Advisor"
+                    : "Cố vấn Chọn Phương pháp Theo Đề tài của bạn"}
                 </span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                 {isEn
-                  ? "Find the right method — and see how AI transforms it"
-                  : "Chọn đúng phương pháp — và xem AI làm thay đổi nó như thế nào"}
+                  ? "Describe your topic & data to get tailored method recommendations"
+                  : "Nhập đề tài & dữ liệu bạn có để nhận gợi ý phương pháp ngay"}
               </h2>
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="text-[11px] font-semibold text-slate-500 mr-1">
+                  {isEn ? "Try sample:" : "Thử nhanh:"}
+                </span>
+                {SAMPLE_TOPICS.map((s) => (
+                  <button
+                    key={s.labelVi}
+                    type="button"
+                    onClick={() => {
+                      setTopicText(s.textVi);
+                      setGoal(s.goal);
+                      setDataType(s.dataType);
+                      setAdviceResult(null);
+                    }}
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-500 hover:text-amber-700 cursor-pointer transition"
+                  >
+                    {isEn ? s.labelEn : s.labelVi}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="p-6 space-y-5">
+              {/* Free-text Topic Input */}
+              <div className="flex flex-col md:flex-row gap-3">
+                <textarea
+                  rows={2}
+                  value={topicText}
+                  onChange={(e) => setTopicText(e.target.value)}
+                  placeholder={
+                    isEn
+                      ? "Describe your research question, target sample, or available data (e.g., policy evaluation on ASEAN listed firms using panel data...)"
+                      : "Mô tả ngắn đề tài, câu hỏi nghiên cứu hoặc dữ liệu bạn có (VD: Tôi có dữ liệu bảng doanh nghiệp niêm yết muốn đánh giá chính sách ESG...)"
+                  }
+                  className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                />
+                <button
+                  type="button"
+                  disabled={loadingAdvice || !topicText.trim()}
+                  onClick={handleAnalyzeTopic}
+                  className="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-sm font-bold shadow-sm transition inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
+                >
+                  {loadingAdvice ? (
+                    <Loader2 size={16} className="animate-spin" />
+                  ) : (
+                    <Sparkles size={16} />
+                  )}
+                  <span>
+                    {loadingAdvice
+                      ? isEn
+                        ? "Analyzing..."
+                        : "Đang phân tích..."
+                      : isEn
+                        ? "Analyze & Advise"
+                        : "Phân tích & Gợi ý AI"}
+                  </span>
+                </button>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
@@ -290,7 +451,7 @@ export default function ResearchMethodsHub() {
                 </div>
               </div>
 
-              {/* Top 3 Recommendations */}
+              {/* Live Keyword-Scored Top 3 Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {recommendations.map((m, idx) => (
                   <Link
@@ -314,18 +475,108 @@ export default function ResearchMethodsHub() {
                       <h3 className="font-serif font-bold text-base text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 transition">
                         {isEn ? m.nameEn : m.nameVi}
                       </h3>
+                      {m.matchedKeywords.length > 0 && (
+                        <div className="flex flex-wrap gap-1">
+                          {m.matchedKeywords.slice(0, 3).map((kw) => (
+                            <span
+                              key={kw}
+                              className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold"
+                            >
+                              ✓ {kw}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                       <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
                         {isEn ? m.aiBreakthroughEn : m.aiBreakthroughVi}
                       </p>
                     </div>
                     <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 inline-flex items-center gap-1">
-                      <span>{isEn ? "Open full profile" : "Xem trang chi tiết"}</span>
+                      <span>{isEn ? "Open full profile" : "Mở trang URL riêng"}</span>
                       <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                     </span>
                   </Link>
                 ))}
               </div>
             </div>
+
+            {/* Deep AI Advisor Panel */}
+            {adviceResult && (
+              <div className="border-t border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/20 p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-600 text-white uppercase">
+                      {adviceResult.engine === "gemini"
+                        ? `Gemini AI · ${adviceResult.modelUsed || "live"}`
+                        : isEn
+                          ? "Smart Rule Engine"
+                          : "Bộ máy Quy tắc Học thuật"}
+                    </span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                      {isEn ? "Tailored Method Report" : "Báo cáo Gợi ý Thiết kế Cá nhân hóa"}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyAdvice}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
+                  >
+                    {copiedAdvice ? <Check size={13} /> : <Copy size={13} />}
+                    <span>{copiedAdvice ? (isEn ? "Copied" : "Đã chép") : (isEn ? "Copy Report" : "Chép báo cáo")}</span>
+                  </button>
+                </div>
+
+                <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  {adviceResult.summary}
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+                  {adviceResult.recommended.map((item) => (
+                    <div
+                      key={item.slug}
+                      className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 flex flex-col justify-between"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="font-serif font-bold text-sm text-slate-900 dark:text-white">
+                          {item.name}
+                        </div>
+                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                          <strong>{isEn ? "Why fit: " : "Lý do phù hợp: "}</strong>
+                          {item.whyFit}
+                        </p>
+                        <p className="text-cyan-800 dark:text-cyan-300 leading-relaxed">
+                          <strong>{isEn ? "AI role: " : "Vai trò AI: "}</strong>
+                          {item.aiRoleForTopic}
+                        </p>
+                        <p className="text-rose-700 dark:text-rose-300 leading-relaxed">
+                          <strong>{isEn ? "Key check: " : "Lưu ý Q1: "}</strong>
+                          {item.keyRisk}
+                        </p>
+                      </div>
+                      <Link
+                        href={`/phuong-phap-nghien-cuu/${item.slug}`}
+                        className="inline-flex items-center gap-1 font-bold text-amber-700 dark:text-amber-400 hover:underline pt-1"
+                      >
+                        <span>{isEn ? "Apply to my topic →" : "Áp dụng vào đề tài →"}</span>
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+
+                {adviceResult.designSuggestions.length > 0 && (
+                  <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1.5">
+                    <div className="font-bold text-slate-800 dark:text-slate-100">
+                      {isEn ? "Sample & Data Benchmarks:" : "Gợi ý cỡ mẫu & dữ liệu chuẩn Q1:"}
+                    </div>
+                    {adviceResult.designSuggestions.map((d, i) => (
+                      <div key={i} className="text-slate-600 dark:text-slate-300">
+                        • {d}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </section>
 
           {viewMode === "directory" ? (
@@ -431,6 +682,7 @@ export default function ResearchMethodsHub() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filteredMethods.map((m) => {
                   const gMeta = METHOD_GROUPS.find((g) => g.id === m.group);
+                  const enr = getMethodEnrichment(m.slug);
                   return (
                     <article
                       key={m.slug}
@@ -460,11 +712,18 @@ export default function ResearchMethodsHub() {
                             {m.nameEn}
                           </div>
                         )}
-                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
                           {isEn ? m.summaryEn : m.summaryVi}
                         </p>
 
-                        <div className="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/40 text-[11px] text-amber-950 dark:text-amber-100 leading-relaxed line-clamp-3">
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">
+                          <strong className="text-slate-700 dark:text-slate-200">
+                            {isEn ? "Benchmark: " : "Ngưỡng Q1: "}
+                          </strong>
+                          {isEn ? enr.benchmarksEn[0] : enr.benchmarksVi[0]}
+                        </div>
+
+                        <div className="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/40 text-[11px] text-amber-950 dark:text-amber-100 leading-relaxed line-clamp-2">
                           <span className="font-bold text-amber-700 dark:text-amber-400">
                             {isEn ? "With AI: " : "Khi có AI: "}
                           </span>
@@ -488,7 +747,7 @@ export default function ResearchMethodsHub() {
                           href={`/phuong-phap-nghien-cuu/${m.slug}`}
                           className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline"
                         >
-                          <span>{isEn ? "Open URL" : "Xem chi tiết"}</span>
+                          <span>{isEn ? "Open workbench" : "Mở hồ sơ & Tương tác"}</span>
                           <ArrowRight size={13} />
                         </Link>
                       </div>
@@ -547,74 +806,77 @@ export default function ResearchMethodsHub() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {[methodA, methodB].map((m) => (
-                  <div
-                    key={m.slug}
-                    className="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 space-y-4"
-                  >
-                    <div>
-                      <span
-                        className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border mb-2 ${getShiftBadgeCls(m.aiShiftLevel)}`}
-                      >
-                        {isEn
-                          ? AI_SHIFT_LABELS[m.aiShiftLevel].en
-                          : AI_SHIFT_LABELS[m.aiShiftLevel].vi}
-                      </span>
-                      <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white">
-                        {isEn ? m.nameEn : m.nameVi}
-                      </h3>
-                    </div>
+                {[methodA, methodB].map((m) => {
+                  const enr = getMethodEnrichment(m.slug);
+                  return (
+                    <div
+                      key={m.slug}
+                      className="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 space-y-4"
+                    >
+                      <div>
+                        <span
+                          className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border mb-2 ${getShiftBadgeCls(m.aiShiftLevel)}`}
+                        >
+                          {isEn
+                            ? AI_SHIFT_LABELS[m.aiShiftLevel].en
+                            : AI_SHIFT_LABELS[m.aiShiftLevel].vi}
+                        </span>
+                        <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white">
+                          {isEn ? m.nameEn : m.nameVi}
+                        </h3>
+                      </div>
 
-                    <div className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                      <strong className="text-slate-900 dark:text-white block mb-0.5">
-                        {isEn ? "Core purpose:" : "Bản chất:"}
-                      </strong>
-                      {isEn ? m.summaryEn : m.summaryVi}
-                    </div>
+                      <div className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                        <strong className="text-slate-900 dark:text-white block mb-0.5">
+                          {isEn ? "Sample & Data:" : "Cỡ mẫu & Dữ liệu:"}
+                        </strong>
+                        {isEn ? enr.sampleAndDataEn : enr.sampleAndDataVi}
+                      </div>
 
-                    <div className="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/40 text-xs leading-relaxed">
-                      <strong className="text-amber-800 dark:text-amber-300 block mb-0.5">
-                        {isEn ? "AI Breakthrough:" : "Thay đổi đột phá khi có AI:"}
-                      </strong>
-                      {isEn ? m.aiBreakthroughEn : m.aiBreakthroughVi}
-                    </div>
+                      <div className="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/40 text-xs leading-relaxed">
+                        <strong className="text-amber-800 dark:text-amber-300 block mb-0.5">
+                          {isEn ? "AI Breakthrough:" : "Thay đổi đột phá khi có AI:"}
+                        </strong>
+                        {isEn ? m.aiBreakthroughEn : m.aiBreakthroughVi}
+                      </div>
 
-                    <div className="text-xs space-y-1">
-                      <strong className="text-slate-800 dark:text-slate-200 flex items-center gap-1">
-                        <Wrench size={12} />
-                        {isEn ? "Tools:" : "Công cụ:"}
-                      </strong>
-                      <div className="flex flex-wrap gap-1">
-                        {[...m.traditionalTools, ...m.aiTools].map((t) => (
-                          <span
-                            key={t}
-                            className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]"
-                          >
-                            {t}
-                          </span>
+                      <div className="text-xs space-y-1">
+                        <strong className="text-slate-800 dark:text-slate-200 flex items-center gap-1">
+                          <Wrench size={12} />
+                          {isEn ? "Tools:" : "Công cụ:"}
+                        </strong>
+                        <div className="flex flex-wrap gap-1">
+                          {[...m.traditionalTools, ...m.aiTools].map((t) => (
+                            <span
+                              key={t}
+                              className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 text-xs space-y-1">
+                        <strong className="text-rose-700 dark:text-rose-300 flex items-center gap-1">
+                          <AlertTriangle size={12} />
+                          {isEn ? "Q1 Pitfalls:" : "Bẫy phản biện Q1:"}
+                        </strong>
+                        {(isEn ? m.q1PitfallsEn : m.q1PitfallsVi).map((p, i) => (
+                          <div key={i}>• {p}</div>
                         ))}
                       </div>
-                    </div>
 
-                    <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 text-xs space-y-1">
-                      <strong className="text-rose-700 dark:text-rose-300 flex items-center gap-1">
-                        <AlertTriangle size={12} />
-                        {isEn ? "Q1 Pitfalls:" : "Bẫy phản biện Q1:"}
-                      </strong>
-                      {(isEn ? m.q1PitfallsEn : m.q1PitfallsVi).map((p, i) => (
-                        <div key={i}>• {p}</div>
-                      ))}
+                      <Link
+                        href={`/phuong-phap-nghien-cuu/${m.slug}`}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline"
+                      >
+                        <span>{isEn ? "Open dedicated workbench" : "Mở trang URL & Tương tác"}</span>
+                        <ArrowRight size={13} />
+                      </Link>
                     </div>
-
-                    <Link
-                      href={`/phuong-phap-nghien-cuu/${m.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline"
-                    >
-                      <span>{isEn ? "Open dedicated URL" : "Mở trang URL riêng"}</span>
-                      <ArrowRight size={13} />
-                    </Link>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           )}
