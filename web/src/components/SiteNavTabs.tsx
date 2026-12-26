@@ -225,87 +225,107 @@ export default function SiteNavTabs({
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >
-              <button
-                type="button"
-                aria-haspopup="menu"
-                aria-expanded={aiMenuOpen}
-                aria-current={isActive ? "page" : undefined}
-                onClick={() => setAiMenuOpen((prev) => !prev)}
-                className={`px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+              <div
+                className={`rounded-lg text-xs font-semibold transition-all duration-150 flex items-center whitespace-nowrap ${
                   isActive
                     ? item.activeColor
                     : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60"
                 }`}
               >
-                <Icon
-                  size={14}
-                  className={`shrink-0 ${
-                    isActive
-                      ? item.iconColor
-                      : "text-slate-400 dark:text-slate-500"
-                  }`}
-                />
-                <span>{isEn ? item.labelEn : item.labelVi}</span>
-                <ChevronDown
-                  size={13}
-                  className={`shrink-0 transition-transform duration-150 ${
-                    aiMenuOpen ? "rotate-180" : ""
-                  } ${
-                    isActive
-                      ? item.iconColor
-                      : "text-slate-400 dark:text-slate-500"
-                  }`}
-                />
-              </button>
+                <Link
+                  href="/ai-nghien-cuu"
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setAiMenuOpen(false)}
+                  className="pl-2 xl:pl-2.5 pr-1 py-1.5 flex items-center gap-1.5"
+                >
+                  <Icon
+                    size={14}
+                    className={`shrink-0 ${
+                      isActive
+                        ? item.iconColor
+                        : "text-slate-400 dark:text-slate-500"
+                    }`}
+                  />
+                  <span>{isEn ? item.labelEn : item.labelVi}</span>
+                </Link>
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={aiMenuOpen}
+                  aria-label={isEn ? "Toggle AI Research submenu" : "Mở menu con AI Nghiên cứu"}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setAiMenuOpen((prev) => !prev);
+                  }}
+                  className="pr-1.5 pl-0.5 py-1.5 flex items-center cursor-pointer"
+                >
+                  <ChevronDown
+                    size={13}
+                    className={`shrink-0 transition-transform duration-150 ${
+                      aiMenuOpen ? "rotate-180" : ""
+                    } ${
+                      isActive
+                        ? item.iconColor
+                        : "text-slate-400 dark:text-slate-500"
+                    }`}
+                  />
+                </button>
+              </div>
 
               {aiMenuOpen && (
-                <div
-                  role="menu"
-                  aria-label={isEn ? "AI in Research sections" : "Các mục AI trong Nghiên cứu"}
-                  className="absolute left-0 top-full mt-2 w-72 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/10 dark:shadow-black/40 p-2 z-50 space-y-1"
-                >
-                  <div className="px-2.5 pt-1.5 pb-1 text-[10px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400">
-                    {isEn ? "AI in Scientific Research" : "AI trong Nghiên cứu Khoa học"}
-                  </div>
-                  {AI_RESEARCH_SUBITEMS.map((sub) => {
-                    const SubIcon = sub.icon;
-                    const subActive =
-                      pathname === sub.href ||
-                      (sub.id === "workflow" &&
-                        (pathname === "/ai-nghien-cuu" ||
-                          pathname === "/ai-research"));
-                    return (
-                      <Link
-                        key={sub.id}
-                        href={sub.href}
-                        role="menuitem"
-                        onClick={() => setAiMenuOpen(false)}
-                        className={`flex items-start gap-2.5 px-2.5 py-2 rounded-xl transition ${
-                          subActive
-                            ? "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 ring-1 ring-cyan-200 dark:ring-cyan-800"
-                            : "text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80"
-                        }`}
-                      >
-                        <div
-                          className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                <div className="absolute left-0 top-full pt-2 z-50">
+                  <div
+                    role="menu"
+                    aria-label={isEn ? "AI in Research sections" : "Các mục AI trong Nghiên cứu"}
+                    className="w-72 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/10 dark:shadow-black/40 p-2 space-y-1"
+                  >
+                    <Link
+                      href="/ai-nghien-cuu"
+                      role="menuitem"
+                      onClick={() => setAiMenuOpen(false)}
+                      className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 transition"
+                    >
+                      <span>
+                        {isEn ? "AI in Scientific Research" : "AI trong Nghiên cứu Khoa học"}
+                      </span>
+                      <span>→</span>
+                    </Link>
+                    {AI_RESEARCH_SUBITEMS.map((sub) => {
+                      const SubIcon = sub.icon;
+                      const subActive = pathname === sub.href;
+                      return (
+                        <Link
+                          key={sub.id}
+                          href={sub.href}
+                          role="menuitem"
+                          onClick={() => setAiMenuOpen(false)}
+                          className={`flex items-start gap-2.5 px-2.5 py-2 rounded-xl transition ${
                             subActive
-                              ? "bg-cyan-600 text-white"
-                              : "bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400"
+                              ? "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 ring-1 ring-cyan-200 dark:ring-cyan-800"
+                              : "text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80"
                           }`}
                         >
-                          <SubIcon size={14} />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold leading-tight">
-                            {isEn ? sub.labelEn : sub.labelVi}
+                          <div
+                            className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                              subActive
+                                ? "bg-cyan-600 text-white"
+                                : "bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400"
+                            }`}
+                          >
+                            <SubIcon size={14} />
                           </div>
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                            {isEn ? sub.descEn : sub.descVi}
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold leading-tight">
+                              {isEn ? sub.labelEn : sub.labelVi}
+                            </div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                              {isEn ? sub.descEn : sub.descVi}
+                            </div>
                           </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </div>
@@ -364,33 +384,44 @@ export function MobileSiteNavBar({
 
           if (item.id === "ai-research") {
             return (
-              <button
+              <div
                 key={item.id}
-                type="button"
-                aria-expanded={mobileAiOpen}
-                onClick={() => setMobileAiOpen((prev) => !prev)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`rounded-lg text-xs font-semibold transition flex items-center whitespace-nowrap shrink-0 ${
                   isActive || mobileAiOpen
                     ? "bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800"
                     : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent"
                 }`}
               >
-                <Icon
-                  size={13}
-                  className={`shrink-0 ${
-                    isActive || mobileAiOpen
-                      ? item.iconColor
-                      : "text-slate-400 dark:text-slate-500"
-                  }`}
-                />
-                <span>{isEn ? item.labelEn : item.labelVi}</span>
-                <ChevronDown
-                  size={12}
-                  className={`transition-transform ${
-                    mobileAiOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
+                <Link
+                  href="/ai-nghien-cuu"
+                  onClick={() => setMobileAiOpen(false)}
+                  className="pl-2.5 pr-1 py-1 flex items-center gap-1"
+                >
+                  <Icon
+                    size={13}
+                    className={`shrink-0 ${
+                      isActive || mobileAiOpen
+                        ? item.iconColor
+                        : "text-slate-400 dark:text-slate-500"
+                    }`}
+                  />
+                  <span>{isEn ? item.labelEn : item.labelVi}</span>
+                </Link>
+                <button
+                  type="button"
+                  aria-expanded={mobileAiOpen}
+                  aria-label={isEn ? "Toggle AI Research submenu" : "Mở menu con AI Nghiên cứu"}
+                  onClick={() => setMobileAiOpen((prev) => !prev)}
+                  className="pr-2 pl-0.5 py-1 flex items-center cursor-pointer"
+                >
+                  <ChevronDown
+                    size={12}
+                    className={`transition-transform ${
+                      mobileAiOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+              </div>
             );
           }
 
