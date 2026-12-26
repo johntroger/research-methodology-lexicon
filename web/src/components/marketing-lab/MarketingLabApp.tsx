@@ -6,6 +6,7 @@ import { Printer, ExternalLink, CheckCircle2 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import PccLabView from "@/components/marketing-lab/PccLabView";
 import BooleanLabView from "@/components/marketing-lab/BooleanLabView";
+import DatabaseLabView from "@/components/marketing-lab/DatabaseLabView";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import { LabTab, HandoffPayload } from "@/lib/marketing-lab-data";
 
@@ -36,13 +37,13 @@ const METHODOLOGY_LINKS = [
   },
 ];
 
-function MarketingLabContent() {
+function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const [languageMode, setLanguageMode] = useState<"vi" | "en">("vi");
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [activeLab, setActiveLab] = useState<LabTab>("pcc");
+  const [activeLab, setActiveLab] = useState<LabTab>(initialLab);
   const [handoffPayload, setHandoffPayload] = useState<HandoffPayload | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -57,7 +58,7 @@ function MarketingLabContent() {
 
   useEffect(() => {
     const labParam = searchParams.get("lab");
-    if (labParam === "boolean" || labParam === "pcc") {
+    if (labParam === "boolean" || labParam === "pcc" || labParam === "database") {
       setActiveLab(labParam);
     }
   }, [searchParams]);
@@ -123,10 +124,12 @@ function MarketingLabContent() {
                 className={`w-9 h-9 rounded-xl font-mono font-bold text-base flex items-center justify-center text-white shadow-sm shrink-0 ${
                   activeLab === "pcc"
                     ? "bg-gradient-to-br from-blue-600 to-purple-600"
-                    : "bg-gradient-to-br from-teal-600 to-blue-600"
+                    : activeLab === "boolean"
+                      ? "bg-gradient-to-br from-teal-600 to-blue-600"
+                      : "bg-gradient-to-br from-[#087f79] to-[#173b50]"
                 }`}
               >
-                {activeLab === "pcc" ? "p•" : "&"}
+                {activeLab === "pcc" ? "p•" : activeLab === "boolean" ? "&" : "db"}
               </div>
               <div className="min-w-0">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-purple-600 dark:text-purple-400 font-bold leading-none mb-0.5">
@@ -137,9 +140,13 @@ function MarketingLabContent() {
                     ? isEn
                       ? "PCC Lab · Research Question & Keyword Builder"
                       : "PCC Lab · Thực hành câu hỏi nghiên cứu Marketing"
-                    : isEn
-                      ? "Boolean Lab · Operators, Precision & Search Log"
-                      : "Boolean Lab · Hiểu toán tử, tìm đúng phạm vi"}
+                    : activeLab === "boolean"
+                      ? isEn
+                        ? "Boolean Lab · Operators, Precision & Search Log"
+                        : "Boolean Lab · Hiểu toán tử, tìm đúng phạm vi"
+                      : isEn
+                        ? "Database Lab · Bibliometric Sources & Metadata"
+                        : "Database Lab · Hiểu nguồn dữ liệu & xuất metadata"}
                 </h1>
               </div>
             </div>
@@ -176,6 +183,19 @@ function MarketingLabContent() {
                 >
                   Boolean Lab
                 </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeLab === "database"}
+                  onClick={() => switchLab("database")}
+                  className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${
+                    activeLab === "database"
+                      ? "bg-white dark:bg-[#087f79] text-[#087f79] dark:text-white shadow-xs"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                >
+                  Database Lab
+                </button>
               </div>
 
               <button
@@ -198,12 +218,17 @@ function MarketingLabContent() {
               onToast={showToast}
               onHandoffToBoolean={handleHandoffToBoolean}
             />
-          ) : (
+          ) : activeLab === "boolean" ? (
             <BooleanLabView
               languageMode={languageMode}
               onToast={showToast}
               handoffPayload={handoffPayload}
               onClearHandoff={handleClearHandoff}
+            />
+          ) : (
+            <DatabaseLabView
+              languageMode={languageMode}
+              onToast={showToast}
             />
           )}
         </main>
@@ -264,7 +289,11 @@ function MarketingLabContent() {
   );
 }
 
-export default function MarketingLabApp() {
+export default function MarketingLabApp({
+  initialLab = "pcc",
+}: {
+  initialLab?: LabTab;
+}) {
   return (
     <Suspense
       fallback={
@@ -273,7 +302,7 @@ export default function MarketingLabApp() {
         </div>
       }
     >
-      <MarketingLabContent />
+      <MarketingLabContent initialLab={initialLab} />
     </Suspense>
   );
 }

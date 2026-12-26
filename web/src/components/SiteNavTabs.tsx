@@ -65,7 +65,8 @@ const NAV_ITEMS = [
     labelVi: "Thực hành Marketing",
     labelEn: "Marketing Lab",
     icon: FlaskConical,
-    match: (p: string) => p.startsWith("/marketing-lab"),
+    match: (p: string) =>
+      p.startsWith("/marketing-lab") || p.startsWith("/database-lab"),
     activeColor:
       "bg-white dark:bg-slate-800 text-purple-700 dark:text-purple-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
     iconColor: "text-purple-600 dark:text-purple-400",

@@ -882,12 +882,12 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                     </span>
                   </div>
                   <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition mb-2">
-                    {isEn ? "Marketing Research Lab" : "Thực hành Marketing (PCC & Boolean)"}
+                    {isEn ? "Marketing Research Lab" : "Thực hành Marketing (3 Lab)"}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                     {isEn
-                      ? "Dual interactive workshop: scope Marketing questions via JBI PCC and craft Scopus/WoS Boolean strings with 36 examples, 65 bilingual terms, and a PRISMA-S log."
-                      : "Phòng thực hành kép: xây dựng câu hỏi Marketing theo khung JBI PCC, ghép chuỗi Boolean chuẩn Scopus/WoS với 36 ví dụ, 65 thuật ngữ và nhật ký PRISMA-S."}
+                      ? "Triple interactive workshop: PCC Lab, Boolean Lab & 7-step Database Lab (Scopus, WoS, EBSCO, 9 metadata fields, export simulator & PRISMA-S)."
+                      : "Phòng thực hành kép 3 Lab: PCC Lab, Boolean Lab và Database Lab 7 bước (so sánh Scopus/WoS/EBSCO, 9 trường metadata, xuất thử CSV & PRISMA-S)."}
                   </p>
                 </div>
                 <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-purple-600 dark:text-purple-400 flex items-center gap-1.5">

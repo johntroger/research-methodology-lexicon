@@ -5,7 +5,7 @@ import { removeVietnameseTones } from "@/lib/vietnamese-normalizer";
 // ============================================================================
 
 export type ResearchMode = "bibliometric" | "scoping";
-export type LabTab = "pcc" | "boolean";
+export type LabTab = "pcc" | "boolean" | "database";
 export type DatabaseSyntax = "scopus" | "wos";
 export type FieldScope = "all" | "title";
 
