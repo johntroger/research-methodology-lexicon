@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Globe, Sun, Moon } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 
@@ -58,30 +58,34 @@ export default function SiteHeader({
 
         {/* Right Controls: Language, Coffee, Theme */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 p-0.5 bg-slate-100 dark:bg-slate-900/80 text-xs font-semibold whitespace-nowrap">
+          <div
+            role="group"
+            aria-label={isEn ? "Language switcher" : "Chuyển đổi ngôn ngữ"}
+            className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 p-0.5 bg-slate-100 dark:bg-slate-900/80 text-[11px] font-bold tracking-wide whitespace-nowrap"
+          >
             <button
               onClick={() => onToggleLanguage("vi")}
-              className={`px-2 sm:px-2.5 py-1 rounded-md transition flex items-center gap-1 cursor-pointer ${
+              aria-pressed={!isEn}
+              className={`px-2 py-1 rounded-md transition cursor-pointer ${
                 !isEn
-                  ? "bg-white dark:bg-blue-600 text-blue-700 dark:text-white shadow-xs font-bold"
+                  ? "bg-white dark:bg-blue-600 text-blue-700 dark:text-white shadow-xs"
                   : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
               }`}
-              title="Chuyển sang ấn bản Song ngữ Anh - Việt"
+              title="Tiếng Việt (Song ngữ Anh - Việt)"
             >
-              <span>🇻🇳</span>
-              <span className="hidden sm:inline">Song ngữ</span>
+              VI
             </button>
             <button
               onClick={() => onToggleLanguage("en")}
-              className={`px-2 sm:px-2.5 py-1 rounded-md transition flex items-center gap-1 cursor-pointer ${
+              aria-pressed={isEn}
+              className={`px-2 py-1 rounded-md transition cursor-pointer ${
                 isEn
-                  ? "bg-blue-600 text-white shadow-xs font-bold"
+                  ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
               }`}
-              title="Switch to English"
+              title="English"
             >
-              <Globe size={13} />
-              <span className="hidden sm:inline">English</span>
+              EN
             </button>
           </div>
 
