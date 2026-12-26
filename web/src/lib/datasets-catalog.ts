@@ -1480,7 +1480,66 @@ export function getDomainForCategory(catKey: string): DomainKey {
   return "gov_repo";
 }
 
-export type SortMode = "relevance" | "featured" | "az";
+export type AccessFilter = "all" | "direct_public" | "has_api" | "academic_reg";
+
+export type SortMode = "relevance" | "featured" | "vietnam_first" | "az";
+
+export function matchesAccessFilter(item: DatasetItem, accessFilter: AccessFilter): boolean {
+  if (accessFilter === "all") return true;
+  const acc = (item.access || "").toLowerCase();
+  const desc = (item.desc || "").toLowerCase();
+
+  if (accessFilter === "direct_public") {
+    if (!acc) return true;
+    const isOpen =
+      acc.includes("public") ||
+      acc.includes("open") ||
+      acc.includes("cc0") ||
+      acc.includes("cc by") ||
+      acc.includes("odbl");
+    const needsGate =
+      acc.includes("registration") ||
+      acc.includes("agreement") ||
+      acc.includes("credentialed") ||
+      acc.includes("request") ||
+      acc.includes("member") ||
+      acc.includes("account") ||
+      acc.includes("lag");
+    return isOpen && !needsGate;
+  }
+
+  if (accessFilter === "has_api") {
+    const hay = `${acc} ${desc}`;
+    return (
+      hay.includes("api") ||
+      hay.includes("bigquery") ||
+      hay.includes(" s3") ||
+      hay.includes("aws s3") ||
+      hay.includes("bulk") ||
+      hay.includes("github") ||
+      hay.includes("odata") ||
+      hay.includes("sdmx") ||
+      hay.includes("sparql")
+    );
+  }
+
+  if (accessFilter === "academic_reg") {
+    return (
+      acc.includes("academic") ||
+      acc.includes("registration") ||
+      acc.includes("research") ||
+      acc.includes("education") ||
+      acc.includes("uk data") ||
+      acc.includes("request") ||
+      acc.includes("member") ||
+      acc.includes("agreement") ||
+      acc.includes("credentialed") ||
+      acc.includes("account")
+    );
+  }
+
+  return true;
+}
 
 export function filterAndScoreDatasets(
   items: DatasetItem[],
@@ -1491,6 +1550,7 @@ export function filterAndScoreDatasets(
     onlyPublic?: boolean;
     onlyFeatured?: boolean;
     onlyVietnam?: boolean;
+    accessFilter?: AccessFilter;
     sortBy?: SortMode;
   }
 ): DatasetItem[] {
@@ -1501,6 +1561,7 @@ export function filterAndScoreDatasets(
     onlyPublic = false,
     onlyFeatured = false,
     onlyVietnam = false,
+    accessFilter = "all",
     sortBy = "relevance",
   } = options;
 
@@ -1516,6 +1577,7 @@ export function filterAndScoreDatasets(
     if (cat !== "all" && it.cat_key !== cat) return false;
     if (onlyFeatured && !it.featured) return false;
     if (onlyVietnam && !it.has_vietnam && it.cat_key !== "vietnam_and_asean") return false;
+    if (accessFilter !== "all" && !matchesAccessFilter(it, accessFilter)) return false;
     if (onlyPublic) {
       const acc = (it.access || "").toLowerCase();
       if (acc && !acc.includes("public") && !acc.includes("open") && !acc.includes("free")) {
@@ -1532,6 +1594,16 @@ export function filterAndScoreDatasets(
     const result = [...baseFiltered];
     if (sortBy === "az") {
       result.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortBy === "vietnam_first") {
+      result.sort((a, b) => {
+        const va = a.has_vietnam || a.cat_key === "vietnam_and_asean" ? 1 : 0;
+        const vb = b.has_vietnam || b.cat_key === "vietnam_and_asean" ? 1 : 0;
+        if (vb !== va) return vb - va;
+        const fa = a.featured ? 1 : 0;
+        const fb = b.featured ? 1 : 0;
+        if (fb !== fa) return fb - fa;
+        return a.name.localeCompare(b.name);
+      });
     } else {
       // Mặc định ưu tiên các bộ nổi bật Q1 lên đầu để người dùng dễ khám phá
       result.sort((a, b) => {
@@ -1553,7 +1625,20 @@ export function filterAndScoreDatasets(
         (aliasSet.includes("vietnam_and_asean") && it.has_vietnam)
     );
     if (aliasHits.length > 0) {
-      return aliasHits.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      if (sortBy === "az") {
+        return aliasHits.sort((a, b) => a.name.localeCompare(b.name));
+      }
+      if (sortBy === "vietnam_first") {
+        return aliasHits.sort((a, b) => {
+          const va = a.has_vietnam || a.cat_key === "vietnam_and_asean" ? 1 : 0;
+          const vb = b.has_vietnam || b.cat_key === "vietnam_and_asean" ? 1 : 0;
+          if (vb !== va) return vb - va;
+          return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.name.localeCompare(b.name);
+        });
+      }
+      return aliasHits.sort(
+        (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.name.localeCompare(b.name)
+      );
     }
   }
 
@@ -1615,6 +1700,13 @@ export function filterAndScoreDatasets(
 
   if (sortBy === "az") {
     scored.sort((a, b) => a.item.name.localeCompare(b.item.name));
+  } else if (sortBy === "vietnam_first") {
+    scored.sort((a, b) => {
+      const va = a.item.has_vietnam || a.item.cat_key === "vietnam_and_asean" ? 1 : 0;
+      const vb = b.item.has_vietnam || b.item.cat_key === "vietnam_and_asean" ? 1 : 0;
+      if (vb !== va) return vb - va;
+      return b.score - a.score || a.item.name.localeCompare(b.item.name);
+    });
   } else {
     scored.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name));
   }
