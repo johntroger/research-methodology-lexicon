@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookMarked, BookOpen, Database, Trophy, FlaskConical } from "lucide-react";
+import { Home, BookMarked, BookOpen, Database, Trophy, FlaskConical, Sparkles } from "lucide-react";
 
 interface SiteNavTabsProps {
   languageMode?: "vi" | "en";
@@ -72,6 +72,18 @@ const NAV_ITEMS = [
     iconColor: "text-purple-600 dark:text-purple-400",
   },
   {
+    id: "ai-research",
+    href: "/ai-nghien-cuu",
+    labelVi: "AI Nghiên cứu",
+    labelEn: "AI Research",
+    icon: Sparkles,
+    match: (p: string) =>
+      p.startsWith("/ai-nghien-cuu") || p.startsWith("/ai-research"),
+    activeColor:
+      "bg-white dark:bg-slate-800 text-cyan-700 dark:text-cyan-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
+    iconColor: "text-cyan-600 dark:text-cyan-400",
+  },
+  {
     id: "hall-of-fame",
     href: "/hall-of-fame",
     labelVi: "Vinh danh",
@@ -104,7 +116,7 @@ export default function SiteNavTabs({
             key={item.id}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
-            className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap ${
+            className={`px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap ${
               isActive
                 ? item.activeColor
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60"

@@ -773,17 +773,17 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   Integrated Academic Toolkit
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                  {isEn ? "Four Core Pillars of the Ecosystem" : "4 Trụ cột của Hệ sinh thái Nghiên cứu"}
+                  {isEn ? "Five Core Pillars of the Ecosystem" : "5 Trụ cột của Hệ sinh thái Nghiên cứu"}
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">
                 {isEn
-                  ? "Move seamlessly from conceptual design and empirical cutoffs to journal verification and open datasets."
-                  : "Liên thông trọn vẹn từ chuẩn hóa thuật ngữ, thẩm định tạp chí đến tiếp cận dữ liệu mở cho công bố quốc tế."}
+                  ? "Move seamlessly from conceptual design and empirical cutoffs to journal verification, open datasets, and responsible AI."
+                  : "Liên thông trọn vẹn từ chuẩn hóa thuật ngữ, thẩm định tạp chí, dữ liệu mở đến ứng dụng AI có trách nhiệm cho công bố quốc tế."}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
               <Link
                 href={`/tra-cuu-tu-dien?lang=${languageMode}`}
                 className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
@@ -892,6 +892,34 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                 </div>
                 <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
                   <span>{isEn ? "Open Marketing Lab" : "Mở Thực hành Marketing"}</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+
+              <Link
+                href="/ai-nghien-cuu"
+                className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-cyan-400 dark:hover:border-cyan-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-950/70 border border-cyan-200 dark:border-cyan-800 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                      <Sparkles size={20} />
+                    </div>
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-800">
+                      /ai-nghien-cuu
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition mb-2">
+                    {isEn ? "AI in Research Hub" : "AI trong Nghiên cứu"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {isEn
+                      ? "6-stage traffic-light workflow, 16 audited AI tools, 10 Q1 prompt templates, publisher policy matrix & APA 7th disclosure builder."
+                      : "Bản đồ 6 giai đoạn đèn giao thông, 16 công cụ AI thẩm định, 10 prompt chống bịa nguồn, ma trận NXB & trình tạo khai báo AI chuẩn Q1."}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-cyan-600 dark:text-cyan-400 flex items-center gap-1.5">
+                  <span>{isEn ? "Open AI Hub" : "Mở AI trong Nghiên cứu"}</span>
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
@@ -1137,6 +1165,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               <Link href="/tra-cuu-tu-dien" className="hover:text-slate-900 dark:hover:text-white transition">Tra cứu Từ điển (/tra-cuu-tu-dien)</Link>
               <Link href="/tap-chi" className="hover:text-slate-900 dark:hover:text-white transition">Tra cứu Tạp chí (/tap-chi)</Link>
               <Link href="/data" className="hover:text-slate-900 dark:hover:text-white transition">Kho Dữ liệu Mở (/data)</Link>
+              <Link href="/ai-nghien-cuu" className="hover:text-slate-900 dark:hover:text-white transition">AI trong Nghiên cứu (/ai-nghien-cuu)</Link>
               <Link href="/founder" className="hover:text-slate-900 dark:hover:text-white transition">Nhà sáng lập (/founder)</Link>
               <Link href="/hall-of-fame" className="hover:text-slate-900 dark:hover:text-white transition">Vinh danh Học giả</Link>
               <Link href="/my-contributions" className="hover:text-slate-900 dark:hover:text-white transition">Đóng góp của tôi</Link>

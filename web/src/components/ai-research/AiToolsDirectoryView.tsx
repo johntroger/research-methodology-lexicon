@@ -1,0 +1,390 @@
+"use client";
+
+import React, { useMemo, useState, useEffect } from "react";
+import {
+  Search,
+  ExternalLink,
+  RotateCcw,
+  ShieldCheck,
+  AlertCircle,
+  Lock,
+  CheckCircle2,
+  X,
+} from "lucide-react";
+import {
+  AI_TOOLS,
+  TOOL_CATEGORY_LABELS,
+  WORKFLOW_STAGES,
+  StageId,
+  ToolCategory,
+  ToolPricing,
+  CitationReliability,
+} from "@/lib/ai-research-data";
+
+interface AiToolsDirectoryViewProps {
+  languageMode: "vi" | "en";
+  initialStageFilter?: StageId | "all";
+}
+
+export default function AiToolsDirectoryView({
+  languageMode,
+  initialStageFilter = "all",
+}: AiToolsDirectoryViewProps) {
+  const isEn = languageMode === "en";
+  const [query, setQuery] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState<ToolCategory | "all">(
+    "all"
+  );
+  const [stageFilter, setStageFilter] = useState<StageId | "all">(
+    initialStageFilter
+  );
+  const [pricingFilter, setPricingFilter] = useState<ToolPricing | "all">("all");
+  const [reliabilityFilter, setReliabilityFilter] = useState<
+    CitationReliability | "all"
+  >("all");
+
+  useEffect(() => {
+    setStageFilter(initialStageFilter);
+  }, [initialStageFilter]);
+
+  const filteredTools = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return AI_TOOLS.filter((tool) => {
+      if (categoryFilter !== "all" && tool.category !== categoryFilter) {
+        return false;
+      }
+      if (stageFilter !== "all" && !tool.stageIds.includes(stageFilter)) {
+        return false;
+      }
+      if (pricingFilter !== "all" && tool.pricing !== pricingFilter) {
+        return false;
+      }
+      if (
+        reliabilityFilter !== "all" &&
+        tool.citationReliability !== reliabilityFilter
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      const haystack = [
+        tool.name,
+        tool.summaryVi,
+        tool.summaryEn,
+        tool.bestForVi,
+        tool.bestForEn,
+        TOOL_CATEGORY_LABELS[tool.category].vi,
+        TOOL_CATEGORY_LABELS[tool.category].en,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [query, categoryFilter, stageFilter, pricingFilter, reliabilityFilter]);
+
+  const hasFilters =
+    query.trim() !== "" ||
+    categoryFilter !== "all" ||
+    stageFilter !== "all" ||
+    pricingFilter !== "all" ||
+    reliabilityFilter !== "all";
+
+  const resetFilters = () => {
+    setQuery("");
+    setCategoryFilter("all");
+    setStageFilter("all");
+    setPricingFilter("all");
+    setReliabilityFilter("all");
+  };
+
+  const getReliabilityBadge = (r: CitationReliability) => {
+    if (r === "verified-doi") {
+      return {
+        label: isEn ? "DOI-Grounded" : "Gắn DOI thật",
+        cls: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
+        icon: <CheckCircle2 size={12} />,
+      };
+    }
+    if (r === "grounded-source") {
+      return {
+        label: isEn ? "Source-Grounded" : "Bám nguồn cung cấp",
+        cls: "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800",
+        icon: <ShieldCheck size={12} />,
+      };
+    }
+    return {
+      label: isEn ? "Verify Citations" : "Cần kiểm chứng nguồn",
+      cls: "bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800",
+      icon: <AlertCircle size={12} />,
+    };
+  };
+
+  const getPricingLabel = (p: ToolPricing) => {
+    if (p === "free") return isEn ? "Free / Open" : "Miễn phí";
+    if (p === "edu") return isEn ? "Paid / Edu" : "Trả phí / Edu";
+    return "Freemium";
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Filter Controls */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-2xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+              {isEn
+                ? "Curated Academic AI Tools Directory"
+                : "Danh mục Công cụ AI Học thuật Tinh chọn"}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              {isEn
+                ? `Showing ${filteredTools.length} of ${AI_TOOLS.length} audited tools with citation reliability and privacy notes.`
+                : `Đang hiển thị ${filteredTools.length} / ${AI_TOOLS.length} công cụ đã rà soát độ tin cậy trích dẫn và lưu ý bảo mật.`}
+            </p>
+          </div>
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer self-start sm:self-auto"
+            >
+              <RotateCcw size={13} />
+              <span>{isEn ? "Reset Filters" : "Xóa bộ lọc"}</span>
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+          {/* Search */}
+          <div className="relative lg:col-span-2">
+            <Search
+              size={15}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={
+                isEn
+                  ? "Search tools (Elicit, Zotero, ASReview...)"
+                  : "Tìm công cụ (Elicit, Zotero, ASReview...)"
+              }
+              className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+
+          {/* Stage */}
+          <select
+            value={stageFilter}
+            onChange={(e) =>
+              setStageFilter(e.target.value as StageId | "all")
+            }
+            aria-label={isEn ? "Filter by stage" : "Lọc theo giai đoạn"}
+            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+          >
+            <option value="all">
+              {isEn ? "All research stages" : "Tất cả giai đoạn"}
+            </option>
+            {WORKFLOW_STAGES.map((st) => (
+              <option key={st.id} value={st.id}>
+                {st.number}. {isEn ? st.shortTitleEn : st.shortTitleVi}
+              </option>
+            ))}
+          </select>
+
+          {/* Category */}
+          <select
+            value={categoryFilter}
+            onChange={(e) =>
+              setCategoryFilter(e.target.value as ToolCategory | "all")
+            }
+            aria-label={isEn ? "Filter by category" : "Lọc theo nhóm công cụ"}
+            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+          >
+            <option value="all">
+              {isEn ? "All categories" : "Tất cả nhóm công cụ"}
+            </option>
+            {(Object.keys(TOOL_CATEGORY_LABELS) as ToolCategory[]).map(
+              (cat) => (
+                <option key={cat} value={cat}>
+                  {isEn
+                    ? TOOL_CATEGORY_LABELS[cat].en
+                    : TOOL_CATEGORY_LABELS[cat].vi}
+                </option>
+              )
+            )}
+          </select>
+
+          {/* Reliability / Pricing combined */}
+          <select
+            value={
+              reliabilityFilter !== "all"
+                ? `rel:${reliabilityFilter}`
+                : pricingFilter !== "all"
+                  ? `price:${pricingFilter}`
+                  : "all"
+            }
+            onChange={(e) => {
+              const v = e.target.value;
+              if (v === "all") {
+                setReliabilityFilter("all");
+                setPricingFilter("all");
+              } else if (v.startsWith("rel:")) {
+                setReliabilityFilter(
+                  v.replace("rel:", "") as CitationReliability
+                );
+                setPricingFilter("all");
+              } else {
+                setPricingFilter(v.replace("price:", "") as ToolPricing);
+                setReliabilityFilter("all");
+              }
+            }}
+            aria-label={
+              isEn
+                ? "Filter by reliability or pricing"
+                : "Lọc theo độ tin cậy hoặc giá"
+            }
+            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+          >
+            <option value="all">
+              {isEn ? "Trust / Pricing: All" : "Độ tin cậy / Giá: Tất cả"}
+            </option>
+            <optgroup label={isEn ? "Citation Reliability" : "Độ tin cậy nguồn"}>
+              <option value="rel:verified-doi">
+                {isEn ? "DOI-Grounded" : "Gắn DOI thật"}
+              </option>
+              <option value="rel:grounded-source">
+                {isEn ? "Source-Grounded" : "Bám nguồn cung cấp"}
+              </option>
+              <option value="rel:verify-required">
+                {isEn ? "Verify Required" : "Cần kiểm chứng nguồn"}
+              </option>
+            </optgroup>
+            <optgroup label={isEn ? "Pricing" : "Mô hình giá"}>
+              <option value="price:free">
+                {isEn ? "Free / Open Source" : "Miễn phí / Mã nguồn mở"}
+              </option>
+              <option value="price:freemium">Freemium</option>
+              <option value="price:edu">
+                {isEn ? "Paid / Edu" : "Trả phí / Ưu đãi Edu"}
+              </option>
+            </optgroup>
+          </select>
+        </div>
+      </section>
+
+      {/* Tool Cards */}
+      {filteredTools.length === 0 ? (
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            {isEn
+              ? "No tools match your current filters."
+              : "Không tìm thấy công cụ nào khớp với bộ lọc hiện tại."}
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold transition cursor-pointer"
+          >
+            {isEn ? "Show all tools" : "Hiển thị toàn bộ công cụ"}
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {filteredTools.map((tool) => {
+            const rel = getReliabilityBadge(tool.citationReliability);
+            return (
+              <article
+                key={tool.id}
+                className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-400/80 dark:hover:border-cyan-700/80 p-5 shadow-2xs transition flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-3">
+                  {/* Top Row */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <h3 className="font-serif font-bold text-lg text-slate-900 dark:text-white">
+                          {tool.name}
+                        </h3>
+                        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                          {getPricingLabel(tool.pricing)}
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-semibold text-cyan-700 dark:text-cyan-400">
+                        {isEn
+                          ? TOOL_CATEGORY_LABELS[tool.category].en
+                          : TOOL_CATEGORY_LABELS[tool.category].vi}
+                      </span>
+                    </div>
+                    <span
+                      className={`inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full border shrink-0 ${rel.cls}`}
+                    >
+                      {rel.icon}
+                      <span>{rel.label}</span>
+                    </span>
+                  </div>
+
+                  {/* Summary */}
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {isEn ? tool.summaryEn : tool.summaryVi}
+                  </p>
+
+                  {/* Strengths & Caveats */}
+                  <div className="grid grid-cols-1 gap-2 text-xs">
+                    <div className="p-2.5 rounded-lg bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 text-emerald-950 dark:text-emerald-100">
+                      <span className="font-bold text-emerald-700 dark:text-emerald-400">
+                        {isEn ? "Strengths: " : "Điểm mạnh: "}
+                      </span>
+                      {(isEn ? tool.strengthsEn : tool.strengthsVi).join(" ")}
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-amber-950 dark:text-amber-100">
+                      <span className="font-bold text-amber-700 dark:text-amber-400">
+                        {isEn ? "Watch out: " : "Lưu ý học thuật: "}
+                      </span>
+                      {(isEn ? tool.caveatsEn : tool.caveatsVi).join(" ")}
+                    </div>
+                  </div>
+
+                  {/* Privacy Note */}
+                  <div className="flex items-start gap-2 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    <Lock size={13} className="shrink-0 mt-0.5 text-slate-400" />
+                    <span>{isEn ? tool.dataPrivacyEn : tool.dataPrivacyVi}</span>
+                  </div>
+                </div>
+
+                {/* Footer */}
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-[11px] text-slate-600 dark:text-slate-400 min-w-0 flex-1">
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">
+                      {isEn ? "Best for: " : "Phù hợp nhất: "}
+                    </span>
+                    {isEn ? tool.bestForEn : tool.bestForVi}
+                  </div>
+                  <a
+                    href={tool.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 hover:bg-cyan-700 text-white transition shrink-0"
+                  >
+                    <span>{isEn ? "Open" : "Mở trang"}</span>
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
