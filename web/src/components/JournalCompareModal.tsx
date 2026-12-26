@@ -30,6 +30,7 @@ interface JournalCompareModalProps {
   onRemoveItem: (key: string) => void;
   onClearAll: () => void;
   onClose: () => void;
+  languageMode?: "vi" | "en";
 }
 
 export default function JournalCompareModal({
@@ -38,8 +39,10 @@ export default function JournalCompareModal({
   onChangeCriteria,
   onRemoveItem,
   onClearAll,
-  onClose
+  onClose,
+  languageMode = "vi"
 }: JournalCompareModalProps) {
+  const isEn = languageMode === "en";
   const [copiedLink, setCopiedLink] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
 
@@ -115,10 +118,14 @@ export default function JournalCompareModal({
             </div>
             <div>
               <h3 className="font-bold text-base text-slate-900 dark:text-white">
-                So sánh Tạp chí ({items.length}/4) & Kiểm tra tiêu chí
+                {isEn
+                  ? `Compare Journals (${items.length}/4) & Criteria Check`
+                  : `So sánh Tạp chí (${items.length}/4) & Kiểm tra tiêu chí`}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Đối chiếu song song chỉ số quốc tế, điểm HĐGSNN và rủi ro liêm chính
+                {isEn
+                  ? "Side-by-side comparison of international metrics, HĐGSNN points, and integrity status"
+                  : "Đối chiếu song song chỉ số quốc tế, điểm HĐGSNN và rủi ro liêm chính"}
               </p>
             </div>
           </div>

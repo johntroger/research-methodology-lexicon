@@ -18,9 +18,11 @@ import {
   BookmarkCheck,
   NotebookPen,
   XCircle,
-  BarChart3
+  BarChart3,
+  Printer
 } from "lucide-react";
 import { JournalItemResult } from "@/lib/journal-search";
+import { getJournalStrings, JournalLang } from "@/lib/journal-i18n";
 import {
   buildExternalVerificationLinks,
   evaluateJournalCriteria,
@@ -41,6 +43,7 @@ interface JournalVerificationCardProps {
   onOpenTracker?: (item: JournalItemResult) => void;
   onOpenInsights?: (item: JournalItemResult) => void;
   criteria?: JournalCriteria;
+  languageMode?: JournalLang;
 }
 
 export default function JournalVerificationCard({
@@ -53,10 +56,12 @@ export default function JournalVerificationCard({
   onToggleSave,
   onOpenTracker,
   onOpenInsights,
-  criteria
+  criteria,
+  languageMode = "vi"
 }: JournalVerificationCardProps) {
   const [copied, setCopied] = useState(false);
   const rep = item.report;
+  const s = getJournalStrings(languageMode);
   const externalLinks = buildExternalVerificationLinks(item);
   const criteriaEval = criteria ? evaluateJournalCriteria(item, criteria) : null;
 
@@ -97,20 +102,30 @@ export default function JournalVerificationCard({
       >
         <div className="flex items-center gap-2 font-bold text-xs sm:text-sm tracking-tight">
           {isDanger ? <AlertTriangle size={16} /> : isWarning || isUnverified ? <ShieldAlert size={16} /> : <CheckCircle2 size={16} />}
-          <span>{isUnverified ? "CHƯA KIỂM ĐỊNH: chỉ có dữ liệu mở OpenAlex" : rep?.verdictTitle || item.statusBadge.label}</span>
+          <span>{isUnverified ? s.cardOpenAlexBanner : rep?.verdictTitle || item.statusBadge.label}</span>
         </div>
 
-        {/* Nút Sao chép toàn văn Báo cáo Thẩm định */}
-        {rep?.rawReportText && (
+        {/* Nút In/PDF & Sao chép toàn văn Báo cáo Thẩm định */}
+        <div className="flex items-center gap-1.5 shrink-0 no-print">
           <button
-            onClick={handleCopyReport}
-            className="px-2.5 py-1 rounded-lg bg-black/20 hover:bg-black/30 text-white text-[11px] font-semibold flex items-center gap-1.5 transition cursor-pointer shrink-0"
-            title="Sao chép toàn văn báo cáo thẩm định học thuật (định dạng chuẩn Zalo Bot) để dán vào Word, Email hoặc trao đổi"
+            onClick={() => window.print()}
+            className="px-2 py-1 rounded-lg bg-black/15 hover:bg-black/25 text-white text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer"
+            title={s.cardPrintBtn}
           >
-            {copied ? <Check size={13} className="text-white" /> : <Copy size={13} />}
-            <span>{copied ? "Đã sao chép báo cáo!" : "Sao chép Báo cáo"}</span>
+            <Printer size={12} />
+            <span className="hidden sm:inline">{s.cardPrintBtn}</span>
           </button>
-        )}
+          {rep?.rawReportText && (
+            <button
+              onClick={handleCopyReport}
+              className="px-2.5 py-1 rounded-lg bg-black/20 hover:bg-black/30 text-white text-[11px] font-semibold flex items-center gap-1.5 transition cursor-pointer shrink-0"
+              title={s.cardCopyReport}
+            >
+              {copied ? <Check size={13} className="text-white" /> : <Copy size={13} />}
+              <span>{copied ? s.cardCopiedReport : s.cardCopyReport}</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Pill summary badges + Quick Actions dưới Header */}
@@ -134,18 +149,20 @@ export default function JournalVerificationCard({
               title={criteriaEval.pass ? "Đạt bộ tiêu chí đang áp dụng" : `Chưa đạt: ${criteriaEval.failures.join(" • ")}`}
             >
               {criteriaEval.pass ? <CheckCircle2 size={12} /> : <XCircle size={12} />}
-              <span>{criteriaEval.pass ? "Đạt tiêu chí" : "Chưa đạt tiêu chí"}</span>
+              <span>{criteriaEval.pass ? s.cardCriteriaPass : s.cardCriteriaFail}</span>
             </span>
           )}
           {savedStatus && (
             <span className={`px-2 py-0.5 rounded-md font-semibold text-[11px] border ${SUBMISSION_STATUS_META[savedStatus].badgeClass}`}>
-              {SUBMISSION_STATUS_META[savedStatus].labelVi}
+              {languageMode === "en"
+                ? SUBMISSION_STATUS_META[savedStatus].labelEn
+                : SUBMISSION_STATUS_META[savedStatus].labelVi}
             </span>
           )}
         </div>
 
         {(onToggleCompare || onToggleSave || onOpenTracker) && (
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0 no-print">
             {onToggleCompare && (
               <button
                 onClick={() => onToggleCompare(item)}
@@ -155,16 +172,10 @@ export default function JournalVerificationCard({
                     ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
                     : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300"
                 }`}
-                title={
-                  isCompared
-                    ? "Bỏ khỏi danh sách so sánh"
-                    : compareFull
-                    ? "Đã chọn tối đa 4 tạp chí để so sánh"
-                    : "Thêm vào bảng so sánh (tối đa 4 tạp chí)"
-                }
+                title={isCompared ? s.cardComparing : s.cardCompare}
               >
                 <GitCompare size={12} />
-                <span>{isCompared ? "Đang so sánh" : "So sánh"}</span>
+                <span>{isCompared ? s.cardComparing : s.cardCompare}</span>
               </button>
             )}
             {onToggleSave && (
@@ -175,20 +186,20 @@ export default function JournalVerificationCard({
                     ? "bg-amber-500 text-white border-amber-500 shadow-xs"
                     : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-400 hover:text-amber-600 dark:hover:text-amber-300"
                 }`}
-                title={isSaved ? "Bỏ lưu tạp chí này" : "Lưu tạp chí vào danh sách theo dõi cá nhân"}
+                title={isSaved ? s.cardSaved : s.cardSave}
               >
                 {isSaved ? <BookmarkCheck size={12} /> : <Bookmark size={12} />}
-                <span>{isSaved ? "Đã lưu" : "Lưu"}</span>
+                <span>{isSaved ? s.cardSaved : s.cardSave}</span>
               </button>
             )}
             {onOpenTracker && (
               <button
                 onClick={() => onOpenTracker(item)}
                 className="px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-300 transition flex items-center gap-1 cursor-pointer"
-                title="Ghi chú & theo dõi tiến độ nộp bài (lưu trên trình duyệt)"
+                title={s.cardNotes}
               >
                 <NotebookPen size={12} />
-                <span className="hidden sm:inline">Ghi chú</span>
+                <span className="hidden sm:inline">{s.cardNotes}</span>
               </button>
             )}
           </div>
@@ -202,7 +213,7 @@ export default function JournalVerificationCard({
         <section className="space-y-1.5">
           <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-blue-700 dark:text-blue-400">
             <BookOpen size={14} />
-            <span>1. Định danh & Cơ quan chủ quản</span>
+            <span>{s.cardSec1}</span>
           </div>
 
           <div className="pl-4 border-l-2 border-blue-400 dark:border-blue-600 space-y-1">
@@ -279,7 +290,7 @@ export default function JournalVerificationCard({
           <section className="space-y-1.5 pt-1">
             <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
               <Building size={14} />
-              <span>🇻🇳 2. Tiêu chuẩn Việt Nam, NAFOSTED & HĐGSNN</span>
+              <span>🇻🇳 {s.cardSec2}</span>
             </div>
 
             <div className="pl-4 border-l-2 border-indigo-400 dark:border-indigo-600 space-y-1 text-xs sm:text-sm">
@@ -319,7 +330,7 @@ export default function JournalVerificationCard({
           <section className="space-y-1.5 pt-1">
             <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-amber-700 dark:text-amber-400">
               <Award size={14} />
-              <span>🏆 3. Xếp hạng Quốc tế (Scopus / ABDC)</span>
+              <span>🏆 {s.cardSec3}</span>
             </div>
 
             <div className="pl-4 border-l-2 border-amber-400 dark:border-amber-600 space-y-1 text-xs sm:text-sm">
@@ -342,7 +353,7 @@ export default function JournalVerificationCard({
           <section className="space-y-1.5 pt-1">
             <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-teal-700 dark:text-teal-400">
               <BarChart3 size={14} />
-              <span>Dữ liệu mở (OpenAlex)</span>
+              <span>{s.cardOpenAlexTitle}</span>
             </div>
             <div className="pl-4 border-l-2 border-teal-400 dark:border-teal-600 space-y-1 text-xs">
               <p>• Truy cập mở: <strong>{oa.isOa ? (oa.apcUsd === 0 ? "Diamond OA (miễn phí APC)" : "Open Access") : "Không (hoặc Hybrid)"}</strong>{oa.isInDoaj ? " • Có trong DOAJ" : ""}</p>
@@ -358,7 +369,7 @@ export default function JournalVerificationCard({
               )}
             </div>
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Tạp chí này <strong>không có</strong> trong CSDL kiểm định của hệ thống (Scopus, ABDC, HĐGSNN, danh sách loại/giả mạo/săn mồi). Chưa có phân vị Q1–Q4 hay điểm HĐGSNN và chưa được kiểm tra rủi ro liêm chính. Hãy đối chiếu qua các liên kết kiểm chứng bên dưới trước khi nộp bài.
+              {s.cardOpenAlexDisclaimer}
             </div>
           </section>
         )}
@@ -368,7 +379,7 @@ export default function JournalVerificationCard({
         <section className="space-y-1.5 pt-1">
           <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
             <ShieldCheck size={14} />
-            <span>🛡️ 4. Kiểm định Liêm chính & Rủi ro</span>
+            <span>🛡️ {s.cardSec4}</span>
           </div>
 
           <div className="pl-4 border-l-2 border-emerald-400 dark:border-emerald-600 space-y-1 text-xs">
@@ -409,7 +420,7 @@ export default function JournalVerificationCard({
             </div>
             <div>
               <h4 className="font-bold text-xs uppercase tracking-wider mb-0.5">
-                5. Khuyến nghị nộp bài (Verdict)
+                {s.cardSec5}
               </h4>
               <p className="text-xs sm:text-sm font-medium leading-relaxed">
                 {rep?.recommendation || "Tạp chí hợp lệ, đủ điều kiện công bố nghiên cứu."}
@@ -423,7 +434,7 @@ export default function JournalVerificationCard({
         <section className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-slate-500 dark:text-slate-400">
-              Kiểm chứng ngoài:
+              {s.cardExternalLabel}
             </span>
             {externalLinks.map((lnk) => (
               <a
@@ -444,10 +455,10 @@ export default function JournalVerificationCard({
             <button
               onClick={() => onOpenInsights(item)}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 dark:bg-teal-950/50 dark:hover:bg-teal-900/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 font-semibold transition cursor-pointer"
-              title="Xem phí APC, mô hình Open Access, tốc độ phản biện (Crossref) và biểu đồ xu hướng liêm chính (OpenAlex)"
+              title={s.cardInsightsBtn}
             >
               <BarChart3 size={12} />
-              <span>Phân tích sâu (APC & Phản biện)</span>
+              <span>{s.cardInsightsBtn}</span>
             </button>
           )}
         </section>

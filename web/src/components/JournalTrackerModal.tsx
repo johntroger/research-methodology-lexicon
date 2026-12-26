@@ -20,6 +20,7 @@ interface JournalTrackerModalProps {
   }) => void;
   onDelete?: () => void;
   onClose: () => void;
+  languageMode?: "vi" | "en";
 }
 
 export default function JournalTrackerModal({
@@ -27,8 +28,10 @@ export default function JournalTrackerModal({
   existing,
   onSave,
   onDelete,
-  onClose
+  onClose,
+  languageMode = "vi"
 }: JournalTrackerModalProps) {
+  const isEn = languageMode === "en";
   const [status, setStatus] = useState<SubmissionStatus>(existing?.submissionStatus || "interested");
   const [submittedDate, setSubmittedDate] = useState(existing?.submittedDate || "");
   const [decisionDate, setDecisionDate] = useState(existing?.decisionDate || "");
@@ -61,7 +64,7 @@ export default function JournalTrackerModal({
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
-                Theo dõi & Ghi chú nộp bài
+                {isEn ? "Submission Tracker & Notes" : "Theo dõi & Ghi chú nộp bài"}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                 {item.title} {item.issn && item.issn !== "N/A" ? `(${item.issn})` : ""}
@@ -96,7 +99,7 @@ export default function JournalTrackerModal({
                         : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-400"
                     }`}
                   >
-                    {meta.labelVi}
+                    {isEn ? meta.labelEn : meta.labelVi}
                   </button>
                 );
               })}

@@ -28,6 +28,7 @@ interface JournalMatcherModalProps {
   onToggleSave: (item: JournalItemResult) => void;
   onOpenInsights: (item: JournalItemResult) => void;
   onClose: () => void;
+  languageMode?: "vi" | "en";
 }
 
 const SAMPLE_TITLE =
@@ -57,8 +58,10 @@ export default function JournalMatcherModal({
   onToggleCompare,
   onToggleSave,
   onOpenInsights,
-  onClose
+  onClose,
+  languageMode = "vi"
 }: JournalMatcherModalProps) {
+  const isEn = languageMode === "en";
   const [title, setTitle] = useState("");
   const [abstract, setAbstract] = useState("");
   const [hideFlagged, setHideFlagged] = useState(true);
@@ -118,10 +121,14 @@ export default function JournalMatcherModal({
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
-                Gợi ý Tạp chí từ Bản thảo (Abstract Matcher)
+                {isEn
+                  ? "Manuscript Abstract Matcher"
+                  : "Gợi ý Tạp chí từ Bản thảo (Abstract Matcher)"}
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400">
-                Tìm tạp chí tương đồng qua OpenAlex &amp; tự động đối chiếu rủi ro Scopus/WoS/Hijacked + điểm HĐGSNN
+                {isEn
+                  ? "Find topically matched journals via OpenAlex & cross-screen Scopus/WoS/Hijacked risks + HĐGSNN"
+                  : "Tìm tạp chí tương đồng qua OpenAlex & tự động đối chiếu rủi ro Scopus/WoS/Hijacked + điểm HĐGSNN"}
               </p>
             </div>
           </div>

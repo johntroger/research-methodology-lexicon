@@ -19,9 +19,15 @@ import type { JournalInsightsResponse } from "@/app/api/journals/insights/route"
 interface JournalInsightsModalProps {
   item: JournalItemResult;
   onClose: () => void;
+  languageMode?: "vi" | "en";
 }
 
-export default function JournalInsightsModal({ item, onClose }: JournalInsightsModalProps) {
+export default function JournalInsightsModal({
+  item,
+  onClose,
+  languageMode = "vi"
+}: JournalInsightsModalProps) {
+  const isEn = languageMode === "en";
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<JournalInsightsResponse | null>(null);
@@ -89,7 +95,9 @@ export default function JournalInsightsModal({ item, onClose }: JournalInsightsM
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
-                Phân tích sâu: APC, Tốc độ phản biện & Xu hướng Liêm chính
+                {isEn
+                  ? "Deep Insights: APC, Review Speed & Integrity Trends"
+                  : "Phân tích sâu: APC, Tốc độ phản biện & Xu hướng Liêm chính"}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                 {item.title} {item.issn && item.issn !== "N/A" ? `• ISSN: ${item.issn}` : ""}
