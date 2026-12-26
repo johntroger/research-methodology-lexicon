@@ -10,6 +10,8 @@ import {
   Lock,
   CheckCircle2,
   X,
+  Sparkles,
+  ArrowRight,
 } from "lucide-react";
 import {
   AI_TOOLS,
@@ -19,18 +21,35 @@ import {
   ToolCategory,
   ToolPricing,
   CitationReliability,
+  PrivacyLevel,
+  StackBudget,
+  recommendToolStack,
 } from "@/lib/ai-research-data";
 
 interface AiToolsDirectoryViewProps {
   languageMode: "vi" | "en";
   initialStageFilter?: StageId | "all";
+  onHandoffToDisclosure: (toolIds: string[]) => void;
 }
 
 export default function AiToolsDirectoryView({
   languageMode,
   initialStageFilter = "all",
+  onHandoffToDisclosure,
 }: AiToolsDirectoryViewProps) {
   const isEn = languageMode === "en";
+
+  // Stack Recommender state
+  const [stackGoal, setStackGoal] = useState<ToolCategory>("literature");
+  const [stackBudget, setStackBudget] = useState<StackBudget>("free");
+  const [stackPrivacy, setStackPrivacy] = useState<PrivacyLevel>("public");
+
+  const stackRec = useMemo(
+    () => recommendToolStack(stackGoal, stackBudget, stackPrivacy),
+    [stackGoal, stackBudget, stackPrivacy]
+  );
+
+  // Directory filters
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<ToolCategory | "all">(
     "all"
@@ -125,27 +144,191 @@ export default function AiToolsDirectoryView({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Filter Controls */}
+    <div className="space-y-8">
+      {/* INTERACTIVE STACK RECOMMENDER */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-cyan-200/90 dark:border-cyan-900/60 shadow-sm overflow-hidden">
+        <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-cyan-50/90 via-white to-teal-50/60 dark:from-cyan-950/35 dark:via-slate-900 dark:to-teal-950/20">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 mb-1">
+            <Sparkles size={13} />
+            <span>
+              {isEn
+                ? "Interactive AI Tool Stack Recommender"
+                : "Bộ Gợi ý Combo Công cụ AI Tự động"}
+            </span>
+          </div>
+          <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
+            {isEn
+              ? "Pick your goal, budget, and privacy tier — get a matched 3-tool stack"
+              : "Chọn nhu cầu, ngân sách & bảo mật — nhận ngay bộ 3 công cụ tối ưu"}
+          </h2>
+        </div>
+
+        <div className="p-6 space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                {isEn ? "1. Primary research need" : "1. Nhu cầu chính"}
+              </label>
+              <select
+                value={stackGoal}
+                onChange={(e) => setStackGoal(e.target.value as ToolCategory)}
+                className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100"
+              >
+                {(Object.keys(TOOL_CATEGORY_LABELS) as ToolCategory[]).map(
+                  (cat) => (
+                    <option key={cat} value={cat}>
+                      {isEn
+                        ? TOOL_CATEGORY_LABELS[cat].en
+                        : TOOL_CATEGORY_LABELS[cat].vi}
+                    </option>
+                  )
+                )}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                {isEn ? "2. Budget preference" : "2. Ngân sách"}
+              </label>
+              <div className="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                {(
+                  [
+                    { id: "free", vi: "Miễn phí", en: "Free" },
+                    { id: "freemium", vi: "Freemium", en: "Freemium" },
+                    { id: "any", vi: "Tất cả", en: "Any" },
+                  ] as const
+                ).map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setStackBudget(b.id)}
+                    className={`py-1.5 rounded-lg transition cursor-pointer ${
+                      stackBudget === b.id
+                        ? "bg-white dark:bg-cyan-600 text-cyan-700 dark:text-white shadow-2xs"
+                        : "text-slate-600 dark:text-slate-400"
+                    }`}
+                  >
+                    {isEn ? b.en : b.vi}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                {isEn ? "3. Data sensitivity" : "3. Độ nhạy cảm dữ liệu"}
+              </label>
+              <div className="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                {(
+                  [
+                    { id: "public", vi: "Công khai", en: "Public" },
+                    { id: "deidentified", vi: "Ẩn danh", en: "Anon." },
+                    { id: "sensitive", vi: "Mật/IRB", en: "Strict" },
+                  ] as const
+                ).map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setStackPrivacy(s.id)}
+                    className={`py-1.5 rounded-lg transition cursor-pointer ${
+                      stackPrivacy === s.id
+                        ? "bg-white dark:bg-cyan-600 text-cyan-700 dark:text-white shadow-2xs"
+                        : "text-slate-600 dark:text-slate-400"
+                    }`}
+                  >
+                    {isEn ? s.en : s.vi}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Top 3 Stack Result */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            {stackRec.topTools.map((tool, idx) => (
+              <div
+                key={tool.id}
+                className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 flex flex-col justify-between"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300">
+                      #{idx + 1} · {tool.matchScore}% Match
+                    </span>
+                    <span className="text-[10px] font-semibold text-slate-500">
+                      {getPricingLabel(tool.pricing)}
+                    </span>
+                  </div>
+                  <div className="font-serif font-bold text-base text-slate-900 dark:text-white">
+                    {tool.name}
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {isEn ? tool.bestForEn : tool.bestForVi}
+                  </p>
+                </div>
+                <a
+                  href={tool.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline pt-1"
+                >
+                  <span>{isEn ? "Open tool" : "Mở công cụ"}</span>
+                  <ExternalLink size={11} />
+                </a>
+              </div>
+            ))}
+          </div>
+
+          {/* Suggested Combo Flow + Handoff */}
+          <div className="p-4 rounded-xl bg-cyan-50/70 dark:bg-cyan-950/25 border border-cyan-200/80 dark:border-cyan-900/50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1 text-xs text-slate-700 dark:text-slate-200">
+              <div className="font-bold text-cyan-900 dark:text-cyan-300">
+                {isEn ? "Suggested combo workflow:" : "Gợi ý thứ tự phối hợp:"}
+              </div>
+              {(isEn ? stackRec.workflowStepsEn : stackRec.workflowStepsVi).map(
+                (st, i) => (
+                  <div key={i}>
+                    {i + 1}. {st}
+                  </div>
+                )
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => onHandoffToDisclosure(stackRec.handoffToolIds)}
+              className="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start lg:self-center"
+            >
+              <span>
+                {isEn
+                  ? "Send stack to Disclosure Builder"
+                  : "Tạo khai báo AI với bộ này"}
+              </span>
+              <ArrowRight size={14} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Filter Controls for Full Directory */}
       <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-2xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
               {isEn
-                ? "Curated Academic AI Tools Directory"
-                : "Danh mục Công cụ AI Học thuật Tinh chọn"}
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                ? "Full Directory (16 Audited AI Tools)"
+                : "Danh mục đầy đủ (16 Công cụ AI Học thuật)"}
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               {isEn
-                ? `Showing ${filteredTools.length} of ${AI_TOOLS.length} audited tools with citation reliability and privacy notes.`
-                : `Đang hiển thị ${filteredTools.length} / ${AI_TOOLS.length} công cụ đã rà soát độ tin cậy trích dẫn và lưu ý bảo mật.`}
+                ? `Showing ${filteredTools.length} of ${AI_TOOLS.length} tools.`
+                : `Đang hiển thị ${filteredTools.length} / ${AI_TOOLS.length} công cụ.`}
             </p>
           </div>
           {hasFilters && (
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
             >
               <RotateCcw size={13} />
               <span>{isEn ? "Reset Filters" : "Xóa bộ lọc"}</span>
@@ -154,7 +337,6 @@ export default function AiToolsDirectoryView({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
-          {/* Search */}
           <div className="relative lg:col-span-2">
             <Search
               size={15}
@@ -169,7 +351,7 @@ export default function AiToolsDirectoryView({
                   ? "Search tools (Elicit, Zotero, ASReview...)"
                   : "Tìm công cụ (Elicit, Zotero, ASReview...)"
               }
-              className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500"
+              className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
             />
             {query && (
               <button
@@ -183,17 +365,14 @@ export default function AiToolsDirectoryView({
             )}
           </div>
 
-          {/* Stage */}
           <select
             value={stageFilter}
-            onChange={(e) =>
-              setStageFilter(e.target.value as StageId | "all")
-            }
+            onChange={(e) => setStageFilter(e.target.value as StageId | "all")}
             aria-label={isEn ? "Filter by stage" : "Lọc theo giai đoạn"}
-            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200"
           >
             <option value="all">
-              {isEn ? "All research stages" : "Tất cả giai đoạn"}
+              {isEn ? "All stages" : "Tất cả giai đoạn"}
             </option>
             {WORKFLOW_STAGES.map((st) => (
               <option key={st.id} value={st.id}>
@@ -202,17 +381,16 @@ export default function AiToolsDirectoryView({
             ))}
           </select>
 
-          {/* Category */}
           <select
             value={categoryFilter}
             onChange={(e) =>
               setCategoryFilter(e.target.value as ToolCategory | "all")
             }
             aria-label={isEn ? "Filter by category" : "Lọc theo nhóm công cụ"}
-            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200"
           >
             <option value="all">
-              {isEn ? "All categories" : "Tất cả nhóm công cụ"}
+              {isEn ? "All categories" : "Tất cả nhóm"}
             </option>
             {(Object.keys(TOOL_CATEGORY_LABELS) as ToolCategory[]).map(
               (cat) => (
@@ -225,7 +403,6 @@ export default function AiToolsDirectoryView({
             )}
           </select>
 
-          {/* Reliability / Pricing combined */}
           <select
             value={
               reliabilityFilter !== "all"
@@ -249,12 +426,8 @@ export default function AiToolsDirectoryView({
                 setReliabilityFilter("all");
               }
             }}
-            aria-label={
-              isEn
-                ? "Filter by reliability or pricing"
-                : "Lọc theo độ tin cậy hoặc giá"
-            }
-            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+            aria-label={isEn ? "Trust or pricing" : "Độ tin cậy / Giá"}
+            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200"
           >
             <option value="all">
               {isEn ? "Trust / Pricing: All" : "Độ tin cậy / Giá: Tất cả"}
@@ -272,11 +445,11 @@ export default function AiToolsDirectoryView({
             </optgroup>
             <optgroup label={isEn ? "Pricing" : "Mô hình giá"}>
               <option value="price:free">
-                {isEn ? "Free / Open Source" : "Miễn phí / Mã nguồn mở"}
+                {isEn ? "Free / Open Source" : "Miễn phí"}
               </option>
               <option value="price:freemium">Freemium</option>
               <option value="price:edu">
-                {isEn ? "Paid / Edu" : "Trả phí / Ưu đãi Edu"}
+                {isEn ? "Paid / Edu" : "Trả phí / Edu"}
               </option>
             </optgroup>
           </select>
@@ -294,7 +467,7 @@ export default function AiToolsDirectoryView({
           <button
             type="button"
             onClick={resetFilters}
-            className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold transition cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold cursor-pointer"
           >
             {isEn ? "Show all tools" : "Hiển thị toàn bộ công cụ"}
           </button>
@@ -309,13 +482,12 @@ export default function AiToolsDirectoryView({
                 className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-400/80 dark:hover:border-cyan-700/80 p-5 shadow-2xs transition flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
-                  {/* Top Row */}
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <h3 className="font-serif font-bold text-lg text-slate-900 dark:text-white">
+                        <h4 className="font-serif font-bold text-lg text-slate-900 dark:text-white">
                           {tool.name}
-                        </h3>
+                        </h4>
                         <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                           {getPricingLabel(tool.pricing)}
                         </span>
@@ -334,12 +506,10 @@ export default function AiToolsDirectoryView({
                     </span>
                   </div>
 
-                  {/* Summary */}
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {isEn ? tool.summaryEn : tool.summaryVi}
                   </p>
 
-                  {/* Strengths & Caveats */}
                   <div className="grid grid-cols-1 gap-2 text-xs">
                     <div className="p-2.5 rounded-lg bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 text-emerald-950 dark:text-emerald-100">
                       <span className="font-bold text-emerald-700 dark:text-emerald-400">
@@ -355,14 +525,12 @@ export default function AiToolsDirectoryView({
                     </div>
                   </div>
 
-                  {/* Privacy Note */}
                   <div className="flex items-start gap-2 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                     <Lock size={13} className="shrink-0 mt-0.5 text-slate-400" />
                     <span>{isEn ? tool.dataPrivacyEn : tool.dataPrivacyVi}</span>
                   </div>
                 </div>
 
-                {/* Footer */}
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <div className="text-[11px] text-slate-600 dark:text-slate-400 min-w-0 flex-1">
                     <span className="font-semibold text-slate-800 dark:text-slate-200">

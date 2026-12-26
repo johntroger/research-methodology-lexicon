@@ -23,6 +23,7 @@ import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   AiHubTab,
   StageId,
+  ResearchProjectContext,
   OFFICIAL_AI_POLICY_LINKS,
 } from "@/lib/ai-research-data";
 
@@ -40,12 +41,21 @@ const TAB_CONFIG: {
   labelEn: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
 }[] = [
-  { id: "workflow", labelVi: "Quy trình AI", labelEn: "Workflow Map", icon: GitBranch },
-  { id: "tools", labelVi: "Công cụ AI", labelEn: "AI Tools", icon: Wrench },
-  { id: "prompts", labelVi: "Thư viện Prompt", labelEn: "Prompts", icon: Terminal },
-  { id: "disclosure", labelVi: "Khai báo & NXB", labelEn: "Policies & Disclosure", icon: Scale },
-  { id: "guides", labelVi: "Cẩm nang", labelEn: "Playbooks", icon: BookOpen },
+  { id: "workflow", labelVi: "Hoạch định AI", labelEn: "AI Planner", icon: GitBranch },
+  { id: "tools", labelVi: "Gợi ý Công cụ", labelEn: "Tool Finder", icon: Wrench },
+  { id: "prompts", labelVi: "Xưởng Prompt", labelEn: "Prompt Studio", icon: Terminal },
+  { id: "disclosure", labelVi: "Tuân thủ & Khai báo", labelEn: "Compliance", icon: Scale },
+  { id: "guides", labelVi: "Kiểm tra & Cẩm nang", labelEn: "Auditor & Guides", icon: BookOpen },
 ];
+
+const DEFAULT_PROJECT_CONTEXT: ResearchProjectContext = {
+  topic: "",
+  discipline: "Business & Management",
+  researchType: "quantitative",
+  stageId: "ideation",
+  privacyLevel: "public",
+  outputGoal: "q1",
+};
 
 function AiResearchHubContent({
   initialTab = "workflow",
@@ -59,6 +69,11 @@ function AiResearchHubContent({
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [activeTab, setActiveTab] = useState<AiHubTab>(initialTab);
   const [toolStageFilter, setToolStageFilter] = useState<StageId | "all">("all");
+  const [projectContext, setProjectContext] = useState<ResearchProjectContext>(
+    DEFAULT_PROJECT_CONTEXT
+  );
+  const [focusedPromptId, setFocusedPromptId] = useState<string | null>(null);
+  const [handoffToolIds, setHandoffToolIds] = useState<string[] | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -103,6 +118,9 @@ function AiResearchHubContent({
     if (tab !== "tools") {
       setToolStageFilter("all");
     }
+    if (tab !== "prompts") {
+      setFocusedPromptId(null);
+    }
     router.replace(`/ai-nghien-cuu?tab=${tab}`, { scroll: false });
   };
 
@@ -111,6 +129,25 @@ function AiResearchHubContent({
     setActiveTab("tools");
     router.replace("/ai-nghien-cuu?tab=tools", { scroll: false });
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleJumpToPrompt = (promptId: string) => {
+    setFocusedPromptId(promptId);
+    setActiveTab("prompts");
+    router.replace("/ai-nghien-cuu?tab=prompts", { scroll: false });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleHandoffToolsToDisclosure = (toolIds: string[]) => {
+    setHandoffToolIds(toolIds);
+    setActiveTab("disclosure");
+    router.replace("/ai-nghien-cuu?tab=disclosure", { scroll: false });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast(
+      languageMode === "en"
+        ? "Loaded recommended tools into AI Disclosure Builder"
+        : "Đã nạp bộ công cụ gợi ý vào Trình tạo Khai báo AI"
+    );
   };
 
   const isEn = languageMode === "en";
@@ -138,13 +175,13 @@ function AiResearchHubContent({
               <div className="min-w-0">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-bold leading-none mb-0.5">
                   {isEn
-                    ? "Responsible AI in Scientific Research"
-                    : "Ứng dụng AI có trách nhiệm trong Nghiên cứu"}
+                    ? "Interactive AI Research Workbench"
+                    : "Không gian Tương tác · Gợi ý Trực tiếp"}
                 </div>
                 <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
                   {isEn
-                    ? "AI in Research Hub · Tools, Prompts & Disclosure"
-                    : "AI trong Nghiên cứu Khoa học · Công cụ, Prompt & Đạo đức"}
+                    ? "AI in Scientific Research · Planner, Studio & Auditor"
+                    : "AI trong Nghiên cứu · Hoạch định, Xưởng Prompt & Kiểm tra"}
                 </h1>
               </div>
             </div>
@@ -195,26 +232,40 @@ function AiResearchHubContent({
           {activeTab === "workflow" && (
             <WorkflowMapView
               languageMode={languageMode}
+              projectContext={projectContext}
+              onChangeContext={setProjectContext}
               onJumpToToolsForStage={handleJumpToToolsForStage}
+              onJumpToPrompt={handleJumpToPrompt}
+              onToast={showToast}
             />
           )}
           {activeTab === "tools" && (
             <AiToolsDirectoryView
               languageMode={languageMode}
               initialStageFilter={toolStageFilter}
+              onHandoffToDisclosure={handleHandoffToolsToDisclosure}
             />
           )}
           {activeTab === "prompts" && (
-            <PromptLibraryView languageMode={languageMode} onToast={showToast} />
+            <PromptLibraryView
+              languageMode={languageMode}
+              projectContext={projectContext}
+              onChangeContext={setProjectContext}
+              focusedPromptId={focusedPromptId}
+              onClearFocus={() => setFocusedPromptId(null)}
+              onToast={showToast}
+            />
           )}
           {activeTab === "disclosure" && (
             <DisclosureBuilderView
               languageMode={languageMode}
+              handoffToolIds={handoffToolIds}
+              onClearHandoff={() => setHandoffToolIds(null)}
               onToast={showToast}
             />
           )}
           {activeTab === "guides" && (
-            <AiGuidesView languageMode={languageMode} />
+            <AiGuidesView languageMode={languageMode} onToast={showToast} />
           )}
         </main>
 
@@ -233,8 +284,8 @@ function AiResearchHubContent({
                 className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline cursor-pointer"
               >
                 {isEn
-                  ? "Open Disclosure Builder →"
-                  : "Mở Trình tạo Khai báo AI →"}
+                  ? "Open Compliance & Disclosure →"
+                  : "Mở Kiểm tra Tuân thủ & Khai báo →"}
               </button>
             </div>
             <div className="flex flex-wrap gap-2">

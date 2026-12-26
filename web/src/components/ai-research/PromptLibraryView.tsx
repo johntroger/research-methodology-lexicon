@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import {
   Copy,
   Check,
@@ -8,20 +8,40 @@ import {
   ShieldAlert,
   CheckCircle2,
   X,
+  Sparkles,
+  Play,
+  Loader2,
+  Sliders,
 } from "lucide-react";
 import {
   ACADEMIC_PROMPTS,
   PROMPT_CATEGORY_LABELS,
   PromptCategory,
+  ResearchProjectContext,
 } from "@/lib/ai-research-data";
 
 interface PromptLibraryViewProps {
   languageMode: "vi" | "en";
+  projectContext: ResearchProjectContext;
+  onChangeContext: (ctx: ResearchProjectContext) => void;
+  focusedPromptId: string | null;
+  onClearFocus: () => void;
   onToast: (msg: string) => void;
+}
+
+interface PromptRunResult {
+  output: string;
+  verificationReminders: string[];
+  engine: "gemini" | "rule-engine";
+  modelUsed?: string;
 }
 
 export default function PromptLibraryView({
   languageMode,
+  projectContext,
+  onChangeContext,
+  focusedPromptId,
+  onClearFocus,
   onToast,
 }: PromptLibraryViewProps) {
   const isEn = languageMode === "en";
@@ -29,7 +49,37 @@ export default function PromptLibraryView({
   const [category, setCategory] = useState<PromptCategory | "all">("all");
   const [promptLang, setPromptLang] = useState<"vi" | "en">(languageMode);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [varValues, setVarValues] = useState<Record<string, Record<string, string>>>({});
+  const [varValues, setVarValues] = useState<
+    Record<string, Record<string, string>>
+  >({});
+
+  // Real-time prompt modifiers
+  const [strictness, setStrictness] = useState<"standard" | "reviewer2">(
+    "reviewer2"
+  );
+  const [outputFormat, setOutputFormat] = useState<
+    "default" | "table" | "bullets" | "prose"
+  >("default");
+  const [groundingLock, setGroundingLock] = useState<"no-cite" | "text-only">(
+    "no-cite"
+  );
+
+  // Live Run state
+  const [runningId, setRunningId] = useState<string | null>(null);
+  const [runResults, setRunResults] = useState<Record<string, PromptRunResult>>(
+    {}
+  );
+
+  useEffect(() => {
+    if (focusedPromptId) {
+      setCategory("all");
+      setQuery("");
+      setTimeout(() => {
+        const el = document.getElementById(`prompt-card-${focusedPromptId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 150);
+    }
+  }, [focusedPromptId]);
 
   const filteredPrompts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -50,15 +100,80 @@ export default function PromptLibraryView({
     });
   }, [query, category]);
 
+  const modifierSuffix = useMemo(() => {
+    const lines: string[] = [];
+    if (strictness === "reviewer2") {
+      lines.push(
+        promptLang === "en"
+          ? "- Tone & Rigor: Apply strict Q1 Reviewer 2 standards; point out weak assumptions directly without flattery."
+          : "- Mức độ khắt khe: Áp dụng tiêu chuẩn Reviewer 2 tạp chí Q1; chỉ thẳng lỗ hổng lập luận, không khen ngợi xã giao."
+      );
+    }
+    if (groundingLock === "text-only") {
+      lines.push(
+        promptLang === "en"
+          ? "- Grounding Rule: Use ONLY facts explicitly present in the provided text. Mark missing items as [Not reported]."
+          : "- Ràng buộc bám nguồn: CHỈ dùng thông tin có trong văn bản tôi cung cấp. Mục nào thiếu ghi đúng [Không báo cáo]."
+      );
+    } else {
+      lines.push(
+        promptLang === "en"
+          ? "- Anti-Hallucination Rule: Do NOT fabricate authors, publication years, sample sizes, or DOIs."
+          : "- Chống bịa nguồn: TUYỆT ĐỐI KHÔNG bịa tên tác giả, năm xuất bản, cỡ mẫu hay mã DOI."
+      );
+    }
+    if (outputFormat === "table") {
+      lines.push(
+        promptLang === "en"
+          ? "- Format: Present key findings as a concise Markdown comparison table."
+          : "- Định dạng đầu ra: Trình bày trọng tâm dưới dạng bảng Markdown dễ đối chiếu."
+      );
+    } else if (outputFormat === "bullets") {
+      lines.push(
+        promptLang === "en"
+          ? "- Format: Use crisp numbered bullet points prioritized by importance."
+          : "- Định dạng đầu ra: Trình bày bằng gạch đầu dòng đánh số theo mức độ ưu tiên."
+      );
+    } else if (outputFormat === "prose") {
+      lines.push(
+        promptLang === "en"
+          ? "- Format: Write in cohesive, publication-ready academic prose with careful hedging."
+          : "- Định dạng đầu ra: Viết thành đoạn văn học thuật mạch lạc, thận trọng trong khẳng định."
+      );
+    }
+    return lines.length > 0
+      ? `\n\n${promptLang === "en" ? "[Additional Constraints]" : "[Ràng buộc bổ sung]"}\n${lines.join("\n")}`
+      : "";
+  }, [strictness, outputFormat, groundingLock, promptLang]);
+
   const buildRenderedPrompt = (promptId: string, raw: string) => {
     const filled = varValues[promptId] ?? {};
     let text = raw;
+
+    // Auto-fill from Global Project Context where applicable
+    if (projectContext.topic.trim()) {
+      text = text.split("[Chủ đề]").join(projectContext.topic.trim());
+      text = text
+        .split("[Mô tả ngắn gọn Research Gap hiện tại]")
+        .join(projectContext.topic.trim());
+    }
+    if (projectContext.discipline.trim()) {
+      text = text
+        .split("[Ngành/Lĩnh vực]")
+        .join(projectContext.discipline.trim());
+      text = text
+        .split("[Loại tạp chí mục tiêu, vd: Q1 Marketing]")
+        .join(`Q1 ${projectContext.discipline.trim()}`);
+    }
+
+    // Per-card manual overrides
     Object.entries(filled).forEach(([placeholder, val]) => {
       if (val.trim()) {
         text = text.split(placeholder).join(val.trim());
       }
     });
-    return text;
+
+    return text + modifierSuffix;
   };
 
   const handleCopy = async (id: string, text: string) => {
@@ -72,40 +187,76 @@ export default function PromptLibraryView({
         setCopiedId((prev) => (prev === id ? null : prev));
       }, 2000);
     } catch {
-      onToast(isEn ? "Unable to copy automatically" : "Không thể sao chép tự động");
+      onToast(isEn ? "Copy failed" : "Không thể sao chép tự động");
+    }
+  };
+
+  const handleRunPrompt = async (
+    promptId: string,
+    title: string,
+    text: string
+  ) => {
+    setRunningId(promptId);
+    try {
+      const res = await fetch("/api/ai-research/advisor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "run_prompt",
+          promptText: text,
+          promptTitle: title,
+          language: languageMode,
+        }),
+      });
+      const data = await res.json();
+      if (data?.success && data?.result) {
+        setRunResults((prev) => ({ ...prev, [promptId]: data.result }));
+        onToast(
+          isEn ? "Prompt executed successfully" : "Đã chạy thử prompt thành công"
+        );
+      } else {
+        onToast(data?.error || (isEn ? "Failed to run prompt" : "Không thể chạy prompt"));
+      }
+    } catch {
+      onToast(isEn ? "Network error" : "Lỗi kết nối máy chủ");
+    } finally {
+      setRunningId(null);
     }
   };
 
   return (
     <div className="space-y-6">
-      {/* Header & Controls */}
-      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-2xs space-y-4">
+      {/* GLOBAL CONTEXT BAR + REAL-TIME MODIFIERS */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-cyan-200/90 dark:border-cyan-900/60 p-5 shadow-sm space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 mb-0.5">
+              <Sliders size={13} />
+              <span>
+                {isEn
+                  ? "Prompt Studio · Live Context & Modifiers"
+                  : "Xưởng Prompt · Tự động điền & Chạy thử"}
+              </span>
+            </div>
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
               {isEn
-                ? "Q1-Grade Academic Prompt Library"
-                : "Thư viện Prompt Chuẩn Học thuật"}
+                ? "Fill your study context once — all 10 prompts update live"
+                : "Nhập bối cảnh 1 lần — tự động điền vào cả 10 mẫu prompt"}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              {isEn
-                ? "Structured prompts engineered with anti-hallucination constraints and post-run verification checklists."
-                : "10 mẫu prompt thiết kế theo cấu trúc Vai trò – Ngữ cảnh – Ràng buộc chống bịa nguồn – Checklist kiểm chứng."}
-            </p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-              {isEn ? "Prompt language:" : "Ngôn ngữ prompt:"}
+            <span className="text-xs text-slate-500 font-medium">
+              {isEn ? "Prompt lang:" : "Ngôn ngữ:"}
             </span>
             <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 p-0.5 text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setPromptLang("vi")}
-                className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md cursor-pointer ${
                   promptLang === "vi"
                     ? "bg-white dark:bg-cyan-600 text-cyan-700 dark:text-white shadow-2xs"
-                    : "text-slate-500 dark:text-slate-400"
+                    : "text-slate-500"
                 }`}
               >
                 VI
@@ -113,10 +264,10 @@ export default function PromptLibraryView({
               <button
                 type="button"
                 onClick={() => setPromptLang("en")}
-                className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md cursor-pointer ${
                   promptLang === "en"
                     ? "bg-white dark:bg-cyan-600 text-cyan-700 dark:text-white shadow-2xs"
-                    : "text-slate-500 dark:text-slate-400"
+                    : "text-slate-500"
                 }`}
               >
                 EN
@@ -125,7 +276,116 @@ export default function PromptLibraryView({
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-3">
+        {/* Global Study Context Inputs */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-xl bg-cyan-50/60 dark:bg-cyan-950/20 border border-cyan-200/70 dark:border-cyan-900/50">
+          <div className="md:col-span-2">
+            <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
+              {isEn ? "Your research topic (auto-fills [Chủ đề])" : "Đề tài nghiên cứu (tự điền vào [Chủ đề])"}
+            </label>
+            <input
+              type="text"
+              value={projectContext.topic}
+              onChange={(e) =>
+                onChangeContext({ ...projectContext, topic: e.target.value })
+              }
+              placeholder={
+                isEn
+                  ? "e.g., Greenwashing and Gen Z brand trust..."
+                  : "VD: Tác động của Greenwashing đến niềm tin thương hiệu Gen Z..."
+              }
+              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
+              {isEn ? "Discipline" : "Ngành / Lĩnh vực"}
+            </label>
+            <input
+              type="text"
+              value={projectContext.discipline}
+              onChange={(e) =>
+                onChangeContext({
+                  ...projectContext,
+                  discipline: e.target.value,
+                })
+              }
+              placeholder="Marketing / Finance / HRM..."
+              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
+            />
+          </div>
+        </div>
+
+        {/* Real-time Modifiers */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+              {isEn ? "Rigor level" : "Mức độ khắt khe"}
+            </label>
+            <select
+              value={strictness}
+              onChange={(e) =>
+                setStrictness(e.target.value as "standard" | "reviewer2")
+              }
+              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
+            >
+              <option value="standard">
+                {isEn ? "Standard assistant" : "Trợ lý tiêu chuẩn"}
+              </option>
+              <option value="reviewer2">
+                {isEn ? "Strict Q1 Reviewer 2" : "Khắt khe chuẩn Reviewer 2 Q1"}
+              </option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+              {isEn ? "Grounding lock" : "Khóa chống bịa nguồn"}
+            </label>
+            <select
+              value={groundingLock}
+              onChange={(e) =>
+                setGroundingLock(e.target.value as "no-cite" | "text-only")
+              }
+              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
+            >
+              <option value="no-cite">
+                {isEn ? "Forbid inventing DOIs" : "Cấm bịa tác giả / năm / DOI"}
+              </option>
+              <option value="text-only">
+                {isEn ? "Provided text only" : "Chỉ bám văn bản cung cấp"}
+              </option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+              {isEn ? "Output format" : "Định dạng đầu ra"}
+            </label>
+            <select
+              value={outputFormat}
+              onChange={(e) =>
+                setOutputFormat(
+                  e.target.value as "default" | "table" | "bullets" | "prose"
+                )
+              }
+              className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
+            >
+              <option value="default">
+                {isEn ? "Template default" : "Theo mặc định mẫu"}
+              </option>
+              <option value="table">
+                {isEn ? "Markdown Table" : "Bảng Markdown"}
+              </option>
+              <option value="bullets">
+                {isEn ? "Prioritized Bullets" : "Gạch đầu dòng ưu tiên"}
+              </option>
+              <option value="prose">
+                {isEn ? "Academic Prose" : "Đoạn văn học thuật"}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        {/* Search & Category Filters */}
+        <div className="flex flex-col md:flex-row gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
           <div className="relative flex-1">
             <Search
               size={15}
@@ -140,14 +400,13 @@ export default function PromptLibraryView({
                   ? "Search prompts (Boolean, Gioia, Reviewer 2...)"
                   : "Tìm mẫu prompt (Boolean, Gioia, Reviewer 2...)"
               }
-              className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+              className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 cursor-pointer"
               >
                 <X size={14} />
               </button>
@@ -157,11 +416,14 @@ export default function PromptLibraryView({
           <div className="flex flex-wrap gap-1.5">
             <button
               type="button"
-              onClick={() => setCategory("all")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+              onClick={() => {
+                setCategory("all");
+                onClearFocus();
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
                 category === "all"
                   ? "bg-cyan-600 text-white border-cyan-600"
-                  : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-cyan-400"
+                  : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
               }`}
             >
               {isEn ? "All" : "Tất cả"}
@@ -171,11 +433,14 @@ export default function PromptLibraryView({
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                  onClick={() => {
+                    setCategory(cat);
+                    onClearFocus();
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
                     category === cat
                       ? "bg-cyan-600 text-white border-cyan-600"
-                      : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-cyan-400"
+                      : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   {isEn
@@ -194,18 +459,34 @@ export default function PromptLibraryView({
           const rawPrompt = promptLang === "en" ? p.promptEn : p.promptVi;
           const rendered = buildRenderedPrompt(p.id, rawPrompt);
           const isCopied = copiedId === p.id;
+          const isRunning = runningId === p.id;
+          const runOut = runResults[p.id];
+          const isFocused = focusedPromptId === p.id;
+
           return (
             <article
               key={p.id}
-              className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xs"
+              id={`prompt-card-${p.id}`}
+              className={`rounded-2xl bg-white dark:bg-slate-900 border overflow-hidden shadow-2xs transition ${
+                isFocused
+                  ? "border-cyan-500 ring-2 ring-cyan-500/30"
+                  : "border-slate-200 dark:border-slate-800"
+              }`}
             >
               <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-950/60">
                 <div>
-                  <span className="inline-block text-[10px] font-mono uppercase tracking-wider font-bold text-cyan-700 dark:text-cyan-400 mb-1">
-                    {isEn
-                      ? PROMPT_CATEGORY_LABELS[p.category].en
-                      : PROMPT_CATEGORY_LABELS[p.category].vi}
-                  </span>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-cyan-700 dark:text-cyan-400">
+                      {isEn
+                        ? PROMPT_CATEGORY_LABELS[p.category].en
+                        : PROMPT_CATEGORY_LABELS[p.category].vi}
+                    </span>
+                    {isFocused && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-600 text-white">
+                        {isEn ? "Suggested for your study" : "Đề xuất cho đề tài của bạn"}
+                      </span>
+                    )}
+                  </div>
                   <h3 className="font-serif font-bold text-lg text-slate-900 dark:text-white">
                     {isEn ? p.titleEn : p.titleVi}
                   </h3>
@@ -214,30 +495,59 @@ export default function PromptLibraryView({
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleCopy(p.id, rendered)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 ${
-                    isCopied
-                      ? "bg-emerald-600 text-white"
-                      : "bg-cyan-600 hover:bg-cyan-700 text-white"
-                  }`}
-                >
-                  {isCopied ? <Check size={14} /> : <Copy size={14} />}
-                  <span>
-                    {isCopied
-                      ? isEn
-                        ? "Copied"
-                        : "Đã chép"
-                      : isEn
-                        ? "Copy Prompt"
-                        : "Chép Prompt"}
-                  </span>
-                </button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    disabled={isRunning}
+                    onClick={() =>
+                      handleRunPrompt(
+                        p.id,
+                        isEn ? p.titleEn : p.titleVi,
+                        rendered
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white transition cursor-pointer disabled:opacity-60"
+                  >
+                    {isRunning ? (
+                      <Loader2 size={14} className="animate-spin" />
+                    ) : (
+                      <Play size={13} />
+                    )}
+                    <span>
+                      {isRunning
+                        ? isEn
+                          ? "Running..."
+                          : "Đang chạy..."
+                        : isEn
+                          ? "Try with AI"
+                          : "Chạy thử AI"}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(p.id, rendered)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                      isCopied
+                        ? "bg-emerald-600 text-white"
+                        : "bg-cyan-600 hover:bg-cyan-700 text-white"
+                    }`}
+                  >
+                    {isCopied ? <Check size={14} /> : <Copy size={14} />}
+                    <span>
+                      {isCopied
+                        ? isEn
+                          ? "Copied"
+                          : "Đã chép"
+                        : isEn
+                          ? "Copy"
+                          : "Chép"}
+                    </span>
+                  </button>
+                </div>
               </div>
 
               <div className="p-5 space-y-4">
-                {/* Optional variable quick-fill */}
                 {p.variables.length > 0 && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                     {p.variables.map((v) => (
@@ -258,21 +568,63 @@ export default function PromptLibraryView({
                             }))
                           }
                           placeholder={
-                            isEn ? "Optional quick fill..." : "Điền nhanh (tùy chọn)..."
+                            isEn ? "Override placeholder..." : "Ghi đè biến (tùy chọn)..."
                           }
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
                         />
                       </div>
                     ))}
                   </div>
                 )}
 
-                {/* Prompt Body */}
                 <pre className="p-4 rounded-xl bg-slate-900 dark:bg-slate-950 border border-slate-800 text-slate-100 font-mono text-xs leading-relaxed whitespace-pre-wrap overflow-x-auto">
                   {rendered}
                 </pre>
 
-                {/* Anti-hallucination & Verification */}
+                {/* Live Run Output */}
+                {runOut && (
+                  <div className="p-4 rounded-xl bg-teal-50/70 dark:bg-teal-950/25 border border-teal-200 dark:border-teal-800 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-bold text-teal-900 dark:text-teal-200">
+                        <Sparkles size={14} className="text-teal-600" />
+                        <span>
+                          {runOut.engine === "gemini"
+                            ? `Gemini AI · ${runOut.modelUsed || "live"}`
+                            : isEn
+                              ? "Interactive Preview (Rule Engine)"
+                              : "Xem trước Tương tác (Bộ máy Nội bộ)"}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(`${p.id}-out`, runOut.output)}
+                          className="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer"
+                        >
+                          {isEn ? "Copy output" : "Chép kết quả"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setRunResults((prev) => {
+                              const copy = { ...prev };
+                              delete copy[p.id];
+                              return copy;
+                            })
+                          }
+                          aria-label="Close output"
+                          className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                        >
+                          <X size={14} />
+                        </button>
+                      </div>
+                    </div>
+                    <pre className="text-xs text-slate-800 dark:text-slate-100 whitespace-pre-wrap font-sans leading-relaxed">
+                      {runOut.output}
+                    </pre>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 rounded-xl bg-cyan-50/70 dark:bg-cyan-950/25 border border-cyan-200/70 dark:border-cyan-900/50 flex items-start gap-2">
                     <ShieldAlert

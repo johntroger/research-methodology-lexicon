@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -10,247 +10,668 @@ import {
   Wrench,
   Compass,
   ShieldCheck,
+  Sparkles,
+  Loader2,
+  Terminal,
+  Copy,
+  Check,
+  Zap,
 } from "lucide-react";
 import {
   WORKFLOW_STAGES,
   AI_TOOLS,
+  ACADEMIC_PROMPTS,
+  SAMPLE_RESEARCH_PROJECTS,
+  ResearchProjectContext,
+  ResearchType,
+  PrivacyLevel,
+  OutputGoal,
   StageId,
+  computeWorkflowRecommendation,
 } from "@/lib/ai-research-data";
 
 interface WorkflowMapViewProps {
   languageMode: "vi" | "en";
+  projectContext: ResearchProjectContext;
+  onChangeContext: (ctx: ResearchProjectContext) => void;
   onJumpToToolsForStage: (stageId: StageId) => void;
+  onJumpToPrompt: (promptId: string) => void;
+  onToast: (msg: string) => void;
+}
+
+interface AdvisorPlanResult {
+  executiveSummary: string;
+  actionSteps: string[];
+  gapAngles: string[];
+  riskWarnings: string[];
+  recommendedPromptTips: string[];
+  engine: "gemini" | "rule-engine";
+  modelUsed?: string;
 }
 
 export default function WorkflowMapView({
   languageMode,
+  projectContext,
+  onChangeContext,
   onJumpToToolsForStage,
+  onJumpToPrompt,
+  onToast,
 }: WorkflowMapViewProps) {
   const isEn = languageMode === "en";
-  const [selectedStageId, setSelectedStageId] = useState<StageId>("ideation");
+  const [selectedStageId, setSelectedStageId] = useState<StageId>(
+    projectContext.stageId
+  );
+  const [loadingPlan, setLoadingPlan] = useState(false);
+  const [planResult, setPlanResult] = useState<AdvisorPlanResult | null>(null);
+  const [copiedPlan, setCopiedPlan] = useState(false);
+
+  const instantRec = useMemo(
+    () => computeWorkflowRecommendation(projectContext),
+    [projectContext]
+  );
+
+  const instantTools = useMemo(
+    () =>
+      instantRec.recommendedToolIds
+        .map((id) => AI_TOOLS.find((t) => t.id === id))
+        .filter(Boolean),
+    [instantRec.recommendedToolIds]
+  );
+
+  const instantPrompts = useMemo(
+    () =>
+      instantRec.recommendedPromptIds
+        .map((id) => ACADEMIC_PROMPTS.find((p) => p.id === id))
+        .filter(Boolean),
+    [instantRec.recommendedPromptIds]
+  );
 
   const activeStage =
     WORKFLOW_STAGES.find((s) => s.id === selectedStageId) ?? WORKFLOW_STAGES[0];
-  const recommendedTools = AI_TOOLS.filter((t) =>
+  const stageTools = AI_TOOLS.filter((t) =>
     activeStage.recommendedToolIds.includes(t.id)
   );
 
+  const applySample = (ctx: ResearchProjectContext) => {
+    onChangeContext(ctx);
+    setSelectedStageId(ctx.stageId);
+    setPlanResult(null);
+    onToast(
+      isEn
+        ? "Sample project loaded — recommendations updated instantly"
+        : "Đã nạp đề tài mẫu — gợi ý cập nhật tức thì"
+    );
+  };
+
+  const handleRunDeepAdvisor = async () => {
+    const topicToSend = projectContext.topic.trim();
+    if (!topicToSend) {
+      onToast(
+        isEn
+          ? "Please enter a research topic or pick a sample project first"
+          : "Vui lòng nhập tên đề tài hoặc chọn 1 đề tài mẫu trước"
+      );
+      return;
+    }
+
+    setLoadingPlan(true);
+    try {
+      const res = await fetch("/api/ai-research/advisor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "plan",
+          topic: topicToSend,
+          discipline: projectContext.discipline,
+          researchType: projectContext.researchType,
+          stageId: projectContext.stageId,
+          privacyLevel: projectContext.privacyLevel,
+          outputGoal: projectContext.outputGoal,
+          language: languageMode,
+        }),
+      });
+      const data = await res.json();
+      if (data?.success && data?.result) {
+        setPlanResult(data.result);
+        onToast(
+          isEn
+            ? "Personalized AI research plan ready"
+            : "Đã tạo lộ trình AI cá nhân hóa"
+        );
+      } else {
+        onToast(data?.error || (isEn ? "Request failed" : "Có lỗi xảy ra"));
+      }
+    } catch {
+      onToast(isEn ? "Network error" : "Lỗi kết nối máy chủ");
+    } finally {
+      setLoadingPlan(false);
+    }
+  };
+
+  const handleCopyPlan = async () => {
+    if (!planResult) return;
+    const text = [
+      `# ${isEn ? "AI Research Plan" : "Lộ trình AI trong Nghiên cứu"}: ${projectContext.topic}`,
+      "",
+      planResult.executiveSummary,
+      "",
+      `## ${isEn ? "Action Steps" : "Các bước hành động"}`,
+      ...planResult.actionSteps.map((s, i) => `${i + 1}. ${s}`),
+      "",
+      `## ${isEn ? "Potential Gap Angles" : "Hướng khoảng trống tiềm năng"}`,
+      ...planResult.gapAngles.map((s) => `- ${s}`),
+      "",
+      `## ${isEn ? "Risk & Ethics Warnings" : "Cảnh báo rủi ro & đạo đức"}`,
+      ...planResult.riskWarnings.map((s) => `- ${s}`),
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedPlan(true);
+      onToast(isEn ? "Plan copied to clipboard" : "Đã chép lộ trình");
+      setTimeout(() => setCopiedPlan(false), 2000);
+    } catch {
+      onToast(isEn ? "Copy failed" : "Không thể sao chép");
+    }
+  };
+
+  const privacyBannerCls =
+    instantRec.privacyTone === "rose"
+      ? "bg-rose-50/80 dark:bg-rose-950/25 border-rose-200 dark:border-rose-900/50 text-rose-950 dark:text-rose-100"
+      : instantRec.privacyTone === "amber"
+        ? "bg-amber-50/80 dark:bg-amber-950/25 border-amber-200 dark:border-amber-900/50 text-amber-950 dark:text-amber-100"
+        : "bg-emerald-50/80 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-900/50 text-emerald-950 dark:text-emerald-100";
+
   return (
-    <div className="space-y-6">
-      {/* Intro Banner */}
-      <section className="rounded-2xl bg-gradient-to-br from-cyan-50/90 via-white to-teal-50/70 dark:from-cyan-950/30 dark:via-slate-900 dark:to-teal-950/20 border border-cyan-200/80 dark:border-cyan-900/50 p-6 shadow-2xs">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5 max-w-3xl">
+    <div className="space-y-8">
+      {/* INTERACTIVE RESEARCH PLANNER */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-cyan-200/90 dark:border-cyan-900/60 shadow-sm overflow-hidden">
+        <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-cyan-50/90 via-white to-teal-50/70 dark:from-cyan-950/35 dark:via-slate-900 dark:to-teal-950/25 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400">
-              <ShieldCheck size={13} />
+              <Zap size={13} />
               <span>
                 {isEn
-                  ? "Academic Traffic-Light Framework · Q1 Standards"
-                  : "Hệ thống Đèn giao thông Học thuật · Chuẩn Q1"}
+                  ? "Interactive AI Research Planner"
+                  : "Trợ lý Hoạch định AI theo Đề tài của bạn"}
               </span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-              {isEn
-                ? "AI Across the 6-Stage Research Lifecycle"
-                : "Bản đồ AI theo 6 Giai đoạn Nghiên cứu Khoa học"}
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              {isEn
-                ? "Select any stage below to see where AI genuinely accelerates rigor (Green), where human-in-the-loop verification is mandatory (Amber), and which uses risk retraction or ethical violations (Red)."
-                : "Chọn một giai đoạn bên dưới để nắm rõ tác vụ AI nên dùng (Xanh), tác vụ bắt buộc con người kiểm chứng chặt (Vàng), và ranh giới cấm để tránh rủi ro rút bài/vi phạm đạo đức (Đỏ)."}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2 shrink-0 text-[11px] font-semibold">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              {isEn ? "Safe / Recommended" : "Nên dùng"}
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-              <span className="w-2 h-2 rounded-full bg-amber-500" />
-              {isEn ? "Verify (HITL)" : "Cần kiểm chứng"}
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
-              <span className="w-2 h-2 rounded-full bg-rose-500" />
-              {isEn ? "Prohibited" : "Cấm / Rủi ro"}
+            <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-cyan-100/80 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
+              {isEn ? "Instant Suggestions + AI Advisor" : "Gợi ý tức thì + Phân tích AI"}
             </span>
           </div>
-        </div>
-      </section>
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            {isEn
+              ? "Tell us about your study to get tailored AI guidance"
+              : "Nhập đề tài để nhận ngay lộ trình, công cụ & prompt phù hợp"}
+          </h2>
 
-      {/* Stage Selector Grid */}
-      <div
-        role="tablist"
-        aria-label={isEn ? "Research stages" : "Các giai đoạn nghiên cứu"}
-        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"
-      >
-        {WORKFLOW_STAGES.map((stage) => {
-          const isActive = stage.id === selectedStageId;
-          return (
-            <button
-              key={stage.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setSelectedStageId(stage.id)}
-              className={`text-left p-3.5 rounded-xl border transition cursor-pointer ${
-                isActive
-                  ? "bg-cyan-600 dark:bg-cyan-600 text-white border-cyan-600 shadow-md shadow-cyan-900/15"
-                  : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-cyan-400 dark:hover:border-cyan-700 hover:bg-cyan-50/40 dark:hover:bg-slate-800/80"
-              }`}
-            >
-              <div
-                className={`text-[10px] font-mono font-bold tracking-wider mb-1 ${
-                  isActive
-                    ? "text-cyan-100"
-                    : "text-cyan-600 dark:text-cyan-400"
-                }`}
+          {/* Quick sample pills */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mr-1">
+              {isEn ? "Try a sample:" : "Thử đề tài mẫu:"}
+            </span>
+            {SAMPLE_RESEARCH_PROJECTS.map((sample) => (
+              <button
+                key={sample.id}
+                type="button"
+                onClick={() => applySample(sample.context)}
+                className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 hover:text-cyan-700 dark:hover:text-cyan-300 transition cursor-pointer"
               >
-                {isEn ? `STAGE ${stage.number}` : `BƯỚC ${stage.number}`}
+                {isEn ? sample.labelEn : sample.labelVi}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Input Form */}
+          <div className="lg:col-span-5 space-y-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                {isEn ? "Research topic / working title" : "Tên đề tài / chủ đề nghiên cứu"}
+              </label>
+              <textarea
+                rows={2}
+                value={projectContext.topic}
+                onChange={(e) =>
+                  onChangeContext({ ...projectContext, topic: e.target.value })
+                }
+                placeholder={
+                  isEn
+                    ? "e.g., Impact of greenwashing on Gen Z brand trust..."
+                    : "Ví dụ: Tác động của Greenwashing đến niềm tin thương hiệu của Gen Z..."
+                }
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
+                  {isEn ? "Research type" : "Loại hình nghiên cứu"}
+                </label>
+                <select
+                  value={projectContext.researchType}
+                  onChange={(e) =>
+                    onChangeContext({
+                      ...projectContext,
+                      researchType: e.target.value as ResearchType,
+                    })
+                  }
+                  className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
+                >
+                  <option value="quantitative">
+                    {isEn ? "Quantitative (SEM/Econ)" : "Định lượng (SEM/KTL)"}
+                  </option>
+                  <option value="qualitative">
+                    {isEn ? "Qualitative (Gioia/Case)" : "Định tính (Gioia/Case)"}
+                  </option>
+                  <option value="mixed">
+                    {isEn ? "Mixed-Methods" : "Phương pháp hỗn hợp"}
+                  </option>
+                  <option value="slr">
+                    {isEn ? "SLR / Scoping (PRISMA)" : "Tổng quan SLR / PRISMA"}
+                  </option>
+                </select>
               </div>
-              <div className="text-xs font-bold leading-snug">
-                {isEn ? stage.shortTitleEn : stage.shortTitleVi}
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
+                  {isEn ? "Current stage" : "Giai đoạn hiện tại"}
+                </label>
+                <select
+                  value={projectContext.stageId}
+                  onChange={(e) => {
+                    const nextStage = e.target.value as StageId;
+                    onChangeContext({ ...projectContext, stageId: nextStage });
+                    setSelectedStageId(nextStage);
+                  }}
+                  className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
+                >
+                  {WORKFLOW_STAGES.map((st) => (
+                    <option key={st.id} value={st.id}>
+                      {st.number}. {isEn ? st.shortTitleEn : st.shortTitleVi}
+                    </option>
+                  ))}
+                </select>
               </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
+                  {isEn ? "Data privacy" : "Mức bảo mật dữ liệu"}
+                </label>
+                <select
+                  value={projectContext.privacyLevel}
+                  onChange={(e) =>
+                    onChangeContext({
+                      ...projectContext,
+                      privacyLevel: e.target.value as PrivacyLevel,
+                    })
+                  }
+                  className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
+                >
+                  <option value="public">
+                    {isEn ? "Public literature/data" : "Công khai (bài báo/mở)"}
+                  </option>
+                  <option value="deidentified">
+                    {isEn ? "De-identified data" : "Đã ẩn danh"}
+                  </option>
+                  <option value="sensitive">
+                    {isEn ? "Confidential / IRB" : "Mật / Chưa ẩn danh"}
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
+                  {isEn ? "Target output" : "Mục tiêu công bố"}
+                </label>
+                <select
+                  value={projectContext.outputGoal}
+                  onChange={(e) =>
+                    onChangeContext({
+                      ...projectContext,
+                      outputGoal: e.target.value as OutputGoal,
+                    })
+                  }
+                  className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
+                >
+                  <option value="q1">Q1 / Q2 Scopus / WoS</option>
+                  <option value="thesis">
+                    {isEn ? "Master / PhD Thesis" : "Luận văn / Luận án"}
+                  </option>
+                  <option value="conference">
+                    {isEn ? "Conference Paper" : "Hội thảo khoa học"}
+                  </option>
+                  <option value="domestic">
+                    {isEn ? "Domestic (HĐGSNN)" : "Tạp chí trong nước"}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleRunDeepAdvisor}
+              disabled={loadingPlan}
+              className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-700 hover:to-teal-700 text-white text-sm font-bold shadow-sm transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+            >
+              {loadingPlan ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : (
+                <Sparkles size={16} />
+              )}
+              <span>
+                {loadingPlan
+                  ? isEn
+                    ? "Analyzing topic..."
+                    : "Đang phân tích đề tài..."
+                  : isEn
+                    ? "Analyze Topic with AI Advisor"
+                    : "Phân tích sâu đề tài này bằng AI"}
+              </span>
             </button>
-          );
-        })}
-      </div>
-
-      {/* Active Stage Detail Card */}
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-md bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
-              {isEn
-                ? `STAGE ${activeStage.number} / 06`
-                : `GIAI ĐOẠN ${activeStage.number} / 06`}
-            </span>
           </div>
-          <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1.5">
-            {isEn ? activeStage.titleEn : activeStage.titleVi}
-          </h3>
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-            {isEn ? activeStage.summaryEn : activeStage.summaryVi}
-          </p>
-        </div>
 
-        {/* 3-Column Traffic Light Matrix */}
-        <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {/* Green */}
-          <div className="rounded-xl p-5 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/50 space-y-3">
-            <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-sm">
-              <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+          {/* Instant Live Recommendations */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className={`p-3.5 rounded-xl border text-xs leading-relaxed flex items-start gap-2.5 ${privacyBannerCls}`}>
+              <ShieldCheck size={16} className="shrink-0 mt-0.5" />
               <span>
-                {isEn ? "Green · Recommended Uses" : "Xanh · Nên sử dụng"}
+                {isEn ? instantRec.privacyAlertEn : instantRec.privacyAlertVi}
               </span>
             </div>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-emerald-950 dark:text-emerald-100 leading-relaxed">
-              {(isEn ? activeStage.greenTasksEn : activeStage.greenTasksVi).map(
-                (item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                )
-              )}
-            </ul>
-          </div>
 
-          {/* Amber */}
-          <div className="rounded-xl p-5 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 space-y-3">
-            <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-sm">
-              <AlertTriangle size={18} className="text-amber-600 dark:text-amber-400 shrink-0" />
-              <span>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {/* Recommended Tools */}
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-cyan-700 dark:text-cyan-400 flex items-center gap-1.5">
+                  <Wrench size={13} />
+                  <span>{isEn ? "Top Matched Tools" : "Công cụ gợi ý tức thì"}</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {instantTools.map(
+                    (tool) =>
+                      tool && (
+                        <button
+                          key={tool.id}
+                          type="button"
+                          onClick={() => onJumpToToolsForStage(projectContext.stageId)}
+                          className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-cyan-500 transition cursor-pointer"
+                        >
+                          {tool.name}
+                        </button>
+                      )
+                  )}
+                </div>
+              </div>
+
+              {/* Recommended Prompts */}
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-teal-700 dark:text-teal-400 flex items-center gap-1.5">
+                  <Terminal size={13} />
+                  <span>{isEn ? "Next Best Prompts" : "Prompt nên dùng ngay"}</span>
+                </div>
+                <div className="space-y-1.5">
+                  {instantPrompts.map(
+                    (p) =>
+                      p && (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => onJumpToPrompt(p.id)}
+                          className="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-teal-500 flex items-center justify-between gap-2 transition cursor-pointer"
+                        >
+                          <span className="truncate">
+                            {isEn ? p.titleEn : p.titleVi}
+                          </span>
+                          <ArrowRight size={12} className="shrink-0 text-teal-600" />
+                        </button>
+                      )
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Instant 4-Step Checklist */}
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-600 dark:text-slate-400">
                 {isEn
-                  ? "Amber · Human Verification Required"
-                  : "Vàng · Cần kiểm chứng chặt (HITL)"}
-              </span>
-            </div>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed">
-              {(isEn ? activeStage.amberTasksEn : activeStage.amberTasksVi).map(
-                (item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
-                    <span>{item}</span>
+                  ? "Recommended 4-Step Action Checklist"
+                  : "Lộ trình 4 bước đề xuất ngay"}
+              </div>
+              <ol className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                {(isEn
+                  ? instantRec.actionChecklistEn
+                  : instantRec.actionChecklistVi
+                ).map((step, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="w-4 h-4 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {i + 1}
+                    </span>
+                    <span>{step}</span>
                   </li>
-                )
-              )}
-            </ul>
-          </div>
-
-          {/* Red */}
-          <div className="rounded-xl p-5 bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-900/50 space-y-3">
-            <div className="flex items-center gap-2 text-rose-800 dark:text-rose-300 font-bold text-sm">
-              <Ban size={18} className="text-rose-600 dark:text-rose-400 shrink-0" />
-              <span>
-                {isEn
-                  ? "Red · Prohibited / Retraction Risk"
-                  : "Đỏ · Cấm / Rủi ro rút bài"}
-              </span>
+                ))}
+              </ol>
             </div>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-rose-950 dark:text-rose-100 leading-relaxed">
-              {(isEn ? activeStage.redTasksEn : activeStage.redTasksVi).map(
-                (item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                )
-              )}
-            </ul>
           </div>
         </div>
 
-        {/* Recommended Tools + Ecosystem Cross-Links */}
-        <div className="px-6 py-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div>
-            <div className="flex items-center justify-between mb-2.5">
-              <div className="text-xs font-mono uppercase tracking-wider font-bold text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
-                <Wrench size={13} className="text-cyan-600 dark:text-cyan-400" />
-                <span>
-                  {isEn ? "Recommended Tools" : "Công cụ gợi ý cho giai đoạn này"}
+        {/* Deep Advisor Result Panel */}
+        {planResult && (
+          <div className="border-t border-cyan-200 dark:border-cyan-900/60 bg-cyan-50/50 dark:bg-cyan-950/20 p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-600 text-white uppercase">
+                  {planResult.engine === "gemini"
+                    ? `Gemini AI · ${planResult.modelUsed || "live"}`
+                    : isEn
+                      ? "Smart Rule Engine"
+                      : "Bộ máy Quy tắc Học thuật"}
+                </span>
+                <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                  {isEn ? "Tailored Research Analysis" : "Phân tích Cá nhân hóa cho Đề tài"}
                 </span>
               </div>
               <button
                 type="button"
-                onClick={() => onJumpToToolsForStage(activeStage.id)}
-                className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+                onClick={handleCopyPlan}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500 cursor-pointer"
               >
-                <span>{isEn ? "Filter in Directory" : "Xem chi tiết"}</span>
-                <ArrowRight size={13} />
+                {copiedPlan ? <Check size={13} /> : <Copy size={13} />}
+                <span>
+                  {copiedPlan ? (isEn ? "Copied" : "Đã chép") : (isEn ? "Copy Plan" : "Chép lộ trình")}
+                </span>
               </button>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {recommendedTools.map((tool) => (
+
+            <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              {planResult.executiveSummary}
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="font-bold text-cyan-700 dark:text-cyan-400">
+                  {isEn ? "Suggested Action Steps" : "Các bước hành động cụ thể"}
+                </div>
+                <ul className="space-y-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+                  {planResult.actionSteps.map((s, i) => (
+                    <li key={i}>• {s}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="font-bold text-emerald-700 dark:text-emerald-400">
+                  {isEn ? "Credible Gap Angles" : "Hướng khoảng trống khả thi"}
+                </div>
+                <ul className="space-y-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+                  {planResult.gapAngles.map((s, i) => (
+                    <li key={i}>• {s}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="font-bold text-rose-700 dark:text-rose-400">
+                  {isEn ? "Risk & Ethics Warnings" : "Cảnh báo rủi ro & đạo đức"}
+                </div>
+                <ul className="space-y-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">
+                  {planResult.riskWarnings.map((s, i) => (
+                    <li key={i}>• {s}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Stage Selector Grid */}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+            {isEn
+              ? "6-Stage Academic Traffic-Light Reference"
+              : "Tra cứu Đèn giao thông theo 6 Giai đoạn Nghiên cứu"}
+          </h3>
+          <div className="flex flex-wrap gap-2 text-[11px] font-semibold">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              {isEn ? "Recommended" : "Nên dùng"}
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+              {isEn ? "Verify (HITL)" : "Cần kiểm chứng"}
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+              {isEn ? "Prohibited" : "Cấm"}
+            </span>
+          </div>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label={isEn ? "Research stages" : "Các giai đoạn nghiên cứu"}
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"
+        >
+          {WORKFLOW_STAGES.map((stage) => {
+            const isActive = stage.id === selectedStageId;
+            return (
+              <button
+                key={stage.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setSelectedStageId(stage.id)}
+                className={`text-left p-3.5 rounded-xl border transition cursor-pointer ${
+                  isActive
+                    ? "bg-cyan-600 text-white border-cyan-600 shadow-md shadow-cyan-900/15"
+                    : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-cyan-400"
+                }`}
+              >
+                <div
+                  className={`text-[10px] font-mono font-bold tracking-wider mb-1 ${
+                    isActive ? "text-cyan-100" : "text-cyan-600 dark:text-cyan-400"
+                  }`}
+                >
+                  {isEn ? `STAGE ${stage.number}` : `BƯỚC ${stage.number}`}
+                </div>
+                <div className="text-xs font-bold leading-snug">
+                  {isEn ? stage.shortTitleEn : stage.shortTitleVi}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Stage Detail Card */}
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
+            <h4 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1">
+              {activeStage.number}. {isEn ? activeStage.titleEn : activeStage.titleVi}
+            </h4>
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
+              {isEn ? activeStage.summaryEn : activeStage.summaryVi}
+            </p>
+          </div>
+
+          <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="rounded-xl p-5 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/50 space-y-3">
+              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-sm">
+                <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span>{isEn ? "Green · Recommended Uses" : "Xanh · Nên sử dụng"}</span>
+              </div>
+              <ul className="space-y-2 text-xs sm:text-sm text-emerald-950 dark:text-emerald-100 leading-relaxed">
+                {(isEn ? activeStage.greenTasksEn : activeStage.greenTasksVi).map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl p-5 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 space-y-3">
+              <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-sm">
+                <AlertTriangle size={18} className="text-amber-600 dark:text-amber-400 shrink-0" />
+                <span>{isEn ? "Amber · Verify (HITL)" : "Vàng · Cần kiểm chứng chặt"}</span>
+              </div>
+              <ul className="space-y-2 text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed">
+                {(isEn ? activeStage.amberTasksEn : activeStage.amberTasksVi).map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl p-5 bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-900/50 space-y-3">
+              <div className="flex items-center gap-2 text-rose-800 dark:text-rose-300 font-bold text-sm">
+                <Ban size={18} className="text-rose-600 dark:text-rose-400 shrink-0" />
+                <span>{isEn ? "Red · Prohibited" : "Đỏ · Cấm / Rủi ro rút bài"}</span>
+              </div>
+              <ul className="space-y-2 text-xs sm:text-sm text-rose-950 dark:text-rose-100 leading-relaxed">
+                {(isEn ? activeStage.redTasksEn : activeStage.redTasksVi).map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-mono uppercase font-bold text-slate-500 flex items-center gap-1 mr-1">
+                <Wrench size={12} className="text-cyan-600" />
+                {isEn ? "Tools:" : "Công cụ:"}
+              </span>
+              {stageTools.map((tool) => (
                 <button
                   key={tool.id}
                   type="button"
                   onClick={() => onJumpToToolsForStage(activeStage.id)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 hover:text-cyan-700 dark:hover:text-cyan-300 transition cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition cursor-pointer"
                 >
                   {tool.name}
                 </button>
               ))}
             </div>
-          </div>
-
-          <div>
-            <div className="text-xs font-mono uppercase tracking-wider font-bold text-slate-600 dark:text-slate-400 flex items-center gap-1.5 mb-2.5">
-              <Compass size={13} className="text-teal-600 dark:text-teal-400" />
-              <span>
-                {isEn
-                  ? "Connected Ecosystem Modules"
-                  : "Liên kết trong Hệ sinh thái"}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-mono uppercase font-bold text-slate-500 flex items-center gap-1 mr-1">
+                <Compass size={12} className="text-teal-600" />
+                {isEn ? "Links:" : "Liên kết:"}
               </span>
-            </div>
-            <div className="flex flex-wrap gap-2">
               {activeStage.ecosystemLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-800 hover:bg-cyan-100 dark:hover:bg-cyan-900/60 transition"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-800 hover:bg-cyan-100 transition"
                 >
                   <span>{isEn ? link.labelEn : link.labelVi}</span>
-                  <ArrowRight size={12} />
+                  <ArrowRight size={11} />
                 </Link>
               ))}
             </div>

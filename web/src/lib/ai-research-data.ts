@@ -1975,3 +1975,552 @@ export const OFFICIAL_AI_POLICY_LINKS = [
     href: "https://apastyle.apa.org/blog/how-to-cite-chatgpt",
   },
 ];
+
+/* ==========================================================================
+ * INTERACTIVE WORKBENCH: Types, Presets, Recommenders & Auditors
+ * ========================================================================== */
+
+export type ResearchType = "quantitative" | "qualitative" | "mixed" | "slr";
+export type PrivacyLevel = "public" | "deidentified" | "sensitive";
+export type OutputGoal = "q1" | "thesis" | "conference" | "domestic";
+
+export interface ResearchProjectContext {
+  topic: string;
+  discipline: string;
+  researchType: ResearchType;
+  stageId: StageId;
+  privacyLevel: PrivacyLevel;
+  outputGoal: OutputGoal;
+}
+
+export const SAMPLE_RESEARCH_PROJECTS: {
+  id: string;
+  labelVi: string;
+  labelEn: string;
+  context: ResearchProjectContext;
+}[] = [
+  {
+    id: "green-marketing",
+    labelVi: "Greenwashing & Niềm tin thương hiệu (PLS-SEM)",
+    labelEn: "Greenwashing & Brand Trust (PLS-SEM)",
+    context: {
+      topic: "Tác động của Greenwashing đến Niềm tin thương hiệu xanh và Ý định mua lại của Gen Z",
+      discipline: "Marketing & Consumer Behavior",
+      researchType: "quantitative",
+      stageId: "ideation",
+      privacyLevel: "deidentified",
+      outputGoal: "q1",
+    },
+  },
+  {
+    id: "ai-banking-qual",
+    labelVi: "Nhân viên ngân hàng dùng GenAI (Gioia)",
+    labelEn: "Bank Employees Adopting GenAI (Gioia)",
+    context: {
+      topic: "Trải nghiệm thích ứng và lo ngại mất việc của nhân viên ngân hàng khi triển khai GenAI",
+      discipline: "Management & Organizational Behavior",
+      researchType: "qualitative",
+      stageId: "methods",
+      privacyLevel: "sensitive",
+      outputGoal: "q1",
+    },
+  },
+  {
+    id: "slr-ecommerce",
+    labelVi: "Tổng quan SLR Live-stream Commerce",
+    labelEn: "SLR: Live-stream Commerce",
+    context: {
+      topic: "Tổng quan hệ thống các yếu tố thúc đẩy mua sắm bốc đồng trong Live-stream Commerce (2020–2026)",
+      discipline: "Digital Marketing / E-Commerce",
+      researchType: "slr",
+      stageId: "literature",
+      privacyLevel: "public",
+      outputGoal: "q1",
+    },
+  },
+  {
+    id: "esg-firm-value",
+    labelVi: "ESG & Giá trị doanh nghiệp (Staggered DID)",
+    labelEn: "ESG & Firm Value (Staggered DID)",
+    context: {
+      topic: "Tác động của công bố thông tin ESG đến hiệu quả tài chính các doanh nghiệp niêm yết ASEAN",
+      discipline: "Corporate Finance & Accounting",
+      researchType: "quantitative",
+      stageId: "review",
+      privacyLevel: "public",
+      outputGoal: "thesis",
+    },
+  },
+];
+
+export interface WorkflowRecommendation {
+  recommendedToolIds: string[];
+  recommendedPromptIds: string[];
+  actionChecklistVi: string[];
+  actionChecklistEn: string[];
+  privacyAlertVi: string;
+  privacyAlertEn: string;
+  privacyTone: "emerald" | "amber" | "rose";
+}
+
+export function computeWorkflowRecommendation(
+  ctx: ResearchProjectContext
+): WorkflowRecommendation {
+  const toolSet = new Set<string>();
+  const promptSet = new Set<string>();
+
+  // Stage-driven core
+  if (ctx.stageId === "ideation") {
+    toolSet.add("consensus");
+    toolSet.add("elicit");
+    promptSet.add("pcc-framing");
+    promptSet.add("gap-stress-test");
+  } else if (ctx.stageId === "literature") {
+    toolSet.add("semantic-scholar");
+    toolSet.add("scite");
+    toolSet.add("connected-papers");
+    promptSet.add("boolean-scopus-wos");
+    promptSet.add("synthesis-matrix");
+  } else if (ctx.stageId === "methods") {
+    toolSet.add("claude");
+    toolSet.add("chatgpt");
+    promptSet.add("stats-code-debug");
+    promptSet.add("alignment-check");
+  } else if (ctx.stageId === "writing") {
+    toolSet.add("writefull");
+    toolSet.add("paperpal");
+    promptSet.add("academic-editing");
+    promptSet.add("alignment-check");
+  } else if (ctx.stageId === "review") {
+    toolSet.add("claude");
+    toolSet.add("paperpal");
+    promptSet.add("reviewer-2-sim");
+    promptSet.add("response-to-reviewers");
+  } else {
+    toolSet.add("scite");
+    toolSet.add("zotero");
+    promptSet.add("alignment-check");
+    promptSet.add("academic-editing");
+  }
+
+  // Research-type boosts
+  if (ctx.researchType === "qualitative") {
+    toolSet.add("notebooklm");
+    toolSet.add("claude");
+    promptSet.add("qualitative-coding");
+  } else if (ctx.researchType === "slr") {
+    toolSet.add("asreview");
+    toolSet.add("research-rabbit");
+    promptSet.add("boolean-scopus-wos");
+    promptSet.add("synthesis-matrix");
+  } else if (ctx.researchType === "quantitative") {
+    toolSet.add("zotero");
+    promptSet.add("stats-code-debug");
+  }
+
+  // Privacy-safe swap
+  if (ctx.privacyLevel === "sensitive") {
+    toolSet.add("asreview");
+    toolSet.add("zotero");
+  }
+
+  const checklistVi: string[] = [];
+  const checklistEn: string[] = [];
+
+  if (ctx.researchType === "slr") {
+    checklistVi.push("Khóa chuỗi Boolean trên Scopus/WoS và lưu ngày chạy vào nhật ký PRISMA-S.");
+    checklistEn.push("Lock Scopus/WoS Boolean strings and log exact dates under PRISMA-S.");
+  } else if (ctx.researchType === "qualitative") {
+    checklistVi.push("Ẩn danh 100% tên riêng, tổ chức trước khi xử lý trích đoạn phỏng vấn.");
+    checklistEn.push("De-identify 100% of names and organizations before touching any AI tool.");
+  } else {
+    checklistVi.push("Kiểm tra danh sách biến đo & chiến lược định danh (nội sinh, HTMT, VIF) bằng mã lệnh tái lập.");
+    checklistEn.push("Verify construct measures and identification checks (endogeneity, HTMT, VIF) in reproducible code.");
+  }
+
+  checklistVi.push("Mở trực tiếp https://doi.org/ để xác thực toàn bộ bài báo hạt giống trước khi trích dẫn.");
+  checklistEn.push("Resolve every https://doi.org/ link directly before citing any seed paper.");
+
+  if (ctx.outputGoal === "q1") {
+    checklistVi.push("Chạy Stress-test 'So What?' và giả lập phản biện Reviewer 2 để phòng lỗi desk-reject.");
+    checklistEn.push("Run the 'So What?' gap audit and simulated Reviewer 2 check to avoid desk rejection.");
+  } else {
+    checklistVi.push("Soạn sẵn mục Khai báo sử dụng AI theo mẫu của trường/tạp chí mục tiêu.");
+    checklistEn.push("Prepare an AI Disclosure statement aligned with your university or journal guidelines.");
+  }
+
+  checklistVi.push("Lưu lịch sử bản thảo (Version History) để minh chứng quá trình nghiên cứu độc lập.");
+  checklistEn.push("Keep Version History enabled to document original scholarly authorship.");
+
+  const privacyTone: "emerald" | "amber" | "rose" =
+    ctx.privacyLevel === "sensitive"
+      ? "rose"
+      : ctx.privacyLevel === "deidentified"
+        ? "amber"
+        : "emerald";
+
+  const privacyAlertVi =
+    ctx.privacyLevel === "sensitive"
+      ? "Cảnh báo cao: Dữ liệu mật/chưa ẩn danh KHÔNG được phép đưa lên chatbot công khai. Ưu tiên công cụ chạy cục bộ (ASReview, Zotero, R/Python) và chỉ gửi tên biến (schema)."
+      : ctx.privacyLevel === "deidentified"
+        ? "Mức thận trọng: Dữ liệu đã ẩn danh chỉ nên dùng trên tài khoản tắt lưu huấn luyện (opt-out) và cần nêu rõ trong hồ sơ IRB/Informed Consent."
+        : "An toàn: Dữ liệu công khai có thể khai thác thuận tiện cùng các công cụ gắn DOI thật; vẫn luôn kiểm chứng nguồn gốc.";
+
+  const privacyAlertEn =
+    ctx.privacyLevel === "sensitive"
+      ? "High alert: Confidential/identifiable data MUST NOT be uploaded to public AI tools. Use local tools (ASReview, Zotero, R/Python) and share variable schemas only."
+      : ctx.privacyLevel === "deidentified"
+        ? "Caution tier: Use de-identified excerpts only with training opt-out enabled and confirm IRB/consent disclosure."
+        : "Public tier: Safe to use with DOI-grounded tools, while still verifying every citation and metric manually.";
+
+  return {
+    recommendedToolIds: Array.from(toolSet).slice(0, 4),
+    recommendedPromptIds: Array.from(promptSet).slice(0, 2),
+    actionChecklistVi: checklistVi.slice(0, 4),
+    actionChecklistEn: checklistEn.slice(0, 4),
+    privacyAlertVi,
+    privacyAlertEn,
+    privacyTone,
+  };
+}
+
+export type StackGoal = ToolCategory;
+export type StackBudget = "free" | "freemium" | "any";
+
+export interface StackRecommendation {
+  topTools: (AiToolItem & { matchScore: number })[];
+  workflowStepsVi: string[];
+  workflowStepsEn: string[];
+  handoffToolIds: string[];
+}
+
+export function recommendToolStack(
+  goal: StackGoal,
+  budget: StackBudget,
+  sensitivity: PrivacyLevel
+): StackRecommendation {
+  const scored = AI_TOOLS.map((tool) => {
+    let score = 50;
+    if (tool.category === goal) score += 32;
+    if (
+      (goal === "literature" && tool.category === "citation-map") ||
+      (goal === "citation-map" && tool.category === "literature") ||
+      (goal === "screening" && tool.category === "literature") ||
+      (goal === "reading-pdf" && tool.category === "literature")
+    ) {
+      score += 12;
+    }
+
+    if (budget === "free") {
+      score += tool.pricing === "free" ? 18 : tool.pricing === "freemium" ? -4 : -22;
+    } else if (budget === "freemium") {
+      score += tool.pricing !== "edu" ? 10 : -8;
+    } else {
+      score += 6;
+    }
+
+    if (tool.citationReliability === "verified-doi") score += 10;
+    else if (tool.citationReliability === "grounded-source") score += 7;
+
+    if (sensitivity === "sensitive") {
+      if (tool.id === "asreview" || tool.id === "zotero") score += 22;
+      else if (tool.citationReliability === "verify-required") score -= 18;
+    }
+
+    return {
+      ...tool,
+      matchScore: Math.max(40, Math.min(99, score)),
+    };
+  })
+    .sort((a, b) => b.matchScore - a.matchScore)
+    .slice(0, 3);
+
+  const workflowStepsVi = [
+    `Khởi đầu bằng ${scored[0]?.name ?? "công cụ 1"} để hoàn thành tác vụ lõi và giữ metadata gốc.`,
+    `Chuyển kết quả sang ${scored[1]?.name ?? "công cụ 2"} để đối chiếu chéo / kiểm chứng độ tin cậy.`,
+    `Lưu trữ và chuẩn hóa đầu ra với ${scored[2]?.name ?? "công cụ 3"}, sau đó khai báo minh bạch nếu có dùng AI tạo sinh.`,
+  ];
+
+  const workflowStepsEn = [
+    `Start with ${scored[0]?.name ?? "Tool 1"} for core discovery or execution while retaining source metadata.`,
+    `Cross-check and refine outputs using ${scored[1]?.name ?? "Tool 2"}.`,
+    `Consolidate verified records in ${scored[2]?.name ?? "Tool 3"} and document disclosure if generative AI assisted.`,
+  ];
+
+  return {
+    topTools: scored,
+    workflowStepsVi,
+    workflowStepsEn,
+    handoffToolIds: scored
+      .map((t) => t.id)
+      .filter((id) => DISCLOSURE_TOOLS.some((d) => d.id === id)),
+  };
+}
+
+export interface ComplianceActivity {
+  id: string;
+  labelVi: string;
+  labelEn: string;
+  severity: "safe" | "caution" | "high-risk";
+  noteVi: string;
+  noteEn: string;
+  mappedPurposeId?: string;
+}
+
+export const COMPLIANCE_ACTIVITIES: ComplianceActivity[] = [
+  {
+    id: "grammar-polish",
+    labelVi: "Chỉnh sửa ngữ pháp, chính tả và độ rõ ràng của câu văn tự viết",
+    labelEn: "Grammar, spelling, and clarity editing on author-written text",
+    severity: "safe",
+    noteVi: "Được hầu hết NXB chấp nhận (nên ghi chú minh bạch nếu dùng công cụ AI tạo sinh).",
+    noteEn: "Broadly permitted across publishers (disclose if generative AI performed rewriting).",
+    mappedPurposeId: "language-editing",
+  },
+  {
+    id: "code-debug",
+    labelVi: "Viết, tối ưu hoặc gỡ lỗi mã lệnh R / Python / Stata (chỉ gửi tên biến)",
+    labelEn: "Writing or debugging R / Python / Stata code (variable schema only)",
+    severity: "safe",
+    noteVi: "Hợp lệ và an toàn nếu tác giả tự chạy lại code và chịu trách nhiệm kết quả.",
+    noteEn: "Acceptable when authors execute, verify, and retain accountability for outputs.",
+    mappedPurposeId: "code-debugging",
+  },
+  {
+    id: "lit-screening",
+    labelVi: "Hỗ trợ tìm kiếm tài liệu, tạo chuỗi Boolean hoặc sàng lọc ban đầu",
+    labelEn: "Assisting literature discovery, Boolean syntax, or screening prioritization",
+    severity: "caution",
+    noteVi: "Cần mô tả rõ trong phần Methods / PRISMA-S và kiểm chứng 100% DOI.",
+    noteEn: "Document clearly in Methods / PRISMA-S and verify 100% of DOIs.",
+    mappedPurposeId: "literature-discovery",
+  },
+  {
+    id: "translation-assist",
+    labelVi: "Dịch bản nháp từ tiếng Việt sang tiếng Anh học thuật",
+    labelEn: "Translating drafts from Vietnamese into academic English",
+    severity: "caution",
+    noteVi: "Bắt buộc rà soát lại thuật ngữ chuyên ngành và khai báo theo quy định tạp chí.",
+    noteEn: "Audit technical terminology closely and disclose under journal guidelines.",
+    mappedPurposeId: "translation-check",
+  },
+  {
+    id: "ai-figures",
+    labelVi: "Dùng AI tạo sinh để tạo hoặc chỉnh sửa hình ảnh / biểu đồ dữ liệu",
+    labelEn: "Using generative AI to create or alter research figures/images",
+    severity: "high-risk",
+    noteVi: "Nhiều NXB (như Elsevier, Springer Nature) cấm hoặc kiểm soát rất gắt việc tạo/sửa ảnh dữ liệu bằng AI.",
+    noteEn: "Elsevier, Springer Nature, and peers restrict or prohibit AI-generated/altered research imagery.",
+  },
+  {
+    id: "ai-coauthor",
+    labelVi: "Liệt kê ChatGPT / Claude / AI vào danh sách đồng tác giả",
+    labelEn: "Listing ChatGPT / Claude / AI as a co-author",
+    severity: "high-risk",
+    noteVi: "VI PHẠM CHÍNH SÁCH: COPE, ICMJE và 100% NXB lớn nghiêm cấm ghi AI làm tác giả.",
+    noteEn: "POLICY VIOLATION: COPE, ICMJE, and all major publishers strictly forbid AI authorship.",
+  },
+  {
+    id: "confidential-review",
+    labelVi: "Tải bản thảo đang nhận phản biện mật lên AI công khai",
+    labelEn: "Uploading a confidential manuscript under peer review to public AI",
+    severity: "high-risk",
+    noteVi: "VI PHẠM BẢO MẬT NGHIÊM TRỌNG: Có thể bị loại khỏi ban phản biện và kỷ luật đạo đức.",
+    noteEn: "SEVERE CONFIDENTIALITY BREACH: Violates editorial peer-review agreements.",
+  },
+  {
+    id: "synthetic-survey",
+    labelVi: "Sinh dữ liệu khảo sát giả bằng AI để thay thế mẫu thực tế",
+    labelEn: "Fabricating survey responses with AI to substitute empirical data",
+    severity: "high-risk",
+    noteVi: "GIAN LẬN KHOA HỌC: Nguy cơ bị từ chối hoặc rút bài (retraction) vĩnh viễn.",
+    noteEn: "RESEARCH MISCONDUCT: Grounds for desk rejection or permanent retraction.",
+  },
+];
+
+export interface ComplianceEvaluation {
+  status: "safe" | "caution" | "high-risk";
+  headlineVi: string;
+  headlineEn: string;
+  findings: { activity: ComplianceActivity }[];
+  mappedPurposeIds: string[];
+}
+
+export function evaluateCompliance(
+  selectedIds: string[]
+): ComplianceEvaluation {
+  const picked = COMPLIANCE_ACTIVITIES.filter((a) => selectedIds.includes(a.id));
+  const hasHighRisk = picked.some((a) => a.severity === "high-risk");
+  const hasCaution = picked.some((a) => a.severity === "caution");
+  const mappedPurposeIds = Array.from(
+    new Set(picked.map((a) => a.mappedPurposeId).filter(Boolean) as string[])
+  );
+
+  if (picked.length === 0) {
+    return {
+      status: "safe",
+      headlineVi: "Chọn ít nhất 1 hoạt động để chẩn đoán mức độ tuân thủ chính sách.",
+      headlineEn: "Select at least one activity to diagnose policy compliance.",
+      findings: [],
+      mappedPurposeIds: [],
+    };
+  }
+
+  if (hasHighRisk) {
+    return {
+      status: "high-risk",
+      headlineVi: "Nguy cơ vi phạm chính sách NXB / đạo đức công bố — cần loại bỏ ngay các hành vi cảnh báo đỏ.",
+      headlineEn: "High risk of publisher policy violation — remove red-flagged practices before submission.",
+      findings: picked.map((activity) => ({ activity })),
+      mappedPurposeIds,
+    };
+  }
+
+  if (hasCaution) {
+    return {
+      status: "caution",
+      headlineVi: "Có thể sử dụng nhưng BẮT BUỘC khai báo minh bạch và kiểm chứng lại kết quả.",
+      headlineEn: "Permitted with mandatory transparent disclosure and manual verification.",
+      findings: picked.map((activity) => ({ activity })),
+      mappedPurposeIds,
+    };
+  }
+
+  return {
+    status: "safe",
+    headlineVi: "An toàn & phù hợp chuẩn mực quốc tế — khuyến nghị đính kèm câu khai báo ngắn gọn.",
+    headlineEn: "Safe and aligned with international guidelines — include a concise disclosure note.",
+    findings: picked.map((activity) => ({ activity })),
+    mappedPurposeIds,
+  };
+}
+
+export interface AiClicheEntry {
+  phrase: string;
+  kind: "cliche" | "overclaim";
+  suggestionEn: string;
+  noteVi: string;
+}
+
+export const AI_CLICHE_DICTIONARY: AiClicheEntry[] = [
+  { phrase: "delve into", kind: "cliche", suggestionEn: "examine / investigate", noteVi: "Sáo ngữ LLM rất phổ biến" },
+  { phrase: "delves into", kind: "cliche", suggestionEn: "examines / investigates", noteVi: "Sáo ngữ LLM rất phổ biến" },
+  { phrase: "tapestry", kind: "cliche", suggestionEn: "network / body of literature", noteVi: "Ẩn dụ hoa mỹ không phù hợp văn phong Q1" },
+  { phrase: "ever-evolving landscape", kind: "cliche", suggestionEn: "evolving market / changing context", noteVi: "Cụm mở bài sáo rỗng" },
+  { phrase: "pivotal role", kind: "cliche", suggestionEn: "key role / significant factor", noteVi: "Nên thay bằng từ trung tính hơn" },
+  { phrase: "testament to", kind: "cliche", suggestionEn: "evidence of / reflects", noteVi: "Diễn đạt cảm tính" },
+  { phrase: "multifaceted", kind: "cliche", suggestionEn: "complex / multidimensional", noteVi: "Thường bị lặp nhiều trong văn AI" },
+  { phrase: "underscore the importance", kind: "cliche", suggestionEn: "highlight the need / suggest", noteVi: "Hơi cường điệu" },
+  { phrase: "crucial to note", kind: "cliche", suggestionEn: "notably / importantly", noteVi: "Cụm chuyển ý máy móc" },
+  { phrase: "realm of", kind: "cliche", suggestionEn: "domain of / field of", noteVi: "Thiếu tự nhiên trong bài báo kinh tế/quản trị" },
+  { phrase: "unlock the potential", kind: "cliche", suggestionEn: "improve / enable", noteVi: "Văn phong quảng cáo" },
+  { phrase: "game-changer", kind: "cliche", suggestionEn: "major shift / substantive change", noteVi: "Không phù hợp văn phong học thuật" },
+  { phrase: "comprehensive understanding", kind: "cliche", suggestionEn: "broader understanding / fuller picture", noteVi: "Dễ lặp lại sáo rỗng" },
+  { phrase: "in conclusion, this study", kind: "cliche", suggestionEn: "overall, these findings", noteVi: "Nên đi thẳng vào phát hiện" },
+  { phrase: "seamlessly", kind: "cliche", suggestionEn: "smoothly / directly", noteVi: "Tính từ/trạng từ kiểu tiếp thị" },
+  { phrase: "harness the power", kind: "cliche", suggestionEn: "apply / leverage", noteVi: "Diễn đạt khoa trương" },
+  { phrase: "proves that", kind: "overclaim", suggestionEn: "suggests that / indicates that", noteVi: "Khẳng định nhân quả quá đà (thiếu hedging)" },
+  { phrase: "definitely", kind: "overclaim", suggestionEn: "likely / generally", noteVi: "Quá tuyệt đối trong nghiên cứu thực nghiệm" },
+  { phrase: "undoubtedly", kind: "overclaim", suggestionEn: "consistent with / plausibly", noteVi: "Cần thận trọng khi diễn giải p-value" },
+  { phrase: "always causes", kind: "overclaim", suggestionEn: "is associated with / tends to affect", noteVi: "Ngộ nhận nhân quả phổ quát" },
+  { phrase: "never fails to", kind: "overclaim", suggestionEn: "consistently tends to", noteVi: "Khẳng định tuyệt đối hóa" },
+];
+
+export interface TextAuditResult {
+  wordCount: number;
+  cleanlinessScore: number;
+  hits: (AiClicheEntry & { count: number })[];
+  clicheCount: number;
+  overclaimCount: number;
+}
+
+export function auditAcademicText(text: string): TextAuditResult {
+  const trimmed = text.trim();
+  const wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
+  const lower = trimmed.toLowerCase();
+
+  const hits: (AiClicheEntry & { count: number })[] = [];
+  let clicheCount = 0;
+  let overclaimCount = 0;
+
+  for (const entry of AI_CLICHE_DICTIONARY) {
+    const escaped = entry.phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(escaped, "gi");
+    const matches = lower.match(regex);
+    if (matches && matches.length > 0) {
+      hits.push({ ...entry, count: matches.length });
+      if (entry.kind === "cliche") clicheCount += matches.length;
+      else overclaimCount += matches.length;
+    }
+  }
+
+  const penalty = clicheCount * 7 + overclaimCount * 10;
+  const cleanlinessScore = wordCount === 0 ? 100 : Math.max(20, 100 - penalty);
+
+  return {
+    wordCount,
+    cleanlinessScore,
+    hits,
+    clicheCount,
+    overclaimCount,
+  };
+}
+
+export interface CitationAuditResult {
+  dois: string[];
+  inTextCitations: string[];
+  suspiciousLines: string[];
+  referenceLineCount: number;
+  missingDoiLineCount: number;
+}
+
+export function auditCitationsText(text: string): CitationAuditResult {
+  const trimmed = text.trim();
+  if (!trimmed) {
+    return {
+      dois: [],
+      inTextCitations: [],
+      suspiciousLines: [],
+      referenceLineCount: 0,
+      missingDoiLineCount: 0,
+    };
+  }
+
+  const doiRegex = /10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/g;
+  const rawDois = trimmed.match(doiRegex) || [];
+  const dois = Array.from(
+    new Set(rawDois.map((d) => d.replace(/[.,;)\]]+$/, "")))
+  );
+
+  const inTextRegex = /\([A-Z][A-Za-zÀ-ỹ\s&.,'-]{1,40}(?:19|20)\d{2}[a-z]?\)/g;
+  const inTextCitations = Array.from(new Set(trimmed.match(inTextRegex) || []));
+
+  const lines = trimmed
+    .split(/\n+/)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 25);
+
+  const currentYear = new Date().getFullYear();
+  const suspiciousLines: string[] = [];
+  let missingDoiLineCount = 0;
+
+  for (const line of lines) {
+    const looksLikeRef = /\((?:19|20)\d{2}[a-z]?\)/.test(line) && line.includes(".");
+    if (looksLikeRef && !/10\.\d{4,9}\//.test(line)) {
+      missingDoiLineCount += 1;
+    }
+    const years = line.match(/\b(20\d{2})\b/g) || [];
+    if (years.some((y) => Number(y) > currentYear + 1)) {
+      suspiciousLines.push(line.slice(0, 120));
+    }
+  }
+
+  return {
+    dois,
+    inTextCitations,
+    suspiciousLines,
+    referenceLineCount: lines.filter((l) => /\((?:19|20)\d{2}[a-z]?\)/.test(l)).length,
+    missingDoiLineCount,
+  };
+}
+
