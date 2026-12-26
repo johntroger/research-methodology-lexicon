@@ -5,16 +5,16 @@ import OpenDatasetsPage from "@/components/OpenDatasetsPage";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Kho Dữ liệu Mở cho Nghiên cứu Khoa học (500+ Bộ dữ liệu Miễn phí) | VNResearch Dictionary",
+  title: "Kho Dữ liệu Mở cho Nghiên cứu Khoa học (1.000+ Bộ dữ liệu Miễn phí) | VNResearch Dictionary",
   description:
-    "Thư viện tra cứu song ngữ Việt–Anh hơn 500 bộ dữ liệu mở miễn phí, uy tín cho nghiên cứu Quản trị, Marketing, Hành vi tiêu dùng, Du lịch, Kinh tế, Tài chính, Nông nghiệp, Y tế, AI/NLP và chuyên sâu Việt Nam – ASEAN.",
+    "Thư viện tra cứu song ngữ Việt–Anh hơn 1.000 bộ dữ liệu mở miễn phí, đã xác minh cho nghiên cứu Quản trị, Marketing, Hành vi tiêu dùng, Du lịch, Kinh tế, Tài chính, Nông nghiệp, Y tế, AI/NLP và chuyên sâu Việt Nam – ASEAN.",
   alternates: {
     canonical: "/data",
   },
   openGraph: {
-    title: "Kho Dữ liệu Mở cho Nghiên cứu Khoa học (500+ Bộ dữ liệu) | VNResearch Dictionary",
+    title: "Kho Dữ liệu Mở cho Nghiên cứu Khoa học (1.000+ Bộ dữ liệu) | VNResearch Dictionary",
     description:
-      "Tra cứu song ngữ Việt–Anh hơn 500 bộ dữ liệu mở chuẩn Q1 về Business, Management, Marketing, Economics, Finance, AI/NLP, Social Science & chuyên sâu Việt Nam/ASEAN.",
+      "Tra cứu song ngữ Việt–Anh hơn 1.000 bộ dữ liệu mở chuẩn Q1 về Business, Management, Marketing, Economics, Finance, AI/NLP, Social Science & chuyên sâu Việt Nam/ASEAN.",
     url: "https://vnresearch-dictionary.vercel.app/data",
   },
 };

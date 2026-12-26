@@ -3,6 +3,7 @@ import { EXTRA_ECONOMICS_FINANCE_DATASETS } from "./datasets/extra-economics-fin
 import { EXTRA_VIETNAM_ASIA_DATASETS } from "./datasets/extra-vietnam-asia";
 import { EXTRA_SOCIETY_EDUCATION_HEALTH_DATASETS } from "./datasets/extra-society-education-health";
 import { EXTRA_GOV_AI_REPOS_DATASETS } from "./datasets/extra-gov-ai-repos";
+import awesomePublicCurated from "./datasets/awesome-public-curated.json";
 
 export interface DatasetItem {
   name: string;
@@ -1730,7 +1731,7 @@ function mergeWithCuratedDatasets(baseItems: DatasetItem[]): {
     merged.push(extra);
   }
 
-  // 2. Gộp 147 bộ từ Workers API / GitHub (bỏ qua nếu trùng URL/tên)
+  // 2. Gộp nguồn từ Workers API / GitHub (bỏ qua nếu trùng URL/tên)
   for (const item of baseItems) {
     const normUrl = (item.url || "").replace(/\/+$/, "").toLowerCase();
     const normName = normVn(item.name);
@@ -1746,7 +1747,18 @@ function mergeWithCuratedDatasets(baseItems: DatasetItem[]): {
     });
   }
 
-  // 3. Tính lại đầy đủ danh sách categories kèm số lượng
+  // 3. Gộp thêm ~505 nguồn đã xác minh link sống từ awesomedata/awesome-public-datasets
+  for (const item of awesomePublicCurated as DatasetItem[]) {
+    const normUrl = (item.url || "").replace(/\/+$/, "").toLowerCase();
+    const normName = normVn(item.name);
+    if (seenUrls.has(normUrl) || seenNames.has(normName)) continue;
+
+    seenUrls.add(normUrl);
+    seenNames.add(normName);
+    merged.push(item);
+  }
+
+  // 4. Tính lại đầy đủ danh sách categories kèm số lượng
   const catMap = new Map<string, DatasetCategory>();
   for (const it of merged) {
     const existing = catMap.get(it.cat_key);

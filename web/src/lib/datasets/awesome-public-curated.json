@@ -1,0 +1,4548 @@
+[
+    {
+        "name":  "AI Career Threat Index",
+        "url":  "https://github.com/Jott2121/ai-career-threat-index",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "An open dataset scoring 76 professions on AI displacement risk",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Asian Productivity Organization (APO)",
+        "url":  "https://www.apo-tokyo.org/wedo/productivity-measurement/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "The AEPM provides a graphic dashboard view of",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "American Economic Association (AEA)",
+        "url":  "https://www.aeaweb.org/resources/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Asian KLEMS",
+        "url":  "http://www.asiaklems.net/data/archive.asp",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Asia KLEMS is an Asian regional research consortium to promote building",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Harvard Atlas of Economic Complexity",
+        "url":  "https://dataverse.harvard.edu/dataverse/atlas",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A database for people to explore global trade flows",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Bangkok Off-Plan Housing Pipeline",
+        "url":  "https://baanscope.com/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Aggregate data on residential construction underway in",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Barro-Lee Education Attainment",
+        "url":  "http://www.barrolee.com/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Barro-Lee Educational Attainment Data from 1950 to 2010.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "CAEN Romania Rev.2 to Rev.3 Crosswalk",
+        "url":  "https://github.com/leadgenro/caen-romania",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Romania\u0027s official economic activity classification",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "CEPII Database",
+        "url":  "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele.asp",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A database of the world economy, through its country and region profiles, in",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Chinese Restaurant Dumpling Menu Prices, US (Chopstick Compass Dumpling Price Index)",
+        "url":  "https://chopstickcompass.com/prices/soup-dumplings",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Cloud Data Warehouse Pricing",
+        "url":  "https://bigdataexplained.com/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "List prices for cloud data warehouse compute and storage",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Consumer AI Hardware 24-Month Cost Dataset",
+        "url":  "https://github.com/poirot1226/aihardwaredb-open-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Document-verified dataset of 34 consumer AI",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "CoworkingView European Coworking Price Index",
+        "url":  "https://coworkingview.com/en/tools/price-index#price-index-downloads",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Open dataset of flexible-office and coworking",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "DJI Drone Specs and Pre-Owned Listed Price Index",
+        "url":  "https://reboot-hub.com/pages/reboot-hub-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A Q3 2026 baseline containing 43 aircraft",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Dubai Land Department Monthly Sales Statistics by Area",
+        "url":  "https://github.com/marfa77/dubai-dld-monthly-stats",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Monthly aggregates of registered",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Dubai Land Department Registered Property Prices",
+        "url":  "https://dubaidiligence.com/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Registered residential sale prices and",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "EUKLEMS",
+        "url":  "https://euklems.eu/query/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "EU KLEMS is an industry level, growth and productivity research project. EU KLEMS",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Economic Freedom of the World Data",
+        "url":  "https://efotw.org/economic-freedom/dataset?geozone=world\u0026page=dataset\u0026min-year=2\u0026max-year=0\u0026filter=0",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Equipment Financing Rate Data",
+        "url":  "https://github.com/bilaliftikhar2430-ux/equipment-financing-rate-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Aggregate commercial equipment financing rate and estimated",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "FHA Mortgage Denial Data (US Federal Record)",
+        "url":  "https://financeratecalc.com/data-catalog.html",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Institution-level, metro-level, state-level",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Fragrance Dupe Catalogue Census",
+        "url":  "https://dupedex.com/research/fragrance-dupe-market-census-2026/#data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Aggregate catalogue statistics for six fragrance clone",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Gumroad Digital Product Demand",
+        "url":  "https://github.com/sujeito-operator/gumroad-market-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "8,311 products, 4,532 sellers, 316 with real unit sales - A",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "HDD Price Index",
+        "url":  "https://github.com/AdamDudley/hddhunt-price-index",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "An open dataset tracking the cheapest new internal 3.5\" SATA hard-drive",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Honey Price Index (USDA-derived US honey prices)",
+        "url":  "https://rawhoneyguide.com/price-data/honey-price-index.csv",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Downloadable CSV of US honey prices",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Hermès Resale Index (monthly open dataset)",
+        "url":  "https://github.com/softdevfz/hermes-resale-index",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Monthly CSV snapshots of pre-owned Hermès",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Historical National Accounts",
+        "url":  "https://www.rug.nl/ggdc/historicaldevelopment/na/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "The datahub on Comparative Historical National Accounts",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Historical MacroEconomic Statistics",
+        "url":  "https://www.historicalstatistics.org/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "INFORUM",
+        "url":  "https://inforumecon.com/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Interindustry Forecasting at the University of Maryland",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Indeed Job Postings Sample Dataset (2026)",
+        "url":  "https://huggingface.co/datasets/fact-den/indeed-job-postings-2026",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Structured Indeed job postings with parsed",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "India Live Job Postings 2026",
+        "url":  "https://jobtether.com/research",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Aggregate tables from a snapshot of 29,815 live job postings",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Indie Software Revenue \u0026 Pricing Disclosures",
+        "url":  "https://github.com/lttxzmj/proofstack-dataset",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "An open dataset of 45+ small/indie software",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "DBnomics – the world\u0027s economic database",
+        "url":  "https://db.nomics.world/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Aggregates hundreds of millions of time series",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "International Trade Statistics",
+        "url":  "https://data.worldbank.org/topic/21",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "The new link contains trade based on filtered search on the",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "JobShifu Job Posting Research",
+        "url":  "https://jobshifu.com/research",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Aggregate statistics from a live crawl of more than one",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Joint External Debt Data Hub",
+        "url":  "http://www.jedh.org/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Jon Haveman International Trade Data Links (Archived at Wayback)",
+        "url":  "https://web.archive.org/web/20260425065427/https://www.freit.org/TradeResources/TradeData.php",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "at least some of the",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "LandedSpec Construction-Import Decision Registers",
+        "url":  "https://landedspec.com/methodology/#research-assets",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Three open CSV registers for",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Long-Term Productivity Database",
+        "url":  "http://longtermproductivity.com/download.html",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "The Long-Term Productivity database was created as a",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Maddison Project Database",
+        "url":  "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "The Maddison Project Database provides information on comparative",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Mapping Tariffs",
+        "url":  "https://github.com/schoolofcities/tariffs",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "The purpose of this project is to assess the potential effects and impacts",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Marbella Price Data",
+        "url":  "https://github.com/shiftdylson1/marbella-price-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Open datasets of consumer prices on the Marbella (Spain) beachfront,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Metro Colo Advisory Open Data (US Data Center Power, Cost and Copper Landline Retirement)",
+        "url":  "https://github.com/metrocoloadvisory/metro-colo-data/tree/main",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Most Expensive Watches Auction Records",
+        "url":  "https://mostexpensivewatches.net/api",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Documented luxury-watch auction results — 1,156",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "NAS Drive Data",
+        "url":  "https://www.nasdisks.com/data/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "An open dataset of 140+ NAS and enterprise hard drives covering full",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "National Transfer Accounts",
+        "url":  "https://ntaccounts.org/web/nta/show/Browse%20database#H-zfl0oo",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "The goal of the National Transfer Accounts (NTA) project is to",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Official Offers Dataset",
+        "url":  "https://github.com/promo2you-lab/official-offers-dataset",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Offers that consumer brands publish on their own websites, one row",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Open Jobs Data",
+        "url":  "https://github.com/ConorsCode/open-jobs-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Open job postings collected daily from the public APIs of nine applicant",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Packrift Packaging Optimization Benchmark Corpus",
+        "url":  "https://packrift.github.io/packaging-optimization-benchmark-corpus/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Public packaging product benchmark corpus",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "India Cost Index 2026",
+        "url":  "https://github.com/nils44344/india-cost-index",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Middle-Class Milestones (PaisaTools) - What 40 milestones of a",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "PayCrunch Best-Paying States by Occupation",
+        "url":  "https://paycrunch.co/best-paying-states.html",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Annual wages for 824 detailed US occupations,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Pergola Price Index",
+        "url":  "https://thepergolakit.com/pergola-price-index/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Quarterly index of US pergola kit list prices. Edition 1 (Q4 2026)",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Price Levels by Country",
+        "url":  "https://wandergrade.com/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Price level and purchasing power for 173 countries, computed by",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Profitvana Global Fee Index",
+        "url":  "https://github.com/mustafa654/profitvana-fee-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "An open dataset of the published seller and payment fees of 31",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Project Cost Estimator",
+        "url":  "https://projectcostestimator.com/api-docs",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Website Cost Data - An open dataset of real-world website and web-",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Property Comps — Comparable Property Sales Across 11 Global Markets",
+        "url":  "https://api.nwc-advisory.com/docs",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Free API providing 44M+",
+        "access":  "Public (Open Data / API)"
+    },
+    {
+        "name":  "Raspberry Pi Official List Prices and Production Lifecycle (2012-2026)",
+        "url":  "https://github.com/raspberry-tips/rpi-prices-lifecycle",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Every official US",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "RecentProfit Official Brand Savings Data",
+        "url":  "https://github.com/clouddress/recentprofit-official-savings-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A dated U.S. consumer-savings dataset covering 33",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Regional Price Index",
+        "url":  "https://github.com/vidneat/regional-price-index-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Digital Subscription Prices by Country - Local list prices of digital",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "SBA Loan Maturity Wall",
+        "url":  "https://scouly.com/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "An open dataset computing the maturity year of 66,307 SBA 7(a)/504",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Specialty Coffee Bag Price Index (The Specialty Bag Index)",
+        "url":  "https://mycoffeeexplorer.com/reference/coffee-statistics-2026",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Public specialty coffee retail-",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "SciencesPo World Trade Gravity Datasets",
+        "url":  "http://econ.sciences-po.fr/thierry-mayer/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Shortlist Price Index",
+        "url":  "https://github.com/ies86/shortlist-price-index",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Monthly snapshots of entry-level list prices for software and",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "SmoothQuotes Home Services Price Index",
+        "url":  "https://smoothquotes.com/price-index/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Mix-adjusted price index for U.S. home services",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "StartupPerks Startup Benefits Dataset",
+        "url":  "https://github.com/yumaheymans/startupperks-open-dataset?utm_source=awesome_public_datasets\u0026utm_medium=listing\u0026utm_campaign=open-dataset",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A catalog of 1,058 advertised startup benefit",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "StatOrigin Industry Statistics",
+        "url":  "https://statorigin.org/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "An open database of about 5,500 industry statistics across",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "State of ATS 2026 — Verified Employer ATS Dataset",
+        "url":  "https://github.com/Kayvan-Zahiri/state-of-ats-2026",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Which applicant tracking system (ATS)",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Statistics of the World, Global Economic Data for 217 Countries",
+        "url":  "https://statisticsoftheworld.com/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "335 economic, demographic,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Tampa Bay Housing Studies by ZCTA 2020-2024",
+        "url":  "https://richardcieplechowicz.com/tampa-bay-data/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Three linked housing studies covering 132 Tampa",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Tariffs Tool",
+        "url":  "https://www.tariffstool.com/developers",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Free JSON API for current US import tariff and customs-duty rates by country",
+        "access":  "Public (Open Data / API)"
+    },
+    {
+        "name":  "Thailand Housing Prices",
+        "url":  "https://github.com/kesar/thailand-housing-prices",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Thailand and Bangkok residential property price indexes as clean,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "The Atlas of Economic Complexity",
+        "url":  "http://atlas.cid.harvard.edu",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "The Center for International Data",
+        "url":  "https://cid.ucdavis.edu/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "The Gold Barometer",
+        "url":  "https://github.com/thegoldbarometer/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A daily gold buying-conditions score (0 to 100) for the US market, built",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Turkey Business Digital Presence",
+        "url":  "https://github.com/Pinlyx/turkey-business-digital-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Website, phone, email and social media presence for",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Tyllus U.S. Import Evidence Change Radar",
+        "url":  "https://github.com/Finbie-Side-Projects/tyllus-import-evidence-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A maintained, source-linked collection of U.S.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "UK Supermarket Prices: Daily 212-Item Basket",
+        "url":  "https://www.kaggle.com/datasets/russellyapp/uk-supermarket-prices-daily-212-item-basket",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "One row per product per retailer per day for a",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "UN Human Development Reports",
+        "url":  "http://hdr.undp.org/en",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US Coin Metal Content \u0026 Melt Values",
+        "url":  "https://github.com/mixseomin/us-coin-melt-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Fine precious-metal and base-metal content of common US",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Employer Cost Dataset 2026-2027 (Hiring Cost Atlas)",
+        "url":  "https://github.com/onyx-digital-holdings/us-employer-cost-dataset",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Every official input behind the cost",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Enforcement Actions Against Crypto Trading-Signal Fraud",
+        "url":  "https://realcryptosignals.com/research/enforcement-actions/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A structured, primary-source-",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US Fair Market Rents FY2027 by County (HUD, verified)",
+        "url":  "https://github.com/rentlimit/us-fair-market-rents",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "One CSV row per US county (3,268 rows",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Franchise FDD Disclosure Statistics",
+        "url":  "https://franchisefactsreport.com/data/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Per-brand headline facts from 450+ officially",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US H-1B / LCA Open Data (Cleaned)",
+        "url":  "https://h1b.report/open-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Cleaned aggregate tables derived from US Department of",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US Tariff Data (HTS, additional duties by country, EU import duties by origin)",
+        "url":  "https://github.com/checkdutyrates/us-tariff-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Flat CSV and",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Utility Connection Fees",
+        "url":  "https://github.com/veinpsycoo/us-utility-connection-fees",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A compiled dataset of 1794 utility connection fee records across",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US WARN Act Layoff Notices (normalized, daily-updated)",
+        "url":  "https://github.com/APVentureEngine/warn-act-notices",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "US WARN Act layoff notices from 24",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Wage Atlas",
+        "url":  "https://voicedapp.co/datasets",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Pay Band Width and Price-Adjusted Pay by Occupation and Metro Area - Two",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US Tariff Announcement Database (USTAD)",
+        "url":  "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/JH1JUA",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Upwork Jobs Data",
+        "url":  "https://github.com/droopboop/upwork-jobs-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Monthly aggregates of new job posts on the Upwork freelance marketplace.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Upwork Market Index",
+        "url":  "https://github.com/snipeworkapp-oss/upwork-market-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Weekly Freelance Job Market Statistics - Weekly aggregate statistics of",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "VPS Price Snapshot",
+        "url":  "https://github.com/jbbksam-ctrl/vpsticker-promo-radar",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Published monthly and annual prices for virtual private server (VPS)",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "VPS and Proxy List Prices by Country",
+        "url":  "https://github.com/Simpix/researched-prices",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Public list prices for VPS/VDS hosting and paid",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Van to Vault DPA Survey",
+        "url":  "https://vantovault.com/library/down-payment-assistance-duplex/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Down Payment Assistance in 83 U.S. Metros - A hand-checked 2026",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Van to Vault Foothold",
+        "url":  "https://vantovault.com/library/foothold-score/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Rent-vs-Own Screening Data for 83 U.S. Metros - The dataset behind",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "WageLark Highest-Paying Occupations Without a Bachelor\u0027s Degree",
+        "url":  "https://wagelark.com/highest-paying-jobs-without-a-degree/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Every occupation WageLark",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "What Led To Timelines",
+        "url":  "https://whatledto.com/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "27 living timelines of long-running US economic, policy and",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "World Company Database",
+        "url":  "https://github.com/Alessandro114/world-company-database",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "250M+ company records from 50+ countries with revenue, employees,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "ZnajdzNajem Polish Rental Price Index",
+        "url":  "https://znajdznajem.pl/raporty",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Open dataset of long-term residential rental market",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Curatorial Pay Archive — advertised salaries in museum and curatorial job postings",
+        "url":  "https://github.com/nsamman/curatorsearch-salary-archive",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "DDR5 RAM Price Observations 2026",
+        "url":  "https://huggingface.co/datasets/iBlessi/ddr5-ram-price-observations-2026",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Dated cost-per-gigabyte observations for 32GB (2x16GB)",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "eBay Sold Comps",
+        "url":  "https://github.com/silentdirectivellc-hub/ebay-sold-comps",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "570 completed (sold) eBay listings across 9 secondhand collectible",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "eSIM Price Index",
+        "url":  "https://www.simsima.io/en/esim-price-index/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Daily observed retail prices for travel eSIM data plans, covering roughly",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "euroflation European inflation, interest rate and housing data",
+        "url":  "https://euroflation.com/data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Tidy CSV files of official",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Job Postings With Published Salary Ranges",
+        "url":  "https://github.com/sjdfi0wjvosdju9/job-salary-open-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A global, per-posting dataset: 8,000+ live job",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Prop-Metrics — U.S. ZIP-Code-Level Real Estate Analytics Dataset",
+        "url":  "https://www.prop-metrics.com",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A comprehensive dataset",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "RestoreRadar U.S. Emergency Restoration Provider Market Data (10-Metro Aggregates)",
+        "url":  "https://restoreradar.com/restoration-market-data/",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Nguồn dữ liệu kinh tế mở đã xác minh phục vụ nghiên cứu thực nghiệm và phân tích chính sách.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "usefulHQ Used Price Index",
+        "url":  "https://github.com/ryzendigo/usefulhq-used-price-index",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "A daily index of secondhand consumer prices in the United States,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "xaudaily Gold and Macro Market Readings",
+        "url":  "https://github.com/Wangxian111/xaudaily-data",
+        "cat_key":  "macroeconomics",
+        "cat":  "Macroeconomics",
+        "cat_vi":  "Kinh tế vĩ mô",
+        "desc":  "Daily readings for gold and macro markets with the",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Complete FAANG Stock data",
+        "url":  "https://www.kaggle.com/aayushmishra1512/faang-complete-stock-data",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "This data set contains all the stock data of FAANG companies from",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Google Finance",
+        "url":  "https://www.google.com/finance",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "OANDA",
+        "url":  "http://www.oanda.com/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "OpenCard DB",
+        "url":  "https://github.com/thedavidweng/opencard-db",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Community-maintained open dataset of credit card product metadata covering 189",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Peru SMV Financial Statements",
+        "url":  "https://github.com/AtlasLedger/smv-eeff",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Normalized financial statements of 682 companies supervised",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Polisa",
+        "url":  "https://polisapro.com/data",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Insurance market data for 18 Central and Eastern European markets - Premium by line",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Quandl",
+        "url":  "https://www.quandl.com/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "UK Payment Practices 2017-2026",
+        "url":  "https://github.com/Chadhauser/uk-payment-practices",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Aggregate figures from 114,758 statutory payment practices",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US retirement limits data",
+        "url":  "https://github.com/Lead-partner/retirement-limits-data",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Sourced JSON and CSV of official United States IRA, 401(k), TSP",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US State Income Tax 2026 (all 51 jurisdictions)",
+        "url":  "https://github.com/mixseomin/us-state-income-tax",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "State individual income tax rules for tax",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Webb Database",
+        "url":  "https://webb-database.com/dbpub/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Aggregates and structures public financial data from HKEX, the SFC, the Hong",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Awesome 3D Semantic City Models",
+        "url":  "https://github.com/OloOcki/awesome-citygml",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Collection of open 3D semantic city and region models.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "ArcGIS Open Data portal",
+        "url":  "http://opendata.arcgis.com/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Audiala Places",
+        "url":  "https://huggingface.co/datasets/audiala/audiala-places",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "33,289 travel points of interest across 93 countries and about 1,360 cities,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "CASAS.ES open data",
+        "url":  "https://github.com/casas-es/datos",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Buildings, dwellings and year of construction of the municipalities of Malaga",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Cambridge, MA, US, GIS data on GitHub",
+        "url":  "http://cambridgegis.github.io/gisdata.html",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Castles of the World",
+        "url":  "https://thecastlemap.com/data/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "7,044 documented castles, fortresses and palaces across 141 countries",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Crusader Atlas",
+        "url":  "https://crusaderatlas.com/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Hand-curated geographic gazetteer of 170 Crusader-era sites (castles,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "U.S. Data Center Facility Register (DataCenterData)",
+        "url":  "https://datacenterdata.com/data/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "U.S. data center facility-register",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Database of all continents, countries, States/Subdivisions/Provinces and Cities",
+        "url":  "https://www.back4app.com/database/back4app/list-of-all-continents-countries-cities",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Filming Locations of the World",
+        "url":  "https://thefilmmap.com/data/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "15,272 real filming locations across 161 countries, joined",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Flock Locations ALPR Camera Map",
+        "url":  "https://flocklocations.com/press",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Community-built public map and open database of Flock",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "IEEE Geoscience and Remote Sensing Society DASE Website",
+        "url":  "http://dase.grss-ieee.org",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Geo Maps",
+        "url":  "https://github.com/simonepri/geo-maps",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "High Quality GeoJSON maps programmatically generated",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "GeoNames Worldwide",
+        "url":  "https://www.geonames.org/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Geospatial Wikidata Dataset",
+        "url":  "https://enterprise.wikimedia.com/blog/geospatial-wikidata-dataset/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "17 million OpenStreetMap elements linked to Wikidata,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Global Administrative Areas Database (GADM)",
+        "url":  "https://gadm.org/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Geospatial data organized by country. Includes",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Homeland Infrastructure Foundation-Level Data",
+        "url":  "https://hifld-geoplatform.opendata.arcgis.com/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Landsat 8 on AWS",
+        "url":  "https://aws.amazon.com/public-data-sets/landsat/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Large Scale International Boundaries from the U.S. Department of State",
+        "url":  "https://geodata.state.gov/geonetwork/srv/eng/catalog.search#/metadata/3bdb81a0-c1b9-439a-a0b1-85dac30c59b2",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "List of all countries in all languages",
+        "url":  "https://github.com/umpirsky/country-list",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "placedb Location Data",
+        "url":  "https://github.com/mindstellar/location-data",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "A worldwide dataset of countries, administrative divisions and",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Metro Detroit Basement Risk Index",
+        "url":  "https://github.com/BasementRiskCheck/metro-detroit-basement-risk-index",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Basement-flood exposure scores (0 to 100) for all 116",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Mexico Postal Codes (SEPOMEX catalog, CSV/JSON)",
+        "url":  "https://github.com/gomflo/codigos-postales-mexico",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Full national catalog of Mexican postal",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "National Weather Service GIS Data Portal",
+        "url":  "https://www.weather.gov/gis//",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Natural Earth",
+        "url":  "https://www.naturalearthdata.com/downloads/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "vectors and rasters of the world",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "OpenAddresses",
+        "url":  "http://openaddresses.io/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "OpenPlaceRules place-rules registry",
+        "url":  "https://github.com/openplacerules/dataset/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "A JSON registry of documented rules for camera glasses,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "OpenStreetMap (OSM)",
+        "url":  "http://wiki.openstreetmap.org/wiki/Downloading_data",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "OpenVicinity",
+        "url":  "https://www.openvicinity.com/download",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Every country, region, city, town and district of the world (5.9 million",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Pleiades",
+        "url":  "https://pleiades.stoa.org/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Gazetteer and graph of ancient places",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Reverse Geocoder using OSM data",
+        "url":  "https://github.com/kno10/reversegeocode",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Robin Wilson",
+        "url":  "https://freegisdata.rtwilson.com",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Free GIS Datasets",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Shadow Accrual Maps",
+        "url":  "https://github.com/VIDA-NYU/shadow-accrual-maps/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "The repository contains the accumulated shadow information for New York",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "TIGER/Line",
+        "url":  "https://www.census.gov/geo/maps-data/data/tiger-line.html",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "U.S. boundaries and roads",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "TZ Timezones shapefile",
+        "url":  "http://efele.net/maps/tz/world/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "TwoFishes",
+        "url":  "https://github.com/foursquare/twofishes",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Foursquare\u0027s coarse geocoder",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "World Notable Places (Detourmap)",
+        "url":  "https://detourmap.com/data/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "40,703 notable places worth a detour worldwide — natural",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "World countries in multiple formats",
+        "url":  "https://github.com/mledoze/countries",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Nguồn dữ liệu tài chính và thị trường mở phục vụ nghiên cứu định lượng.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Zip-Codes Free Database",
+        "url":  "https://www.zip-codes.com/free-zip-code-database.asp",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "Free US ZIP code database covering core fields (ZIP, city, state,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "MAP-VERSE",
+        "url":  "https://map-verse.github.io/Repository/",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "MAP usability - Validated Empirical Research by Systematic Evaluation - A curated",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Strange Places Dataset",
+        "url":  "https://github.com/lukeslp/strange-places-dataset",
+        "cat_key":  "finance",
+        "cat":  "Finance",
+        "cat_vi":  "Tài chính",
+        "desc":  "354,000 geolocated mysterious and unusual phenomena worldwide — UFO",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "ACLED (Armed Conflict Location \u0026 Event Data Project)",
+        "url":  "http://www.acleddata.com/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "AI Exposure by Occupation in Spain (ocupacionesia.com)",
+        "url":  "https://ocupacionesia.com/fuentes/#descargas",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Open dataset scoring 502 Spanish",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Agency AI Policies (marketing, PR and creative agencies)",
+        "url":  "https://github.com/bigpipe-agency/agency-ai-terms/tree/main/research",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "One row per AI policy that a",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Authoritarian Ruling Elites Database",
+        "url":  "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/QZ9BSA",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "The Authoritarian Ruling Elites Database (ARED) is a",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Bible Data from Christian Pure",
+        "url":  "https://github.com/christianpure/bible-data",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bible places, subjects, saints and Easter dates - The 1,246",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Center for Systemic Peace Datasets",
+        "url":  "http://www.systemicpeace.org/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Conflict Trends, Polities, State Fragility, etc",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Chinese zodiac sexagenary cycle, 1924-2044",
+        "url":  "https://github.com/alice51849/lumi-open-data/tree/master/chinese-zodiac",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "121 consecutive years of the Chinese sexagenary",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Correlates of War Project",
+        "url":  "http://www.correlatesofwar.org/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Future daily prayer times for 300+ cities",
+        "url":  "https://huggingface.co/datasets/eatfreshapple/daily-prayer-times-2027",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Calculated Islamic prayer times (Fajr, sunrise,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "DaoPath Taoist Metaphysics 4-Language Dataset",
+        "url":  "https://github.com/HeTaobaba123/daopath-terms-dataset",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "First open-source 4-language (English,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "DroneLedger (drone incident dossiers)",
+        "url":  "https://github.com/NewBegin-gif/droneledger-data",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Source-backed dossiers of drone incidents worldwide",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "FBI Hate Crime 2013",
+        "url":  "https://github.com/emorisse/FBI-Hate-Crime-Statistics/tree/master/2013",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "aggregated data",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "FedSalary",
+        "url":  "https://fedsalary.com",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Global Government Salary Database - Verified federal and national government",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Fragile States Index",
+        "url":  "https://fragilestatesindex.org/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "GDELT Global Events Database",
+        "url":  "http://gdeltproject.org/data.html",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Gun Violence Data",
+        "url":  "https://github.com/jamesqo/gun-violence-data",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "A comprehensive, accessible database that contains records of over 260k",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Helium News Bias Corpus Snapshot",
+        "url":  "https://huggingface.co/datasets/HeliumTrades/helium-news-bias-corpus",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Structured bias scores for 212 news outlets across 37",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "INFORM Index for Risk Management",
+        "url":  "http://www.inform-index.org/Results/Global",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Inter-American Development Bank Open Data",
+        "url":  "https://data.iadb.org/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "International Social Survey Program ISSP",
+        "url":  "http://www.issp.org",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "International Studies Compendium Project",
+        "url":  "http://www.isacompendium.com/public/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Is It Safe to Travel (Travel Safety Scores)",
+        "url":  "https://isitsafetotravel.org/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Daily composite travel-safety scores (1-10) and",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "James McGuire Cross National Data",
+        "url":  "http://jmcguire.faculty.wesleyan.edu/welcome/cross-national-data/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "KnowYourFaceShape Open Data",
+        "url":  "https://github.com/TSjianjiao/knowyourfaceshape-data",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Open data behind knowyourfaceshape.com, a browser-based face-",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "MIT Reality Mining Dataset",
+        "url":  "http://realitycommons.media.mit.edu/realitymining.html",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Mass Mobilization Data Project",
+        "url":  "https://dataverse.harvard.edu/dataverse/MMdata",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "The Mass Mobilization (MM) data are an effort to understand",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Minnesota Population Center",
+        "url":  "https://www.ipums.org/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Notre Dame Global Adaptation Index (ND-GAIN)",
+        "url":  "https://gain.nd.edu/our-work/country-index/download-data/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Open Crime and Policing Data in England, Wales and Northern Ireland",
+        "url":  "https://data.police.uk/data/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Paul Hensel General International Data Page",
+        "url":  "http://www.paulhensel.org/dataintl.html",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Pew Religion Datasets",
+        "url":  "https://www.pewresearch.org/religion-datasets/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "PewResearch Internet Survey Project",
+        "url":  "http://www.pewinternet.org/?post_type=dataset",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "PewResearch Society Data Collection",
+        "url":  "http://www.pewresearch.org/data/download-datasets/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Russian and Belarusian Women in International Matchmaking (2026)",
+        "url":  "https://github.com/lovevalentin-droid/russian-women-matchmaking-dataset",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Aggregated, anonymised",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Texas Inmates Executed Since 1984",
+        "url":  "https://www.tdcj.texas.gov/death_row/executed_inmates.html",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Titanic Survival Data Set",
+        "url":  "https://www.kaggle.com/c/titanic/data",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "UCB\u0027s Archive of Social Science Data (D-Lab)",
+        "url":  "http://ucdata.berkeley.edu/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "UCLA Social Sciences Data Archive",
+        "url":  "https://dataverse.harvard.edu/dataverse/ssda_ucla",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "UPJOHN for Labor Employment Research",
+        "url":  "http://www.upjohn.org/services/resources/employment-research-data-center",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US Fragrance Trends 2026 — Most-Searched Fragrance by US State",
+        "url":  "https://github.com/ahmad-khan-97/us-fragrance-trends-2026",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "A 12-month Google Trends",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Sex Offender Registry Statistics",
+        "url":  "https://offendersearch.app/data",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Aggregate statistics on registered sex offenders in the",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Universities Worldwide",
+        "url":  "http://univ.cc/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Uppsala Conflict Data Program",
+        "url":  "https://ucdp.uu.se/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "World Bank Open Data",
+        "url":  "http://data.worldbank.org/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Bộ dữ liệu khoa học xã hội mở phục vụ nghiên cứu hành vi và xã hội học.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "World Monitor Country Resilience Ranking",
+        "url":  "https://www.worldmonitor.app/countries/resilience-ranking.json",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Ranked resilience scores for 196 countries with",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "WorldPop project",
+        "url":  "https://hub.worldpop.org/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Worldwide human population distributions",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Wounded Warriors Veteran Resources Directory",
+        "url":  "https://warriorsfund.org",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Open dataset of 100,437 verified U.S. veteran-",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Accessibility Atlas",
+        "url":  "https://github.com/lukeslp/accessibility-atlas",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "62 datasets on disability in the US and globally — demographics,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "humans.top — Influential People Ranking",
+        "url":  "https://huggingface.co/datasets/dsfox/humans-top",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "A live, daily-refreshed public-domain ranking of",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Meteorites vs UFOs Detection Bias",
+        "url":  "https://github.com/lukeslp/meteorites-ufos-detection-bias",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "1,279 records comparing meteorite fall/find reports with",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Inequality Atlas",
+        "url":  "https://github.com/lukeslp/us-inequality-atlas",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "FIPS-keyed county-level US inequality data spanning food deserts,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Open Cognitive Science Data",
+        "url":  "https://nimh-dsst.github.io/OpenCogData/",
+        "cat_key":  "beliefs_and_values",
+        "cat":  "Beliefs and Values",
+        "cat_vi":  "Niềm tin \u0026 Giá trị",
+        "desc":  "Publicly available behavioral datasets from across cognitive",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "AI Certifications Dataset",
+        "url":  "https://github.com/jakeboland/ai-certifications-dataset",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "JSON records of AI certifications from technology vendors and",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "BrightKey University \u0026 International School Ratings",
+        "url":  "https://brightkey.co/en/rankings/dataset",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "An open, independent dataset rating",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "CUET (UG) Official Closing Scores, India, 2024-2026",
+        "url":  "https://github.com/EduFarming/cuet-ug-cutoffs",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "84,210 official closing scores (cut-",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Childery ZIP-Level Daycare Quality Dataset",
+        "url":  "https://childery.com/data",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "Aggregate quality and supply statistics for US",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "College ROI Dataset",
+        "url":  "https://github.com/thomasthinks/college-roi-data",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "Lifetime return-on-investment estimates for ~30K US bachelor\u0027s-degree",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US ESA Program Invoice Requirements",
+        "url":  "https://github.com/generalistprogrammer/esa-invoice-requirements",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "Machine-readable record of the invoice fields and",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Journal Submission Requirements",
+        "url":  "https://github.com/scraiber/journal-submission-requirements",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "Author guidelines of 7,239 academic journals - Normalized",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Knowledge Navigator STEM Prerequisite Graph",
+        "url":  "https://github.com/MohamedMuneerM/knowledge-navigator/tree/main/data",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "An open curriculum graph of 1,432 chapters and",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "MeloLingua CEFR-Graded Multilingual Stories",
+        "url":  "https://github.com/MeloLingua/melolingua-language-stories-dataset",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "118 A1-B2 graded reading stories in German,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "New York State Education Department Data",
+        "url":  "https://data.nysed.gov/downloads.php",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "The New York State Education Department (NYSED) is",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Student Data from Free Code Camp",
+        "url":  "https://github.com/freeCodeCamp/open-data",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "Bộ dữ liệu giáo dục mở phục vụ phân tích chính sách và học tập.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "TOEIC raw-to-scaled score approximation curve",
+        "url":  "https://github.com/alice51849/lumi-open-data/tree/master/toeic-score-conversion",
+        "cat_key":  "education",
+        "cat":  "Education",
+        "cat_vi":  "Giáo dục",
+        "desc":  "A transparent raw-correct to scaled-score",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Chinese Tea Dataset",
+        "url":  "https://chinatea.house/dataset/",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "A curated, open dataset of 100+ Chinese teas covering type, origin,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "The global dataset of historical yields for major crops 1981–2016",
+        "url":  "https://doi.pangaea.de/10.1594/PANGAEA.909132",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "The Global Dataset of",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "India Agri Export Price Index",
+        "url":  "https://nidhi-bhai.github.io/india-agri-export-prices/",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "Weekly reference prices for 18 Indian agri exports (moringa,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "India Label Index",
+        "url":  "https://huggingface.co/datasets/devnarsinghani/india-label-index",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "Category-level aggregates computed from Indian packaged-food products on",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Indoor Light for Houseplants (meter readings, species light tiers, published figures)",
+        "url":  "https://github.com/ranson0318-dot/growspot-light-dataset",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "Bộ dữ liệu nông nghiệp, thực phẩm và chuỗi cung ứng mở.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Lemons quality control dataset",
+        "url":  "https://github.com/softwaremill/lemon-dataset",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "Lemon dataset has been prepared to investigate the",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Open Food Facts",
+        "url":  "https://world.openfoodfacts.org/",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "Crowdsourced food composition database covering 2.5M+ products from 170+",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Optimized Soil Adjusted Vegetation Index",
+        "url":  "https://www.indexdatabase.de/db/i-single.php?id=63",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "The IDB is a tool for working with remote sensing",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Robot Lawn Mower Specs",
+        "url":  "https://github.com/yumaheymans/robot-lawn-mower-specs",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "Open dataset of specifications for 23 robot lawn mower models across",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Turkish Olive Production Data",
+        "url":  "https://github.com/yudumnet/zeytinnet",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "Olive and olive oil production in Turkiye at province, region",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "USDA FoodData Central",
+        "url":  "https://fdc.nal.usda.gov/download-datasets",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "The primary source for food composition data from the USDA, providing",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "U.S. Department of Agriculture\u0027s PLANTS Database",
+        "url":  "https://plants.usda.gov/downloads",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "The Complete PLANTS Checklist is nearly 7",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US Farmers Market Statistics 2026",
+        "url":  "https://harvestlymarkets.com/farmers-market-statistics/",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "State-by-state statistics for ~7,056 US farmers markets —",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "U.S. ZIP/ZCTA Growing Degree Days (base 50°F)",
+        "url":  "https://whentoapplypreemergent.com/datasets/gdd/",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "Daily-updated cumulative growing degree days",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "USDA Boxed Beef, Pork and Fed Cattle Prices by Cut",
+        "url":  "https://juantorresmi.github.io/usda-market-prices/",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "USDA Livestock Mandatory Reporting",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "USDA NASS County Crop Yields",
+        "url":  "https://github.com/ProductOfAmerica/usda-county-yields",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "Free static JSON API serving USDA NASS county-level annual",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "World Cuisine Ingredient Overlap",
+        "url":  "https://www.kaggle.com/datasets/alperacax/world-cuisine-ingredient-overlap-24-cuisines",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "Ingredient overlap between 24 world cuisines, measured",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Yard Material Coverage Data",
+        "url":  "https://demi-valerith.github.io/yard-material-coverage-data/",
+        "cat_key":  "agriculture_and_food",
+        "cat":  "Agriculture \u0026 Food Systems",
+        "cat_vi":  "Nông nghiệp \u0026 Lương thực",
+        "desc":  "An open reference dataset for cubic-yard coverage by depth,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Actuaries Climate Index",
+        "url":  "https://actuariesclimateindex.org/data/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Bộ dữ liệu thời tiết và khí hậu mở độ tin cậy cao.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Australian Weather",
+        "url":  "https://reg.bom.gov.au/climate/data-services/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Updated webpage for Australian Weather data.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Average city temperatures",
+        "url":  "https://www.fetchseries.com/climate/average-city-temperatures-fsr/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Contains daily time series of average air temperatures in about",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Aviation Weather Center",
+        "url":  "https://aviationweather.gov/data/api/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Consistent, timely, and accurate weather information for the world",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Bangkok and Thailand Flood Risk Data",
+        "url":  "https://github.com/aroblase/thailand-flood-data",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Every standing-water episode recorded by the Bangkok",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Brazilian Weather",
+        "url":  "https://data.sinda.coene.inpe.br/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Historical data (In Portuguese) - Data related to climate and weather",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Several Climate Datasets",
+        "url":  "https://cds.climate.copernicus.eu/datasets",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "The C3S Climate Data Store (CDS) is a one-stop shop for",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Canadian Meteorological Centre Open Data",
+        "url":  "https://www.canada.ca/en/environment-climate-change/services/weather-general-tools-resources/weather-tools-specialized-data.html",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Bộ dữ liệu thời tiết và khí hậu mở độ tin cậy cao.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Dutch Weather",
+        "url":  "https://dataplatform.knmi.nl/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "The KNMI Data Center (KDC) portal provides access to KNMI data on weather,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "EU CBAM Default Values",
+        "url":  "https://github.com/vedacta/cbam-default-values",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Machine-readable copy of the European Commission\u0027s CBAM default",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "European Climate Assessment \u0026 Dataset",
+        "url":  "https://www.ecad.eu/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Bộ dữ liệu thời tiết và khí hậu mở độ tin cậy cao.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "GeoRank City Climate and Cost Dataset",
+        "url":  "https://georank.place/data/cities-tools.json",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Monthly climate normals for 478 world cities -",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "German Climate Data Center",
+        "url":  "https://cdc.dwd.de/portal/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Bộ dữ liệu thời tiết và khí hậu mở độ tin cậy cao.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Global Climate Data Since 1929",
+        "url":  "https://en.tutiempo.net/climate/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Bộ dữ liệu thời tiết và khí hậu mở độ tin cậy cao.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Charting The Global Climate Change News Narrative 2009-2020",
+        "url":  "https://blog.gdeltproject.org/four-massive-datasets-charting-the-global-climate-change-news-narrative-2009-2020/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "These four datasets represent",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "NOAA Bering Sea Climate",
+        "url":  "http://www.beringclimate.noaa.gov/",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Bộ dữ liệu thời tiết và khí hậu mở độ tin cậy cao.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "NOAA Climate Datasets",
+        "url":  "http://www.ncdc.noaa.gov/data-access/quick-links",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Bộ dữ liệu thời tiết và khí hậu mở độ tin cậy cao.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "NOAA Realtime Weather Models",
+        "url":  "https://www.ncei.noaa.gov/products/weather-climate-models/numerical-weather-prediction",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Bộ dữ liệu thời tiết và khí hậu mở độ tin cậy cao.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "NOAA SURFRAD Meteorology and Radiation Datasets",
+        "url":  "https://www.esrl.noaa.gov/gmd/grad/stardata.html",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Bộ dữ liệu thời tiết và khí hậu mở độ tin cậy cao.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "SOMA AI Emission Factors (SAEF)",
+        "url":  "https://github.com/guillermollopis/soma-ai-emission-factors",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Carbon and water emission factors per million tokens for",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "The World Bank Open Data Resources for Climate Change",
+        "url":  "http://data.worldbank.org/developers/climate-data-api",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Bộ dữ liệu thời tiết và khí hậu mở độ tin cậy cao.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Wahington Post Climate Change",
+        "url":  "https://github.com/washingtonpost/data-2C-beyond-the-limit-usa",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "To analyze warming temperatures in the United States, The",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "WorldClim",
+        "url":  "http://www.worldclim.org",
+        "cat_key":  "weather",
+        "cat":  "Weather",
+        "cat_vi":  "Thời tiết \u0026 Khí hậu",
+        "desc":  "Global Climate Data",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "AMPds",
+        "url":  "http://ampds.org/",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "The Almanac of Minutely Power dataset",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "AfrPowerOS",
+        "url":  "https://github.com/kawacukennedy/afrpoweros",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Open dataset tracking civilian nuclear and energy infrastructure programs across",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "BLUEd",
+        "url":  "https://huggingface.co/datasets/INFERLab/BLUED/tree/main",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Building-Level fUlly labeled Electricity Disaggregation dataset",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "BTU Graph",
+        "url":  "https://github.com/OilpriceAPI/btugraph-data",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "A source-reviewed knowledge graph connecting energy companies, sectors,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "COMBED",
+        "url":  "http://combed.github.io/",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Bộ dữ liệu năng lượng và phát triển bền vững mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "DBFC",
+        "url":  "https://github.com/ECSIM/dbfc-dataset",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Direct Borohydride Fuel Cell (DBFC) Dataset",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "DC Hub US Grid Infrastructure Extracts (Substations, Transmission Lines, Gas Pipelines)",
+        "url":  "https://dchub.cloud/api/v1/odbl/manifest.json",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Bộ dữ liệu năng lượng và phát triển bền vững mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "DEL",
+        "url":  "https://www.datafirst.uct.ac.za/dataportal/index.php/catalog/DELS",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Domestic Electrical Load study datsets for South Africa (1994 - 2014)",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "France Tempo Days and Winter Electricity Consumption",
+        "url":  "https://huggingface.co/datasets/JourTempo/tempo-hivers-france",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Daily colour of the French EDF Tempo",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Global Power Plant Database",
+        "url":  "http://datasets.wri.org/dataset/globalpowerplantdatabase",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "The Global Power Plant Database is a comprehensive, open source",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "HES",
+        "url":  "http://randd.defra.gov.uk/Default.aspx?Menu=Menu\u0026Module=More\u0026Location=None\u0026ProjectID=17359\u0026FromSearch=Y\u0026Publisher=1\u0026SearchText=EV0702\u0026SortString=ProjectCode\u0026SortOrder=Asc\u0026Paging=10#Description",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Household Electricity Study, UK",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "HFED",
+        "url":  "http://hfed.github.io/",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Bộ dữ liệu năng lượng và phát triển bền vững mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "MORED: a Moroccan Buildings’ Electricity Consumption Dataset",
+        "url":  "https://github.com/MOREDataset/MORED",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Since spring of 2019, a data",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Marktstammdatenregister",
+        "url":  "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "The German Marktstammdatenregister (MaStR) is a database of all",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "OpenVan Daily Retail Fuel Prices, 170+ Countries",
+        "url":  "https://github.com/openvancamp/openvan-travel-data",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Daily snapshot of retail fuel prices in",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "PEM1",
+        "url":  "https://github.com/ECSIM/pem-dataset1",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Proton Exchange Membrane (PEM) Fuel Cell Dataset",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "PLAID",
+        "url":  "https://kilthub.cmu.edu/articles/dataset/PLAID_2017/11605215?file=21003861",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "The Plug Load Appliance Identification Dataset",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "The Public Utility Data Liberation Project (PUDL)",
+        "url":  "https://github.com/catalyst-cooperative/pudl",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "PUDL makes US energy data easier to",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Pakistan Fuel Prices",
+        "url":  "https://eklitre.pk/data/",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Pakistan\u0027s notified petrol, diesel and kerosene prices since 2006, and",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Publicly Available Datasets For Electric Load Forecasting",
+        "url":  "https://github.com/LSB-dev/Publicly-Available-Datasets-For-Electric-Load-Forecasting/",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Contains an active maintained",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Small Modular Reactor Projects (SMRMap)",
+        "url":  "https://smrmap.com/downloads.html",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Source-linked small modular reactor project,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Tracebase",
+        "url":  "https://github.com/areinhardt/tracebase",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Bộ dữ liệu năng lượng và phát triển bền vững mở.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "UK-DALE",
+        "url":  "https://jack-kelly.com/data",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "UK Domestic Appliance-Level Electricity",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "UK Home Battery Data",
+        "url":  "https://github.com/NewBegin-gif/uk-home-battery-data",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Public CSVs for UK home battery research. Includes a November 2026",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Plug-In / Balcony Solar Legality (50 States)",
+        "url":  "https://pluginsolarhub.org/developers/",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Free, no-auth JSON dataset of plug-in /",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "WHITED (A Worldwide Household and Industry Transient Energy Dataset)",
+        "url":  "https://huggingface.co/datasets/maduschek/WHITED",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Bộ dữ liệu năng lượng và phát triển bền vững mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "iAWE",
+        "url":  "http://iawe.github.io/",
+        "cat_key":  "environment_and_energy",
+        "cat":  "Environment and Energy",
+        "cat_vi":  "Môi trường \u0026 Năng lượng",
+        "desc":  "Bộ dữ liệu năng lượng và phát triển bền vững mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "AirPop Respirator \u0026 Barrier-Mask Certification Standards Comparison",
+        "url":  "https://getairpop.com/blog/mask-testing-methodology-how-certifications-work",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "A cross-jurisdiction",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "AWS COVID-19 Datasets",
+        "url":  "https://dj2taa9i652rf.cloudfront.net/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "We\u0027re working with organizations who make COVID-19-related data",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "COVID-19 Case Surveillance Public Use Data",
+        "url":  "https://data.cdc.gov/Case-Surveillance/COVID-19-Case-Surveillance-Public-Use-Data/vbim-akqf",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "The COVID-19 case surveillance system database",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Covid-19 non-processed data of Ecuador",
+        "url":  "https://github.com/andrab/ecuacovid",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "It\u0027s a project which provides non-processed datasets",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "2019 Novel Coronavirus COVID-19 Data Repository by Johns Hopkins CSSE",
+        "url":  "https://github.com/CSSEGISandData/COVID-19",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "This is the data",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Coronavirus (Covid-19) Data in the United States",
+        "url":  "https://github.com/nytimes/covid-19-data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "The New York Times is releasing a series",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "California Assisted Living Waiver County Availability Tracker 2026",
+        "url":  "https://github.com/asafichaki/california-alw-open-data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "County-level",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "California IHSS Individual Provider County Wage Rates 2026",
+        "url":  "https://github.com/asafichaki/california-senior-care-rates-open-data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "The 2026 hourly wage each of",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Composition of Foods Raw, Processed, Prepared USDA National Nutrient Database for Standard [...]",
+        "url":  "https://data.nal.usda.gov/dataset/composition-foods-raw-processed-prepared-usda-national-nutrient-database-standard-reference-release-27",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Bộ dữ liệu y tế công cộng và dịch tễ học mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "The COVID Tracking Project",
+        "url":  "https://covidtracking.com/data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "The COVID Tracking Project collects and publishes the most",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "EHDP Large Health Data Sets (Archived)",
+        "url":  "https://web.archive.org/web/20221208104145/https://www.ehdp.com/links/datasets.htm",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Just links - can\u0027t vouch for how many are still valid",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "EchoXFlow",
+        "url":  "https://huggingface.co/datasets/Ahus-AIM/EchoXFlow",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "35,377 recordings from 666 clinical examinations with native beamspace B-mode,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Functional Mushroom Supplement Index",
+        "url":  "https://github.com/samuelfrench/mushroom-supplement-dataset",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Label- and COA-stated specification data for 46",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "GDC",
+        "url":  "https://gdc.cancer.gov/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "GDC supports several cancer genome programs for CCG, TCGA, TARGET etc.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Gapminder World demographic databases",
+        "url":  "http://www.gapminder.org/data/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Bộ dữ liệu y tế công cộng và dịch tễ học mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Kovera Labs Peptide Certificate Index (vialaudit mirror)",
+        "url":  "https://vialaudit.com/data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Index of 1,828 public certificates",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Loa U.S. Healthcare Price Transparency Dataset",
+        "url":  "https://www.loacare.com/methodology",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Source-labeled U.S. healthcare pricing data,",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "OrganWatch",
+        "url":  "https://morvs.ai/voidly/organwatch/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "US Organ Procurement Organization Oversight Data - Dossiers for all 57 US organ",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "MeSH, the vocabulary thesaurus used for indexing articles for PubMed",
+        "url":  "https://www.nlm.nih.gov/mesh/meshhome.html",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Check under \u0027Obtain",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "MeDAL",
+        "url":  "https://github.com/BruceWen120/medal",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "A large medical text dataset curated for abbreviation disambiguation - Medical",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Medicare Coverage Database (MCD), U.S.",
+        "url":  "https://www.cms.gov/medicare-coverage-database/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Bộ dữ liệu y tế công cộng và dịch tễ học mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Medicare and Medicaid Data",
+        "url":  "https://data.cms.gov",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "This site gives you direct access to public data released by the",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Nightingale Open Science",
+        "url":  "https://docs.nightingalescience.org/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Bộ dữ liệu y tế công cộng và dịch tễ học mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Number of Ebola Cases and Deaths in Affected Countries (2014)",
+        "url":  "https://data.humdata.org/dataset/ebola-cases-2014",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Bộ dữ liệu y tế công cộng và dịch tễ học mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Open-ODS (structure of the UK NHS)",
+        "url":  "https://www.odsdatasearchandexport.nhs.uk/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Bộ dữ liệu y tế công cộng và dịch tễ học mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Open Trials Data",
+        "url":  "https://github.com/ConorsCode/open-trials-data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "All currently-recruiting interventional studies registered on",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "PhysioBank Databases",
+        "url":  "https://www.physionet.org/physiobank/database/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "A large and growing archive of physiological data.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Quebec Emergency Room Weekly Occupancy",
+        "url":  "https://sante.handled.tools/en/hebdo",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Quebec\u0027s health ministry posts ER occupancy every",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Romanian Hazardous Medical Waste Procurement Dataset (CPV 9052*)",
+        "url":  "https://licitatiimedicale.com/dataset",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Open dataset of all",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Seed Oil Tracker Restaurant Chain Database",
+        "url":  "https://seedoiltracker.com/open-data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Seed-oil/PUFA (polyunsaturated fat) grades for",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Spanish Flu Dataset",
+        "url":  "https://www.kaggle.com/datasets/thepodclub/spanish-flu-dataset",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Historical dataset about the 1918–1920 Spanish Flu pandemic, including",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "The Cancer Imaging Archive (TCIA)",
+        "url":  "https://www.cancerimagingarchive.net",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Bộ dữ liệu y tế công cộng và dịch tễ học mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "TCM Arabic-Chinese Bilingual Dataset",
+        "url":  "https://github.com/HeTaobaba123/tcm-arabic-dataset-",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "The first open-source Arabic-Chinese bilingual dataset",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "The Cancer Genome Atlas project (TCGA)",
+        "url":  "https://portal.gdc.cancer.gov/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Bộ dữ liệu y tế công cộng và dịch tễ học mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "trove",
+        "url":  "https://troveproject.com",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Reference tools for two underused public-domain U.S. healthcare datasets. (1) FDA",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "UK Council Life Expectancy and Healthy Life Expectancy (Lifemap)",
+        "url":  "https://lifemap.org.uk/data/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Life expectancy at birth",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US Provider Industry Payments (NPI registry joined to CMS Open Payments)",
+        "url":  "https://github.com/npiwho/us-provider-payments",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "One row per US",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Sauna \u0026 Cold Plunge Venue Data",
+        "url":  "https://github.com/findsaunaplunge/data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Cold plunge, sauna and contrast-therapy venues across 23",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Water Quality Data by ZIP Code",
+        "url":  "https://github.com/artakulov/us-water-quality-data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Water quality violations, lead and copper levels, radon",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Verified Supplement Evidence Database",
+        "url":  "https://huggingface.co/datasets/erinheit451/verified-supplement-evidence",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Clinical evidence, dosing, form-bioavailability",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "World Health Organization Global Health Observatory",
+        "url":  "http://www.who.int/gho/en/",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Bộ dữ liệu y tế công cộng và dịch tễ học mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Yahoo Knowledge Graph COVID-19 Datasets",
+        "url":  "https://github.com/yahoo/covid-19-data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "The Yahoo Knowledge Graph team at Verizon Media is",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Gambling Harm Open Data",
+        "url":  "https://github.com/betttr-data/gambling-harm-data",
+        "cat_key":  "health_public_health_and_epidemiology",
+        "cat":  "Health, Public Health, and Epidemiology",
+        "cat_vi":  "Y tế \u0026 Dịch tễ học",
+        "desc":  "Five machine-readable datasets on gambling harm and gambling",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "ADSBiq Daily Aircraft State Diffs",
+        "url":  "https://adsbiq.com/data",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Free daily worldwide ADS-B aircraft state-diff exports",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "AirportMiles airport codes (IATA, ICAO, coordinates)",
+        "url":  "https://airportmiles.com/data",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "CC0 table of the 4,008 airports with",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Atlas ZBE",
+        "url":  "https://github.com/marcc992/atlaszbe-datos",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Low Emission Zones of Spain - Open dataset of Spain\u0027s low emission zones (121",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Bike Share Systems (BSS) collection",
+        "url":  "https://github.com/BetaNYC/Bike-Share-Data-Best-Practices/wiki/Bike-Share-Data-Systems",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Dutch Traffic Information",
+        "url":  "https://opendata.ndw.nu/",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "EV Model Specifications and US State Charging Data",
+        "url":  "https://github.com/veinpsycoo/ev-model-compare-data",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Specifications for 40 electric vehicle",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "European Low Emission Zones",
+        "url":  "https://github.com/f4tihwin57/europe-emission-zones",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Continuously verified dataset of 596 European low-emission zone",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "FPV-DB",
+        "url":  "https://github.com/fpvdb/fpv-db-data",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "FPV Drone Component Specifications and Motor Thrust Tables - Spec sheets for 1,150",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Forklift Model Specifications",
+        "url":  "https://github.com/veinpsycoo/forklift-specs-data",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Specifications for 68 forklift models from four manufacturers",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "GeoLife GPS Trajectory from Microsoft Research",
+        "url":  "https://www.microsoft.com/en-us/download/details.aspx?id=52367",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "German Car Roof Load Ratings (Dachlast)",
+        "url":  "https://dachlast.de/daten/",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "1,872 documented roof load (Dachlast) ratings for",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "German transportation system by Deutsche Bahn",
+        "url":  "https://www.opendata-oepnv.de/ht/de/datensaetze?tx_vrrkit_view%5Baction%5D=dataset\u0026tx_vrrkit_view%5Bcontroller%5D=View\u0026tx_vrrkit_view%5Bfilter%5D=soll-fahrplandaten\u0026tx_vrrkit_view%5Bkey%5D=group",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "This dataset contains data across",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Melbourne Pedestrian Counting",
+        "url":  "https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "This dataset contains hourly pedestrian counts since 2009",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Montreal BIXI Bike Open Data",
+        "url":  "https://bixi.com/en/open-data/",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Montreal Bike Trips",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "NYC Taxi Trip Data 2009-",
+        "url":  "https://www1.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "NYC Taxi Trip Data 2013 (FOIA/FOILed)",
+        "url":  "https://archive.org/details/nycTaxiTripData2013",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "NYC Uber trip data April 2014 to September 2014",
+        "url":  "https://github.com/fivethirtyeight/uber-tlc-foil-response",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "OFAC SDN Vessels",
+        "url":  "https://arcnautical.com/data/ofac-sdn-vessel-ownership-resolution/",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Flag and GLEIF Ownership-Resolution Stage - One row per IMO-bearing vessel",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Open Traffic collection",
+        "url":  "https://github.com/graphhopper/open-traffic-collection",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "OpenFlights",
+        "url":  "https://openflights.org/data.php",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "airport, airline and route data",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Philadelphia Bike Share Stations (JSON)",
+        "url":  "https://www.rideindego.com/stations/json/",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Plane Crash Database, since 1920",
+        "url":  "http://www.planecrashinfo.com/database.htm",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "PlaneCrashData",
+        "url":  "https://huggingface.co/datasets/MauroPello/planecrashdata",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Global Aviation Safety and Accident Database (1918-Present) - Comprehensive",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US Vehicle Failure-Mileage \u0026 Reliability Datasets (NHTSA-derived)",
+        "url":  "https://problemsbyvin.com/data/",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Open datasets derived",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "RITA Airline On-Time Performance data",
+        "url":  "http://www.transtats.bts.gov/Tables.asp?DB_ID=120",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "RITA/BTS transport data collection (TranStat)",
+        "url":  "http://www.transtats.bts.gov/DataIndex.asp",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Road511",
+        "url":  "https://road511.com",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Unified REST/GeoJSON API normalizing real-time traffic data from 65 US state and",
+        "access":  "Public (Open Data / API)"
+    },
+    {
+        "name":  "Southeast Asia Transport Data (border crossings, routes, ferries and maps)",
+        "url":  "https://github.com/laosbustickets/southeast-asia-transport-data",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Open data for",
+        "access":  "Public (GitHub Open Data)",
+        "has_vietnam":  true
+    },
+    {
+        "name":  "Renfe (Spanish National Railway Network) dataset",
+        "url":  "https://data.renfe.com",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Speed Radars Announced in Spain (Radares Anunciados)",
+        "url":  "https://github.com/GeiserX/radares-anunciados-ha",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Open GeoJSON feed, rebuilt on a 6-hour",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "StateCalc US Vehicle Registration Costs 2026",
+        "url":  "https://statecalc.com/data/vehicle-registration-costs/",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Versioned source-backed first-year vehicle",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "The Machine Record",
+        "url":  "https://github.com/vzolot/machine-record-data",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Commercial Robot Incidents - Public register of documented incidents",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Toronto Bike Share Stations (JSON and GBFS files)",
+        "url":  "https://www.toronto.ca/city-government/data-research-maps/open-data/open-data-catalogue/#84045f23-7465-0892-8889-7b6f91049b29",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Travel Tracker Survey (TTS) for Chicago",
+        "url":  "https://www.arcgis.com/home/item.html?id=2e0719dce2c34eeea81039eca35def80#overview",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Included in this archive are public-release",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "U.S. Domestic Flights 1990 to 2009",
+        "url":  "http://academictorrents.com/details/a2ccf94bbb4af222bf8e69dad60a68a29f310d9a",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Bộ dữ liệu giao thông, di chuyển và hạ tầng đô thị mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US FAA A\u0026P Mechanics and Repair Stations by State",
+        "url":  "https://apnearme.com/data",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "State-level counts of all 233,886 FAA-",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "U.S. Land Border Commercial Truck Wait Times",
+        "url":  "https://juantorresmi.github.io/border-waits/",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "U.S. Customs and Border Protection\u0027s Border",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US Traffic Camera Sources and Uptime",
+        "url":  "https://github.com/bzsasson/traffic-camera-sources",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Open registry of official US traffic camera feed",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "US Vehicle Reliability",
+        "url":  "https://huggingface.co/ProblemsByVin",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "NHTSA Owner Complaints \u0026 Recalls - Derived open datasets from the US",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "World Airport Database",
+        "url":  "https://github.com/Loggableim/world-airports-db",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "ready-to-query airport data (SQLite + CSV + JSON) - Ready-to-query",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "World Monitor Maritime Chokepoint Status",
+        "url":  "https://www.worldmonitor.app/chokepoints/status.json",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "Disruption score, status, AIS congestion and",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "World Train Routes (TrainRouter Atlas)",
+        "url":  "https://github.com/Flightmussy/trainrouter-atlas",
+        "cat_key":  "crashes_and_traffic",
+        "cat":  "Crashes and Traffic",
+        "cat_vi":  "Tai nạn \u0026 Giao thông",
+        "desc":  "744 of the world\u0027s notable train routes — high-",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "ART (Audio Reasoning Tasks)",
+        "url":  "https://huggingface.co/datasets/amu-cai/ART",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "A benchmark for evaluating audio reasoning in multimodal large",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Automatic Keyphrase Extraction",
+        "url":  "https://github.com/snkim/AutomaticKeyphraseExtraction/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Blizzard Challenge Speech",
+        "url":  "https://www.synsig.org/index.php/Blizzard_Challenge_2018",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "The speech + text data comes from professional audiobooks",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Blogger Corpus",
+        "url":  "https://u.cs.biu.ac.il/~koppel/BlogCorpus.htm",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "The Blog Authorship Corpus consists of the collected posts of 19,320",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "DBpedia",
+        "url":  "https://databus.dbpedia.org/dbpedia/collections/latest-core",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Structured data from Wikipedia",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Dirty Words",
+        "url":  "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "With millions of images in our library and billions of user-submitted keywords,",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Fixie English Morpheme Segmentation Lexicon",
+        "url":  "https://huggingface.co/datasets/rodrigolmirco/english-morpheme-segmentation",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "About 8,740 English words segmented into",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Flickr Personal Taxonomies",
+        "url":  "http://www.isi.edu/~lerman/downloads/flickr/flickr_taxonomies.html",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "German Political Speeches Corpus",
+        "url":  "http://adrien.barbaresi.eu/corpora/speeches/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Collection of political speeches from the German",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Google Books Ngrams (2.2TB)",
+        "url":  "https://storage.googleapis.com/books/ngrams/books/datasetsv3.html",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Google MC-AFP",
+        "url":  "https://github.com/google/mcafp",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Generated based on the public available Gigaword dataset using Paragraph Vectors",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Google Web 5gram (1TB, 2006)",
+        "url":  "https://catalog.ldc.upenn.edu/LDC2006T13",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Gutenberg eBooks List",
+        "url":  "https://www.gutenberg.org/ebooks/offline_catalogs.html",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Hansards text chunks of Canadian Parliament",
+        "url":  "http://www.isi.edu/natural-language/download/hansard/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "LJ Speech",
+        "url":  "https://keithito.com/LJ-Speech-Dataset",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Speech dataset consisting of 13,100 short audio clips of a single speaker reading",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Microsoft MAchine Reading COmprehension Dataset (or MS MARCO)",
+        "url":  "http://www.msmarco.org/dataset.aspx",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Machine Comprehension Test (MCTest) of text from Microsoft Research",
+        "url":  "http://mattr1.github.io/mctest/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Machine Translation of European languages",
+        "url":  "http://statmt.org/wmt11/translation-task.html#download",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Making Sense of Microposts 2013",
+        "url":  "https://web.archive.org/web/20170325004450/https://oak.dcs.shef.ac.uk/msm2013/challenge.html",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Concept Extraction (from Archive.org)",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Making Sense of Microposts 2016",
+        "url":  "http://microposts2016.seas.upenn.edu/challenge.html",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Named Entity rEcognition and Linking",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Multi-Domain Sentiment Dataset (version 2.0)",
+        "url":  "http://www.cs.jhu.edu/~mdredze/datasets/sentiment/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "No Language Left Behind (NLLB",
+        "url":  "https://huggingface.co/datasets/allenai/nllb",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "200vo) - Dataset based on Meta\u0027s metadata for mined bitext.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Noisy speech database for training speech enhancement algorithms and TTS models",
+        "url":  "https://datashare.is.ed.ac.uk/handle/10283/2791",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Open Multilingual Wordnet",
+        "url":  "https://github.com/omwn/omw-data",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "POS/NER/Chunk annotated data",
+        "url":  "https://github.com/aritter/twitter_nlp/tree/master/data/annotated",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Russian Given Names — 1,551 names with meanings and ZAGS popularity",
+        "url":  "https://github.com/mdanina/nen-imena-dataset",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "1,551 Russian given",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "SMS Spam Collection in English",
+        "url":  "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "The SMS Spam Collection is a public set of SMS labeled",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "SaudiNewsNet Collection of Saudi Newspaper Articles (Arabic, 30K articles)",
+        "url":  "https://github.com/ParallelMazen/SaudiNewsNet",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "SlashYear Sourced Historical Events",
+        "url":  "https://github.com/ctrl-maud/slashyear",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Dated historical event records from 3000 BCE to the",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Universal Dependencies",
+        "url":  "http://universaldependencies.org",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Webhose",
+        "url":  "https://webhose.io/datasets",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "News/Blogs in multiple languages",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Wikidata",
+        "url":  "https://www.wikidata.org/wiki/Wikidata:Database_download",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Wikipedia databases",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Wikipedia Links data",
+        "url":  "https://code.google.com/p/wiki-links/downloads/list",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "40 Million Entities in Context",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Wordbank",
+        "url":  "http://wordbank.stanford.edu/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Open, de-identified database of vocabulary development from 84,138 children and",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "WorldTree Corpus of Explanation Graphs for Elementary Science Questions",
+        "url":  "http://www.cognitiveai.org/explanationbank",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ ngữ liệu ngôn ngữ tự nhiên (NLP) mở cho khai phá văn bản.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "BaZi Nayin",
+        "url":  "https://github.com/Shann5/bazi-nayin",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Chinese-English terminology mapping - The thirty nayin (纳音) of the Chinese",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "doctrine-corpus",
+        "url":  "https://github.com/shimo4228/doctrine-corpus",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bilingual (English + Japanese) judgment-eliciting Q\u0026A corpus (851 examples)",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Etymology Atlas",
+        "url":  "https://huggingface.co/datasets/lukeslp/etymology-atlas",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Word origins and etymological data covering millions of entries across",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "World Languages",
+        "url":  "https://huggingface.co/datasets/lukeslp/world-languages",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Structured dataset of world languages covering ISO 639 codes, speaker",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "AI History Timeline",
+        "url":  "https://github.com/chronicle-ai-history/ai-history-timeline",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "78 milestones in the history of artificial intelligence from 1943 to",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "AI Timeline Dataset",
+        "url":  "https://github.com/techa-ai/ai-timeline-dataset",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "4,024 dated, source-linked real-world AI events from July 2025 to",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "All-Age-Faces Dataset",
+        "url":  "https://github.com/JingchunCheng/All-Age-Faces-Dataset",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Contains 13\u0027322 Asian face images distributed across all ages (from 2",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Audi Autonomous Driving Dataset",
+        "url":  "https://a2d2-dataset.github.io/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "We have published the Audi Autonomous Driving Dataset",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "BenchGecko AI Model Benchmarks",
+        "url":  "https://benchgecko.ai",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Benchmark scores, pricing, and capabilities for 414+ AI",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "B3FD",
+        "url":  "https://github.com/kbesenic/B3FD",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Facial age (and gender) estimation dataset with 375k images - The B3FD dataset is a",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Causal Chambers",
+        "url":  "https://github.com/juangamella/causal-chamber",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Real measurements from two computer-controlled physical devices, a wind",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Context-aware data sets from five domains",
+        "url":  "https://github.com/irecsys/CARSKit/tree/master/context-aware_data_sets",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Delve Datasets for classification and regression",
+        "url":  "http://www.cs.toronto.edu/~delve/data/datasets.html",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Evidaxis Momentum Snapshots",
+        "url":  "https://evidaxis.org",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Weekly, hash-pinned point-in-time measurements of rising open-",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Fluorescent Neuronal Cells",
+        "url":  "http://amsacta.unibo.it/id/eprint/6706",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "By releasing this dataset, we aim at providing a new testbed for",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Free Music Archive",
+        "url":  "https://github.com/mdeff/fma",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "GSPC Board Export (Council of AI)",
+        "url":  "https://huggingface.co/datasets/csoai/gspc-board",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Signed export of the GSPC board of AI behaviour",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "IMDb Database",
+        "url":  "http://www.imdb.com/interfaces",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Iranis",
+        "url":  "https://alitourani.github.io/Iranis-dataset/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "A Large-scale Dataset of Farsi/Arabic License Plate Characters",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Jevsus — True/False Readings of a Probability-Only Model",
+        "url":  "https://github.com/2nd1st/Jevsus",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Statements put to a model that",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Keel Repository for classification, regression and time series",
+        "url":  "http://sci2s.ugr.es/keel/datasets.php",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "LLVIP",
+        "url":  "https://bupt-ai-cz.github.io/LLVIP/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "This dataset contains 30976 images, or 15488 pairs, most of which were taken at very",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Labeled Faces in the Wild (LFW) (at Archive.org)",
+        "url":  "https://web.archive.org/web/20250105084504/http://vis-www.cs.umass.edu/lfw/#download",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Confirmed dataset is available to download",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Million Song Dataset",
+        "url":  "http://labrosa.ee.columbia.edu/millionsong/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "More Song Datasets",
+        "url":  "http://labrosa.ee.columbia.edu/millionsong/pages/additional-datasets",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "MovieLens Data Sets",
+        "url":  "http://grouplens.org/datasets/movielens/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "New Yorker caption contest ratings",
+        "url":  "https://github.com/nextml/caption-contest-data",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "RDataMining",
+        "url":  "https://www.rdatamining.com/datasets",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "\"R and Data Mining\" ebook data",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Restaurants Health Score Data in San Francisco",
+        "url":  "https://data.sfgov.org/Health-and-Social-Services/Restaurant-Scores-LIVES-Standard/pyih-qa8i?row_index=0",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "RigBase Local LLM Benchmarks",
+        "url":  "https://getrigbase.com/data/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Measured local LLM inference speed (generation tokens/sec) on",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "TikTok Dataset",
+        "url":  "https://www.yasamin.page/hdnet_tiktok",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "More than 300 dance videos that capture a single person performing dance",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "USASI Catalog of U.S. AI Organizations and Open Models",
+        "url":  "https://huggingface.co/datasets/usasihq/usasi-catalog",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Snapshot of an independent, sourced",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "What Agents Pick, default tool choices of AI coding agents",
+        "url":  "https://github.com/nmbrthirteen/what-agents-pick-data",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "360 Claude Code runs on hint",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Yambda-5B — A Large-Scale Multi-modal Dataset for Ranking And Retrieval",
+        "url":  "https://huggingface.co/datasets/yandex/yambda",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Industrial-scale",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "YouTube-BoundingBoxes",
+        "url":  "https://research.google.com/youtube-bb/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Youtube 8m",
+        "url":  "https://research.google.com/youtube8m/download.html",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "eBay Online Auctions (2012)",
+        "url":  "http://www.modelingonlineauctions.com/datasets",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuẩn mở phục vụ học máy và khoa học dữ liệu.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Ollama vs llama.cpp vs LM Studio on One RTX 5080",
+        "url":  "https://huggingface.co/datasets/iBlessi/local-llm-runtime-comparison-rtx-5080",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Controlled inference-runtime comparison on",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "RTX 5080 LLM Power Efficiency (Watts and Joules per Token)",
+        "url":  "https://huggingface.co/datasets/iBlessi/rtx-5080-llm-power-efficiency",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Measured board power, tokens per",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "3W dataset",
+        "url":  "https://github.com/ricardovvargas/3w_dataset",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "To the best of its authors\u0027 knowledge, this is the first realistic and public",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Bitcoin Mining Difficulty and Network Data",
+        "url":  "https://github.com/Doefin/bitcoin-mining-data",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Every Bitcoin difficulty adjustment since the",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Databanks International Cross National Time Series Data Archive",
+        "url":  "http://www.cntsdata.com",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuỗi thời gian mở cho dự báo và phân tích định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Hard Drive Failure Rates",
+        "url":  "https://www.backblaze.com/hard-drive-test-data.html",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuỗi thời gian mở cho dự báo và phân tích định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Heart Rate Time Series from MIT",
+        "url":  "https://physionet.org/content/mitdb/1.0.0/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuỗi thời gian mở cho dự báo và phân tích định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Time Series Data Library (TSDL) from MU",
+        "url":  "https://pkg.yangzhuoranyang.com/tsdl/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuỗi thời gian mở cho dự báo và phân tích định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Turing Change Point Dataset",
+        "url":  "https://github.com/alan-turing-institute/TCPD",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Contains 42 annotated time series collected for the development",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "UC Riverside Time Series Dataset",
+        "url":  "https://www.cs.ucr.edu/~eamonn/time_series_data_2018/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu chuỗi thời gian mở cho dự báo và phân tích định lượng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "AIcrowd Competitions",
+        "url":  "https://www.aicrowd.com/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu thử thách khoa học dữ liệu mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Bruteforce Database",
+        "url":  "https://github.com/duyetdev/bruteforce-database",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu thử thách khoa học dữ liệu mở đã kiểm chứng.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Challenges in Machine Learning",
+        "url":  "http://www.chalearn.org/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu thử thách khoa học dữ liệu mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "DrivenData Competitions for Social Good",
+        "url":  "http://www.drivendata.org/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu thử thách khoa học dữ liệu mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "ICWSM Data Challenge (since 2009)",
+        "url":  "https://www.icwsm.org/2018/datasets/datasets/#obtaining",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu thử thách khoa học dữ liệu mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "KDD Cup by Tencent 2012",
+        "url":  "http://www.kddcup2012.org/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu thử thách khoa học dữ liệu mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Kaggle Competition Data",
+        "url":  "https://www.kaggle.com/",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu thử thách khoa học dữ liệu mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Localytics Data Visualization Challenge",
+        "url":  "https://github.com/localytics/data-viz-challenge",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu thử thách khoa học dữ liệu mở đã kiểm chứng.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Netflix Prize",
+        "url":  "https://www.kaggle.com/datasets/netflix-inc/netflix-prize-data",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu thử thách khoa học dữ liệu mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Space Apps Challenge",
+        "url":  "https://2015.spaceappschallenge.org",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "Bộ dữ liệu thử thách khoa học dữ liệu mở đã kiểm chứng.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Yelp Dataset Challenge",
+        "url":  "http://www.yelp.com/dataset",
+        "cat_key":  "ai_and_data_science",
+        "cat":  "AI, NLP \u0026 Open Data Platforms",
+        "cat_vi":  "AI, NLP \u0026 Dữ liệu Mở",
+        "desc":  "The Yelp dataset is a subset of our businesses, reviews, and user",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "2021 Portuguese Elections Twitter Dataset",
+        "url":  "https://github.com/msramalho/election-watch/blob/master/datasets/01_portuguese_presidential_elections_2021_01_24.md",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "57M+ tweets, 1M+ users - This dataset contains",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "72 hours #gamergate Twitter Scrape",
+        "url":  "http://waxy.org/random/misc/gamergate_tweets.csv",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Cheng-Caverlee-Lee September 2009",
+        "url":  "https://archive.org/details/twitter_cikm_2010",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "January 2010 Twitter Scrape",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Clubhouse Dataset",
+        "url":  "https://www.kaggle.com/johntukey/clubhouse-dataset",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Donald Trump Truth Social Posts Archive",
+        "url":  "https://huggingface.co/datasets/Cameronk199/donald-trump-truth-social-posts",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "A source-linked archive of 35,882 public Truth",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "EDRM Enron EMail of 151 users, hosted on S3",
+        "url":  "https://www.cs.cmu.edu/~enron/",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "This dataset was collected and prepared by the",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Facebook Data Scrape (2005)",
+        "url":  "https://archive.org/details/oxford-2005-facebook-matrix",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Facebook Social Connectedness Index",
+        "url":  "https://data.humdata.org/dataset/social-connectedness-index",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "We use an anonymized snapshot of all active Facebook",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Facebook Social Networks from LAW (since 2007)",
+        "url":  "http://law.di.unimi.it/datasets.php",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Foursquare from UMN/Sarwat (2013)",
+        "url":  "https://archive.org/details/201309_foursquare_dataset_umn",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "G2 Software Reviews Sample Dataset (500 reviews, 27 fields)",
+        "url":  "https://huggingface.co/datasets/fact-den/g2-team-collaboration-reviews-sample",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "500 structured G2 reviews",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "GitHub Collaboration Archive",
+        "url":  "https://www.gharchive.org/",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Google Scholar citation relations",
+        "url":  "https://web.archive.org/web/20190522043016/http://www3.cs.stonybrook.edu/~leman/data/gscholar.db",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "High-Resolution Contact Networks from Wearable Sensors",
+        "url":  "https://sociopatterns.org/datasets.html",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Indie Map: social graph and crawl of top IndieWeb sites",
+        "url":  "http://www.indiemap.org/",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Mobile Social Networks from UMASS",
+        "url":  "https://kdl.cs.umass.edu/display/public/Mobile+Social+Networks",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Most Followed Instagram Accounts Daily",
+        "url":  "https://github.com/FastSocialCo/instagram-top-accounts",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Daily follower counts for the 2,000 most-followed",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Network Twitter Data",
+        "url":  "http://snap.stanford.edu/data/higgs-twitter.html",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Reddit Comments from /r/incels (archived on Wayback)",
+        "url":  "https://web.archive.org/web/20221206220437/http://files.pushshift.io/reddit/comments/",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Skytrax\u0027 Air Travel Reviews Dataset",
+        "url":  "https://github.com/quankiquanki/skytrax-reviews-dataset",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Social Twitter Data",
+        "url":  "http://snap.stanford.edu/data/egonets-Twitter.html",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "The Reddit COVID dataset",
+        "url":  "https://www.kaggle.com/datasets/pavellexyr/the-reddit-covid-dataset",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "This dataset attempts to capture the full extent of COVID-19",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Trip.com and Ctrip Hotel Reviews Sample Dataset (800 reviews)",
+        "url":  "https://huggingface.co/datasets/fact-den/trip-com-and-ctrip-hotel-reviews-sample-2026",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "800 hotel guest reviews from",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Twitch Top Streamer\u0027s Data",
+        "url":  "https://www.kaggle.com/aayushmishra1512/twitchdata",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Twitter Data for Online Reputation Management",
+        "url":  "http://nlp.uned.es/replab2013/",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Twitter Data for Sentiment Analysis",
+        "url":  "http://help.sentiment140.com/for-students/",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "Twitter Graph of entire Twitter site (Archived at Wayback)",
+        "url":  "https://web.archive.org/web/20110222063252/http://an.kaist.ac.kr/traces/WWW2010.html",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Most of the data does appear to",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "United States Congress Twitter Data",
+        "url":  "https://github.com/alexlitel/congresstweets",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Daily datasets with tweets of 1100+ accounts associated",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "WhatsApp Business Platform Open Data",
+        "url":  "https://github.com/procom-dev/whatsapp-open-data",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "A dated, sourced open dataset of the WhatsApp Business",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "Youtube Video Social Graph in 2007,2008",
+        "url":  "http://netsg.cs.sfu.ca/youtubedata/",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu đồ thị và hành vi mạng xã hội mở.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "US Attention Data",
+        "url":  "https://github.com/lukeslp/us-attention-data",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Weekly cross-platform attention tracking for 2025 combining Wikipedia",
+        "access":  "Public (GitHub Open Data)"
+    },
+    {
+        "name":  "AMiner Citation Network Dataset",
+        "url":  "http://aminer.org/citation",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu mạng phức hợp phục vụ phân tích cấu trúc và lan truyền.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "CrossRef DOI URLs",
+        "url":  "https://archive.org/details/doi-urls",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu mạng phức hợp phục vụ phân tích cấu trúc và lan truyền.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "DBLP Citation dataset",
+        "url":  "https://kdl.cs.umass.edu/display/public/DBLP",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "Bộ dữ liệu mạng phức hợp phục vụ phân tích cấu trúc và lan truyền.",
+        "access":  "Public (Open Data)"
+    },
+    {
+        "name":  "DIMACS Implementation Challenges",
+        "url":  "https://dimacs.rutgers.edu/programs/implementation-challenges",
+        "cat_key":  "social_networks",
+        "cat":  "Social Networks",
+        "cat_vi":  "Mạng xã hội",
+        "desc":  "The DIMACS Implementation Challenges help understand and",
+        "access":  "Public (Open Data)"
+    }
+]
