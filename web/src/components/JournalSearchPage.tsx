@@ -7,6 +7,7 @@ import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import {
   Search,
+  BookOpen,
   X,
   Info,
   QrCode,
@@ -405,7 +406,7 @@ function JournalSearchContent() {
           <Link
             href="/"
             className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 hover:scale-105 transition"
-            title="Quay lại Từ điển Phương pháp Nghiên cứu"
+            title="Trang chủ Hệ sinh thái Phương pháp Nghiên cứu"
           >
             <img
               src="/images/logo.png"
@@ -492,13 +493,13 @@ function JournalSearchContent() {
             {isDarkMode ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} />}
           </button>
 
-          {/* Nút Quay lại Từ điển */}
+          {/* Nút Tra cứu Từ điển */}
           <Link
-            href="/"
+            href="/tra-cuu-tu-dien"
             className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm"
           >
-            <ArrowLeft size={15} />
-            <span className="hidden sm:inline">{isEn ? "Back to Lexicon" : "Về Từ điển"}</span>
+            <BookOpen size={15} />
+            <span className="hidden sm:inline">{isEn ? "Dictionary" : "Tra cứu Từ điển"}</span>
           </Link>
         </div>
       </header>
@@ -1085,9 +1086,9 @@ function JournalSearchContent() {
           Hệ thống Thẩm định Tạp chí Khoa học & Từ điển Phương pháp Nghiên cứu Khoa học chuẩn mực quốc tế.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium">
-          <Link href="/" className="hover:text-blue-600 transition">Không gian Tra cứu Từ điển (/)</Link>
+          <Link href="/" className="hover:text-blue-600 transition">Trang chủ (/)</Link>
           <span>•</span>
-          <Link href="/home" className="hover:text-blue-600 transition">Trang chủ Giới thiệu (/home)</Link>
+          <Link href="/tra-cuu-tu-dien" className="hover:text-blue-600 transition">Tra cứu Từ điển (/tra-cuu-tu-dien)</Link>
           <span>•</span>
           <Link href="/data" className="hover:text-emerald-600 transition">Kho Dữ liệu Mở (/data)</Link>
           <span>•</span>

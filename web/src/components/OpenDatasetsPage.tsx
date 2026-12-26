@@ -457,7 +457,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           <Link
             href="/"
             className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 hover:scale-105 transition"
-            title="Quay lại Từ điển Phương pháp Nghiên cứu"
+            title="Trang chủ Hệ sinh thái Phương pháp Nghiên cứu"
           >
             <img
               src="/images/logo.png"
@@ -555,11 +555,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           </button>
 
           <Link
-            href="/"
+            href="/tra-cuu-tu-dien"
             className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm"
           >
-            <ArrowLeft size={15} />
-            <span className="hidden sm:inline">{isEn ? "Lexicon" : "Về Từ điển"}</span>
+            <BookOpen size={15} />
+            <span className="hidden sm:inline">{isEn ? "Dictionary" : "Tra cứu Từ điển"}</span>
           </Link>
         </div>
       </header>
@@ -1279,11 +1279,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium">
           <Link href="/" className="hover:text-blue-600 transition">
-            Không gian Từ điển (/)
+            Trang chủ (/)
           </Link>
           <span>•</span>
-          <Link href="/home" className="hover:text-blue-600 transition">
-            Trang Giới thiệu (/home)
+          <Link href="/tra-cuu-tu-dien" className="hover:text-blue-600 transition">
+            Tra cứu Từ điển (/tra-cuu-tu-dien)
           </Link>
           <span>•</span>
           <Link href="/tap-chi" className="hover:text-blue-600 transition">

@@ -14,6 +14,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/tra-cuu-tu-dien`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.98,
+    },
+    {
+      url: `${baseUrl}/founder`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/home`,
       lastModified: now,
       changeFrequency: "weekly",
@@ -66,7 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 2. Toàn bộ 1,874 mục từ học thuật (Deep link tra cứu chuẩn SEO)
   const terms = getAllTerms();
   const termRoutes: MetadataRoute.Sitemap = terms.map((term) => ({
-    url: `${baseUrl}/?term=${encodeURIComponent(term.id)}`,
+    url: `${baseUrl}/tra-cuu-tu-dien?term=${encodeURIComponent(term.id)}`,
     lastModified: now,
     changeFrequency: "weekly",
     priority: term.is_flagship || term.tier === "flagship" ? 0.9 : 0.7,
@@ -77,7 +89,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const acronymRoutes: MetadataRoute.Sitemap = Object.keys(acronyms).map((key) => {
     const slug = `acronym-${key.toLowerCase().replace(/[^a-z0-9]/g, "-")}`;
     return {
-      url: `${baseUrl}/?term=${encodeURIComponent(slug)}`,
+      url: `${baseUrl}/tra-cuu-tu-dien?term=${encodeURIComponent(slug)}`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,

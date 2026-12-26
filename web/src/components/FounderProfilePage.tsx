@@ -188,9 +188,9 @@ export default function FounderProfilePage() {
         <header className="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-[#070B14]/90 backdrop-blur-md px-4 sm:px-6 xl:px-10 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 shrink-0">
             <Link
-              href="/home"
+              href="/"
               className="flex items-center gap-2.5 group"
-              title={isEn ? "Back to Home (/home)" : "Quay lại Trang chủ (/home)"}
+              title={isEn ? "Back to Home (/)" : "Quay lại Trang chủ (/)"}
             >
               <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0">
                 <img
@@ -212,7 +212,7 @@ export default function FounderProfilePage() {
 
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <Link
-              href="/home"
+              href="/"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap"
             >
               <ArrowLeft size={14} />
@@ -256,10 +256,10 @@ export default function FounderProfilePage() {
             </button>
 
             <Link
-              href={`/?lang=${languageMode}`}
+              href={`/tra-cuu-tu-dien?lang=${languageMode}`}
               className="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-md shadow-blue-900/20 shrink-0 whitespace-nowrap"
             >
-              <span>{isEn ? "Dictionary (/)" : "Vào Từ điển (/)"}</span>
+              <span>{isEn ? "Dictionary" : "Tra cứu Từ điển"}</span>
               <ArrowRight size={15} />
             </Link>
           </div>
@@ -556,8 +556,8 @@ export default function FounderProfilePage() {
               <BuyMeCoffeeButton languageMode={languageMode} size="sm" />
             </div>
             <div className="flex flex-wrap items-center gap-5">
-              <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition">Từ điển (/)</Link>
-              <Link href="/home" className="hover:text-slate-900 dark:hover:text-white transition">Trang chủ (/home)</Link>
+              <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition">Trang chủ (/)</Link>
+              <Link href="/tra-cuu-tu-dien" className="hover:text-slate-900 dark:hover:text-white transition">Tra cứu Từ điển</Link>
               <Link href="/tap-chi" className="hover:text-slate-900 dark:hover:text-white transition">Tra cứu Tạp chí</Link>
               <Link href="/data" className="hover:text-slate-900 dark:hover:text-white transition">Kho Dữ liệu Mở</Link>
             </div>

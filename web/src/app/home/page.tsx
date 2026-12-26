@@ -3,11 +3,11 @@ import LandingHomePage from "@/components/LandingHomePage";
 import { getLexiconStats } from "@/lib/data-loader";
 
 export const metadata: Metadata = {
-  title: "Trang chủ Giới thiệu | Từ điển Thuật ngữ Phương pháp Nghiên cứu Khoa học",
+  title: "Hệ sinh thái Phương pháp Nghiên cứu Khoa học | Research Methodology Ecosystem",
   description:
-    "Giới thiệu tổng quan về Từ điển Thuật ngữ Phương pháp Nghiên cứu Khoa học (Research Methodology Lexicon): Hệ thống thuật ngữ chuẩn Q1, từ viết tắt, công thức toán học, ngưỡng kiểm định thực nghiệm và trích dẫn APA 7th / BibTeX.",
+    "Nền tảng mở về Phương pháp Nghiên cứu Khoa học chuẩn mực quốc tế: Tra cứu Từ điển Thuật ngữ Q1, Thẩm định Tạp chí Scopus/WoS/HĐGSNN và Kho Dữ liệu Mở.",
   alternates: {
-    canonical: "/home"
+    canonical: "/"
   }
 };
 

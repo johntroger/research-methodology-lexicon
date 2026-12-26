@@ -326,6 +326,13 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
   useEffect(() => {
     if (typeof window !== "undefined") {
+      // Tương thích ngược các deep link cũ (/?term=... hoặc /?q=...) sang /tra-cuu-tu-dien
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("term") || params.has("q")) {
+        router.replace(`/tra-cuu-tu-dien${window.location.search}`);
+        return;
+      }
+
       const savedLang = localStorage.getItem("rv_lexicon_mode");
       if (savedLang === "en" || savedLang === "vi") {
         setLanguageMode(savedLang);
@@ -333,7 +340,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
       
       setIsDarkMode(initDocumentTheme());
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (!initialStats && typeof window !== "undefined") {
@@ -373,9 +380,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
     e.preventDefault();
     const q = heroQuery.trim();
     if (q) {
-      router.push(`/?q=${encodeURIComponent(q)}&lang=${languageMode}`);
+      router.push(`/tra-cuu-tu-dien?q=${encodeURIComponent(q)}&lang=${languageMode}`);
     } else {
-      router.push(`/?lang=${languageMode}`);
+      router.push(`/tra-cuu-tu-dien?lang=${languageMode}`);
     }
   };
 
@@ -400,47 +407,47 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
             <Link
               href="/"
               className="flex items-center gap-2.5 group"
-              title={isEn ? "Open Dictionary Workspace" : "Mở Không gian Tra cứu Từ điển"}
+              title={isEn ? "Research Methodology Ecosystem Home" : "Trang chủ Hệ sinh thái Phương pháp Nghiên cứu"}
             >
               <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0">
                 <img
                   src="/images/logo.png"
-                  alt="VNEconomics Research Methodology Lexicon"
+                  alt="Hệ sinh thái Phương pháp Nghiên cứu"
                   className="w-full h-full object-contain"
                 />
               </div>
               <div className="whitespace-nowrap">
                 <span className="text-[10px] font-mono tracking-widest text-blue-600 dark:text-blue-400 block uppercase leading-none mb-0.5">
-                  Research Methodology Lexicon
+                  Research Methodology Ecosystem
                 </span>
                 <span className="font-serif font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight block leading-tight">
-                  {isEn ? "Scholarly Reference System" : "Từ điển Phương pháp Nghiên cứu"}
+                  {isEn ? "Research Methodology Ecosystem" : "Hệ sinh thái Phương pháp Nghiên cứu"}
                 </span>
               </div>
             </Link>
           </div>
 
           <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">
-            <a href="#workbench" className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1.5">
-              <Terminal size={14} className="text-blue-600 dark:text-blue-400 shrink-0" />
-              <span>{isEn ? "Specimen Workbench" : "Thực nghiệm Mục từ"}</span>
-            </a>
-            <a href="#taxonomy" className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1.5">
-              <Compass size={14} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
-              <span>{isEn ? "Domain Atlas" : "Hệ Phân loại"}</span>
-            </a>
-            <a href="#rigor" className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1.5">
-              <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>{isEn ? "Q1 Standards" : "Chuẩn Q1"}</span>
-            </a>
-            <Link href="/tap-chi" className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1.5 text-blue-700 dark:text-blue-400 font-semibold">
-              <BookOpen size={14} className="text-blue-600 dark:text-blue-400 shrink-0" />
+            <Link href={`/tra-cuu-tu-dien?lang=${languageMode}`} className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1.5 text-blue-700 dark:text-blue-400 font-semibold">
+              <BookMarked size={14} className="text-blue-600 dark:text-blue-400 shrink-0" />
+              <span>{isEn ? "Dictionary" : "Tra cứu Từ điển"}</span>
+            </Link>
+            <Link href="/tap-chi" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center gap-1.5 text-indigo-700 dark:text-indigo-400 font-semibold">
+              <BookOpen size={14} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
               <span>{isEn ? "Journal Verifier" : "Thẩm định Tạp chí"}</span>
             </Link>
             <Link href="/data" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
               <Database size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>{isEn ? "Open Datasets" : "Kho Dữ liệu Mở"}</span>
             </Link>
+            <a href="#taxonomy" className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1.5">
+              <Compass size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
+              <span>{isEn ? "Domain Atlas" : "Hệ Phân loại"}</span>
+            </a>
+            <a href="#rigor" className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1.5">
+              <ShieldCheck size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
+              <span>{isEn ? "Q1 Standards" : "Chuẩn Q1"}</span>
+            </a>
             <Link href="/hall-of-fame" className="hover:text-amber-600 dark:hover:text-amber-400 transition flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
               <Trophy size={14} className="text-amber-500 shrink-0" />
               <span>{isEn ? "Hall of Fame" : "Vinh danh Học giả"}</span>
@@ -487,10 +494,10 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
             </button>
 
             <Link
-              href={`/?lang=${languageMode}`}
+              href={`/tra-cuu-tu-dien?lang=${languageMode}`}
               className="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-md shadow-blue-900/20 shrink-0 whitespace-nowrap"
             >
-              <span>{isEn ? "Open Dictionary (/)" : "Vào Từ điển (/)"}</span>
+              <span>{isEn ? "Dictionary" : "Tra cứu Từ điển"}</span>
               <ArrowRight size={15} />
             </Link>
           </div>
@@ -537,13 +544,13 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                 <div>
                   <h1 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-bold text-slate-900 dark:text-white leading-[1.15] tracking-tight">
                     {isEn
-                      ? "The definitive reference system for empirical & doctoral research."
-                      : "Bách khoa toàn thư thuật ngữ nghiên cứu khoa học chuẩn mực quốc tế."}
+                      ? "The open ecosystem for scientific research methodology."
+                      : "Hệ sinh thái mở về Phương pháp Nghiên cứu Khoa học chuẩn mực quốc tế."}
                   </h1>
                   <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     {isEn
-                      ? "Engineered for doctoral candidates, quantitative econometricians, and qualitative researchers. Instant access to mathematical mechanisms, empirical cutoffs, reviewer pitfall warnings, and seminal citations."
-                      : "Thiết kế chuyên biệt cho Nghiên cứu sinh Tiến sĩ, Học viên Cao học, Giảng viên và Phản biện quốc tế. Tra cứu tức thì cơ chế toán học, ngưỡng kiểm định thực nghiệm, cảnh báo bẫy phản biện Q1 và trích dẫn gốc chuẩn APA 7th / BibTeX."}
+                      ? "Engineered for doctoral candidates, lecturers, and empirical researchers. Integrating a Q1 Methodology Dictionary, Scopus/WoS/ABDC Journal Verifier, and Open Research Datasets in one unified academic portal."
+                      : "Thiết kế chuyên biệt cho Nghiên cứu sinh Tiến sĩ, Học viên Cao học, Giảng viên và Phản biện quốc tế. Tích hợp đồng bộ Từ điển Thuật ngữ Q1, Thẩm định Tạp chí Scopus/WoS/HĐGSNN và Kho Dữ liệu Mở."}
                   </p>
                 </div>
 
@@ -598,7 +605,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                     ].map((pill) => (
                       <Link
                         key={pill.id}
-                        href={`/?term=${pill.id}&lang=${languageMode}`}
+                        href={`/tra-cuu-tu-dien?term=${pill.id}&lang=${languageMode}`}
                         className="group px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition flex items-center gap-2 shadow-2xs"
                       >
                         <span>{pill.label}</span>
@@ -835,7 +842,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                         Primary Source: <span className="text-slate-800 dark:text-slate-200 font-medium">{activeSpecimen.seminalCitation}</span>
                       </span>
                       <Link
-                        href={`/?term=${activeSpecimen.id}&lang=${languageMode}`}
+                        href={`/tra-cuu-tu-dien?term=${activeSpecimen.id}&lang=${languageMode}`}
                         className="px-4 py-2 rounded-lg bg-blue-50 dark:bg-blue-600/20 hover:bg-blue-100 dark:hover:bg-blue-600/30 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-500/40 font-semibold transition flex items-center gap-1.5"
                       >
                         <span>{isEn ? "Examine in Dictionary Workspace" : "Mở toàn cảnh trong Từ điển"}</span>
@@ -845,6 +852,113 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2.5. ECOSYSTEM CORE PILLARS (3 Main Modules) */}
+        <section id="ecosystem" className="px-4 sm:px-8 xl:px-12 py-12 border-b border-slate-200 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#080C17]">
+          <div className="w-full max-w-[1720px] mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+              <div>
+                <span className="text-xs font-mono text-indigo-600 dark:text-indigo-400 uppercase tracking-widest block mb-1.5 font-semibold">
+                  Integrated Academic Toolkit
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                  {isEn ? "Three Core Pillars of the Ecosystem" : "3 Trụ cột của Hệ sinh thái Nghiên cứu"}
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">
+                {isEn
+                  ? "Move seamlessly from conceptual design and empirical cutoffs to journal verification and open datasets."
+                  : "Liên thông trọn vẹn từ chuẩn hóa thuật ngữ, thẩm định tạp chí đến tiếp cận dữ liệu mở cho công bố quốc tế."}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Link
+                href={`/tra-cuu-tu-dien?lang=${languageMode}`}
+                className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                      <BookMarked size={20} />
+                    </div>
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800">
+                      /tra-cuu-tu-dien
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition mb-2">
+                    {isEn ? "Methodology Dictionary" : "Tra cứu Từ điển Thuật ngữ"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {isEn
+                      ? `${stats.termsCount.toLocaleString("en-US")} peer-reviewed terms & ${stats.acronymsCount.toLocaleString("en-US")} acronyms with mathematical formulas, Q1 cutoffs, pitfall warnings, and APA 7th / BibTeX.`
+                      : `${stats.termsCount.toLocaleString("vi-VN")} thuật ngữ & ${stats.acronymsCount.toLocaleString("vi-VN")} từ viết tắt chuẩn Q1 kèm công thức toán học, ngưỡng kiểm định, cảnh báo bẫy phản biện và trích dẫn APA 7th / BibTeX.`}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+                  <span>{isEn ? "Open Dictionary" : "Mở Tra cứu Từ điển"}</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+
+              <Link
+                href="/tap-chi"
+                className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                      <BookOpen size={20} />
+                    </div>
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800">
+                      /tap-chi
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition mb-2">
+                    {isEn ? "Journal Integrity Verifier" : "Thẩm định & Tra cứu Tạp chí"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {isEn
+                      ? "Verify Scopus SJR Q1–Q4, Web of Science, ABDC, and Vietnam State Council (HĐGSNN) rankings, plus discontinued & hijacked journal alerts."
+                      : "Xác thực phân vị Scopus SJR (Q1–Q4), Web of Science, ABDC, khung điểm HĐGSNN cùng cảnh báo tạp chí bị loại (Discontinued/Delisted) và mạo danh."}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                  <span>{isEn ? "Verify Journals" : "Mở Cổng Thẩm định Tạp chí"}</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+
+              <Link
+                href="/data"
+                className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                      <Database size={20} />
+                    </div>
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800">
+                      /data
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition mb-2">
+                    {isEn ? "Open Research Datasets" : "Kho Dữ liệu Mở Nghiên cứu"}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {isEn
+                      ? "Curated directory of 225+ public datasets for Economics, Business, Marketing, Social Sciences, and Vietnam/ASEAN empirical studies."
+                      : "Danh mục tuyển chọn hơn 225+ bộ dữ liệu mở uy tín phục vụ nghiên cứu thực nghiệm Kinh tế, Quản trị, Marketing, Khoa học Xã hội và Việt Nam/ASEAN."}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                  <span>{isEn ? "Explore Datasets" : "Khám phá Kho Dữ liệu Mở"}</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
             </div>
           </div>
         </section>
@@ -862,7 +976,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                 </h2>
               </div>
               <Link
-                href={`/?lang=${languageMode}`}
+                href={`/tra-cuu-tu-dien?lang=${languageMode}`}
                 className="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-1.5"
               >
                 <span>
@@ -903,7 +1017,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                       {cluster.terms.map((tItem) => (
                         <Link
                           key={tItem.id}
-                          href={`/?term=${tItem.id}&lang=${languageMode}`}
+                          href={`/tra-cuu-tu-dien?term=${tItem.id}&lang=${languageMode}`}
                           className="px-2.5 py-1 rounded-md text-xs font-medium bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/40 border border-slate-200 dark:border-slate-800 transition"
                         >
                           {tItem.label}
@@ -1030,11 +1144,11 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href={`/?lang=${languageMode}`}
+                href={`/tra-cuu-tu-dien?lang=${languageMode}`}
                 className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-500 text-white font-semibold text-sm transition flex items-center gap-2 shadow-md shadow-blue-900/20"
               >
                 <BookOpen size={16} />
-                <span>{isEn ? "Enter Dictionary Workspace" : "Mở Không gian Tra cứu"}</span>
+                <span>{isEn ? "Enter Dictionary Workspace" : "Mở Tra cứu Từ điển"}</span>
                 <ArrowRight size={16} />
               </Link>
               <Link
@@ -1059,7 +1173,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                 </div>
                 <div>
                   <span className="font-semibold text-slate-800 dark:text-slate-200 block leading-tight">
-                    Research Methodology Lexicon
+                    {isEn ? "Research Methodology Ecosystem" : "Hệ sinh thái Phương pháp Nghiên cứu"}
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
                     © {new Date().getFullYear()} ·{" "}
@@ -1083,11 +1197,10 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-              <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition">Từ điển (/)</Link>
+              <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition">Trang chủ (/)</Link>
+              <Link href="/tra-cuu-tu-dien" className="hover:text-slate-900 dark:hover:text-white transition">Tra cứu Từ điển (/tra-cuu-tu-dien)</Link>
               <Link href="/tap-chi" className="hover:text-slate-900 dark:hover:text-white transition">Tra cứu Tạp chí (/tap-chi)</Link>
               <Link href="/data" className="hover:text-slate-900 dark:hover:text-white transition">Kho Dữ liệu Mở (/data)</Link>
-              <Link href="/home" className="hover:text-slate-900 dark:hover:text-white transition">Trang chủ (/home)</Link>
-              <Link href="/gioi-thieu" className="hover:text-slate-900 dark:hover:text-white transition">Giới thiệu (/gioi-thieu)</Link>
               <Link href="/founder" className="hover:text-slate-900 dark:hover:text-white transition">Nhà sáng lập (/founder)</Link>
               <Link href="/hall-of-fame" className="hover:text-slate-900 dark:hover:text-white transition">Vinh danh Học giả</Link>
               <Link href="/my-contributions" className="hover:text-slate-900 dark:hover:text-white transition">Đóng góp của tôi</Link>

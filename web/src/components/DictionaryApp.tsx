@@ -740,13 +740,13 @@ export default function DictionaryApp({
           {/* Logo & Tên từ điển & Nút chuyển đổi Song ngữ / Tiếng Anh thời gian thực */}
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <Link
-              href="/home"
+              href="/"
               className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 hover:border-blue-400 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 transition"
-              title={languageMode === "en" ? "Overview & Introduction (/home)" : "Trang chủ Giới thiệu Từ điển (/home)"}
+              title={languageMode === "en" ? "Research Methodology Ecosystem Home (/)" : "Trang chủ Hệ sinh thái Phương pháp Nghiên cứu (/)"}
             >
               <img
                 src="/images/logo.png"
-                alt="VNEconomics Research Methodology Lexicon"
+                alt="Hệ sinh thái Phương pháp Nghiên cứu"
                 className="w-full h-full object-contain"
               />
             </Link>
@@ -755,12 +755,12 @@ export default function DictionaryApp({
                 {t.app_title}
               </h1>
               <Link
-                href="/home"
+                href="/"
                 className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition shrink-0"
-                title={languageMode === "en" ? "About the Research Methodology Lexicon (/home)" : "Trang chủ Giới thiệu về Từ điển (/home)"}
+                title={languageMode === "en" ? "Back to Research Methodology Ecosystem (/)" : "Về Trang chủ Hệ sinh thái Phương pháp Nghiên cứu (/)"}
               >
                 <BookOpen size={11} />
-                <span>{languageMode === "en" ? "About" : "Giới thiệu"}</span>
+                <span>{languageMode === "en" ? "Home" : "Trang chủ"}</span>
               </Link>
             </div>
           </div>
