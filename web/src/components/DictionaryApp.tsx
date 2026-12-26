@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
+import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
 import {
   Search,
   BookOpen,
@@ -736,9 +737,10 @@ export default function DictionaryApp({
     >
       {/* 1. THANH HEADER TOÀN TRANG */}
       {!isZenMode && (
-        <header className="no-print h-14 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur sticky top-0 z-40 px-3 sm:px-4 flex items-center justify-between gap-2">
-          {/* Logo & Tên từ điển & Nút chuyển đổi Song ngữ / Tiếng Anh thời gian thực */}
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <>
+        <header className="no-print h-16 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-3 sm:px-4 xl:px-6 flex items-center justify-between gap-2">
+          {/* Logo & Tên từ điển */}
+          <div className="flex items-center gap-2.5 min-w-0">
             <Link
               href="/"
               className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 hover:border-blue-400 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 transition"
@@ -750,41 +752,15 @@ export default function DictionaryApp({
                 className="w-full h-full object-contain"
               />
             </Link>
-            <div className="min-w-0 flex items-center gap-2">
+            <div className="min-w-0">
               <h1 className="font-bold text-xs sm:text-sm md:text-base tracking-tight text-slate-900 dark:text-white truncate">
                 {t.app_title}
               </h1>
-              <Link
-                href="/"
-                className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition shrink-0"
-                title={languageMode === "en" ? "Back to Research Methodology Ecosystem (/)" : "Về Trang chủ Hệ sinh thái Phương pháp Nghiên cứu (/)"}
-              >
-                <BookOpen size={11} />
-                <span>{languageMode === "en" ? "Home" : "Trang chủ"}</span>
-              </Link>
             </div>
           </div>
 
-          {/* 2 nút gọn: Tra cứu tạp chí & Tra cứu data */}
-          <div className="hidden md:flex items-center gap-1.5 shrink-0">
-            <Link
-              href="/tap-chi"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-blue-50/90 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200/90 dark:border-blue-800 text-xs font-semibold transition hover:border-blue-400 shadow-2xs group whitespace-nowrap cursor-pointer"
-              title={languageMode === "en" ? "Journal Integrity & Index Verification (/tap-chi)" : "Tra cứu & Thẩm định Tạp chí Khoa học (/tap-chi)"}
-            >
-              <BookOpen size={14} className="text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform shrink-0" />
-              <span>{languageMode === "en" ? "Journals" : "Tra cứu tạp chí"}</span>
-            </Link>
-
-            <Link
-              href="/data"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200/90 dark:border-emerald-800 text-xs font-semibold transition hover:border-emerald-400 shadow-2xs group whitespace-nowrap cursor-pointer"
-              title={languageMode === "en" ? "Open Research Datasets Directory (/data)" : "Kho Dữ liệu Mở cho Nghiên cứu Khoa học (/data)"}
-            >
-              <Database size={14} className="text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform shrink-0" />
-              <span>{languageMode === "en" ? "Open Data" : "Tra cứu data"}</span>
-            </Link>
-          </div>
+          {/* Thanh tab điều hướng đồng bộ toàn hệ sinh thái */}
+          <SiteNavTabs languageMode={languageMode} />
 
           {/* Thanh công cụ phải: Bộ chuyển ngôn ngữ Realtime, Góp ý, Phông chữ, Theme, Zen, Auth */}
           <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
@@ -923,6 +899,8 @@ export default function DictionaryApp({
             </div>
           </div>
         </header>
+        <MobileSiteNavBar languageMode={languageMode} />
+        </>
       )}
 
       {/* NÚT THOÁT ZEN MODE KHI ĐANG BẬT */}

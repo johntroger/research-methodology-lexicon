@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
 import { 
   Trophy, 
   ArrowLeft, 
@@ -141,21 +142,26 @@ export default function HallOfFamePage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans">
       {/* 1. Header Điều hướng */}
-      <header className="h-14 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur sticky top-0 z-40 px-4 sm:px-8 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <header className="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-4 sm:px-6 xl:px-8 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
           <Link
             href="/"
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition flex items-center gap-1.5 text-xs font-semibold"
+            className="w-9 h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 hover:scale-105 transition"
+            title="Trang chủ Hệ sinh thái Phương pháp Nghiên cứu"
           >
-            <ArrowLeft size={14} />
-            <span className="hidden sm:inline">{t.backBtn}</span>
+            <img
+              src="/images/logo.png"
+              alt="Hệ sinh thái Phương pháp Nghiên cứu"
+              className="w-full h-full object-contain"
+            />
           </Link>
-          <div className="h-4 w-px bg-slate-200 dark:border-slate-800 hidden sm:block" />
-          <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
-            <Trophy size={18} className="text-amber-500" />
-            <span>{t.title}</span>
+          <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2 truncate">
+            <Trophy size={17} className="text-amber-500 shrink-0" />
+            <span className="truncate">{t.title}</span>
           </h1>
         </div>
+
+        <SiteNavTabs languageMode={languageMode} />
 
         {/* Nút Chuyển đổi Ngôn ngữ */}
         <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 p-0.5 bg-slate-100 dark:bg-slate-800/80 text-xs font-semibold">
@@ -183,6 +189,7 @@ export default function HallOfFamePage() {
           </button>
         </div>
       </header>
+      <MobileSiteNavBar languageMode={languageMode} />
 
       {/* 2. Khung Nội Dung Chính */}
       <main className="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 md:p-8 space-y-8">

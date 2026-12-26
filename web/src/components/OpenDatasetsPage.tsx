@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef, Suspense } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
+import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
 import { useSearchParams } from "next/navigation";
 import {
   Search,
@@ -483,17 +484,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           </div>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <Link
-            href="/tap-chi"
-            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50/80 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-xs font-semibold transition"
-            title="Chuyển sang Cổng Tra cứu & Thẩm định Tạp chí (/tap-chi)"
-          >
-            <BookOpen size={14} />
-            <span>{isEn ? "Journals" : "Tra cứu tạp chí"}</span>
-          </Link>
+        {/* Thanh tab điều hướng đồng bộ toàn hệ sinh thái */}
+        <SiteNavTabs languageMode={languageMode} />
 
+        {/* Action Controls */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={handleCopyShareLink}
             className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium transition cursor-pointer"
@@ -553,16 +548,9 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           >
             {isDarkMode ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} />}
           </button>
-
-          <Link
-            href="/tra-cuu-tu-dien"
-            className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm"
-          >
-            <BookOpen size={15} />
-            <span className="hidden sm:inline">{isEn ? "Dictionary" : "Tra cứu Từ điển"}</span>
-          </Link>
         </div>
       </header>
+      <MobileSiteNavBar languageMode={languageMode} />
 
       {/* 2. BODY CHÍNH */}
       <main className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-5 sm:py-7 space-y-5">

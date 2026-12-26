@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
+import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
 import {
   BookOpen,
   Search,
@@ -427,32 +428,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
             </Link>
           </div>
 
-          <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">
-            <Link href={`/tra-cuu-tu-dien?lang=${languageMode}`} className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1.5 text-blue-700 dark:text-blue-400 font-semibold">
-              <BookMarked size={14} className="text-blue-600 dark:text-blue-400 shrink-0" />
-              <span>{isEn ? "Dictionary" : "Tra cứu Từ điển"}</span>
-            </Link>
-            <Link href="/tap-chi" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center gap-1.5 text-indigo-700 dark:text-indigo-400 font-semibold">
-              <BookOpen size={14} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
-              <span>{isEn ? "Journal Verifier" : "Thẩm định Tạp chí"}</span>
-            </Link>
-            <Link href="/data" className="hover:text-emerald-600 dark:hover:text-emerald-400 transition flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold">
-              <Database size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>{isEn ? "Open Datasets" : "Kho Dữ liệu Mở"}</span>
-            </Link>
-            <a href="#taxonomy" className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1.5">
-              <Compass size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
-              <span>{isEn ? "Domain Atlas" : "Hệ Phân loại"}</span>
-            </a>
-            <a href="#rigor" className="hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-1.5">
-              <ShieldCheck size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
-              <span>{isEn ? "Q1 Standards" : "Chuẩn Q1"}</span>
-            </a>
-            <Link href="/hall-of-fame" className="hover:text-amber-600 dark:hover:text-amber-400 transition flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
-              <Trophy size={14} className="text-amber-500 shrink-0" />
-              <span>{isEn ? "Hall of Fame" : "Vinh danh Học giả"}</span>
-            </Link>
-          </nav>
+          <SiteNavTabs languageMode={languageMode} />
 
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* Language Switcher */}
@@ -492,16 +468,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
             >
               {isDarkMode ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-slate-600" />}
             </button>
-
-            <Link
-              href={`/tra-cuu-tu-dien?lang=${languageMode}`}
-              className="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-md shadow-blue-900/20 shrink-0 whitespace-nowrap"
-            >
-              <span>{isEn ? "Dictionary" : "Tra cứu Từ điển"}</span>
-              <ArrowRight size={15} />
-            </Link>
           </div>
         </header>
+        <MobileSiteNavBar languageMode={languageMode} />
 
         {/* 2. FULL-SCREEN HERO COCKPIT (Edge-to-edge layout) */}
         <section className="relative px-4 sm:px-8 xl:px-12 pt-8 pb-14 border-b border-slate-200 dark:border-slate-800/80 bg-[radial-gradient(ellipse_80%_70%_at_50%_-20%,rgba(59,130,246,0.12),rgba(255,255,255,0))] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(30,58,138,0.35),rgba(7,11,20,0))]">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
+import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
 import {
   Search,
   BookOpen,
@@ -430,18 +431,11 @@ function JournalSearchContent() {
           </div>
         </div>
 
-        {/* Action Controls */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          {/* Nút dẫn nhẹ sang Kho Dữ liệu Mở (/data) */}
-          <Link
-            href="/data"
-            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-xs font-semibold transition"
-            title="Mở Kho Dữ liệu Mở cho Nghiên cứu Khoa học (/data)"
-          >
-            <Database size={14} />
-            <span>{isEn ? "Open Datasets" : "Kho Dữ liệu Mở"}</span>
-          </Link>
+        {/* Thanh tab điều hướng đồng bộ toàn hệ sinh thái */}
+        <SiteNavTabs languageMode={languageMode} />
 
+        {/* Action Controls */}
+        <div className="flex items-center gap-2 shrink-0">
           {/* Nút Copy Share Link */}
           <button
             onClick={handleCopyShareLink}
@@ -492,17 +486,9 @@ function JournalSearchContent() {
           >
             {isDarkMode ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} />}
           </button>
-
-          {/* Nút Tra cứu Từ điển */}
-          <Link
-            href="/tra-cuu-tu-dien"
-            className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm"
-          >
-            <BookOpen size={15} />
-            <span className="hidden sm:inline">{isEn ? "Dictionary" : "Tra cứu Từ điển"}</span>
-          </Link>
         </div>
       </header>
+      <MobileSiteNavBar languageMode={languageMode} />
 
       {/* 2. BODY CHÍNH (Full width, rộng mở tối đa màn hình) */}
       <main className="w-full max-w-[1700px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-6 sm:py-8 space-y-6">

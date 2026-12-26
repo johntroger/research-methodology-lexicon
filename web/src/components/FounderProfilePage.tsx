@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
+import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
 import {
   ArrowLeft,
   ArrowRight,
@@ -210,15 +211,9 @@ export default function FounderProfilePage() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <Link
-              href="/"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap"
-            >
-              <ArrowLeft size={14} />
-              <span>{isEn ? "Home" : "Trang chủ"}</span>
-            </Link>
+          <SiteNavTabs languageMode={languageMode} />
 
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 p-0.5 bg-slate-100 dark:bg-slate-900/80 text-xs font-semibold whitespace-nowrap">
               <button
                 onClick={() => handleToggleLanguage("vi")}
@@ -254,16 +249,9 @@ export default function FounderProfilePage() {
             >
               {isDarkMode ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-slate-600" />}
             </button>
-
-            <Link
-              href={`/tra-cuu-tu-dien?lang=${languageMode}`}
-              className="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-md shadow-blue-900/20 shrink-0 whitespace-nowrap"
-            >
-              <span>{isEn ? "Dictionary" : "Tra cứu Từ điển"}</span>
-              <ArrowRight size={15} />
-            </Link>
           </div>
         </header>
+        <MobileSiteNavBar languageMode={languageMode} />
 
         {/* MAIN CONTENT */}
         <main className="flex-1 px-4 sm:px-8 xl:px-12 py-10 sm:py-14">
