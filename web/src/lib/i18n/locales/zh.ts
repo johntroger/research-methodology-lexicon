@@ -29,7 +29,7 @@ export const zh: LocaleDictionary = {
     dictionary: "词典检索",
     journals: "期刊核验",
     data: "开放数据",
-    marketingLab: "营销实验室",
+    marketingLab: "实训",
     aiResearch: "AI 科研",
     researchMethods: "研究方法",
     aiSubmenuToggle: "展开 AI 科研子菜单",

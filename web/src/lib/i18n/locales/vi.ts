@@ -27,7 +27,7 @@ export const vi = {
     dictionary: "Tra cứu Từ điển",
     journals: "Tạp chí",
     data: "Dữ liệu mở",
-    marketingLab: "Thực hành Marketing",
+    marketingLab: "Thực hành",
     aiResearch: "AI Nghiên cứu",
     researchMethods: "Phương pháp NC",
     aiSubmenuToggle: "Mở menu con AI Nghiên cứu",

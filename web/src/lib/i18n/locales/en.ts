@@ -29,7 +29,7 @@ export const en: LocaleDictionary = {
     dictionary: "Dictionary",
     journals: "Journals",
     data: "Open Data",
-    marketingLab: "Marketing Lab",
+    marketingLab: "Practice",
     aiResearch: "AI Research",
     researchMethods: "Methods",
     aiSubmenuToggle: "Toggle AI Research submenu",

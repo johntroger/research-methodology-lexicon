@@ -143,9 +143,9 @@ const NAV_ITEMS = [
   {
     id: "marketing-lab",
     href: "/marketing-lab",
-    labelVi: "Thực hành Marketing",
-    labelEn: "Marketing Lab",
-    labelZh: "营销实验室",
+    labelVi: "Thực hành",
+    labelEn: "Practice",
+    labelZh: "实训",
     icon: FlaskConical,
     match: (p: string) =>
       p.startsWith("/marketing-lab") || p.startsWith("/database-lab"),
