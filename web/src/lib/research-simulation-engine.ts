@@ -4,12 +4,14 @@ import { pickTri, type TriText } from "@/lib/research-simulation-data";
 export type ResearchTrack = "qualitative" | "quantitative" | "mixed";
 export type DomainKey = "ecommerce" | "hr" | "fintech" | "education" | "general";
 
+export type LitSearchStrategy = "systematic" | "narrative" | "adhoc";
+export type ResearchGapType = "mechanism" | "context" | "methodological" | "paradox";
+
 export type QualDesignId = "grounded" | "phenomenology" | "case-study";
 export type QuanDesignId = "pls-mediation" | "moderation" | "experiment";
 export type MixedDesignId = "exploratory-seq" | "explanatory-seq" | "convergent";
 
 export type CleaningRigor = "strict" | "moderate" | "none";
-export type QualSamplingType = "purposive" | "theoretical" | "snowball";
 
 export interface ParsedResearchProblem {
   rawInput: string;
@@ -31,6 +33,7 @@ export interface DomainPreset {
   population: TriText;
   mediators: [TriText, TriText, TriText];
   moderator: TriText;
+  recommendedTheories: string[];
 }
 
 export const DOMAIN_PRESETS: DomainPreset[] = [
@@ -72,6 +75,7 @@ export const DOMAIN_PRESETS: DomainPreset[] = [
       en: "Privacy Concern",
       zh: "隐私担忧",
     },
+    recommendedTheories: ["TAM", "CTT", "TPB"],
   },
   {
     id: "preset-hr",
@@ -111,6 +115,7 @@ export const DOMAIN_PRESETS: DomainPreset[] = [
       en: "Work Overload",
       zh: "工作负荷",
     },
+    recommendedTheories: ["SET", "JDR"],
   },
   {
     id: "preset-fintech",
@@ -150,6 +155,7 @@ export const DOMAIN_PRESETS: DomainPreset[] = [
       en: "Perceived Risk",
       zh: "感知风险",
     },
+    recommendedTheories: ["TAM", "CTT", "SOR"],
   },
   {
     id: "preset-edu",
@@ -189,6 +195,209 @@ export const DOMAIN_PRESETS: DomainPreset[] = [
       en: "AI Literacy",
       zh: "AI 素养",
     },
+    recommendedTheories: ["TAM", "TPB", "SOR"],
+  },
+];
+
+/* -------------------------------------------------------------------------- */
+/* STEP 2 CATALOG: LITERATURE STRATEGIES, GAPS & THEORIES                     */
+/* -------------------------------------------------------------------------- */
+
+export interface TheoryOption {
+  id: string;
+  acronym: string;
+  citation: string;
+  name: TriText;
+  domains: DomainKey[];
+  summary: TriText;
+}
+
+export const THEORY_LIBRARY: TheoryOption[] = [
+  {
+    id: "TAM",
+    acronym: "TAM",
+    citation: "Davis (1989)",
+    name: { vi: "Mô hình Chấp nhận Công nghệ", en: "Technology Acceptance Model", zh: "技术接受模型" },
+    domains: ["ecommerce", "fintech", "education", "general"],
+    summary: {
+      vi: "Giải thích hành vi chấp nhận công nghệ/nền tảng qua Tính hữu ích và Tính dễ sử dụng cảm nhận.",
+      en: "Explains technology adoption through Perceived Usefulness and Perceived Ease of Use.",
+      zh: "通过感知有用性与感知易用性解释技术与平台采纳行为。",
+    },
+  },
+  {
+    id: "TPB",
+    acronym: "TPB / TRA",
+    citation: "Fishbein & Ajzen (1975); Ajzen (1991)",
+    name: { vi: "Lý thuyết Hành vi Có kế hoạch", en: "Theory of Planned Behavior", zh: "计划行为理论" },
+    domains: ["ecommerce", "education", "fintech", "general"],
+    summary: {
+      vi: "Liên kết thái độ, chuẩn chủ quan và kiểm soát hành vi nhận thức với ý định hành vi.",
+      en: "Links attitude, subjective norms, and perceived behavioral control to behavioral intention.",
+      zh: "将态度、主观规范与感知行为控制连接至行为意愿。",
+    },
+  },
+  {
+    id: "CTT",
+    acronym: "CTT",
+    citation: "Morgan & Hunt (1994)",
+    name: { vi: "Lý thuyết Cam kết & Niềm tin", en: "Commitment–Trust Theory", zh: "承诺—信任理论" },
+    domains: ["ecommerce", "fintech", "general"],
+    summary: {
+      vi: "Khẳng định niềm tin và cam kết là cơ chế giảm rủi ro cốt lõi trong trao đổi số và quan hệ khách hàng.",
+      en: "Positions trust and commitment as core risk-reduction mechanisms in digital exchanges.",
+      zh: "强调信任与承诺是数字交易与客户关系中降低感知风险的核心机制。",
+    },
+  },
+  {
+    id: "SOR",
+    acronym: "S-O-R",
+    citation: "Mehrabian & Russell (1974)",
+    name: { vi: "Khung Kích thích – Chủ thể – Phản ứng", en: "Stimulus–Organism–Response", zh: "刺激—机体—反应模型" },
+    domains: ["ecommerce", "fintech", "education", "general"],
+    summary: {
+      vi: "Lý giải tác nhân môi trường (X) tác động trạng thái nhận thức/cảm xúc (M) dẫn tới hành vi (Y).",
+      en: "Maps how external stimuli (X) shape internal cognitive/affective states (M) to trigger response (Y).",
+      zh: "阐明外部刺激（X）如何作用于内在认知/情感状态（M）并触发行为反应（Y）。",
+    },
+  },
+  {
+    id: "SET",
+    acronym: "SET",
+    citation: "Blau (1964)",
+    name: { vi: "Lý thuyết Trao đổi Xã hội", en: "Social Exchange Theory", zh: "社会交换理论" },
+    domains: ["hr", "general"],
+    summary: {
+      vi: "Giải thích sự có đi có lại giữa tổ chức/lãnh đạo và nhân viên trong gắn kết và giữ chân nhân tài.",
+      en: "Explains reciprocal obligations between leaders/organizations and employees driving retention.",
+      zh: "解释组织/领导与员工之间的互惠交换机制如何驱动投入与留任。",
+    },
+  },
+  {
+    id: "JDR",
+    acronym: "JD-R",
+    citation: "Bakker & Demerouti (2007)",
+    name: { vi: "Mô hình Đòi hỏi – Nguồn lực Công việc", en: "Job Demands–Resources Model", zh: "工作要求—资源模型" },
+    domains: ["hr", "education"],
+    summary: {
+      vi: "Cân bằng giữa áp lực công việc (biến điều tiết) và nguồn lực hỗ trợ trong việc tạo động lực hay kiệt sức.",
+      en: "Balances job demands against organizational/personal resources to explain engagement vs. burnout.",
+      zh: "权衡工作压力（调节变量）与支持资源对工作投入或职业倦怠的影响。",
+    },
+  },
+];
+
+export const LIT_STRATEGIES: { id: LitSearchStrategy; title: TriText; desc: TriText }[] = [
+  {
+    id: "systematic",
+    title: { vi: "Tổng quan Hệ thống (PRISMA · Scopus/WoS)", en: "Systematic Review (PRISMA · Scopus/WoS)", zh: "系统文献综述（PRISMA · Scopus/WoS）" },
+    desc: {
+      vi: "Dùng chuỗi Boolean minh bạch, lọc theo tiêu chuẩn loại trừ rõ ràng — độ tin cậy học thuật cao nhất.",
+      en: "Transparent Boolean search and inclusion/exclusion screening — highest scholarly credibility.",
+      zh: "使用透明布尔检索式与明确纳排标准，学术可信度最高。",
+    },
+  },
+  {
+    id: "narrative",
+    title: { vi: "Tổng quan Tường thuật (Narrative Review)", en: "Targeted Narrative Review", zh: "叙事性文献综述（Narrative Review）" },
+    desc: {
+      vi: "Tổng hợp chọn lọc các bài báo nền tảng và gần đây (3–5 năm) để biện luận khoảng trống nghiên cứu.",
+      en: "Synthesizes seminal theories and recent 3–5 year empirical papers to justify the gap.",
+      zh: "精选奠基理论与近 3–5 年实证文献，论证研究空白。",
+    },
+  },
+  {
+    id: "adhoc",
+    title: { vi: "Tìm rời rạc (Google / vài bài tiếng Việt)", en: "Ad-hoc Search (Few unscreened sources)", zh: "零散检索（缺乏系统筛选）" },
+    desc: {
+      vi: "Nhanh nhưng dễ bỏ sót công trình quốc tế quan trọng và bị phản biện đánh giá yếu nền tảng lý thuyết.",
+      en: "Fast, yet prone to missing key international evidence and attracting reviewer criticism.",
+      zh: "耗时短但极易遗漏核心国际文献，易被审稿人质疑理论基础薄弱。",
+    },
+  },
+];
+
+export const GAP_TYPES: { id: ResearchGapType; label: TriText; desc: TriText }[] = [
+  {
+    id: "mechanism",
+    label: { vi: "Khoảng trống Cơ chế (Black-box Gap)", en: "Mechanism / Mediator Gap", zh: "作用机制空白（黑箱）" },
+    desc: {
+      vi: "Đã biết X ảnh hưởng Y nhưng chưa rõ cơ chế trung gian nào giải thích mối quan hệ đó.",
+      en: "X → Y is known, yet the mediating mechanisms explaining HOW remain untested.",
+      zh: "已知 X 影响 Y，但缺乏对中间心理/行为机制的同步检验。",
+    },
+  },
+  {
+    id: "paradox",
+    label: { vi: "Khoảng trống Nghịch lý (Paradox Gap)", en: "Contradictory / Paradox Gap", zh: "理论悖论/冲突空白" },
+    desc: {
+      vi: "Các nghiên cứu trước cho kết quả trái chiều (vd: cá nhân hóa tăng tiện ích nhưng gây lo ngại riêng tư).",
+      en: "Prior studies report conflicting findings (e.g., personalization boosts utility yet triggers privacy anxiety).",
+      zh: "既有研究结论相互矛盾（如个性化提升效用却引发隐私焦虑）。",
+    },
+  },
+  {
+    id: "context",
+    label: { vi: "Khoảng trống Bối cảnh (Contextual Gap)", en: "Emerging Context Gap", zh: "新兴情境空白" },
+    desc: {
+      vi: "Lý thuyết kiểm chứng ở phương Tây nhưng chưa rõ có đúng tại thị trường mới nổi / nhóm đối tượng mới.",
+      en: "Well-tested in Western markets, yet unverified in emerging economies or new generational cohorts.",
+      zh: "成熟理论多在西方检验，在新兴市场或新世代群体中尚缺乏实证。",
+    },
+  },
+  {
+    id: "methodological",
+    label: { vi: "Khoảng trống Phương pháp (Method Gap)", en: "Methodological Gap", zh: "方法论空白" },
+    desc: {
+      vi: "Các bài trước chỉ mô tả hoặc dùng 1 phương pháp đơn lẻ; cần kết hợp định tính + định lượng hoặc thực nghiệm.",
+      en: "Prior work relied on single-method cross-sectional designs; mixed or experimental rigor is needed.",
+      zh: "以往研究多采用单一横截面方法，需要混合方法或实验设计加以弥补。",
+    },
+  },
+];
+
+export interface LimitationOption {
+  id: string;
+  label: TriText;
+  futureDirection: TriText;
+}
+
+export const LIMITATION_OPTIONS: LimitationOption[] = [
+  {
+    id: "cross-sectional",
+    label: { vi: "Dữ liệu cắt ngang tại một thời điểm (Cross-sectional)", en: "Cross-sectional single-wave data", zh: "单一时间点横截面数据" },
+    futureDirection: {
+      vi: "Triển khai nghiên cứu theo chiều dọc (Longitudinal) hoặc thực nghiệm có đối chứng để khẳng định nhân quả.",
+      en: "Conduct multi-wave longitudinal tracking or controlled experiments to establish causality.",
+      zh: "后续采用多期纵向追踪或随机对照实验以强化因果推论。",
+    },
+  },
+  {
+    id: "sampling",
+    label: { vi: "Chọn mẫu thuận tiện / giới hạn 1 khu vực địa lý", en: "Non-probability sampling / single geographic region", zh: "非概率便利抽样/单一地理区域" },
+    futureDirection: {
+      vi: "Mở rộng chọn mẫu phân tầng ngẫu nhiên sang nhiều đô thị loại hai và khu vực nông thôn.",
+      en: "Expand via stratified random sampling across Tier-2 cities and rural regions.",
+      zh: "扩展至二三线城市及农村地区，采用分层随机抽样提高代表性。",
+    },
+  },
+  {
+    id: "self-report",
+    label: { vi: "Đo bằng ý định tự báo cáo, chưa đo hành vi thực tế", en: "Self-reported intention rather than actual behavior", zh: "依赖自陈意愿而非真实行为日志" },
+    futureDirection: {
+      vi: "Kết hợp dữ liệu nhật ký hành vi thực tế (clickstream, đơn hàng, dữ liệu HR) với khảo sát nhận thức.",
+      en: "Combine behavioral log data (clickstream, actual purchases, HR records) with perceptual surveys.",
+      zh: "将问卷感知数据与平台真实行为日志（点击、成交、绩效记录）相融合。",
+    },
+  },
+  {
+    id: "external-vars",
+    label: { vi: "Chưa bao quát các biến ngoại sinh & biến điều tiết", en: "Omitted external predictors & boundary moderators", zh: "尚未纳入外部控制变量与调节变量" },
+    futureDirection: {
+      vi: "Bổ sung biến điều tiết (nhóm tuổi, thu nhập, loại ngành hàng) và biến kiểm soát nhân khẩu học.",
+      en: "Incorporate multigroup moderators (age cohort, income, product risk) and demographic controls.",
+      zh: "引入多群组调节变量（年龄代际、收入、品类风险）及人口学控制变量。",
+    },
   },
 ];
 
@@ -200,7 +409,6 @@ export function parseUserProblem(rawText: string, lang: SupportedLanguage): Pars
   const clean = rawText.trim();
   const lower = clean.toLowerCase();
 
-  // Detect domain
   let domain: DomainKey = "general";
   if (/tmđt|thương mại điện tử|mua hàng|shopee|tiktok|livestream|quảng cáo|cá nhân hóa|e-commerce|shopping|purchase|brand|marketing|consumer|电商|购物|消费|营销|个性化|直播/i.test(lower)) {
     domain = "ecommerce";
@@ -214,21 +422,17 @@ export function parseUserProblem(rawText: string, lang: SupportedLanguage): Pars
 
   const preset = DOMAIN_PRESETS.find((p) => p.domain === domain) || DOMAIN_PRESETS[0];
 
-  // Try heuristic extraction of X -> Y from Vietnamese, English, or Chinese connectors
   let factorX = pickTri(lang, preset.factorX);
   let outcomeY = pickTri(lang, preset.outcomeY);
   let population = pickTri(lang, preset.population);
 
   if (clean.length >= 12) {
-    // Pattern 1 (VI): "của [X] đến/tới/với [Y]" or "giữa [X] với/và [Y]"
     const viRel = clean.match(
       /(?:của|giữa)\s+([^,.;:]{4,55}?)\s+(?:đến|tới|với|lên|và)\s+([^,.;:]{4,55}?)(?:\s+(?:của|tại|ở|trên)\s+([^,.;:]{3,45}))?$/i,
     );
-    // Pattern 2 (EN): "how [X] affects/influences/impacts/drives [Y] (among/in/on [Pop])"
     const enRel = clean.match(
       /(?:how|of)\s+([^,.;:]{4,55}?)\s+(?:affects?|influences?|impacts?|drives?|shapes?|on|to)\s+([^,.;:]{4,55}?)(?:\s+(?:among|in|on|of)\s+([^,.;:]{3,45}))?$/i,
     );
-    // Pattern 3 (ZH): "[X] 对 [Y] 的影响"
     const zhRel = clean.match(/([^，。；：]{2,25})对([^，。；：]{2,25})的影响/);
 
     if (viRel) {
@@ -269,7 +473,6 @@ export interface TrackOption {
   badge: TriText;
   title: TriText;
   summary: TriText;
-  bestWhen: TriText;
   duration: TriText;
   tradeoff: TriText;
 }
@@ -283,11 +486,6 @@ export const TRACK_OPTIONS: TrackOption[] = [
       vi: "Đi sâu vào bản chất 'Tại sao' và 'Như thế nào' thông qua phỏng vấn sâu, thảo luận nhóm và mã hóa chủ đề.",
       en: "Explore 'How' and 'Why' in depth through interviews, focus groups, and thematic coding.",
       zh: "通过深度访谈、焦点小组与主题编码深入挖掘现象背后的“为什么”与“如何发生”。",
-    },
-    bestWhen: {
-      vi: "Hiện tượng mới mẻ, chưa có thang đo sẵn, cần khám phá cơ chế ẩn hoặc xây dựng lý thuyết mới.",
-      en: "Novel phenomena lacking validated scales, where uncovering hidden mechanisms or building theory matters.",
-      zh: "新兴现象尚无成熟量表，或需要探索深层机制、构建新理论。",
     },
     duration: { vi: "6–10 tuần", en: "6–10 weeks", zh: "6–10 周" },
     tradeoff: {
@@ -305,11 +503,6 @@ export const TRACK_OPTIONS: TrackOption[] = [
       en: "Measure exact effect sizes and test hypotheses via PLS-SEM, moderation regression, or A/B experiments.",
       zh: "精准测度效应大小，采用 PLS-SEM、调节回归或 A/B 实验检验假设。",
     },
-    bestWhen: {
-      vi: "Đã có lý thuyết nền và thang đo chuẩn, muốn kiểm chứng giả thuyết trên cỡ mẫu lớn.",
-      en: "Established theories and scales exist, and you need generalizable hypothesis testing on a large sample.",
-      zh: "已有成熟理论与量表，需要在大样本上检验假设并量化路径系数。",
-    },
     duration: { vi: "8–12 tuần", en: "8–12 weeks", zh: "8–12 周" },
     tradeoff: {
       vi: "Khái quát hóa cao & thuyết phục bằng con số, nhưng khó giải thích sâu khi có giả thuyết bị bác bỏ.",
@@ -325,11 +518,6 @@ export const TRACK_OPTIONS: TrackOption[] = [
       vi: "Kết hợp sức mạnh cả hai: Định tính để hiệu chỉnh thang đo/giải thích kết quả + Định lượng để kiểm định mô hình.",
       en: "Combine both worlds: Qualitative depth to refine scales or explain anomalies + Quantitative rigor to test models.",
       zh: "融合定性与定量优势：用定性修订量表或解释异常结果，用定量验证结构模型。",
-    },
-    bestWhen: {
-      vi: "Đề tài cấp cơ sở, luận văn thạc sĩ/tiến sĩ hoặc bài báo Q1 cần cả bằng chứng số liệu lẫn chiều sâu bối cảnh.",
-      en: "Theses, funded projects, and Q1 papers requiring both statistical proof and rich contextual interpretation.",
-      zh: "学位论文、课题项目或 Q1 期刊论文，既需要统计证据又需要情境深度阐释。",
     },
     duration: { vi: "12–18 tuần", en: "12–18 weeks", zh: "12–18 周" },
     tradeoff: {
@@ -366,7 +554,7 @@ export const QUAL_DESIGNS: DesignSubOption[] = [
       en: "Capture the lived experience and subjective meaning-making of individuals experiencing the phenomenon.",
       zh: "深入捕捉受访者对研究现象的亲身体验与主观意义建构。",
     },
-    methodTag: "In-depth Lived Experience",
+    methodTag: "Lived Experience",
   },
   {
     id: "case-study",
@@ -385,9 +573,9 @@ export const QUAN_DESIGNS: DesignSubOption[] = [
     id: "pls-mediation",
     title: { vi: "Mô hình Trung gian Song song (PLS-SEM)", en: "Parallel Mediation Model (PLS-SEM)", zh: "并行中介模型（PLS-SEM）" },
     desc: {
-      vi: "Mở hộp đen cơ chế: X tác động đến Y thông qua 2–3 biến trung gian tâm lý/nhận thức; chạy Bootstrap 2.000 mẫu.",
-      en: "Open the causal black box: X influences Y through 2–3 parallel mediators tested via 2,000-resample Bootstrap.",
-      zh: "打开因果黑箱：X 通过 2–3 个并行中介影响 Y，采用 2,000 次 Bootstrap 抽样检验。",
+      vi: "Mở hộp đen cơ chế: X tác động đến Y thông qua 3 biến trung gian tâm lý/nhận thức; chạy Bootstrap 2.000 mẫu.",
+      en: "Open the causal black box: X influences Y through 3 parallel mediators tested via 2,000-resample Bootstrap.",
+      zh: "打开因果黑箱：X 通过 3 个并行中介影响 Y，采用 2,000 次 Bootstrap 抽样检验。",
     },
     methodTag: "PLS-SEM + Bootstrap",
   },
@@ -395,8 +583,8 @@ export const QUAN_DESIGNS: DesignSubOption[] = [
     id: "moderation",
     title: { vi: "Mô hình Điều tiết (Moderation / PROCESS)", en: "Moderation Interaction Model (PROCESS)", zh: "调节效应模型（PROCESS）" },
     desc: {
-      vi: "Tìm 'điều kiện biên': Tác động của X lên Y mạnh lên hay yếu đi khi có biến điều tiết W (VD: rủi ro, quyền riêng tư)?",
-      en: "Find boundary conditions: Does X → Y strengthen or weaken across levels of moderator W (e.g., risk, privacy)?",
+      vi: "Tìm 'điều kiện biên': Tác động của X lên Y mạnh lên hay yếu đi khi có biến điều tiết W?",
+      en: "Find boundary conditions: Does X → Y strengthen or weaken across levels of moderator W?",
       zh: "识别边界条件：在调节变量 W 的不同水平下，X → Y 的效应是增强还是减弱？",
     },
     methodTag: "Interaction Slope Test",
@@ -405,24 +593,20 @@ export const QUAN_DESIGNS: DesignSubOption[] = [
     id: "experiment",
     title: { vi: "Thực nghiệm A/B (Between-Subjects ANOVA)", en: "Scenario Experiment (A/B ANOVA)", zh: "情景实验（组间 ANOVA）" },
     desc: {
-      vi: "Phân bổ ngẫu nhiên người tham gia vào Nhóm Can thiệp (X cao) vs. Nhóm Đối chứng (X thấp) để chứng minh nhân quả mạnh.",
+      vi: "Phân bổ ngẫu nhiên người tham gia vào Nhóm Can thiệp (X cao) vs. Nhóm Đối chứng (X thấp) để chứng minh nhân quả.",
       en: "Randomly assign participants to Treatment (High X) vs. Control (Low X) scenarios for strong causal inference.",
       zh: "将受试者随机分配至实验组（高 X）与对照组（低 X），提供强因果推断证据。",
     },
-    methodTag: "RCT / ANOVA + Cohen's d",
+    methodTag: "RCT / ANOVA",
   },
 ];
 
 export const MIXED_DESIGNS: DesignSubOption[] = [
   {
     id: "exploratory-seq",
-    title: {
-      vi: "Tuần tự Khám phá (QUAL → QUAN)",
-      en: "Exploratory Sequential (QUAL → QUAN)",
-      zh: "探索性序列设计（QUAL → QUAN）",
-    },
+    title: { vi: "Tuần tự Khám phá (QUAL → QUAN)", en: "Exploratory Sequential (QUAL → QUAN)", zh: "探索性序列设计（QUAL → QUAN）" },
     desc: {
-      vi: "Pha 1 phỏng vấn chuyên gia/người dùng để hiệu chỉnh thang đo → Pha 2 khảo sát định lượng PLS-SEM (giống ví dụ mẫu TMĐT).",
+      vi: "Pha 1 phỏng vấn chuyên gia/người dùng để hiệu chỉnh thang đo → Pha 2 khảo sát định lượng PLS-SEM.",
       en: "Phase 1 interviews refine scales & constructs → Phase 2 quantitative PLS-SEM survey validates the model.",
       zh: "第 1 阶段通过访谈修订量表与构念 → 第 2 阶段开展大样本 PLS-SEM 定量检验。",
     },
@@ -430,27 +614,19 @@ export const MIXED_DESIGNS: DesignSubOption[] = [
   },
   {
     id: "explanatory-seq",
-    title: {
-      vi: "Tuần tự Giải thích (QUAN → QUAL)",
-      en: "Explanatory Sequential (QUAN → QUAL)",
-      zh: "解释性序列设计（QUAN → QUAL）",
-    },
+    title: { vi: "Tuần tự Giải thích (QUAN → QUAL)", en: "Explanatory Sequential (QUAN → QUAL)", zh: "解释性序列设计（QUAN → QUAL）" },
     desc: {
-      vi: "Pha 1 chạy khảo sát định lượng → Pha 2 phỏng vấn sâu để giải thích TẠI SAO có giả thuyết bị bác bỏ hoặc kết quả bất ngờ.",
-      en: "Phase 1 quantitative survey → Phase 2 follow-up interviews explain WHY specific hypotheses failed or diverged.",
-      zh: "第 1 阶段定量检验 → 第 2 阶段深度访谈，专门解释为何部分假设未通过或出现反常发现。",
+      vi: "Pha 1 chạy khảo sát định lượng → Pha 2 phỏng vấn sâu để giải thích TẠI SAO có giả thuyết bị bác bỏ.",
+      en: "Phase 1 quantitative survey → Phase 2 follow-up interviews explain WHY specific hypotheses failed.",
+      zh: "第 1 阶段定量检验 → 第 2 阶段深度访谈，专门解释为何部分假设未通过。",
     },
     methodTag: "PLS-SEM → Explain Nulls",
   },
   {
     id: "convergent",
-    title: {
-      vi: "Hội tụ Song song (QUAL + QUAN)",
-      en: "Convergent Parallel (QUAL + QUAN)",
-      zh: "收敛并行设计（QUAL + QUAN）",
-    },
+    title: { vi: "Hội tụ Song song (QUAL + QUAN)", en: "Convergent Parallel (QUAL + QUAN)", zh: "收敛并行设计（QUAL + QUAN）" },
     desc: {
-      vi: "Thu thập đồng thời dữ liệu phỏng vấn và khảo sát, sau đó đối chiếu hội tụ (Joint Display) để tăng độ tin cậy chéo.",
+      vi: "Thu thập đồng thời dữ liệu phỏng vấn và khảo sát, sau đó đối chiếu hội tụ (Joint Display).",
       en: "Collect qualitative and quantitative data concurrently, then merge via a Joint Display for triangulation.",
       zh: "同步收集访谈与问卷数据，通过联合展示表（Joint Display）进行交叉验证。",
     },
@@ -459,28 +635,40 @@ export const MIXED_DESIGNS: DesignSubOption[] = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/* 3. CASCADING SIMULATION ENGINE (REAL CONSEQUENCES)                         */
+/* 3. CASCADING 8-STEP SIMULATION ENGINE                                      */
 /* -------------------------------------------------------------------------- */
 
 export interface SimulationConfig {
   problem: ParsedResearchProblem;
   track: ResearchTrack;
+  // Step 2: Lit Review & Theories
+  litStrategy: LitSearchStrategy;
+  gapType: ResearchGapType;
+  selectedTheories: string[];
+  // Step 3: Design & Pre-registration
   qualDesign: QualDesignId;
   quanDesign: QuanDesignId;
   mixedDesign: MixedDesignId;
-  // Step 3 (Instrument)
-  qualProbes: number; // 4..14
+  preRegistered: boolean;
+  // Step 4: Instrument & Ethics
+  qualProbes: number;
   qualTriangulation: boolean;
   qualMemberCheck: boolean;
-  itemsPerConstruct: number; // 3..6
+  itemsPerConstruct: number;
   likertPoints: 5 | 7;
-  screeningCount: number; // 0..4
+  screeningCount: number;
   pilotReview: boolean;
-  // Step 4 (Sampling & Cleaning)
-  qualSampleN: number; // 4..28
+  ethicsConsent: boolean;
+  ethicsAnonymity: boolean;
+  aiDisclosure: boolean;
+  // Step 5: Sampling & Pre-analysis
+  qualSampleN: number;
   qualSaturationRule: boolean;
-  quanSampleN: number; // 40..450
+  verbatimTranscription: boolean;
+  quanSampleN: number;
   cleaningRigor: CleaningRigor;
+  // Step 7: Limitations acknowledged
+  acknowledgedLimitations: string[];
 }
 
 export interface SimulatedPathResult {
@@ -513,6 +701,9 @@ export interface QuanSimulationOutput {
   estimatedDropoutPct: number;
   rawNeededN: number;
   totalItems: number;
+  meanScore: number;
+  skewnessRange: string;
+  missingPct: number;
   cronbachAlpha: number;
   ave: number;
   maxHtmt: number;
@@ -530,26 +721,70 @@ export interface SimulationResult {
   quan?: QuanSimulationOutput;
   rigorScore: number;
   grade: "A" | "B" | "C" | "D";
+  publicationTier: TriText;
   reviewerNotes: { type: "strength" | "warning" | "critical"; text: TriText }[];
 }
 
-// Deterministic small hash from user topic so different topics feel distinct yet stable
 function topicSeed(text: string): number {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) {
     h ^= text.charCodeAt(i);
     h = Math.imul(h, 16777619);
   }
-  return ((h >>> 0) % 1000) / 1000; // 0..1
+  return ((h >>> 0) % 1000) / 1000;
 }
 
 export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult {
   const seed = topicSeed(`${cfg.problem.factorX}|${cfg.problem.outcomeY}`);
-  const jitter = (seed - 0.5) * 0.06; // -0.03..+0.03
+  const jitter = (seed - 0.5) * 0.06;
 
   let qualOut: QualSimulationOutput | undefined;
   let quanOut: QuanSimulationOutput | undefined;
   const reviewerNotes: { type: "strength" | "warning" | "critical"; text: TriText }[] = [];
+
+  /* -------------------- STEP 2: LIT REVIEW & THEORY AUDIT -------------------- */
+  if (cfg.selectedTheories.length === 0) {
+    reviewerNotes.push({
+      type: "critical",
+      text: {
+        vi: "Phản biện Lý thuyết (Bước 2): Bạn chưa chọn lý thuyết nền nào — mô hình dễ bị đánh trượt vì 'thiếu cơ sở lý thuyết' (Under-theorized).",
+        en: "Theory Critique (Step 2): Zero foundational theories selected — reviewers will flag this as under-theorized.",
+        zh: "理论审稿意见（第 2 步）：未选择任何基础理论，极易被审稿人以“缺乏理论支撑”拒稿。",
+      },
+    });
+  } else {
+    reviewerNotes.push({
+      type: "strength",
+      text: {
+        vi: `Nền tảng lý thuyết rõ ràng (${cfg.selectedTheories.join(", ")}) kết hợp tổng quan tài liệu ${cfg.litStrategy === "systematic" ? "hệ thống PRISMA" : "có trọng tâm"}.`,
+        en: `Solid theoretical grounding (${cfg.selectedTheories.join(", ")}) paired with ${cfg.litStrategy === "systematic" ? "PRISMA systematic review" : "targeted literature review"}.`,
+        zh: `理论基础扎实（${cfg.selectedTheories.join("、")}），文献综述策略清晰。`,
+      },
+    });
+  }
+
+  if (cfg.litStrategy === "adhoc") {
+    reviewerNotes.push({
+      type: "warning",
+      text: {
+        vi: "Phản biện Tổng quan (Bước 2): Tìm tài liệu rời rạc dễ bỏ sót các bài Q1 mới nhất và làm yếu lập luận khoảng trống.",
+        en: "Lit Review Warning (Step 2): Ad-hoc searching risks missing recent Q1 studies and weakens the research gap.",
+        zh: "综述警告（第 2 步）：零散检索易遗漏最新 Q1 文献并削弱研究空白论证。",
+      },
+    });
+  }
+
+  /* -------------------- STEP 4: ETHICS AUDIT -------------------- */
+  if (!cfg.ethicsConsent || !cfg.ethicsAnonymity) {
+    reviewerNotes.push({
+      type: "critical",
+      text: {
+        vi: "Phản biện Đạo đức (Bước 4): Thiếu Đồng thuận tham gia (Informed Consent) hoặc Cam kết ẩn danh — vi phạm chuẩn đạo đức nghiên cứu và làm tăng sai lệch kỳ vọng xã hội.",
+        en: "Ethics Blocker (Step 4): Missing Informed Consent or Anonymity violates IRB standards and inflates Social Desirability Bias.",
+        zh: "伦理拦截项（第 4 步）：缺少知情同意或匿名承诺，不符合科研伦理规范且易放大社会期许偏差。",
+      },
+    });
+  }
 
   /* -------------------- QUALITATIVE SIMULATION -------------------- */
   if (cfg.track === "qualitative" || cfg.track === "mixed") {
@@ -560,7 +795,7 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
     const baseRichness = cfg.qualProbes >= 8 ? 1 : 0.72;
 
     for (let i = 1; i <= n; i++) {
-      const rawNew = Math.max(0, Math.round((8.5 * baseRichness) * Math.exp(-0.22 * (i - 1))));
+      const rawNew = Math.max(0, Math.round(8.5 * baseRichness * Math.exp(-0.22 * (i - 1))));
       cum += rawNew;
       curve.push({ interview: i, newCodes: rawNew, cumulativeThemes: cum });
       if (rawNew === 0 && satAt === null && i >= 6) {
@@ -570,50 +805,50 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
 
     const kappa = Number(
       Math.min(
-        0.94,
-        0.62 + (cfg.qualMemberCheck ? 0.14 : 0) + (cfg.qualTriangulation ? 0.11 : 0) + (cfg.qualProbes >= 8 ? 0.05 : 0),
+        0.95,
+        0.58 +
+          (cfg.qualMemberCheck ? 0.13 : 0) +
+          (cfg.qualTriangulation ? 0.11 : 0) +
+          (cfg.verbatimTranscription ? 0.08 : 0) +
+          (cfg.qualProbes >= 8 ? 0.04 : 0),
       ).toFixed(2),
     );
 
     const credibility = Math.min(
       100,
-      45 + (cfg.qualMemberCheck ? 25 : 0) + (cfg.qualTriangulation ? 20 : 0) + (cfg.qualProbes >= 8 ? 10 : 0),
+      40 +
+        (cfg.qualMemberCheck ? 22 : 0) +
+        (cfg.qualTriangulation ? 18 : 0) +
+        (cfg.verbatimTranscription ? 12 : 0) +
+        (cfg.qualProbes >= 8 ? 8 : 0),
     );
     const transferability = Math.min(100, 40 + Math.min(35, n * 2.5) + (cfg.qualDesign === "case-study" ? 15 : 10));
-    const dependability = Math.min(100, 50 + (cfg.qualSaturationRule ? 25 : 0) + (cfg.qualTriangulation ? 20 : 0));
-    const confirmability = Math.min(100, 45 + (cfg.qualMemberCheck ? 30 : 0) + (cfg.qualTriangulation ? 20 : 0));
+    const dependability = Math.min(
+      100,
+      45 + (cfg.qualSaturationRule ? 22 : 0) + (cfg.qualTriangulation ? 18 : 0) + (cfg.verbatimTranscription ? 15 : 0),
+    );
+    const confirmability = Math.min(100, 45 + (cfg.qualMemberCheck ? 28 : 0) + (cfg.qualTriangulation ? 22 : 0));
 
     const qualWarnings: TriText[] = [];
     if (n < 10 && !satAt) {
       qualWarnings.push({
         vi: `Cỡ mẫu phỏng vấn (n = ${n}) quá nhỏ — đường cong mã mới chưa chạm điểm bão hòa (Data Saturation). Khuyến nghị nâng lên n ≥ 12–15.`,
         en: `Interview sample (n = ${n}) is too small — new codes have not reached Data Saturation. Increase to n ≥ 12–15.`,
-        zh: `访谈样本量（n = ${n}）偏小，新编码尚未达到理论饱和点（Data Saturation），建议提升至 n ≥ 12–15。`,
-      });
-      reviewerNotes.push({
-        type: "critical",
-        text: {
-          vi: `Phản biện Định tính: Mẫu n = ${n} chưa đạt bão hòa dữ liệu, kết quả dễ bị cho là thiếu đại diện lý thuyết.`,
-          en: `Qualitative Critique: Sample n = ${n} stopped before thematic saturation, risking premature closure.`,
-          zh: `定性审稿意见：n = ${n} 尚未达到主题饱和即终止访谈，存在过早收敛风险。`,
-        },
-      });
-    } else {
-      reviewerNotes.push({
-        type: "strength",
-        text: {
-          vi: `Pha Định tính đạt bão hòa mã tốt (n = ${n}, Cohen's κ = ${kappa}).`,
-          en: `Qualitative phase achieved strong thematic saturation (n = ${n}, Cohen's κ = ${kappa}).`,
-          zh: `定性阶段达到良好的主题饱和度（n = ${n}，Cohen's κ = ${kappa}）。`,
-        },
+        zh: `访谈样本量（n = ${n}）偏小，新编码尚未达到理论饱和点，建议提升至 n ≥ 12–15。`,
       });
     }
-
+    if (!cfg.verbatimTranscription) {
+      qualWarnings.push({
+        vi: "Chưa gỡ băng nguyên văn (Verbatim Transcription) — dễ bỏ sót sắc thái ngôn ngữ và giảm độ tin cậy mã hóa (Cohen's κ).",
+        en: "Skipping Verbatim Transcription lowers coding fidelity and Cohen's κ.",
+        zh: "未采用逐字稿转录（Verbatim Transcription），降低了编码保真度与 Cohen's κ。",
+      });
+    }
     if (!cfg.qualTriangulation || !cfg.qualMemberCheck) {
       qualWarnings.push({
-        vi: "Thiếu Kiểm chứng chéo (Triangulation) hoặc Xác nhận người tham gia (Member Checking) làm giảm độ tin cậy (Credibility).",
-        en: "Missing Triangulation or Member Checking lowers qualitative Credibility and Confirmability.",
-        zh: "缺少三角验证（Triangulation）或成员核查（Member Checking），降低了研究可信度。",
+        vi: "Thiếu Kiểm chứng chéo (Triangulation) hoặc Xác nhận người tham gia (Member Checking) làm giảm Credibility.",
+        en: "Missing Triangulation or Member Checking lowers qualitative Credibility.",
+        zh: "缺少三角验证或受访者回访核查，降低了定性研究可信度。",
       });
     }
 
@@ -640,14 +875,15 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
     const constructCount = cfg.quanDesign === "pls-mediation" ? 5 : cfg.quanDesign === "moderation" ? 3 : 2;
     const totalItems = constructCount * cfg.itemsPerConstruct + cfg.screeningCount;
 
-    // Fatigue & dropout increases with survey length
-    const estimatedDropoutPct = Math.min(35, Math.max(8, Math.round(6 + totalItems * 0.45 - (cfg.pilotReview ? 3 : 0))));
-    // Minimum required N (Kock & Hadaya 2018 / Hair 2017)
+    const ethicsPenalty = (!cfg.ethicsConsent ? 5 : 0) + (!cfg.ethicsAnonymity ? 6 : 0);
+    const estimatedDropoutPct = Math.min(
+      40,
+      Math.max(8, Math.round(6 + totalItems * 0.45 - (cfg.pilotReview ? 3 : 0) + ethicsPenalty * 0.5)),
+    );
     const minRequiredN =
       cfg.quanDesign === "pls-mediation" ? 155 : cfg.quanDesign === "moderation" ? 120 : 128;
     const rawNeededN = Math.ceil(cfg.quanSampleN / (1 - estimatedDropoutPct / 100));
 
-    // Measurement quality responds to cleaningRigor, pilotReview, screeningCount, and itemsPerConstruct
     const cleanPenalty = cfg.cleaningRigor === "none" ? 1 : cfg.cleaningRigor === "moderate" ? 0.35 : 0;
     const pilotBonus = cfg.pilotReview ? 0.04 : -0.05;
     const mixedBonus = cfg.track === "mixed" && cfg.mixedDesign === "exploratory-seq" ? 0.03 : 0;
@@ -662,15 +898,19 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
       Math.min(0.96, Math.max(0.48, 0.59 + cleanPenalty * 0.31 - (cfg.pilotReview ? 0.04 : -0.05))).toFixed(3),
     );
     const harmanCmbPct = Number(
-      Math.min(68, Math.max(24, 34.1 + cleanPenalty * 23.5 - cfg.screeningCount * 1.1)).toFixed(1),
+      Math.min(72, Math.max(24, 34.1 + cleanPenalty * 23.5 + ethicsPenalty * 0.8 - cfg.screeningCount * 1.1)).toFixed(1),
     );
     const maxVif = Number(Math.min(4.8, Math.max(1.15, 1.41 + cleanPenalty * 1.9)).toFixed(2));
-    const srmr = Number(Math.min(0.115, Math.max(0.048, 0.064 + cleanPenalty * 0.032 + (cfg.quanSampleN < 100 ? 0.014 : 0))).toFixed(3));
+    const srmr = Number(
+      Math.min(0.115, Math.max(0.048, 0.064 + cleanPenalty * 0.032 + (cfg.quanSampleN < 100 ? 0.014 : 0))).toFixed(3),
+    );
+    const meanScore = Number((2.65 + (cfg.likertPoints === 7 ? 1.1 : 0) + jitter * 2).toFixed(2));
+    const skewnessRange = cfg.cleaningRigor === "none" ? "-2.45 to +2.81" : "-0.85 to +0.57";
+    const missingPct = cfg.cleaningRigor === "strict" ? 0.0 : cfg.cleaningRigor === "moderate" ? 1.8 : 7.4;
 
     const measurementPassed =
       cronbachAlpha >= 0.7 && ave >= 0.5 && maxHtmt < 0.85 && harmanCmbPct < 50 && maxVif < 3.0 && srmr < 0.08;
 
-    // Structural Paths: SE scales inversely with sqrt(N) -> small N causes real Type II errors!
     const seScale = Math.sqrt(318 / Math.max(35, cfg.quanSampleN)) * (1 + cleanPenalty * 0.42);
     const [m1, m2, m3] = cfg.problem.suggestedMediators;
     const X = cfg.problem.factorX;
@@ -697,7 +937,7 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
         makePath("H2", `${X} → ${m2}`, 0.338, 0.049),
         makePath("H3", `${X} → ${m3}`, 0.49, 0.045),
         makePath("H4", `${m1} → ${Y}`, 0.298, 0.065),
-        makePath("H5", `${m2} → ${Y}`, -0.017, 0.056), // Authentic null path!
+        makePath("H5", `${m2} → ${Y}`, -0.017, 0.056),
         makePath("H6", `${m3} → ${Y}`, 0.248, 0.065),
       ];
     } else if (cfg.quanDesign === "moderation") {
@@ -718,24 +958,24 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
     const quanWarnings: TriText[] = [];
     if (cfg.quanSampleN < minRequiredN) {
       quanWarnings.push({
-        vi: `Cỡ mẫu N = ${cfg.quanSampleN} thấp hơn ngưỡng tối thiểu (${minRequiredN}). Sai số chuẩn SE bị phình to, dễ gây Lỗi loại II (bác bỏ oan giả thuyết đúng)!`,
-        en: `Sample size N = ${cfg.quanSampleN} is below minimum (${minRequiredN}). Inflated SE increases Type II error risk (missing real effects)!`,
-        zh: `样本量 N = ${cfg.quanSampleN} 低于最低要求（${minRequiredN}）。标准误 SE 扩大，易引发第 II 类错误（漏检真实效应）！`,
+        vi: `Cỡ mẫu N = ${cfg.quanSampleN} thấp hơn ngưỡng tối thiểu (${minRequiredN}). Sai số chuẩn SE tăng mạnh, gây Lỗi loại II (bác bỏ oan giả thuyết đúng)!`,
+        en: `Sample size N = ${cfg.quanSampleN} is below minimum (${minRequiredN}). Inflated SE causes Type II errors!`,
+        zh: `样本量 N = ${cfg.quanSampleN} 低于最低要求（${minRequiredN}），标准误扩大易导致第 II 类错误！`,
       });
       reviewerNotes.push({
         type: "critical",
         text: {
-          vi: `Phản biện Định lượng: Cỡ mẫu N = ${cfg.quanSampleN} thiếu lực thống kê (yêu cầu ≥ ${minRequiredN}). Hãy quay lại Bước 4 tăng N để xem p-value phục hồi!`,
-          en: `Quantitative Critique: Sample N = ${cfg.quanSampleN} is underpowered (need ≥ ${minRequiredN}). Return to Step 4 to raise N and watch p-values recover!`,
-          zh: `定量审稿意见：样本量 N = ${cfg.quanSampleN} 检验力不足（需 ≥ ${minRequiredN}）。返回第 4 步提高 N 可观察显著性恢复！`,
+          vi: `Phản biện Cỡ mẫu (Bước 5): N = ${cfg.quanSampleN} thiếu lực thống kê (yêu cầu ≥ ${minRequiredN}).`,
+          en: `Power Critique (Step 5): N = ${cfg.quanSampleN} is underpowered (requires ≥ ${minRequiredN}).`,
+          zh: `样本量审稿意见（第 5 步）：N = ${cfg.quanSampleN} 统计检验力不足（需 ≥ ${minRequiredN}）。`,
         },
       });
     } else {
       reviewerNotes.push({
         type: "strength",
         text: {
-          vi: `Cỡ mẫu N = ${cfg.quanSampleN} đáp ứng tốt yêu cầu lực thống kê (≥ ${minRequiredN}).`,
-          en: `Sample size N = ${cfg.quanSampleN} comfortably meets statistical power requirements (≥ ${minRequiredN}).`,
+          vi: `Cỡ mẫu N = ${cfg.quanSampleN} đáp ứng tốt lực thống kê (≥ ${minRequiredN}) và kiểm tra giả định sạch.`,
+          en: `Sample size N = ${cfg.quanSampleN} comfortably meets power (≥ ${minRequiredN}).`,
           zh: `样本量 N = ${cfg.quanSampleN} 充分满足统计检验力要求（≥ ${minRequiredN}）。`,
         },
       });
@@ -743,25 +983,17 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
 
     if (cfg.cleaningRigor === "none") {
       quanWarnings.push({
-        vi: `Bạn đã BỎ QUA bước làm sạch dữ liệu! Hậu quả: Harman CMB tăng vọt lên ${harmanCmbPct}% (> 50%) và HTMT = ${maxHtmt} (> 0,85) — mô hình đo lường KHÔNG ĐẠT chuẩn.`,
-        en: `You skipped data cleaning! Consequence: Harman CMB surged to ${harmanCmbPct}% (> 50%) and HTMT hit ${maxHtmt} (> 0.85) — measurement model FAILED.`,
-        zh: `您跳过了数据清洗！后果：Harman 单因子检验飙升至 ${harmanCmbPct}%（> 50%）且 HTMT = ${maxHtmt}（> 0.85），测量模型未通过。`,
+        vi: `Bỏ qua làm sạch dữ liệu khiến Harman CMB = ${harmanCmbPct}% (> 50%), HTMT = ${maxHtmt} (> 0,85) và Skewness vượt ±2!`,
+        en: `Skipping cleaning drove Harman CMB to ${harmanCmbPct}% (> 50%), HTMT to ${maxHtmt} (> 0.85), and Skewness beyond ±2!`,
+        zh: `跳过清洗导致 Harman CMB 达 ${harmanCmbPct}%（> 50%），HTMT 达 ${maxHtmt}（> 0.85）且偏度超出 ±2！`,
       });
       reviewerNotes.push({
         type: "critical",
         text: {
-          vi: "Phản biện Dữ liệu: Không loại phiếu straight-lining & speeder gây sai lệch phương pháp chung (CMB > 50%).",
-          en: "Data Audit Critique: Keeping straight-liners & speeders triggered severe Common Method Bias (CMB > 50%).",
-          zh: "数据审计意见：未剔除直线作答与过快作答问卷，导致严重的共同方法偏差（CMB > 50%）。",
+          vi: "Phản biện Dữ liệu (Bước 5): Không lọc phiếu straight-lining & outliers làm hỏng mô hình đo lường.",
+          en: "Data Quality Blocker (Step 5): Keeping straight-liners & outliers invalidated the measurement model.",
+          zh: "数据质量拦截项（第 5 步）：未剔除直线作答与异常值导致测量模型失效。",
         },
-      });
-    }
-
-    if (!cfg.pilotReview) {
-      quanWarnings.push({
-        vi: "Chưa thực hiện phỏng vấn thử / tham vấn chuyên gia trước khi phát phiếu khiến AVE giảm và tăng rủi ro câu hỏi mơ hồ.",
-        en: "Skipping pilot/expert review lowered AVE and increased item ambiguity.",
-        zh: "跳过预调研/专家评审导致 AVE 下降并增加题项歧义风险。",
       });
     }
 
@@ -770,6 +1002,9 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
       estimatedDropoutPct,
       rawNeededN,
       totalItems,
+      meanScore,
+      skewnessRange,
+      missingPct,
       cronbachAlpha,
       ave,
       maxHtmt,
@@ -783,41 +1018,58 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
     };
   }
 
-  /* -------------------- OVERALL RIGOR SCORE -------------------- */
+  /* -------------------- OVERALL 8-STEP RIGOR SCORE -------------------- */
   let score = 100;
+  if (cfg.selectedTheories.length === 0) score -= 15;
+  if (cfg.litStrategy === "adhoc") score -= 8;
+  if (!cfg.preRegistered) score -= 4;
+  if (!cfg.ethicsConsent) score -= 8;
+  if (!cfg.ethicsAnonymity) score -= 7;
+  if (cfg.acknowledgedLimitations.length < 2) score -= 5;
+
   if (qualOut) {
-    if (cfg.qualSampleN < 10 && !qualOut.saturationReachedAt) score -= 22;
-    if (!cfg.qualTriangulation) score -= 12;
-    if (!cfg.qualMemberCheck) score -= 10;
-    if (cfg.qualProbes < 6) score -= 8;
+    if (cfg.qualSampleN < 10 && !qualOut.saturationReachedAt) score -= 18;
+    if (!cfg.qualTriangulation) score -= 8;
+    if (!cfg.qualMemberCheck) score -= 7;
+    if (!cfg.verbatimTranscription) score -= 6;
   }
   if (quanOut) {
-    if (cfg.quanSampleN < quanOut.minRequiredN) score -= 22;
-    if (cfg.cleaningRigor === "none") score -= 25;
-    else if (cfg.cleaningRigor === "moderate") score -= 8;
-    if (!cfg.pilotReview) score -= 10;
-    if (cfg.screeningCount === 0) score -= 8;
-  }
-  if (cfg.track === "mixed" && qualOut && quanOut && score >= 85) {
-    reviewerNotes.push({
-      type: "strength",
-      text: {
-        vi: "Thiết kế Mixed Methods tích hợp tốt 2 giai đoạn — vừa có bằng chứng thống kê vừa giải thích được bối cảnh sâu.",
-        en: "Well-integrated Mixed Methods design combining statistical validity with rich contextual explanation.",
-        zh: "混合方法设计有机整合了两阶段证据，兼顾统计效度与深层情境解释力。",
-      },
-    });
+    if (cfg.quanSampleN < quanOut.minRequiredN) score -= 18;
+    if (cfg.cleaningRigor === "none") score -= 20;
+    else if (cfg.cleaningRigor === "moderate") score -= 6;
+    if (!cfg.pilotReview) score -= 7;
+    if (cfg.screeningCount === 0) score -= 5;
   }
 
-  const rigorScore = Math.max(25, Math.min(100, score));
+  const rigorScore = Math.max(20, Math.min(100, score));
   const grade: "A" | "B" | "C" | "D" =
     rigorScore >= 85 ? "A" : rigorScore >= 70 ? "B" : rigorScore >= 55 ? "C" : "D";
+
+  const publicationTier: TriText =
+    rigorScore >= 85
+      ? {
+          vi: "Đủ chuẩn hướng tới Tạp chí Quốc tế (Scopus Q1–Q2 / WoS) hoặc Khóa luận Xuất sắc",
+          en: "Ready for International Peer-Reviewed Journals (Scopus Q1–Q2 / WoS) or Honors Thesis",
+          zh: "达到国际核心期刊（Scopus Q1–Q2 / WoS）或优秀学位论文标准",
+        }
+      : rigorScore >= 70
+        ? {
+            vi: "Phù hợp Tạp chí chuyên ngành trong nước (HĐGSNN) / Hội thảo Quốc tế — nên tối ưu thêm các cảnh báo vàng",
+            en: "Suitable for Regional Journals or Conferences — refine highlighted warnings to target Q1/Q2",
+            zh: "适合国内核心期刊或国际会议——优化黄色预警项后可冲击 Q1/Q2",
+          }
+        : {
+            vi: "Cần sửa lại Thiết kế / Cỡ mẫu / Đạo đức trước khi thu thập dữ liệu thực tế (Rủi ro bị đánh trượt cao)",
+            en: "Revise Design, Sample Size, or Ethics Before Data Collection (High Desk-Reject Risk)",
+            zh: "存在较高拒稿风险——建议在正式收集数据前先修正设计、样本量或伦理项",
+          };
 
   return {
     qual: qualOut,
     quan: quanOut,
     rigorScore,
     grade,
+    publicationTier,
     reviewerNotes,
   };
 }
