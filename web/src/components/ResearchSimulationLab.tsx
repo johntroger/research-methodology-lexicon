@@ -29,6 +29,7 @@ import {
 import SiteHeader from "@/components/SiteHeader";
 import SimulationBankView from "@/components/SimulationBankView";
 import InteractiveModelAssembler from "@/components/InteractiveModelAssembler";
+import GlossaryLink from "@/components/GlossaryLink";
 import { useLanguage } from "@/lib/i18n";
 import { pickTri } from "@/lib/research-simulation-data";
 import {
@@ -652,8 +653,9 @@ export default function ResearchSimulationLab() {
                         {/* 1. Independent Variable (X) */}
                         <div className="p-3 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
                           <div className="flex items-center justify-between gap-1 mb-1">
-                            <span className="text-[10px] font-mono uppercase text-indigo-700 dark:text-indigo-300 font-bold">
+                            <span className="text-[10px] font-mono uppercase text-indigo-700 dark:text-indigo-300 font-bold inline-flex items-center gap-1">
                               {tx({ vi: "1. Biến Độc lập (X / IV)", en: "1. Independent Var (X / IV)", zh: "1. 自变量 (X / IV)" })}
+                              <GlossaryLink termKey="independent-var" compact />
                             </span>
                             <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold">ACTIVE</span>
                           </div>
@@ -671,8 +673,9 @@ export default function ResearchSimulationLab() {
                         {/* 2. Dependent Variable (Y) */}
                         <div className="p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
                           <div className="flex items-center justify-between gap-1 mb-1">
-                            <span className="text-[10px] font-mono uppercase text-emerald-700 dark:text-emerald-300 font-bold">
+                            <span className="text-[10px] font-mono uppercase text-emerald-700 dark:text-emerald-300 font-bold inline-flex items-center gap-1">
                               {tx({ vi: "2. Biến Phụ thuộc (Y / DV)", en: "2. Dependent Var (Y / DV)", zh: "2. 因变量 (Y / DV)" })}
+                              <GlossaryLink termKey="dependent-var" compact />
                             </span>
                             <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold">ACTIVE</span>
                           </div>
@@ -696,8 +699,9 @@ export default function ResearchSimulationLab() {
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1 mb-1">
-                            <span className="text-[10px] font-mono uppercase text-purple-700 dark:text-purple-300 font-bold">
+                            <span className="text-[10px] font-mono uppercase text-purple-700 dark:text-purple-300 font-bold inline-flex items-center gap-1">
                               {tx({ vi: "3. Biến Trung gian (M)", en: "3. Mediator (M / MV)", zh: "3. 中介变量 (M)" })}
+                              <GlossaryLink termKey="mediating-var" compact />
                             </span>
                             <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold ${hasMediators ? "bg-purple-600 text-white" : "bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`}>
                               {hasMediators ? "ACTIVE" : "N/A"}
@@ -720,8 +724,9 @@ export default function ResearchSimulationLab() {
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1 mb-1">
-                            <span className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-300 font-bold">
+                            <span className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-300 font-bold inline-flex items-center gap-1">
                               {tx({ vi: "4. Biến Điều tiết (W)", en: "4. Moderator (W / MoV)", zh: "4. 调节变量 (W)" })}
+                              <GlossaryLink termKey="moderating-var" compact />
                             </span>
                             <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold ${hasModerator ? "bg-amber-600 text-white" : "bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`}>
                               {hasModerator ? "ACTIVE" : "N/A"}
@@ -744,8 +749,9 @@ export default function ResearchSimulationLab() {
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1 mb-1">
-                            <span className="text-[10px] font-mono uppercase text-sky-700 dark:text-sky-300 font-bold">
+                            <span className="text-[10px] font-mono uppercase text-sky-700 dark:text-sky-300 font-bold inline-flex items-center gap-1">
                               {tx({ vi: "5. Biến Kiểm soát (CV)", en: "5. Control Var (CV)", zh: "5. 控制变量 (CV)" })}
+                              <GlossaryLink termKey="control-var" compact />
                             </span>
                             <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold ${hasControls ? "bg-sky-600 text-white" : "bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`}>
                               {hasControls ? "ACTIVE" : "N/A"}
@@ -770,8 +776,9 @@ export default function ResearchSimulationLab() {
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1 mb-1">
-                            <span className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-300 font-bold">
+                            <span className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-300 font-bold inline-flex items-center gap-1">
                               {tx({ vi: "6. Biến Nhiễu (Confounder)", en: "6. Confounder", zh: "6. 混杂变量" })}
+                              <GlossaryLink termKey="confounding-var" compact />
                             </span>
                             <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold ${hasConfounder ? "bg-rose-600 text-white" : "bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`}>
                               {hasConfounder ? "CONTROLLED" : "N/A"}
@@ -790,8 +797,9 @@ export default function ResearchSimulationLab() {
                         {/* 7. Higher-Order / Instrumental Variable (HOC / IV-2SLS) */}
                         <div className="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-950/30 opacity-50">
                           <div className="flex items-center justify-between gap-1 mb-1">
-                            <span className="text-[10px] font-mono uppercase text-slate-600 dark:text-slate-400 font-bold">
+                            <span className="text-[10px] font-mono uppercase text-slate-600 dark:text-slate-400 font-bold inline-flex items-center gap-1">
                               {tx({ vi: "7. Biến Bậc hai / Công cụ", en: "7. Higher-Order / IV-2SLS", zh: "7. 高阶构念 / 工具变量" })}
+                              <GlossaryLink termKey="instrumental-var" compact />
                             </span>
                             <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold">
                               N/A
@@ -856,7 +864,10 @@ export default function ResearchSimulationLab() {
                             <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
                               {pickTri(lang, opt.badge)}
                             </span>
-                            <span className="text-[11px] font-mono text-slate-400">{pickTri(lang, opt.duration)}</span>
+                            <div className="flex items-center gap-1.5">
+                              <GlossaryLink termKey={opt.id} compact />
+                              <span className="text-[11px] font-mono text-slate-400">{pickTri(lang, opt.duration)}</span>
+                            </div>
                           </div>
                           <div className="font-bold text-sm mt-2">{pickTri(lang, opt.title)}</div>
                           <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
@@ -1065,7 +1076,10 @@ export default function ResearchSimulationLab() {
                             : "bg-slate-50/50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:border-blue-300"
                         }`}
                       >
-                        <div className="text-xs font-bold">{pickTri(lang, st.title)}</div>
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-xs font-bold">{pickTri(lang, st.title)}</span>
+                          <GlossaryLink termKey={st.id} compact />
+                        </div>
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">{pickTri(lang, st.desc)}</div>
                       </button>
                     ))}
@@ -1263,8 +1277,15 @@ export default function ResearchSimulationLab() {
                                     : "bg-white/60 dark:bg-slate-900/40 border-slate-200/70 dark:border-slate-800/70 hover:border-slate-400"
                               }`}
                             >
-                              <div className={`text-[10px] font-mono font-bold ${isSel ? "text-indigo-200" : "text-indigo-600 dark:text-indigo-400"}`}>
-                                {d.methodTag}
+                              <div className="flex items-center justify-between gap-1">
+                                <span className={`text-[10px] font-mono font-bold ${isSel ? "text-indigo-200" : "text-indigo-600 dark:text-indigo-400"}`}>
+                                  {d.methodTag}
+                                </span>
+                                <GlossaryLink
+                                  termKey={d.id === "narrative" ? "narrative-design" : d.id}
+                                  compact
+                                  className={isSel ? "!text-white hover:!bg-white/20" : ""}
+                                />
                               </div>
                               <div className="font-bold text-xs mt-1 leading-snug">{pickTri(lang, d.title)}</div>
                               <p className={`text-[11px] mt-1 leading-snug ${isSel ? "text-indigo-100" : "text-slate-500 dark:text-slate-400"}`}>
@@ -1332,6 +1353,8 @@ export default function ResearchSimulationLab() {
                       className="accent-indigo-600"
                     />
                     {tx({ vi: "Khóa giả thuyết trước khi chạy số (Pre-register)", en: "Lock Hypotheses Before Analysis", zh: "分析前锁定假设（预注册）" })}
+                    <GlossaryLink termKey="preregistration" compact />
+                    <GlossaryLink termKey="harking" label="HARKing ↗" compact />
                   </label>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1380,11 +1403,11 @@ export default function ResearchSimulationLab() {
                     </div>
                     <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer text-xs">
                       <input type="checkbox" checked={qualTriangulation} onChange={(e) => setQualTriangulation(e.target.checked)} className="mt-0.5 accent-purple-600" />
-                      <span><strong>{tx({ vi: "Kiểm chứng chéo (Triangulation)", en: "Source Triangulation", zh: "资料三角验证" })}</strong></span>
+                      <span className="inline-flex items-center gap-1.5 flex-wrap"><strong>{tx({ vi: "Kiểm chứng chéo (Triangulation)", en: "Source Triangulation", zh: "资料三角验证" })}</strong><GlossaryLink termKey="triangulation" compact /></span>
                     </label>
                     <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer text-xs">
                       <input type="checkbox" checked={qualMemberCheck} onChange={(e) => setQualMemberCheck(e.target.checked)} className="mt-0.5 accent-purple-600" />
-                      <span><strong>{tx({ vi: "Xác nhận người tham gia (Member Checking)", en: "Member Checking", zh: "受访者回访核查" })}</strong></span>
+                      <span className="inline-flex items-center gap-1.5 flex-wrap"><strong>{tx({ vi: "Xác nhận người tham gia (Member Checking)", en: "Member Checking", zh: "受访者回访核查" })}</strong><GlossaryLink termKey="member-checking" compact /></span>
                     </label>
                   </div>
                 )}
@@ -1402,7 +1425,7 @@ export default function ResearchSimulationLab() {
                       <input type="range" min={3} max={6} value={itemsPerConstruct} onChange={(e) => setItemsPerConstruct(Number(e.target.value))} className="w-full accent-indigo-600 cursor-pointer" />
                     </div>
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold">Likert Scale:</span>
+                      <span className="font-semibold inline-flex items-center gap-1">Likert Scale:<GlossaryLink termKey="likert" compact /></span>
                       <div className="flex gap-2">
                         {([5, 7] as const).map((pt) => (
                           <button key={pt} type="button" onClick={() => setLikertPoints(pt)} className={`px-3 py-1 rounded-lg font-mono font-bold border cursor-pointer ${likertPoints === pt ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700"}`}>
@@ -1420,7 +1443,7 @@ export default function ResearchSimulationLab() {
                     </div>
                     <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer text-xs">
                       <input type="checkbox" checked={pilotReview} onChange={(e) => setPilotReview(e.target.checked)} className="mt-0.5 accent-indigo-600" />
-                      <span><strong>{tx({ vi: "Khảo sát thử & Tham vấn chuyên gia (Pilot Test)", en: "Expert Review & Pilot Test", zh: "专家评审与预调研" })}</strong></span>
+                      <span className="inline-flex items-center gap-1.5 flex-wrap"><strong>{tx({ vi: "Khảo sát thử & Tham vấn chuyên gia (Pilot Test)", en: "Expert Review & Pilot Test", zh: "专家评审与预调研" })}</strong><GlossaryLink termKey="pilot-test" compact /></span>
                     </label>
                   </div>
                 )}
@@ -1440,7 +1463,7 @@ export default function ResearchSimulationLab() {
                   <label className="flex items-start gap-2.5 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
                     <input type="checkbox" checked={ethicsConsent} onChange={(e) => setEthicsConsent(e.target.checked)} className="mt-0.5 accent-emerald-600" />
                     <span>
-                      <strong>{tx({ vi: "Đồng thuận tham gia (Informed Consent)", en: "Informed Consent & Withdraw Right", zh: "知情同意与随时退出权" })}</strong>
+                      <strong className="inline-flex items-center gap-1">{tx({ vi: "Đồng thuận tham gia (Informed Consent)", en: "Informed Consent & Withdraw Right", zh: "知情同意与随时退出权" })}<GlossaryLink termKey="informed-consent" compact /></strong>
                       <span className="block text-slate-500 mt-0.5">{tx({ vi: "Nêu rõ mục đích, không có câu đúng/sai, quyền dừng bất cứ lúc nào.", en: "State purpose, no right/wrong answers, right to stop anytime.", zh: "说明研究目的、无对错之分且可随时退出。" })}</span>
                     </span>
                   </label>
@@ -1498,7 +1521,7 @@ export default function ResearchSimulationLab() {
                     </div>
                     <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer text-xs">
                       <input type="checkbox" checked={qualSaturationRule} onChange={(e) => setQualSaturationRule(e.target.checked)} className="mt-0.5 accent-purple-600" />
-                      <span><strong>{tx({ vi: "Quy tắc dừng tại điểm Bão hòa (Data Saturation)", en: "Data Saturation Stopping Rule", zh: "理论饱和度停止准则" })}</strong></span>
+                      <span className="inline-flex items-center gap-1.5 flex-wrap"><strong>{tx({ vi: "Quy tắc dừng tại điểm Bão hòa (Data Saturation)", en: "Data Saturation Stopping Rule", zh: "理论饱和度停止准则" })}</strong><GlossaryLink termKey="saturation" compact /></span>
                     </label>
                     <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer text-xs">
                       <input type="checkbox" checked={verbatimTranscription} onChange={(e) => setVerbatimTranscription(e.target.checked)} className="mt-0.5 accent-purple-600" />
@@ -1583,8 +1606,9 @@ export default function ResearchSimulationLab() {
                     <BarChart3 size={18} />
                     {tx({ vi: "Kết quả Định tính: Đường cong Bão hòa & Độ tin cậy", en: "Qualitative Output: Saturation Curve & Trustworthiness", zh: "定性模拟结果：理论饱和度曲线与可信度" })}
                   </h3>
-                  <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold">
+                  <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold inline-flex items-center gap-1">
                     Cohen&apos;s κ = {simResult.qual.cohenKappa}
+                    <GlossaryLink termKey="kappa" compact />
                   </span>
                 </div>
 
@@ -1616,14 +1640,14 @@ export default function ResearchSimulationLab() {
                   </div>
                   <div className="xl:col-span-5 space-y-2.5">
                     {[
-                      { label: "Credibility", score: simResult.qual.credibilityScore },
-                      { label: "Transferability", score: simResult.qual.transferabilityScore },
-                      { label: "Dependability", score: simResult.qual.dependabilityScore },
-                      { label: "Confirmability", score: simResult.qual.confirmabilityScore },
+                      { label: "Credibility", key: "credibility", score: simResult.qual.credibilityScore },
+                      { label: "Transferability", key: "transferability", score: simResult.qual.transferabilityScore },
+                      { label: "Dependability", key: "dependability", score: simResult.qual.dependabilityScore },
+                      { label: "Confirmability", key: "confirmability", score: simResult.qual.confirmabilityScore },
                     ].map((c) => (
                       <div key={c.label}>
                         <div className="flex justify-between text-xs font-semibold mb-1">
-                          <span>{c.label}</span>
+                          <span className="inline-flex items-center gap-1">{c.label}<GlossaryLink termKey={c.key} compact /></span>
                           <span className="font-mono">{c.score}/100</span>
                         </div>
                         <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
@@ -1654,15 +1678,18 @@ export default function ResearchSimulationLab() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono text-xs">
                   {[
-                    { name: "Alpha (≥0.70)", val: simResult.quan.cronbachAlpha.toFixed(3), ok: simResult.quan.cronbachAlpha >= 0.7 },
-                    { name: "AVE (≥0.50)", val: simResult.quan.ave.toFixed(3), ok: simResult.quan.ave >= 0.5 },
-                    { name: "HTMT (<0.85)", val: simResult.quan.maxHtmt.toFixed(3), ok: simResult.quan.maxHtmt < 0.85 },
-                    { name: "CMB (<50%)", val: `${simResult.quan.harmanCmbPct}%`, ok: simResult.quan.harmanCmbPct < 50 },
-                    { name: "VIF (<3.0)", val: simResult.quan.maxVif.toFixed(2), ok: simResult.quan.maxVif < 3.0 },
-                    { name: "SRMR (<0.08)", val: simResult.quan.srmr.toFixed(3), ok: simResult.quan.srmr < 0.08 },
+                    { name: "Alpha (≥0.70)", key: "alpha", val: simResult.quan.cronbachAlpha.toFixed(3), ok: simResult.quan.cronbachAlpha >= 0.7 },
+                    { name: "AVE (≥0.50)", key: "ave", val: simResult.quan.ave.toFixed(3), ok: simResult.quan.ave >= 0.5 },
+                    { name: "HTMT (<0.85)", key: "htmt", val: simResult.quan.maxHtmt.toFixed(3), ok: simResult.quan.maxHtmt < 0.85 },
+                    { name: "CMB (<50%)", key: "cmb", val: `${simResult.quan.harmanCmbPct}%`, ok: simResult.quan.harmanCmbPct < 50 },
+                    { name: "VIF (<3.0)", key: "vif", val: simResult.quan.maxVif.toFixed(2), ok: simResult.quan.maxVif < 3.0 },
+                    { name: "SRMR (<0.08)", key: "srmr", val: simResult.quan.srmr.toFixed(3), ok: simResult.quan.srmr < 0.08 },
                   ].map((m) => (
                     <div key={m.name} className={`p-3 rounded-xl border ${m.ok ? "bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800" : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800"}`}>
-                      <div className="text-[10px] text-slate-500">{m.name}</div>
+                      <div className="text-[10px] text-slate-500 flex items-center justify-between gap-1">
+                        <span>{m.name}</span>
+                        <GlossaryLink termKey={m.key} compact />
+                      </div>
                       <div className={`text-base font-bold mt-0.5 ${m.ok ? "text-emerald-600" : "text-rose-600"}`}>{m.val}</div>
                     </div>
                   ))}
@@ -1693,8 +1720,9 @@ export default function ResearchSimulationLab() {
                               </span>
                             )}
                             {p.isType2Warning && (
-                              <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-mono">
+                              <span className="ml-2 inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-mono">
                                 Type II Error (N too small!)
+                                <GlossaryLink termKey="type-ii" compact />
                               </span>
                             )}
                           </td>
