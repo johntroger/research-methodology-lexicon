@@ -292,9 +292,9 @@ const NAV_ITEMS = [
   {
     id: "dictionary",
     href: "/tra-cuu-tu-dien",
-    labelVi: "Tra cứu Từ điển",
-    labelEn: "Dictionary",
-    labelZh: "词典检索",
+    labelVi: "Từ điển",
+    labelEn: "Lexicon",
+    labelZh: "词典",
     icon: BookMarked,
     match: (p: string) => p.startsWith("/tra-cuu-tu-dien"),
     activeColor:
@@ -306,7 +306,7 @@ const NAV_ITEMS = [
     href: "/tap-chi",
     labelVi: "Tạp chí",
     labelEn: "Journals",
-    labelZh: "期刊核验",
+    labelZh: "期刊",
     icon: BookOpen,
     match: (p: string) =>
       p.startsWith("/tap-chi") ||
@@ -319,9 +319,9 @@ const NAV_ITEMS = [
   {
     id: "data",
     href: "/data",
-    labelVi: "Dữ liệu mở",
-    labelEn: "Open Data",
-    labelZh: "开放数据",
+    labelVi: "Dữ liệu",
+    labelEn: "Datasets",
+    labelZh: "数据",
     icon: Database,
     match: (p: string) => p.startsWith("/data"),
     activeColor:
@@ -331,9 +331,9 @@ const NAV_ITEMS = [
   {
     id: "marketing-lab",
     href: "/marketing-lab",
-    labelVi: "Thực hành Marketing",
+    labelVi: "Marketing Lab",
     labelEn: "Marketing Lab",
-    labelZh: "营销实验室",
+    labelZh: "营销实验",
     icon: FlaskConical,
     match: (p: string) =>
       p.startsWith("/marketing-lab") || p.startsWith("/database-lab"),
@@ -357,7 +357,7 @@ const NAV_ITEMS = [
   {
     id: "research-methods",
     href: "/phuong-phap-nghien-cuu",
-    labelVi: "Phương pháp NC",
+    labelVi: "Phương pháp",
     labelEn: "Methods",
     labelZh: "研究方法",
     icon: Compass,
@@ -434,7 +434,7 @@ export default function SiteNavTabs({
     <nav
       ref={navRef}
       aria-label={pickLabel(activeLang, "Điều hướng chính", "Primary navigation", "主导航")}
-      className={`hidden lg:flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shrink-0 ${className}`}
+      className={`hidden xl:flex items-center gap-0.5 p-1 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shrink-0 ${className}`}
     >
       {NAV_ITEMS.map((item) => {
         const Icon = item.icon;
@@ -569,7 +569,8 @@ export default function SiteNavTabs({
             key={item.id}
             href={hrefFor(item.href)}
             aria-current={isActive ? "page" : undefined}
-            className={`px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap ${
+            title={pickLabel(activeLang, item.labelVi, item.labelEn, item.labelZh)}
+            className={`px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap ${
               isActive
                 ? item.activeColor
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60"
@@ -583,7 +584,9 @@ export default function SiteNavTabs({
                   : "text-slate-400 dark:text-slate-500"
               }`}
             />
-            <span>{pickLabel(activeLang, item.labelVi, item.labelEn, item.labelZh)}</span>
+            <span className={item.id === "home" ? "hidden 2xl:inline" : ""}>
+              {pickLabel(activeLang, item.labelVi, item.labelEn, item.labelZh)}
+            </span>
           </Link>
         );
       })}
@@ -611,7 +614,7 @@ export function MobileSiteNavBar({
   const activeMobileCfg = mobileMenu ? DROPDOWN_CONFIGS[mobileMenu] : null;
 
   return (
-    <div className="no-print lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070B14]/95 backdrop-blur">
+    <div className="no-print xl:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070B14]/95 backdrop-blur">
       <nav
         aria-label={pickLabel(activeLang, "Điều hướng di động", "Mobile navigation", "移动端导航")}
         className="px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto"

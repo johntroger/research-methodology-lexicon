@@ -41,18 +41,18 @@ export default function SiteHeader({
 
   return (
     <>
-      <header className="no-print sticky top-0 z-50 h-16 border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-[#070B14]/95 backdrop-blur-md px-4 sm:px-6 xl:px-10 flex items-center justify-between gap-3">
+      <header className="no-print sticky top-0 z-50 h-15 border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-[#070B14]/95 backdrop-blur-md px-3 sm:px-5 xl:px-6 flex items-center justify-between gap-2 xl:gap-3">
         {/* Brand Logo & Unified Title */}
         <Link
           href={ctx.localizePath("/")}
-          className="flex items-center gap-2.5 group shrink-0"
+          className="flex items-center gap-2 group shrink-0"
           title={tBrand(
             "Trang chủ Hệ sinh thái Phương pháp Nghiên cứu",
             "Research Methodology Ecosystem Home",
             "科学研究方法生态系统首页",
           )}
         >
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 group-hover:border-blue-400 transition">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-xs overflow-hidden p-0.5 shrink-0 group-hover:border-blue-400 transition">
             <img
               src="/images/logo.png"
               alt={tBrand(
@@ -67,8 +67,12 @@ export default function SiteHeader({
             <span className="text-[10px] font-mono tracking-widest text-blue-600 dark:text-blue-400 block leading-none mb-0.5 font-semibold">
               VNEconomics
             </span>
-            <span className="font-serif font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight block leading-tight">
-              Research Methodology Ecosystem
+            <span className="font-serif font-bold text-xs sm:text-sm text-slate-900 dark:text-white tracking-tight block leading-tight">
+              {tBrand(
+                "Phương pháp Nghiên cứu",
+                "Research Ecosystem",
+                "科研方法生态",
+              )}
             </span>
           </div>
         </Link>
@@ -77,11 +81,11 @@ export default function SiteHeader({
         <SiteNavTabs languageMode={activeLang} />
 
         {/* Right Controls: AI Key, Language, Coffee, Theme */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={aiConfig.openSettings}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition cursor-pointer shadow-2xs shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-[11px] font-bold transition cursor-pointer shadow-2xs shrink-0 ${
               aiConfig.isByokReady
                 ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50"
                 : aiConfig.config.mode === "byok"
@@ -99,7 +103,7 @@ export default function SiteHeader({
             ) : (
               <Cpu size={13} />
             )}
-            <span className="hidden xl:inline whitespace-nowrap">
+            <span className="hidden 2xl:inline whitespace-nowrap">
               {aiConfig.isByokReady
                 ? getProviderDisplayName(aiConfig.config.provider)
                 : aiConfig.config.mode === "byok"
@@ -117,7 +121,7 @@ export default function SiteHeader({
               type="button"
               onClick={() => handleLangChange("vi")}
               aria-pressed={isVi}
-              className={`px-2 py-1 rounded-md transition cursor-pointer ${
+              className={`px-1.5 py-1 rounded-md transition cursor-pointer ${
                 isVi
                   ? "bg-white dark:bg-blue-600 text-blue-700 dark:text-white shadow-xs"
                   : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
@@ -134,7 +138,7 @@ export default function SiteHeader({
               type="button"
               onClick={() => handleLangChange("en")}
               aria-pressed={isEn}
-              className={`px-2 py-1 rounded-md transition cursor-pointer ${
+              className={`px-1.5 py-1 rounded-md transition cursor-pointer ${
                 isEn
                   ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
@@ -147,7 +151,7 @@ export default function SiteHeader({
               type="button"
               onClick={() => handleLangChange("zh")}
               aria-pressed={isZh}
-              className={`px-2 py-1 rounded-md transition cursor-pointer ${
+              className={`px-1.5 py-1 rounded-md transition cursor-pointer ${
                 isZh
                   ? "bg-red-600 text-white shadow-xs"
                   : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
@@ -168,7 +172,7 @@ export default function SiteHeader({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shadow-2xs shrink-0"
+              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shadow-2xs shrink-0"
               title={
                 isDarkMode
                   ? tBrand("Chuyển sang Chế độ Sáng", "Switch to Light Mode", "切换至浅色模式")
