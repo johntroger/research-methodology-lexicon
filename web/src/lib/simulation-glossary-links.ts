@@ -20,19 +20,20 @@ export const SIMULATION_GLOSSARY: Record<string, GlossaryRef> = {
   "dependent-var": { slug: "dependent-variable" },
   "mediating-var": { slug: "mediating-variable" },
   "moderating-var": { slug: "moderating-variable" },
-  "control-var": { searchQuery: "control variable" },
+  "control-var": { slug: "control-variable" },
   "confounding-var": { slug: "confounding-variable" },
   "instrumental-var": { slug: "independent-variable-instrumental-variable" },
 
-  // Step 2A: Literature Review Strategies
+  // Step 2A & 2B: Literature Review Strategies & Research Gap
   systematic: { slug: "preferred-reporting-items-for-systematic-reviews-and-meta-analyses" },
   scoping: { slug: "scoping-review" },
   "meta-analysis": { slug: "fixed-effect-vs-random-effects-meta-analysis" },
   bibliometric: { slug: "bibliometric-analysis" },
-  integrative: { searchQuery: "integrative review" },
-  narrative: { searchQuery: "narrative review" },
-  critical: { searchQuery: "critical review" },
+  integrative: { slug: "integrative-review" },
+  narrative: { slug: "narrative-review" },
+  critical: { slug: "critical-review" },
   adhoc: { slug: "preferred-reporting-items-for-systematic-reviews-and-meta-analyses" },
+  "research-gap": { slug: "research-gap" },
 
   // Step 3: 8 Qualitative Designs
   grounded: { slug: "grounded-theory" },
@@ -61,6 +62,10 @@ export const SIMULATION_GLOSSARY: Record<string, GlossaryRef> = {
   "pilot-test": { slug: "pilot-test" },
   "informed-consent": { slug: "informed-consent" },
   saturation: { slug: "saturation" },
+  "verbatim-transcription": { slug: "verbatim-transcription" },
+  "skewness-kurtosis": { slug: "skewness-and-kurtosis" },
+  "missing-data": { slug: "missing-data" },
+  "joint-display": { slug: "joint-display" },
 
   // Step 6: Qualitative & Quantitative Statistics
   kappa: { slug: "cohens-kappa-coefficient" },

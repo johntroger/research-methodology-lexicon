@@ -1090,6 +1090,7 @@ export default function ResearchSimulationLab() {
                   <h2 className="font-bold text-base flex items-center gap-2">
                     <Sparkles size={18} className="text-amber-500" />
                     {tx({ vi: "2B. Định vị Khoảng trống Nghiên cứu (8 Loại Gap chuẩn Miles)", en: "2B. Research Gap Taxonomy (8 Standard Gap Types)", zh: "2B. 研究空白定位（8 类标准 Gap 体系）" })}
+                    <GlossaryLink termKey="research-gap" compact />
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {GAP_TYPES.map((g) => (
@@ -1526,7 +1527,7 @@ export default function ResearchSimulationLab() {
                     <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer text-xs">
                       <input type="checkbox" checked={verbatimTranscription} onChange={(e) => setVerbatimTranscription(e.target.checked)} className="mt-0.5 accent-purple-600" />
                       <span>
-                        <strong>{tx({ vi: "Gỡ băng nguyên văn & Mã hóa thử (Verbatim + Pilot Coding)", en: "Verbatim Transcription & Pilot Coding", zh: "逐字稿转录与试编码" })}</strong>
+                        <strong className="inline-flex items-center gap-1">{tx({ vi: "Gỡ băng nguyên văn & Mã hóa thử (Verbatim + Pilot Coding)", en: "Verbatim Transcription & Pilot Coding", zh: "逐字稿转录与试编码" })}<GlossaryLink termKey="verbatim-transcription" compact /></strong>
                         <span className="block text-slate-500 mt-0.5">{tx({ vi: "Đảm bảo chuẩn hóa bộ mã (Codebook) trước khi mã hóa toàn bộ.", en: "Calibrates the codebook before full thematic analysis.", zh: "在全面编码前校准编码簿，提升信度。" })}</span>
                       </span>
                     </label>
@@ -1581,11 +1582,17 @@ export default function ResearchSimulationLab() {
                         <div className="font-bold text-slate-800 dark:text-slate-100">{simResult.quan.meanScore}</div>
                       </div>
                       <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                        <div className="text-[9px] text-slate-400">Skewness (±2)</div>
+                        <div className="text-[9px] text-slate-400 flex items-center justify-between gap-1">
+                          <span>Skewness (±2)</span>
+                          <GlossaryLink termKey="skewness-kurtosis" compact />
+                        </div>
                         <div className={`font-bold ${cleaningRigor === "none" ? "text-rose-600" : "text-emerald-600"}`}>{simResult.quan.skewnessRange}</div>
                       </div>
                       <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                        <div className="text-[9px] text-slate-400">Missing Data</div>
+                        <div className="text-[9px] text-slate-400 flex items-center justify-between gap-1">
+                          <span>Missing Data</span>
+                          <GlossaryLink termKey="missing-data" compact />
+                        </div>
                         <div className={`font-bold ${simResult.quan.missingPct > 5 ? "text-rose-600" : "text-emerald-600"}`}>{simResult.quan.missingPct}%</div>
                       </div>
                     </div>
@@ -1771,8 +1778,9 @@ export default function ResearchSimulationLab() {
                 {/* Convergent Joint Display Table */}
                 {track === "mixed" && mixedDesign === "convergent" && simResult.qual && simResult.quan && (
                   <div className="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-800 p-5 overflow-x-auto">
-                    <h4 className="font-bold text-sm text-emerald-700 dark:text-emerald-400 mb-3">
+                    <h4 className="font-bold text-sm text-emerald-700 dark:text-emerald-400 mb-3 inline-flex items-center gap-1.5">
                       {tx({ vi: "Bảng Đối chiếu Hội tụ (Joint Display: QUAL + QUAN)", en: "Convergent Joint Display Matrix (QUAL + QUAN)", zh: "收敛联合展示矩阵（Joint Display）" })}
+                      <GlossaryLink termKey="joint-display" compact />
                     </h4>
                     <table className="w-full text-xs">
                       <thead>

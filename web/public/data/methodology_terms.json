@@ -69336,8 +69336,332 @@
       ],
       "expert_notes": "Đã thẩm định học thuật và chuẩn hóa nguồn gốc trích dẫn theo tài liệu gốc (Sörbom, D. (1989). Model modification. Psychometrika, 54(3), 371–384. https:).",
       "category": "SEM & Multivariate Analysis"
+    },
+    {
+      "id": "control-variable",
+      "term": "Control Variable",
+      "ipa": "/kənˈtroʊl ˈvɛəriəbəl/",
+      "vietnamese": "Biến kiểm soát",
+      "vietnamese_variants": [
+        "Biến khống chế",
+        "Biến kiểm soát ngoại sinh",
+        "Covariate Control"
+      ],
+      "category": "Research Design & Variables",
+      "domain_tags": [
+        "Phương pháp Định lượng",
+        "Thiết kế Nghiên cứu",
+        "Kinh tế lượng"
+      ],
+      "domain_tags_en": [
+        "Quantitative Methodology",
+        "Research Design",
+        "Econometrics"
+      ],
+      "core_definition": "Biến số không phải trọng tâm lý thuyết chính nhưng được đưa vào mô hình hồi quy hoặc SEM (hoặc giữ cố định trong thực nghiệm) nhằm loại trừ ảnh hưởng ngoại lai và cô lập tác động thuần của biến độc lập (IV) lên biến phụ thuộc (DV) (Becker et al., 2016).",
+      "core_definition_en": "An extraneous variable included in a statistical model (or held constant experimentally) to rule out alternative explanations and isolate the net effect of the independent variable on the dependent variable (Becker et al., 2016).",
+      "operational_mechanism": "Trong phân tích hồi quy và SEM, biến kiểm soát (như tuổi, giới tính, thu nhập, quy mô doanh nghiệp, ngành nghề) được thêm trực tiếp vào phương trình dự báo biến phụ thuộc Y. Cần báo cáo kết quả cả khi có và không có biến kiểm soát để chứng minh độ vững của ước lượng.",
+      "operational_mechanism_en": "In regression and SEM, control variables (e.g., age, gender, income, firm size, industry) are entered as covariates predicting the dependent variable Y. Best practice recommends reporting models both with and without controls to demonstrate robustness.",
+      "benchmarks": "Chỉ đưa vào các biến kiểm soát có cơ sở lý thuyết hoặc bằng chứng thực nghiệm liên hệ với biến phụ thuộc Y; tránh đưa quá nhiều biến kiểm soát vô căn cứ làm giảm bậc tự do và sức mạnh thống kê (Bernerth & Aguinis, 2016).",
+      "benchmarks_en": "Include only theoretically or empirically justified controls correlated with Y; avoid atheoretical 'kitchen-sink' controls that erode statistical power and degrees of freedom (Bernerth & Aguinis, 2016).",
+      "pitfalls": "Kiểm soát nhầm biến trung gian (mediator) hoặc biến va chạm (collider) sẽ gây thiên lệch nghiêm trọng (bad controls), làm sai lệch hoàn toàn ước lượng nhân quả.",
+      "pitfalls_en": "Controlling for a mediator or collider ('bad controls') introduces severe post-treatment or collider bias, distorting causal estimates.",
+      "seminal_citation": "Becker, T. E., Atinc, G., Breaugh, J. A., Carlson, K. D., Edwards, J. R., & Spector, P. E. (2016). Statistical control in correlational studies: 10 essential recommendations for organizational researchers. Journal of Organizational Behavior, 37(2), 157–167.",
+      "apa_reference": "Becker, T. E., Atinc, G., Breaugh, J. A., Carlson, K. D., Edwards, J. R., & Spector, P. E. (2016). Statistical control in correlational studies: 10 essential recommendations for organizational researchers. Journal of Organizational Behavior, 37(2), 157–167. https://doi.org/10.1002/job.2053",
+      "related_terms": [
+        "independent-variables",
+        "dependent-variable",
+        "confounding-variable",
+        "mediating-variable",
+        "moderating-variable"
+      ],
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "stt": 83
+    },
+    {
+      "id": "research-gap",
+      "term": "Research Gap",
+      "ipa": "/rɪˈsɜːrtʃ ɡæp/",
+      "vietnamese": "Khoảng trống nghiên cứu",
+      "vietnamese_variants": [
+        "Lỗ hổng nghiên cứu",
+        "Khoảng trống tri thức",
+        "Literature Gap"
+      ],
+      "category": "Research Design & Foundations",
+      "domain_tags": [
+        "Thiết kế Nghiên cứu",
+        "Tổng quan Tài liệu",
+        "Công bố Quốc tế"
+      ],
+      "domain_tags_en": [
+        "Research Design",
+        "Literature Review",
+        "Scholarly Publishing"
+      ],
+      "core_definition": "Một vấn đề, mối quan hệ lý thuyết, cơ chế hoặc bối cảnh chưa được giải đáp đầy đủ, còn mâu thuẫn hoặc chưa được kiểm chứng trong hệ thống tài liệu khoa học hiện hành (Müller-Bloch & Kranz, 2015; Miles, 2017).",
+      "core_definition_en": "An unanswered question, unresolved contradiction, untested mechanism, or under-explored context identified through systematic synthesis of existing scholarly literature (Müller-Bloch & Kranz, 2015; Miles, 2017).",
+      "operational_mechanism": "Theo phân loại chuẩn của Miles (2017), khoảng trống nghiên cứu gồm 7 nhóm chính: (1) Bằng chứng/Mâu thuẫn, (2) Tri thức, (3) Thực tiễn–Hành động, (4) Phương pháp, (5) Thực nghiệm, (6) Lý thuyết/Cơ chế, và (7) Đối tượng/Bối cảnh.",
+      "operational_mechanism_en": "Following Miles's (2017) taxonomy, research gaps fall into seven core categories: Evidence/Contradiction, Knowledge, Practical-Knowledge Conflict, Methodological, Empirical, Theoretical/Mechanism, and Population/Contextual gaps.",
+      "benchmarks": "Một khoảng trống chuẩn Q1 phải vượt qua bài kiểm tra 'So What?': không chỉ nói 'chưa ai làm ở Việt Nam', mà phải chứng minh bối cảnh hoặc cơ chế mới làm thay đổi/mở rộng hiểu biết lý thuyết.",
+      "benchmarks_en": "A Q1-grade gap must pass the 'So What?' test: go beyond claiming 'no prior study in Country X' by demonstrating why the new mechanism or context advances theory.",
+      "pitfalls": "Nhầm lẫn giữa 'tôi chưa tìm thấy bài báo' với 'khoảng trống thực sự' do tìm kiếm tài liệu rời rạc (ad-hoc) thay vì tổng quan hệ thống trên Scopus/WoS.",
+      "pitfalls_en": "Confusing 'I did not find a paper' with a genuine gap due to ad-hoc searching rather than systematic Scopus/WoS screening.",
+      "seminal_citation": "Müller-Bloch, C., & Kranz, J. (2015). A framework for rigorously identifying research gaps in qualitative literature reviews. Proceedings of the 36th International Conference on Information Systems (ICIS).",
+      "apa_reference": "Müller-Bloch, C., & Kranz, J. (2015). A framework for rigorously identifying research gaps in qualitative literature reviews. ICIS 2015 Proceedings. / Miles, D. A. (2017). A taxonomy of research gaps: Identifying and defining the seven research gaps.",
+      "related_terms": [
+        "scoping-review",
+        "bibliometric-analysis",
+        "preferred-reporting-items-for-systematic-reviews-and-meta-analyses"
+      ],
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "stt": 84
+    },
+    {
+      "id": "integrative-review",
+      "term": "Integrative Literature Review",
+      "ipa": "/ˈɪntɪɡreɪtɪv ˈlɪtərətʃər rɪˈvjuː/",
+      "vietnamese": "Tổng quan tài liệu tích hợp",
+      "vietnamese_variants": [
+        "Tổng quan tích hợp",
+        "Integrative Review"
+      ],
+      "category": "Literature Review & Evidence Synthesis",
+      "domain_tags": [
+        "Tổng quan Tài liệu",
+        "Xây dựng Lý thuyết",
+        "Khoa học Xã hội"
+      ],
+      "domain_tags_en": [
+        "Literature Review",
+        "Theory Building",
+        "Social Sciences"
+      ],
+      "core_definition": "Phương pháp tổng quan tài liệu cho phép tổng hợp đồng thời các nghiên cứu có thiết kế đa dạng (định tính, định lượng, thực nghiệm và bài báo lý thuyết) nhằm phê bình, kết nối và đề xuất khung khái niệm hoặc lý thuyết mới (Torraco, 2005; Snyder, 2019).",
+      "core_definition_en": "A distinct form of research review that critiques and synthesizes representative literature across diverse methodologies (qualitative, quantitative, and conceptual) in an integrated way to generate new frameworks and theoretical perspectives (Torraco, 2005; Snyder, 2019).",
+      "operational_mechanism": "Gồm 5 bước: Xác định vấn đề, tìm kiếm tài liệu minh bạch, đánh giá chất lượng nguồn đa dạng, phân tích tích hợp theo ma trận chủ đề, và trình bày khung lý thuyết mới.",
+      "operational_mechanism_en": "Follows five stages: problem formulation, transparent literature search, multi-method quality appraisal, thematic matrix synthesis, and presentation of a newly integrated conceptual model.",
+      "benchmarks": "Phù hợp cho chủ đề trưởng thành cần tái cấu trúc lý thuyết hoặc chủ đề mới nổi cần kết nối nhiều ngành; phải công bố rõ tiêu chí chọn lọc và logic tổng hợp.",
+      "benchmarks_en": "Ideal for mature topics needing reconceptualization or emerging topics bridging disciplines; requires explicit inclusion logic and synthesis transparency.",
+      "pitfalls": "Trở thành bài tóm tắt liệt kê rời rạc từng bài báo mà không tạo ra khung khái niệm tích hợp mới.",
+      "pitfalls_en": "Degenerating into an annotated bibliography without producing an original integrated conceptual framework.",
+      "seminal_citation": "Torraco, R. J. (2005). Writing integrative literature reviews: Guidelines and examples. Human Resource Development Review, 4(3), 356–367.",
+      "apa_reference": "Torraco, R. J. (2005). Writing integrative literature reviews: Guidelines and examples. Human Resource Development Review, 4(3), 356–367. https://doi.org/10.1177/1534484305278283",
+      "related_terms": [
+        "scoping-review",
+        "narrative-review",
+        "critical-review",
+        "research-gap"
+      ],
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "stt": 85
+    },
+    {
+      "id": "narrative-review",
+      "term": "Narrative Literature Review",
+      "ipa": "/ˈnærətɪv ˈlɪtərətʃər rɪˈvjuː/",
+      "vietnamese": "Tổng quan tài liệu tường thuật",
+      "vietnamese_variants": [
+        "Tổng quan tường thuật",
+        "Tổng quan truyền thống",
+        "Traditional Literature Review"
+      ],
+      "category": "Literature Review & Evidence Synthesis",
+      "domain_tags": [
+        "Tổng quan Tài liệu",
+        "Thiết kế Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Literature Review",
+        "Research Design"
+      ],
+      "core_definition": "Hình thức tổng quan tài liệu truyền thống tổng hợp chọn lọc các công trình kinh điển và nghiên cứu gần đây theo mạch lập luận của tác giả nhằm cung cấp bối cảnh học thuật và dẫn dắt câu hỏi nghiên cứu (Baumeister & Leary, 1997).",
+      "core_definition_en": "A traditional literature synthesis that selectively integrates seminal and recent works around an author-driven narrative to establish scholarly context and justify research questions (Baumeister & Leary, 1997).",
+      "operational_mechanism": "Tổ chức tài liệu theo dòng thời gian, chủ đề hoặc tranh luận lý thuyết thay vì áp dụng giao thức lọc cơ học nghiêm ngặt như PRISMA.",
+      "operational_mechanism_en": "Organizes prior scholarship thematically, chronologically, or around theoretical debates rather than applying a rigid PRISMA screening protocol.",
+      "benchmarks": "Phổ biến trong Chương 2 khóa luận/luận văn và phần Giới thiệu bài báo thực nghiệm; cần tránh thiên lệch chọn bài bằng cách nêu rõ các dòng quan điểm trái chiều.",
+      "benchmarks_en": "Standard in thesis chapters and empirical paper introductions; mitigate selection bias by explicitly covering competing perspectives.",
+      "pitfalls": "Dễ mắc thiên lệch xác nhận (cherry-picking) khi chỉ trích dẫn các bài ủng hộ giả thuyết của mình và bỏ qua bằng chứng bác bỏ.",
+      "pitfalls_en": "Prone to cherry-picking bias when authors cite only supportive studies and omit contradictory evidence.",
+      "seminal_citation": "Baumeister, R. F., & Leary, M. R. (1997). Writing narrative literature reviews. Review of General Psychology, 1(3), 311–320.",
+      "apa_reference": "Baumeister, R. F., & Leary, M. R. (1997). Writing narrative literature reviews. Review of General Psychology, 1(3), 311–320. https://doi.org/10.1037/1089-2680.1.3.311",
+      "related_terms": [
+        "integrative-review",
+        "critical-review",
+        "scoping-review",
+        "research-gap"
+      ],
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "stt": 86
+    },
+    {
+      "id": "critical-review",
+      "term": "Critical Literature Review",
+      "ipa": "/ˈkrɪtɪkəl ˈlɪtərətʃər rɪˈvjuː/",
+      "vietnamese": "Tổng quan tài liệu phê bình",
+      "vietnamese_variants": [
+        "Tổng quan phê bình",
+        "Critical Review"
+      ],
+      "category": "Literature Review & Evidence Synthesis",
+      "domain_tags": [
+        "Tổng quan Tài liệu",
+        "Xây dựng Lý thuyết"
+      ],
+      "domain_tags_en": [
+        "Literature Review",
+        "Theory Building"
+      ],
+      "core_definition": "Loại hình tổng quan đi vượt lên trên việc mô tả tài liệu để phân tích phản biện sâu sắc các giả định ngầm, điểm yếu phương pháp và mâu thuẫn lý thuyết, từ đó đề xuất hướng tư duy hoặc giả thuyết đột phá (Grant & Booth, 2009).",
+      "core_definition_en": "A review approach that moves beyond mere description to rigorously critique underlying assumptions, methodological weaknesses, and theoretical tensions, offering a new conceptual departure (Grant & Booth, 2009).",
+      "operational_mechanism": "Đánh giá chất lượng và tính nhất quán logic của các công trình có ảnh hưởng lớn nhất trong ngành, chỉ rõ giới hạn của mô hình thống trị hiện tại.",
+      "operational_mechanism_en": "Evaluates the logical consistency and methodological boundaries of dominant studies in a field to expose blind spots and propose alternative conceptualizations.",
+      "benchmarks": "Đòi hỏi lập luận sắc bén, công tâm và bằng chứng phản biện rõ ràng; thường là bước đệm để đề xuất mô hình lý thuyết mới.",
+      "benchmarks_en": "Requires balanced, evidence-backed argumentation; commonly serves as a launchpad for novel theoretical models.",
+      "pitfalls": "Phê bình mang tính chủ quan hoặc thiếu minh bạch về cách chọn các bài báo đưa vào đánh giá.",
+      "pitfalls_en": "Overly subjective critique or opaque criteria for selecting which studies are appraised.",
+      "seminal_citation": "Grant, M. J., & Booth, A. (2009). A typology of reviews: An analysis of 14 review types and associated methodologies. Health Information & Libraries Journal, 26(2), 91–108.",
+      "apa_reference": "Grant, M. J., & Booth, A. (2009). A typology of reviews: An analysis of 14 review types and associated methodologies. Health Information & Libraries Journal, 26(2), 91–108. https://doi.org/10.1111/j.1471-1842.2009.00848.x",
+      "related_terms": [
+        "integrative-review",
+        "narrative-review",
+        "scoping-review",
+        "research-gap"
+      ],
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "stt": 87
+    },
+    {
+      "id": "verbatim-transcription",
+      "term": "Verbatim Transcription",
+      "ipa": "/vɜːrˈbeɪtɪm trænˈskrɪpʃən/",
+      "vietnamese": "Gỡ băng nguyên văn",
+      "vietnamese_variants": [
+        "Chép lời nguyên văn",
+        "Bản ghi nguyên văn phỏng vấn"
+      ],
+      "category": "Qualitative Research Methodology",
+      "domain_tags": [
+        "Phương pháp Định tính",
+        "Thu thập Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "Qualitative Methodology",
+        "Data Collection"
+      ],
+      "core_definition": "Quá trình chuyển đổi ghi âm/ghi hình phỏng vấn hoặc thảo luận nhóm thành văn bản chính xác từng từ một, giữ nguyên ngôn ngữ tự nhiên, sắc thái nhấn mạnh và các khoảng ngừng có ý nghĩa của người tham gia (Poland, 1995).",
+      "core_definition_en": "The word-for-word conversion of audio or video interview recordings into written text, preserving participants' exact phrasing, tone cues, and meaningful pauses (Poland, 1995).",
+      "operational_mechanism": "Gỡ băng ngay sau buổi phỏng vấn, đối chiếu lại với bản ghi âm gốc để kiểm tra sai sót, ẩn danh tên riêng và đưa vào phần mềm mã hóa (NVivo, ATLAS.ti) làm nền tảng cho mã hóa mở.",
+      "operational_mechanism_en": "Transcribe promptly after interviewing, audit transcripts against source audio, anonymize identifiers, and import into CAQDAS software (NVivo, ATLAS.ti) for rigorous coding.",
+      "benchmarks": "Yêu cầu nền tảng để đảm bảo độ tin cậy kiểm toán (Dependability) và cho phép trích dẫn nguyên văn (in-vivo quotes) trong báo cáo định tính.",
+      "benchmarks_en": "Foundational requirement for qualitative Dependability and authentic in-vivo participant quotations.",
+      "pitfalls": "Chỉ ghi chép tóm tắt theo trí nhớ làm mất sắc thái ngôn ngữ, đưa định kiến chủ quan của người phỏng vấn vào dữ liệu và giảm hệ số đồng thuận mã hóa (Cohen's κ).",
+      "pitfalls_en": "Relying on memory-based notes loses nuance, injects interviewer bias into raw data, and lowers inter-coder reliability (Cohen's κ).",
+      "seminal_citation": "Poland, B. D. (1995). Transcription quality as an aspect of rigor in qualitative research. Qualitative Inquiry, 1(3), 290–310.",
+      "apa_reference": "Poland, B. D. (1995). Transcription quality as an aspect of rigor in qualitative research. Qualitative Inquiry, 1(3), 290–310. https://doi.org/10.1177/107780049500100302",
+      "related_terms": [
+        "qualitative-research",
+        "thematic-analysis",
+        "cohens-kappa-coefficient",
+        "member-checking"
+      ],
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "stt": 88
+    },
+    {
+      "id": "skewness-and-kurtosis",
+      "term": "Skewness and Kurtosis",
+      "ipa": "/ˈskjuːnəs ænd kɜːrˈtoʊsɪs/",
+      "vietnamese": "Độ lệch và Độ nhọn phân phối",
+      "vietnamese_variants": [
+        "Độ nghiêng và độ nhọn",
+        "Kiểm tra phân phối chuẩn",
+        "Normality Assessment"
+      ],
+      "category": "Quantitative Statistics & Diagnostics",
+      "domain_tags": [
+        "Phương pháp Định lượng",
+        "Tiền xử lý Dữ liệu",
+        "Thống kê Mô tả"
+      ],
+      "domain_tags_en": [
+        "Quantitative Methodology",
+        "Data Screening",
+        "Descriptive Statistics"
+      ],
+      "core_definition": "Hai chỉ số mô tả hình dạng phân phối dữ liệu: Độ lệch (Skewness) đo mức độ bất đối xứng của phân phối quanh giá trị trung bình, còn Độ nhọn (Kurtosis) đo độ dày đuôi và mức độ tập trung đỉnh so với phân phối chuẩn (Hair et al., 2022).",
+      "core_definition_en": "Two shape statistics diagnosing data normality: Skewness measures the asymmetry of a distribution around its mean, while Kurtosis measures tail heaviness and peakedness relative to a normal curve (Hair et al., 2022).",
+      "operational_mechanism": "Được kiểm tra ở bước tiền xử lý dữ liệu trước khi chạy hồi quy, CB-SEM hoặc PLS-SEM để quyết định phương pháp ước lượng (ML vs. MLR/Bootstrap).",
+      "operational_mechanism_en": "Inspected during data screening prior to regression, CB-SEM, or PLS-SEM to choose appropriate estimators (e.g., Maximum Likelihood vs. robust MLR or PLS bootstrapping).",
+      "benchmarks": "Theo Hair et al. (2022), giá trị Skewness và Kurtosis nằm trong khoảng [-2, +2] (nghiêm ngặt hơn là [-1, +1]) được xem là không vi phạm nghiêm trọng giả định phân phối chuẩn.",
+      "benchmarks_en": "Per Hair et al. (2022), Skewness and Kurtosis within [-2, +2] (stricter: [-1, +1]) indicate acceptable univariate normality.",
+      "pitfalls": "Dữ liệu lệch nặng (|Skewness| > 2) do nhiều ngoại lai hoặc phiếu trả lời cẩu thả sẽ làm sai lệch sai số chuẩn trong ước lượng tham số.",
+      "pitfalls_en": "Severe skewness (|Skewness| > 2) caused by outliers or careless responses distorts standard errors in parametric estimation.",
+      "seminal_citation": "Hair, J. F., Hult, G. T. M., Ringle, C. M., & Sarstedt, M. (2022). A primer on partial least squares structural equation modeling (PLS-SEM) (3rd ed.). SAGE Publications.",
+      "apa_reference": "Hair, J. F., Hult, G. T. M., Ringle, C. M., & Sarstedt, M. (2022). A primer on partial least squares structural equation modeling (PLS-SEM) (3rd ed.). SAGE Publications.",
+      "related_terms": [
+        "sem-pls",
+        "bootstrapping",
+        "missing-data"
+      ],
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "stt": 89
+    },
+    {
+      "id": "missing-data",
+      "term": "Missing Data (MCAR, MAR, MNAR)",
+      "ipa": "/ˈmɪsɪŋ ˈdeɪtə/",
+      "vietnamese": "Dữ liệu khuyết (Thiếu dữ liệu)",
+      "vietnamese_variants": [
+        "Giá trị bị thiếu",
+        "Missing Values",
+        "Xử lý dữ liệu thiếu"
+      ],
+      "category": "Quantitative Statistics & Diagnostics",
+      "domain_tags": [
+        "Phương pháp Định lượng",
+        "Làm sạch Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "Quantitative Methodology",
+        "Data Cleaning"
+      ],
+      "core_definition": "Tình trạng một hoặc nhiều biến quan sát không có giá trị ghi nhận ở một số đối tượng khảo sát, được phân loại theo cơ chế MCAR (ngẫu nhiên hoàn toàn), MAR (ngẫu nhiên có điều kiện) và MNAR (không ngẫu nhiên) (Little & Rubin, 2019).",
+      "core_definition_en": "Unobserved values for one or more variables across survey cases, classified by mechanism into MCAR (Missing Completely at Random), MAR (Missing at Random), and MNAR (Missing Not at Random) (Little & Rubin, 2019).",
+      "operational_mechanism": "Kiểm tra tỷ lệ khuyết theo từng biến và từng phiếu trả lời; áp dụng loại bỏ phiếu nếu khuyết > 15% trên một phiếu, hoặc dùng kỹ thuật điền khuyết hiện đại (FIML, Multiple Imputation) thay vì điền trung bình đơn giản khi tỷ lệ khuyết đáng kể.",
+      "operational_mechanism_en": "Audit missingness per item and per respondent; remove cases exceeding ~15% missingness, or apply FIML / Multiple Imputation rather than naive mean replacement when missingness is non-trivial.",
+      "benchmarks": "Tỷ lệ dữ liệu khuyết dưới 5% trên mỗi biến quan sát thường ít gây sai lệch (Hair et al., 2022); cần kiểm định Little's MCAR test trước khi chọn phương pháp xử lý.",
+      "benchmarks_en": "Missing values below 5% per indicator typically cause minimal bias (Hair et al., 2022); run Little's MCAR test before selecting imputation.",
+      "pitfalls": "Tự ý điền giá trị trung bình (mean substitution) khi tỷ lệ khuyết cao sẽ làm thu hẹp phương sai giả tạo và bóp méo hệ số tương quan.",
+      "pitfalls_en": "Applying mean substitution under high missingness artificially shrinks variance and attenuates correlations.",
+      "seminal_citation": "Little, R. J. A., & Rubin, D. B. (2019). Statistical analysis with missing data (3rd ed.). John Wiley & Sons.",
+      "apa_reference": "Little, R. J. A., & Rubin, D. B. (2019). Statistical analysis with missing data (3rd ed.). John Wiley & Sons. https://doi.org/10.1002/9781119482260",
+      "related_terms": [
+        "skewness-and-kurtosis",
+        "sem-pls",
+        "common-method-bias"
+      ],
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "stt": 90
     }
   ],
   "last_updated": "2026-11-19T02:36:18.301Z",
-  "version": "11.0-peer-reviewed-bilingual-complete"
+  "version": "11.0-peer-reviewed-bilingual-complete",
+  "count": 1725
 }
