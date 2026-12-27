@@ -27,8 +27,13 @@ import {
   Lightbulb,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
+import SimulationBankView from "@/components/SimulationBankView";
 import { useLanguage } from "@/lib/i18n";
 import { pickTri } from "@/lib/research-simulation-data";
+import {
+  SIMULATION_BANK_TOPICS,
+  type SimulationBankTopic,
+} from "@/lib/research-simulation-bank";
 import {
   DOMAIN_PRESETS,
   TRACK_OPTIONS,
@@ -54,7 +59,10 @@ import {
 export default function ResearchSimulationLab() {
   const { lang, tx } = useLanguage();
 
-  const [step, setStep] = useState<number>(1);
+  const [step, setStep] = useState<number>(0);
+  const [activeBankTopicId, setActiveBankTopicId] = useState<string | null>(
+    SIMULATION_BANK_TOPICS[0].id,
+  );
   const [isFullscreenMode, setIsFullscreenMode] = useState<boolean>(false);
 
   // Step 1: User's problem & Track
@@ -138,25 +146,37 @@ export default function ResearchSimulationLab() {
     }
   };
 
-  const applyPreset = (presetId: string) => {
-    const p = DOMAIN_PRESETS.find((x) => x.id === presetId);
-    if (!p) return;
-    const text = pickTri(lang, p.problemText);
+  const applyBankTopic = (topic: SimulationBankTopic) => {
+    const text = pickTri(lang, topic.problemText);
+    setActiveBankTopicId(topic.id);
     setRawProblem(text);
     setParsed({
       rawInput: text,
-      domain: p.domain,
-      factorX: pickTri(lang, p.factorX),
-      outcomeY: pickTri(lang, p.outcomeY),
-      population: pickTri(lang, p.population),
+      domain: topic.domain,
+      factorX: pickTri(lang, topic.factorX),
+      outcomeY: pickTri(lang, topic.outcomeY),
+      population: pickTri(lang, topic.population),
       suggestedMediators: [
-        pickTri(lang, p.mediators[0]),
-        pickTri(lang, p.mediators[1]),
-        pickTri(lang, p.mediators[2]),
+        pickTri(lang, topic.mediators[0]),
+        pickTri(lang, topic.mediators[1]),
+        pickTri(lang, topic.mediators[2]),
       ],
-      suggestedModerator: pickTri(lang, p.moderator),
+      suggestedModerator: pickTri(lang, topic.moderator),
     });
-    setSelectedTheories(p.recommendedTheories);
+    setTrack(topic.recommendedTrack);
+    setQualDesign(topic.qualDesign);
+    setQuanDesign(topic.quanDesign);
+    setMixedDesign(topic.mixedDesign);
+    setGapType(topic.gapType);
+    setSelectedTheories(topic.theories);
+    setQuanSampleN(topic.defaultQuanN);
+    setQualSampleN(topic.defaultQualN);
+    setStep(1);
+  };
+
+  const startCustomTopic = () => {
+    setActiveBankTopicId(null);
+    setStep(1);
   };
 
   const toggleTheory = (id: string) => {
@@ -267,6 +287,7 @@ export default function ResearchSimulationLab() {
   }, [parsed, track, quanDesign, tx]);
 
   const stepLabels = [
+    { id: 0, title: tx({ vi: "00. Ngân hàng", en: "00. Topic Bank", zh: "00. 课题库" }) },
     { id: 1, title: tx({ vi: "01. Đề tài & 3 Hướng", en: "01. Topic & Tracks", zh: "01. 选题与路径" }) },
     { id: 2, title: tx({ vi: "02. Tổng quan & Lý thuyết", en: "02. Lit & Theory", zh: "02. 综述与理论" }) },
     { id: 3, title: tx({ vi: "03. Mô hình & Giả thuyết", en: "03. Model & H1–Hk", zh: "03. 模型与假设" }) },
@@ -392,8 +413,8 @@ export default function ResearchSimulationLab() {
           </div>
         </div>
 
-        {/* 8-Step Horizontal Stepper */}
-        <div className="mt-2.5 grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-1.5">
+        {/* 00 + 8-Step Horizontal Stepper */}
+        <div className="mt-2.5 grid grid-cols-3 sm:grid-cols-5 xl:grid-cols-9 gap-1.5">
           {stepLabels.map((s) => {
             const active = step === s.id;
             return (
@@ -403,7 +424,9 @@ export default function ResearchSimulationLab() {
                 onClick={() => setStep(s.id)}
                 className={`px-2.5 py-1.5 rounded-xl border text-left text-[11px] font-bold transition cursor-pointer truncate ${
                   active
-                    ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-slate-900 dark:border-white shadow-xs"
+                    ? s.id === 0
+                      ? "bg-rose-600 text-white border-rose-600 shadow-xs"
+                      : "bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-slate-900 dark:border-white shadow-xs"
                     : "bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400"
                 }`}
               >
@@ -414,7 +437,15 @@ export default function ResearchSimulationLab() {
         </div>
       </div>
 
-      {/* Full-Screen Split Cockpit Workspace */}
+      {/* STEP 00: E-COMMERCE SIMULATION BANK MARKETPLACE */}
+      {step === 0 ? (
+        <SimulationBankView
+          activeTopicId={activeBankTopicId}
+          onSelectTopic={applyBankTopic}
+          onStartCustom={startCustomTopic}
+        />
+      ) : (
+      /* Full-Screen Split Cockpit Workspace (Steps 01–08) */
       <div className="flex-1 min-h-0 w-full grid grid-cols-1 lg:grid-cols-12">
         {/* LEFT / MAIN INTERACTIVE CANVAS */}
         <main className="lg:col-span-8 xl:col-span-9 min-h-0 lg:overflow-y-auto px-4 sm:px-6 py-5 space-y-5">
@@ -433,17 +464,21 @@ export default function ResearchSimulationLab() {
                   })}
                 </h2>
 
-                <div className="flex flex-wrap gap-1.5 mb-3">
-                  {DOMAIN_PRESETS.map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => applyPreset(p.id)}
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 cursor-pointer transition"
-                    >
-                      {pickTri(lang, p.label)}
-                    </button>
-                  ))}
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                    {tx({
+                      vi: "Bạn có thể chỉnh sửa trực tiếp đề tài bên dưới hoặc quay lại chọn chủ đề khác trong Ngân hàng:",
+                      en: "Edit your topic freely below or return to the Simulation Bank to pick another case:",
+                      zh: "可在下方自由修改课题，或返回课题库选择其他模拟案例：",
+                    })}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setStep(0)}
+                    className="px-3 py-1 rounded-lg text-[11px] font-bold bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 cursor-pointer hover:bg-rose-100"
+                  >
+                    {tx({ vi: "← Mở Ngân hàng Mô phỏng (00)", en: "← Browse Topic Bank (00)", zh: "← 打开模拟课题库 (00)" })}
+                  </button>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
@@ -1495,13 +1530,14 @@ export default function ResearchSimulationLab() {
           )}
         </aside>
       </div>
+      )}
 
       {/* Pinned Bottom Full-Width Action Bar */}
       <footer className="shrink-0 w-full border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#080D19]/95 px-4 sm:px-6 py-2.5 flex items-center justify-between">
         <button
           type="button"
-          disabled={step === 1}
-          onClick={() => setStep((s) => Math.max(1, s - 1))}
+          disabled={step === 0}
+          onClick={() => setStep((s) => Math.max(0, s - 1))}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"
         >
           <ArrowLeft size={14} />
@@ -1509,7 +1545,7 @@ export default function ResearchSimulationLab() {
         </button>
 
         <div className="text-xs font-mono text-slate-500 hidden sm:block">
-          {stepLabels[step - 1].title} · {step}/8
+          {stepLabels[step].title} · {step}/8
         </div>
 
         <button
