@@ -30,6 +30,7 @@ export const vi = {
     marketingLab: "Thực hành",
     aiResearch: "AI Nghiên cứu",
     researchMethods: "Phương pháp NC",
+    simulation: "Mô phỏng",
     aiSubmenuToggle: "Mở menu con AI Nghiên cứu",
     aiMenuTitle: "AI trong Nghiên cứu Khoa học",
     aiMenuLabel: "Các mục AI trong Nghiên cứu",

@@ -32,6 +32,7 @@ export const zh: LocaleDictionary = {
     marketingLab: "实训",
     aiResearch: "AI 科研",
     researchMethods: "研究方法",
+    simulation: "科研模拟",
     aiSubmenuToggle: "展开 AI 科研子菜单",
     aiMenuTitle: "AI 赋能科学研究",
     aiMenuLabel: "AI 科研功能模块",

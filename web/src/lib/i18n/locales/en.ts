@@ -32,6 +32,7 @@ export const en: LocaleDictionary = {
     marketingLab: "Practice",
     aiResearch: "AI Research",
     researchMethods: "Methods",
+    simulation: "Simulator",
     aiSubmenuToggle: "Toggle AI Research submenu",
     aiMenuTitle: "AI in Scientific Research",
     aiMenuLabel: "AI in Research sections",

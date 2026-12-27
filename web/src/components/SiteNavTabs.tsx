@@ -23,6 +23,7 @@ import {
   Target,
   SearchCode,
   Filter,
+  PlayCircle,
 } from "lucide-react";
 import {
   stripLocalePrefix,
@@ -367,6 +368,18 @@ const NAV_ITEMS = [
     activeColor:
       "bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
     iconColor: "text-amber-600 dark:text-amber-400",
+  },
+  {
+    id: "simulation",
+    href: "/mo-phong",
+    labelVi: "Mô phỏng",
+    labelEn: "Simulator",
+    labelZh: "科研模拟",
+    icon: PlayCircle,
+    match: (p: string) => p.startsWith("/mo-phong"),
+    activeColor:
+      "bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
+    iconColor: "text-rose-600 dark:text-rose-400",
   },
 ];
 

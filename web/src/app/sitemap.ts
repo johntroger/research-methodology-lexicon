@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/marketing-lab/data-prisma", changeFrequency: "weekly", priority: 0.9 },
     { path: "/marketing-lab/screening", changeFrequency: "weekly", priority: 0.9 },
     { path: "/database-lab", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/mo-phong", changeFrequency: "weekly", priority: 0.93 },
     { path: "/founder", changeFrequency: "monthly", priority: 0.85 },
     { path: "/hall-of-fame", changeFrequency: "weekly", priority: 0.8 },
     ...RESEARCH_METHODS.map((m): RouteDef => ({
