@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import SiteHeader from "@/components/SiteHeader";
+import CcByLicenseNotice from "@/components/CcByLicenseNotice";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import {
   Search,
@@ -1524,6 +1525,7 @@ function JournalSearchContent() {
             Zalo Bot ↗
           </a>
         </div>
+        <CcByLicenseNotice languageMode={languageMode} align="center" className="pt-1" />
       </footer>
 
       {/* Floating Compare Bar */}

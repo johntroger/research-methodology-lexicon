@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef, useDeferredValue, Suspense
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
+import CcByLicenseNotice from "@/components/CcByLicenseNotice";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { useSearchParams } from "next/navigation";
@@ -1597,6 +1598,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
         <div className="pt-2 flex justify-center">
           <BuyMeCoffeeButton languageMode={languageMode} size="sm" />
         </div>
+        <CcByLicenseNotice languageMode={languageMode} align="center" className="pt-1" />
       </footer>
     </div>
   );

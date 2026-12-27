@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
+import CcByLicenseNotice from "@/components/CcByLicenseNotice";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage } from "@/lib/i18n";
 import {
@@ -615,6 +616,7 @@ export default function FounderProfilePage() {
                 </span>
               </div>
               <BuyMeCoffeeButton languageMode={lang} size="sm" />
+              <CcByLicenseNotice languageMode={lang} align="left" className="pt-1" />
             </div>
             <div className="flex flex-wrap items-center gap-5">
               <Link href={localizePath("/")} className="hover:text-slate-900 dark:hover:text-white transition">

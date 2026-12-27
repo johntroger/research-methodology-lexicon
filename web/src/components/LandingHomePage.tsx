@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
+import CcByLicenseNotice from "@/components/CcByLicenseNotice";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import {
@@ -1080,7 +1081,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               </Link>
 
               <Link
-                href={localizePath("/marketing-lab")}
+                href={localizePath("/research-lab")}
                 className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
               >
                 <div>
@@ -1089,21 +1090,21 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                       <FlaskConical size={20} />
                     </div>
                     <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800">
-                      /marketing-lab
+                      /research-lab
                     </span>
                   </div>
                   <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition mb-2">
                     {tx({
-                      vi: "Thực hành Marketing (3 Lab)",
-                      en: "Marketing Research Lab",
-                      zh: "营销研究实验室（3 大实训）",
+                      vi: "Research Lab Đa ngành (6 Bước Q1)",
+                      en: "Research Lab (6-Step Q1 Workbench)",
+                      zh: "多学科科研实验室（6 步 Q1 全流程）",
                     })}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                     {tx({
-                      vi: "Phòng thực hành kép 3 Lab: PCC Lab, Boolean Lab và Database Lab 7 bước (so sánh Scopus/WoS/EBSCO, 9 trường metadata, xuất thử CSV & PRISMA-S).",
-                      en: "Triple interactive workshop: PCC Lab, Boolean Lab & 7-step Database Lab (Scopus, WoS, EBSCO, 9 metadata fields, export simulator & PRISMA-S).",
-                      zh: "三大交互式实训：PCC Lab、Boolean Lab 与 7 步 Database Lab（Scopus/WoS/EBSCO 检索对比、CSV 导出模拟与 PRISMA-S）。",
+                      vi: "Xưởng SLR & Trắc lượng Thư mục 7 khối ngành: PCC/PICO/CIMO/SPIDER/TCCM, Boolean 6 CSDL & Seed Recall, PRISMA 2020 SVG, Screening AI + Cohen's κ, Bibliometrics tức thì & MMAT.",
+                      en: "7-domain SLR & Bibliometrics workbench: PCC/PICO/CIMO/SPIDER/TCCM frameworks, 6-DB Boolean & Seed Recall, PRISMA 2020 SVG, TF-IDF Screening + Dual κ, Instant Bibliometrics & MMAT.",
+                      zh: "覆盖 7 大学科的系统综述与文献计量工作台：五大研究框架、6 库布尔检索与种子验证、PRISMA 2020 SVG、AI 筛选与双评审 κ、即时计量看板及 MMAT 评估。",
                     })}
                   </p>
                 </div>
@@ -1473,6 +1474,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               <div className="pt-0.5">
                 <BuyMeCoffeeButton languageMode={lang} size="sm" />
               </div>
+              <CcByLicenseNotice languageMode={lang} align="left" className="pt-1" />
             </div>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
               <Link href={localizePath("/")} className="hover:text-slate-900 dark:hover:text-white transition">
