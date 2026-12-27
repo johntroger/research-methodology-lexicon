@@ -279,7 +279,7 @@ function AiResearchHubContent({
         <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8">
           {activeTab === "workflow" && (
             <WorkflowMapView
-              languageMode={languageMode}
+              languageMode={siteLang}
               projectContext={projectContext}
               onChangeContext={handleUpdateContext}
               onJumpToToolsForStage={handleJumpToToolsForStage}
@@ -289,7 +289,7 @@ function AiResearchHubContent({
           )}
           {activeTab === "tools" && (
             <AiToolsDirectoryView
-              languageMode={languageMode}
+              languageMode={siteLang}
               initialStageFilter={toolStageFilter}
               onHandoffToDisclosure={handleHandoffToolsToDisclosure}
             />

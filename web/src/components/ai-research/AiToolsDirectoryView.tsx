@@ -25,9 +25,11 @@ import {
   StackBudget,
   recommendToolStack,
 } from "@/lib/ai-research-data";
+import { tx, type SupportedLanguage } from "@/lib/i18n";
+import { AI_TOOL_CAT_ZH, AI_TOOL_ZH, AI_STAGE_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
 
 interface AiToolsDirectoryViewProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   initialStageFilter?: StageId | "all";
   onHandoffToDisclosure: (toolIds: string[]) => void;
 }
@@ -37,7 +39,9 @@ export default function AiToolsDirectoryView({
   initialStageFilter = "all",
   onHandoffToDisclosure,
 }: AiToolsDirectoryViewProps) {
-  const isEn = languageMode === "en";
+  const isZh = languageMode === "zh";
+  const isEn = languageMode !== "vi";
+  const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
 
   // Stack Recommender state
   const [stackGoal, setStackGoal] = useState<ToolCategory>("literature");
@@ -346,11 +350,11 @@ export default function AiToolsDirectoryView({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                isEn
-                  ? "Search tools (Elicit, Zotero, ASReview...)"
-                  : "Tìm công cụ (Elicit, Zotero, ASReview...)"
-              }
+              placeholder={t(
+                "Tìm công cụ (Elicit, Zotero, ASReview...)",
+                "Search tools (Elicit, Zotero, ASReview...)",
+                "搜索工具（Elicit、Zotero、ASReview...）",
+              )}
               className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
             />
             {query && (
@@ -368,15 +372,15 @@ export default function AiToolsDirectoryView({
           <select
             value={stageFilter}
             onChange={(e) => setStageFilter(e.target.value as StageId | "all")}
-            aria-label={isEn ? "Filter by stage" : "Lọc theo giai đoạn"}
+            aria-label={t("Lọc theo giai đoạn", "Filter by stage", "按研究阶段筛选")}
             className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200"
           >
             <option value="all">
-              {isEn ? "All stages" : "Tất cả giai đoạn"}
+              {t("Tất cả giai đoạn", "All stages", "全部阶段")}
             </option>
             {WORKFLOW_STAGES.map((st) => (
               <option key={st.id} value={st.id}>
-                {st.number}. {isEn ? st.shortTitleEn : st.shortTitleVi}
+                {st.number}. {isZh ? AI_STAGE_ZH[st.id].shortTitle : isEn ? st.shortTitleEn : st.shortTitleVi}
               </option>
             ))}
           </select>
@@ -386,18 +390,20 @@ export default function AiToolsDirectoryView({
             onChange={(e) =>
               setCategoryFilter(e.target.value as ToolCategory | "all")
             }
-            aria-label={isEn ? "Filter by category" : "Lọc theo nhóm công cụ"}
+            aria-label={t("Lọc theo nhóm công cụ", "Filter by category", "按工具类别筛选")}
             className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-800 dark:text-slate-200"
           >
             <option value="all">
-              {isEn ? "All categories" : "Tất cả nhóm"}
+              {t("Tất cả nhóm", "All categories", "全部类别")}
             </option>
             {(Object.keys(TOOL_CATEGORY_LABELS) as ToolCategory[]).map(
               (cat) => (
                 <option key={cat} value={cat}>
-                  {isEn
-                    ? TOOL_CATEGORY_LABELS[cat].en
-                    : TOOL_CATEGORY_LABELS[cat].vi}
+                  {isZh
+                    ? AI_TOOL_CAT_ZH[cat]
+                    : isEn
+                      ? TOOL_CATEGORY_LABELS[cat].en
+                      : TOOL_CATEGORY_LABELS[cat].vi}
                 </option>
               )
             )}
@@ -476,6 +482,7 @@ export default function AiToolsDirectoryView({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredTools.map((tool) => {
             const rel = getReliabilityBadge(tool.citationReliability);
+            const zhTool = AI_TOOL_ZH[tool.id];
             return (
               <article
                 key={tool.id}
@@ -493,9 +500,11 @@ export default function AiToolsDirectoryView({
                         </span>
                       </div>
                       <span className="text-[11px] font-semibold text-cyan-700 dark:text-cyan-400">
-                        {isEn
-                          ? TOOL_CATEGORY_LABELS[tool.category].en
-                          : TOOL_CATEGORY_LABELS[tool.category].vi}
+                        {isZh
+                          ? AI_TOOL_CAT_ZH[tool.category]
+                          : isEn
+                            ? TOOL_CATEGORY_LABELS[tool.category].en
+                            : TOOL_CATEGORY_LABELS[tool.category].vi}
                       </span>
                     </div>
                     <span
@@ -507,36 +516,36 @@ export default function AiToolsDirectoryView({
                   </div>
 
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {isEn ? tool.summaryEn : tool.summaryVi}
+                    {isZh && zhTool ? zhTool.summary : isEn ? tool.summaryEn : tool.summaryVi}
                   </p>
 
                   <div className="grid grid-cols-1 gap-2 text-xs">
                     <div className="p-2.5 rounded-lg bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 text-emerald-950 dark:text-emerald-100">
                       <span className="font-bold text-emerald-700 dark:text-emerald-400">
-                        {isEn ? "Strengths: " : "Điểm mạnh: "}
+                        {t("Điểm mạnh: ", "Strengths: ", "核心优势：")}
                       </span>
-                      {(isEn ? tool.strengthsEn : tool.strengthsVi).join(" ")}
+                      {(isZh && zhTool ? zhTool.strengths : isEn ? tool.strengthsEn : tool.strengthsVi).join(" ")}
                     </div>
                     <div className="p-2.5 rounded-lg bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-amber-950 dark:text-amber-100">
                       <span className="font-bold text-amber-700 dark:text-amber-400">
-                        {isEn ? "Watch out: " : "Lưu ý học thuật: "}
+                        {t("Lưu ý học thuật: ", "Watch out: ", "学术注意：")}
                       </span>
-                      {(isEn ? tool.caveatsEn : tool.caveatsVi).join(" ")}
+                      {(isZh && zhTool ? zhTool.caveats : isEn ? tool.caveatsEn : tool.caveatsVi).join(" ")}
                     </div>
                   </div>
 
                   <div className="flex items-start gap-2 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                     <Lock size={13} className="shrink-0 mt-0.5 text-slate-400" />
-                    <span>{isEn ? tool.dataPrivacyEn : tool.dataPrivacyVi}</span>
+                    <span>{isZh && zhTool ? zhTool.dataPrivacy : isEn ? tool.dataPrivacyEn : tool.dataPrivacyVi}</span>
                   </div>
                 </div>
 
                 <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <div className="text-[11px] text-slate-600 dark:text-slate-400 min-w-0 flex-1">
                     <span className="font-semibold text-slate-800 dark:text-slate-200">
-                      {isEn ? "Best for: " : "Phù hợp nhất: "}
+                      {t("Phù hợp nhất: ", "Best for: ", "适用场景：")}
                     </span>
-                    {isEn ? tool.bestForEn : tool.bestForVi}
+                    {isZh && zhTool ? zhTool.bestFor : isEn ? tool.bestForEn : tool.bestForVi}
                   </div>
                   <a
                     href={tool.url}
@@ -544,7 +553,7 @@ export default function AiToolsDirectoryView({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 hover:bg-cyan-700 text-white transition shrink-0"
                   >
-                    <span>{isEn ? "Open" : "Mở trang"}</span>
+                    <span>{t("Mở trang", "Open", "访问工具")}</span>
                     <ExternalLink size={12} />
                   </a>
                 </div>

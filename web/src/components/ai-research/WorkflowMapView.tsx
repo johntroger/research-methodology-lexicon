@@ -29,9 +29,11 @@ import {
   StageId,
   computeWorkflowRecommendation,
 } from "@/lib/ai-research-data";
+import { tx, useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import { AI_STAGE_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
 
 interface WorkflowMapViewProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   projectContext: ResearchProjectContext;
   onChangeContext: (ctx: ResearchProjectContext) => void;
   onJumpToToolsForStage: (stageId: StageId) => void;
@@ -57,7 +59,10 @@ export default function WorkflowMapView({
   onJumpToPrompt,
   onToast,
 }: WorkflowMapViewProps) {
-  const isEn = languageMode === "en";
+  const { localizePath } = useLanguage();
+  const isZh = languageMode === "zh";
+  const isEn = languageMode !== "vi";
+  const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
   const [selectedStageId, setSelectedStageId] = useState<StageId>(
     projectContext.stageId
   );
@@ -529,29 +534,31 @@ export default function WorkflowMapView({
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-            {isEn
-              ? "6-Stage Academic Traffic-Light Reference"
-              : "Tra cứu Đèn giao thông theo 6 Giai đoạn Nghiên cứu"}
+            {t(
+              "Tra cứu Đèn giao thông theo 6 Giai đoạn Nghiên cứu",
+              "6-Stage Academic Traffic-Light Reference",
+              "6 阶段学术研究红黄绿灯指南",
+            )}
           </h3>
           <div className="flex flex-wrap gap-2 text-[11px] font-semibold">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              {isEn ? "Recommended" : "Nên dùng"}
+              {t("Nên dùng", "Recommended", "推荐使用")}
             </span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-              {isEn ? "Verify (HITL)" : "Cần kiểm chứng"}
+              {t("Cần kiểm chứng", "Verify (HITL)", "须人工核验 (HITL)")}
             </span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
               <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-              {isEn ? "Prohibited" : "Cấm"}
+              {t("Cấm", "Prohibited", "禁止使用")}
             </span>
           </div>
         </div>
 
         <div
           role="tablist"
-          aria-label={isEn ? "Research stages" : "Các giai đoạn nghiên cứu"}
+          aria-label={t("Các giai đoạn nghiên cứu", "Research stages", "研究阶段")}
           className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"
         >
           {WORKFLOW_STAGES.map((stage) => {
@@ -574,10 +581,10 @@ export default function WorkflowMapView({
                     isActive ? "text-cyan-100" : "text-cyan-600 dark:text-cyan-400"
                   }`}
                 >
-                  {isEn ? `STAGE ${stage.number}` : `BƯỚC ${stage.number}`}
+                  {t(`BƯỚC ${stage.number}`, `STAGE ${stage.number}`, `阶段 ${stage.number}`)}
                 </div>
                 <div className="text-xs font-bold leading-snug">
-                  {isEn ? stage.shortTitleEn : stage.shortTitleVi}
+                  {isZh ? AI_STAGE_ZH[stage.id].shortTitle : isEn ? stage.shortTitleEn : stage.shortTitleVi}
                 </div>
               </button>
             );
@@ -588,10 +595,11 @@ export default function WorkflowMapView({
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
             <h4 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1">
-              {activeStage.number}. {isEn ? activeStage.titleEn : activeStage.titleVi}
+              {activeStage.number}.{" "}
+              {isZh ? AI_STAGE_ZH[activeStage.id].title : isEn ? activeStage.titleEn : activeStage.titleVi}
             </h4>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-              {isEn ? activeStage.summaryEn : activeStage.summaryVi}
+              {isZh ? AI_STAGE_ZH[activeStage.id].summary : isEn ? activeStage.summaryEn : activeStage.summaryVi}
             </p>
           </div>
 
@@ -599,10 +607,10 @@ export default function WorkflowMapView({
             <div className="rounded-xl p-5 bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/50 space-y-3">
               <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-sm">
                 <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>{isEn ? "Green · Recommended Uses" : "Xanh · Nên sử dụng"}</span>
+                <span>{t("Xanh · Nên sử dụng", "Green · Recommended Uses", "绿灯 · 推荐使用")}</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-emerald-950 dark:text-emerald-100 leading-relaxed">
-                {(isEn ? activeStage.greenTasksEn : activeStage.greenTasksVi).map((item, idx) => (
+                {(isZh ? AI_STAGE_ZH[activeStage.id].greenTasks : isEn ? activeStage.greenTasksEn : activeStage.greenTasksVi).map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
                     <span>{item}</span>
@@ -614,10 +622,10 @@ export default function WorkflowMapView({
             <div className="rounded-xl p-5 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 space-y-3">
               <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-sm">
                 <AlertTriangle size={18} className="text-amber-600 dark:text-amber-400 shrink-0" />
-                <span>{isEn ? "Amber · Verify (HITL)" : "Vàng · Cần kiểm chứng chặt"}</span>
+                <span>{t("Vàng · Cần kiểm chứng chặt", "Amber · Verify (HITL)", "黄灯 · 须人工核验 (HITL)")}</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed">
-                {(isEn ? activeStage.amberTasksEn : activeStage.amberTasksVi).map((item, idx) => (
+                {(isZh ? AI_STAGE_ZH[activeStage.id].amberTasks : isEn ? activeStage.amberTasksEn : activeStage.amberTasksVi).map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
                     <span>{item}</span>
@@ -629,10 +637,10 @@ export default function WorkflowMapView({
             <div className="rounded-xl p-5 bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-900/50 space-y-3">
               <div className="flex items-center gap-2 text-rose-800 dark:text-rose-300 font-bold text-sm">
                 <Ban size={18} className="text-rose-600 dark:text-rose-400 shrink-0" />
-                <span>{isEn ? "Red · Prohibited" : "Đỏ · Cấm / Rủi ro rút bài"}</span>
+                <span>{t("Đỏ · Cấm / Rủi ro rút bài", "Red · Prohibited", "红灯 · 严禁使用")}</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-rose-950 dark:text-rose-100 leading-relaxed">
-                {(isEn ? activeStage.redTasksEn : activeStage.redTasksVi).map((item, idx) => (
+                {(isZh ? AI_STAGE_ZH[activeStage.id].redTasks : isEn ? activeStage.redTasksEn : activeStage.redTasksVi).map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0" />
                     <span>{item}</span>
@@ -646,7 +654,7 @@ export default function WorkflowMapView({
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-mono uppercase font-bold text-slate-500 flex items-center gap-1 mr-1">
                 <Wrench size={12} className="text-cyan-600" />
-                {isEn ? "Tools:" : "Công cụ:"}
+                {t("Công cụ:", "Tools:", "推荐工具：")}
               </span>
               {stageTools.map((tool) => (
                 <button
@@ -662,15 +670,21 @@ export default function WorkflowMapView({
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-mono uppercase font-bold text-slate-500 flex items-center gap-1 mr-1">
                 <Compass size={12} className="text-teal-600" />
-                {isEn ? "Links:" : "Liên kết:"}
+                {t("Liên kết:", "Links:", "关联模块：")}
               </span>
-              {activeStage.ecosystemLinks.map((link) => (
+              {activeStage.ecosystemLinks.map((link, idx) => (
                 <Link
                   key={link.href}
-                  href={link.href}
+                  href={localizePath(link.href)}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-800 hover:bg-cyan-100 transition"
                 >
-                  <span>{isEn ? link.labelEn : link.labelVi}</span>
+                  <span>
+                    {isZh
+                      ? AI_STAGE_ZH[activeStage.id].ecosystemLinks[idx] ?? link.labelEn
+                      : isEn
+                        ? link.labelEn
+                        : link.labelVi}
+                  </span>
                   <ArrowRight size={11} />
                 </Link>
               ))}
