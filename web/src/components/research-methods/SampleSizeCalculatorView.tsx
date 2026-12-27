@@ -350,7 +350,10 @@ export default function SampleSizeCalculatorView({
               <div className="space-y-3">
                 <div>
                   <div className="flex justify-between font-bold mb-1">
-                    <span>Cohen&apos;s f (0.10 / 0.25 / 0.40)</span>
+                    <span className="inline-flex items-center gap-1">
+                      <span>Cohen&apos;s f (0.10 / 0.25 / 0.40)</span>
+                      <GlossaryLink slug="effect-size" compact />
+                    </span>
                     <span className="font-mono text-amber-700">{params.cohensF.toFixed(2)}</span>
                   </div>
                   <input type="range" min={0.1} max={0.5} step={0.01} value={params.cohensF} onChange={(e) => patch({ cohensF: Number(e.target.value) })} className="w-full accent-amber-600" />
@@ -427,7 +430,11 @@ export default function SampleSizeCalculatorView({
               <div className="space-y-3">
                 <div>
                   <div className="flex justify-between font-bold mb-1">
-                    <span>Odds Ratio (OR)</span>
+                    <span className="inline-flex items-center gap-1">
+                      <span>Odds Ratio (OR)</span>
+                      <GlossaryLink slug="logistic-regression" compact />
+                      <GlossaryLink slug="events-per-variable-epv" label="EPV ↗" compact />
+                    </span>
                     <span className="font-mono text-amber-700">{params.oddsRatio.toFixed(2)}</span>
                   </div>
                   <input type="range" min={1.2} max={3.5} step={0.05} value={params.oddsRatio} onChange={(e) => patch({ oddsRatio: Number(e.target.value) })} className="w-full accent-amber-600" />
@@ -453,7 +460,10 @@ export default function SampleSizeCalculatorView({
               <div className="space-y-3">
                 <div>
                   <div className="flex justify-between font-bold mb-1">
-                    <span>{t("Sai số biên (±e%)", "Margin of Error (±e%)", "允许抽样误差 (±e%)")}</span>
+                    <span className="inline-flex items-center gap-1">
+                      <span>{t("Sai số biên (±e%)", "Margin of Error (±e%)", "允许抽样误差 (±e%)")}</span>
+                      <GlossaryLink slug="cochran-sample-size-formula" label="Cochran ↗" compact />
+                    </span>
                     <span className="font-mono text-amber-700">±{params.marginErrorPct}%</span>
                   </div>
                   <input type="range" min={1} max={10} step={0.5} value={params.marginErrorPct} onChange={(e) => patch({ marginErrorPct: Number(e.target.value) })} className="w-full accent-amber-600" />
@@ -482,7 +492,10 @@ export default function SampleSizeCalculatorView({
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block font-bold mb-1">Mediation Path a</label>
+                    <label className="inline-flex items-center gap-1 font-bold mb-1">
+                      <span>Mediation Path a</span>
+                      <GlossaryLink slug="mediating-variable" compact />
+                    </label>
                     <select value={params.medPathA} onChange={(e) => patch({ medPathA: e.target.value as "small" | "medium" | "large" })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                       <option value="small">Small (0.14)</option>
                       <option value="medium">Medium (0.39)</option>
@@ -504,7 +517,11 @@ export default function SampleSizeCalculatorView({
             {params.design === "qualitative" && (
               <div className="space-y-3">
                 <div>
-                  <label className="block font-bold mb-1">{t("Trường phái định tính", "Qualitative Tradition", "质性研究传统")}</label>
+                  <label className="inline-flex items-center gap-1 font-bold mb-1">
+                    <span>{t("Trường phái định tính", "Qualitative Tradition", "质性研究传统")}</span>
+                    <GlossaryLink slug="information-power-qualitative" label="Info Power ↗" compact />
+                    <GlossaryLink slug="data-saturation-vs-theoretical-saturation" label="Saturation ↗" compact />
+                  </label>
                   <select value={params.qualDesign} onChange={(e) => patch({ qualDesign: e.target.value as "gioia" | "phenomenology" | "case" | "thematic" })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                     <option value="gioia">Gioia / Grounded Theory</option>
                     <option value="phenomenology">Phenomenology / IPA</option>
@@ -585,14 +602,20 @@ export default function SampleSizeCalculatorView({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <div className="flex justify-between font-bold mb-1">
-                  <span>{t("Phiếu lỗi / Rời bỏ", "Attrition / Invalid", "无效/流失率")}</span>
+                  <span className="inline-flex items-center gap-1">
+                    <span>{t("Phiếu lỗi / Rời bỏ", "Attrition / Invalid", "无效/流失率")}</span>
+                    <GlossaryLink slug="attrition-bias" compact />
+                  </span>
                   <span className="font-mono text-amber-700">{params.attritionPct}%</span>
                 </div>
                 <input type="range" min={0} max={40} step={5} value={params.attritionPct} onChange={(e) => patch({ attritionPct: Number(e.target.value) })} className="w-full accent-emerald-600" />
               </div>
               <div>
                 <div className="flex justify-between font-bold mb-1">
-                  <span>{t("Tỷ lệ phản hồi", "Response Rate", "预期回收率")}</span>
+                  <span className="inline-flex items-center gap-1">
+                    <span>{t("Tỷ lệ phản hồi", "Response Rate", "预期回收率")}</span>
+                    <GlossaryLink slug="non-response-bias" compact />
+                  </span>
                   <span className="font-mono text-emerald-700">{params.responseRatePct}%</span>
                 </div>
                 <input type="range" min={10} max={100} step={5} value={params.responseRatePct} onChange={(e) => patch({ responseRatePct: Number(e.target.value) })} className="w-full accent-emerald-600" />

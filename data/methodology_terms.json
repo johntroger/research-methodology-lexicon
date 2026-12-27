@@ -70145,10 +70145,378 @@
         "model-fit-in-pls-sem",
         "pls-predict"
       ]
+    },
+    {
+      "id": "cochran-sample-size-formula",
+      "term": "Cochran's Sample Size Formula & Finite Population Correction (FPC)",
+      "vietnamese": "Công thức Cỡ mẫu Cochran & Hiệu chỉnh Tổng thể Hữu hạn (FPC)",
+      "vietnamese_variants": [
+        "Công thức Cochran (1977)",
+        "Hiệu chỉnh tổng thể hữu hạn FPC"
+      ],
+      "domain_tags": [
+        "Thiết kế Khảo sát",
+        "Thống kê & Công suất",
+        "Phương pháp Định lượng"
+      ],
+      "domain_tags_en": [
+        "Survey Design",
+        "Statistical Power",
+        "Quantitative Methods"
+      ],
+      "category": "Quantitative & Econometric Methods",
+      "core_definition": "Công thức giải tích kinh điển do William G. Cochran (1977) thiết lập để xác định cỡ mẫu tối thiểu khi ước lượng một tỷ lệ tổng thể (p) ở mức tin cậy định trước (thường 95%, Z = 1.96) và sai số biên cho phép (±e). Khi quy mô tổng thể N hữu hạn và biết trước, công thức được kết hợp với Hiệu chỉnh Tổng thể Hữu hạn (Finite Population Correction – FPC) để giảm bớt cỡ mẫu cần thu mà vẫn giữ nguyên độ chính xác.",
+      "core_definition_en": "The classical analytical formula established by William G. Cochran (1977) to determine the minimum sample size for estimating a population proportion (p) within a target margin of error (±e) at a given confidence level (typically 95%, Z = 1.96). When the target population size N is finite and known, the Finite Population Correction (FPC) adjusts the required sample downward without sacrificing precision.",
+      "operational_mechanism": "Tổng thể lớn/vô hạn: n₀ = (Z² × p × (1 − p)) / e² (với p = 0.5, e = 0.05, Z = 1.96 cho n₀ = 385). Tổng thể hữu hạn N: n = n₀ / (1 + (n₀ − 1) / N).",
+      "operational_mechanism_en": "Infinite population: n₀ = (Z² × p × (1 − p)) / e² (yielding n₀ = 385 at p = 0.5, e = 0.05, Z = 1.96). Finite population N: n = n₀ / (1 + (n₀ − 1) / N).",
+      "benchmarks": "• Mức tin cậy 95%, sai số ±5%, p = 0.5 (phương sai cực đại bảo thủ): n₀ = 385.\n• Sai số ±3%: n₀ = 1.068.",
+      "benchmarks_en": "• At 95% confidence, ±5% margin of error, and conservative p = 0.5: n₀ = 385.\n• At ±3% margin of error: n₀ = 1,068.",
+      "pitfalls": "• BẪY PHẢN BIỆN Q1: Dùng công thức Cochran (hoặc Slovin) để biện minh cỡ mẫu cho mô hình SEM, hồi quy đa biến hay thí nghiệm nhân quả — công thức này chỉ áp dụng cho ước lượng tỷ lệ mô tả.",
+      "pitfalls_en": "• Q1 REVIEWER PITFALL: Using Cochran's (or Slovin's) formula to justify sample size for SEM, regression, or causal experiments—it only applies to descriptive proportion estimation.",
+      "seminal_citation": "Cochran, W. G. (1977). Sampling techniques (3rd ed.). John Wiley & Sons.",
+      "apa_reference": "Cochran, W. G. (1977). Sampling techniques (3rd ed.). John Wiley & Sons.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "sample-size-determination-via-power-analysis",
+        "total-survey-error-tse",
+        "non-response-bias"
+      ]
+    },
+    {
+      "id": "events-per-variable-epv",
+      "term": "Events Per Variable (EPV in Logistic Regression)",
+      "vietnamese": "Số Sự kiện trên Mỗi Biến Giải thích (EPV trong Hồi quy Logistic)",
+      "vietnamese_variants": [
+        "Quy tắc Peduzzi EPV ≥ 10",
+        "Tỷ lệ sự kiện trên biến dự báo"
+      ],
+      "domain_tags": [
+        "Thống kê & Công suất",
+        "Phương pháp Định lượng"
+      ],
+      "domain_tags_en": [
+        "Statistical Power",
+        "Quantitative Methods"
+      ],
+      "category": "Quantitative & Econometric Methods",
+      "core_definition": "Chỉ số đánh giá độ ổn định của ước lượng hợp lý cực đại (Maximum Likelihood) trong hồi quy Logistic và phân tích sống còn Cox, được tính bằng số lượng quan sát thuộc nhóm kết quả ít phổ biến hơn (min(Y=1, Y=0)) chia cho tổng số bậc tự do/biến dự báo (k) đưa vào mô hình.",
+      "core_definition_en": "A diagnostic ratio for Maximum Likelihood estimation stability in logistic regression and Cox proportional hazards models, calculated as the number of observations in the less frequent outcome category divided by the number of predictor parameters (k).",
+      "operational_mechanism": "Nếu tỷ lệ sự kiện dương tính là p₀ (ví dụ p₀ = 0.15) và mô hình có k = 8 biến độc lập, quy tắc Peduzzi et al. (1996) yêu cầu tối thiểu EPV ≥ 10 → cần ít nhất 80 sự kiện → cỡ mẫu tổng N ≥ 80 / 0.15 ≈ 534.",
+      "operational_mechanism_en": "With base event probability p₀ (e.g., 0.15) and k = 8 predictors, Peduzzi et al. (1996) require EPV ≥ 10 (at least 80 events), implying a minimum total sample N ≥ 80 / 0.15 ≈ 534.",
+      "benchmarks": "• Ngưỡng tối thiểu cổ điển (Peduzzi et al., 1996): EPV ≥ 10.\n• Ngưỡng khuyến nghị chặt cho mô hình dự báo lâm sàng/tài chính: EPV ≥ 15–20 (hoặc dùng hồi quy Firth / Ridge Logistic khi sự kiện hiếm).",
+      "benchmarks_en": "• Classic minimum threshold (Peduzzi et al., 1996): EPV ≥ 10.\n• Stricter prediction modeling benchmark: EPV ≥ 15–20 (or Firth penalized likelihood for rare events).",
+      "pitfalls": "• Khi EPV < 10, các hệ số Odds Ratio bị chệch phồng (sparse-data bias), khoảng tin cậy rất rộng và mô hình dễ quá khớp (overfitting).",
+      "pitfalls_en": "• Below EPV = 10, odds ratios suffer sparse-data inflation, wide confidence intervals, and severe overfitting.",
+      "seminal_citation": "Peduzzi, P., Concato, J., Kemper, E., Holford, T. R., & Feinstein, A. R. (1996). A simulation study of the number of events per variable in logistic regression analysis. Journal of Clinical Epidemiology, 49(12), 1373–1379.",
+      "apa_reference": "Peduzzi, P., Concato, J., Kemper, E., Holford, T. R., & Feinstein, A. R. (1996). A simulation study of the number of events per variable in logistic regression analysis. Journal of Clinical Epidemiology, 49(12), 1373–1379.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "logistic-regression",
+        "sample-size-determination-via-power-analysis"
+      ]
+    },
+    {
+      "id": "backdoor-criterion-pearl",
+      "term": "Backdoor Criterion (Pearl's Causal Identification)",
+      "vietnamese": "Tiêu chuẩn Đường Hậu môn / Đường Cửa sau (Backdoor Criterion của Pearl)",
+      "vietnamese_variants": [
+        "Tiêu chuẩn Backdoor",
+        "Tập điều chỉnh tối thiểu trong DAG"
+      ],
+      "domain_tags": [
+        "Kinh tế lượng Nhân quả",
+        "Thiết kế Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Causal Inference",
+        "Research Design"
+      ],
+      "category": "Causal Inference & Experimental Methods",
+      "core_definition": "Quy tắc đồ thị toán học do Judea Pearl đề xuất nhằm xác định tập biến kiểm soát Z hợp lệ để ước lượng không chệch tác động nhân quả toàn phần từ X lên Y trong một Sơ đồ Nhân quả (DAG). Tập Z thỏa mãn Tiêu chuẩn Backdoor nếu: (1) không có biến nào trong Z là hậu duệ (descendant) của X, và (2) Z chặn (d-separate) mọi đường phi nhân quả đi vào X (backdoor paths) nối giữa X và Y.",
+      "core_definition_en": "A graphical identification rule formulated by Judea Pearl specifying when a set of covariates Z suffices to unbiasedly estimate the total causal effect of X on Y in a Directed Acyclic Graph (DAG). Z satisfies the backdoor criterion if (1) no node in Z is a descendant of X, and (2) Z blocks (d-separates) every backdoor path between X and Y that enters X.",
+      "operational_mechanism": "Liệt kê mọi đường nối X và Y có mũi tên chỉ vào X; đưa các biến nhiễu (Confounder) vào tập điều chỉnh Z để đóng đường cửa sau, đồng thời tuyệt đối không đưa biến trung gian (Mediator) hay biến va chạm (Collider) vào Z.",
+      "operational_mechanism_en": "Enumerate all paths between X and Y with an arrow pointing into X; condition on confounders to block open backdoor paths while excluding mediators and colliders.",
+      "benchmarks": "• Khi mọi đường cửa sau đã đóng và không phát sinh Bad Control, tác động nhân quả được nhận diện bằng công thức điều chỉnh P(Y | do(X)) = Σ_z P(Y | X, Z=z) P(Z=z).",
+      "benchmarks_en": "• Once all backdoor paths are blocked without conditioning on bad controls, the causal effect is identified via the backdoor adjustment formula.",
+      "pitfalls": "• 'Kitchen-sink regression' (nhồi tất cả biến quan sát được vào hồi quy mà không vẽ DAG) dễ vô tình mở đường cửa sau qua Collider hoặc chặn mất tác động qua Mediator.",
+      "pitfalls_en": "• 'Kitchen-sink regressions' that control for every available variable without a DAG frequently open collider paths or induce overcontrol bias.",
+      "seminal_citation": "Pearl, J. (2009). Causality: Models, reasoning, and inference (2nd ed.). Cambridge University Press.",
+      "apa_reference": "Pearl, J. (2009). Causality: Models, reasoning, and inference (2nd ed.). Cambridge University Press.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "directed-acyclic-graphs-dags",
+        "d-separation",
+        "confounder",
+        "collider-bias",
+        "overcontrol-bias"
+      ]
+    },
+    {
+      "id": "overcontrol-bias",
+      "term": "Overcontrol Bias (Post-Treatment / Mediator Control Bias)",
+      "vietnamese": "Sai lệch Kiểm soát Quá mức (Overcontrol Bias)",
+      "vietnamese_variants": [
+        "Lỗi kiểm soát biến trung gian",
+        "Post-treatment bias"
+      ],
+      "domain_tags": [
+        "Kinh tế lượng Nhân quả",
+        "Thiết kế Thực nghiệm"
+      ],
+      "domain_tags_en": [
+        "Causal Inference",
+        "Experimental Design"
+      ],
+      "category": "Causal Inference & Experimental Methods",
+      "core_definition": "Dạng sai lệch Bad Control xảy ra khi nhà nghiên cứu đưa một biến trung gian (Mediator M nằm trên đường nhân quả X → M → Y) hoặc hậu duệ của biến can thiệp (post-treatment variable) vào làm biến kiểm soát trong mô hình hồi quy khi mục tiêu là ước lượng tác động nhân quả toàn phần của X lên Y.",
+      "core_definition_en": "A form of bad-control bias that occurs when researchers condition on a mediator (M along the causal pathway X → M → Y) or another post-treatment variable while attempting to estimate the total causal effect of X on Y.",
+      "operational_mechanism": "Giữ cố định M làm triệt tiêu phần tác động gián tiếp đi qua M (thậm chí làm sai lệch cả ước lượng tác động trực tiếp nếu tồn tại biến nhiễu ẩn giữa M và Y), khiến hệ số ước lượng của X bị thu nhỏ giả tạo hoặc đổi dấu.",
+      "operational_mechanism_en": "Holding M constant blocks the indirect causal pathway through M (and can induce collider bias if unmeasured M–Y confounders exist), attenuating or reversing the estimated effect of X.",
+      "benchmarks": "• Nguyên tắc vàng (Cinelli, Forney & Pearl, 2022): Chỉ kiểm soát các biến đo lường TRƯỚC can thiệp (pre-treatment covariates); muốn tách tác động trực tiếp và gián tiếp phải dùng phân tích trung gian nhân quả chuyên biệt.",
+      "benchmarks_en": "• Golden rule (Cinelli, Forney & Pearl, 2022): Adjust only for pre-treatment confounders when estimating total effects; use formal causal mediation analysis to decompose direct vs. indirect paths.",
+      "pitfalls": "• Ví dụ kinh điển: Khi đánh giá tác động của đào tạo AI (X) lên năng suất làm việc (Y), nếu đưa 'số giờ sử dụng công cụ AI' (M) vào làm biến kiểm soát sẽ làm biến mất gần hết tác động thật của khóa đào tạo.",
+      "pitfalls_en": "• Classic example: Controlling for 'hours using AI tools' (M) when estimating the total effect of AI training (X) on productivity (Y) masks the true training effect.",
+      "seminal_citation": "Cinelli, C., Forney, A., & Pearl, J. (2022). A crash course in good and bad controls. Sociological Methods & Research, 53(3), 1071–1104.",
+      "apa_reference": "Cinelli, C., Forney, A., & Pearl, J. (2022). A crash course in good and bad controls. Sociological Methods & Research, 53(3), 1071–1104.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "backdoor-criterion-pearl",
+        "collider-bias",
+        "mediating-variable",
+        "directed-acyclic-graphs-dags"
+      ]
+    },
+    {
+      "id": "information-power-qualitative",
+      "term": "Information Power (Qualitative Sample Size Model)",
+      "vietnamese": "Sức mạnh Thông tin (Information Power trong Nghiên cứu Định tính)",
+      "vietnamese_variants": [
+        "Mô hình Information Power của Malterud",
+        "Lập luận cỡ mẫu định tính"
+      ],
+      "domain_tags": [
+        "Phương pháp Định tính",
+        "Thiết kế Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Qualitative Methods",
+        "Research Design"
+      ],
+      "category": "Qualitative & Configurational Methods",
+      "core_definition": "Khung lập luận cỡ mẫu định tính do Malterud, Siersma & Guassora (2016) đề xuất nhằm bổ sung/thay thế cách viện dẫn bão hòa chung chung. Nguyên tắc cốt lõi: mẫu càng giàu thông tin liên quan trực tiếp đến mục tiêu nghiên cứu thì càng cần ít người tham gia hơn, được đánh giá qua 5 chiều: (1) Mục tiêu nghiên cứu (hẹp/rộng), (2) Tính đặc thù của mẫu, (3) Nền tảng lý thuyết, (4) Chất lượng đối thoại phỏng vấn, và (5) Chiến lược phân tích (đơn trường hợp hay so sánh liên trường hợp).",
+      "core_definition_en": "A qualitative sample size justification framework introduced by Malterud, Siersma, and Guassora (2016) asserting that the more relevant information a sample holds for the study aim, the fewer participants are needed. Information power is evaluated across five dimensions: study aim (narrow vs. broad), sample specificity, established theory, dialogue quality, and analysis strategy (case vs. cross-case).",
+      "operational_mechanism": "Nhà nghiên cứu đánh giá trước và rà soát lại trong quá trình thu thập dữ liệu theo 5 tiêu chí trên để biện minh thuyết phục vì sao cỡ mẫu 10–15 phỏng vấn sâu (mục tiêu hẹp, chuyên gia tinh hoa, đối thoại sâu) là đủ mạnh, trong khi đề tài đa tầng/khám phá rộng cần 25–40 cuộc phỏng vấn.",
+      "operational_mechanism_en": "Researchers appraise all five dimensions iteratively during fieldwork to justify why a focused expert study may require 10–15 interviews whereas a broad cross-case study requires 25–40.",
+      "benchmarks": "• Kết hợp báo cáo đồng thời Information Power (5 chiều) + bằng chứng Bão hòa mã hóa thực nghiệm (chỉ rõ từ cuộc phỏng vấn thứ mấy không còn phát sinh mã bậc 1 mới).",
+      "benchmarks_en": "• Combine explicit Information Power appraisal across all five dimensions with empirical saturation tracking (noting the interview number after which no new 1st-order codes emerge).",
+      "pitfalls": "• Viện dẫn bão hòa như một câu khẩu hiệu mà không phân tích độ đặc thù của mẫu và chất lượng dữ liệu phỏng vấn.",
+      "pitfalls_en": "• Citing saturation generically without documenting sample specificity, interview depth, or analytic scope.",
+      "seminal_citation": "Malterud, K., Siersma, V. D., & Guassora, A. D. (2016). Sample size in qualitative interview studies: Guided by information power. Qualitative Health Research, 26(13), 1753–1760.",
+      "apa_reference": "Malterud, K., Siersma, V. D., & Guassora, A. D. (2016). Sample size in qualitative interview studies: Guided by information power. Qualitative Health Research, 26(13), 1753–1760.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "data-saturation-vs-theoretical-saturation",
+        "gioia-methodology",
+        "thematic-analysis",
+        "phenomenology"
+      ]
+    },
+    {
+      "id": "post-hoc-power-analysis",
+      "term": "Post-Hoc (Observed) Power Analysis",
+      "vietnamese": "Phân tích Công suất Hậu nghiệm (Post-Hoc Power)",
+      "vietnamese_variants": [
+        "Lực thống kê quan sát được",
+        "Observed Power"
+      ],
+      "domain_tags": [
+        "Thống kê & Công suất",
+        "Phương pháp Định lượng"
+      ],
+      "domain_tags_en": [
+        "Statistical Power",
+        "Quantitative Methods"
+      ],
+      "category": "Quantitative & Econometric Methods",
+      "core_definition": "Phép tính công suất thống kê được thực hiện SAU khi đã thu thập dữ liệu với cỡ mẫu N thực tế. Cần phân biệt rạch ròi: tính Post-hoc power dựa trên kích thước tác động kỳ vọng theo lý thuyết/y văn giúp đánh giá mức độ nhạy của mẫu đã thu, trong khi tính 'Observed Power' bằng cách thay trực tiếp hiệu ứng quan sát được từ chính mẫu đó là sai lầm thống kê vì nó chỉ là hàm biến đổi 1–1 của trị số p.",
+      "core_definition_en": "A statistical power calculation performed after data collection given the realized sample size N. Crucially, evaluating power against a theoretically meaningful benchmark effect size is informative, whereas computing 'observed power' by plugging in the study's own noisy sample effect size is statistically fallacious because it is merely a 1-to-1 transformation of the p-value.",
+      "operational_mechanism": "Thay vì báo cáo Observed Power cho kết quả không có ý nghĩa (p > 0.05), các tạp chí Q1 yêu cầu báo cáo khoảng tin cậy 95% (Confidence Interval) và thực hiện Phân tích độ nhạy (Sensitivity Analysis — tìm MDE với N đã thu).",
+      "operational_mechanism_en": "Rather than reporting observed power for null results (p > 0.05), Q1 journals recommend reporting 95% confidence intervals and a sensitivity power analysis (MDE for realized N).",
+      "benchmarks": "• Nếu thực hiện kiểm tra hậu nghiệm theo yêu cầu phản biện, hãy dùng effect size lấy từ meta-analysis trước đó hoặc tính MDE tại power = 80%.",
+      "benchmarks_en": "• When reviewers request post-hoc power checks, anchor the calculation to prior meta-analytic effect sizes or report the MDE at 80% power.",
+      "pitfalls": "• BẪY THỐNG KÊ (Hoenig & Heisey, 2001): Dùng p > 0.05 và Observed Power thấp để kết luận 'nếu mẫu lớn hơn thì sẽ có ý nghĩa' — lập luận này hoàn toàn tuần hoàn và bị phản biện Q1 bác bỏ.",
+      "pitfalls_en": "• STATISTICAL FALLACY (Hoenig & Heisey, 2001): Using low observed power from a non-significant test to claim an effect would appear in a larger sample is circular and mathematically uninformative.",
+      "seminal_citation": "Hoenig, J. M., & Heisey, D. M. (2001). The abuse of power: The pervasive fallacy of power calculations for data analysis. The American Statistician, 55(1), 19–24.",
+      "apa_reference": "Hoenig, J. M., & Heisey, D. M. (2001). The abuse of power: The pervasive fallacy of power calculations for data analysis. The American Statistician, 55(1), 19–24.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "sample-size-determination-via-power-analysis",
+        "sensitivity-statistical-power",
+        "minimum-detectable-effect-mde"
+      ]
+    },
+    {
+      "id": "snowballing-citation-chaining",
+      "term": "Snowballing (Backward & Forward Citation Chaining)",
+      "vietnamese": "Truy vết Trích dẫn Xuôi & Ngược (Snowballing / Citation Chaining)",
+      "vietnamese_variants": [
+        "Kỹ thuật quả cầu tuyết trong tổng quan tài liệu",
+        "Backward & Forward Snowballing"
+      ],
+      "domain_tags": [
+        "Phương pháp Tổng quan Tài liệu",
+        "Khoa học Thông tin"
+      ],
+      "domain_tags_en": [
+        "Literature Review Methods",
+        "Information Retrieval"
+      ],
+      "category": "Review & Evidence Synthesis",
+      "core_definition": "Kỹ thuật tìm kiếm bổ trợ trong tổng quan hệ thống và tổng quan phạm vi bằng cách lần theo mạng lưới trích dẫn từ tập bài báo hạt giống đã chọn: Backward Snowballing (rà soát danh mục tài liệu tham khảo của bài đã chọn để tìm các công trình nền tảng trước đó) và Forward Snowballing (tìm các bài báo mới hơn đã trích dẫn bài đã chọn qua Scopus/WoS/Google Scholar).",
+      "core_definition_en": "A complementary literature search technique in systematic and scoping reviews that traverses citation networks from included seed papers: Backward Snowballing examines reference lists to capture earlier foundational works, while Forward Snowballing tracks newer studies citing those papers via Scopus, Web of Science, or Google Scholar.",
+      "operational_mechanism": "Thực hiện lặp lại sau vòng sàng lọc toàn văn đầu tiên; mọi bài tìm thêm từ Snowballing được báo cáo riêng vào nhánh 'Identification of studies via other methods' trong sơ đồ PRISMA 2020.",
+      "operational_mechanism_en": "Executed iteratively after initial full-text screening; records added via citation chaining are reported in the 'Identification of studies via other methods' branch of the PRISMA 2020 flow diagram.",
+      "benchmarks": "• Đặc biệt hiệu quả ở các lĩnh vực liên ngành (như AI trong Marketing/Quản trị), nơi các tác giả dùng thuật ngữ rất khác nhau khiến chuỗi Boolean đơn thuần dễ bỏ sót 15%–30% bài quan trọng.",
+      "benchmarks_en": "• Especially valuable in interdisciplinary domains (e.g., AI in Marketing/Management) where inconsistent terminology causes keyword-only Boolean searches to miss 15%–30% of relevant papers.",
+      "pitfalls": "• Chỉ làm Snowballing mà không ghi lại số lượng bản ghi bổ sung và tiêu chí sàng lọc áp dụng cho chúng.",
+      "pitfalls_en": "• Performing citation chaining informally without logging exact counts and applying identical eligibility criteria.",
+      "seminal_citation": "Wohlin, C. (2014). Guidelines for snowballing in systematic literature studies and a replication in software engineering. Proceedings of the 18th International Conference on Evaluation and Assessment in Software Engineering (EASE), 1–10.",
+      "apa_reference": "Wohlin, C. (2014). Guidelines for snowballing in systematic literature studies and a replication in software engineering. Proceedings of the 18th International Conference on Evaluation and Assessment in Software Engineering, 1–10.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "systematic-literature-review",
+        "prisma-2020-statement",
+        "prisma-s-search-reporting",
+        "boolean-search-strategy"
+      ]
+    },
+    {
+      "id": "grey-literature",
+      "term": "Grey Literature (Systematic & Scoping Reviews)",
+      "vietnamese": "Tài liệu Xám (Grey Literature)",
+      "vietnamese_variants": [
+        "Văn liệu xám",
+        "Báo cáo kỹ thuật, tiền ấn phẩm & luận án"
+      ],
+      "domain_tags": [
+        "Phương pháp Tổng quan Tài liệu",
+        "Xuất bản Học thuật"
+      ],
+      "domain_tags_en": [
+        "Literature Review Methods",
+        "Scholarly Publishing"
+      ],
+      "category": "Review & Evidence Synthesis",
+      "core_definition": "Các tài liệu nghiên cứu và báo cáo tri thức được sản xuất ngoài hệ thống xuất bản thương mại/tạp chí bình duyệt truyền thống, bao gồm báo cáo của tổ chức quốc tế (World Bank, OECD, WHO), bản thảo tiền ấn phẩm (preprints trên SSRN, arXiv, OSF), luận án tiến sĩ, kỷ yếu hội nghị và báo cáo chính sách. Việc cân nhắc tài liệu xám giúp giảm thiên lệch xuất bản (Publication Bias) trong tổng quan hệ thống và tổng quan phạm vi.",
+      "core_definition_en": "Research outputs and evidence produced outside traditional commercial peer-reviewed publishing channels, including institutional reports (World Bank, OECD, WHO), working papers/preprints (SSRN, arXiv, OSF), doctoral dissertations, conference proceedings, and policy briefs. Incorporating grey literature helps mitigate publication bias in systematic and scoping reviews.",
+      "operational_mechanism": "Trong tổng quan quản trị và khoa học xã hội (Adams, Smart & Huff, 2017), tài liệu xám được phân thành 3 tầng theo độ tin cậy truy xuất (Tier 1: sách/báo cáo chính phủ/think-tank; Tier 2: báo cáo thường niên/hội thảo; Tier 3: blog/bài đăng mạng xã hội) để quyết định ngưỡng đưa vào hợp lý.",
+      "operational_mechanism_en": "In management and social-science reviews (Adams, Smart & Huff, 2017), grey literature is stratified into three tiers of outlet control and retrievability to guide transparent inclusion decisions.",
+      "benchmarks": "• Cần nêu rõ trong tiêu chí lựa chọn (Inclusion/Exclusion Criteria) có bao gồm tài liệu xám hay chỉ giới hạn ở bài báo tạp chí bình duyệt (peer-reviewed journal articles) và giải thích lý do.",
+      "benchmarks_en": "• Explicitly state and justify whether grey literature is included or excluded in the review's eligibility criteria.",
+      "pitfalls": "• Trộn lẫn tài liệu xám chưa qua bình duyệt ngang hàng với nghiên cứu Q1 mà không có bước thẩm định chất lượng (Quality Appraisal) hoặc phân tích độ nhạy riêng.",
+      "pitfalls_en": "• Pooling unrefereed grey sources with peer-reviewed studies without quality appraisal or sensitivity checks.",
+      "seminal_citation": "Adams, R. J., Smart, P., & Huff, A. S. (2017). Shades of grey: Guidelines for working with the grey literature in systematic reviews for management and organizational studies. International Journal of Management Reviews, 19(4), 432–454.",
+      "apa_reference": "Adams, R. J., Smart, P., & Huff, A. S. (2017). Shades of grey: Guidelines for working with the grey literature in systematic reviews for management and organizational studies. International Journal of Management Reviews, 19(4), 432–454.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "scoping-review",
+        "systematic-literature-review",
+        "inclusion-exclusion-criteria",
+        "prisma-2020-statement"
+      ]
+    },
+    {
+      "id": "inclusion-exclusion-criteria",
+      "term": "Inclusion & Exclusion Criteria (Eligibility Criteria)",
+      "vietnamese": "Tiêu chí Lựa chọn và Loại trừ (Inclusion & Exclusion Criteria)",
+      "vietnamese_variants": [
+        "Tiêu chí sàng lọc tài liệu",
+        "Eligibility Criteria trong PRISMA"
+      ],
+      "domain_tags": [
+        "Phương pháp Tổng quan Tài liệu",
+        "Thiết kế Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Literature Review Methods",
+        "Research Design"
+      ],
+      "category": "Review & Evidence Synthesis",
+      "core_definition": "Bộ quy tắc khách quan được xác lập trước khi sàng lọc (a priori) nhằm quyết định một bài báo hay đối tượng nghiên cứu có đủ điều kiện đưa vào mẫu phân tích cuối cùng hay không. Trong tổng quan hệ thống (PRISMA 2020 / SPAR-4-SLR), tiêu chí thường phủ 6 trục: khung khái niệm (PCC/PICO), khoảng thời gian, ngôn ngữ, loại tài liệu, chất lượng tạp chí và thiết kế nghiên cứu.",
+      "core_definition_en": "A pre-specified (a priori), objective rule set governing whether a study or participant qualifies for inclusion in the final analytical sample. In systematic reviews (PRISMA 2020 / SPAR-4-SLR), eligibility criteria typically span conceptual scope (PCC/PICO), publication window, language, document type, outlet quality, and study design.",
+      "operational_mechanism": "Hai người sàng lọc độc lập áp dụng cùng bảng tiêu chí ở hai vòng (Tiêu đề/Tóm tắt → Toàn văn), tính độ đồng thuận liên người đánh giá (Cohen's κ ≥ 0.80) và ghi rõ lý do loại từng bài ở vòng toàn văn vào sơ đồ PRISMA 2020.",
+      "operational_mechanism_en": "Two independent reviewers apply the same criteria across title/abstract and full-text stages, report inter-rater agreement (Cohen's κ ≥ 0.80), and log explicit full-text exclusion reasons in the PRISMA 2020 flow diagram.",
+      "benchmarks": "• Tiêu chí Inclusion và Exclusion phải nhất quán, không mâu thuẫn và được giải trình cơ sở khoa học (ví dụ vì sao chọn mốc năm 2015 hoặc vì sao chỉ chọn bài thực nghiệm).",
+      "benchmarks_en": "• Inclusion and exclusion rules must be mutually consistent and substantively justified (e.g., justifying start-year cutoffs by a seminal event or technological inflection).",
+      "pitfalls": "• Đặt mốc năm hoặc giới hạn ngôn ngữ tùy tiện không có lập luận khoa học, hoặc thay đổi tiêu chí sau khi đã đọc kết quả (selection bias).",
+      "pitfalls_en": "• Arbitrary date or language cutoffs without rationale, or altering eligibility rules post-hoc after inspecting results.",
+      "seminal_citation": "Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T., Loder, E. W., Mayo-Wilson, E., McDonald, S., ... Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71.",
+      "apa_reference": "Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., ... & Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "prisma-2020-statement",
+        "jbi-pcc-framework",
+        "spar-4-slr-protocol",
+        "cohens-kappa-coefficient"
+      ]
+    },
+    {
+      "id": "few-shot-zero-shot-prompting",
+      "term": "Zero-Shot & Few-Shot Prompting (In-Context Learning)",
+      "vietnamese": "Kỹ thuật Câu lệnh Zero-Shot & Few-Shot (Học theo Ngữ cảnh)",
+      "vietnamese_variants": [
+        "Few-shot prompting",
+        "Zero-shot classification bằng LLM"
+      ],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tính toán"
+      ],
+      "domain_tags_en": [
+        "AI in Research",
+        "Computational Methods"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Hai chiến lược cốt lõi khi dùng Mô hình Ngôn ngữ Lớn (LLM) cho các tác vụ phân loại văn bản, mã hóa định tính hoặc trích xuất dữ liệu trong nghiên cứu: Zero-Shot Prompting chỉ đưa định nghĩa/quy tắc mà không kèm ví dụ mẫu; Few-Shot Prompting cung cấp thêm 2–10 cặp ví dụ đầu vào–đầu ra chuẩn vàng (gold exemplars) ngay trong câu lệnh để mô hình học theo ngữ cảnh (In-Context Learning) mà không cần huấn luyện lại trọng số.",
+      "core_definition_en": "Two core prompting paradigms for deploying Large Language Models (LLMs) in text classification, qualitative coding, and data extraction: Zero-Shot Prompting supplies only task instructions and codebook definitions without examples, whereas Few-Shot Prompting includes 2–10 gold-standard input–output exemplars directly in the prompt to trigger In-Context Learning without parameter fine-tuning.",
+      "operational_mechanism": "Trong phân tích nội dung học thuật, Few-Shot Prompting với các ví dụ biên (edge cases) thường cải thiện rõ rệt độ đồng thuận Cohen's κ và F1-score giữa LLM và nhà nghiên cứu so với Zero-Shot.",
+      "operational_mechanism_en": "In scholarly content analysis, Few-Shot Prompting featuring well-chosen boundary cases typically outperforms Zero-Shot prompting on human–AI Cohen's κ and F1-score.",
+      "benchmarks": "• Nên so sánh định lượng hiệu năng Zero-Shot vs Few-Shot trên tập kiểm định thủ công (n = 100–200 mẫu) trước khi chạy toàn bộ kho dữ liệu.",
+      "benchmarks_en": "• Benchmark Zero-Shot vs. Few-Shot performance on a human-labeled validation set (n = 100–200 items) prior to scaling across the full corpus.",
+      "pitfalls": "• Chọn ví dụ Few-Shot mất cân đối lớp (class imbalance) làm mô hình thiên lệch dự đoán về nhãn xuất hiện nhiều nhất trong prompt.",
+      "pitfalls_en": "• Providing imbalanced few-shot exemplars biases the model toward over-predicting the majority class shown in the prompt.",
+      "seminal_citation": "Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D., Wu, J., Winter, C., ... Amodei, D. (2020). Language models are few-shot learners. Advances in Neural Information Processing Systems, 33, 1877–1901.",
+      "apa_reference": "Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). Language models are few-shot learners. Advances in Neural Information Processing Systems, 33, 1877–1901.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "prompt-engineering-research",
+        "large-language-models-in-research",
+        "cohens-kappa-coefficient"
+      ]
     }
   ],
   "last_updated": "2026-11-19T02:36:18.301Z",
   "version": "11.0-peer-reviewed-bilingual-complete",
   "count": 1725,
-  "total_terms": 1738
+  "total_terms": 1748
 }

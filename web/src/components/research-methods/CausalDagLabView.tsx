@@ -190,6 +190,8 @@ export default function CausalDagLabView({
             })}
           </span>
           <GlossaryLink slug="directed-acyclic-graphs-dags" label="DAG ↗" compact />
+          <GlossaryLink slug="backdoor-criterion-pearl" label="Backdoor ↗" compact />
+          <GlossaryLink slug="overcontrol-bias" label="Overcontrol ↗" compact />
           <GlossaryLink slug="d-separation" label="d-Separation ↗" compact />
         </div>
         <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">

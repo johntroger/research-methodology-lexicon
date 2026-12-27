@@ -368,6 +368,7 @@ export default function PromptLibraryView({
                 )}
               </span>
               <GlossaryLink slug="prompt-engineering-research" label="Prompt Engineering ↗" compact />
+              <GlossaryLink slug="few-shot-zero-shot-prompting" label="Few-Shot ↗" compact />
               <GlossaryLink slug="ai-hallucination" label="AI Hallucination ↗" compact />
             </h2>
           </div>

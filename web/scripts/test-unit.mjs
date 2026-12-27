@@ -90,7 +90,7 @@ test("lexicon_index.json exists and is >75% smaller than methodology_terms.json"
   assert.equal(parsed.terms[0]._lite, true);
 });
 
-test("dictionary-links.ts: 100% of linked slugs exist in lexicon_index.json", () => {
+test("dictionary-links.ts & inline GlossaryLink: 100% of linked slugs exist in lexicon_index.json", () => {
   const litePath = path.join(WEB_ROOT, "public", "data", "lexicon_index.json");
   const linksPath = path.join(WEB_ROOT, "src", "lib", "dictionary-links.ts");
   const indexIds = new Set(
@@ -100,5 +100,23 @@ test("dictionary-links.ts: 100% of linked slugs exist in lexicon_index.json", ()
   const slugs = [...new Set([...src.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]))];
   assert.ok(slugs.length >= 40, `Expected at least 40 unique slugs, found ${slugs.length}`);
   const missing = slugs.filter((s) => !indexIds.has(s));
-  assert.deepEqual(missing, [], `Broken dictionary slugs found: ${missing.join(", ")}`);
+  assert.deepEqual(missing, [], `Broken dictionary-links.ts slugs found: ${missing.join(", ")}`);
+
+  // Also scan every inline <GlossaryLink slug="..." /> across web/src
+  const walk = (dir, out = []) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p, out);
+      else if (p.endsWith(".tsx") || p.endsWith(".ts")) out.push(p);
+    }
+    return out;
+  };
+  const brokenInline = [];
+  for (const f of walk(path.join(WEB_ROOT, "src"))) {
+    const content = fs.readFileSync(f, "utf8");
+    for (const m of content.matchAll(/<GlossaryLink[^>]*slug="([^"]+)"/g)) {
+      if (!indexIds.has(m[1])) brokenInline.push(`${path.basename(f)}:${m[1]}`);
+    }
+  }
+  assert.deepEqual(brokenInline, [], `Broken inline GlossaryLink slugs: ${brokenInline.join(", ")}`);
 });

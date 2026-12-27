@@ -205,6 +205,8 @@ export default function BooleanLiveWorkbench({
             </span>
             <GlossaryLink slug="boolean-search-strategy" label="Boolean ↗" compact />
             <GlossaryLink slug="prisma-s-search-reporting" label="PRISMA-S ↗" compact />
+            <GlossaryLink slug="snowballing-citation-chaining" label="Snowballing ↗" compact />
+            <GlossaryLink slug="grey-literature" label="Grey Lit ↗" compact />
           </h2>
         </div>
 
