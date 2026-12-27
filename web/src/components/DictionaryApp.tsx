@@ -106,6 +106,7 @@ interface DictionaryAppProps {
 // Bộ nhớ đệm phía client giúp chuyển trang trong SPA không cần tải lại JSON tĩnh
 let cachedClientTerms: MethodologyTerm[] | null = null;
 let cachedClientAcronyms: Record<string, AcademicAcronym> | null = null;
+const cachedFullTerms = new Map<string, MethodologyTerm>();
 
 function normalizeClientText(val: unknown): string {
   if (Array.isArray(val)) {
@@ -170,8 +171,9 @@ export default function DictionaryApp({
     () => !hasServerData && !cachedClientTerms
   );
   const [dataLoadError, setDataLoadError] = useState<boolean>(false);
+  const [fullTermVersion, setFullTermVersion] = useState<number>(0);
 
-  // Tải kho dữ liệu tĩnh từ /data/*.json qua Static CDN (tránh nhúng 9.6MB vào ISR payload)
+  // Tải chỉ mục siêu nhẹ (/data/lexicon_index.json ~1.69 MB thay vì 9.48 MB) + acronyms
   useEffect(() => {
     if (terms.length > 0) {
       setIsDataLoading(false);
@@ -182,11 +184,16 @@ export default function DictionaryApp({
     setIsDataLoading(true);
     setDataLoadError(false);
 
+    const fetchTermsIndex = async () => {
+      const liteRes = await fetch("/data/lexicon_index.json", { cache: "force-cache" });
+      if (liteRes.ok) return liteRes.json();
+      const fullRes = await fetch("/data/methodology_terms.json", { cache: "force-cache" });
+      if (!fullRes.ok) throw new Error(`Terms HTTP ${fullRes.status}`);
+      return fullRes.json();
+    };
+
     Promise.all([
-      fetch("/data/methodology_terms.json", { cache: "force-cache" }).then((r) => {
-        if (!r.ok) throw new Error(`Terms HTTP ${r.status}`);
-        return r.json();
-      }),
+      fetchTermsIndex(),
       fetch("/data/acronyms.json", { cache: "force-cache" }).then((r) => {
         if (!r.ok) throw new Error(`Acronyms HTTP ${r.status}`);
         return r.json();
@@ -548,10 +555,41 @@ export default function DictionaryApp({
     return res;
   }, [deferredSearchQuery, filterType, searchEngine, terms, acronyms, bookmarksSet, languageMode]);
 
-  // Lấy mục từ chi tiết đang được chọn (O(1) qua termsMap)
+  // Tải chi tiết đầy đủ theo nhu cầu (~4 KB qua CDN /api/terms/[id]) khi người dùng chọn mục từ từ bản chỉ mục nhẹ
+  useEffect(() => {
+    if (!selectedId || selectedId.startsWith("acronym-")) return;
+    if (cachedFullTerms.has(selectedId)) return;
+
+    const stub = termsMap.get(selectedId) as (MethodologyTerm & { _lite?: boolean }) | undefined;
+    if (stub && !stub._lite) {
+      cachedFullTerms.set(selectedId, stub);
+      return;
+    }
+
+    const controller = new AbortController();
+    fetch(`/api/terms/${encodeURIComponent(selectedId)}`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.term || controller.signal.aborted) return;
+        const fullTerm = normalizeClientTerm(data.term as Record<string, unknown>);
+        cachedFullTerms.set(selectedId, fullTerm);
+        setFullTermVersion((v) => v + 1);
+      })
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        console.warn("[DictionaryApp] On-demand term detail fetch failed:", err);
+      });
+
+    return () => controller.abort();
+  }, [selectedId, termsMap]);
+
+  // Lấy mục từ chi tiết đang được chọn (ưu tiên bản đầy đủ đã tải, fallback O(1) qua termsMap)
   const activeTerm = useMemo(() => {
-    return termsMap.get(selectedId);
-  }, [termsMap, selectedId]);
+    if (!selectedId) return undefined;
+    return cachedFullTerms.get(selectedId) ?? termsMap.get(selectedId);
+  }, [termsMap, selectedId, fullTermVersion]);
 
   const activeAcronym = useMemo(() => {
     if (selectedId.startsWith("acronym-")) {

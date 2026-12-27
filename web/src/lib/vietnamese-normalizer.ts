@@ -47,22 +47,76 @@ export function expandQueryVariants(query: string): string[] {
   return Array.from(variants);
 }
 
+const CJK_CHAR_RE = /[\u4e00-\u9fff]/;
+const CJK_SEQ_RE = /[\u4e00-\u9fff]+/g;
+
+let zhSegmenter: Intl.Segmenter | null = null;
+function getZhSegmenter(): Intl.Segmenter | null {
+  if (zhSegmenter !== null) return zhSegmenter;
+  try {
+    if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
+      zhSegmenter = new Intl.Segmenter("zh", { granularity: "word" });
+      return zhSegmenter;
+    }
+  } catch {
+    // Fallback to CJK bigrams below
+  }
+  return null;
+}
+
+function emitCjkTokens(segment: string, tokens: Set<string>): void {
+  const segmenter = getZhSegmenter();
+  if (segmenter) {
+    for (const part of segmenter.segment(segment)) {
+      if (part.isWordLike) {
+        const w = part.segment.trim();
+        if (w.length > 0) tokens.add(w);
+      }
+    }
+  }
+  // Emit CJK bigrams (and single char for 1-char queries) for reliable substring matching
+  const chars = Array.from(segment);
+  if (chars.length === 1) {
+    tokens.add(chars[0]);
+  } else {
+    for (let i = 0; i < chars.length - 1; i++) {
+      tokens.add(chars[i] + chars[i + 1]);
+    }
+  }
+}
+
 /**
  * Hàm phân tách từ (Tokenizer) tích hợp vào MiniSearch
+ * Hỗ trợ đầy đủ Tiếng Việt (có dấu/không dấu), Tiếng Anh và Tiếng Trung (CJK Intl.Segmenter + bigram)
  */
 export function customTokenizer(text: string): string[] {
   if (!text) return [];
   const normalized = text.normalize("NFC").toLowerCase();
-  
-  // Tách theo khoảng trắng, dấu gạch ngang, dấu gạch chéo, dấu ngoặc
-  const rawTokens = normalized.split(/[\s\-_\/(),;:.+*&]+/);
+
+  // Tách theo khoảng trắng, dấu câu ASCII và dấu câu CJK
+  const rawTokens = normalized.split(/[\s\-_\/(),;:.+*&，。、；：！？（）【】《》“”‘’]+/);
   const tokens = new Set<string>();
 
   for (const token of rawTokens) {
     const trimmed = token.trim();
-    if (trimmed.length > 0) {
-      tokens.add(trimmed);
-      // Thêm token không dấu vào chỉ mục
+    if (trimmed.length === 0) continue;
+
+    tokens.add(trimmed);
+
+    if (CJK_CHAR_RE.test(trimmed)) {
+      const cjkRuns = trimmed.match(CJK_SEQ_RE);
+      if (cjkRuns) {
+        for (const run of cjkRuns) {
+          emitCjkTokens(run, tokens);
+        }
+      }
+      // Also emit any non-CJK alphanumeric parts attached to CJK (e.g. "PLS-SEM模型")
+      const latinParts = trimmed.replace(CJK_SEQ_RE, " ").trim().split(/\s+/);
+      for (const lp of latinParts) {
+        if (lp.length > 0) tokens.add(lp);
+      }
+    } else {
+      // Thêm token tiếng Việt không dấu vào chỉ mục
       const toneFree = removeVietnameseTones(trimmed);
       if (toneFree !== trimmed) {
         tokens.add(toneFree);

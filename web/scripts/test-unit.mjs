@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+import {
+  customTokenizer,
+  expandQueryVariants,
+  removeVietnameseTones,
+} from "../src/lib/vietnamese-normalizer.ts";
+import {
+  filterAndScoreDatasets,
+  getDomainForCategory,
+  normVn,
+} from "../src/lib/datasets-helpers.ts";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WEB_ROOT = path.resolve(__dirname, "..");
+
+test("vietnamese-normalizer: removes tones and handles đ/Đ", () => {
+  assert.equal(removeVietnameseTones("Độ tin cậy tổng hợp"), "Do tin cay tong hop");
+  assert.equal(removeVietnameseTones("Phương pháp định lượng"), "Phuong phap dinh luong");
+});
+
+test("vietnamese-normalizer: expands hyphenated and tone-free variants", () => {
+  const variants = expandQueryVariants("PLS-SEM");
+  assert.ok(variants.includes("pls-sem"));
+  assert.ok(variants.includes("pls sem"));
+});
+
+test("vietnamese-normalizer: tokenizes Vietnamese, English, and Chinese (CJK)", () => {
+  const viTokens = customTokenizer("Giá trị phân biệt (HTMT)");
+  assert.ok(viTokens.includes("gia"));
+  assert.ok(viTokens.includes("htmt"));
+
+  const zhTokens = customTokenizer("结构方程模型与PLS-SEM验证");
+  assert.ok(zhTokens.includes("结构"), "Should segment CJK word/bigram '结构'");
+  assert.ok(zhTokens.includes("方程"), "Should segment CJK word/bigram '方程'");
+  assert.ok(zhTokens.includes("模型"), "Should segment CJK word/bigram '模型'");
+  assert.ok(zhTokens.includes("pls") || zhTokens.includes("sem"), "Should keep attached Latin tokens");
+});
+
+test("datasets-helpers: domain mapping & search scoring", () => {
+  assert.equal(normVn("Thương mại điện tử"), "thuong mai dien tu");
+  assert.equal(getDomainForCategory("marketing_and_consumer"), "biz_mkt");
+  assert.equal(getDomainForCategory("vietnam_and_asean"), "vn_asean");
+
+  const sample = [
+    {
+      name: "World Bank Open Data",
+      url: "https://data.worldbank.org",
+      cat_key: "macroeconomics",
+      cat: "Macroeconomics",
+      cat_vi: "Kinh tế vĩ mô",
+      featured: true,
+      has_vietnam: true,
+    },
+    {
+      name: "Consumer Behavior Survey",
+      url: "https://example.org/consumer",
+      cat_key: "marketing_and_consumer",
+      cat: "Marketing",
+      cat_vi: "Marketing & Hành vi tiêu dùng",
+      featured: false,
+      has_vietnam: false,
+    },
+  ];
+
+  const hits = filterAndScoreDatasets(sample, { query: "consumer" });
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0].name, "Consumer Behavior Survey");
+
+  const vnHits = filterAndScoreDatasets(sample, { onlyVietnam: true });
+  assert.equal(vnHits.length, 1);
+  assert.equal(vnHits[0].name, "World Bank Open Data");
+});
+
+test("lexicon_index.json exists and is >75% smaller than methodology_terms.json", () => {
+  const fullPath = path.join(WEB_ROOT, "public", "data", "methodology_terms.json");
+  const litePath = path.join(WEB_ROOT, "public", "data", "lexicon_index.json");
+
+  assert.ok(fs.existsSync(litePath), "lexicon_index.json must exist");
+  const fullSize = fs.statSync(fullPath).size;
+  const liteSize = fs.statSync(litePath).size;
+  assert.ok(liteSize < fullSize * 0.25, `Expected lite (${liteSize}) < 25% of full (${fullSize})`);
+
+  const parsed = JSON.parse(fs.readFileSync(litePath, "utf8"));
+  assert.ok(Array.isArray(parsed.terms) && parsed.terms.length > 1000);
+  assert.equal(parsed.terms[0]._lite, true);
+});

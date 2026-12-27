@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:i18n": "node scripts/check-trilingual-purity.mjs"
+    "sync:data": "node scripts/build-dictionary-assets.mjs",
+    "test:i18n": "node scripts/check-trilingual-purity.mjs",
+    "test:unit": "node --test scripts/test-unit.mjs",
+    "test": "npm run test:i18n && npm run test:unit"
   },
   "dependencies": {
     "firebase": "^13.1.0",
