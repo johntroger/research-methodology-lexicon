@@ -1916,7 +1916,7 @@ export async function fetchDatasetsCatalog(): Promise<DatasetsPayload> {
   // 1. Ưu tiên Workers API (đã kèm sẵn nhãn tiếng Việt name_vi / cat_vi)
   try {
     const res = await fetch(WORKER_DATASETS_API_URL, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 86400 },
       headers: { Accept: "application/json" },
     });
     if (res.ok) {
@@ -1932,7 +1932,7 @@ export async function fetchDatasetsCatalog(): Promise<DatasetsPayload> {
   // 2. Fallback sang file JSON gốc trên GitHub
   try {
     const res = await fetch(GITHUB_RAW_DATASETS_URL, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 86400 },
       headers: { Accept: "application/json" },
     });
     if (res.ok) {

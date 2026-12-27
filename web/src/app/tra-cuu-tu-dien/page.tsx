@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getAllTerms, getAllAcronyms } from "@/lib/data-loader";
+import { getLexiconStats } from "@/lib/data-loader";
 import DictionaryApp from "@/components/DictionaryApp";
 
 export const dynamic = "force-static";
@@ -14,13 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function DictionaryLookupPage() {
-  const terms = getAllTerms();
-  const acronyms = getAllAcronyms();
+  const stats = getLexiconStats();
 
-  return (
-    <DictionaryApp
-      initialTerms={terms}
-      initialAcronyms={acronyms}
-    />
-  );
+  return <DictionaryApp initialStats={stats} />;
 }

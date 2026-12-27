@@ -91,14 +91,136 @@ import {
 import type { User } from "firebase/auth";
 
 interface DictionaryAppProps {
-  initialTerms: MethodologyTerm[];
-  initialAcronyms: Record<string, AcademicAcronym>;
+  initialTerms?: MethodologyTerm[];
+  initialAcronyms?: Record<string, AcademicAcronym>;
+  initialStats?: {
+    termsCount: number;
+    acronymsCount: number;
+    totalCount: number;
+  };
+}
+
+// Bộ nhớ đệm phía client giúp chuyển trang trong SPA không cần tải lại JSON tĩnh
+let cachedClientTerms: MethodologyTerm[] | null = null;
+let cachedClientAcronyms: Record<string, AcademicAcronym> | null = null;
+
+function normalizeClientText(val: unknown): string {
+  if (Array.isArray(val)) {
+    return val
+      .map((s) => (String(s).trim().startsWith("•") ? String(s).trim() : `• ${String(s).trim()}`))
+      .join("\n");
+  }
+  return typeof val === "string" ? val : "";
+}
+
+function normalizeClientTerm(item: Record<string, unknown>): MethodologyTerm {
+  const apaRef = typeof item.apa_reference === "string" ? item.apa_reference : "";
+  return {
+    ...(item as unknown as MethodologyTerm),
+    id: (typeof item.id === "string" && item.id) || `term-${Math.random().toString(36).substring(2, 9)}`,
+    term: (typeof item.term === "string" && item.term) || "Unnamed Term",
+    ipa: typeof item.ipa === "string" ? item.ipa : "",
+    part_of_speech: typeof item.part_of_speech === "string" ? item.part_of_speech : "Noun",
+    vietnamese: typeof item.vietnamese === "string" ? item.vietnamese : "",
+    vietnamese_variants: Array.isArray(item.vietnamese_variants) ? (item.vietnamese_variants as string[]) : [],
+    domain_tags: Array.isArray(item.domain_tags) && item.domain_tags.length > 0
+      ? (item.domain_tags as string[])
+      : ["Methodology"],
+    category: typeof item.category === "string" ? item.category : "",
+    core_definition: typeof item.core_definition === "string" ? item.core_definition : "",
+    operational_mechanism: typeof item.operational_mechanism === "string" ? item.operational_mechanism : "",
+    paradigm_debates: typeof item.paradigm_debates === "string" ? item.paradigm_debates : "",
+    benchmarks: normalizeClientText(item.benchmarks),
+    pitfalls: normalizeClientText(item.pitfalls),
+    academic_example: typeof item.academic_example === "string" ? item.academic_example : "",
+    syntactic_patterns: typeof item.syntactic_patterns === "string" ? item.syntactic_patterns : "",
+    apa_reporting_rules: typeof item.apa_reporting_rules === "string" ? item.apa_reporting_rules : "",
+    reporting_tips: typeof item.reporting_tips === "string" ? item.reporting_tips : "",
+    vietnam_contextual_note: typeof item.vietnam_contextual_note === "string" ? item.vietnam_contextual_note : "",
+    seminal_citation: typeof item.seminal_citation === "string" ? item.seminal_citation : "",
+    apa_intext: typeof item.apa_intext === "string" ? item.apa_intext : "",
+    apa_reference: apaRef,
+    corpus_variants: Array.isArray(item.corpus_variants)
+      ? (item.corpus_variants as MethodologyTerm["corpus_variants"])
+      : [],
+    related_terms: Array.isArray(item.related_terms) ? (item.related_terms as string[]) : [],
+    tier: (item.tier as MethodologyTerm["tier"]) || (apaRef ? "flagship" : "textbook"),
+    is_flagship: typeof item.is_flagship === "boolean" ? item.is_flagship : Boolean(apaRef.trim().length > 0),
+    benchmarks_en: normalizeClientText(item.benchmarks_en) || undefined,
+    pitfalls_en: normalizeClientText(item.pitfalls_en) || undefined,
+  };
 }
 
 export default function DictionaryApp({
   initialTerms,
-  initialAcronyms
+  initialAcronyms,
+  initialStats,
 }: DictionaryAppProps) {
+  const hasServerData = Boolean(initialTerms && initialTerms.length > 0);
+  const [terms, setTerms] = useState<MethodologyTerm[]>(
+    () => (hasServerData ? initialTerms! : cachedClientTerms ?? [])
+  );
+  const [acronyms, setAcronyms] = useState<Record<string, AcademicAcronym>>(
+    () => (initialAcronyms && Object.keys(initialAcronyms).length > 0 ? initialAcronyms : cachedClientAcronyms ?? {})
+  );
+  const [isDataLoading, setIsDataLoading] = useState<boolean>(
+    () => !hasServerData && !cachedClientTerms
+  );
+  const [dataLoadError, setDataLoadError] = useState<boolean>(false);
+
+  // Tải kho dữ liệu tĩnh từ /data/*.json qua Static CDN (tránh nhúng 9.6MB vào ISR payload)
+  useEffect(() => {
+    if (terms.length > 0) {
+      setIsDataLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setIsDataLoading(true);
+    setDataLoadError(false);
+
+    Promise.all([
+      fetch("/data/methodology_terms.json", { cache: "force-cache" }).then((r) => {
+        if (!r.ok) throw new Error(`Terms HTTP ${r.status}`);
+        return r.json();
+      }),
+      fetch("/data/acronyms.json", { cache: "force-cache" }).then((r) => {
+        if (!r.ok) throw new Error(`Acronyms HTTP ${r.status}`);
+        return r.json();
+      }),
+    ])
+      .then(([termsJson, acronymsJson]) => {
+        if (cancelled) return;
+        const rawTerms = Array.isArray(termsJson?.terms) ? termsJson.terms : [];
+        const normalizedTerms = rawTerms.map((item: Record<string, unknown>) =>
+          normalizeClientTerm(item)
+        );
+        const loadedAcronyms: Record<string, AcademicAcronym> =
+          acronymsJson?.acronyms && typeof acronymsJson.acronyms === "object"
+            ? acronymsJson.acronyms
+            : {};
+
+        cachedClientTerms = normalizedTerms;
+        cachedClientAcronyms = loadedAcronyms;
+        setTerms(normalizedTerms);
+        setAcronyms(loadedAcronyms);
+        setIsDataLoading(false);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        console.error("[DictionaryApp] Failed to load static lexicon data:", err);
+        setDataLoadError(true);
+        setIsDataLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [terms.length]);
+
+  const displayTermsCount = terms.length || initialStats?.termsCount || 0;
+  const displayAcronymsCount = Object.keys(acronyms).length || initialStats?.acronymsCount || 0;
+
   // State tìm kiếm & danh sách (mặc định không tự động nhảy vào mục từ nào khi mở /tra-cuu-tu-dien)
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string>("");
@@ -159,7 +281,7 @@ export default function DictionaryApp({
   const [authLoading, setAuthLoading] = useState(false);
 
   // Map tra cứu nhanh mục từ theo ID phục vụ liên kết chéo (Cross-reference lookup)
-  const termsMap = useMemo(() => new Map(initialTerms.map((t) => [t.id, t])), [initialTerms]);
+  const termsMap = useMemo(() => new Map(terms.map((t) => [t.id, t])), [terms]);
 
   // Lắng nghe trạng thái đăng nhập và tải Bookmarks & Ngôn ngữ đã lưu
   useEffect(() => {
@@ -228,7 +350,7 @@ export default function DictionaryApp({
   useEffect(() => {
     if (!selectedId || typeof window === "undefined") return;
 
-    const termItem = initialTerms.find((t) => t.id === selectedId);
+    const termItem = terms.find((t) => t.id === selectedId);
     let itemToAdd: RecentSearchItem | null = null;
 
     if (termItem) {
@@ -239,14 +361,14 @@ export default function DictionaryApp({
         doc_type: "term"
       };
     } else if (selectedId.startsWith("acronym-")) {
-      const key = Object.keys(initialAcronyms).find(
+      const key = Object.keys(acronyms).find(
         (k) => `acronym-${k.toLowerCase().replace(/[^a-z0-9]/g, "-")}` === selectedId
       );
-      if (key && initialAcronyms[key]) {
+      if (key && acronyms[key]) {
         itemToAdd = {
           id: selectedId,
-          term: `${key} - ${initialAcronyms[key].full_name}`,
-          vietnamese: initialAcronyms[key].vietnamese,
+          term: `${key} - ${acronyms[key].full_name}`,
+          vietnamese: acronyms[key].vietnamese,
           doc_type: "acronym"
         };
       }
@@ -264,7 +386,7 @@ export default function DictionaryApp({
         return updated;
       });
     }
-  }, [selectedId, initialTerms, initialAcronyms]);
+  }, [selectedId, terms, acronyms]);
 
   const handleClearRecentSearches = () => {
     setRecentSearches([]);
@@ -280,11 +402,11 @@ export default function DictionaryApp({
   // Khởi tạo search engine
   const searchEngine = useMemo(() => {
     const engine = getSearchEngine();
-    if (engine.getCount() === 0) {
-      engine.indexData(initialTerms, initialAcronyms);
+    if (engine.getCount() === 0 && (terms.length > 0 || Object.keys(acronyms).length > 0)) {
+      engine.indexData(terms, acronyms);
     }
     return engine;
-  }, [initialTerms, initialAcronyms]);
+  }, [terms, acronyms]);
 
   // ĐỒNG BỘ URL LẦN ĐẦU TẢI TRANG (Deep URL Linking: ?term=slug hoặc ?q=search)
   useEffect(() => {
@@ -304,8 +426,8 @@ export default function DictionaryApp({
 
       if (termParam) {
         const exists =
-          initialTerms.some((t) => t.id === termParam) ||
-          Object.keys(initialAcronyms).some(
+          terms.some((t) => t.id === termParam) ||
+          Object.keys(acronyms).some(
             (k) => `acronym-${k.toLowerCase().replace(/[^a-z0-9]/g, "-")}` === termParam
           );
         if (exists) {
@@ -314,7 +436,7 @@ export default function DictionaryApp({
         }
       }
     }
-  }, [initialTerms, initialAcronyms]);
+  }, [terms, acronyms]);
 
   // CẬP NHẬT URL KHI NGƯỜI DÙNG CHỦ ĐỘNG CHỌN TỪ HOẶC TÌM KIẾM (Không tự nhảy vào cụm từ khi mở /tra-cuu-tu-dien)
   useEffect(() => {
@@ -351,7 +473,7 @@ export default function DictionaryApp({
   // Kết quả tìm kiếm
   const searchResults: SearchOutputItem[] = useMemo(() => {
     if (!searchQuery.trim()) {
-      const termItems: SearchOutputItem[] = initialTerms.map((t) => ({
+      const termItems: SearchOutputItem[] = terms.map((t) => ({
         id: t.id,
         doc_type: "term",
         term: t.term,
@@ -364,7 +486,7 @@ export default function DictionaryApp({
         raw_term: t
       }));
 
-      const acronymItems: SearchOutputItem[] = Object.entries(initialAcronyms).map(
+      const acronymItems: SearchOutputItem[] = Object.entries(acronyms).map(
         ([key, val]) => ({
           id: `acronym-${key.toLowerCase().replace(/[^a-z0-9]/g, "-")}`,
           doc_type: "acronym",
@@ -416,22 +538,22 @@ export default function DictionaryApp({
     if (filterType === "acronym") return res.filter((i) => i.doc_type === "acronym");
     if (filterType === "saved") return res.filter((i) => bookmarks.includes(i.id));
     return res;
-  }, [searchQuery, filterType, searchEngine, initialTerms, initialAcronyms, bookmarks, languageMode]);
+  }, [searchQuery, filterType, searchEngine, terms, acronyms, bookmarks, languageMode]);
 
   // Lấy mục từ chi tiết đang được chọn
   const activeTerm = useMemo(() => {
-    return initialTerms.find((t) => t.id === selectedId);
-  }, [initialTerms, selectedId]);
+    return terms.find((t) => t.id === selectedId);
+  }, [terms, selectedId]);
 
   const activeAcronym = useMemo(() => {
     if (selectedId.startsWith("acronym-")) {
-      const key = Object.keys(initialAcronyms).find(
+      const key = Object.keys(acronyms).find(
         (k) => `acronym-${k.toLowerCase().replace(/[^a-z0-9]/g, "-")}` === selectedId
       );
-      return key ? { key, ...initialAcronyms[key] } : null;
+      return key ? { key, ...acronyms[key] } : null;
     }
     return null;
-  }, [initialAcronyms, selectedId]);
+  }, [acronyms, selectedId]);
 
   // Danh sách các phân mục chi tiết của mục từ (phục vụ Table of Contents / Scrollspy)
   const tocSections: TocSectionItem[] = useMemo(() => {
@@ -556,7 +678,7 @@ export default function DictionaryApp({
   // Nhảy liên kết siêu văn bản tới biến thể / thuật ngữ liên quan
   const handleJumpToVariant = (variantName: string) => {
     const cleanName = variantName.trim().toLowerCase();
-    const match = initialTerms.find(
+    const match = terms.find(
       (t) =>
         t.term.toLowerCase() === cleanName ||
         t.term.toLowerCase().startsWith(cleanName + " (") ||
@@ -786,9 +908,9 @@ export default function DictionaryApp({
                   : "Không gian Tra cứu Từ điển Thuật ngữ"}
               </span>
               <span className="hidden md:inline text-[11px] font-mono text-slate-400 dark:text-slate-500">
-                · {initialTerms.length.toLocaleString(languageMode === "en" ? "en-US" : "vi-VN")}{" "}
+                · {displayTermsCount.toLocaleString(languageMode === "en" ? "en-US" : "vi-VN")}{" "}
                 {languageMode === "en" ? "terms" : "thuật ngữ"} ·{" "}
-                {Object.keys(initialAcronyms).length}{" "}
+                {displayAcronymsCount}{" "}
                 {languageMode === "en" ? "acronyms" : "từ viết tắt"}
               </span>
             </div>
@@ -1062,7 +1184,25 @@ export default function DictionaryApp({
 
           {/* Danh sách mục từ cuộn độc lập */}
           <div className="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60">
-            {searchResults.length === 0 ? (
+            {isDataLoading ? (
+              <div className="p-8 text-center text-slate-400 space-y-2">
+                <Clock size={24} className="mx-auto text-blue-500 animate-spin" />
+                <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                  {languageMode === "en"
+                    ? "Loading methodology lexicon..."
+                    : "Đang tải kho từ điển thuật ngữ..."}
+                </p>
+              </div>
+            ) : dataLoadError ? (
+              <div className="p-8 text-center text-slate-400 space-y-2">
+                <AlertTriangle size={24} className="mx-auto text-amber-500" />
+                <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                  {languageMode === "en"
+                    ? "Unable to load dictionary data. Please refresh."
+                    : "Không thể tải dữ liệu từ điển. Vui lòng tải lại trang."}
+                </p>
+              </div>
+            ) : searchResults.length === 0 ? (
               <div className="p-8 text-center text-slate-400 space-y-2">
                 <BookOpen size={28} className="mx-auto text-slate-300 dark:text-slate-600" />
                 <p className="text-sm font-medium">{t.empty_search_title}</p>
@@ -1954,8 +2094,8 @@ export default function DictionaryApp({
                     <BookOpen size={14} />
                     <span>
                       {languageMode === "en"
-                        ? `${initialTerms.length.toLocaleString("en-US")} Terms · ${Object.keys(initialAcronyms).length} Acronyms`
-                        : `${initialTerms.length.toLocaleString("vi-VN")} Thuật ngữ · ${Object.keys(initialAcronyms).length} Từ viết tắt`}
+                        ? `${displayTermsCount.toLocaleString("en-US")} Terms · ${displayAcronymsCount} Acronyms`
+                        : `${displayTermsCount.toLocaleString("vi-VN")} Thuật ngữ · ${displayAcronymsCount} Từ viết tắt`}
                     </span>
                   </div>
                   <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
@@ -2093,8 +2233,8 @@ export default function DictionaryApp({
       <CommandPalette
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}
-        terms={initialTerms}
-        acronyms={initialAcronyms}
+        terms={terms}
+        acronyms={acronyms}
         languageMode={languageMode}
         onSelectTerm={(id) => {
           setSelectedId(id);

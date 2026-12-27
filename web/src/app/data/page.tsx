@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { fetchDatasetsCatalog } from "@/lib/datasets-catalog";
 import OpenDatasetsPage from "@/components/OpenDatasetsPage";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Kho Dữ liệu Mở cho Nghiên cứu Khoa học (1.000+ Bộ dữ liệu Miễn phí) | VNResearch Dictionary",

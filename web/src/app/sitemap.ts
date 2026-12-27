@@ -1,5 +1,4 @@
 import { MetadataRoute } from "next";
-import { getAllTerms, getAllAcronyms } from "@/lib/data-loader";
 import { RESEARCH_METHODS } from "@/lib/research-methods-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -182,26 +181,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  // 2. Toàn bộ 1,874 mục từ học thuật (Deep link tra cứu chuẩn SEO)
-  const terms = getAllTerms();
-  const termRoutes: MetadataRoute.Sitemap = terms.map((term) => ({
-    url: `${baseUrl}/tra-cuu-tu-dien?term=${encodeURIComponent(term.id)}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: term.is_flagship || term.tier === "flagship" ? 0.9 : 0.7,
-  }));
-
-  // 3. Toàn bộ từ viết tắt học thuật (Acronyms)
-  const acronyms = getAllAcronyms();
-  const acronymRoutes: MetadataRoute.Sitemap = Object.keys(acronyms).map((key) => {
-    const slug = `acronym-${key.toLowerCase().replace(/[^a-z0-9]/g, "-")}`;
-    return {
-      url: `${baseUrl}/tra-cuu-tu-dien?term=${encodeURIComponent(slug)}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    };
-  });
-
-  return [...staticRoutes, ...localeRoutes, ...termRoutes, ...acronymRoutes];
+  return [...staticRoutes, ...localeRoutes];
 }
