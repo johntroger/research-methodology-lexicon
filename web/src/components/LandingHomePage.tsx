@@ -505,9 +505,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   </h1>
                   <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     {tx({
-                      vi: "Thiết kế chuyên biệt cho Nghiên cứu sinh Tiến sĩ, Học viên Cao học, Giảng viên và Phản biện quốc tế. Tích hợp đồng bộ Từ điển Thuật ngữ Q1, Thẩm định Tạp chí Scopus/WoS/HĐGSNN và Kho Dữ liệu Mở.",
-                      en: "Engineered for doctoral candidates, lecturers, and empirical researchers. Integrating a Q1 Methodology Dictionary, Scopus/WoS/ABDC/HDGSNN Journal Verifier, and Open Research Datasets in one unified academic portal.",
-                      zh: "专为博士研究生、硕士生、高校教师与国际审稿人打造。一站式整合 Q1 方法学术语词典、Scopus/WoS/ABDC 期刊完整性核验以及开放研究数据集。",
+                      vi: "Thiết kế chuyên biệt cho Nghiên cứu sinh Tiến sĩ, Học viên Cao học, Giảng viên và Phản biện quốc tế. Tích hợp 6 trụ cột học thuật: Từ điển Thuật ngữ Q1, Thẩm định Tạp chí Scopus/WoS/HĐGSNN, Kho Dữ liệu Mở, Research Lab 6 bước, AI trong Nghiên cứu và 26 Phương pháp Nghiên cứu.",
+                      en: "Engineered for doctoral candidates, lecturers, and empirical researchers. Unifying 6 academic pillars: Q1 Methodology Lexicon, Scopus/WoS/ABDC/HDGSNN Journal Verifier, Open Research Datasets, 6-Step Research Lab, AI in Research Hub, and 26 Research Methods.",
+                      zh: "专为博士研究生、硕士生、高校教师与国际审稿人打造。一站式整合六大学术支柱：Q1 方法术语词典、Scopus/WoS/ABDC 期刊核验、开放研究数据集、6 步科研实验室、AI 科研中心与 26 种主流研究方法。",
                     })}
                   </p>
                 </div>
@@ -603,37 +603,37 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                 <div className="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200/80 dark:border-slate-800/80">
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-2xs">
                     <div className="font-serif text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">
-                      {stats.termsCount.toLocaleString(numberLocale)}
+                      {stats.termsCount.toLocaleString(numberLocale)}+
                     </div>
                     <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                       {tx({
-                        vi: "Thuật ngữ chuyên sâu",
-                        en: "Methodology Terms",
-                        zh: "深度方法术语",
+                        vi: "Thuật ngữ & Viết tắt Q1",
+                        en: "Q1 Terms & Acronyms",
+                        zh: "Q1 术语与缩写",
                       })}
                     </div>
                   </div>
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-2xs">
                     <div className="font-serif text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400">
-                      {stats.acronymsCount.toLocaleString(numberLocale)}
+                      31.7K+
                     </div>
                     <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                       {tx({
-                        vi: "Từ viết tắt chuẩn",
-                        en: "Statistical Acronyms",
-                        zh: "标准统计缩写",
+                        vi: "Tạp chí Scopus & WoS",
+                        en: "Scopus & WoS Journals",
+                        zh: "Scopus/WoS 期刊",
                       })}
                     </div>
                   </div>
                   <div className="p-4 rounded-xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-2xs">
                     <div className="font-serif text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400">
-                      100%
+                      6 {tx({ vi: "Trụ cột", en: "Pillars", zh: "支柱" })}
                     </div>
                     <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                       {tx({
-                        vi: "Trích dẫn gốc Q1",
-                        en: "Seminal APA & BibTeX",
-                        zh: "Q1 权威文献溯源",
+                        vi: "26 PP · 1.000+ Dữ liệu",
+                        en: "26 Methods · 1,000+ Data",
+                        zh: "26 方法 · 1,000+ 数据",
                       })}
                     </div>
                   </div>
@@ -950,22 +950,22 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
                   {tx({
-                    vi: "5 Trụ cột của Hệ sinh thái Nghiên cứu",
-                    en: "Five Core Pillars of the Ecosystem",
-                    zh: "研究生态系统的五大核心支柱",
+                    vi: "6 Trụ cột của Hệ sinh thái Nghiên cứu",
+                    en: "Six Core Pillars of the Ecosystem",
+                    zh: "科学研究生态系统的六大核心支柱",
                   })}
                 </h2>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">
                 {tx({
-                  vi: "Liên thông trọn vẹn từ chuẩn hóa thuật ngữ, thẩm định tạp chí, dữ liệu mở đến ứng dụng AI có trách nhiệm cho công bố quốc tế.",
-                  en: "Move seamlessly from conceptual design and empirical cutoffs to journal verification, open datasets, and responsible AI.",
-                  zh: "从概念设计与实证阈值，无缝衔接期刊核验、开放数据集与负责任的 AI 科研实践。",
+                  vi: "Liên thông trọn vẹn từ từ điển thuật ngữ, thẩm định tạp chí, dữ liệu mở, xưởng tổng quan SLR, AI có trách nhiệm đến phòng lab 26 phương pháp Q1.",
+                  en: "Move seamlessly across the methodology lexicon, journal verification, open datasets, 6-step SLR workbench, responsible AI hub, and 26 Q1 methods.",
+                  zh: "无缝衔接术语词典、期刊核验、开放数据集、6 步 SLR 实验室、负责任 AI 中心与 26 种 Q1 研究方法。",
                 })}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <Link
                 href={localizePath(`/tra-cuu-tu-dien?lang=${dictLangParam}`)}
                 className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
@@ -1068,9 +1068,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                     {tx({
-                      vi: "Danh mục tuyển chọn hơn 225+ bộ dữ liệu mở uy tín phục vụ nghiên cứu thực nghiệm Kinh tế, Quản trị, Marketing, Khoa học Xã hội và Việt Nam/ASEAN.",
-                      en: "Curated directory of 225+ public datasets for Economics, Business, Marketing, Social Sciences, and Vietnam/ASEAN empirical studies.",
-                      zh: "精选 225+ 个权威公开数据集，覆盖经济、管理、营销、社会科学及东南亚实证研究。",
+                      vi: "Danh mục tuyển chọn hơn 1.000+ bộ dữ liệu mở uy tín phục vụ nghiên cứu thực nghiệm Kinh tế, Quản trị, Marketing, Khoa học Xã hội và Việt Nam/ASEAN.",
+                      en: "Curated directory of 1,000+ public datasets for Economics, Business, Marketing, Social Sciences, and Vietnam/ASEAN empirical studies.",
+                      zh: "精选 1,000+ 个权威公开数据集，覆盖经济、管理、营销、社会科学及越南与东盟实证研究。",
                     })}
                   </p>
                 </div>
@@ -1117,9 +1117,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                 <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
                   <span>
                     {tx({
-                      vi: "Mở Thực hành Marketing",
-                      en: "Open Marketing Lab",
-                      zh: "进入营销实验室",
+                      vi: "Mở Research Lab",
+                      en: "Open Research Lab",
+                      zh: "进入科研实验室",
                     })}
                   </span>
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -1160,6 +1160,46 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                       vi: "Mở AI trong Nghiên cứu",
                       en: "Open AI Hub",
                       zh: "进入 AI 科研中心",
+                    })}
+                  </span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+
+              <Link
+                href={localizePath("/phuong-phap-nghien-cuu")}
+                className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                      <Compass size={20} />
+                    </div>
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800">
+                      /phuong-phap-nghien-cuu
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition mb-2">
+                    {tx({
+                      vi: "Phòng Lab 26 Phương pháp Q1",
+                      en: "26 Q1 Research Methods Lab",
+                      zh: "26 种 Q1 研究方法实验室",
+                    })}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {tx({
+                      vi: "Chẩn đoán chọn phương pháp MCDA, tính cỡ mẫu G*Power 3.1 + R/Python, vẽ sơ đồ nhân quả DAG, kiểm toán CSV cục bộ và so sánh trực tiếp 2 phương pháp.",
+                      en: "MCDA method diagnostic, G*Power 3.1 & R/Python sample size calculator, causal DAG builder, local CSV profiler, and side-by-side method comparison.",
+                      zh: "MCDA 方法诊断、G*Power 3.1 与 R/Python 样本量计算、因果 DAG 绘图、本地 CSV 审计与双方法深度对比。",
+                    })}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                  <span>
+                    {tx({
+                      vi: "Mở Phòng Lab Phương pháp",
+                      en: "Open Methods Lab",
+                      zh: "进入方法实验室",
                     })}
                   </span>
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -1265,15 +1305,15 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white">
                 {tx({
                   vi: "4 Trụ cột Thẩm định Học thuật Nghiêm cẩn",
-                  en: "Guarantees that set this lexicon apart",
+                  en: "Guarantees that set this ecosystem apart",
                   zh: "四大严谨学术核验保障",
                 })}
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 {tx({
-                  vi: "Mọi mục từ đều được đối chiếu trực tiếp với bài báo sáng lập gốc nhằm ngăn ngừa các lỗi sai khái niệm, định kiến dịch thuật và nguồn trích dẫn bịa đặt.",
-                  en: "Every definition, cutoff, and citation is audited against primary sources to prevent AI hallucinations and textbook inaccuracies.",
-                  zh: "每条定义、阈值与引文均对照原始权威文献进行核验，有效防范概念偏差与 AI 幻觉引文。",
+                  vi: "Mọi thuật ngữ, ngưỡng kiểm định, xếp hạng tạp chí và hướng dẫn AI trong hệ sinh thái đều được đối chiếu trực tiếp với nguồn sơ cấp nhằm ngăn ngừa sai lệch khái niệm và trích dẫn bịa đặt.",
+                  en: "Every definition, statistical cutoff, journal index, and AI workflow in the ecosystem is audited against primary sources to prevent conceptual errors and hallucinated citations.",
+                  zh: "生态系统内的每条术语定义、统计阈值、期刊目录与 AI 工作流均对照权威原始文献核验，杜绝概念偏差与虚假引文。",
                 })}
               </p>
             </div>
@@ -1286,7 +1326,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   </div>
                   <h3 className="font-serif font-bold text-lg text-slate-900 dark:text-white mb-2">
                     {tx({
-                      vi: "100% Truy nguyên Nguồn gốc Gốc",
+                      vi: "100% Truy nguyên Nguồn Gốc",
                       en: "100% Verified Seminal Citations",
                       zh: "100% 原始文献溯源",
                     })}
@@ -1588,16 +1628,16 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
             <div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
                 {tx({
-                  vi: "Sẵn sàng tra cứu toàn bộ Từ điển?",
-                  en: "Ready to dive into the full Lexicon?",
-                  zh: "准备好探索完整术语词典了吗？",
+                  vi: "Sẵn sàng bắt đầu quy trình nghiên cứu chuẩn Q1?",
+                  en: "Ready to launch your Q1 research workflow?",
+                  zh: "准备好开启 Q1 标准科研工作流了吗？",
                 })}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
                 {tx({
-                  vi: `Tra cứu toàn văn trên ${stats.termsCount.toLocaleString("vi-VN")} thuật ngữ và ${stats.acronymsCount.toLocaleString("vi-VN")} từ viết tắt.`,
-                  en: `Full-text search across ${stats.termsCount.toLocaleString("en-US")} terms and ${stats.acronymsCount.toLocaleString("en-US")} acronyms.`,
-                  zh: `全文检索 ${stats.termsCount.toLocaleString("zh-CN")} 条术语与 ${stats.acronymsCount.toLocaleString("zh-CN")} 个常用缩写（当前提供英文与越南语词库）。`,
+                  vi: `Từ điển ${stats.termsCount.toLocaleString("vi-VN")}+ thuật ngữ, 31.700+ tạp chí Scopus/WoS, 1.000+ bộ dữ liệu mở, Research Lab và 26 phương pháp Q1.`,
+                  en: `${stats.termsCount.toLocaleString("en-US")}+ lexicon terms, 31,700+ Scopus/WoS journals, 1,000+ open datasets, Research Lab, and 26 Q1 methods.`,
+                  zh: `一站集成 ${stats.termsCount.toLocaleString("zh-CN")}+ 术语、31,700+ Scopus/WoS 期刊、1,000+ 开放数据集、科研实验室与 26 种 Q1 研究方法。`,
                 })}
               </p>
             </div>
@@ -1605,17 +1645,30 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={localizePath(`/tra-cuu-tu-dien?lang=${dictLangParam}`)}
-                className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-500 text-white font-semibold text-sm transition flex items-center gap-2 shadow-md shadow-blue-900/20"
+                className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-500 text-white font-semibold text-sm transition flex items-center gap-2 shadow-md shadow-blue-900/20"
               >
                 <BookOpen size={16} />
                 <span>
                   {tx({
                     vi: "Mở Tra cứu Từ điển",
-                    en: "Enter Dictionary Workspace",
-                    zh: "进入词典工作区（英文）",
+                    en: "Open Lexicon",
+                    zh: "进入术语词典",
                   })}
                 </span>
                 <ArrowRight size={16} />
+              </Link>
+              <Link
+                href={localizePath("/phuong-phap-nghien-cuu")}
+                className="px-5 py-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800 text-sm font-semibold transition flex items-center gap-2"
+              >
+                <Compass size={16} className="text-amber-600 dark:text-amber-400" />
+                <span>
+                  {tx({
+                    vi: "26 Phương pháp Q1",
+                    en: "26 Q1 Methods",
+                    zh: "26 种研究方法",
+                  })}
+                </span>
               </Link>
               <Link
                 href={localizePath("/hall-of-fame")}
