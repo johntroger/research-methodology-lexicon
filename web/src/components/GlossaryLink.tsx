@@ -6,7 +6,8 @@ import { useLanguage } from "@/lib/i18n";
 import { SIMULATION_GLOSSARY } from "@/lib/simulation-glossary-links";
 
 interface GlossaryLinkProps {
-  termKey: string;
+  termKey?: string;
+  slug?: string;
   label?: string;
   className?: string;
   compact?: boolean;
@@ -14,21 +15,23 @@ interface GlossaryLinkProps {
 
 /**
  * Opens the verified dictionary entry in a new tab so students can
- * explore unfamiliar research methodology concepts without losing simulation state.
+ * explore unfamiliar research methodology concepts without losing interactive lab state.
  */
 export default function GlossaryLink({
   termKey,
+  slug,
   label,
   className = "",
   compact = false,
 }: GlossaryLinkProps) {
   const { localizePath, tx } = useLanguage();
-  const entry = SIMULATION_GLOSSARY[termKey];
-  if (!entry) return null;
+  const entry = termKey ? SIMULATION_GLOSSARY[termKey] : undefined;
+  const resolvedSlug = slug || entry?.slug;
+  if (!resolvedSlug && !entry?.searchQuery && !termKey) return null;
 
-  const baseHref = entry.slug
-    ? `/tra-cuu-tu-dien/${entry.slug}`
-    : `/tra-cuu-tu-dien?q=${encodeURIComponent(entry.searchQuery || termKey)}`;
+  const baseHref = resolvedSlug
+    ? `/tra-cuu-tu-dien/${resolvedSlug}`
+    : `/tra-cuu-tu-dien?q=${encodeURIComponent(entry?.searchQuery || termKey || "")}`;
   const href = localizePath(baseHref);
 
   const tooltip = tx({

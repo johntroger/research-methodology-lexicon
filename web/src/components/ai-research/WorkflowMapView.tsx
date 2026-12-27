@@ -31,6 +31,7 @@ import {
   computeWorkflowRecommendation,
 } from "@/lib/ai-research-data";
 import { tx, useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import { useAiConfig } from "@/lib/ai-config";
 import { getProviderDisplayName } from "@/lib/ai-provider-client";
 import AiEngineSwitcher from "@/components/AiEngineSwitcher";
@@ -276,12 +277,16 @@ export default function WorkflowMapView({
               {t("Gợi ý tức thì + Phân tích AI", "Instant Suggestions + AI Advisor", "即时建议 + AI 深度顾问")}
             </span>
           </div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            {t(
-              "Nhập đề tài để nhận ngay lộ trình, công cụ & prompt phù hợp",
-              "Tell us about your study to get tailored AI guidance",
-              "输入您的研究主题，立即获取定制 AI 路线、工具与 Prompt",
-            )}
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+            <span>
+              {t(
+                "Nhập đề tài để nhận ngay lộ trình, công cụ & prompt phù hợp",
+                "Tell us about your study to get tailored AI guidance",
+                "输入您的研究主题，立即获取定制 AI 路线、工具与 Prompt",
+              )}
+            </span>
+            <GlossaryLink slug="large-language-models-in-research" label="LLMs ↗" compact />
+            <GlossaryLink slug="reproducible-research-workflow" label="Reproducibility ↗" compact />
           </h2>
 
           {/* Quick sample pills */}

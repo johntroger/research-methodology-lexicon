@@ -13,6 +13,7 @@ import {
   Code2,
 } from "lucide-react";
 import { tx, withLocalePrefix, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import {
   buildLocalExportFooter,
   downloadTextFile,
@@ -167,12 +168,17 @@ export default function CsvDataProfilerView({
               zh: "点击选择或拖放任意 .csv 研究数据集（问卷、面板或实验数据）",
             })}
           </div>
-          <div className="text-xs text-slate-500 mt-1">
-            {tx(languageMode, {
-              vi: "Tự động tính Mean, SD, Skewness, Kurtosis, nhận diện Panel và cảnh báo đa cộng tuyến.",
-              en: "Computes Mean, SD, Skewness, Kurtosis, Panel Detection & Collinearity locally.",
-              zh: "本地即时计算均值、标准差、偏度、峰度，自动识别面板结构并预警多重共线性。",
-            })}
+          <div className="text-xs text-slate-500 mt-1 flex flex-wrap items-center justify-center gap-1.5">
+            <span>
+              {tx(languageMode, {
+                vi: "Tự động tính Mean, SD, Skewness, Kurtosis, nhận diện Panel và cảnh báo đa cộng tuyến.",
+                en: "Computes Mean, SD, Skewness, Kurtosis, Panel Detection & Collinearity locally.",
+                zh: "本地即时计算均值、标准差、偏度、峰度，自动识别面板结构并预警多重共线性。",
+              })}
+            </span>
+            <GlossaryLink slug="skewness-and-kurtosis" label="Skewness/Kurtosis ↗" compact />
+            <GlossaryLink slug="multicollinearity-vif" label="VIF ↗" compact />
+            <GlossaryLink slug="missing-data" label="Missing Data ↗" compact />
           </div>
         </label>
 

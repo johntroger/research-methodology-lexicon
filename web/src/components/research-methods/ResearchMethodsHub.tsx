@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import DictionaryConceptStrip from "@/components/DictionaryConceptStrip";
+import GlossaryLink from "@/components/GlossaryLink";
 import {
   METHOD_DICTIONARY_LINKS,
   METHOD_LAB_DICTIONARY_LINKS,
@@ -1274,14 +1275,10 @@ export default function ResearchMethodsHub({
                               {tx({ vi: "So sánh", en: "Compare", zh: "对比" })}
                             </Link>
                             {METHOD_DICTIONARY_LINKS[m.slug]?.[0] && (
-                              <Link
-                                href={localizePath(
-                                  `/tra-cuu-tu-dien/${METHOD_DICTIONARY_LINKS[m.slug][0].slug}`
-                                )}
-                                className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
-                              >
-                                {tx({ vi: "Từ điển", en: "Lexicon", zh: "词典" })}
-                              </Link>
+                              <GlossaryLink
+                                slug={METHOD_DICTIONARY_LINKS[m.slug][0].slug}
+                                compact
+                              />
                             )}
                           </div>
                           <Link

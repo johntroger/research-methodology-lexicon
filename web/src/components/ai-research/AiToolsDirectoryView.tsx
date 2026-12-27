@@ -26,6 +26,7 @@ import {
   recommendToolStack,
 } from "@/lib/ai-research-data";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import {
   AI_TOOL_CAT_ZH,
   AI_TOOL_ZH,
@@ -166,12 +167,16 @@ export default function AiToolsDirectoryView({
               )}
             </span>
           </div>
-          <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-            {t(
-              "Chọn nhu cầu, ngân sách & bảo mật — nhận ngay bộ 3 công cụ tối ưu",
-              "Pick your goal, budget, and privacy tier — get a matched 3-tool stack",
-              "选择研究需求、预算与隐私等级，立即匹配最佳 3 工具组合",
-            )}
+          <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+            <span>
+              {t(
+                "Chọn nhu cầu, ngân sách & bảo mật — nhận ngay bộ 3 công cụ tối ưu",
+                "Pick your goal, budget, and privacy tier — get a matched 3-tool stack",
+                "选择研究需求、预算与隐私等级，立即匹配最佳 3 工具组合",
+              )}
+            </span>
+            <GlossaryLink slug="retrieval-augmented-generation-rag" label="RAG ↗" compact />
+            <GlossaryLink slug="active-learning-screening-tfidf" label="Active Learning ↗" compact />
           </h2>
         </div>
 

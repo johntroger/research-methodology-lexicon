@@ -21,6 +21,7 @@ import {
   ResearchProjectContext,
 } from "@/lib/ai-research-data";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import { AI_PROMPT_ZH, PROMPT_CATEGORY_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
 import { useAiConfig } from "@/lib/ai-config";
 import { getProviderDisplayName } from "@/lib/ai-provider-client";
@@ -358,12 +359,16 @@ export default function PromptLibraryView({
                 )}
               </span>
             </div>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              {t(
-                "Nhập bối cảnh 1 lần — tự động điền vào cả 10 mẫu prompt",
-                "Fill your study context once — all 10 prompts update live",
-                "填写一次研究背景，10 套 Q1 模板实时同步更新",
-              )}
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+              <span>
+                {t(
+                  "Nhập bối cảnh 1 lần — tự động điền vào cả 10 mẫu prompt",
+                  "Fill your study context once — all 10 prompts update live",
+                  "填写一次研究背景，10 套 Q1 模板实时同步更新",
+                )}
+              </span>
+              <GlossaryLink slug="prompt-engineering-research" label="Prompt Engineering ↗" compact />
+              <GlossaryLink slug="ai-hallucination" label="AI Hallucination ↗" compact />
             </h2>
           </div>
 

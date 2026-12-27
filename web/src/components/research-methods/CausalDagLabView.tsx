@@ -11,6 +11,7 @@ import {
   Download,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import {
   buildLocalExportFooter,
   downloadTextFile,
@@ -179,7 +180,7 @@ export default function CausalDagLabView({
   return (
     <section className="rounded-2xl bg-white dark:bg-slate-900 border border-cyan-200/90 dark:border-cyan-900/60 shadow-sm overflow-hidden">
       <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-cyan-50/90 via-white to-blue-50/70 dark:from-cyan-950/30 dark:via-slate-900 dark:to-blue-950/20 space-y-3">
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400">
+        <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 flex-wrap">
           <GitBranch size={13} />
           <span>
             {tx(languageMode, {
@@ -188,6 +189,8 @@ export default function CausalDagLabView({
               zh: "图算法引擎 · Pearl 后门准则与 Bad Control 偏误检测",
             })}
           </span>
+          <GlossaryLink slug="directed-acyclic-graphs-dags" label="DAG ↗" compact />
+          <GlossaryLink slug="d-separation" label="d-Separation ↗" compact />
         </div>
         <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
           {tx(languageMode, {
@@ -462,6 +465,15 @@ export default function CausalDagLabView({
                   <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                     {languageMode === "zh" ? getClassificationLabelZh(d.classification) : d.classification}
                   </span>
+                  {d.classification === "confounder" && (
+                    <GlossaryLink slug="confounder" compact className="ml-1" />
+                  )}
+                  {d.classification === "collider" && (
+                    <GlossaryLink slug="collider-bias" compact className="ml-1" />
+                  )}
+                  {d.classification === "mediator" && (
+                    <GlossaryLink slug="mediating-variable" compact className="ml-1" />
+                  )}
                   <div className="text-[11px] text-slate-500 mt-0.5">
                     {tx(languageMode, {
                       vi: d.actionVi,

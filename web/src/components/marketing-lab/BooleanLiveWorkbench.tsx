@@ -23,6 +23,7 @@ import {
   ScreeningDoc,
 } from "@/lib/marketing-lab-algorithms";
 import { type SupportedLanguage, tx, useLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 
 interface LiveWorkItem {
   id: string;
@@ -194,12 +195,16 @@ export default function BooleanLiveWorkbench({
               )}
             </span>
           </div>
-          <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {t(
-              "Dán chuỗi Boolean bất kỳ để kiểm lỗi cú pháp & chạy thử ra bài báo thật",
-              "Paste or sync your Boolean query to audit syntax & test real hits",
-              "粘贴或同步任意 Boolean 检索式，检查语法并实时验证文献命中量"
-            )}
+          <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-0.5 flex flex-wrap items-center gap-2">
+            <span>
+              {t(
+                "Dán chuỗi Boolean bất kỳ để kiểm lỗi cú pháp & chạy thử ra bài báo thật",
+                "Paste or sync your Boolean query to audit syntax & test real hits",
+                "粘贴或同步任意 Boolean 检索式，检查语法并实时验证文献命中量"
+              )}
+            </span>
+            <GlossaryLink slug="boolean-search-strategy" label="Boolean ↗" compact />
+            <GlossaryLink slug="prisma-s-search-reporting" label="PRISMA-S ↗" compact />
           </h2>
         </div>
 

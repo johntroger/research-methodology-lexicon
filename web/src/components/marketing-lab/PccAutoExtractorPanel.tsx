@@ -9,6 +9,7 @@ import {
   Wand2,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import {
   extractPccFromText,
 } from "@/lib/marketing-lab-algorithms";
@@ -92,12 +93,16 @@ export default function PccAutoExtractorPanel({
             </span>
           )}
         </div>
-        <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
-          {t(
-            "Dán tên đề tài bất kỳ — thuật toán tự tách P–C–C & chấm độ sắc nét",
-            "Paste any research topic to auto-extract P–C–C & sharper questions",
-            "粘贴任意研究主题 — 自动提取 P–C–C 并优化研究问题"
-          )}
+        <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+          <span>
+            {t(
+              "Dán tên đề tài bất kỳ — thuật toán tự tách P–C–C & chấm độ sắc nét",
+              "Paste any research topic to auto-extract P–C–C & sharper questions",
+              "粘贴任意研究主题 — 自动提取 P–C–C 并优化研究问题"
+            )}
+          </span>
+          <GlossaryLink slug="jbi-pcc-framework" label="JBI PCC ↗" compact />
+          <GlossaryLink slug="spar-4-slr-protocol" label="SPAR-4-SLR ↗" compact />
         </h2>
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-[11px] text-slate-500 font-semibold mr-1">

@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { BookMarked, ArrowUpRight } from "lucide-react";
+import { BookOpen, ArrowUpRight } from "lucide-react";
 import { tx, withLocalePrefix, type SupportedLanguage } from "@/lib/i18n";
 import type { DictionaryLinkItem } from "@/lib/dictionary-links";
 
@@ -60,7 +59,7 @@ export default function DictionaryConceptStrip({
       <span
         className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide shrink-0 ${styles.label}`}
       >
-        <BookMarked size={13} />
+        <BookOpen size={13} />
         <span>{tx(languageMode, { vi: titleVi, en: titleEn, zh: titleZh })}</span>
       </span>
       <div className="flex flex-wrap items-center gap-1.5">
@@ -72,14 +71,21 @@ export default function DictionaryConceptStrip({
                 ? item.labelZh
                 : item.labelVi;
           return (
-            <Link
+            <a
               key={item.slug}
               href={withLocalePrefix(`/tra-cuu-tu-dien/${item.slug}`, languageMode)}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={tx(languageMode, {
+                vi: "Mở từ điển (tab mới) để không mất dữ liệu đang thao tác",
+                en: "Open dictionary in a new tab without losing current workspace state",
+                zh: "在新标签页打开词典，不丢失当前操作进度",
+              })}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition ${styles.chip}`}
             >
               <span>{label}</span>
               <ArrowUpRight size={11} className="opacity-70" />
-            </Link>
+            </a>
           );
         })}
       </div>

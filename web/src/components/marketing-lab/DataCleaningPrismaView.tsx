@@ -12,6 +12,7 @@ import {
   Tags,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import {
   ParsedBibRecord,
   ScreeningDoc,
@@ -118,12 +119,17 @@ export default function DataCleaningPrismaView({
               )}
             </span>
           </div>
-          <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {t(
-              "Xưởng Khử trùng lặp Scopus/WoS, Kiểm toán Metadata & Sinh Thesaurus VOSviewer",
-              "Real Scopus / WoS Deduplication, Metadata Audit & VOSviewer Thesaurus",
-              "Scopus / WoS 文献去重、元数据审计与 VOSviewer 同义词表生成"
-            )}
+          <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-0.5 flex flex-wrap items-center gap-2">
+            <span>
+              {t(
+                "Xưởng Khử trùng lặp Scopus/WoS, Kiểm toán Metadata & Sinh Thesaurus VOSviewer",
+                "Real Scopus / WoS Deduplication, Metadata Audit & VOSviewer Thesaurus",
+                "Scopus / WoS 文献去重、元数据审计与 VOSviewer 同义词表生成"
+              )}
+            </span>
+            <GlossaryLink slug="bibliographic-deduplication" label="Deduplication ↗" compact />
+            <GlossaryLink slug="vosviewer-software" label="VOSviewer ↗" compact />
+            <GlossaryLink slug="prisma-flow-diagram" label="PRISMA 2020 ↗" compact />
           </h2>
         </div>
 

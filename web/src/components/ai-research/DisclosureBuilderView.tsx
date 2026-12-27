@@ -24,6 +24,7 @@ import {
   evaluateCompliance,
 } from "@/lib/ai-research-data";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import {
   buildLocalExportFooter,
   downloadTextFile,
@@ -434,12 +435,16 @@ export default function DisclosureBuilderView({
               )}
             </span>
           </div>
-          <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-            {t(
-              "Tích chọn các việc bạn đã/định dùng AI để kiểm tra mức rủi ro",
-              "Check if your AI usage complies with Q1 publisher rules",
-              "勾选您已使用或计划使用 AI 的场景，即时评估 Q1 期刊合规风险",
-            )}
+          <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+            <span>
+              {t(
+                "Tích chọn các việc bạn đã/định dùng AI để kiểm tra mức rủi ro",
+                "Check if your AI usage complies with Q1 publisher rules",
+                "勾选您已使用或计划使用 AI 的场景，即时评估 Q1 期刊合规风险",
+              )}
+            </span>
+            <GlossaryLink slug="ai-disclosure-statement" label="AI Disclosure ↗" compact />
+            <GlossaryLink slug="institutional-review-board-irb" label="IRB ↗" compact />
           </h2>
         </div>
 

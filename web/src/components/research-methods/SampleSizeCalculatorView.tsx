@@ -14,6 +14,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import {
   buildLocalExportFooter,
   downloadTextFile,
@@ -250,12 +251,13 @@ export default function SampleSizeCalculatorView({
             {params.design === "pls-sem" && (
               <div>
                 <div className="flex justify-between font-bold mb-1">
-                  <span>
+                  <span className="inline-flex items-center gap-1">
                     {t(
                       "Hệ số đường dẫn nhỏ nhất |β_min|",
                       "Minimum Expected Path |β_min|",
                       "最小预期路径系数 |β_min|"
                     )}
+                    <GlossaryLink slug="inverse-square-root-method-pls-sem" compact />
                   </span>
                   <span className="font-mono text-amber-700 dark:text-amber-400">
                     {params.minBeta.toFixed(2)}
@@ -301,7 +303,10 @@ export default function SampleSizeCalculatorView({
                     <input type="number" min={5} max={20} value={params.obsPerParam} onChange={(e) => patch({ obsPerParam: Number(e.target.value) || 5 })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
                   </div>
                   <div>
-                    <label className="block font-bold mb-1">H₁ RMSEA</label>
+                    <label className="inline-flex items-center gap-1 font-bold mb-1">
+                      <span>H₁ RMSEA</span>
+                      <GlossaryLink slug="root-mean-square-error-of-approximation" compact />
+                    </label>
                     <select value={params.rmseaAlt} onChange={(e) => patch({ rmseaAlt: Number(e.target.value) })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                       <option value={0.07}>0.07 (Strict)</option>
                       <option value={0.08}>0.08 (Standard)</option>
@@ -316,7 +321,10 @@ export default function SampleSizeCalculatorView({
               <div className="space-y-3">
                 <div>
                   <div className="flex justify-between font-bold mb-1">
-                    <span>Cohen&apos;s d</span>
+                    <span className="inline-flex items-center gap-1">
+                      <span>Cohen&apos;s d</span>
+                      <GlossaryLink slug="cohens-d" compact />
+                    </span>
                     <span className="font-mono text-amber-700">{params.cohensD.toFixed(2)}</span>
                   </div>
                   <input type="range" min={0.15} max={1.0} step={0.05} value={params.cohensD} onChange={(e) => patch({ cohensD: Number(e.target.value) })} className="w-full accent-amber-600" />
@@ -358,7 +366,10 @@ export default function SampleSizeCalculatorView({
               <div className="space-y-3">
                 <div>
                   <div className="flex justify-between font-bold mb-1">
-                    <span>MDE (SD units)</span>
+                    <span className="inline-flex items-center gap-1">
+                      <span>MDE (SD units)</span>
+                      <GlossaryLink slug="minimum-detectable-effect-mde" compact />
+                    </span>
                     <span className="font-mono text-amber-700">{params.didMdeSd.toFixed(2)} SD</span>
                   </div>
                   <input type="range" min={0.1} max={0.6} step={0.02} value={params.didMdeSd} onChange={(e) => patch({ didMdeSd: Number(e.target.value) })} className="w-full accent-amber-600" />
@@ -384,7 +395,10 @@ export default function SampleSizeCalculatorView({
               <div className="space-y-3">
                 <div>
                   <div className="flex justify-between font-bold mb-1">
-                    <span>Cohen&apos;s f² (0.02 / 0.15 / 0.35)</span>
+                    <span className="inline-flex items-center gap-1">
+                      <span>Cohen&apos;s f² (0.02 / 0.15 / 0.35)</span>
+                      <GlossaryLink slug="effect-size-f2" compact />
+                    </span>
                     <span className="font-mono text-amber-700">{params.cohensF2.toFixed(2)}</span>
                   </div>
                   <input type="range" min={0.02} max={0.35} step={0.01} value={params.cohensF2} onChange={(e) => patch({ cohensF2: Number(e.target.value) })} className="w-full accent-amber-600" />
@@ -399,7 +413,10 @@ export default function SampleSizeCalculatorView({
                     <input type="number" min={1} max={60} value={params.clusterSize} onChange={(e) => patch({ clusterSize: Number(e.target.value) || 1 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
                   </div>
                   <div>
-                    <label className="block font-bold mb-1">ICC</label>
+                    <label className="inline-flex items-center gap-1 font-bold mb-1">
+                      <span>ICC</span>
+                      <GlossaryLink slug="intraclass-correlation-coefficient-iccrel" compact />
+                    </label>
                     <input type="number" min={0} max={0.45} step={0.05} value={params.hlmIcc} onChange={(e) => patch({ hlmIcc: Number(e.target.value) || 0 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
                   </div>
                 </div>
@@ -531,7 +548,10 @@ export default function SampleSizeCalculatorView({
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">Power</label>
+                  <label className="inline-flex items-center gap-1 font-bold mb-1">
+                    <span>Power</span>
+                    <GlossaryLink slug="sample-size-determination-via-power-analysis" compact />
+                  </label>
                   <select value={params.power} onChange={(e) => patch({ power: Number(e.target.value) })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                     <option value={0.8}>80%</option>
                     <option value={0.85}>85%</option>

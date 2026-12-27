@@ -11,6 +11,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import {
   ScreeningDoc,
   SAMPLE_SCOPUS_WOS_RECORDS,
@@ -148,12 +149,16 @@ export default function ActiveScreeningLabView({
                 )}
               </span>
             </div>
-            <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-              {t(
-                "Xưởng Sàng lọc Tiêu đề & Tóm tắt bằng Học máy (Kiểu ASReview)",
-                "Active-Learning Title & Abstract Screening Lab",
-                "主动学习标题与摘要筛选实训台（ASReview 模式）"
-              )}
+            <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+              <span>
+                {t(
+                  "Xưởng Sàng lọc Tiêu đề & Tóm tắt bằng Học máy (Kiểu ASReview)",
+                  "Active-Learning Title & Abstract Screening Lab",
+                  "主动学习标题与摘要筛选实训台（ASReview 模式）"
+                )}
+              </span>
+              <GlossaryLink slug="active-learning-screening-tfidf" label="Active Learning ↗" compact />
+              <GlossaryLink slug="systematic-literature-review" label="SLR ↗" compact />
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl">
               {t(

@@ -20,6 +20,7 @@ import {
   auditCitationsText,
 } from "@/lib/ai-research-data";
 import { tx, useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import GlossaryLink from "@/components/GlossaryLink";
 import {
   buildLocalExportFooter,
   downloadTextFile,
@@ -211,12 +212,16 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
                 )}
               </span>
             </div>
-            <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-              {t(
-                "Soi sáo ngữ AI, lỗi khẳng định quá đà & trích dẫn DOI",
-                "Audit AI Cliches, Overclaiming & Citations Instantly",
-                "即时核查 AI 套话、过度断言与 DOI 引文真实性",
-              )}
+            <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+              <span>
+                {t(
+                  "Soi sáo ngữ AI, lỗi khẳng định quá đà & trích dẫn DOI",
+                  "Audit AI Cliches, Overclaiming & Citations Instantly",
+                  "即时核查 AI 套话、过度断言与 DOI 引文真实性",
+                )}
+              </span>
+              <GlossaryLink slug="ai-hallucination" label="Citation Fabrication ↗" compact />
+              <GlossaryLink slug="ai-disclosure-statement" label="AI Disclosure ↗" compact />
             </h2>
           </div>
 
