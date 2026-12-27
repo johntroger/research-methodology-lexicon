@@ -37,7 +37,7 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
   const isZh = languageMode === "zh";
   const isEn = languageMode !== "vi";
   const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
-  void isZh; void t; void AI_GUIDE_ZH;
+  void isZh; void AI_GUIDE_ZH;
   const [selectedGuideId, setSelectedGuideId] = useState<string>(AI_GUIDES[0].id);
 
   // Quick Auditor state
@@ -92,7 +92,7 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
               }`}
             >
               <Wand2 size={13} />
-              <span>{isEn ? "AI Cliché & Hedging" : "Sáo ngữ AI & Hedging"}</span>
+              <span>{t("Sáo ngữ AI & Hedging", "AI Cliche & Hedging", "AI 套话与措辞审计")}</span>
             </button>
             <button
               type="button"
@@ -107,7 +107,7 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
               }`}
             >
               <SearchCheck size={13} />
-              <span>{isEn ? "Citations & DOI" : "Trích dẫn & DOI"}</span>
+              <span>{t("Trích dẫn & DOI", "Citations & DOI", "引文与 DOI 核验")}</span>
             </button>
           </div>
         </div>
@@ -117,12 +117,16 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
             <div className="flex items-center justify-between gap-2">
               <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                 {auditorMode === "style"
-                  ? isEn
-                    ? "Paste English academic paragraph"
-                    : "Dán đoạn tiếng Anh học thuật cần kiểm tra"
-                  : isEn
-                    ? "Paste references or in-text citations"
-                    : "Dán danh mục TLTK hoặc đoạn có trích dẫn"}
+                  ? t(
+                      "Dán đoạn tiếng Anh học thuật cần kiểm tra",
+                      "Paste English academic paragraph",
+                      "粘贴需要审计的英文学术段落",
+                    )
+                  : t(
+                      "Dán danh mục TLTK hoặc đoạn có trích dẫn",
+                      "Paste references or in-text citations",
+                      "粘贴参考文献列表或含引文段落",
+                    )}
               </label>
               <div className="flex items-center gap-2">
                 <button
@@ -130,7 +134,7 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
                   onClick={loadSample}
                   className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline cursor-pointer"
                 >
-                  {isEn ? "Load sample" : "Dán đoạn mẫu"}
+                  {t("Dán đoạn mẫu", "Load sample", "加载示例文本")}
                 </button>
                 {auditInput && (
                   <button
@@ -138,7 +142,7 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
                     onClick={() => setAuditInput("")}
                     className="text-xs text-slate-500 hover:text-slate-700 cursor-pointer"
                   >
-                    {isEn ? "Clear" : "Xóa"}
+                    {t("Xóa", "Clear", "清空")}
                   </button>
                 )}
               </div>
@@ -149,12 +153,16 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
               onChange={(e) => setAuditInput(e.target.value)}
               placeholder={
                 auditorMode === "style"
-                  ? isEn
-                    ? "Paste your draft text here to detect common LLM clichés and overclaiming words..."
-                    : "Dán đoạn văn bản tiếng Anh vào đây để quét các cụm sáo ngữ đặc trưng của LLM..."
-                  : isEn
-                    ? "Paste your APA references or paragraphs with DOIs here..."
-                    : "Dán danh mục tài liệu tham khảo hoặc đoạn chứa DOI vào đây..."
+                  ? t(
+                      "Dán đoạn văn bản tiếng Anh vào đây để quét các cụm sáo ngữ đặc trưng của LLM...",
+                      "Paste your draft text here to detect common LLM cliches and overclaiming words...",
+                      "在此粘贴英文草稿，自动检测常见 LLM 套话与过度断言词汇...",
+                    )
+                  : t(
+                      "Dán danh mục tài liệu tham khảo hoặc đoạn chứa DOI vào đây...",
+                      "Paste your APA references or paragraphs with DOIs here...",
+                      "在此粘贴 APA 参考文献或包含 DOI 的段落...",
+                    )
               }
               className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
             />
@@ -170,7 +178,7 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
                       {styleAudit.cleanlinessScore}/100
                     </div>
                     <div className="text-[10px] text-slate-500 uppercase font-semibold">
-                      {isEn ? "Tone Score" : "Độ sạch văn phong"}
+                      {t("Độ sạch văn phong", "Tone Score", "学术文风评分")}
                     </div>
                   </div>
                   <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/40 text-center">
@@ -178,7 +186,7 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
                       {styleAudit.clicheCount}
                     </div>
                     <div className="text-[10px] text-amber-700 dark:text-amber-300 uppercase font-semibold">
-                      {isEn ? "AI Clichés" : "Sáo ngữ AI"}
+                      {t("Sáo ngữ AI", "AI Cliches", "AI 高频套话")}
                     </div>
                   </div>
                   <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/40 text-center">
@@ -186,24 +194,28 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
                       {styleAudit.overclaimCount}
                     </div>
                     <div className="text-[10px] text-rose-700 dark:text-rose-300 uppercase font-semibold">
-                      {isEn ? "Overclaims" : "Khẳng định quá đà"}
+                      {t("Khẳng định quá đà", "Overclaims", "过度断言")}
                     </div>
                   </div>
                 </div>
 
                 {styleAudit.wordCount === 0 ? (
                   <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 text-center">
-                    {isEn
-                      ? "Paste text or click \"Load sample\" to see instant Q1 replacement suggestions."
-                      : "Dán văn bản hoặc bấm \"Dán đoạn mẫu\" để xem gợi ý thay thế chuẩn Q1."}
+                    {t(
+                      'Dán văn bản hoặc bấm "Dán đoạn mẫu" để xem gợi ý thay thế chuẩn Q1.',
+                      'Paste text or click "Load sample" to see instant Q1 replacement suggestions.',
+                      '粘贴文本或点击“加载示例文本”，立即获取 Q1 期刊级学术替换建议。',
+                    )}
                   </div>
                 ) : styleAudit.hits.length === 0 ? (
                   <div className="p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900/50 text-xs text-emerald-900 dark:text-emerald-200 flex items-center gap-2">
                     <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
                     <span>
-                      {isEn
-                        ? "Clean academic tone! No common AI clichés or overclaiming phrases detected."
-                        : "Văn phong sạch sẽ! Không phát hiện cụm sáo ngữ AI hay từ khẳng định quá đà phổ biến."}
+                      {t(
+                        "Văn phong sạch sẽ! Không phát hiện cụm sáo ngữ AI hay từ khẳng định quá đà phổ biến.",
+                        "Clean academic tone! No common AI cliches or overclaiming phrases detected.",
+                        "学术文风严谨自然！未检测到常见 AI 套话或过度断言表达。",
+                      )}
                     </span>
                   </div>
                 ) : (
@@ -229,12 +241,12 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
                             </span>
                           </div>
                           <div className="text-[11px] text-slate-500 mt-0.5">
-                            {hit.noteVi}
+                            {isEn ? "Avoid overused LLM phrasing in formal manuscripts." : hit.noteVi}
                           </div>
                         </div>
                         <div className="text-right shrink-0">
                           <div className="text-[10px] text-slate-400 uppercase font-semibold">
-                            {isEn ? "Prefer" : "Nên thay bằng"}
+                            {t("Nên thay bằng", "Prefer", "建议替换为")}
                           </div>
                           <div className="font-semibold text-emerald-700 dark:text-emerald-400">
                             {hit.suggestionEn}
@@ -347,12 +359,14 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
         <aside className="lg:col-span-4 space-y-2.5 lg:sticky lg:top-36">
           <div className="px-1 pb-1">
             <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
-              {isEn ? "Research Playbooks" : "Chuyên đề & Cẩm nang"}
+              {t("Chuyên đề & Cẩm nang", "Research Playbooks", "专题与深度指南")}
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              {isEn
-                ? "Deep-dive scholarly guides on responsible AI workflows."
-                : "Các hướng dẫn chuyên sâu, ngắn gọn và có trích dẫn gốc."}
+              {t(
+                "Các hướng dẫn chuyên sâu, ngắn gọn và có trích dẫn gốc.",
+                "Deep-dive scholarly guides on responsible AI workflows.",
+                "聚焦负责任 AI 科研工作流的权威深度指南。",
+              )}
             </p>
           </div>
 
@@ -375,11 +389,11 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
                   </span>
                   <span className="inline-flex items-center gap-1 text-[10px] text-slate-500">
                     <Clock size={11} />
-                    {guide.readTimeMin} {isEn ? "min" : "phút"}
+                    {guide.readTimeMin} {t("phút", "min", "分钟")}
                   </span>
                 </div>
                 <div className="font-serif font-bold text-sm text-slate-900 dark:text-white leading-snug">
-                  {isEn ? guide.titleEn : guide.titleVi}
+                  {isZh && AI_GUIDE_ZH[guide.id] ? AI_GUIDE_ZH[guide.id].title : isEn ? guide.titleEn : guide.titleVi}
                 </div>
               </button>
             );
@@ -394,21 +408,21 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
               </span>
               <span className="inline-flex items-center gap-1 text-slate-500">
                 <Clock size={13} />
-                {activeGuide.readTimeMin} {isEn ? "min read" : "phút đọc"}
+                {activeGuide.readTimeMin} {t("phút đọc", "min read", "分钟阅读")}
               </span>
             </div>
 
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
-              {isEn ? activeGuide.titleEn : activeGuide.titleVi}
+              {isZh && AI_GUIDE_ZH[activeGuide.id] ? AI_GUIDE_ZH[activeGuide.id].title : isEn ? activeGuide.titleEn : activeGuide.titleVi}
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              {isEn ? activeGuide.summaryEn : activeGuide.summaryVi}
+              {isZh && AI_GUIDE_ZH[activeGuide.id] ? AI_GUIDE_ZH[activeGuide.id].summary : isEn ? activeGuide.summaryEn : activeGuide.summaryVi}
             </p>
 
             <div className="mt-4 p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/50 space-y-2">
               <div className="text-xs font-mono uppercase tracking-wider font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
                 <CheckCircle2 size={14} />
-                <span>{isEn ? "Key Takeaways" : "Điểm cốt lõi cần nhớ"}</span>
+                <span>{t("Điểm cốt lõi cần nhớ", "Key Takeaways", "核心要点")}</span>
               </div>
               <ul className="space-y-1.5 text-xs sm:text-sm text-emerald-950 dark:text-emerald-100">
                 {(isEn ? activeGuide.keyTakeawaysEn : activeGuide.keyTakeawaysVi).map(

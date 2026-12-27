@@ -58,38 +58,41 @@ export default function HallOfFamePage() {
     applyDocumentTheme(nextDark, nextDark ? "dark" : "light");
   };
 
-  const isEn = languageMode === "en";
+  const pick = (vi: string, en: string, zh: string) =>
+    siteLang === "zh" ? zh : siteLang === "en" ? en : vi;
 
   const t = {
-    backBtn: isEn ? "Back to Lexicon" : "Quay lại Từ điển",
-    title: isEn ? "Scholarly Hall of Fame" : "Bảng Vinh Danh Học Giả",
-    subtitle: isEn 
-      ? "Public registry honoring professors, researchers, and peer reviewers who advance research methodology rigor"
-      : "Vinh danh các Giáo sư, Tiến sĩ, Giảng viên và Nghiên cứu sinh đã đóng góp và chuẩn hoá hệ thống phương pháp luận",
-    statTotalEdits: isEn ? "Peer-Reviewed Contributions" : "Đóng góp học thuật đã duyệt",
-    statInstitutions: isEn ? "Universities & Institutes" : "Trường Đại học & Viện nghiên cứu",
-    statRigor: isEn ? "Review Rigor" : "Tiêu chuẩn Thẩm định",
-    statRigorVal: isEn ? "100% Peer-Reviewed" : "100% Tiền kiểm duyệt",
-    searchPlaceholder: isEn ? "Search by scholar name or university..." : "Tìm theo tên học giả hoặc trường đại học...",
-    filterAll: isEn ? "All Scholars" : "Tất cả",
-    badgeSenior: isEn ? "Senior Methodology Fellow" : "Chuyên gia Phương pháp Cấp cao",
-    badgeContributing: isEn ? "Contributing Scholar" : "Học giả Đóng góp Tích cực",
-    badgeReviewer: isEn ? "Peer Reviewer" : "Người Bình duyệt Học thuật",
-    podiumTitle: isEn ? "Top Distinguished Contributors" : "Học Giả Xuất Sắc Hàng Đầu",
-    tableRank: isEn ? "Rank" : "Thứ hạng",
-    tableScholar: isEn ? "Scholar" : "Học giả / Nhà nghiên cứu",
-    tableInstitution: isEn ? "Affiliation" : "Đơn vị công tác",
-    tableBadge: isEn ? "Distinction" : "Danh hiệu",
-    tableTotal: isEn ? "Accepted Edits" : "Số lần đóng góp",
-    tableTerms: isEn ? "Recent Terms" : "Mục từ tiêu biểu",
-    empty: isEn ? "No scholars found matching your search." : "Không tìm thấy học giả nào phù hợp với tìm kiếm.",
-    howToEarnTitle: isEn ? "How to Earn Scholarly Recognition" : "Quy trình Được Vinh danh Học thuật",
-    step1Title: isEn ? "1. Propose Edits or Terms" : "1. Đề xuất Sửa đổi hoặc Tạo Mục từ",
-    step1Desc: isEn ? "Click Edit on any term or propose a new methodology concept with academic rigor." : "Bấm nút Sửa mục từ hoặc Đề xuất từ mới kèm luận điểm phương pháp luận rõ ràng.",
-    step2Title: isEn ? "2. Provide DOI Citations" : "2. Đính kèm Minh chứng DOI / Scopus",
-    step2Desc: isEn ? "Support your claims with seminal literature from top Q1 journals and textbooks." : "Bổ sung nguồn trích dẫn từ các tạp chí Q1, sách kinh điển (Hair et al., Kline, Bagozzi...).",
-    step3Title: isEn ? "3. Peer Review & Attribution" : "3. Hội đồng Phê duyệt & Ghi danh Vĩnh viễn",
-    step3Desc: isEn ? "Once approved, your name and institution are permanently etched into the Hall of Fame." : "Sau khi được phê duyệt, tên và trường của bạn sẽ được vinh danh vĩnh viễn trên hệ thống."
+    backBtn: pick("Quay lại Từ điển", "Back to Lexicon", "返回学术词典"),
+    title: pick("Bảng Vinh Danh Học Giả", "Scholarly Hall of Fame", "学者荣誉榜"),
+    subtitle: pick(
+      "Vinh danh các Giáo sư, Tiến sĩ, Giảng viên và Nghiên cứu sinh đã đóng góp và chuẩn hoá hệ thống phương pháp luận",
+      "Public registry honoring professors, researchers, and peer reviewers who advance research methodology rigor",
+      "公开致敬致力于推进研究方法严谨性与学术标准化的教授、学者、讲师及同行评审专家",
+    ),
+    statTotalEdits: pick("Đóng góp học thuật đã duyệt", "Peer-Reviewed Contributions", "已审定学术贡献"),
+    statInstitutions: pick("Trường Đại học & Viện nghiên cứu", "Universities & Institutes", "参与高校与研究机构"),
+    statRigor: pick("Tiêu chuẩn Thẩm định", "Review Rigor", "学术审核标准"),
+    statRigorVal: pick("100% Tiền kiểm duyệt", "100% Peer-Reviewed", "100% 同行预审"),
+    searchPlaceholder: pick("Tìm theo tên học giả hoặc trường đại học...", "Search by scholar name or university...", "按学者姓名或所属院校搜索..."),
+    filterAll: pick("Tất cả", "All Scholars", "全部学者"),
+    badgeSenior: pick("Chuyên gia Phương pháp Cấp cao", "Senior Methodology Fellow", "资深方法学研究员"),
+    badgeContributing: pick("Học giả Đóng góp Tích cực", "Contributing Scholar", "积极贡献学者"),
+    badgeReviewer: pick("Người Bình duyệt Học thuật", "Peer Reviewer", "学术评审专家"),
+    podiumTitle: pick("Học Giả Xuất Sắc Hàng Đầu", "Top Distinguished Contributors", "杰出贡献学者榜"),
+    tableRank: pick("Thứ hạng", "Rank", "排名"),
+    tableScholar: pick("Học giả / Nhà nghiên cứu", "Scholar", "学者 / 研究人员"),
+    tableInstitution: pick("Đơn vị công tác", "Affiliation", "所属机构"),
+    tableBadge: pick("Danh hiệu", "Distinction", "荣誉头衔"),
+    tableTotal: pick("Số lần đóng góp", "Accepted Edits", "采纳贡献数"),
+    tableTerms: pick("Mục từ tiêu biểu", "Recent Terms", "代表性词条"),
+    empty: pick("Không tìm thấy học giả nào phù hợp với tìm kiếm.", "No scholars found matching your search.", "未找到符合搜索条件的学者。"),
+    howToEarnTitle: pick("Quy trình Được Vinh danh Học thuật", "How to Earn Scholarly Recognition", "如何获得学术荣誉认证"),
+    step1Title: pick("1. Đề xuất Sửa đổi hoặc Tạo Mục từ", "1. Propose Edits or Terms", "1. 提交词条修订或新词建议"),
+    step1Desc: pick("Bấm nút Sửa mục từ hoặc Đề xuất từ mới kèm luận điểm phương pháp luận rõ ràng.", "Click Edit on any term or propose a new methodology concept with academic rigor.", "在任意词条页面点击修订或提交新方法论概念，并附清晰学术论证。"),
+    step2Title: pick("2. Đính kèm Minh chứng DOI / Scopus", "2. Provide DOI Citations", "2. 附权威 DOI / Scopus 文献依据"),
+    step2Desc: pick("Bổ sung nguồn trích dẫn từ các tạp chí Q1, sách kinh điển (Hair et al., Kline, Bagozzi...).", "Support your claims with seminal literature from top Q1 journals and textbooks.", "引用 Q1 顶刊论文或经典方法学专著（Hair et al.、Kline、Bagozzi 等）支撑论点。"),
+    step3Title: pick("3. Hội đồng Phê duyệt & Ghi danh Vĩnh viễn", "3. Peer Review & Attribution", "3. 编委会审定并永久署名"),
+    step3Desc: pick("Sau khi được phê duyệt, tên và trường của bạn sẽ được vinh danh vĩnh viễn trên hệ thống.", "Once approved, your name and institution are permanently etched into the Hall of Fame.", "通过学术审定后，您的姓名与所属机构将永久载入荣誉榜。"),
   };
 
   useEffect(() => {
@@ -232,7 +235,7 @@ export default function HallOfFamePage() {
                         {medalLabels[idx]}
                       </span>
                       <span className="text-xs font-mono font-bold">
-                        {scholar.totalContributions} {isEn ? "edits" : "lần"}
+                        {scholar.totalContributions} {pick("lần", "edits", "次贡献")}
                       </span>
                     </div>
 
@@ -317,7 +320,7 @@ export default function HallOfFamePage() {
           {isLoading ? (
             <div className="py-16 text-center text-slate-400 text-xs flex flex-col items-center justify-center gap-2">
               <Clock className="animate-spin text-blue-500" size={22} />
-              <span>{isEn ? "Loading Scholarly Registry..." : "Đang tải Bảng Vinh danh Học giả..."}</span>
+              <span>{pick("Đang tải Bảng Vinh danh Học giả...", "Loading Scholarly Registry...", "正在加载学者荣誉榜...")}</span>
             </div>
           ) : filteredScholars.length === 0 ? (
             <div className="p-8 text-center text-slate-400 text-xs">

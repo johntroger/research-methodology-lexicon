@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
-import { METHOD_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
+import { METHOD_GROUP_ZH, METHOD_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   ResearchMethodItem,
@@ -137,7 +137,6 @@ export default function ResearchMethodDetailView({
 
   const isZh = siteLang === "zh";
   const isEn = siteLang !== "vi";
-  void isZh; void METHOD_ZH;
   const groupMeta = METHOD_GROUPS.find((g) => g.id === method.group);
   const shiftInfo = AI_SHIFT_LABELS[method.aiShiftLevel];
   const enr = useMemo(() => getMethodEnrichment(method.slug), [method.slug]);
@@ -292,7 +291,11 @@ export default function ResearchMethodDetailView({
                 }`}
               >
                 <Bookmark size={13} className={isShortlisted ? "fill-current" : ""} />
-                <span>{isShortlisted ? (isEn ? "Shortlisted" : "Đã lưu") : (isEn ? "Shortlist" : "Lưu phương pháp")}</span>
+                <span>
+                  {isShortlisted
+                    ? tx({ vi: "Đã lưu", en: "Shortlisted", zh: "已收藏" })
+                    : tx({ vi: "Lưu phương pháp", en: "Shortlist", zh: "收藏方法" })}
+                </span>
               </button>
               <button
                 type="button"
@@ -300,13 +303,17 @@ export default function ResearchMethodDetailView({
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold cursor-pointer"
               >
                 {copiedUrl ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
-                <span>{copiedUrl ? (isEn ? "Copied" : "Đã chép link") : (isEn ? "Copy URL" : "Chép link")}</span>
+                <span>
+                  {copiedUrl
+                    ? tx({ vi: "Đã chép link", en: "Copied", zh: "已复制链接" })
+                    : tx({ vi: "Chép link", en: "Copy URL", zh: "复制链接" })}
+                </span>
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
                 className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 cursor-pointer"
-                title={isEn ? "Print / Save PDF" : "In / Lưu PDF"}
+                title={tx({ vi: "In / Lưu PDF", en: "Print / Save PDF", zh: "打印 / 保存 PDF" })}
               >
                 <Printer size={14} />
               </button>
@@ -321,7 +328,7 @@ export default function ResearchMethodDetailView({
                   {method.code} / 26
                 </span>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                  {isEn ? groupMeta?.nameEn : groupMeta?.nameVi}
+                  {isZh && groupMeta ? METHOD_GROUP_ZH[groupMeta.id].name : isEn ? groupMeta?.nameEn : groupMeta?.nameVi}
                 </span>
                 <span
                   className={`text-xs font-bold px-2.5 py-1 rounded-full border ${shiftBadgeCls}`}
@@ -332,9 +339,9 @@ export default function ResearchMethodDetailView({
 
               <div>
                 <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
-                  {isEn ? method.nameEn : method.nameVi}
+                  {isZh && METHOD_ZH[method.slug] ? METHOD_ZH[method.slug].name : isEn ? method.nameEn : method.nameVi}
                 </h1>
-                {!isEn && (
+                {(siteLang === "vi" || siteLang === "zh") && (
                   <p className="font-mono text-sm text-amber-700 dark:text-amber-400 mt-1">
                     {method.nameEn}
                   </p>
@@ -342,12 +349,16 @@ export default function ResearchMethodDetailView({
               </div>
 
               <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-4xl">
-                {isEn ? method.summaryEn : method.summaryVi}
+                {isZh && METHOD_ZH[method.slug] ? METHOD_ZH[method.slug].summary : isEn ? method.summaryEn : method.summaryVi}
               </p>
 
               <div className="p-4 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/80 dark:border-amber-900/50 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                 <strong className="text-amber-800 dark:text-amber-300">
-                  {isEn ? "When to choose this method: " : "Khi nào nên chọn phương pháp này: "}
+                  {tx({
+                    vi: "Khi nào nên chọn phương pháp này: ",
+                    en: "When to choose this method: ",
+                    zh: "适用场景与选择建议：",
+                  })}
                 </strong>
                 {isEn ? method.whenToUseEn : method.whenToUseVi}
               </div>

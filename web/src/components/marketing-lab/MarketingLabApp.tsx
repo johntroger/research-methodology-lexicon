@@ -330,15 +330,15 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
             <div className="flex items-center gap-2 overflow-x-auto max-w-full">
               <div
                 role="tablist"
-                aria-label={isEn ? "Switch practice lab" : "Chuyển đổi phòng thực hành"}
+                aria-label={tx({ vi: "Chuyển đổi phòng thực hành", en: "Switch practice lab", zh: "切换实训实验室" })}
                 className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold"
               >
                 {(
                   [
-                    { id: "pcc", label: "01. PCC Lab", active: "bg-white dark:bg-purple-600 text-purple-700 dark:text-white shadow-xs" },
-                    { id: "boolean", label: "02. Boolean & Live", active: "bg-white dark:bg-teal-600 text-teal-700 dark:text-white shadow-xs" },
-                    { id: "database", label: "03. Data & PRISMA", active: "bg-white dark:bg-[#087f79] text-[#087f79] dark:text-white shadow-xs" },
-                    { id: "screening", label: "04. Screening AI", active: "bg-white dark:bg-cyan-600 text-cyan-700 dark:text-white shadow-xs" },
+                    { id: "pcc", label: tx({ vi: "01. PCC Lab", en: "01. PCC Lab", zh: "01. PCC 实训" }), active: "bg-white dark:bg-purple-600 text-purple-700 dark:text-white shadow-xs" },
+                    { id: "boolean", label: tx({ vi: "02. Boolean & Live", en: "02. Boolean & Live", zh: "02. Boolean 检索" }), active: "bg-white dark:bg-teal-600 text-teal-700 dark:text-white shadow-xs" },
+                    { id: "database", label: tx({ vi: "03. Data & PRISMA", en: "03. Data & PRISMA", zh: "03. 数据库与 PRISMA" }), active: "bg-white dark:bg-[#087f79] text-[#087f79] dark:text-white shadow-xs" },
+                    { id: "screening", label: tx({ vi: "04. Screening AI", en: "04. Screening AI", zh: "04. AI 筛选" }), active: "bg-white dark:bg-cyan-600 text-cyan-700 dark:text-white shadow-xs" },
                   ] as const
                 ).map((t) => (
                   <button
@@ -361,7 +361,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                title={isEn ? "Print / Save PDF" : "In / Lưu PDF"}
+                title={tx({ vi: "In / Lưu PDF", en: "Print / Save PDF", zh: "打印 / 保存 PDF" })}
                 className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0"
               >
                 <Printer size={15} />
@@ -375,7 +375,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300">
                   <FolderKanban size={13} className="text-purple-600" />
-                  <span>{isEn ? "Saved Project:" : "Dự án tự lưu:"}</span>
+                  <span>{tx({ vi: "Dự án tự lưu:", en: "Saved Project:", zh: "已保存项目：" })}</span>
                 </span>
                 <select
                   value={activeProject.id}
@@ -394,13 +394,13 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
                   className="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-purple-400 inline-flex items-center gap-1 font-semibold cursor-pointer"
                 >
                   <Plus size={12} />
-                  <span>{isEn ? "New" : "Mới"}</span>
+                  <span>{tx({ vi: "Mới", en: "New", zh: "新建" })}</span>
                 </button>
                 {projects.length > 1 && (
                   <button
                     type="button"
                     onClick={handleDeleteProject}
-                    title={isEn ? "Delete project" : "Xóa dự án"}
+                    title={tx({ vi: "Xóa dự án", en: "Delete project", zh: "删除项目" })}
                     className="p-1 text-slate-400 hover:text-rose-500 cursor-pointer"
                   >
                     <Trash2 size={13} />

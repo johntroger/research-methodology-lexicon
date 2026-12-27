@@ -41,7 +41,7 @@ export default function DisclosureBuilderView({
   const isZh = languageMode === "zh";
   const isEn = languageMode !== "vi";
   const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
-  void isZh; void t; void PUBLISHER_POLICY_ZH;
+  void isZh; void PUBLISHER_POLICY_ZH;
 
   // Compliance Checker state
   const [checkedActivities, setCheckedActivities] = useState<string[]>([
@@ -218,15 +218,19 @@ export default function DisclosureBuilderView({
           <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 mb-1">
             <ShieldCheck size={13} />
             <span>
-              {isEn
-                ? "Interactive Compliance Diagnosis"
-                : "Chẩn đoán Tuân thủ Chính sách NXB"}
+              {t(
+                "Chẩn đoán Tuân thủ Chính sách NXB",
+                "Interactive Compliance Diagnosis",
+                "出版商 AI 政策合规交互式诊断",
+              )}
             </span>
           </div>
           <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-            {isEn
-              ? "Check if your AI usage complies with Q1 publisher rules"
-              : "Tích chọn các việc bạn đã/định dùng AI để kiểm tra mức rủi ro"}
+            {t(
+              "Tích chọn các việc bạn đã/định dùng AI để kiểm tra mức rủi ro",
+              "Check if your AI usage complies with Q1 publisher rules",
+              "勾选您已使用或计划使用 AI 的场景，即时评估 Q1 期刊合规风险",
+            )}
           </h2>
         </div>
 
@@ -263,16 +267,10 @@ export default function DisclosureBuilderView({
                       className={`inline-block text-[10px] font-bold px-1.5 py-0.5 rounded ${badgeCls}`}
                     >
                       {act.severity === "high-risk"
-                        ? isEn
-                          ? "High Risk"
-                          : "Rủi ro vi phạm"
+                        ? t("Rủi ro vi phạm", "High Risk", "高违规风险")
                         : act.severity === "caution"
-                          ? isEn
-                            ? "Disclose"
-                            : "Cần khai báo"
-                          : isEn
-                            ? "Safe"
-                            : "An toàn"}
+                          ? t("Cần khai báo", "Disclose", "须透明披露")
+                          : t("An toàn", "Safe", "合规安全")}
                     </span>
                   </div>
                 </label>
@@ -292,16 +290,10 @@ export default function DisclosureBuilderView({
                 )}
                 <span>
                   {complianceResult.status === "high-risk"
-                    ? isEn
-                      ? "Risk of Policy Violation"
-                      : "Cảnh báo: Nguy cơ vi phạm"
+                    ? t("Cảnh báo: Nguy cơ vi phạm", "Risk of Policy Violation", "警告：存在违规风险")
                     : complianceResult.status === "caution"
-                      ? isEn
-                        ? "Mandatory Disclosure Required"
-                        : "Cần khai báo minh bạch"
-                      : isEn
-                        ? "Compliant & Low Risk"
-                        : "An toàn & Đạt chuẩn"}
+                      ? t("Cần khai báo minh bạch", "Mandatory Disclosure Required", "必须透明披露 AI 使用")
+                      : t("An toàn & Đạt chuẩn", "Compliant & Low Risk", "合规且低风险")}
                 </span>
               </div>
               <p className="text-xs leading-relaxed font-medium">
@@ -361,9 +353,11 @@ export default function DisclosureBuilderView({
           <div className="lg:col-span-5 space-y-5">
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-2">
-                {isEn
-                  ? "1. Target Publisher / Format"
-                  : "1. Mẫu theo Nhà xuất bản / Luận văn"}
+                {t(
+                  "1. Mẫu theo Nhà xuất bản / Luận văn",
+                  "1. Target Publisher / Format",
+                  "1. 选择目标出版商 / 学位论文模板",
+                )}
               </label>
               <select
                 value={selectedPolicyId}
@@ -383,7 +377,7 @@ export default function DisclosureBuilderView({
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-2">
-                {isEn ? "2. AI Tools Used" : "2. Công cụ AI đã sử dụng"}
+                {t("2. Công cụ AI đã sử dụng", "2. AI Tools Used", "2. 使用的 AI 工具")}
               </label>
               <div className="flex flex-wrap gap-1.5">
                 {DISCLOSURE_TOOLS.map((tool) => {
@@ -408,18 +402,18 @@ export default function DisclosureBuilderView({
                 type="text"
                 value={customTool}
                 onChange={(e) => setCustomTool(e.target.value)}
-                placeholder={
-                  isEn
-                    ? "Other tool / specific version (optional)"
-                    : "Công cụ khác hoặc phiên bản cụ thể (tùy chọn)"
-                }
+                placeholder={t(
+                  "Công cụ khác hoặc phiên bản cụ thể (tùy chọn)",
+                  "Other tool / specific version (optional)",
+                  "其他工具或具体版本号（可选）",
+                )}
                 className="mt-2.5 w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-2">
-                {isEn ? "3. Purpose of Use" : "3. Mục đích sử dụng"}
+                {t("3. Mục đích sử dụng", "3. Purpose of Use", "3. 使用目的")}
               </label>
               <div className="space-y-1.5">
                 {DISCLOSURE_PURPOSES.map((purpose) => {
@@ -465,7 +459,11 @@ export default function DisclosureBuilderView({
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold cursor-pointer"
                 >
                   {copiedKey === "decl-en" ? <Check size={13} /> : <Copy size={13} />}
-                  <span>{copiedKey === "decl-en" ? (isEn ? "Copied" : "Đã chép") : (isEn ? "Copy" : "Chép")}</span>
+                  <span>
+                    {copiedKey === "decl-en"
+                      ? t("Đã chép", "Copied", "已复制")
+                      : t("Chép", "Copy", "复制")}
+                  </span>
                 </button>
               </div>
               <p className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed font-serif">

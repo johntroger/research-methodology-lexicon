@@ -159,7 +159,7 @@ function JournalSearchContent() {
     if (criteria.minQuartile) parts.push(`Scopus ≥ ${criteria.minQuartile}`);
     if (criteria.minAbdc) parts.push(`ABDC ≥ ${criteria.minAbdc}`);
     if (criteria.minHdgsPoints) parts.push(`HĐGSNN ≥ ${criteria.minHdgsPoints}`);
-    if (criteria.requireSafe) parts.push(isEn ? "Safe only" : "An toàn");
+    if (criteria.requireSafe) parts.push(tx({ vi: "An toàn", en: "Safe only", zh: "仅限安全期刊" }));
     if (criteria.maxRetractions !== null) parts.push(`Retr. ≤ ${criteria.maxRetractions}`);
     return parts.join(" • ");
   }, [criteria, isCriteriaActive, isEn]);
@@ -1379,25 +1379,35 @@ function JournalSearchContent() {
                 />
                 <span className="text-[11px] font-bold text-slate-800 mt-2 uppercase tracking-wider flex items-center gap-1.5">
                   <QrCode size={13} className="text-blue-600" />
-                  {isEn ? "Scan on Zalo" : "Quét mã trên Zalo"}
+                  {tx({ vi: "Quét mã trên Zalo", en: "Scan on Zalo", zh: "使用 Zalo 扫码" })}
                 </span>
               </div>
 
               <div className="flex-1 text-center lg:text-left space-y-3">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold">
-                  <span>🤖 ZALO BOT TRA CỨU TẠP CHÍ &amp; CẢNH BÁO TỰ ĐỘNG</span>
+                  <span>
+                    {tx({
+                      vi: "🤖 ZALO BOT TRA CỨU TẠP CHÍ & CẢNH BÁO TỰ ĐỘNG",
+                      en: "🤖 ZALO JOURNAL SCREENING & ALERT BOT",
+                      zh: "🤖 ZALO 期刊检索与自动预警机器人",
+                    })}
+                  </span>
                 </div>
 
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                  {isEn
-                    ? "Instant journal screening & retraction alerts inside Zalo"
-                    : "Đồng bộ tra cứu & nhận cảnh báo bài bị rút ngay trong Zalo mỗi ngày"}
+                  {tx({
+                    vi: "Đồng bộ tra cứu & nhận cảnh báo bài bị rút ngay trong Zalo mỗi ngày",
+                    en: "Instant journal screening & retraction alerts inside Zalo",
+                    zh: "在 Zalo 移动端即时查询期刊分级与撤稿/剔除预警",
+                  })}
                 </h3>
 
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
-                  {isEn
-                    ? "Scan the QR code with Zalo or open the bot below to check ISSNs, Scopus quartiles, SJR, ABDC, and discontinued alerts directly on mobile — completely free."
-                    : "Quét mã QR bằng ứng dụng Zalo trên điện thoại hoặc bấm nút mở bên dưới để kết nối với Bot Zalo. Bạn có thể nhắn tin tra cứu nhanh ISSN, phân vị Scopus, chỉ số SJR, ABDC và nhận cảnh báo sớm nguy cơ tạp chí bị loại khỏi Scopus/WoS hoàn toàn tự động và miễn phí."}
+                  {tx({
+                    vi: "Quét mã QR bằng ứng dụng Zalo trên điện thoại hoặc bấm nút mở bên dưới để kết nối với Bot Zalo. Bạn có thể nhắn tin tra cứu nhanh ISSN, phân vị Scopus, chỉ số SJR, ABDC và nhận cảnh báo sớm nguy cơ tạp chí bị loại khỏi Scopus/WoS hoàn toàn tự động và miễn phí.",
+                    en: "Scan the QR code with Zalo or open the bot below to check ISSNs, Scopus quartiles, SJR, ABDC, and discontinued alerts directly on mobile — completely free.",
+                    zh: "使用手机 Zalo 扫描二维码或点击下方按钮，即可免费查询 ISSN、Scopus 分区、SJR、ABDC 分级以及 Scopus/WoS 剔除风险预警。",
+                  })}
                 </p>
 
                 <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4">
@@ -1408,15 +1418,17 @@ function JournalSearchContent() {
                     className="px-5 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white font-bold text-sm transition flex items-center gap-2 shadow-lg shadow-blue-500/30 cursor-pointer"
                   >
                     <span>
-                      {isEn
-                        ? "Open Bot on Zalo"
-                        : "Mở Bot trên Zalo (bot.zaloplatforms.com)"}
+                      {tx({
+                        vi: "Mở Bot trên Zalo (bot.zaloplatforms.com)",
+                        en: "Open Bot on Zalo",
+                        zh: "在 Zalo 中打开机器人",
+                      })}
                     </span>
                     <ExternalLink size={16} />
                   </a>
 
                   <div className="text-xs text-slate-400">
-                    ID Bot Zalo:{" "}
+                    Zalo Bot ID:{" "}
                     <strong className="font-mono text-slate-200 text-sm">
                       916143010038410261
                     </strong>
@@ -1431,21 +1443,23 @@ function JournalSearchContent() {
       {/* 5. FOOTER */}
       <footer className="no-print mt-12 border-t border-slate-200 dark:border-slate-800 py-6 px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
         <p>
-          {isEn
-            ? "International-Standard Scholarly Journal Integrity Portal & Research Methodology Ecosystem."
-            : "Hệ thống Thẩm định Tạp chí Khoa học & Từ điển Phương pháp Nghiên cứu Khoa học chuẩn mực quốc tế."}
+          {tx({
+            vi: "Hệ thống Thẩm định Tạp chí Khoa học & Từ điển Phương pháp Nghiên cứu Khoa học chuẩn mực quốc tế.",
+            en: "International-Standard Scholarly Journal Integrity Portal & Research Methodology Ecosystem.",
+            zh: "国际标准学术期刊核验门户与科学研究方法生态系统。",
+          })}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium">
-          <Link href="/" className="hover:text-blue-600 transition">
-            {isEn ? "Lexicon (/)" : "Không gian Tra cứu Từ điển (/)"}
+          <Link href={localizePath("/tra-cuu-tu-dien")} className="hover:text-blue-600 transition">
+            {tx({ vi: "Không gian Tra cứu Từ điển", en: "Methodology Dictionary", zh: "学术词典检索" })}
           </Link>
           <span>•</span>
-          <Link href="/home" className="hover:text-blue-600 transition">
-            {isEn ? "Home (/home)" : "Trang chủ Giới thiệu (/home)"}
+          <Link href={localizePath("/")} className="hover:text-blue-600 transition">
+            {tx({ vi: "Trang chủ", en: "Home", zh: "首页" })}
           </Link>
           <span>•</span>
-          <Link href="/data" className="hover:text-emerald-600 transition">
-            {isEn ? "Open Datasets (/data)" : "Kho Dữ liệu Mở (/data)"}
+          <Link href={localizePath("/data")} className="hover:text-emerald-600 transition">
+            {tx({ vi: "Kho Dữ liệu Mở", en: "Open Datasets", zh: "开放数据集" })}
           </Link>
           <span>•</span>
           <button

@@ -407,3 +407,60 @@ export const AI_GUIDE_ZH: Record<string, { title: string; summary: string }> = {
     summary: "覆盖 Elsevier、Springer Nature、Wiley、APA 7th 与高校学位论文的规范声明模板。",
   },
 };
+
+export const SAMPLE_PROJECT_ZH: Record<string, { label: string; topic: string }> = {
+  "green-marketing": {
+    label: "漂绿行为与品牌信任（PLS-SEM）",
+    topic: "漂绿行为（Greenwashing）对 Z 世代绿色品牌信任与复购意愿的影响",
+  },
+  "ai-banking-qual": {
+    label: "银行员工采用 GenAI（Gioia）",
+    topic: "银行员工在部署 GenAI 过程中的适应体验与职业焦虑研究",
+  },
+  "slr-ecommerce": {
+    label: "系统综述：直播电商（SLR）",
+    topic: "直播电商冲动消费驱动因素的系统文献综述（2020–2026）",
+  },
+  "esg-firm-value": {
+    label: "ESG 与企业价值（交错 DID）",
+    topic: "ESG 信息披露对东盟上市公司财务绩效的因果影响",
+  },
+};
+
+export function getPrivacyAlertZh(privacyLevel: "public" | "deidentified" | "sensitive"): string {
+  if (privacyLevel === "sensitive") {
+    return "高风险预警：涉密或未脱敏数据严禁上传至公开 AI 聊天机器人。请优先使用本地离线工具（ASReview、Zotero、R/Python），且仅共享变量结构（schema）。";
+  }
+  if (privacyLevel === "deidentified") {
+    return "谨慎级别：已脱敏片段仅建议在关闭模型训练（opt-out）的账号中使用，并须确认符合 IRB / 知情同意书披露要求。";
+  }
+  return "公开级别：可安全结合带真实 DOI 的学术工具高效检索，但仍须人工核验每条引用与统计数值。";
+}
+
+export function getActionChecklistZh(
+  researchType: "quantitative" | "qualitative" | "mixed" | "slr",
+  outputGoal: "q1" | "thesis" | "conference" | "domestic",
+): string[] {
+  const list: string[] = [];
+  if (researchType === "slr") {
+    list.push("在 Scopus/WoS 锁定最终 Boolean 检索式，并按 PRISMA-S 记录准确检索日期。");
+  } else if (researchType === "qualitative") {
+    list.push("在接触任何 AI 工具前，对所有受访者姓名与机构进行 100% 脱敏处理。");
+  } else {
+    list.push("通过可复现代码核查测量构念与因果识别检验（内生性、HTMT、VIF）。");
+  }
+  list.push("引用任何种子论文前，直接打开 https://doi.org/ 核验真实 DOI 链接。");
+  if (outputGoal === "q1") {
+    list.push("运行 'So What?' 研究缺口压力测试与模拟 Reviewer 2 审稿，预防桌面拒稿。");
+  } else {
+    list.push("对照目标高校或期刊指南，提前起草规范的 AI 使用披露声明。");
+  }
+  list.push("全程开启文档版本历史（Version History），保留独立学术创作的完整轨迹。");
+  return list;
+}
+
+export const STACK_WORKFLOW_STEPS_ZH: string[] = [
+  "先使用第 1 款主工具快速定位核心文献或构建初版分析框架。",
+  "用第 2 款工具交叉核验 DOI 真实性、引文语境或统计代码输出。",
+  "最后结合第 3 款工具完成结构化归档、语言润色并记录 AI 披露清单。",
+];

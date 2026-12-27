@@ -30,7 +30,13 @@ import {
   computeWorkflowRecommendation,
 } from "@/lib/ai-research-data";
 import { tx, useLanguage, type SupportedLanguage } from "@/lib/i18n";
-import { AI_STAGE_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
+import {
+  AI_STAGE_ZH,
+  AI_PROMPT_ZH,
+  SAMPLE_PROJECT_ZH,
+  getPrivacyAlertZh,
+  getActionChecklistZh,
+} from "@/lib/i18n/zh-overlays/ai-research-zh";
 
 interface WorkflowMapViewProps {
   languageMode: SupportedLanguage;
@@ -223,10 +229,20 @@ export default function WorkflowMapView({
               <button
                 key={sample.id}
                 type="button"
-                onClick={() => applySample(sample.context)}
+                onClick={() =>
+                  applySample(
+                    isZh && SAMPLE_PROJECT_ZH[sample.id]
+                      ? { ...sample.context, topic: SAMPLE_PROJECT_ZH[sample.id].topic }
+                      : sample.context,
+                  )
+                }
                 className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 hover:text-cyan-700 dark:hover:text-cyan-300 transition cursor-pointer"
               >
-                {isEn ? sample.labelEn : sample.labelVi}
+                {isZh && SAMPLE_PROJECT_ZH[sample.id]
+                  ? SAMPLE_PROJECT_ZH[sample.id].label
+                  : isEn
+                    ? sample.labelEn
+                    : sample.labelVi}
               </button>
             ))}
           </div>
@@ -383,7 +399,11 @@ export default function WorkflowMapView({
             <div className={`p-3.5 rounded-xl border text-xs leading-relaxed flex items-start gap-2.5 ${privacyBannerCls}`}>
               <ShieldCheck size={16} className="shrink-0 mt-0.5" />
               <span>
-                {isEn ? instantRec.privacyAlertEn : instantRec.privacyAlertVi}
+                {isZh
+                  ? getPrivacyAlertZh(projectContext.privacyLevel)
+                  : isEn
+                    ? instantRec.privacyAlertEn
+                    : instantRec.privacyAlertVi}
               </span>
             </div>
 
@@ -428,7 +448,11 @@ export default function WorkflowMapView({
                           className="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-teal-500 flex items-center justify-between gap-2 transition cursor-pointer"
                         >
                           <span className="truncate">
-                            {isEn ? p.titleEn : p.titleVi}
+                            {isZh && AI_PROMPT_ZH[p.id]
+                              ? AI_PROMPT_ZH[p.id].title
+                              : isEn
+                                ? p.titleEn
+                                : p.titleVi}
                           </span>
                           <ArrowRight size={12} className="shrink-0 text-teal-600" />
                         </button>
@@ -448,9 +472,14 @@ export default function WorkflowMapView({
                 )}
               </div>
               <ol className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                {(isEn
-                  ? instantRec.actionChecklistEn
-                  : instantRec.actionChecklistVi
+                {(isZh
+                  ? getActionChecklistZh(
+                      projectContext.researchType,
+                      projectContext.outputGoal,
+                    )
+                  : isEn
+                    ? instantRec.actionChecklistEn
+                    : instantRec.actionChecklistVi
                 ).map((step, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="w-4 h-4 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
@@ -477,7 +506,7 @@ export default function WorkflowMapView({
                       : "Bộ máy Quy tắc Học thuật"}
                 </span>
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                  {isEn ? "Tailored Research Analysis" : "Phân tích Cá nhân hóa cho Đề tài"}
+                  {t("Phân tích Cá nhân hóa cho Đề tài", "Tailored Research Analysis", "定制化研究主题分析")}
                 </span>
               </div>
               <button
@@ -487,7 +516,9 @@ export default function WorkflowMapView({
               >
                 {copiedPlan ? <Check size={13} /> : <Copy size={13} />}
                 <span>
-                  {copiedPlan ? (isEn ? "Copied" : "Đã chép") : (isEn ? "Copy Plan" : "Chép lộ trình")}
+                  {copiedPlan
+                    ? t("Đã chép", "Copied", "已复制")
+                    : t("Chép lộ trình", "Copy Plan", "复制研究规划")}
                 </span>
               </button>
             </div>
@@ -499,7 +530,7 @@ export default function WorkflowMapView({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
                 <div className="font-bold text-cyan-700 dark:text-cyan-400">
-                  {isEn ? "Suggested Action Steps" : "Các bước hành động cụ thể"}
+                  {t("Các bước hành động cụ thể", "Suggested Action Steps", "具体行动步骤")}
                 </div>
                 <ul className="space-y-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">
                   {planResult.actionSteps.map((s, i) => (
@@ -509,7 +540,7 @@ export default function WorkflowMapView({
               </div>
               <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
                 <div className="font-bold text-emerald-700 dark:text-emerald-400">
-                  {isEn ? "Credible Gap Angles" : "Hướng khoảng trống khả thi"}
+                  {t("Hướng khoảng trống khả thi", "Credible Gap Angles", "可行研究缺口切入点")}
                 </div>
                 <ul className="space-y-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">
                   {planResult.gapAngles.map((s, i) => (
@@ -519,7 +550,7 @@ export default function WorkflowMapView({
               </div>
               <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
                 <div className="font-bold text-rose-700 dark:text-rose-400">
-                  {isEn ? "Risk & Ethics Warnings" : "Cảnh báo rủi ro & đạo đức"}
+                  {t("Cảnh báo rủi ro & đạo đức", "Risk & Ethics Warnings", "风险与伦理预警")}
                 </div>
                 <ul className="space-y-1.5 text-slate-700 dark:text-slate-300 leading-relaxed">
                   {planResult.riskWarnings.map((s, i) => (

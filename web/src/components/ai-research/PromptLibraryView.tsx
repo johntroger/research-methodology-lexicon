@@ -48,6 +48,7 @@ export default function PromptLibraryView({
 }: PromptLibraryViewProps) {
   const isZh = languageMode === "zh";
   const isEn = languageMode !== "vi";
+  const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<PromptCategory | "all">("all");
   const [promptLang, setPromptLang] = useState<"vi" | "en">(
@@ -238,21 +239,25 @@ export default function PromptLibraryView({
             <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 mb-0.5">
               <Sliders size={13} />
               <span>
-                {isEn
-                  ? "Prompt Studio · Live Context & Modifiers"
-                  : "Xưởng Prompt · Tự động điền & Chạy thử"}
+                {t(
+                  "Xưởng Prompt · Tự động điền & Chạy thử",
+                  "Prompt Studio · Live Context & Modifiers",
+                  "Prompt 工坊 · 自动填充与实时测试",
+                )}
               </span>
             </div>
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              {isEn
-                ? "Fill your study context once — all 10 prompts update live"
-                : "Nhập bối cảnh 1 lần — tự động điền vào cả 10 mẫu prompt"}
+              {t(
+                "Nhập bối cảnh 1 lần — tự động điền vào cả 10 mẫu prompt",
+                "Fill your study context once — all 10 prompts update live",
+                "填写一次研究背景，10 套 Q1 模板实时同步更新",
+              )}
             </h2>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-xs text-slate-500 font-medium">
-              {isEn ? "Prompt lang:" : "Ngôn ngữ:"}
+              {t("Ngôn ngữ:", "Prompt lang:", "Prompt 语言：")}
             </span>
             <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 p-0.5 text-xs font-bold">
               <button
@@ -285,7 +290,7 @@ export default function PromptLibraryView({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-xl bg-cyan-50/60 dark:bg-cyan-950/20 border border-cyan-200/70 dark:border-cyan-900/50">
           <div className="md:col-span-2">
             <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
-              {isEn ? "Your research topic (auto-fills [Chủ đề])" : "Đề tài nghiên cứu (tự điền vào [Chủ đề])"}
+              {t("Đề tài nghiên cứu (tự điền vào [Chủ đề])", "Your research topic (auto-fills [Topic])", "您的研究主题（自动填充至模板）")}
             </label>
             <input
               type="text"
@@ -293,17 +298,17 @@ export default function PromptLibraryView({
               onChange={(e) =>
                 onChangeContext({ ...projectContext, topic: e.target.value })
               }
-              placeholder={
-                isEn
-                  ? "e.g., Greenwashing and Gen Z brand trust..."
-                  : "VD: Tác động của Greenwashing đến niềm tin thương hiệu Gen Z..."
-              }
+              placeholder={t(
+                "VD: Tác động của Greenwashing đến niềm tin thương hiệu Gen Z...",
+                "e.g., Greenwashing and Gen Z brand trust...",
+                "例如：漂绿行为（Greenwashing）与 Z 世代品牌信任...",
+              )}
               className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
             />
           </div>
           <div>
             <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
-              {isEn ? "Discipline" : "Ngành / Lĩnh vực"}
+              {t("Ngành / Lĩnh vực", "Discipline", "学科 / 领域")}
             </label>
             <input
               type="text"
@@ -324,7 +329,7 @@ export default function PromptLibraryView({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div>
             <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-              {isEn ? "Rigor level" : "Mức độ khắt khe"}
+              {t("Mức độ khắt khe", "Rigor level", "严谨程度")}
             </label>
             <select
               value={strictness}
@@ -334,16 +339,16 @@ export default function PromptLibraryView({
               className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
             >
               <option value="standard">
-                {isEn ? "Standard assistant" : "Trợ lý tiêu chuẩn"}
+                {t("Trợ lý tiêu chuẩn", "Standard assistant", "标准助手")}
               </option>
               <option value="reviewer2">
-                {isEn ? "Strict Q1 Reviewer 2" : "Khắt khe chuẩn Reviewer 2 Q1"}
+                {t("Khắt khe chuẩn Reviewer 2 Q1", "Strict Q1 Reviewer 2", "严苛 Q1 Reviewer 2 标准")}
               </option>
             </select>
           </div>
           <div>
             <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-              {isEn ? "Grounding lock" : "Khóa chống bịa nguồn"}
+              {t("Khóa chống bịa nguồn", "Grounding lock", "防幻觉约束")}
             </label>
             <select
               value={groundingLock}
@@ -353,16 +358,16 @@ export default function PromptLibraryView({
               className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
             >
               <option value="no-cite">
-                {isEn ? "Forbid inventing DOIs" : "Cấm bịa tác giả / năm / DOI"}
+                {t("Cấm bịa tác giả / năm / DOI", "Forbid inventing DOIs", "严禁虚构作者 / 年份 / DOI")}
               </option>
               <option value="text-only">
-                {isEn ? "Provided text only" : "Chỉ bám văn bản cung cấp"}
+                {t("Chỉ bám văn bản cung cấp", "Provided text only", "仅依据提供文本作答")}
               </option>
             </select>
           </div>
           <div>
             <label className="block text-[11px] font-semibold text-slate-500 mb-1">
-              {isEn ? "Output format" : "Định dạng đầu ra"}
+              {t("Định dạng đầu ra", "Output format", "输出格式")}
             </label>
             <select
               value={outputFormat}
@@ -374,16 +379,16 @@ export default function PromptLibraryView({
               className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
             >
               <option value="default">
-                {isEn ? "Template default" : "Theo mặc định mẫu"}
+                {t("Theo mặc định mẫu", "Template default", "模板默认格式")}
               </option>
               <option value="table">
-                {isEn ? "Markdown Table" : "Bảng Markdown"}
+                {t("Bảng Markdown", "Markdown Table", "Markdown 表格")}
               </option>
               <option value="bullets">
-                {isEn ? "Prioritized Bullets" : "Gạch đầu dòng ưu tiên"}
+                {t("Gạch đầu dòng ưu tiên", "Prioritized Bullets", "优先级要点列表")}
               </option>
               <option value="prose">
-                {isEn ? "Academic Prose" : "Đoạn văn học thuật"}
+                {t("Đoạn văn học thuật", "Academic Prose", "学术段落")}
               </option>
             </select>
           </div>
@@ -400,11 +405,11 @@ export default function PromptLibraryView({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                isEn
-                  ? "Search prompts (Boolean, Gioia, Reviewer 2...)"
-                  : "Tìm mẫu prompt (Boolean, Gioia, Reviewer 2...)"
-              }
+              placeholder={t(
+                "Tìm mẫu prompt (Boolean, Gioia, Reviewer 2...)",
+                "Search prompts (Boolean, Gioia, Reviewer 2...)",
+                "搜索 Prompt 模板（Boolean、Gioia、Reviewer 2...）",
+              )}
               className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm"
             />
             {query && (
@@ -431,7 +436,7 @@ export default function PromptLibraryView({
                   : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
               }`}
             >
-              {isEn ? "All" : "Tất cả"}
+              {t("Tất cả", "All", "全部")}
             </button>
             {(Object.keys(PROMPT_CATEGORY_LABELS) as PromptCategory[]).map(
               (cat) => (
@@ -448,9 +453,11 @@ export default function PromptLibraryView({
                       : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                   }`}
                 >
-                  {isEn
-                    ? PROMPT_CATEGORY_LABELS[cat].en
-                    : PROMPT_CATEGORY_LABELS[cat].vi}
+                  {isZh
+                    ? PROMPT_CATEGORY_ZH[cat]
+                    : isEn
+                      ? PROMPT_CATEGORY_LABELS[cat].en
+                      : PROMPT_CATEGORY_LABELS[cat].vi}
                 </button>
               )
             )}
@@ -482,21 +489,23 @@ export default function PromptLibraryView({
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-cyan-700 dark:text-cyan-400">
-                      {isEn
-                        ? PROMPT_CATEGORY_LABELS[p.category].en
-                        : PROMPT_CATEGORY_LABELS[p.category].vi}
+                      {isZh
+                        ? PROMPT_CATEGORY_ZH[p.category]
+                        : isEn
+                          ? PROMPT_CATEGORY_LABELS[p.category].en
+                          : PROMPT_CATEGORY_LABELS[p.category].vi}
                     </span>
                     {isFocused && (
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-600 text-white">
-                        {isEn ? "Suggested for your study" : "Đề xuất cho đề tài của bạn"}
+                        {t("Đề xuất cho đề tài của bạn", "Suggested for your study", "为您的研究主题推荐")}
                       </span>
                     )}
                   </div>
                   <h3 className="font-serif font-bold text-lg text-slate-900 dark:text-white">
-                    {isEn ? p.titleEn : p.titleVi}
+                    {isZh && AI_PROMPT_ZH[p.id] ? AI_PROMPT_ZH[p.id].title : isEn ? p.titleEn : p.titleVi}
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                    {isEn ? p.goalEn : p.goalVi}
+                    {isZh && AI_PROMPT_ZH[p.id] ? AI_PROMPT_ZH[p.id].goal : isEn ? p.goalEn : p.goalVi}
                   </p>
                 </div>
 
