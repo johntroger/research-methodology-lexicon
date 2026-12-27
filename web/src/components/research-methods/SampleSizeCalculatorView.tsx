@@ -1,17 +1,26 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Calculator, Copy, Check, Sparkles } from "lucide-react";
+import {
+  Calculator,
+  Copy,
+  Check,
+  Sparkles,
+  TrendingUp,
+  Code2,
+  AlertTriangle,
+  Users,
+  BookOpen,
+} from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import {
-  calculatePlsSemSampleSize,
-  calculateCbSemSampleSize,
-  calculateRctSampleSize,
-  calculateRegressionHlmSampleSize,
-  calculateQualitativeSaturation,
-} from "@/lib/research-methods-algorithms";
-
-type CalcMode = "pls-sem" | "cb-sem" | "rct" | "regression-hlm" | "qualitative";
+  SAMPLE_DESIGNS,
+  DEFAULT_SAMPLE_PARAMS,
+  computeSampleSizeSuite,
+  type SampleDesignId,
+  type PowerCalcDirection,
+  type SampleCalcParams,
+} from "@/lib/sample-size-engine";
 
 interface SampleSizeCalculatorViewProps {
   languageMode: SupportedLanguage;
@@ -22,464 +31,756 @@ export default function SampleSizeCalculatorView({
   languageMode,
   onSaveSummary,
 }: SampleSizeCalculatorViewProps) {
-  const isZh = languageMode === "zh";
-  const [mode, setMode] = useState<CalcMode>("pls-sem");
-  const [copied, setCopied] = useState(false);
+  const [params, setParams] = useState<SampleCalcParams>(DEFAULT_SAMPLE_PARAMS);
+  const [codeTab, setCodeTab] = useState<"r" | "python" | "gpower">("r");
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  // PLS-SEM params
-  const [minBeta, setMinBeta] = useState(0.18);
-  const [alpha, setAlpha] = useState<0.05 | 0.01>(0.05);
-  const [power, setPower] = useState<0.8 | 0.9>(0.8);
+  const patch = (next: Partial<SampleCalcParams>) =>
+    setParams((prev) => ({ ...prev, ...next }));
 
-  // CB-SEM params
-  const [latentVars, setLatentVars] = useState(5);
-  const [indPerLatent, setIndPerLatent] = useState(4);
-  const [obsPerParam, setObsPerParam] = useState(5);
+  const activeMeta =
+    SAMPLE_DESIGNS.find((d) => d.id === params.design) ?? SAMPLE_DESIGNS[0];
 
-  // RCT params
-  const [cohensD, setCohensD] = useState(0.4);
-  const [arms, setArms] = useState(2);
-  const [attritionPct, setAttritionPct] = useState(15);
+  const result = useMemo(() => computeSampleSizeSuite(params), [params]);
 
-  // Regression / HLM params
-  const [cohensF2, setCohensF2] = useState(0.15);
-  const [predictors, setPredictors] = useState(6);
-  const [clusterSize, setClusterSize] = useState(15);
-  const [icc, setIcc] = useState(0.1);
+  const justificationText = result.justification[languageMode];
 
-  // Qualitative params
-  const [homogeneity, setHomogeneity] = useState<"high" | "medium" | "low">("medium");
-  const [scope, setScope] = useState<"narrow" | "broad">("narrow");
-  const [qualDesign, setQualDesign] = useState<"gioia" | "phenomenology" | "case">("gioia");
-
-  const output = useMemo(() => {
-    if (mode === "pls-sem") return calculatePlsSemSampleSize(minBeta, alpha, power);
-    if (mode === "cb-sem") return calculateCbSemSampleSize(latentVars, indPerLatent, obsPerParam);
-    if (mode === "rct") return calculateRctSampleSize(cohensD, arms, alpha, power, attritionPct);
-    if (mode === "regression-hlm") {
-      return calculateRegressionHlmSampleSize(cohensF2, predictors, alpha, power, clusterSize, icc);
-    }
-    return calculateQualitativeSaturation(homogeneity, scope, qualDesign);
-  }, [
-    mode,
-    minBeta,
-    alpha,
-    power,
-    latentVars,
-    indPerLatent,
-    obsPerParam,
-    cohensD,
-    arms,
-    attritionPct,
-    cohensF2,
-    predictors,
-    clusterSize,
-    icc,
-    homogeneity,
-    scope,
-    qualDesign,
-  ]);
-
-  const secondaryMetricLabelZh = useMemo(() => {
-    if (mode === "pls-sem") return "Gamma-Exponential 估计值";
-    if (mode === "cb-sem") return "自由参数数 / 自由度 (df)";
-    if (mode === "rct") return "每组最低样本量（流失调整前）";
-    if (mode === "regression-hlm") {
-      return icc > 0 ? "设计效应 (DEFF) / 最低群组数" : "经验基准规则 (104 + k)";
-    }
-    return "方法论文献依据";
-  }, [mode, icc]);
-
-  const justificationZh = useMemo(() => {
-    if (mode === "pls-sem") {
-      return `依据 Kock & Hadaya (2018) 提出的 PLS-SEM 逆平方根法（Inverse Square Root Method），设定最小预期路径系数 |β_min| = ${minBeta.toFixed(2)}、显著性水平 α = ${alpha} 及统计功效 ${(power * 100).toFixed(0)}%，所需最低样本量为 n = ${output.minimumN}（建议目标样本量 n = ${output.recommendedN}，以应对无效问卷）。`;
-    }
-    if (mode === "cb-sem") {
-      const p = latentVars * indPerLatent;
-      const freeParams = p - latentVars + p + (latentVars * (latentVars + 1)) / 2;
-      const df = Math.max(1, (p * (p + 1)) / 2 - freeParams);
-      return `本 CB-SEM / CFA 模型包含 ${latentVars} 个潜变量（${p} 个观测指标、${freeParams} 个自由参数、df = ${df}）。按观测数与自由参数比 ${obsPerParam}:1（Kline, 2023）及极大似然估计（ML）最低门槛，所需最低样本量为 n = ${output.minimumN}（建议目标样本量 n = ${output.recommendedN}）。`;
-    }
-    if (mode === "rct") {
-      const perArm = Math.ceil(output.minimumN / Math.max(2, arms));
-      return `针对 ${arms} 组随机对照试验（RCT），设定预期效应量 Cohen's d = ${cohensD.toFixed(2)}、α = ${alpha} 与 ${(power * 100).toFixed(0)}% 统计功效，每组至少需要 ${perArm} 名被试（总计 n = ${output.minimumN}）。计入 ${attritionPct}% 的样本流失与注意力检验淘汰率后，建议招募总样本量为 n = ${output.recommendedN}。`;
-    }
-    if (mode === "regression-hlm") {
-      if (icc > 0) {
-        const deff = 1 + Math.max(0, clusterSize - 1) * Math.max(0, icc);
-        const minClusters = Math.max(30, Math.ceil(output.recommendedN / Math.max(5, clusterSize)));
-        return `在包含 ${predictors} 个预测变量、Cohen's f² = ${cohensF2.toFixed(2)} 及 ${(power * 100).toFixed(0)}% 统计功效的条件下，单层 OLS 回归需 n = ${output.minimumN}。考虑数据嵌套聚类效应（平均群组规模 m = ${clusterSize}，ICC = ${icc.toFixed(2)}，DEFF = ${deff.toFixed(2)}），多层次 HLM 有效样本量需达到 n = ${output.recommendedN}，且至少覆盖 ${minClusters} 个二层群组。`;
-      }
-      return `在包含 ${predictors} 个预测变量、效应量 Cohen's f² = ${cohensF2.toFixed(2)}、α = ${alpha} 与 ${(power * 100).toFixed(0)}% 统计功效的条件下，多元回归所需最低样本量为 n = ${output.minimumN}。`;
-    }
-    return `依据质性研究理论饱和度实证基准（Guest et al., 2006; Hennink & Kaiser, 2022），结合所选样本同质性与研究问题边界，建议规划约 ${output.minimumN}–${output.recommendedN} 场深度访谈（当连续 2–3 场访谈不再出现新的一阶概念或主题时即可停止抽样）。`;
-  }, [
-    mode,
-    minBeta,
-    alpha,
-    power,
-    latentVars,
-    indPerLatent,
-    obsPerParam,
-    cohensD,
-    arms,
-    attritionPct,
-    cohensF2,
-    predictors,
-    clusterSize,
-    icc,
-    output.minimumN,
-    output.recommendedN,
-  ]);
-
-  const justification = tx(languageMode, {
-    vi: output.justificationVi,
-    en: output.justificationEn,
-    zh: justificationZh,
-  });
-
-  const handleCopy = async () => {
+  const copyItem = async (key: string, text: string, saveToWorkspace = false) => {
     try {
-      await navigator.clipboard.writeText(justification);
-      setCopied(true);
-      onSaveSummary?.(justification);
-      setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      if (saveToWorkspace) onSaveSummary?.(text);
+      setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1800);
     } catch {
-      // ignore
+      // ignore clipboard errors
     }
   };
 
+  const t = (vi: string, en: string, zh: string) =>
+    tx(languageMode, { vi, en, zh });
+
+  // SVG Power Curve geometry
+  const curveMaxN = result.curve[result.curve.length - 1]?.n || 300;
+  const curveMinN = result.curve[0]?.n || 10;
+  const mapX = (n: number) =>
+    34 + ((n - curveMinN) / Math.max(1, curveMaxN - curveMinN)) * 296;
+  const mapY = (pw: number) => 128 - (Math.max(0, Math.min(100, pw)) / 100) * 110;
+
+  const curvePoints = result.curve
+    .map((pt) => `${mapX(pt.n).toFixed(1)},${mapY(pt.powerPct).toFixed(1)}`)
+    .join(" ");
+
+  const highlightX = Math.max(
+    34,
+    Math.min(330, mapX(result.curveHighlightN))
+  );
+  const highlightPower =
+    params.direction === "posthoc" && result.achievedPowerPct !== null
+      ? result.achievedPowerPct
+      : params.power * 100;
+  const highlightY = mapY(highlightPower);
+
+  const activeCode =
+    codeTab === "r"
+      ? result.codeR
+      : codeTab === "python"
+        ? result.codePython
+        : result.gpowerPath;
+
   return (
     <section className="rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/90 dark:border-amber-900/60 shadow-sm overflow-hidden">
-      <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-amber-50/90 via-white to-orange-50/60 dark:from-amber-950/30 dark:via-slate-900 dark:to-orange-950/20 space-y-3">
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-amber-700 dark:text-amber-400">
-          <Calculator size={13} />
-          <span>
-            {tx(languageMode, {
-              vi: "Bộ Tính Cỡ mẫu & Công suất Thống kê Chuẩn Q1",
-              en: "Exact Statistical Power & Sample Size Engine",
-              zh: "Q1 级统计功效与样本量精确计算引擎",
-            })}
-          </span>
-        </div>
-        <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-          {tx(languageMode, {
-            vi: "Tính cỡ mẫu chính xác & sao chép đoạn giải trình chuẩn mục Methods",
-            en: "Calculate exact sample size & copy Q1 Methods justification",
-            zh: "精确计算样本量并一键复制 Q1 期刊 Methods 章节论证段落",
-          })}
-        </h2>
+      {/* Header & 10-Design Picker */}
+      <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-amber-50/90 via-white to-orange-50/60 dark:from-amber-950/30 dark:via-slate-900 dark:to-orange-950/20 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-amber-700 dark:text-amber-400">
+              <Calculator size={13} />
+              <span>
+                {t(
+                  "BỘ TÍNH CỠ MẪU & CÔNG SUẤT THỐNG KÊ TOÀN DIỆN (10 THIẾT KẾ Q1)",
+                  "COMPREHENSIVE STATISTICAL POWER & SAMPLE SIZE SUITE (10 Q1 DESIGNS)",
+                  "全能样本量与统计功效计算引擎（10 类 Q1 研究设计）"
+                )}
+              </span>
+            </div>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-0.5">
+              {t(
+                "Tính Cỡ mẫu, Độ nhạy MDE, Biểu đồ Power & Xuất Code R / Python",
+                "Calculate Sample Size, MDE Sensitivity, Live Power Curve & R / Python Code",
+                "计算最低样本量、最小可检测效应 (MDE)、功效曲线与 R / Python 代码"
+              )}
+            </h2>
+          </div>
 
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {(
-            [
-              { id: "pls-sem", vi: "PLS-SEM (Kock & Hadaya)", en: "PLS-SEM (Kock & Hadaya)", zh: "PLS-SEM (Kock & Hadaya)" },
-              { id: "cb-sem", vi: "CB-SEM / CFA", en: "CB-SEM / CFA", zh: "CB-SEM / CFA" },
-              { id: "rct", vi: "RCT / Thí nghiệm", en: "RCT / Experiment", zh: "RCT / 随机实验" },
-              { id: "regression-hlm", vi: "OLS / Đa tầng HLM", en: "OLS / Multilevel HLM", zh: "OLS / 多层次 HLM" },
-              { id: "qualitative", vi: "Định tính (Bão hòa)", en: "Qualitative Saturation", zh: "质性饱和度估算" },
-            ] as const
-          ).map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setMode(t.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition ${
-                mode === t.id
-                  ? "bg-amber-600 text-white border-amber-600"
-                  : "bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400"
-              }`}
-            >
-              {tx(languageMode, { vi: t.vi, en: t.en, zh: t.zh })}
-            </button>
-          ))}
+          {/* 3 Calculation Directions (G*Power style) */}
+          {activeMeta.supportsDirections && (
+            <div className="flex items-center p-1 rounded-xl bg-white dark:bg-slate-950 border border-amber-200 dark:border-slate-700 text-xs font-semibold shrink-0">
+              {(
+                [
+                  {
+                    id: "apriori" as PowerCalcDirection,
+                    vi: "A Priori (Tìm N)",
+                    en: "A Priori (Find N)",
+                    zh: "事前 (求 N)",
+                  },
+                  {
+                    id: "sensitivity" as PowerCalcDirection,
+                    vi: "Độ nhạy (Tìm MDE)",
+                    en: "Sensitivity (MDE)",
+                    zh: "敏感性 (求 MDE)",
+                  },
+                  {
+                    id: "posthoc" as PowerCalcDirection,
+                    vi: "Hậu nghiệm (Power)",
+                    en: "Post-Hoc Power",
+                    zh: "事后功效",
+                  },
+                ]
+              ).map((dir) => (
+                <button
+                  key={dir.id}
+                  type="button"
+                  onClick={() => patch({ direction: dir.id })}
+                  className={`px-2.5 py-1.5 rounded-lg cursor-pointer transition ${
+                    params.direction === dir.id
+                      ? "bg-amber-600 text-white shadow-2xs"
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                >
+                  {tx(languageMode, { vi: dir.vi, en: dir.en, zh: dir.zh })}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* 10 Design Tabs */}
+        <div className="flex flex-wrap gap-1.5">
+          {SAMPLE_DESIGNS.map((d) => {
+            const active = params.design === d.id;
+            const label =
+              languageMode === "en"
+                ? d.labelEn
+                : languageMode === "zh"
+                  ? d.labelZh
+                  : d.labelVi;
+            return (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() =>
+                  patch({
+                    design: d.id,
+                    direction: d.supportsDirections ? params.direction : "apriori",
+                  })
+                }
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition inline-flex items-center gap-1.5 ${
+                  active
+                    ? "bg-amber-600 text-white border-amber-600 shadow-xs"
+                    : "bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400"
+                }`}
+              >
+                <span
+                  className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded ${
+                    active
+                      ? "bg-amber-700 text-amber-100"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-500"
+                  }`}
+                >
+                  {d.shortTag}
+                </span>
+                <span>{label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Controls */}
-        <div className="lg:col-span-5 space-y-4 text-xs">
-          {mode === "pls-sem" && (
-            <>
+      {/* Main 2-Column Interactive Workspace */}
+      <div className="p-6 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        {/* LEFT COLUMN (5 cols): Parameters + Recruitment Funnel */}
+        <div className="xl:col-span-5 space-y-5 text-xs">
+          {/* Sensitivity / Post-hoc available N input */}
+          {activeMeta.supportsDirections && params.direction !== "apriori" && (
+            <div className="p-4 rounded-xl bg-cyan-50/70 dark:bg-cyan-950/25 border border-cyan-200 dark:border-cyan-800 space-y-2">
+              <div className="flex justify-between font-bold text-cyan-900 dark:text-cyan-200">
+                <span>
+                  {t(
+                    "Cỡ mẫu bạn đang có / ngân sách (N)",
+                    "Your Available / Fixed Sample Size (N)",
+                    "您现有或预算可收集的样本量 (N)"
+                  )}
+                </span>
+                <span className="font-mono text-sm">n = {params.availableN}</span>
+              </div>
+              <input
+                type="range"
+                min={20}
+                max={2000}
+                step={10}
+                value={params.availableN}
+                onChange={(e) => patch({ availableN: Number(e.target.value) })}
+                className="w-full accent-cyan-600"
+              />
+              <input
+                type="number"
+                min={10}
+                max={50000}
+                value={params.availableN}
+                onChange={(e) =>
+                  patch({ availableN: Math.max(10, Number(e.target.value) || 50) })
+                }
+                className="w-full px-2.5 py-1.5 rounded-lg border border-cyan-200 dark:border-cyan-800 bg-white dark:bg-slate-900 font-mono"
+              />
+            </div>
+          )}
+
+          {/* Design-Specific Controls */}
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div className="font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider text-[11px] font-mono">
+              {t("1. Tham số mô hình", "1. Model Parameters", "1. 模型参数设定")}
+            </div>
+
+            {params.design === "pls-sem" && (
               <div>
                 <div className="flex justify-between font-bold mb-1">
                   <span>
-                    {tx(languageMode, {
-                      vi: "Hệ số đường dẫn nhỏ nhất |β_min|",
-                      en: "Min expected path |β_min|",
-                      zh: "最小预期路径系数 |β_min|",
-                    })}
+                    {t(
+                      "Hệ số đường dẫn nhỏ nhất |β_min|",
+                      "Minimum Expected Path |β_min|",
+                      "最小预期路径系数 |β_min|"
+                    )}
                   </span>
-                  <span className="font-mono text-amber-700 dark:text-amber-400">{minBeta.toFixed(2)}</span>
+                  <span className="font-mono text-amber-700 dark:text-amber-400">
+                    {params.minBeta.toFixed(2)}
+                  </span>
                 </div>
                 <input
                   type="range"
                   min={0.08}
                   max={0.45}
                   step={0.01}
-                  value={minBeta}
-                  onChange={(e) => setMinBeta(Number(e.target.value))}
+                  value={params.minBeta}
+                  onChange={(e) => patch({ minBeta: Number(e.target.value) })}
                   className="w-full accent-amber-600"
                 />
                 <div className="flex justify-between text-[10px] text-slate-400">
-                  <span>{tx(languageMode, { vi: "0.08 (rất nhỏ)", en: "0.08 (very small)", zh: "0.08（极小）" })}</span>
-                  <span>{tx(languageMode, { vi: "0.20 (trung bình)", en: "0.20 (medium)", zh: "0.20（中等）" })}</span>
-                  <span>{tx(languageMode, { vi: "0.45 (lớn)", en: "0.45 (large)", zh: "0.45（较大）" })}</span>
+                  <span>0.08</span>
+                  <span>0.15</span>
+                  <span>0.25</span>
+                  <span>0.45</span>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+            )}
+
+            {params.design === "cb-sem" && (
+              <div className="space-y-3">
                 <div>
-                  <label className="block font-bold mb-1">
-                    {tx(languageMode, { vi: "Mức ý nghĩa α", en: "α (Significance)", zh: "显著性水平 α" })}
-                  </label>
-                  <select
-                    value={alpha}
-                    onChange={(e) => setAlpha(Number(e.target.value) as 0.05 | 0.01)}
-                    className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
-                  >
-                    <option value={0.05}>
-                      {tx(languageMode, { vi: "0.05 (chuẩn)", en: "0.05 (standard)", zh: "0.05（常规）" })}
-                    </option>
-                    <option value={0.01}>
-                      {tx(languageMode, { vi: "0.01 (khắt khe)", en: "0.01 (strict)", zh: "0.01（严格）" })}
-                    </option>
+                  <div className="flex justify-between font-bold mb-1">
+                    <span>{t("Số biến tiềm ẩn", "Latent Constructs", "潜变量数量")}</span>
+                    <span className="font-mono text-amber-700">{params.latentVars}</span>
+                  </div>
+                  <input type="range" min={2} max={12} value={params.latentVars} onChange={(e) => patch({ latentVars: Number(e.target.value) })} className="w-full accent-amber-600" />
+                </div>
+                <div>
+                  <div className="flex justify-between font-bold mb-1">
+                    <span>{t("Biến quan sát / khái niệm", "Indicators / Construct", "每个潜变量的指标数")}</span>
+                    <span className="font-mono text-amber-700">{params.indPerLatent}</span>
+                  </div>
+                  <input type="range" min={3} max={8} value={params.indPerLatent} onChange={(e) => patch({ indPerLatent: Number(e.target.value) })} className="w-full accent-amber-600" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold mb-1">N:q Ratio</label>
+                    <input type="number" min={5} max={20} value={params.obsPerParam} onChange={(e) => patch({ obsPerParam: Number(e.target.value) || 5 })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">H₁ RMSEA</label>
+                    <select value={params.rmseaAlt} onChange={(e) => patch({ rmseaAlt: Number(e.target.value) })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                      <option value={0.07}>0.07 (Strict)</option>
+                      <option value={0.08}>0.08 (Standard)</option>
+                      <option value={0.1}>0.10 (Loose)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {params.design === "rct-means" && (
+              <div className="space-y-3">
+                <div>
+                  <div className="flex justify-between font-bold mb-1">
+                    <span>Cohen&apos;s d</span>
+                    <span className="font-mono text-amber-700">{params.cohensD.toFixed(2)}</span>
+                  </div>
+                  <input type="range" min={0.15} max={1.0} step={0.05} value={params.cohensD} onChange={(e) => patch({ cohensD: Number(e.target.value) })} className="w-full accent-amber-600" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold mb-1">{t("Số nhóm (Arms)", "Arms / Groups", "实验组数")}</label>
+                    <input type="number" min={2} max={6} value={params.arms} onChange={(e) => patch({ arms: Number(e.target.value) || 2 })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">{t("Tỷ lệ phân bổ", "Allocation Ratio", "分配比例")}</label>
+                    <select value={params.allocRatio} onChange={(e) => patch({ allocRatio: Number(e.target.value) })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                      <option value={1}>1 : 1</option>
+                      <option value={2}>2 : 1</option>
+                      <option value={3}>3 : 1</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {params.design === "anova-factorial" && (
+              <div className="space-y-3">
+                <div>
+                  <div className="flex justify-between font-bold mb-1">
+                    <span>Cohen&apos;s f (0.10 / 0.25 / 0.40)</span>
+                    <span className="font-mono text-amber-700">{params.cohensF.toFixed(2)}</span>
+                  </div>
+                  <input type="range" min={0.1} max={0.5} step={0.01} value={params.cohensF} onChange={(e) => patch({ cohensF: Number(e.target.value) })} className="w-full accent-amber-600" />
+                </div>
+                <div>
+                  <label className="block font-bold mb-1">{t("Tổng số ô thí nghiệm (VD 2×2 = 4)", "Total Cells (e.g., 2×2 = 4)", "实验单元格总数 (如 2×2 = 4)")}</label>
+                  <input type="number" min={2} max={12} value={params.anovaCells} onChange={(e) => patch({ anovaCells: Number(e.target.value) || 4 })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                </div>
+              </div>
+            )}
+
+            {params.design === "did-panel" && (
+              <div className="space-y-3">
+                <div>
+                  <div className="flex justify-between font-bold mb-1">
+                    <span>MDE (SD units)</span>
+                    <span className="font-mono text-amber-700">{params.didMdeSd.toFixed(2)} SD</span>
+                  </div>
+                  <input type="range" min={0.1} max={0.6} step={0.02} value={params.didMdeSd} onChange={(e) => patch({ didMdeSd: Number(e.target.value) })} className="w-full accent-amber-600" />
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <label className="block font-bold mb-1">Pre T</label>
+                    <input type="number" min={1} max={20} value={params.didPrePeriods} onChange={(e) => patch({ didPrePeriods: Number(e.target.value) || 2 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">Post T</label>
+                    <input type="number" min={1} max={20} value={params.didPostPeriods} onChange={(e) => patch({ didPostPeriods: Number(e.target.value) || 2 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">Serial ρ</label>
+                    <input type="number" min={0} max={0.9} step={0.1} value={params.didIcc} onChange={(e) => patch({ didIcc: Number(e.target.value) || 0 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {params.design === "regression-hlm" && (
+              <div className="space-y-3">
+                <div>
+                  <div className="flex justify-between font-bold mb-1">
+                    <span>Cohen&apos;s f² (0.02 / 0.15 / 0.35)</span>
+                    <span className="font-mono text-amber-700">{params.cohensF2.toFixed(2)}</span>
+                  </div>
+                  <input type="range" min={0.02} max={0.35} step={0.01} value={params.cohensF2} onChange={(e) => patch({ cohensF2: Number(e.target.value) })} className="w-full accent-amber-600" />
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <label className="block font-bold mb-1">{t("Biến X (k)", "Predictors", "自变量数")}</label>
+                    <input type="number" min={1} max={25} value={params.predictors} onChange={(e) => patch({ predictors: Number(e.target.value) || 1 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">{t("Cỡ cụm m", "Cluster m", "组均规模")}</label>
+                    <input type="number" min={1} max={60} value={params.clusterSize} onChange={(e) => patch({ clusterSize: Number(e.target.value) || 1 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">ICC</label>
+                    <input type="number" min={0} max={0.45} step={0.05} value={params.hlmIcc} onChange={(e) => patch({ hlmIcc: Number(e.target.value) || 0 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {params.design === "logistic" && (
+              <div className="space-y-3">
+                <div>
+                  <div className="flex justify-between font-bold mb-1">
+                    <span>Odds Ratio (OR)</span>
+                    <span className="font-mono text-amber-700">{params.oddsRatio.toFixed(2)}</span>
+                  </div>
+                  <input type="range" min={1.2} max={3.5} step={0.05} value={params.oddsRatio} onChange={(e) => patch({ oddsRatio: Number(e.target.value) })} className="w-full accent-amber-600" />
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <label className="block font-bold mb-1">p₀ (Base)</label>
+                    <input type="number" min={0.05} max={0.85} step={0.05} value={params.baseProb} onChange={(e) => patch({ baseProb: Number(e.target.value) || 0.2 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">R² other</label>
+                    <input type="number" min={0} max={0.6} step={0.05} value={params.r2Other} onChange={(e) => patch({ r2Other: Number(e.target.value) || 0 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">{t("Số biến X", "Predictors", "自变量数")}</label>
+                    <input type="number" min={1} max={20} value={params.predictors} onChange={(e) => patch({ predictors: Number(e.target.value) || 1 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {params.design === "survey-proportion" && (
+              <div className="space-y-3">
+                <div>
+                  <div className="flex justify-between font-bold mb-1">
+                    <span>{t("Sai số biên (±e%)", "Margin of Error (±e%)", "允许抽样误差 (±e%)")}</span>
+                    <span className="font-mono text-amber-700">±{params.marginErrorPct}%</span>
+                  </div>
+                  <input type="range" min={1} max={10} step={0.5} value={params.marginErrorPct} onChange={(e) => patch({ marginErrorPct: Number(e.target.value) })} className="w-full accent-amber-600" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold mb-1">{t("Tỷ lệ kỳ vọng p", "Expected p", "预期比例 p")}</label>
+                    <input type="number" min={0.1} max={0.9} step={0.05} value={params.propP} onChange={(e) => patch({ propP: Number(e.target.value) || 0.5 })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">{t("Tổng thể N (0=vô hạn)", "Population N (0=∞)", "总体规模 N (0=无限)")}</label>
+                    <input type="number" min={0} step={500} value={params.populationSize} onChange={(e) => patch({ populationSize: Math.max(0, Number(e.target.value) || 0) })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {params.design === "correlation-mediation" && (
+              <div className="space-y-3">
+                <div>
+                  <div className="flex justify-between font-bold mb-1">
+                    <span>{t("Hệ số tương quan |r|", "Correlation |r|", "相关系数 |r|")}</span>
+                    <span className="font-mono text-amber-700">{params.corrR.toFixed(2)}</span>
+                  </div>
+                  <input type="range" min={0.1} max={0.6} step={0.01} value={params.corrR} onChange={(e) => patch({ corrR: Number(e.target.value) })} className="w-full accent-amber-600" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold mb-1">Mediation Path a</label>
+                    <select value={params.medPathA} onChange={(e) => patch({ medPathA: e.target.value as "small" | "medium" | "large" })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                      <option value="small">Small (0.14)</option>
+                      <option value="medium">Medium (0.39)</option>
+                      <option value="large">Large (0.59)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">Mediation Path b</label>
+                    <select value={params.medPathB} onChange={(e) => patch({ medPathB: e.target.value as "small" | "medium" | "large" })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                      <option value="small">Small (0.14)</option>
+                      <option value="medium">Medium (0.39)</option>
+                      <option value="large">Large (0.59)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {params.design === "qualitative" && (
+              <div className="space-y-3">
+                <div>
+                  <label className="block font-bold mb-1">{t("Trường phái định tính", "Qualitative Tradition", "质性研究传统")}</label>
+                  <select value={params.qualDesign} onChange={(e) => patch({ qualDesign: e.target.value as "gioia" | "phenomenology" | "case" | "thematic" })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    <option value="gioia">Gioia / Grounded Theory</option>
+                    <option value="phenomenology">Phenomenology / IPA</option>
+                    <option value="case">Multiple-Case Study</option>
+                    <option value="thematic">Thematic Analysis</option>
+                  </select>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <label className="block font-bold mb-1">{t("Đồng nhất", "Homogeneity", "同质性")}</label>
+                    <select value={params.homogeneity} onChange={(e) => patch({ homogeneity: e.target.value as "high" | "medium" | "low" })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                      <option value="high">{t("Cao", "High", "高")}</option>
+                      <option value="medium">{t("Vừa", "Med", "中")}</option>
+                      <option value="low">{t("Thấp", "Low", "低")}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">{t("Phạm vi", "Scope", "范围")}</label>
+                    <select value={params.scope} onChange={(e) => patch({ scope: e.target.value as "narrow" | "broad" })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                      <option value="narrow">{t("Hẹp", "Narrow", "聚焦")}</option>
+                      <option value="broad">{t("Rộng", "Broad", "宽泛")}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">{t("Số tầng", "Strata", "分层数")}</label>
+                    <input type="number" min={1} max={4} value={params.strata} onChange={(e) => patch({ strata: Number(e.target.value) || 1 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Common Alpha, Power, Tails */}
+            {params.design !== "qualitative" && (
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <div>
+                  <label className="block font-bold mb-1">α</label>
+                  <select value={params.alpha} onChange={(e) => patch({ alpha: Number(e.target.value) })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    <option value={0.05}>0.05</option>
+                    <option value={0.01}>0.01</option>
+                    <option value={0.1}>0.10</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">
-                    {tx(languageMode, { vi: "Lực thống kê (1 − β)", en: "Power (1 − β)", zh: "统计功效 (1 − β)" })}
-                  </label>
-                  <select
-                    value={power}
-                    onChange={(e) => setPower(Number(e.target.value) as 0.8 | 0.9)}
-                    className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
-                  >
-                    <option value={0.8}>80% (0.80)</option>
-                    <option value={0.9}>90% (0.90)</option>
-                  </select>
-                </div>
-              </div>
-            </>
-          )}
-
-          {mode === "cb-sem" && (
-            <>
-              <div>
-                <div className="flex justify-between font-bold mb-1">
-                  <span>
-                    {tx(languageMode, {
-                      vi: "Số biến tiềm ẩn",
-                      en: "Latent constructs",
-                      zh: "潜变量数量",
-                    })}
-                  </span>
-                  <span className="font-mono text-amber-700">{latentVars}</span>
-                </div>
-                <input type="range" min={2} max={12} value={latentVars} onChange={(e) => setLatentVars(Number(e.target.value))} className="w-full accent-amber-600" />
-              </div>
-              <div>
-                <div className="flex justify-between font-bold mb-1">
-                  <span>
-                    {tx(languageMode, {
-                      vi: "Số biến quan sát / khái niệm",
-                      en: "Indicators per construct",
-                      zh: "每个潜变量的观测指标数",
-                    })}
-                  </span>
-                  <span className="font-mono text-amber-700">{indPerLatent}</span>
-                </div>
-                <input type="range" min={3} max={8} value={indPerLatent} onChange={(e) => setIndPerLatent(Number(e.target.value))} className="w-full accent-amber-600" />
-              </div>
-              <div>
-                <div className="flex justify-between font-bold mb-1">
-                  <span>
-                    {tx(languageMode, {
-                      vi: "Tỷ lệ quan sát / tham số (N:q)",
-                      en: "Ratio N : free parameter",
-                      zh: "观测数与自由参数比 (N:q)",
-                    })}
-                  </span>
-                  <span className="font-mono text-amber-700">{obsPerParam}:1</span>
-                </div>
-                <input type="range" min={5} max={15} value={obsPerParam} onChange={(e) => setObsPerParam(Number(e.target.value))} className="w-full accent-amber-600" />
-              </div>
-            </>
-          )}
-
-          {mode === "rct" && (
-            <>
-              <div>
-                <div className="flex justify-between font-bold mb-1">
-                  <span>
-                    {tx(languageMode, {
-                      vi: "Cohen's d (Kích thước tác động)",
-                      en: "Cohen's d (Effect Size)",
-                      zh: "Cohen's d（效应量）",
-                    })}
-                  </span>
-                  <span className="font-mono text-amber-700">{cohensD.toFixed(2)}</span>
-                </div>
-                <input type="range" min={0.2} max={0.9} step={0.05} value={cohensD} onChange={(e) => setCohensD(Number(e.target.value))} className="w-full accent-amber-600" />
-                <div className="flex justify-between text-[10px] text-slate-400">
-                  <span>{tx(languageMode, { vi: "0.20 (Nhỏ)", en: "0.20 (Small)", zh: "0.20（小）" })}</span>
-                  <span>{tx(languageMode, { vi: "0.50 (Vừa)", en: "0.50 (Medium)", zh: "0.50（中）" })}</span>
-                  <span>{tx(languageMode, { vi: "0.80 (Lớn)", en: "0.80 (Large)", zh: "0.80（大）" })}</span>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-bold mb-1">
-                    {tx(languageMode, { vi: "Số nhóm (Arms)", en: "Arms / Groups", zh: "实验组数 (Arms)" })}
-                  </label>
-                  <input type="number" min={2} max={6} value={arms} onChange={(e) => setArms(Number(e.target.value) || 2)} className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
-                </div>
-                <div>
-                  <label className="block font-bold mb-1">
-                    {tx(languageMode, { vi: "Bù hao hụt (%)", en: "Attrition buffer (%)", zh: "流失率缓冲 (%)" })}
-                  </label>
-                  <input type="number" min={0} max={40} value={attritionPct} onChange={(e) => setAttritionPct(Number(e.target.value) || 0)} className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
-                </div>
-              </div>
-            </>
-          )}
-
-          {mode === "regression-hlm" && (
-            <>
-              <div>
-                <div className="flex justify-between font-bold mb-1">
-                  <span>Cohen&apos;s f² (0.02 / 0.15 / 0.35)</span>
-                  <span className="font-mono text-amber-700">{cohensF2.toFixed(2)}</span>
-                </div>
-                <input type="range" min={0.02} max={0.35} step={0.01} value={cohensF2} onChange={(e) => setCohensF2(Number(e.target.value))} className="w-full accent-amber-600" />
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                <div>
-                  <label className="block font-bold mb-1">
-                    {tx(languageMode, { vi: "Số biến X", en: "Predictors", zh: "预测变量数" })}
-                  </label>
-                  <input type="number" min={1} max={25} value={predictors} onChange={(e) => setPredictors(Number(e.target.value) || 1)} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
-                </div>
-                <div>
-                  <label className="block font-bold mb-1">
-                    {tx(languageMode, { vi: "Cỡ cụm m", en: "Cluster m", zh: "群组规模 m" })}
-                  </label>
-                  <input type="number" min={1} max={60} value={clusterSize} onChange={(e) => setClusterSize(Number(e.target.value) || 1)} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
-                </div>
-                <div>
-                  <label className="block font-bold mb-1">ICC (0–0.4)</label>
-                  <input type="number" min={0} max={0.4} step={0.05} value={icc} onChange={(e) => setIcc(Number(e.target.value) || 0)} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
-                </div>
-              </div>
-            </>
-          )}
-
-          {mode === "qualitative" && (
-            <div className="space-y-3">
-              <div>
-                <label className="block font-bold mb-1">
-                  {tx(languageMode, { vi: "Trường phái định tính", en: "Qualitative tradition", zh: "质性研究传统" })}
-                </label>
-                <select value={qualDesign} onChange={(e) => setQualDesign(e.target.value as "gioia" | "phenomenology" | "case")} className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
-                  <option value="gioia">{tx(languageMode, { vi: "Gioia / Grounded Theory", en: "Gioia / Grounded Theory", zh: "Gioia / 扎根理论" })}</option>
-                  <option value="phenomenology">{tx(languageMode, { vi: "Phenomenology / IPA", en: "Phenomenology / IPA", zh: "现象学 / IPA" })}</option>
-                  <option value="case">{tx(languageMode, { vi: "Multiple-Case Study", en: "Multiple-Case Study", zh: "多案例研究" })}</option>
-                </select>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-bold mb-1">
-                    {tx(languageMode, { vi: "Độ đồng nhất mẫu", en: "Sample homogeneity", zh: "样本同质性" })}
-                  </label>
-                  <select value={homogeneity} onChange={(e) => setHomogeneity(e.target.value as "high" | "medium" | "low")} className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
-                    <option value="high">{tx(languageMode, { vi: "Cao (cùng ngành/vị trí)", en: "High (narrow group)", zh: "高（同行业/岗位）" })}</option>
-                    <option value="medium">{tx(languageMode, { vi: "Trung bình", en: "Medium", zh: "中等" })}</option>
-                    <option value="low">{tx(languageMode, { vi: "Thấp (đa dạng)", en: "Low (diverse)", zh: "低（高度异质）" })}</option>
+                  <label className="block font-bold mb-1">Power</label>
+                  <select value={params.power} onChange={(e) => patch({ power: Number(e.target.value) })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    <option value={0.8}>80%</option>
+                    <option value={0.85}>85%</option>
+                    <option value={0.9}>90%</option>
+                    <option value={0.95}>95%</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">
-                    {tx(languageMode, { vi: "Phạm vi câu hỏi", en: "Question scope", zh: "研究问题范围" })}
-                  </label>
-                  <select value={scope} onChange={(e) => setScope(e.target.value as "narrow" | "broad")} className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
-                    <option value="narrow">{tx(languageMode, { vi: "Hẹp & tập trung", en: "Focused / Narrow", zh: "聚焦 / 窄范围" })}</option>
-                    <option value="broad">{tx(languageMode, { vi: "Rộng / đa chiều", en: "Broad / Multi-layer", zh: "宽泛 / 多维度" })}</option>
+                  <label className="block font-bold mb-1">{t("Kiểm định", "Tails", "检验方向")}</label>
+                  <select value={params.tails} onChange={(e) => patch({ tails: Number(e.target.value) as 1 | 2 })} className="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+                    <option value={2}>{t("2 phía", "2-tailed", "双侧")}</option>
+                    <option value={1}>{t("1 phía", "1-tailed", "单侧")}</option>
                   </select>
                 </div>
+              </div>
+            )}
+          </div>
+
+          {/* Recruitment & Attrition Funnel Controls */}
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div className="font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider text-[11px] font-mono flex items-center gap-1.5">
+              <Users size={13} className="text-emerald-600" />
+              <span>
+                {t(
+                  "2. Phễu Thu thập & Bù hao hụt Thực tế",
+                  "2. Fieldwork Recruitment & Attrition Funnel",
+                  "2. 实地抽样与损耗漏斗"
+                )}
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <div className="flex justify-between font-bold mb-1">
+                  <span>{t("Phiếu lỗi / Rời bỏ", "Attrition / Invalid", "无效/流失率")}</span>
+                  <span className="font-mono text-amber-700">{params.attritionPct}%</span>
+                </div>
+                <input type="range" min={0} max={40} step={5} value={params.attritionPct} onChange={(e) => patch({ attritionPct: Number(e.target.value) })} className="w-full accent-emerald-600" />
+              </div>
+              <div>
+                <div className="flex justify-between font-bold mb-1">
+                  <span>{t("Tỷ lệ phản hồi", "Response Rate", "预期回收率")}</span>
+                  <span className="font-mono text-emerald-700">{params.responseRatePct}%</span>
+                </div>
+                <input type="range" min={10} max={100} step={5} value={params.responseRatePct} onChange={(e) => patch({ responseRatePct: Number(e.target.value) })} className="w-full accent-emerald-600" />
               </div>
             </div>
-          )}
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-center">
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div className="text-[10px] text-slate-500">{t("Phân tích", "Final N", "有效样本")}</div>
+                <div className="font-mono font-bold text-sm text-slate-900 dark:text-white">{result.minimumN}</div>
+              </div>
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div className="text-[10px] text-slate-500">{t("Cần thu", "Collect", "目标回收")}</div>
+                <div className="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-400">{result.recommendedN}</div>
+              </div>
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div className="text-[10px] text-slate-500">{t("Cần mời", "Invite", "需邀请数")}</div>
+                <div className="font-mono font-bold text-sm text-amber-700 dark:text-amber-400">{result.invitationsNeeded}</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Q1 Reviewer Pitfall Callout */}
+          <div className="p-3.5 rounded-xl bg-rose-50/75 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-900/50 text-xs text-rose-950 dark:text-rose-100 flex items-start gap-2">
+            <AlertTriangle size={15} className="text-rose-600 shrink-0 mt-0.5" />
+            <div>
+              <strong className="block mb-0.5">
+                {t("Lưu ý phản biện Q1:", "Q1 Reviewer Watchout:", "Q1 审稿提醒：")}
+              </strong>
+              <span>
+                {tx(languageMode, { vi: result.pitfallVi, en: result.pitfallEn, zh: result.pitfallZh })}
+              </span>
+            </div>
+          </div>
         </div>
 
-        {/* Live Outputs */}
-        <div className="lg:col-span-7 space-y-4">
+        {/* RIGHT COLUMN (7 cols): KPI Cards, SVG Power Curve, Sensitivity Table, Justification & Code */}
+        <div className="xl:col-span-7 space-y-5">
+          {/* Top 3 KPI Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-4 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+            <div className="p-4 rounded-xl bg-amber-50/85 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
               <div className="text-[10px] font-mono uppercase font-bold text-amber-700 dark:text-amber-400">
-                {tx(languageMode, { vi: "Cỡ mẫu tối thiểu", en: "Minimum Sample", zh: "最低样本量" })}
+                {tx(languageMode, { vi: result.primaryLabelVi, en: result.primaryLabelEn, zh: result.primaryLabelZh })}
               </div>
               <div className="font-serif text-3xl font-bold text-slate-900 dark:text-white mt-0.5">
-                n = {output.minimumN}
+                {result.primaryValue}
               </div>
             </div>
-            <div className="p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+            <div className="p-4 rounded-xl bg-emerald-50/85 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
               <div className="text-[10px] font-mono uppercase font-bold text-emerald-700 dark:text-emerald-400">
-                {tx(languageMode, { vi: "Mục tiêu khuyến nghị", en: "Recommended Target", zh: "建议目标样本量" })}
+                {t("Mục tiêu thu thập (đã bù hao hụt)", "Target Recruitment (Buffered)", "建议目标样本量（含缓冲）")}
               </div>
               <div className="font-serif text-3xl font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">
-                n = {output.recommendedN}
+                n = {result.recommendedN.toLocaleString()}
               </div>
             </div>
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
               <div className="text-[10px] font-mono uppercase font-bold text-slate-500">
-                {tx(languageMode, {
-                  vi: output.secondaryMetricLabelVi,
-                  en: output.secondaryMetricLabelEn,
-                  zh: secondaryMetricLabelZh,
-                })}
+                {tx(languageMode, { vi: result.secondaryLabelVi, en: result.secondaryLabelEn, zh: result.secondaryLabelZh })}
               </div>
               <div className="text-sm font-bold text-slate-900 dark:text-white mt-1.5">
-                {isZh
-                  ? output.secondaryMetricValue
-                      .replace("params", "个参数")
-                      .replace("/ arm", "/ 组")
-                      .replace("clusters", "个群组")
-                  : output.secondaryMetricValue}
+                {result.secondaryValue}
               </div>
             </div>
           </div>
 
           <div className="px-3.5 py-2 rounded-lg bg-slate-900 text-amber-300 font-mono text-[11px] overflow-x-auto">
-            {output.formulaNote}
+            {result.formulaNote}
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-            <div className="flex items-center justify-between gap-2">
+          {/* Interactive SVG Power Curve + Sensitivity Matrix */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            {/* Live SVG Power Curve */}
+            <div className="lg:col-span-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-slate-100">
+                <span className="inline-flex items-center gap-1.5">
+                  <TrendingUp size={14} className="text-amber-600" />
+                  {t("Đường cong Công suất (Power Curve)", "Live Power Curve", "统计功效曲线 (Power Curve)")}
+                </span>
+                <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
+                  80% / 90% Q1
+                </span>
+              </div>
+
+              <svg viewBox="0 0 350 150" className="w-full h-40">
+                {/* Axes */}
+                <line x1="34" y1="128" x2="334" y2="128" stroke="currentColor" strokeOpacity="0.2" />
+                <line x1="34" y1="14" x2="34" y2="128" stroke="currentColor" strokeOpacity="0.2" />
+                {/* 80% & 90% dashed guides */}
+                <line x1="34" y1={mapY(80)} x2="334" y2={mapY(80)} stroke="#10b981" strokeDasharray="4 3" strokeOpacity="0.6" />
+                <text x="6" y={mapY(80) + 3} fontSize="8" fill="#10b981" fontWeight="bold">80%</text>
+                <line x1="34" y1={mapY(90)} x2="334" y2={mapY(90)} stroke="#0284c7" strokeDasharray="3 3" strokeOpacity="0.5" />
+                <text x="6" y={mapY(90) + 3} fontSize="8" fill="#0284c7">90%</text>
+                {/* Curve */}
+                <polyline fill="none" stroke="#d97706" strokeWidth="2.5" points={curvePoints} />
+                {/* Highlight Point */}
+                <line x1={highlightX} y1={highlightY} x2={highlightX} y2="128" stroke="#d97706" strokeDasharray="3 3" strokeOpacity="0.7" />
+                <circle cx={highlightX} cy={highlightY} r="4.5" fill="#d97706" stroke="#ffffff" strokeWidth="1.5" />
+                <text x={Math.min(285, Math.max(45, highlightX))} y="143" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#d97706">
+                  n={result.curveHighlightN}
+                </text>
+              </svg>
+            </div>
+
+            {/* Sensitivity Matrix Table */}
+            <div className="lg:col-span-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                {t("Bảng Độ nhạy Cỡ mẫu (Sensitivity Matrix)", "Sample Size Sensitivity Matrix", "样本量敏感性对照表")}
+              </div>
+              <table className="w-full text-xs text-left">
+                <thead className="text-[10px] font-mono uppercase text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th className="py-1.5">{t("Kịch bản", "Scenario", "情景")}</th>
+                    <th className="py-1.5">{t("Hiệu ứng", "Effect", "效应量")}</th>
+                    <th className="py-1.5 text-right">{params.design === "survey-proportion" ? "95% CI" : "80%"}</th>
+                    <th className="py-1.5 text-right">{params.design === "survey-proportion" ? "99% CI" : "90%"}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
+                  {result.sensitivityRows.map((row, idx) => (
+                    <tr
+                      key={idx}
+                      className={
+                        row.isCurrent
+                          ? "bg-amber-100/70 dark:bg-amber-950/40 font-bold text-amber-950 dark:text-amber-100"
+                          : "text-slate-700 dark:text-slate-300"
+                      }
+                    >
+                      <td className="py-2 pr-2">
+                        {tx(languageMode, { vi: row.labelVi, en: row.labelEn, zh: row.labelZh })}
+                      </td>
+                      <td className="py-2 pr-2 font-mono text-[11px]">{row.effectText}</td>
+                      <td className="py-2 text-right font-mono">{row.n80.toLocaleString()}</td>
+                      <td className="py-2 text-right font-mono">{row.n90.toLocaleString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Publication-Ready Methods Justification + Seminal APA Citation */}
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <Sparkles size={13} className="text-amber-600" />
                 <span>
-                  {tx(languageMode, {
-                    vi: "Đoạn văn giải trình cỡ mẫu (dán vào mục Methods)",
-                    en: "Ready-to-Paste Methods Justification",
-                    zh: "可直接粘贴至论文 Methods 章节的样本量论证",
-                  })}
+                  {t(
+                    "Đoạn văn giải trình cỡ mẫu chuẩn Q1 (dán vào mục Methods)",
+                    "Ready-to-Paste Q1 Methods Justification",
+                    "可直接粘贴至 Methods 部分的样本量论证"
+                  )}
                 </span>
               </span>
               <button
                 type="button"
-                onClick={handleCopy}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
+                onClick={() => copyItem("just", `${justificationText}\n\nReference:\n${result.seminalApa}`, true)}
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
               >
-                {copied ? <Check size={12} /> : <Copy size={12} />}
+                {copiedKey === "just" ? <Check size={12} /> : <Copy size={12} />}
                 <span>
-                  {copied
-                    ? tx(languageMode, { vi: "Đã chép & Lưu", en: "Copied & Saved", zh: "已复制并保存" })
-                    : tx(languageMode, { vi: "Chép & Lưu", en: "Copy & Save", zh: "复制并保存" })}
+                  {copiedKey === "just"
+                    ? t("Đã chép & Lưu", "Copied & Saved", "已复制并保存")
+                    : t("Chép & Lưu", "Copy & Save", "复制并保存")}
                 </span>
               </button>
             </div>
             <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-serif">
-              {justification}
+              {justificationText}
             </p>
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-start gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <BookOpen size={13} className="shrink-0 mt-0.5 text-amber-600" />
+              <span className="font-serif italic">{result.seminalApa}</span>
+            </div>
+          </div>
+
+          {/* Reproducible Verification Code (R / Python / G*Power) */}
+          <div className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
+            <div className="px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300">
+                <Code2 size={14} />
+                {t(
+                  "Mã lệnh tái lập & Đường dẫn G*Power",
+                  "Reproducible Code & G*Power Path",
+                  "可复现验证代码与 G*Power 路径"
+                )}
+              </span>
+              <div className="flex items-center gap-1.5">
+                {(["r", "python", "gpower"] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setCodeTab(tab)}
+                    className={`px-2.5 py-1 rounded text-[11px] font-mono uppercase font-bold cursor-pointer ${
+                      codeTab === tab
+                        ? "bg-amber-600 text-white"
+                        : "bg-slate-800 text-slate-300"
+                    }`}
+                  >
+                    {tab === "gpower" ? "G*Power" : tab}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => copyItem("code", activeCode)}
+                  className="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer ml-1"
+                >
+                  {copiedKey === "code" ? <Check size={11} /> : <Copy size={11} />}
+                  Copy
+                </button>
+              </div>
+            </div>
+            <pre className="p-4 text-xs font-mono text-slate-100 whitespace-pre-wrap overflow-x-auto leading-relaxed">
+              {activeCode}
+            </pre>
           </div>
         </div>
       </div>
