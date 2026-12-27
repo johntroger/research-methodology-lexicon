@@ -209,32 +209,33 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
 > = {
   workflow: [
     { slug: "large-language-models-in-research", labelVi: "LLMs & Generative AI", labelEn: "LLMs in Research", labelZh: "科研大语言模型 (LLM)" },
-    { slug: "retrieval-augmented-generation-rag", labelVi: "RAG trong nghiên cứu", labelEn: "Retrieval-Augmented Generation (RAG)", labelZh: "检索增强生成 (RAG)" },
-    { slug: "preregistration", labelVi: "Preregistration", labelEn: "Preregistration", labelZh: "研究预注册" },
+    { slug: "llm-as-a-judge", labelVi: "LLM-as-a-Coder / Judge", labelEn: "LLM-as-a-Judge / Coder", labelZh: "LLM 辅助编码与评审" },
+    { slug: "cohens-kappa-coefficient", labelVi: "Cohen's κ", labelEn: "Cohen's Kappa (κ)", labelZh: "Cohen's κ 一致性" },
+    { slug: "human-in-the-loop-ai", labelVi: "Human-in-the-Loop", labelEn: "Human-in-the-Loop (HITL)", labelZh: "人在回路 (HITL)" },
     { slug: "reproducible-research-workflow", labelVi: "Reproducible Workflow", labelEn: "Reproducible Workflow", labelZh: "可复现科研工作流" },
   ],
   tools: [
     { slug: "retrieval-augmented-generation-rag", labelVi: "RAG", labelEn: "RAG", labelZh: "RAG" },
+    { slug: "zero-data-retention-zdr", labelVi: "Zero Data Retention (ZDR)", labelEn: "Zero Data Retention (ZDR)", labelZh: "零数据留存 (ZDR)" },
     { slug: "active-learning-screening-tfidf", labelVi: "Active Learning Screening", labelEn: "Active Learning Screening", labelZh: "主动学习筛选" },
-    { slug: "systematic-literature-review", labelVi: "Systematic Literature Review", labelEn: "Systematic Literature Review", labelZh: "系统文献综述 (SLR)" },
     { slug: "bibliometric-analysis", labelVi: "Bibliometric Analysis", labelEn: "Bibliometric Analysis", labelZh: "文献计量分析" },
   ],
   prompts: [
     { slug: "prompt-engineering-research", labelVi: "Prompt Engineering", labelEn: "Prompt Engineering", labelZh: "提示工程 (Prompt Engineering)" },
     { slug: "few-shot-zero-shot-prompting", labelVi: "Zero-Shot & Few-Shot", labelEn: "Zero-Shot & Few-Shot Prompting", labelZh: "零样本与少样本提示" },
     { slug: "ai-hallucination", labelVi: "AI Hallucination", labelEn: "AI Hallucination", labelZh: "AI 幻觉与虚假引文" },
-    { slug: "large-language-models-in-research", labelVi: "LLMs in Research", labelEn: "LLMs in Research", labelZh: "科研大语言模型 (LLM)" },
+    { slug: "osf", labelVi: "OSF Reproducibility", labelEn: "Open Science Framework (OSF)", labelZh: "开放科学框架 (OSF)" },
   ],
   disclosure: [
     { slug: "ai-disclosure-statement", labelVi: "AI Disclosure Statement", labelEn: "AI Disclosure Statement", labelZh: "AI 使用披露声明" },
-    { slug: "institutional-review-board-irb", labelVi: "IRB (Đạo đức nghiên cứu)", labelEn: "Institutional Review Board (IRB)", labelZh: "伦理审查委员会 (IRB)" },
     { slug: "de-identification-anonymization", labelVi: "Ẩn danh dữ liệu (Anonymization)", labelEn: "De-identification & Anonymization", labelZh: "数据去标识化与匿名化" },
-    { slug: "osf", labelVi: "Open Science Framework (OSF)", labelEn: "Open Science Framework (OSF)", labelZh: "开放科学框架 (OSF)" },
+    { slug: "zero-data-retention-zdr", labelVi: "Zero Data Retention (ZDR)", labelEn: "Zero Data Retention (ZDR)", labelZh: "零数据留存 (ZDR)" },
+    { slug: "institutional-review-board-irb", labelVi: "IRB (Đạo đức nghiên cứu)", labelEn: "Institutional Review Board (IRB)", labelZh: "伦理审查委员会 (IRB)" },
   ],
   guides: [
     { slug: "ai-hallucination", labelVi: "AI Hallucination & Citation Fabrication", labelEn: "AI Hallucination", labelZh: "AI 幻觉与虚假引文" },
+    { slug: "rebuttal-response-to-reviewers", labelVi: "Rebuttal Matrix (R&R)", labelEn: "Response to Reviewers", labelZh: "审稿意见回复矩阵" },
+    { slug: "human-in-the-loop-ai", labelVi: "Human-in-the-Loop", labelEn: "Human-in-the-Loop (HITL)", labelZh: "人在回路 (HITL)" },
     { slug: "p-hacking", labelVi: "P-Hacking", labelEn: "P-Hacking", labelZh: "P 值操纵 (P-Hacking)" },
-    { slug: "ai-disclosure-statement", labelVi: "AI Disclosure Statement", labelEn: "AI Disclosure Statement", labelZh: "AI 使用披露声明" },
-    { slug: "reproducible-research-workflow", labelVi: "Reproducible Workflow", labelEn: "Reproducible Workflow", labelZh: "可复现科研工作流" },
   ],
 };

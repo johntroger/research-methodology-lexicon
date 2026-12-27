@@ -70513,10 +70513,162 @@
         "large-language-models-in-research",
         "cohens-kappa-coefficient"
       ]
+    },
+    {
+      "id": "zero-data-retention-zdr",
+      "term": "Zero Data Retention (ZDR) & Privacy-Preserving AI",
+      "vietnamese": "Chính sách Không Lưu trữ Dữ liệu (Zero Data Retention – ZDR)",
+      "vietnamese_variants": [
+        "Không dùng dữ liệu để huấn luyện lại AI",
+        "Bảo mật dữ liệu IRB khi dùng LLM"
+      ],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu",
+        "Trí tuệ Nhân tạo & NLP",
+        "Quản lý Dữ liệu Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Research Ethics",
+        "AI in Research",
+        "Research Data Management"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Cơ chế hợp đồng và kỹ thuật bảo mật giữa nhà cung cấp mô hình AI và tổ chức nghiên cứu, cam kết không lưu giữ nội dung câu lệnh/dữ liệu đầu vào sau khi xử lý xong và tuyệt đối không sử dụng dữ liệu đó để huấn luyện lại mô hình. ZDR là điều kiện tiên quyết khi xử lý dữ liệu nghiên cứu nhạy cảm, bản thảo chưa công bố hoặc dữ liệu có phê duyệt IRB.",
+      "core_definition_en": "A technical and contractual privacy guarantee under which an AI provider neither retains user prompts/inputs after inference nor uses them for model training. ZDR is a foundational safeguard when processing sensitive human-subject data, IRB-governed transcripts, or unpublished manuscripts.",
+      "operational_mechanism": "Nhà nghiên cứu kết hợp 2 lớp bảo vệ: (1) Ẩn danh hóa cục bộ (PII Redaction) trước khi gửi dữ liệu, và (2) chỉ sử dụng API/gói Enterprise có bật Zero Data Retention hoặc mô hình chạy cục bộ (Ollama/Llama) cho dữ liệu mật.",
+      "operational_mechanism_en": "Combine two safeguards: (1) local PII de-identification prior to upload, and (2) enterprise/API endpoints with verified Zero Data Retention or locally hosted models for sensitive data.",
+      "benchmarks": "• Tuyệt đối không nhập dữ liệu định danh cá nhân (PII) hoặc hồ sơ y tế/tài chính mật lên các gói AI miễn phí mặc định cho phép thu thập dữ liệu huấn luyện.",
+      "benchmarks_en": "• Never upload personally identifiable information (PII) or IRB-restricted records to consumer AI tiers that retain inputs for model training.",
+      "pitfalls": "• Nhầm lẫn giữa chế độ 'Temporary Chat' trên giao diện người dùng phổ thông với hợp đồng bảo mật ZDR/HIPAA cấp tổ chức.",
+      "pitfalls_en": "• Confusing consumer 'temporary chat' toggles with institutional Zero Data Retention or Data Processing Agreements.",
+      "seminal_citation": "National Institutes of Health (NIH). (2023). The use of generative artificial intelligence technologies is prohibited for the NIH peer review process (NOT-OD-23-149).",
+      "apa_reference": "National Institutes of Health. (2023). The use of generative artificial intelligence technologies is prohibited for the NIH peer review process (Notice NOT-OD-23-149).",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "de-identification-anonymization",
+        "institutional-review-board-irb",
+        "ai-disclosure-statement"
+      ]
+    },
+    {
+      "id": "llm-as-a-judge",
+      "term": "LLM-as-a-Judge & LLM-as-a-Coder",
+      "vietnamese": "Sử dụng LLM làm Giám khảo / Mã hóa viên (LLM-as-a-Judge / Coder)",
+      "vietnamese_variants": [
+        "Mã hóa định tính bằng LLM",
+        "Đánh giá tự động bằng mô hình ngôn ngữ lớn"
+      ],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tính toán",
+        "Phương pháp Định tính"
+      ],
+      "domain_tags_en": [
+        "AI in Research",
+        "Computational Methods",
+        "Qualitative Methods"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Phương pháp ứng dụng Mô hình Ngôn ngữ Lớn (LLM) để phân loại văn bản, chấm điểm mức độ lập luận hoặc gán mã định tính theo một bảng mã hóa (codebook) định trước. Trong nghiên cứu chuẩn Q1, LLM-as-a-Coder bắt buộc phải được thẩm định độ tin cậy bằng cách đối chiếu với chuyên gia con người trên một tập mẫu ngẫu nhiên (gold validation set).",
+      "core_definition_en": "A computational research methodology in which a Large Language Model (LLM) classifies texts, evaluates argument quality, or assigns qualitative codes according to an explicit codebook. In Q1 research, LLM-as-a-Coder outputs must be formally validated against independent human raters on a random gold-standard subset.",
+      "operational_mechanism": "Xây dựng codebook rõ ràng kèm ví dụ Few-Shot → chạy LLM trên tập kiểm định (10–20% dữ liệu) → tính hệ số đồng thuận Cohen's κ hoặc Krippendorff's α và Macro-F1 so với con người → tinh chỉnh prompt cho đến khi đạt ngưỡng trước khi chạy toàn bộ kho dữ liệu.",
+      "operational_mechanism_en": "Specify a clear codebook with few-shot exemplars, run the LLM on a 10–20% human-coded validation sample, compute Cohen's κ / Krippendorff's α and Macro-F1, and iterate until meeting Q1 reliability benchmarks.",
+      "benchmarks": "• Ngưỡng đồng thuận AI–Người khuyến nghị cho tạp chí Q1: Cohen's κ ≥ 0.70–0.80 (mức Substantial đến Almost Perfect theo Landis & Koch, 1977) và Macro-F1 ≥ 0.75.",
+      "benchmarks_en": "• Recommended Q1 Human–AI reliability benchmark: Cohen's κ ≥ 0.70–0.80 (Substantial to Almost Perfect per Landis & Koch, 1977) and Macro-F1 ≥ 0.75.",
+      "pitfalls": "• Thiên lệch vị trí (position bias), thiên lệch độ dài (verbosity bias) và hiện tượng tự ưu ái đầu ra cùng họ mô hình (self-preference bias) khi dùng LLM-as-a-Judge.",
+      "pitfalls_en": "• Position bias, verbosity bias, and self-preference bias when deploying LLMs as evaluators without human calibration.",
+      "seminal_citation": "Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. Advances in Neural Information Processing Systems, 36.",
+      "apa_reference": "Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., ... & Stoica, I. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. Advances in Neural Information Processing Systems, 36.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "cohens-kappa-coefficient",
+        "krippendorffs-alpha",
+        "human-in-the-loop-ai",
+        "few-shot-zero-shot-prompting"
+      ]
+    },
+    {
+      "id": "human-in-the-loop-ai",
+      "term": "Human-in-the-Loop (HITL) AI Research",
+      "vietnamese": "Quy trình AI có Con người Kiểm soát trong Vòng lặp (Human-in-the-Loop)",
+      "vietnamese_variants": [
+        "Kiểm soát con người trong vòng lặp AI",
+        "Human-in-the-Loop (HITL)"
+      ],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Đạo đức Nghiên cứu",
+        "Phương pháp Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "AI in Research",
+        "Research Ethics",
+        "Research Methodology"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Nguyên tắc thiết kế quy trình nghiên cứu có ứng dụng AI, trong đó nhà nghiên cứu con người giữ quyền quyết định cuối cùng tại mọi điểm chốt quan trọng (thiết kế câu hỏi, sàng lọc tài liệu, kiểm chứng DOI, hiệu chỉnh mô hình thống kê và diễn giải lý thuyết), còn AI chỉ đảm nhiệm vai trò tăng tốc sơ bộ, gợi ý và đối chiếu.",
+      "core_definition_en": "A methodological governance principle for AI-assisted research wherein human scholars retain final judgment and accountability at every critical decision gate—research formulation, screening, citation verification, statistical modeling, and theoretical interpretation—while AI accelerates candidate generation and triage.",
+      "operational_mechanism": "Thiết lập các chốt kiểm soát bắt buộc (Verification Gates): kiểm chứng 100% trích dẫn qua Crossref/OpenAlex, đối chiếu Cohen's κ trên mẫu kiểm định mã hóa, và tự chạy lại mã R/Python/Stata độc lập trên dữ liệu gốc.",
+      "operational_mechanism_en": "Enforces explicit verification gates: 100% citation checking via Crossref/OpenAlex, human–AI coding reliability checks, and independent execution of all statistical scripts on raw data.",
+      "benchmarks": "• Mọi quy trình HITL cần ghi nhận rõ phần nào do AI đề xuất và phần nào do con người phê duyệt/chỉnh sửa trong mục Methods hoặc AI Disclosure.",
+      "benchmarks_en": "• Document clearly which steps were AI-assisted and how human authors audited and verified outputs in the Methods or AI Disclosure section.",
+      "pitfalls": "• 'Rubber-stamping' (con người gật đầu duyệt nhanh đầu ra AI mà không kiểm tra sâu) tạo cảm giác an toàn giả tạo nhưng vẫn để lọt lỗi phương pháp và trích dẫn ma.",
+      "pitfalls_en": "• Passive 'rubber-stamping' of fluent AI outputs undermines HITL governance and allows subtle methodological errors or fabricated references into manuscripts.",
+      "seminal_citation": "Messeri, L., & Crockett, M. J. (2024). Artificial intelligence and illusions of understanding in scientific research. Nature, 627(8002), 49–58.",
+      "apa_reference": "Messeri, L., & Crockett, M. J. (2024). Artificial intelligence and illusions of understanding in scientific research. Nature, 627(8002), 49–58.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "large-language-models-in-research",
+        "llm-as-a-judge",
+        "ai-disclosure-statement",
+        "active-learning-screening-tfidf"
+      ]
+    },
+    {
+      "id": "rebuttal-response-to-reviewers",
+      "term": "Response to Reviewers & Point-by-Point Rebuttal Matrix",
+      "vietnamese": "Thư Trả lời Phản biện & Bảng Giải trình Từng điểm (Rebuttal Matrix)",
+      "vietnamese_variants": [
+        "Bảng Response to Reviewers",
+        "Quy trình Revise & Resubmit (R&R)"
+      ],
+      "domain_tags": [
+        "Xuất bản Học thuật",
+        "Bình duyệt Khoa học"
+      ],
+      "domain_tags_en": [
+        "Scholarly Publishing",
+        "Peer Review"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Tài liệu phản hồi có cấu trúc mà nhóm tác giả nộp kèm bản thảo chỉnh sửa trong vòng Revise & Resubmit (R&R) tại các tạp chí bình duyệt quốc tế. Một bảng Rebuttal chuẩn Q1 giải trình đầy đủ từng nhận xét của mọi phản biện (Reviewer 1, 2, 3) theo cấu trúc 4 phần: Ghi nhận lịch sự → Phân tích chuyên môn/Bằng chứng bổ sung → Hành động chỉnh sửa cụ thể → Vị trí chính xác (trang, mục, bảng) trong bản thảo mới.",
+      "core_definition_en": "A structured point-by-point response document submitted alongside a revised manuscript during Revise & Resubmit (R&R) rounds at peer-reviewed journals. A Q1-standard rebuttal matrix addresses every reviewer comment via four elements: polite acknowledgment, substantive methodological/theoretical response, concrete revisions made, and exact manuscript location (section, page, table).",
+      "operational_mechanism": "Phân loại nhận xét theo 3 nhóm (Major Methodological, Theoretical Framing, Minor/Editorial); ưu tiên xử lý triệt để các yêu cầu phương pháp cốt lõi (kiểm định độ vững, nội sinh, cỡ mẫu) và sử dụng lập luận trích dẫn chuẩn mực khi cần từ chối lịch sự (polite pushback).",
+      "operational_mechanism_en": "Triage comments into Major Methodological, Theoretical Framing, and Minor/Editorial tiers; prioritize core empirical checks (robustness, endogeneity, power) and ground any polite pushback in seminal methodological citations.",
+      "benchmarks": "• 100% nhận xét của phản biện đều phải được đánh số và trả lời trực tiếp, không bỏ sót bất kỳ ý nhỏ nào.\n• Tránh tuyệt đối văn phong phòng thủ hoặc các cụm từ sáo rỗng do AI tạo ra.",
+      "benchmarks_en": "• Number and address 100% of reviewer comments without skipping sub-points.\n• Maintain a constructive, evidence-driven tone free of defensive phrasing or generic AI cliches.",
+      "pitfalls": "• Trả lời chung chung 'Chúng tôi đã sửa theo góp ý của Phản biện' mà không trích nguyên văn đoạn đã sửa và không chỉ rõ số trang/mục khiến phản biện mất kiên nhẫn ở vòng R2.",
+      "pitfalls_en": "• Vague replies such as 'We have revised accordingly' without quoting the exact edits or pinpointing manuscript locations frequently trigger R2 rejection.",
+      "seminal_citation": "Noble, W. S. (2017). Ten simple rules for writing a response to reviewers. PLOS Computational Biology, 13(10), e1005730.",
+      "apa_reference": "Noble, W. S. (2017). Ten simple rules for writing a response to reviewers. PLOS Computational Biology, 13(10), e1005730.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "double-blind-peer-review",
+        "ai-disclosure-statement",
+        "reproducible-research-workflow"
+      ]
     }
   ],
   "last_updated": "2026-11-19T02:36:18.301Z",
   "version": "11.0-peer-reviewed-bilingual-complete",
   "count": 1725,
-  "total_terms": 1748
+  "total_terms": 1752
 }

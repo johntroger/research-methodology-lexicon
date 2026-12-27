@@ -14,18 +14,31 @@ import {
   Terminal,
   Scale,
   BookOpen,
+  Download,
+  ShieldCheck,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import DictionaryConceptStrip from "@/components/DictionaryConceptStrip";
 import { AI_RESEARCH_DICTIONARY_LINKS } from "@/lib/dictionary-links";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { AI_HUB_TABS_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
+import {
+  DEFAULT_AI_PASSPORT,
+  buildAiTransparencyAppendixMarkdown,
+  type AiResearchPassport,
+} from "@/lib/ai-research-algorithms";
+import { downloadTextFile, makeReportFilename } from "@/lib/export-report";
 
 const WorkflowMapView = dynamic(() => import("@/components/ai-research/WorkflowMapView"), { ssr: false });
 const AiToolsDirectoryView = dynamic(() => import("@/components/ai-research/AiToolsDirectoryView"), { ssr: false });
 const PromptLibraryView = dynamic(() => import("@/components/ai-research/PromptLibraryView"), { ssr: false });
 const DisclosureBuilderView = dynamic(() => import("@/components/ai-research/DisclosureBuilderView"), { ssr: false });
 const AiGuidesView = dynamic(() => import("@/components/ai-research/AiGuidesView"), { ssr: false });
+const LiveCitationVerifierPanel = dynamic(() => import("@/components/ai-research/LiveCitationVerifierPanel"), { ssr: false });
+const IrbPiiRedactorPanel = dynamic(() => import("@/components/ai-research/IrbPiiRedactorPanel"), { ssr: false });
+const HumanAiCoderLabPanel = dynamic(() => import("@/components/ai-research/HumanAiCoderLabPanel"), { ssr: false });
+const PromptQualityLinterPanel = dynamic(() => import("@/components/ai-research/PromptQualityLinterPanel"), { ssr: false });
+const RebuttalWorkbenchPanel = dynamic(() => import("@/components/ai-research/RebuttalWorkbenchPanel"), { ssr: false });
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   AiHubTab,
@@ -69,6 +82,7 @@ const STORAGE_CONTEXT_KEY = "rv_ai_project_context";
 const STORAGE_STAGE_KEY = "rv_ai_tool_stage_filter";
 const STORAGE_PROMPT_FOCUS_KEY = "rv_ai_focused_prompt";
 const STORAGE_HANDOFF_TOOLS_KEY = "rv_ai_handoff_tools";
+const STORAGE_PASSPORT_KEY = "rv_ai_research_passport_v1";
 
 function AiResearchHubContent({
   initialTab = "workflow",
@@ -92,6 +106,30 @@ function AiResearchHubContent({
   const [focusedPromptId, setFocusedPromptId] = useState<string | null>(null);
   const [handoffToolIds, setHandoffToolIds] = useState<string[] | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [passport, setPassport] = useState<AiResearchPassport>(DEFAULT_AI_PASSPORT);
+
+  useEffect(() => {
+    try {
+      const rawP = localStorage.getItem(STORAGE_PASSPORT_KEY);
+      if (rawP) {
+        setPassport({ ...DEFAULT_AI_PASSPORT, ...JSON.parse(rawP) });
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const updatePassport = useCallback((patch: Partial<AiResearchPassport>) => {
+    setPassport((prev) => {
+      const next = { ...prev, ...patch };
+      try {
+        localStorage.setItem(STORAGE_PASSPORT_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     const dark = initDocumentTheme();
@@ -278,52 +316,137 @@ function AiResearchHubContent({
               </button>
             </div>
           </div>
+
+          {/* Persistent AI Research Passport Strip */}
+          <div className="border-t border-slate-100 dark:border-slate-800/70 bg-slate-50/80 dark:bg-slate-900/60">
+            <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1 font-bold text-cyan-700 dark:text-cyan-400">
+                  <ShieldCheck size={12} />
+                  <span>AI Passport:</span>
+                </span>
+                <span>
+                  Prompt: <strong>{passport.promptScore !== null ? `${passport.promptScore}/100` : "—"}</strong>
+                </span>
+                <span>
+                  IRB PII: <strong>{passport.irbRedactedCount !== null ? `${passport.irbRedactedCount} masked` : "—"}</strong>
+                </span>
+                <span>
+                  Cohen&apos;s κ: <strong>{passport.cohensKappa !== null ? passport.cohensKappa.toFixed(3) : "—"}</strong>
+                </span>
+                <span>
+                  DOI Audit: <strong>{passport.citationsVerifiedSummary ? "✓" : "—"}</strong>
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const md = buildAiTransparencyAppendixMarkdown(
+                    { ...passport, topic: projectContext.topic || passport.topic },
+                    siteLang
+                  );
+                  downloadTextFile(md, makeReportFilename("ai-transparency-appendix", "q1", "md"));
+                  showToast(
+                    tx({
+                      vi: "Đã xuất Hồ sơ Minh bạch AI trọn gói (.md)",
+                      en: "Exported AI Transparency Appendix (.md)",
+                      zh: "已导出 AI 透明度与可复现附录 (.md)",
+                    })
+                  );
+                }}
+                className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-cyan-600 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Download size={11} />
+                <span>
+                  {tx({
+                    vi: "Xuất AI Transparency Appendix (.md)",
+                    en: "Export AI Appendix (.md)",
+                    zh: "导出 AI 透明度附录 (.md)",
+                  })}
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Main Workspace */}
-        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-5">
+        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-6">
           <DictionaryConceptStrip
             items={AI_RESEARCH_DICTIONARY_LINKS[activeTab]}
             languageMode={siteLang}
             accent="cyan"
           />
           {activeTab === "workflow" && (
-            <WorkflowMapView
-              languageMode={siteLang}
-              projectContext={projectContext}
-              onChangeContext={handleUpdateContext}
-              onJumpToToolsForStage={handleJumpToToolsForStage}
-              onJumpToPrompt={handleJumpToPrompt}
-              onToast={showToast}
-            />
+            <>
+              <WorkflowMapView
+                languageMode={siteLang}
+                projectContext={projectContext}
+                onChangeContext={handleUpdateContext}
+                onJumpToToolsForStage={handleJumpToToolsForStage}
+                onJumpToPrompt={handleJumpToPrompt}
+                onToast={showToast}
+              />
+              <HumanAiCoderLabPanel
+                languageMode={siteLang}
+                onKappaComputed={(k) => updatePassport({ cohensKappa: k })}
+                onToast={showToast}
+              />
+            </>
           )}
           {activeTab === "tools" && (
             <AiToolsDirectoryView
               languageMode={siteLang}
               initialStageFilter={toolStageFilter}
-              onHandoffToDisclosure={handleHandoffToolsToDisclosure}
+              onHandoffToDisclosure={(ids) => {
+                updatePassport({ selectedTools: ids });
+                handleHandoffToolsToDisclosure(ids);
+              }}
             />
           )}
           {activeTab === "prompts" && (
-            <PromptLibraryView
-              languageMode={siteLang}
-              projectContext={projectContext}
-              onChangeContext={handleUpdateContext}
-              focusedPromptId={focusedPromptId}
-              onClearFocus={() => setFocusedPromptId(null)}
-              onToast={showToast}
-            />
+            <>
+              <PromptQualityLinterPanel
+                languageMode={siteLang}
+                onScoreLogged={(s) => updatePassport({ promptScore: s })}
+                onToast={showToast}
+              />
+              <PromptLibraryView
+                languageMode={siteLang}
+                projectContext={projectContext}
+                onChangeContext={handleUpdateContext}
+                focusedPromptId={focusedPromptId}
+                onClearFocus={() => setFocusedPromptId(null)}
+                onToast={showToast}
+              />
+            </>
           )}
           {activeTab === "disclosure" && (
-            <DisclosureBuilderView
-              languageMode={siteLang}
-              handoffToolIds={handoffToolIds}
-              onClearHandoff={() => setHandoffToolIds(null)}
-              onToast={showToast}
-            />
+            <>
+              <IrbPiiRedactorPanel
+                languageMode={siteLang}
+                onRedactionComplete={(count) => updatePassport({ irbRedactedCount: count })}
+                onToast={showToast}
+              />
+              <DisclosureBuilderView
+                languageMode={siteLang}
+                handoffToolIds={handoffToolIds}
+                onClearHandoff={() => setHandoffToolIds(null)}
+                onToast={showToast}
+              />
+            </>
           )}
           {activeTab === "guides" && (
-            <AiGuidesView languageMode={siteLang} onToast={showToast} />
+            <>
+              <LiveCitationVerifierPanel
+                languageMode={siteLang}
+                onAuditComplete={(summary) =>
+                  updatePassport({ citationsVerifiedSummary: summary })
+                }
+                onToast={showToast}
+              />
+              <RebuttalWorkbenchPanel languageMode={siteLang} onToast={showToast} />
+              <AiGuidesView languageMode={siteLang} onToast={showToast} />
+            </>
           )}
         </main>
 

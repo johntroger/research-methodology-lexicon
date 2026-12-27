@@ -58,6 +58,21 @@ export default function AiToolsDirectoryView({
     [stackGoal, stackBudget, stackPrivacy]
   );
 
+  // Tool Comparator state (2-3 tools side-by-side)
+  const [compareIds, setCompareIds] = useState<string[]>([
+    AI_TOOLS[0]?.id || "",
+    AI_TOOLS[1]?.id || "",
+    AI_TOOLS[2]?.id || "",
+  ]);
+
+  const comparedTools = useMemo(
+    () =>
+      compareIds
+        .map((id) => AI_TOOLS.find((tool) => tool.id === id))
+        .filter((tool): tool is (typeof AI_TOOLS)[number] => Boolean(tool)),
+    [compareIds]
+  );
+
   // Directory filters
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<ToolCategory | "all">(
@@ -594,6 +609,98 @@ export default function AiToolsDirectoryView({
           })}
         </div>
       )}
+
+      {/* Side-by-Side AI Tool Comparator */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400">
+              {t("SO SÁNH TRỰC TIẾP 3 CÔNG CỤ AI", "SIDE-BY-SIDE AI TOOL COMPARATOR", "AI 科研工具横向对比")}
+            </div>
+            <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+              <span>{t("Đặt cạnh nhau để chọn công cụ an toàn IRB & chính xác trích dẫn nhất", "Compare citation reliability, pricing & IRB data privacy side by side", "并排对比引文准确度、价格与 IRB 数据隐私政策")}</span>
+              <GlossaryLink slug="zero-data-retention-zdr" label="ZDR ↗" compact />
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {[0, 1, 2].map((slot) => (
+              <select
+                key={slot}
+                value={compareIds[slot] || ""}
+                onChange={(e) =>
+                  setCompareIds((prev) => {
+                    const next = [...prev];
+                    next[slot] = e.target.value;
+                    return next;
+                  })
+                }
+                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
+              >
+                {AI_TOOLS.map((tool) => (
+                  <option key={tool.id} value={tool.id}>
+                    {tool.name}
+                  </option>
+                ))}
+              </select>
+            ))}
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs text-left">
+            <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold">
+              <tr>
+                <th className="p-3 w-36 text-slate-500">{t("Tiêu chí", "Criterion", "对比维度")}</th>
+                {comparedTools.map((tool, i) => (
+                  <th key={`${tool.id}-${i}`} className="p-3 text-slate-900 dark:text-white">
+                    {tool.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td className="p-3 font-bold text-slate-600 dark:text-slate-400">{t("Chi phí", "Pricing", "定价模式")}</td>
+                {comparedTools.map((tool, i) => (
+                  <td key={`p-${tool.id}-${i}`} className="p-3 font-mono uppercase text-[11px]">
+                    {tool.pricing}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <td className="p-3 font-bold text-slate-600 dark:text-slate-400">{t("Độ tin cậy trích dẫn", "Citation Reliability", "引文可靠性")}</td>
+                {comparedTools.map((tool, i) => (
+                  <td key={`r-${tool.id}-${i}`} className="p-3 font-mono uppercase text-[11px] font-bold text-cyan-700 dark:text-cyan-300">
+                    {tool.citationReliability}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <td className="p-3 font-bold text-slate-600 dark:text-slate-400">{t("Bảo mật / IRB", "Privacy / IRB", "隐私与 IRB")}</td>
+                {comparedTools.map((tool, i) => {
+                  const zhTool = AI_TOOL_ZH[tool.id];
+                  return (
+                    <td key={`d-${tool.id}-${i}`} className="p-3 text-slate-600 dark:text-slate-300">
+                      {t(tool.dataPrivacyVi, tool.dataPrivacyEn, zhTool?.dataPrivacy ?? tool.dataPrivacyEn)}
+                    </td>
+                  );
+                })}
+              </tr>
+              <tr>
+                <td className="p-3 font-bold text-slate-600 dark:text-slate-400">{t("Phù hợp nhất", "Best For", "最佳场景")}</td>
+                {comparedTools.map((tool, i) => {
+                  const zhTool = AI_TOOL_ZH[tool.id];
+                  return (
+                    <td key={`b-${tool.id}-${i}`} className="p-3 text-slate-700 dark:text-slate-200">
+                      {t(tool.bestForVi, tool.bestForEn, zhTool?.bestFor ?? tool.bestForEn)}
+                    </td>
+                  );
+                })}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }
