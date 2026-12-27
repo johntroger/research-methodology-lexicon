@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Play,
   CheckCircle2,
@@ -19,6 +19,9 @@ import {
   Wand2,
   ClipboardCheck,
   RefreshCw,
+  Maximize2,
+  Minimize2,
+  Activity,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage } from "@/lib/i18n";
@@ -43,6 +46,7 @@ export default function ResearchSimulationLab() {
   const { lang, tx } = useLanguage();
 
   const [step, setStep] = useState<number>(1);
+  const [isFullscreenMode, setIsFullscreenMode] = useState<boolean>(false);
 
   // Step 1: User's own research problem + parsed editable variables
   const [rawProblem, setRawProblem] = useState<string>(pickTri(lang, DOMAIN_PRESETS[0].problemText));
@@ -73,6 +77,35 @@ export default function ResearchSimulationLab() {
 
   // Step 6: Copy state
   const [copied, setCopied] = useState<boolean>(false);
+
+  // Sync browser fullscreen exit (e.g. ESC key)
+  useEffect(() => {
+    const onFsChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreenMode(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!isFullscreenMode) {
+        setIsFullscreenMode(true);
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+      } else {
+        setIsFullscreenMode(false);
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      }
+    } catch {
+      // Fallback: CSS full-viewport mode already toggled
+    }
+  };
 
   const handleAnalyzeProblem = () => {
     setParsed(parseUserProblem(rawProblem, lang));
@@ -178,7 +211,7 @@ export default function ResearchSimulationLab() {
   }, [parsed, track, quanDesign, tx]);
 
   const stepLabels = [
-    { id: 1, title: tx({ vi: "01. Nhập đề tài & 3 Hướng", en: "01. Topic & 3 Tracks", zh: "01. 选题与三路径" }) },
+    { id: 1, title: tx({ vi: "01. Đề tài & 3 Hướng", en: "01. Topic & 3 Tracks", zh: "01. 选题与三路径" }) },
     { id: 2, title: tx({ vi: "02. Thiết kế & Mô hình", en: "02. Design & Model", zh: "02. 设计与模型" }) },
     { id: 3, title: tx({ vi: "03. Công cụ & Thang đo", en: "03. Instrument", zh: "03. 工具与量表" }) },
     { id: 4, title: tx({ vi: "04. Chọn mẫu & Lọc", en: "04. Sampling & Clean", zh: "04. 抽样与清洗" }) },
@@ -186,21 +219,28 @@ export default function ResearchSimulationLab() {
     { id: 6, title: tx({ vi: "06. Chấm điểm & Xuất", en: "06. Rigor & Export", zh: "06. 评分与导出" }) },
   ];
 
+  const activeDesignTitle = useMemo(() => {
+    if (track === "qualitative") {
+      return pickTri(lang, QUAL_DESIGNS.find((d) => d.id === qualDesign)!.title);
+    }
+    if (track === "quantitative") {
+      return pickTri(lang, QUAN_DESIGNS.find((d) => d.id === quanDesign)!.title);
+    }
+    return pickTri(lang, MIXED_DESIGNS.find((d) => d.id === mixedDesign)!.title);
+  }, [track, qualDesign, quanDesign, mixedDesign, lang]);
+
+  const allLiveWarnings = useMemo(() => {
+    return [...(simResult.qual?.warnings || []), ...(simResult.quan?.warnings || [])];
+  }, [simResult]);
+
   const handleCopyBlueprint = async () => {
     const trackName = pickTri(lang, TRACK_OPTIONS.find((t) => t.id === track)!.title);
-    const designName =
-      track === "qualitative"
-        ? pickTri(lang, QUAL_DESIGNS.find((d) => d.id === qualDesign)!.title)
-        : track === "quantitative"
-          ? pickTri(lang, QUAN_DESIGNS.find((d) => d.id === quanDesign)!.title)
-          : pickTri(lang, MIXED_DESIGNS.find((d) => d.id === mixedDesign)!.title);
-
     const lines = [
       `# ${tx({ vi: "Đề cương Mô phỏng Nghiên cứu Cá nhân", en: "Custom Research Simulation Blueprint", zh: "个人定制科研模拟蓝图" })}`,
       `- **${tx({ vi: "Vấn đề nghiên cứu", en: "Research Problem", zh: "研究问题背景" })}**: ${rawProblem}`,
       `- **X**: ${parsed.factorX} | **Y**: ${parsed.outcomeY} | **${tx({ vi: "Đối tượng", en: "Population", zh: "研究对象" })}**: ${parsed.population}`,
       `- **${tx({ vi: "Hướng tiếp cận", en: "Research Track", zh: "研究路径" })}**: ${trackName}`,
-      `- **${tx({ vi: "Thiết kế chi tiết", en: "Specific Design", zh: "具体设计" })}**: ${designName}`,
+      `- **${tx({ vi: "Thiết kế chi tiết", en: "Specific Design", zh: "具体设计" })}**: ${activeDesignTitle}`,
       `- **${tx({ vi: "Câu hỏi nghiên cứu đề xuất", en: "Generated RQ", zh: "生成的研究问题" })}**: ${tailoredRQ}`,
       `- **${tx({ vi: "Điểm chặt chẽ phương pháp", en: "Methodology Rigor Score", zh: "方法严谨度评分" })}**: ${simResult.rigorScore}/100 (Grade ${simResult.grade})`,
     ];
@@ -224,291 +264,290 @@ export default function ResearchSimulationLab() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#050811] text-slate-900 dark:text-slate-100">
-      <SiteHeader />
+    <div
+      className={`w-full flex flex-col bg-slate-50 dark:bg-[#050811] text-slate-900 dark:text-slate-100 ${
+        isFullscreenMode ? "fixed inset-0 z-50 h-screen overflow-hidden" : "min-h-screen lg:h-screen lg:overflow-hidden"
+      }`}
+    >
+      {/* Hide main site header in immersive Fullscreen Focus Mode */}
+      {!isFullscreenMode && <SiteHeader />}
 
-      {/* Hero Header */}
-      <section className="border-b border-slate-200 dark:border-slate-800/80 bg-gradient-to-br from-white via-rose-50/40 to-indigo-50/40 dark:from-[#070B14] dark:via-[#0B1020] dark:to-[#0A0F1D]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100/80 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 text-xs font-bold mb-2.5">
-                <GitBranch size={13} />
-                <span>
-                  {tx({
-                    vi: "MÔ PHỎNG RẼ NHÁNH 3 HƯỚNG: ĐỊNH TÍNH · ĐỊNH LƯỢNG · MIXED METHODS",
-                    en: "3-TRACK BRANCHING SIMULATOR: QUALITATIVE · QUANTITATIVE · MIXED METHODS",
-                    zh: "三路径分支模拟：定性 · 定量 · 混合方法",
-                  })}
-                </span>
-              </div>
-              <h1 className="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
-                {tx({
-                  vi: "Mô phỏng Quy trình Nghiên cứu theo Đề tài của Bạn",
-                  en: "Interactive Branching Research Simulator for Your Own Topic",
-                  zh: "基于你个人课题的交互式科研分支模拟器",
-                })}
-              </h1>
-              <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                {tx({
-                  vi: "Nhập vấn đề nghiên cứu của riêng bạn → thuật toán sinh ra 3 hướng đi (Định tính, Định lượng, Mixed Methods). Mỗi lựa chọn ở bước trước sẽ tạo ra hệ quả toán học & phương pháp thực tế ở các bước sau!",
-                  en: "Enter your own research problem → the engine branches into Qualitative, Quantitative, or Mixed Methods. Every upstream choice cascades into real statistical and methodological consequences downstream!",
-                  zh: "输入你自己的研究问题 → 算法生成定性、定量与混合方法三条分支。你在前一步的每个选择都将真实传导并影响后续步骤的统计与方法论结果！",
-                })}
-              </p>
+      {/* Compact Full-Width Studio Toolbar & Stepper */}
+      <div className="shrink-0 w-full border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#080D19]/95 backdrop-blur px-4 sm:px-6 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-[11px] font-bold shrink-0">
+              <GitBranch size={13} />
+              <span>{tx({ vi: "MÔ PHỎNG", en: "SIMULATOR", zh: "科研模拟" })}</span>
             </div>
-
-            {/* Live Rigor Gauge */}
-            <div className="shrink-0 w-full lg:w-72 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
-                <span>
-                  {tx({ vi: "Độ chặt chẽ hiện tại", en: "Live Rigor Score", zh: "当前方法严谨度" })}
-                </span>
-                <span
-                  className={`font-mono px-2 py-0.5 rounded-full text-xs font-extrabold ${
-                    simResult.rigorScore >= 85
-                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-                      : simResult.rigorScore >= 70
-                        ? "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
-                        : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
-                  }`}
-                >
-                  {simResult.rigorScore}/100 ({simResult.grade})
-                </span>
-              </div>
-              <div className="mt-2 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                <div
-                  className={`h-full rounded-full transition-all duration-300 ${
-                    simResult.rigorScore >= 85
-                      ? "bg-emerald-500"
-                      : simResult.rigorScore >= 70
-                        ? "bg-amber-500"
-                        : "bg-rose-500"
-                  }`}
-                  style={{ width: `${simResult.rigorScore}%` }}
-                />
-              </div>
-              <div className="mt-2.5 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
-                <span>
-                  {tx({ vi: "Nhánh:", en: "Track:", zh: "当前路径：" })}{" "}
-                  <strong className="text-slate-800 dark:text-slate-200 uppercase">{track}</strong>
-                </span>
-                <span>
-                  {tx({ vi: "Bước", en: "Step", zh: "步骤" })} {step}/6
-                </span>
-              </div>
-            </div>
+            <h1 className="font-serif font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
+              {tx({
+                vi: "Phòng Mô phỏng Quy trình Nghiên cứu 3 Hướng",
+                en: "3-Track Interactive Research Simulator Studio",
+                zh: "三路径交互式科研全流程模拟工作室",
+              })}
+            </h1>
           </div>
 
-          {/* 6-Step Stepper */}
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-            {stepLabels.map((s) => {
-              const active = step === s.id;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setStep(s.id)}
-                  className={`px-3 py-2.5 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${
-                    active
-                      ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-slate-900 dark:border-white shadow-sm"
-                      : "bg-white dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400"
-                  }`}
-                >
-                  {s.title}
-                </button>
-              );
-            })}
+          <div className="flex items-center gap-2 shrink-0">
+            <span
+              className={`px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold border ${
+                simResult.rigorScore >= 85
+                  ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
+                  : simResult.rigorScore >= 70
+                    ? "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800"
+                    : "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800"
+              }`}
+            >
+              Rigor: {simResult.rigorScore}/100 ({simResult.grade})
+            </span>
+
+            <button
+              type="button"
+              onClick={handleCopyBlueprint}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer transition"
+            >
+              {copied ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
+              {copied
+                ? tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })
+                : tx({ vi: "Xuất Blueprint", en: "Blueprint", zh: "导出蓝图" })}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition ${
+                isFullscreenMode
+                  ? "bg-rose-600 text-white border-rose-600 hover:bg-rose-700"
+                  : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-indigo-400"
+              }`}
+              title={tx({
+                vi: "Chế độ Toàn màn hình",
+                en: "Toggle Fullscreen Mode",
+                zh: "切换全屏模式",
+              })}
+            >
+              {isFullscreenMode ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+              <span className="hidden md:inline">
+                {isFullscreenMode
+                  ? tx({ vi: "Thoát toàn màn hình", en: "Exit Fullscreen", zh: "退出全屏" })
+                  : tx({ vi: "Toàn màn hình", en: "Fullscreen", zh: "全屏模式" })}
+              </span>
+            </button>
           </div>
         </div>
-      </section>
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-        {/* ================================================================ */}
-        {/* STEP 1: USER PROBLEM INPUT + 3-TRACK BRANCHING                   */}
-        {/* ================================================================ */}
-        {step === 1 && (
-          <div className="space-y-6">
-            {/* 1A: User Input Box + Presets */}
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <h2 className="font-bold text-base flex items-center gap-2">
-                  <Wand2 size={18} className="text-rose-500" />
+        {/* 6-Step Full-Width Horizontal Stepper */}
+        <div className="mt-2.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
+          {stepLabels.map((s) => {
+            const active = step === s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setStep(s.id)}
+                className={`px-3 py-2 rounded-xl border text-left text-xs font-bold transition cursor-pointer truncate ${
+                  active
+                    ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-slate-900 dark:border-white shadow-xs"
+                    : "bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400"
+                }`}
+              >
+                {s.title}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Full-Screen Split Cockpit Workspace */}
+      <div className="flex-1 min-h-0 w-full grid grid-cols-1 lg:grid-cols-12">
+        {/* LEFT / MAIN INTERACTIVE CANVAS (scrollable independently on desktop) */}
+        <main className="lg:col-span-8 xl:col-span-9 min-h-0 lg:overflow-y-auto px-4 sm:px-6 py-5 space-y-5">
+          {/* ================================================================ */}
+          {/* STEP 1: USER PROBLEM INPUT + 3-TRACK BRANCHING                   */}
+          {/* ================================================================ */}
+          {step === 1 && (
+            <div className="space-y-5">
+              {/* 1A: User Input Box + Presets */}
+              <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                  <h2 className="font-bold text-base flex items-center gap-2">
+                    <Wand2 size={18} className="text-rose-500" />
+                    {tx({
+                      vi: "1A. Nhập Vấn đề Nghiên cứu của Bạn (hoặc chọn mẫu khởi đầu nhanh)",
+                      en: "1A. Enter Your Research Problem (or pick a quick starter preset)",
+                      zh: "1A. 输入你的研究问题（或选择一个快速示例模板）",
+                    })}
+                  </h2>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {DOMAIN_PRESETS.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => applyPreset(p.id)}
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 cursor-pointer transition"
+                    >
+                      {pickTri(lang, p.label)}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <textarea
+                    rows={2}
+                    value={rawProblem}
+                    onChange={(e) => setRawProblem(e.target.value)}
+                    placeholder={tx({
+                      vi: "VD: Nghiên cứu ảnh hưởng của [yếu tố X] đến [kết quả Y] của [đối tượng]...",
+                      en: "e.g., Investigating how [Factor X] influences [Outcome Y] among [Population]...",
+                      zh: "例如：研究 [因素 X] 对 [群体] 的 [结果 Y] 的影响机制……",
+                    })}
+                    className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAnalyzeProblem}
+                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                  >
+                    <Sparkles size={14} />
+                    {tx({ vi: "Phân tích Biến số", en: "Parse Variables", zh: "智能提取变量" })}
+                  </button>
+                </div>
+
+                {/* Editable Extracted Variables */}
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <label className="text-[10px] font-mono uppercase text-indigo-600 dark:text-indigo-400 font-bold block mb-1">
+                      {tx({ vi: "Yếu tố trung tâm (X)", en: "Core Factor (X)", zh: "核心自变量 (X)" })}
+                    </label>
+                    <input
+                      type="text"
+                      value={parsed.factorX}
+                      onChange={(e) => setParsed({ ...parsed, factorX: e.target.value })}
+                      className="w-full bg-transparent text-sm font-semibold focus:outline-none"
+                    />
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <label className="text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold block mb-1">
+                      {tx({ vi: "Biến kết quả (Y)", en: "Target Outcome (Y)", zh: "结果因变量 (Y)" })}
+                    </label>
+                    <input
+                      type="text"
+                      value={parsed.outcomeY}
+                      onChange={(e) => setParsed({ ...parsed, outcomeY: e.target.value })}
+                      className="w-full bg-transparent text-sm font-semibold focus:outline-none"
+                    />
+                  </div>
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <label className="text-[10px] font-mono uppercase text-amber-600 dark:text-amber-400 font-bold block mb-1">
+                      {tx({ vi: "Đối tượng / Bối cảnh", en: "Population / Context", zh: "研究对象与情境" })}
+                    </label>
+                    <input
+                      type="text"
+                      value={parsed.population}
+                      onChange={(e) => setParsed({ ...parsed, population: e.target.value })}
+                      className="w-full bg-transparent text-sm font-semibold focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* 1B: Choose 1 of 3 Research Paradigms */}
+              <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+                <h2 className="font-bold text-base mb-1 flex items-center gap-2">
+                  <GitBranch size={18} className="text-indigo-500" />
                   {tx({
-                    vi: "1A. Nhập Vấn đề Nghiên cứu của Bạn (hoặc chọn 1 mẫu khởi đầu nhanh)",
-                    en: "1A. Enter Your Research Problem (or pick a quick starter preset)",
-                    zh: "1A. 输入你的研究问题（或选择一个快速示例模板）",
+                    vi: "1B. Chọn 1 trong 3 Hướng Nghiên cứu (Định tính · Định lượng · Mixed Methods)",
+                    en: "1B. Choose 1 of 3 Research Tracks (Qualitative · Quantitative · Mixed Methods)",
+                    zh: "1B. 选择 3 大研究路径之一（定性 · 定量 · 混合方法）",
                   })}
                 </h2>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5 mb-3">
-                {DOMAIN_PRESETS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => applyPreset(p.id)}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 cursor-pointer transition"
-                  >
-                    {pickTri(lang, p.label)}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3">
-                <textarea
-                  rows={2}
-                  value={rawProblem}
-                  onChange={(e) => setRawProblem(e.target.value)}
-                  placeholder={tx({
-                    vi: "VD: Nghiên cứu ảnh hưởng của [yếu tố X] đến [kết quả Y] của [đối tượng]...",
-                    en: "e.g., Investigating how [Factor X] influences [Outcome Y] among [Population]...",
-                    zh: "例如：研究 [因素 X] 对 [群体] 的 [结果 Y] 的影响机制……",
-                  })}
-                  className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
-                />
-                <button
-                  type="button"
-                  onClick={handleAnalyzeProblem}
-                  className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
-                >
-                  <Sparkles size={14} />
-                  {tx({ vi: "Phân tích Biến số", en: "Parse Variables", zh: "智能提取变量" })}
-                </button>
-              </div>
-
-              {/* Editable Extracted Variables */}
-              <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                  <label className="text-[10px] font-mono uppercase text-indigo-600 dark:text-indigo-400 font-bold block mb-1">
-                    {tx({ vi: "Yếu tố trung tâm (X)", en: "Core Factor (X)", zh: "核心自变量 (X)" })}
-                  </label>
-                  <input
-                    type="text"
-                    value={parsed.factorX}
-                    onChange={(e) => setParsed({ ...parsed, factorX: e.target.value })}
-                    className="w-full bg-transparent text-sm font-semibold focus:outline-none"
-                  />
-                </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                  <label className="text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold block mb-1">
-                    {tx({ vi: "Biến kết quả (Y)", en: "Target Outcome (Y)", zh: "结果因变量 (Y)" })}
-                  </label>
-                  <input
-                    type="text"
-                    value={parsed.outcomeY}
-                    onChange={(e) => setParsed({ ...parsed, outcomeY: e.target.value })}
-                    className="w-full bg-transparent text-sm font-semibold focus:outline-none"
-                  />
-                </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                  <label className="text-[10px] font-mono uppercase text-amber-600 dark:text-amber-400 font-bold block mb-1">
-                    {tx({ vi: "Đối tượng / Bối cảnh", en: "Population / Context", zh: "研究对象与情境" })}
-                  </label>
-                  <input
-                    type="text"
-                    value={parsed.population}
-                    onChange={(e) => setParsed({ ...parsed, population: e.target.value })}
-                    className="w-full bg-transparent text-sm font-semibold focus:outline-none"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* 1B: Choose 1 of 3 Research Paradigms (Branching Point 1) */}
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
-              <h2 className="font-bold text-base mb-1 flex items-center gap-2">
-                <GitBranch size={18} className="text-indigo-500" />
-                {tx({
-                  vi: "1B. Chọn 1 trong 3 Hướng Nghiên cứu (Mỗi hướng rẽ sang quy trình & kết quả khác nhau)",
-                  en: "1B. Choose 1 of 3 Research Tracks (Each branches into distinct steps & outcomes)",
-                  zh: "1B. 选择 3 大研究路径之一（每条路径将触发不同的后续流程与结果）",
-                })}
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-                {tx({
-                  vi: "Bấm chọn 1 hướng để xem câu hỏi nghiên cứu tương ứng được sinh tự động cho đề tài của bạn:",
-                  en: "Click a track to auto-generate the matching research question for your exact topic:",
-                  zh: "点击任一路径，系统将为你的课题自动生成对应的研究问题：",
-                })}
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {TRACK_OPTIONS.map((opt) => {
-                  const selected = track === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setTrack(opt.id)}
-                      className={`text-left p-4 rounded-2xl border transition cursor-pointer flex flex-col justify-between ${
-                        selected
-                          ? "bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 ring-2 ring-indigo-500/30 shadow-sm"
-                          : "bg-slate-50/50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:border-indigo-400"
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-                            {pickTri(lang, opt.badge)}
-                          </span>
-                          <span className="text-[11px] font-mono text-slate-400">{pickTri(lang, opt.duration)}</span>
-                        </div>
-                        <div className="font-bold text-sm mt-2 text-slate-900 dark:text-white">
-                          {pickTri(lang, opt.title)}
-                        </div>
-                        <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-                          {pickTri(lang, opt.summary)}
-                        </p>
-                      </div>
-                      <div className="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
-                        <strong>{tx({ vi: "Đánh đổi:", en: "Trade-off:", zh: "权衡：" })}</strong>{" "}
-                        {pickTri(lang, opt.tradeoff)}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Live Generated RQ Preview */}
-              <div className="mt-4 p-4 rounded-xl bg-slate-900 dark:bg-slate-950 text-slate-100 border border-slate-800">
-                <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold mb-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
                   {tx({
-                    vi: "Câu hỏi Nghiên cứu sinh tự động theo nhánh bạn chọn",
-                    en: "Auto-Generated Research Question for Your Branch",
-                    zh: "根据所选路径自动生成的研究问题（RQ）",
+                    vi: "Mỗi hướng sẽ mở ra hệ thống thiết kế, công cụ và thuật toán kiểm định khác nhau ở các bước tiếp theo:",
+                    en: "Each track branches into its own designs, instruments, and downstream simulation engine:",
+                    zh: "每条路径都将在后续步骤中展开专属的研究设计、测量工具与统计模拟引擎：",
+                  })}
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                  {TRACK_OPTIONS.map((opt) => {
+                    const selected = track === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setTrack(opt.id)}
+                        className={`text-left p-4 rounded-2xl border transition cursor-pointer flex flex-col justify-between ${
+                          selected
+                            ? "bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 ring-2 ring-indigo-500/30 shadow-sm"
+                            : "bg-slate-50/50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:border-indigo-400"
+                        }`}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                              {pickTri(lang, opt.badge)}
+                            </span>
+                            <span className="text-[11px] font-mono text-slate-400">{pickTri(lang, opt.duration)}</span>
+                          </div>
+                          <div className="font-bold text-sm mt-2 text-slate-900 dark:text-white">
+                            {pickTri(lang, opt.title)}
+                          </div>
+                          <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                            {pickTri(lang, opt.summary)}
+                          </p>
+                        </div>
+                        <div className="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                          <strong>{tx({ vi: "Đánh đổi:", en: "Trade-off:", zh: "权衡：" })}</strong>{" "}
+                          {pickTri(lang, opt.tradeoff)}
+                        </div>
+                      </button>
+                    );
                   })}
                 </div>
-                <p className="text-sm font-medium leading-relaxed">{tailoredRQ}</p>
+
+                {/* Live Generated RQ Preview */}
+                <div className="mt-4 p-4 rounded-xl bg-slate-900 dark:bg-slate-950 text-slate-100 border border-slate-800">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold mb-1">
+                    {tx({
+                      vi: "Câu hỏi Nghiên cứu sinh tự động theo nhánh bạn chọn",
+                      en: "Auto-Generated Research Question for Your Branch",
+                      zh: "根据所选路径自动生成的研究问题（RQ）",
+                    })}
+                  </div>
+                  <p className="text-sm font-medium leading-relaxed">{tailoredRQ}</p>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* ================================================================ */}
-        {/* STEP 2: BRANCH-SPECIFIC DESIGN & LIVE SVG MODEL                  */}
-        {/* ================================================================ */}
-        {step === 2 && (
-          <div className="space-y-6">
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
-              <h2 className="font-bold text-base mb-1 flex items-center gap-2">
-                <Layers size={18} className="text-indigo-500" />
-                {track === "qualitative"
-                  ? tx({ vi: "2. Chọn Thiết kế Định tính cho Đề tài của Bạn", en: "2. Select Your Qualitative Design", zh: "2. 选择适合你课题的定性研究设计" })
-                  : track === "quantitative"
-                    ? tx({ vi: "2. Chọn Cấu trúc Mô hình Định lượng", en: "2. Select Your Quantitative Model Structure", zh: "2. 选择定量研究模型结构" })
-                    : tx({ vi: "2. Chọn Trình tự Tích hợp Mixed Methods", en: "2. Select Your Mixed Methods Integration Sequence", zh: "2. 选择混合方法整合序列" })}
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-                {tx({
-                  vi: "Sơ đồ nghiên cứu bên dưới sẽ tự động vẽ lại theo đúng tên biến và thiết kế bạn chọn:",
-                  en: "The live research diagram below updates immediately with your custom variables and selected design:",
-                  zh: "下方研究架构图将随你的自定义变量与所选设计实时更新：",
-                })}
-              </p>
+          {/* ================================================================ */}
+          {/* STEP 2: BRANCH-SPECIFIC DESIGN & LIVE SVG MODEL                  */}
+          {/* ================================================================ */}
+          {step === 2 && (
+            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-5">
+              <div>
+                <h2 className="font-bold text-base mb-1 flex items-center gap-2">
+                  <Layers size={18} className="text-indigo-500" />
+                  {track === "qualitative"
+                    ? tx({ vi: "2. Chọn Thiết kế Định tính cho Đề tài của Bạn", en: "2. Select Your Qualitative Design", zh: "2. 选择适合你课题的定性研究设计" })
+                    : track === "quantitative"
+                      ? tx({ vi: "2. Chọn Cấu trúc Mô hình Định lượng", en: "2. Select Your Quantitative Model Structure", zh: "2. 选择定量研究模型结构" })
+                      : tx({ vi: "2. Chọn Trình tự Tích hợp Mixed Methods", en: "2. Select Your Mixed Methods Integration Sequence", zh: "2. 选择混合方法整合序列" })}
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {tx({
+                    vi: "Sơ đồ nghiên cứu bên dưới tự động vẽ lại theo đúng tên biến và thiết kế bạn chọn:",
+                    en: "The live research diagram below updates immediately with your custom variables and selected design:",
+                    zh: "下方研究架构图将随你的自定义变量与所选设计实时更新：",
+                  })}
+                </p>
+              </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {(track === "qualitative"
                   ? QUAL_DESIGNS
                   : track === "quantitative"
@@ -546,9 +585,8 @@ export default function ResearchSimulationLab() {
                 })}
               </div>
 
-              {/* Editable Mediators / Moderator if Quantitative or Mixed */}
               {(track === "quantitative" || track === "mixed") && (
-                <div className="mb-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[0, 1, 2].map((idx) => (
                     <div key={idx} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                       <label className="text-[10px] font-mono uppercase text-slate-400 block mb-1">
@@ -569,8 +607,8 @@ export default function ResearchSimulationLab() {
                 </div>
               )}
 
-              {/* Dynamic SVG Model Diagram */}
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+              {/* Full-width Dynamic SVG Model Diagram */}
+              <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-x-auto">
                 <svg viewBox="0 0 700 220" className="w-full min-w-[540px] h-auto select-none">
                   <defs>
                     <marker id="sim-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -686,605 +724,708 @@ export default function ResearchSimulationLab() {
                 </svg>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* ================================================================ */}
-        {/* STEP 3: INSTRUMENT & PROTOCOL BUILDER (CASCADES TO STEP 4-5)     */}
-        {/* ================================================================ */}
-        {step === 3 && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {(track === "qualitative" || track === "mixed") && (
-              <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
-                <h3 className="font-bold text-base text-purple-700 dark:text-purple-400">
-                  {tx({
-                    vi: "Thiết kế Dàn bài Phỏng vấn (Pha Định tính)",
-                    en: "Interview Protocol Setup (Qualitative)",
-                    zh: "访谈提纲与信度保障设置（定性阶段）",
-                  })}
-                </h3>
-                <div>
-                  <div className="flex justify-between text-xs font-semibold mb-1">
-                    <span>{tx({ vi: "Số câu hỏi mở & gợi mở sâu (Probes)", en: "Number of Open-Ended Probes", zh: "开放式追问问题数量" })}</span>
-                    <span className="font-mono text-purple-600">{qualProbes}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={4}
-                    max={14}
-                    value={qualProbes}
-                    onChange={(e) => setQualProbes(Number(e.target.value))}
-                    className="w-full accent-purple-600 cursor-pointer"
-                  />
-                </div>
-                <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={qualTriangulation}
-                    onChange={(e) => setQualTriangulation(e.target.checked)}
-                    className="mt-0.5 accent-purple-600"
-                  />
-                  <span className="text-xs">
-                    <strong>{tx({ vi: "Kiểm chứng chéo (Triangulation)", en: "Source Triangulation", zh: "资料三角验证（Triangulation）" })}</strong>
-                    <span className="block text-slate-500 mt-0.5">
-                      {tx({ vi: "Kết hợp phỏng vấn + quan sát + tài liệu để tăng Credibility ở Bước 5.", en: "Combine interviews + observation + documents to boost Credibility in Step 5.", zh: "结合访谈、观察与文本资料，显著提升第 5 步的可信度评分。" })}
-                    </span>
-                  </span>
-                </label>
-                <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={qualMemberCheck}
-                    onChange={(e) => setQualMemberCheck(e.target.checked)}
-                    className="mt-0.5 accent-purple-600"
-                  />
-                  <span className="text-xs">
-                    <strong>{tx({ vi: "Xác nhận từ người tham gia (Member Checking)", en: "Member Checking", zh: "受访者回访核查（Member Checking）" })}</strong>
-                    <span className="block text-slate-500 mt-0.5">
-                      {tx({ vi: "Gửi lại bản tóm tắt mã hóa cho người được phỏng vấn xác nhận để giảm thiên lệch chủ quan.", en: "Send coded summaries back to participants to reduce researcher bias.", zh: "将编码摘要回传给受访者确认，降低研究者主观偏见。" })}
-                    </span>
-                  </span>
-                </label>
-              </div>
-            )}
-
-            {(track === "quantitative" || track === "mixed") && (
-              <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
-                <h3 className="font-bold text-base text-indigo-700 dark:text-indigo-400">
-                  {tx({
-                    vi: "Thiết kế Bảng hỏi & Thang đo (Pha Định lượng)",
-                    en: "Survey & Measurement Scale Setup (Quantitative)",
-                    zh: "问卷与测量量表设置（定量阶段）",
-                  })}
-                </h3>
-                <div>
-                  <div className="flex justify-between text-xs font-semibold mb-1">
-                    <span>{tx({ vi: "Số biến quan sát / 1 khái niệm", en: "Items per Construct", zh: "每个潜变量的观测题项数" })}</span>
-                    <span className="font-mono text-indigo-600">{itemsPerConstruct}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={3}
-                    max={6}
-                    value={itemsPerConstruct}
-                    onChange={(e) => setItemsPerConstruct(Number(e.target.value))}
-                    className="w-full accent-indigo-600 cursor-pointer"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold">{tx({ vi: "Thang đo Likert:", en: "Likert Scale:", zh: "Likert 量表级数：" })}</span>
-                  <div className="flex gap-2">
-                    {([5, 7] as const).map((pt) => (
-                      <button
-                        key={pt}
-                        type="button"
-                        onClick={() => setLikertPoints(pt)}
-                        className={`px-3 py-1 rounded-lg font-mono font-bold border cursor-pointer ${
-                          likertPoints === pt ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700"
-                        }`}
-                      >
-                        {pt}-pt
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <div className="flex justify-between text-xs font-semibold mb-1">
-                    <span>{tx({ vi: "Số câu hỏi gạn lọc đối tượng", en: "Screening Filter Questions", zh: "筛选题数量" })}</span>
-                    <span className="font-mono text-indigo-600">{screeningCount}</span>
-                  </div>
-                  <input
-                    type="range"
-                    min={0}
-                    max={4}
-                    value={screeningCount}
-                    onChange={(e) => setScreeningCount(Number(e.target.value))}
-                    className="w-full accent-indigo-600 cursor-pointer"
-                  />
-                </div>
-                <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={pilotReview}
-                    onChange={(e) => setPilotReview(e.target.checked)}
-                    className="mt-0.5 accent-indigo-600"
-                  />
-                  <span className="text-xs">
-                    <strong>{tx({ vi: "Khảo sát thử & Tham vấn chuyên gia (Pilot Test)", en: "Expert Review & Pilot Test", zh: "专家评审与小样本预调研（Pilot Test）" })}</strong>
-                    <span className="block text-slate-500 mt-0.5">
-                      {tx({ vi: "Tắt mục này sẽ làm tăng tỷ lệ bỏ dở và giảm AVE ở Bước 5!", en: "Unchecking this increases dropout rate and lowers AVE in Step 5!", zh: "取消勾选将提高问卷中途放弃率，并导致第 5 步 AVE 下降！" })}
-                    </span>
-                  </span>
-                </label>
-
-                {simResult.quan && (
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs flex items-center justify-between">
-                    <span>{tx({ vi: "Tổng số câu hỏi:", en: "Total Survey Items:", zh: "问卷总题数：" })} <strong>{simResult.quan.totalItems}</strong></span>
-                    <span className="text-amber-600 dark:text-amber-400 font-mono font-bold">
-                      {tx({ vi: "Ước tính bỏ dở:", en: "Est. Dropout:", zh: "预计流失率：" })} {simResult.quan.estimatedDropoutPct}%
-                    </span>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* ================================================================ */}
-        {/* STEP 4: SAMPLING & DATA QUALITY (DIRECTLY DRIVES STEP 5 MATH)    */}
-        {/* ================================================================ */}
-        {step === 4 && (
-          <div className="space-y-4">
-            <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2">
-              <Sliders size={15} className="shrink-0" />
-              <span>
-                {tx({
-                  vi: "Thử nghiệm hệ quả dây chuyền: Hãy thử kéo cỡ mẫu xuống thấp hoặc chọn 'Không lọc dữ liệu', sau đó sang Bước 5 để chứng kiến các chỉ số thống kê / độ bão hòa bị phá vỡ như thế nào!",
-                  en: "Experiment with cascading consequences: Try lowering N below threshold or choosing 'Skip Cleaning', then jump to Step 5 to watch statistical power or saturation fail!",
-                  zh: "体验因果传导效应：试着将样本量拉低或选择“不清洗数据”，然后进入第 5 步观察统计指标或饱和度如何出现问题！",
-                })}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* ================================================================ */}
+          {/* STEP 3: INSTRUMENT & PROTOCOL BUILDER                            */}
+          {/* ================================================================ */}
+          {step === 3 && (
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
               {(track === "qualitative" || track === "mixed") && (
-                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
                   <h3 className="font-bold text-base text-purple-700 dark:text-purple-400">
-                    {tx({ vi: "Chiến lược Chọn mẫu Định tính", en: "Qualitative Sampling Strategy", zh: "定性抽样策略" })}
+                    {tx({
+                      vi: "Thiết kế Dàn bài Phỏng vấn (Pha Định tính)",
+                      en: "Interview Protocol Setup (Qualitative)",
+                      zh: "访谈提纲与信度保障设置（定性阶段）",
+                    })}
                   </h3>
                   <div>
                     <div className="flex justify-between text-xs font-semibold mb-1">
-                      <span>{tx({ vi: "Số người phỏng vấn (n)", en: "Number of Interviewees (n)", zh: "深度访谈人数 (n)" })}</span>
-                      <span className="font-mono text-purple-600 font-bold">n = {qualSampleN}</span>
+                      <span>{tx({ vi: "Số câu hỏi mở & gợi mở sâu (Probes)", en: "Number of Open-Ended Probes", zh: "开放式追问问题数量" })}</span>
+                      <span className="font-mono text-purple-600">{qualProbes}</span>
                     </div>
                     <input
                       type="range"
                       min={4}
-                      max={26}
-                      value={qualSampleN}
-                      onChange={(e) => setQualSampleN(Number(e.target.value))}
+                      max={14}
+                      value={qualProbes}
+                      onChange={(e) => setQualProbes(Number(e.target.value))}
                       className="w-full accent-purple-600 cursor-pointer"
                     />
                   </div>
                   <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
                     <input
                       type="checkbox"
-                      checked={qualSaturationRule}
-                      onChange={(e) => setQualSaturationRule(e.target.checked)}
+                      checked={qualTriangulation}
+                      onChange={(e) => setQualTriangulation(e.target.checked)}
                       className="mt-0.5 accent-purple-600"
                     />
                     <span className="text-xs">
-                      <strong>{tx({ vi: "Áp dụng quy tắc dừng tại điểm Bão hòa dữ liệu", en: "Apply Data Saturation Stopping Rule", zh: "采用理论饱和度停止准则" })}</strong>
+                      <strong>{tx({ vi: "Kiểm chứng chéo (Triangulation)", en: "Source Triangulation", zh: "资料三角验证（Triangulation）" })}</strong>
+                      <span className="block text-slate-500 mt-0.5">
+                        {tx({ vi: "Kết hợp phỏng vấn + quan sát + tài liệu để tăng Credibility ở Bước 5.", en: "Combine interviews + observation + documents to boost Credibility in Step 5.", zh: "结合访谈、观察与文本资料，显著提升第 5 步的可信度评分。" })}
+                      </span>
+                    </span>
+                  </label>
+                  <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={qualMemberCheck}
+                      onChange={(e) => setQualMemberCheck(e.target.checked)}
+                      className="mt-0.5 accent-purple-600"
+                    />
+                    <span className="text-xs">
+                      <strong>{tx({ vi: "Xác nhận từ người tham gia (Member Checking)", en: "Member Checking", zh: "受访者回访核查（Member Checking）" })}</strong>
+                      <span className="block text-slate-500 mt-0.5">
+                        {tx({ vi: "Gửi lại bản tóm tắt mã hóa cho người được phỏng vấn xác nhận để giảm thiên lệch chủ quan.", en: "Send coded summaries back to participants to reduce researcher bias.", zh: "将编码摘要回传给受访者确认，降低研究者主观偏见。" })}
+                      </span>
                     </span>
                   </label>
                 </div>
               )}
 
-              {(track === "quantitative" || track === "mixed") && simResult.quan && (
-                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+              {(track === "quantitative" || track === "mixed") && (
+                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
                   <h3 className="font-bold text-base text-indigo-700 dark:text-indigo-400">
-                    {tx({ vi: "Cỡ mẫu & Mức độ Làm sạch Dữ liệu Định lượng", en: "Quantitative Sample Size & Cleaning Rigor", zh: "定量样本量与数据清洗严格度" })}
+                    {tx({
+                      vi: "Thiết kế Bảng hỏi & Thang đo (Pha Định lượng)",
+                      en: "Survey & Measurement Scale Setup (Quantitative)",
+                      zh: "问卷与测量量表设置（定量阶段）",
+                    })}
                   </h3>
                   <div>
                     <div className="flex justify-between text-xs font-semibold mb-1">
-                      <span>
-                        {tx({ vi: "Cỡ mẫu hợp lệ dự kiến (N)", en: "Planned Valid Sample Size (N)", zh: "计划有效样本量 (N)" })}{" "}
-                        <span className="text-slate-400">(min ≥ {simResult.quan.minRequiredN})</span>
-                      </span>
-                      <span
-                        className={`font-mono font-bold ${
-                          quanSampleN < simResult.quan.minRequiredN ? "text-rose-600" : "text-emerald-600"
-                        }`}
-                      >
-                        N = {quanSampleN}
-                      </span>
+                      <span>{tx({ vi: "Số biến quan sát / 1 khái niệm", en: "Items per Construct", zh: "每个潜变量的观测题项数" })}</span>
+                      <span className="font-mono text-indigo-600">{itemsPerConstruct}</span>
                     </div>
                     <input
                       type="range"
-                      min={40}
-                      max={450}
-                      step={5}
-                      value={quanSampleN}
-                      onChange={(e) => setQuanSampleN(Number(e.target.value))}
+                      min={3}
+                      max={6}
+                      value={itemsPerConstruct}
+                      onChange={(e) => setItemsPerConstruct(Number(e.target.value))}
                       className="w-full accent-indigo-600 cursor-pointer"
                     />
-                    <div className="text-[11px] text-slate-500 mt-1">
-                      {tx({
-                        vi: `Với tỷ lệ bỏ dở ${simResult.quan.estimatedDropoutPct}%, cần phát tối thiểu ~${simResult.quan.rawNeededN} phiếu thô.`,
-                        en: `At ${simResult.quan.estimatedDropoutPct}% dropout, you must collect ~${simResult.quan.rawNeededN} raw responses.`,
-                        zh: `按 ${simResult.quan.estimatedDropoutPct}% 流失率，需回收约 ${simResult.quan.rawNeededN} 份原始问卷。`,
-                      })}
-                    </div>
                   </div>
-
-                  <div>
-                    <div className="text-xs font-semibold mb-2">
-                      {tx({ vi: "Mức độ làm sạch dữ liệu (Loại phiếu lỗi / straight-lining):", en: "Data Cleaning Rigor:", zh: "数据清洗严格度：" })}
-                    </div>
-                    <div className="grid grid-cols-3 gap-2">
-                      {(
-                        [
-                          { id: "strict", label: tx({ vi: "Chặt chẽ", en: "Strict", zh: "严格清洗" }) },
-                          { id: "moderate", label: tx({ vi: "Vừa phải", en: "Moderate", zh: "中等清洗" }) },
-                          { id: "none", label: tx({ vi: "Bỏ qua", en: "Skip (None)", zh: "跳过清洗" }) },
-                        ] as const
-                      ).map((opt) => (
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold">{tx({ vi: "Thang đo Likert:", en: "Likert Scale:", zh: "Likert 量表级数：" })}</span>
+                    <div className="flex gap-2">
+                      {([5, 7] as const).map((pt) => (
                         <button
-                          key={opt.id}
+                          key={pt}
                           type="button"
-                          onClick={() => setCleaningRigor(opt.id)}
-                          className={`py-2 px-2.5 rounded-xl text-xs font-bold border cursor-pointer transition ${
-                            cleaningRigor === opt.id
-                              ? opt.id === "none"
-                                ? "bg-rose-600 text-white border-rose-600"
-                                : "bg-emerald-600 text-white border-emerald-600"
-                              : "bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800"
+                          onClick={() => setLikertPoints(pt)}
+                          className={`px-3 py-1 rounded-lg font-mono font-bold border cursor-pointer ${
+                            likertPoints === pt ? "bg-indigo-600 text-white border-indigo-600" : "border-slate-200 dark:border-slate-700"
                           }`}
                         >
-                          {opt.label}
+                          {pt}-pt
                         </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-xs font-semibold mb-1">
+                      <span>{tx({ vi: "Số câu hỏi gạn lọc đối tượng", en: "Screening Filter Questions", zh: "筛选题数量" })}</span>
+                      <span className="font-mono text-indigo-600">{screeningCount}</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={0}
+                      max={4}
+                      value={screeningCount}
+                      onChange={(e) => setScreeningCount(Number(e.target.value))}
+                      className="w-full accent-indigo-600 cursor-pointer"
+                    />
+                  </div>
+                  <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={pilotReview}
+                      onChange={(e) => setPilotReview(e.target.checked)}
+                      className="mt-0.5 accent-indigo-600"
+                    />
+                    <span className="text-xs">
+                      <strong>{tx({ vi: "Khảo sát thử & Tham vấn chuyên gia (Pilot Test)", en: "Expert Review & Pilot Test", zh: "专家评审与小样本预调研（Pilot Test）" })}</strong>
+                      <span className="block text-slate-500 mt-0.5">
+                        {tx({ vi: "Tắt mục này sẽ làm tăng tỷ lệ bỏ dở và giảm AVE ở Bước 5!", en: "Unchecking this increases dropout rate and lowers AVE in Step 5!", zh: "取消勾选将提高问卷中途放弃率，并导致第 5 步 AVE 下降！" })}
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ================================================================ */}
+          {/* STEP 4: SAMPLING & DATA QUALITY                                  */}
+          {/* ================================================================ */}
+          {step === 4 && (
+            <div className="space-y-4">
+              <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2">
+                <Sliders size={15} className="shrink-0" />
+                <span>
+                  {tx({
+                    vi: "Quan sát bảng Chỉ số Trực tiếp ở cột bên phải khi bạn kéo thanh trượt cỡ mẫu hoặc chọn 'Bỏ qua' lọc dữ liệu!",
+                    en: "Watch the Live Telemetry sidebar on the right react instantaneously as you adjust N or skip cleaning!",
+                    zh: "拖动样本量滑块或选择“跳过清洗”时，右侧实时遥测面板会立即呈现指标变化！",
+                  })}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
+                {(track === "qualitative" || track === "mixed") && (
+                  <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                    <h3 className="font-bold text-base text-purple-700 dark:text-purple-400">
+                      {tx({ vi: "Chiến lược Chọn mẫu Định tính", en: "Qualitative Sampling Strategy", zh: "定性抽样策略" })}
+                    </h3>
+                    <div>
+                      <div className="flex justify-between text-xs font-semibold mb-1">
+                        <span>{tx({ vi: "Số người phỏng vấn (n)", en: "Number of Interviewees (n)", zh: "深度访谈人数 (n)" })}</span>
+                        <span className="font-mono text-purple-600 font-bold">n = {qualSampleN}</span>
+                      </div>
+                      <input
+                        type="range"
+                        min={4}
+                        max={26}
+                        value={qualSampleN}
+                        onChange={(e) => setQualSampleN(Number(e.target.value))}
+                        className="w-full accent-purple-600 cursor-pointer"
+                      />
+                    </div>
+                    <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={qualSaturationRule}
+                        onChange={(e) => setQualSaturationRule(e.target.checked)}
+                        className="mt-0.5 accent-purple-600"
+                      />
+                      <span className="text-xs">
+                        <strong>{tx({ vi: "Áp dụng quy tắc dừng tại điểm Bão hòa dữ liệu", en: "Apply Data Saturation Stopping Rule", zh: "采用理论饱和度停止准则" })}</strong>
+                      </span>
+                    </label>
+                  </div>
+                )}
+
+                {(track === "quantitative" || track === "mixed") && simResult.quan && (
+                  <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                    <h3 className="font-bold text-base text-indigo-700 dark:text-indigo-400">
+                      {tx({ vi: "Cỡ mẫu & Mức độ Làm sạch Dữ liệu Định lượng", en: "Quantitative Sample Size & Cleaning Rigor", zh: "定量样本量与数据清洗严格度" })}
+                    </h3>
+                    <div>
+                      <div className="flex justify-between text-xs font-semibold mb-1">
+                        <span>
+                          {tx({ vi: "Cỡ mẫu hợp lệ dự kiến (N)", en: "Planned Valid Sample Size (N)", zh: "计划有效样本量 (N)" })}{" "}
+                          <span className="text-slate-400">(min ≥ {simResult.quan.minRequiredN})</span>
+                        </span>
+                        <span
+                          className={`font-mono font-bold ${
+                            quanSampleN < simResult.quan.minRequiredN ? "text-rose-600" : "text-emerald-600"
+                          }`}
+                        >
+                          N = {quanSampleN}
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={40}
+                        max={450}
+                        step={5}
+                        value={quanSampleN}
+                        onChange={(e) => setQuanSampleN(Number(e.target.value))}
+                        className="w-full accent-indigo-600 cursor-pointer"
+                      />
+                      <div className="text-[11px] text-slate-500 mt-1">
+                        {tx({
+                          vi: `Với tỷ lệ bỏ dở ${simResult.quan.estimatedDropoutPct}%, cần phát tối thiểu ~${simResult.quan.rawNeededN} phiếu thô.`,
+                          en: `At ${simResult.quan.estimatedDropoutPct}% dropout, you must collect ~${simResult.quan.rawNeededN} raw responses.`,
+                          zh: `按 ${simResult.quan.estimatedDropoutPct}% 流失率，需回收约 ${simResult.quan.rawNeededN} 份原始问卷。`,
+                        })}
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="text-xs font-semibold mb-2">
+                        {tx({ vi: "Mức độ làm sạch dữ liệu (Loại phiếu lỗi / straight-lining):", en: "Data Cleaning Rigor:", zh: "数据清洗严格度：" })}
+                      </div>
+                      <div className="grid grid-cols-3 gap-2">
+                        {(
+                          [
+                            { id: "strict", label: tx({ vi: "Chặt chẽ", en: "Strict", zh: "严格清洗" }) },
+                            { id: "moderate", label: tx({ vi: "Vừa phải", en: "Moderate", zh: "中等清洗" }) },
+                            { id: "none", label: tx({ vi: "Bỏ qua", en: "Skip (None)", zh: "跳过清洗" }) },
+                          ] as const
+                        ).map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setCleaningRigor(opt.id)}
+                            className={`py-2 px-2.5 rounded-xl text-xs font-bold border cursor-pointer transition ${
+                              cleaningRigor === opt.id
+                                ? opt.id === "none"
+                                  ? "bg-rose-600 text-white border-rose-600"
+                                  : "bg-emerald-600 text-white border-emerald-600"
+                                : "bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* ================================================================ */}
+          {/* STEP 5: LIVE CASCADING SIMULATION OUTPUT                         */}
+          {/* ================================================================ */}
+          {step === 5 && (
+            <div className="space-y-5">
+              {simResult.qual && (
+                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-bold text-base text-purple-700 dark:text-purple-400 flex items-center gap-2">
+                      <BarChart3 size={18} />
+                      {tx({
+                        vi: "Kết quả Mô phỏng Định tính: Đường cong Bão hòa & Độ tin cậy",
+                        en: "Qualitative Simulation: Saturation Curve & Trustworthiness",
+                        zh: "定性模拟结果：理论饱和度曲线与可信度评估",
+                      })}
+                    </h3>
+                    <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold">
+                      Cohen&apos;s κ = {simResult.qual.cohenKappa}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                    <div className="xl:col-span-7 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                      <div className="text-xs font-bold mb-2">
+                        {tx({ vi: "Số mã chủ đề mới xuất hiện qua từng cuộc phỏng vấn", en: "New Emergent Codes per Interview", zh: "每次访谈新增主题编码数" })}
+                      </div>
+                      <svg viewBox="0 0 460 150" className="w-full h-auto">
+                        {simResult.qual.saturationCurve.map((pt, idx) => {
+                          const bw = Math.max(8, Math.floor(400 / simResult.qual!.saturationCurve.length) - 4);
+                          const x = 30 + idx * (bw + 4);
+                          const h = Math.min(105, pt.newCodes * 11);
+                          return (
+                            <g key={pt.interview}>
+                              <rect
+                                x={x}
+                                y={120 - h}
+                                width={bw}
+                                height={Math.max(2, h)}
+                                rx="3"
+                                className={pt.newCodes === 0 ? "fill-emerald-500" : "fill-purple-500"}
+                              />
+                              <text x={x + bw / 2} y="136" textAnchor="middle" className="fill-slate-400 text-[8px] font-mono">
+                                {pt.interview}
+                              </text>
+                            </g>
+                          );
+                        })}
+                      </svg>
+                    </div>
+
+                    <div className="xl:col-span-5 space-y-2.5">
+                      {[
+                        { label: "Credibility", score: simResult.qual.credibilityScore },
+                        { label: "Transferability", score: simResult.qual.transferabilityScore },
+                        { label: "Dependability", score: simResult.qual.dependabilityScore },
+                        { label: "Confirmability", score: simResult.qual.confirmabilityScore },
+                      ].map((c) => (
+                        <div key={c.label}>
+                          <div className="flex justify-between text-xs font-semibold mb-1">
+                            <span>{c.label}</span>
+                            <span className="font-mono">{c.score}/100</span>
+                          </div>
+                          <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div
+                              className={`h-full rounded-full ${c.score >= 75 ? "bg-emerald-500" : "bg-amber-500"}`}
+                              style={{ width: `${c.score}%` }}
+                            />
+                          </div>
+                        </div>
                       ))}
                     </div>
                   </div>
                 </div>
               )}
-            </div>
-          </div>
-        )}
 
-        {/* ================================================================ */}
-        {/* STEP 5: LIVE CASCADING SIMULATION OUTPUT                         */}
-        {/* ================================================================ */}
-        {step === 5 && (
-          <div className="space-y-6">
-            {/* Qualitative Simulation Results */}
-            {simResult.qual && (
-              <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-bold text-base text-purple-700 dark:text-purple-400 flex items-center gap-2">
-                    <BarChart3 size={18} />
-                    {tx({
-                      vi: "Kết quả Mô phỏng Định tính: Đường cong Bão hòa & Độ tin cậy",
-                      en: "Qualitative Simulation: Saturation Curve & Trustworthiness",
-                      zh: "定性模拟结果：理论饱和度曲线与可信度评估",
-                    })}
-                  </h3>
-                  <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold">
-                    Cohen&apos;s κ = {simResult.qual.cohenKappa}
-                  </span>
-                </div>
-
-                {simResult.qual.warnings.map((w, i) => (
-                  <div key={i} className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-200 flex items-center justify-between gap-2">
-                    <span>{pickTri(lang, w)}</span>
-                    <button
-                      type="button"
-                      onClick={() => setStep(4)}
-                      className="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold shrink-0 cursor-pointer"
-                    >
-                      {tx({ vi: "Sửa ở Bước 4", en: "Fix in Step 4", zh: "返回第 4 步修改" })}
-                    </button>
-                  </div>
-                ))}
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                  {/* SVG Saturation Chart */}
-                  <div className="lg:col-span-7 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div className="text-xs font-bold mb-2">
-                      {tx({ vi: "Số mã chủ đề mới xuất hiện qua từng cuộc phỏng vấn", en: "New Emergent Codes per Interview", zh: "每次访谈新增主题编码数" })}
-                    </div>
-                    <svg viewBox="0 0 460 150" className="w-full h-auto">
-                      {simResult.qual.saturationCurve.map((pt, idx) => {
-                        const bw = Math.max(8, Math.floor(400 / simResult.qual!.saturationCurve.length) - 4);
-                        const x = 30 + idx * (bw + 4);
-                        const h = Math.min(105, pt.newCodes * 11);
-                        return (
-                          <g key={pt.interview}>
-                            <rect
-                              x={x}
-                              y={120 - h}
-                              width={bw}
-                              height={Math.max(2, h)}
-                              rx="3"
-                              className={pt.newCodes === 0 ? "fill-emerald-500" : "fill-purple-500"}
-                            />
-                            <text x={x + bw / 2} y="136" textAnchor="middle" className="fill-slate-400 text-[8px] font-mono">
-                              {pt.interview}
-                            </text>
-                          </g>
-                        );
+              {simResult.quan && (
+                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-bold text-base text-indigo-700 dark:text-indigo-400 flex items-center gap-2">
+                      <BarChart3 size={18} />
+                      {tx({
+                        vi: `Kết quả Mô phỏng Định lượng (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%)`,
+                        en: `Quantitative Simulation Output (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%)`,
+                        zh: `定量模拟结果（N = ${quanSampleN}，R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%）`,
                       })}
-                    </svg>
+                    </h3>
+                    <span
+                      className={`text-xs font-bold px-2.5 py-1 rounded-full ${
+                        simResult.quan.measurementPassed
+                          ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                          : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
+                      }`}
+                    >
+                      {simResult.quan.measurementPassed
+                        ? tx({ vi: "Mô hình đo lường: ĐẠT", en: "Measurement: PASSED", zh: "测量模型：通过" })
+                        : tx({ vi: "Mô hình đo lường: KHÔNG ĐẠT", en: "Measurement: FAILED", zh: "测量模型：未通过" })}
+                    </span>
                   </div>
 
-                  {/* Lincoln & Guba 4 Criteria */}
-                  <div className="lg:col-span-5 space-y-2.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono text-xs">
                     {[
-                      { label: "Credibility", score: simResult.qual.credibilityScore },
-                      { label: "Transferability", score: simResult.qual.transferabilityScore },
-                      { label: "Dependability", score: simResult.qual.dependabilityScore },
-                      { label: "Confirmability", score: simResult.qual.confirmabilityScore },
-                    ].map((c) => (
-                      <div key={c.label}>
-                        <div className="flex justify-between text-xs font-semibold mb-1">
-                          <span>{c.label}</span>
-                          <span className="font-mono">{c.score}/100</span>
-                        </div>
-                        <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                          <div
-                            className={`h-full rounded-full ${c.score >= 75 ? "bg-emerald-500" : "bg-amber-500"}`}
-                            style={{ width: `${c.score}%` }}
-                          />
+                      { name: "Alpha (≥0.70)", val: simResult.quan.cronbachAlpha.toFixed(3), ok: simResult.quan.cronbachAlpha >= 0.7 },
+                      { name: "AVE (≥0.50)", val: simResult.quan.ave.toFixed(3), ok: simResult.quan.ave >= 0.5 },
+                      { name: "HTMT (<0.85)", val: simResult.quan.maxHtmt.toFixed(3), ok: simResult.quan.maxHtmt < 0.85 },
+                      { name: "CMB (<50%)", val: `${simResult.quan.harmanCmbPct}%`, ok: simResult.quan.harmanCmbPct < 50 },
+                      { name: "VIF (<3.0)", val: simResult.quan.maxVif.toFixed(2), ok: simResult.quan.maxVif < 3.0 },
+                      { name: "SRMR (<0.08)", val: simResult.quan.srmr.toFixed(3), ok: simResult.quan.srmr < 0.08 },
+                    ].map((m) => (
+                      <div
+                        key={m.name}
+                        className={`p-3 rounded-xl border ${
+                          m.ok
+                            ? "bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800"
+                            : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800"
+                        }`}
+                      >
+                        <div className="text-[10px] text-slate-500">{m.name}</div>
+                        <div className={`text-base font-bold mt-0.5 ${m.ok ? "text-emerald-600" : "text-rose-600"}`}>
+                          {m.val}
                         </div>
                       </div>
                     ))}
                   </div>
-                </div>
-              </div>
-            )}
 
-            {/* Quantitative Simulation Results */}
-            {simResult.quan && (
-              <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-bold text-base text-indigo-700 dark:text-indigo-400 flex items-center gap-2">
-                    <BarChart3 size={18} />
-                    {tx({
-                      vi: `Kết quả Mô phỏng Định lượng (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%)`,
-                      en: `Quantitative Simulation Output (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%)`,
-                      zh: `定量模拟结果（N = ${quanSampleN}，R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%）`,
-                    })}
-                  </h3>
-                  <span
-                    className={`text-xs font-bold px-2.5 py-1 rounded-full ${
-                      simResult.quan.measurementPassed
-                        ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-                        : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
-                    }`}
-                  >
-                    {simResult.quan.measurementPassed
-                      ? tx({ vi: "Mô hình đo lường: ĐẠT", en: "Measurement: PASSED", zh: "测量模型：通过" })
-                      : tx({ vi: "Mô hình đo lường: KHÔNG ĐẠT", en: "Measurement: FAILED", zh: "测量模型：未通过" })}
-                  </span>
-                </div>
-
-                {/* Live Cascading Warnings */}
-                {simResult.quan.warnings.map((w, i) => (
-                  <div key={i} className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-xs text-rose-800 dark:text-rose-200 flex items-center justify-between gap-2">
-                    <span>{pickTri(lang, w)}</span>
-                    <button
-                      type="button"
-                      onClick={() => setStep(4)}
-                      className="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold shrink-0 cursor-pointer inline-flex items-center gap-1"
-                    >
-                      <RefreshCw size={12} />
-                      {tx({ vi: "Sửa Bước 4", en: "Fix Step 4", zh: "修复第 4 步" })}
-                    </button>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs">
+                      <thead>
+                        <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 font-mono">
+                          <th className="py-2 text-left">Path</th>
+                          <th className="py-2 text-right">β</th>
+                          <th className="py-2 text-right">SE</th>
+                          <th className="py-2 text-right">t</th>
+                          <th className="py-2 text-right">p</th>
+                          <th className="py-2 text-right">Result</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+                        {simResult.quan.paths.map((p) => (
+                          <tr key={p.id}>
+                            <td className="py-2.5 font-semibold">
+                              <span className="font-mono text-indigo-600 mr-1.5">{p.id}</span>
+                              {p.label}
+                              {p.isType2Warning && (
+                                <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-mono">
+                                  Type II Error (N too small!)
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-2.5 text-right font-mono">{p.beta.toFixed(3)}</td>
+                            <td className="py-2.5 text-right font-mono text-slate-500">{p.se.toFixed(3)}</td>
+                            <td className="py-2.5 text-right font-mono">{p.tStat.toFixed(3)}</td>
+                            <td className="py-2.5 text-right font-mono">{p.pValue <= 0.001 ? "< 0.001" : p.pValue.toFixed(3)}</td>
+                            <td className="py-2.5 text-right">
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                  p.supported
+                                    ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                                    : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
+                                }`}
+                              >
+                                {p.supported
+                                  ? tx({ vi: "Chấp nhận", en: "Supported", zh: "支持" })
+                                  : tx({ vi: "Bác bỏ", en: "Rejected", zh: "未支持" })}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
-                ))}
+                </div>
+              )}
 
-                {/* 6 Measurement Audit Cards */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono text-xs">
-                  {[
-                    { name: "Alpha (≥0.70)", val: simResult.quan.cronbachAlpha.toFixed(3), ok: simResult.quan.cronbachAlpha >= 0.7 },
-                    { name: "AVE (≥0.50)", val: simResult.quan.ave.toFixed(3), ok: simResult.quan.ave >= 0.5 },
-                    { name: "HTMT (<0.85)", val: simResult.quan.maxHtmt.toFixed(3), ok: simResult.quan.maxHtmt < 0.85 },
-                    { name: "CMB (<50%)", val: `${simResult.quan.harmanCmbPct}%`, ok: simResult.quan.harmanCmbPct < 50 },
-                    { name: "VIF (<3.0)", val: simResult.quan.maxVif.toFixed(2), ok: simResult.quan.maxVif < 3.0 },
-                    { name: "SRMR (<0.08)", val: simResult.quan.srmr.toFixed(3), ok: simResult.quan.srmr < 0.08 },
-                  ].map((m) => (
+              {track === "mixed" && simResult.qual && simResult.quan && (
+                <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-950 to-indigo-950 text-white border border-purple-800">
+                  <div className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-bold mb-1">
+                    {tx({ vi: "Tích hợp Siêu suy luận (Mixed Methods Meta-Inference)", en: "Mixed Methods Meta-Inference Synthesis", zh: "混合方法元推论整合（Meta-Inference）" })}
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    {tx({
+                      vi: `Kết hợp Định tính (n = ${qualSampleN}, κ = ${simResult.qual.cohenKappa}) và Định lượng (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%): Dữ liệu phỏng vấn lý giải sâu bối cảnh vì sao biến trung gian "${parsed.suggestedMediators[1]}" có thể chỉ đóng vai trò nền tảng (hygiene factor), trong khi "${parsed.suggestedMediators[0]}" và "${parsed.suggestedMediators[2]}" trực tiếp chuyển hóa "${parsed.factorX}" thành "${parsed.outcomeY}".`,
+                      en: `Integrating QUAL (n = ${qualSampleN}, κ = ${simResult.qual.cohenKappa}) and QUAN (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%): Interviews illuminate why "${parsed.suggestedMediators[1]}" acts as a baseline hygiene factor while "${parsed.suggestedMediators[0]}" and "${parsed.suggestedMediators[2]}" actively convert "${parsed.factorX}" into "${parsed.outcomeY}".`,
+                      zh: `整合定性（n = ${qualSampleN}，κ = ${simResult.qual.cohenKappa}）与定量（N = ${quanSampleN}，R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%）：访谈资料揭示了为何“${parsed.suggestedMediators[1]}”仅起基础保健作用，而“${parsed.suggestedMediators[0]}”与“${parsed.suggestedMediators[2]}”真正将“${parsed.factorX}”转化为“${parsed.outcomeY}”。`,
+                    })}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ================================================================ */}
+          {/* STEP 6: RIGOR SCORECARD, REVIEWER CRITIQUE & EXPORT              */}
+          {/* ================================================================ */}
+          {step === 6 && (
+            <div className="space-y-5">
+              <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                      <Award size={26} />
+                    </div>
+                    <div>
+                      <h2 className="font-serif text-xl font-bold">
+                        {tx({ vi: "Báo cáo Thẩm định Phương pháp (Phản biện Giả lập)", en: "Simulated Peer-Review Methodology Report", zh: "模拟同行评审方法论评估报告" })}
+                      </h2>
+                      <p className="text-xs text-slate-500">
+                        {parsed.factorX} → {parsed.outcomeY} ({parsed.population})
+                      </p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-3xl font-mono font-extrabold text-indigo-600 dark:text-indigo-400">
+                      {simResult.rigorScore}/100
+                    </div>
+                    <div className="text-xs font-mono text-slate-500">Grade {simResult.grade}</div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5">
+                  {simResult.reviewerNotes.map((note, idx) => (
                     <div
-                      key={m.name}
-                      className={`p-3 rounded-xl border ${
-                        m.ok
-                          ? "bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800"
-                          : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800"
+                      key={idx}
+                      className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 ${
+                        note.type === "strength"
+                          ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"
+                          : note.type === "warning"
+                            ? "bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200"
+                            : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200"
                       }`}
                     >
-                      <div className="text-[10px] text-slate-500">{m.name}</div>
-                      <div className={`text-base font-bold mt-0.5 ${m.ok ? "text-emerald-600" : "text-rose-600"}`}>
-                        {m.val}
-                      </div>
+                      {note.type === "strength" ? (
+                        <CheckCircle2 size={15} className="shrink-0 mt-0.5 text-emerald-600" />
+                      ) : note.type === "warning" ? (
+                        <AlertTriangle size={15} className="shrink-0 mt-0.5 text-amber-600" />
+                      ) : (
+                        <XCircle size={15} className="shrink-0 mt-0.5 text-rose-600" />
+                      )}
+                      <span>{pickTri(lang, note.text)}</span>
                     </div>
                   ))}
                 </div>
-
-                {/* Structural Path Table */}
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs">
-                    <thead>
-                      <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 font-mono">
-                        <th className="py-2 text-left">Path</th>
-                        <th className="py-2 text-right">β</th>
-                        <th className="py-2 text-right">SE</th>
-                        <th className="py-2 text-right">t</th>
-                        <th className="py-2 text-right">p</th>
-                        <th className="py-2 text-right">Result</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
-                      {simResult.quan.paths.map((p) => (
-                        <tr key={p.id}>
-                          <td className="py-2.5 font-semibold">
-                            <span className="font-mono text-indigo-600 mr-1.5">{p.id}</span>
-                            {p.label}
-                            {p.isType2Warning && (
-                              <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-mono">
-                                Type II Error (N too small!)
-                              </span>
-                            )}
-                          </td>
-                          <td className="py-2.5 text-right font-mono">{p.beta.toFixed(3)}</td>
-                          <td className="py-2.5 text-right font-mono text-slate-500">{p.se.toFixed(3)}</td>
-                          <td className="py-2.5 text-right font-mono">{p.tStat.toFixed(3)}</td>
-                          <td className="py-2.5 text-right font-mono">{p.pValue <= 0.001 ? "< 0.001" : p.pValue.toFixed(3)}</td>
-                          <td className="py-2.5 text-right">
-                            <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                p.supported
-                                  ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-                                  : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
-                              }`}
-                            >
-                              {p.supported
-                                ? tx({ vi: "Chấp nhận", en: "Supported", zh: "支持" })
-                                : tx({ vi: "Bác bỏ", en: "Rejected", zh: "未支持" })}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* Mixed Methods Meta-Inference Card */}
-            {track === "mixed" && simResult.qual && simResult.quan && (
-              <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-950 to-indigo-950 text-white border border-purple-800">
-                <div className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-bold mb-1">
-                  {tx({ vi: "Tích hợp Siêu suy luận (Mixed Methods Meta-Inference)", en: "Mixed Methods Meta-Inference Synthesis", zh: "混合方法元推论整合（Meta-Inference）" })}
-                </div>
-                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                  {tx({
-                    vi: `Kết hợp Định tính (n = ${qualSampleN}, κ = ${simResult.qual.cohenKappa}) và Định lượng (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%): Dữ liệu phỏng vấn lý giải sâu bối cảnh vì sao biến trung gian "${parsed.suggestedMediators[1]}" có thể chỉ đóng vai trò nền tảng (hygiene factor), trong khi "${parsed.suggestedMediators[0]}" và "${parsed.suggestedMediators[2]}" trực tiếp chuyển hóa "${parsed.factorX}" thành "${parsed.outcomeY}".`,
-                    en: `Integrating QUAL (n = ${qualSampleN}, κ = ${simResult.qual.cohenKappa}) and QUAN (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%): Interviews illuminate why "${parsed.suggestedMediators[1]}" acts as a baseline hygiene factor while "${parsed.suggestedMediators[0]}" and "${parsed.suggestedMediators[2]}" actively convert "${parsed.factorX}" into "${parsed.outcomeY}".`,
-                    zh: `整合定性（n = ${qualSampleN}，κ = ${simResult.qual.cohenKappa}）与定量（N = ${quanSampleN}，R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%）：访谈资料揭示了为何“${parsed.suggestedMediators[1]}”仅起基础保健作用，而“${parsed.suggestedMediators[0]}”与“${parsed.suggestedMediators[2]}”真正将“${parsed.factorX}”转化为“${parsed.outcomeY}”。`,
-                  })}
-                </p>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* ================================================================ */}
-        {/* STEP 6: RIGOR SCORECARD, REVIEWER CRITIQUE & EXPORT              */}
-        {/* ================================================================ */}
-        {step === 6 && (
-          <div className="space-y-6">
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-                    <Award size={26} />
-                  </div>
-                  <div>
-                    <h2 className="font-serif text-xl font-bold">
-                      {tx({ vi: "Báo cáo Thẩm định Phương pháp (Phản biện Giả lập)", en: "Simulated Peer-Review Methodology Report", zh: "模拟同行评审方法论评估报告" })}
-                    </h2>
-                    <p className="text-xs text-slate-500">
-                      {parsed.factorX} → {parsed.outcomeY} ({parsed.population})
-                    </p>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <div className="text-3xl font-mono font-extrabold text-indigo-600 dark:text-indigo-400">
-                    {simResult.rigorScore}/100
-                  </div>
-                  <div className="text-xs font-mono text-slate-500">Grade {simResult.grade}</div>
-                </div>
               </div>
 
-              <div className="space-y-2.5">
-                {simResult.reviewerNotes.map((note, idx) => (
-                  <div
-                    key={idx}
-                    className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 ${
-                      note.type === "strength"
-                        ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"
-                        : note.type === "warning"
-                          ? "bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200"
-                          : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200"
-                    }`}
-                  >
-                    {note.type === "strength" ? (
-                      <CheckCircle2 size={15} className="shrink-0 mt-0.5 text-emerald-600" />
-                    ) : note.type === "warning" ? (
-                      <AlertTriangle size={15} className="shrink-0 mt-0.5 text-amber-600" />
-                    ) : (
-                      <XCircle size={15} className="shrink-0 mt-0.5 text-rose-600" />
-                    )}
-                    <span>{pickTri(lang, note.text)}</span>
+              <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-6 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <div className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold flex items-center gap-1.5">
+                    <ClipboardCheck size={14} />
+                    {tx({ vi: "Sẵn sàng xuất đề cương cá nhân", en: "Ready to Export Your Blueprint", zh: "可立即导出个人研究蓝图" })}
                   </div>
-                ))}
+                  <h3 className="font-serif text-xl font-bold mt-1">
+                    {tx({ vi: "Sao chép Đề cương Mô phỏng (Markdown)", en: "Copy Custom Research Blueprint (Markdown)", zh: "复制定制科研模拟蓝图（Markdown）" })}
+                  </h3>
+                  <p className="text-xs text-slate-300 mt-1">
+                    {tx({
+                      vi: "Chứa toàn bộ biến số X/Y của bạn, hướng đi đã chọn, câu hỏi nghiên cứu, thông số cỡ mẫu và kết quả kiểm định mô phỏng.",
+                      en: "Includes your custom X/Y variables, selected track, generated RQ, sample specs, and simulated diagnostics.",
+                      zh: "包含你的自定义 X/Y 变量、所选路径、生成的研究问题、抽样参数与模拟检验结果。",
+                    })}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyBlueprint}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0 cursor-pointer transition"
+                >
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
+                  {copied
+                    ? tx({ vi: "Đã sao chép!", en: "Copied!", zh: "已复制！" })
+                    : tx({ vi: "Sao chép Blueprint", en: "Copy Blueprint", zh: "复制研究蓝图" })}
+                </button>
               </div>
             </div>
+          )}
+        </main>
 
-            {/* Export Custom Blueprint */}
-            <div className="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-6 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <div className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold flex items-center gap-1.5">
-                  <ClipboardCheck size={14} />
-                  {tx({ vi: "Sẵn sàng xuất đề cương cá nhân", en: "Ready to Export Your Blueprint", zh: "可立即导出个人研究蓝图" })}
-                </div>
-                <h3 className="font-serif text-xl font-bold mt-1">
-                  {tx({ vi: "Sao chép Đề cương Mô phỏng (Markdown)", en: "Copy Custom Research Blueprint (Markdown)", zh: "复制定制科研模拟蓝图（Markdown）" })}
-                </h3>
-                <p className="text-xs text-slate-300 mt-1">
-                  {tx({
-                    vi: "Chứa toàn bộ biến số X/Y của bạn, hướng đi đã chọn, câu hỏi nghiên cứu, thông số cỡ mẫu và kết quả kiểm định mô phỏng.",
-                    en: "Includes your custom X/Y variables, selected track, generated RQ, sample specs, and simulated diagnostics.",
-                    zh: "包含你的自定义 X/Y 变量、所选路径、生成的研究问题、抽样参数与模拟检验结果。",
-                  })}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleCopyBlueprint}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0 cursor-pointer transition"
-              >
-                {copied ? <Check size={15} /> : <Copy size={15} />}
-                {copied
-                  ? tx({ vi: "Đã sao chép!", en: "Copied!", zh: "已复制！" })
-                  : tx({ vi: "Sao chép Blueprint", en: "Copy Blueprint", zh: "复制研究蓝图" })}
-              </button>
+        {/* RIGHT LIVE TELEMETRY & CASCADING IMPACT SIDEBAR */}
+        <aside className="lg:col-span-4 xl:col-span-3 min-h-0 lg:overflow-y-auto border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#080D19]/80 p-4 sm:p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider font-bold text-indigo-600 dark:text-indigo-400">
+              <Activity size={14} />
+              <span>{tx({ vi: "Bảng Điều khiển Trực tiếp", en: "Live Telemetry", zh: "实时模拟遥测" })}</span>
+            </div>
+            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              {track}
+            </span>
+          </div>
+
+          {/* Active Study Card */}
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs">
+            <div className="text-[10px] font-mono uppercase text-slate-400">
+              {tx({ vi: "Cấu hình Đề tài hiện tại", en: "Active Study Configuration", zh: "当前课题配置" })}
+            </div>
+            <div className="font-bold text-slate-900 dark:text-white leading-snug">
+              {parsed.factorX} <span className="text-indigo-500">→</span> {parsed.outcomeY}
+            </div>
+            <div className="text-[11px] text-slate-500">{parsed.population}</div>
+            <div className="pt-1.5 border-t border-slate-200/70 dark:border-slate-800 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+              {activeDesignTitle}
             </div>
           </div>
-        )}
 
-        {/* Bottom Step Navigation */}
-        <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-          <button
-            type="button"
-            disabled={step === 1}
-            onClick={() => setStep((s) => Math.max(1, s - 1))}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"
-          >
-            <ArrowLeft size={14} />
-            {tx({ vi: "Quay lại bước trước", en: "Previous Step", zh: "返回上一步" })}
-          </button>
-          <button
-            type="button"
-            disabled={step === 6}
-            onClick={() => setStep((s) => Math.min(6, s + 1))}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold disabled:opacity-40 cursor-pointer shadow-xs"
-          >
-            <Play size={13} className="fill-current" />
-            {tx({ vi: "Tiếp tục bước sau", en: "Continue to Next Step", zh: "继续下一步" })}
-            <ArrowRight size={14} />
-          </button>
+          {/* Live Rigor Progress */}
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <div className="flex justify-between text-xs font-bold mb-1.5">
+              <span>{tx({ vi: "Điểm Chặt chẽ", en: "Rigor Score", zh: "严谨度评分" })}</span>
+              <span className="font-mono">{simResult.rigorScore}/100 ({simResult.grade})</span>
+            </div>
+            <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${
+                  simResult.rigorScore >= 85
+                    ? "bg-emerald-500"
+                    : simResult.rigorScore >= 70
+                      ? "bg-amber-500"
+                      : "bg-rose-500"
+                }`}
+                style={{ width: `${simResult.rigorScore}%` }}
+              />
+            </div>
+          </div>
+
+          {/* Live Quantitative Snapshot */}
+          {simResult.quan && (
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="text-[10px] font-mono uppercase text-indigo-500 font-bold">
+                {tx({ vi: "Chỉ số Định lượng (Cập nhật tức thì)", en: "Quantitative Live Metrics", zh: "定量实时指标" })}
+              </div>
+              <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                  <div className="text-[9px] text-slate-400">Sample N</div>
+                  <div className={`font-bold ${quanSampleN < simResult.quan.minRequiredN ? "text-rose-600" : "text-emerald-600"}`}>
+                    {quanSampleN} / {simResult.quan.minRequiredN}
+                  </div>
+                </div>
+                <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                  <div className="text-[9px] text-slate-400">AVE / HTMT</div>
+                  <div className={`font-bold ${simResult.quan.ave >= 0.5 && simResult.quan.maxHtmt < 0.85 ? "text-emerald-600" : "text-rose-600"}`}>
+                    {simResult.quan.ave} / {simResult.quan.maxHtmt}
+                  </div>
+                </div>
+                <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                  <div className="text-[9px] text-slate-400">Harman CMB</div>
+                  <div className={`font-bold ${simResult.quan.harmanCmbPct < 50 ? "text-emerald-600" : "text-rose-600"}`}>
+                    {simResult.quan.harmanCmbPct}%
+                  </div>
+                </div>
+                <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                  <div className="text-[9px] text-slate-400">R² / Dropout</div>
+                  <div className="font-bold text-indigo-600 dark:text-indigo-400">
+                    {(simResult.quan.r2Y * 100).toFixed(1)}% / {simResult.quan.estimatedDropoutPct}%
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Live Qualitative Snapshot */}
+          {simResult.qual && (
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="text-[10px] font-mono uppercase text-purple-500 font-bold">
+                {tx({ vi: "Chỉ số Định tính (Cập nhật tức thì)", en: "Qualitative Live Metrics", zh: "定性实时指标" })}
+              </div>
+              <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                  <div className="text-[9px] text-slate-400">Interviews (n)</div>
+                  <div className={`font-bold ${qualSampleN < 10 ? "text-rose-600" : "text-emerald-600"}`}>
+                    n = {qualSampleN}
+                  </div>
+                </div>
+                <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                  <div className="text-[9px] text-slate-400">Cohen&apos;s κ</div>
+                  <div className="font-bold text-purple-600 dark:text-purple-400">{simResult.qual.cohenKappa}</div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Live Cascading Warnings Feed */}
+          <div className="space-y-2">
+            <div className="text-[10px] font-mono uppercase text-slate-400 font-bold">
+              {tx({ vi: `Cảnh báo hệ quả (${allLiveWarnings.length})`, en: `Cascading Alerts (${allLiveWarnings.length})`, zh: `因果预警 (${allLiveWarnings.length})` })}
+            </div>
+            {allLiveWarnings.length === 0 ? (
+              <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+                <CheckCircle2 size={14} className="shrink-0" />
+                <span>
+                  {tx({
+                    vi: "Mọi tham số hiện tại đều đạt chuẩn phương pháp!",
+                    en: "All current methodological parameters pass!",
+                    zh: "当前所有方法论参数均已达标！",
+                  })}
+                </span>
+              </div>
+            ) : (
+              allLiveWarnings.map((w, i) => (
+                <div
+                  key={i}
+                  className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-[11px] text-rose-800 dark:text-rose-200 leading-relaxed flex items-start gap-1.5"
+                >
+                  <AlertTriangle size={13} className="shrink-0 mt-0.5 text-rose-600" />
+                  <span>{pickTri(lang, w)}</span>
+                </div>
+              ))
+            )}
+          </div>
+
+          {step !== 5 && (
+            <button
+              type="button"
+              onClick={() => setStep(5)}
+              className="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+            >
+              <RefreshCw size={13} />
+              {tx({ vi: "Xem ngay Kết quả Mô phỏng (Bước 5)", en: "Jump to Simulation Results (Step 5)", zh: "立即查看模拟结果（第 5 步）" })}
+            </button>
+          )}
+        </aside>
+      </div>
+
+      {/* Pinned Bottom Full-Width Action Bar */}
+      <footer className="shrink-0 w-full border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#080D19]/95 px-4 sm:px-6 py-2.5 flex items-center justify-between">
+        <button
+          type="button"
+          disabled={step === 1}
+          onClick={() => setStep((s) => Math.max(1, s - 1))}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"
+        >
+          <ArrowLeft size={14} />
+          {tx({ vi: "Bước trước", en: "Previous", zh: "上一步" })}
+        </button>
+
+        <div className="text-xs font-mono text-slate-500 hidden sm:block">
+          {stepLabels[step - 1].title} · {step}/6
         </div>
-      </main>
+
+        <button
+          type="button"
+          disabled={step === 6}
+          onClick={() => setStep((s) => Math.min(6, s + 1))}
+          className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold disabled:opacity-40 cursor-pointer shadow-xs"
+        >
+          <Play size={13} className="fill-current" />
+          {tx({ vi: "Bước tiếp theo", en: "Next Step", zh: "下一步" })}
+          <ArrowRight size={14} />
+        </button>
+      </footer>
     </div>
   );
 }
