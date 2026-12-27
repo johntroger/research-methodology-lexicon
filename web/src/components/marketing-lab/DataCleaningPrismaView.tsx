@@ -11,6 +11,7 @@ import {
   FileSpreadsheet,
   Tags,
 } from "lucide-react";
+import { tx, type SupportedLanguage } from "@/lib/i18n";
 import {
   ParsedBibRecord,
   ScreeningDoc,
@@ -22,7 +23,7 @@ import {
 } from "@/lib/marketing-lab-algorithms";
 
 interface DataCleaningPrismaViewProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   onPrismaUpdated?: (stats: { identified: number; duplicates: number }) => void;
   onSendToScreening?: (docs: ScreeningDoc[]) => void;
   onToast: (msg: string) => void;
@@ -44,7 +45,8 @@ export default function DataCleaningPrismaView({
   onSendToScreening,
   onToast,
 }: DataCleaningPrismaViewProps) {
-  const isEn = languageMode === "en";
+  const t = (vi: string, en: string, zh: string) =>
+    tx(languageMode, { vi, en, zh });
   const [records, setRecords] = useState<ParsedBibRecord[]>([]);
 
   const audit = useMemo(() => {
@@ -62,9 +64,11 @@ export default function DataCleaningPrismaView({
     }
     if (loaded.length === 0) {
       onToast(
-        isEn
-          ? "No valid records parsed. Use Scopus/WoS CSV, BibTeX (.bib), or RIS (.ris)."
-          : "Không đọc được bản ghi hợp lệ. Hãy dùng file CSV Scopus/WoS, .bib hoặc .ris."
+        t(
+          "Không đọc được bản ghi hợp lệ. Hãy dùng file CSV Scopus/WoS, .bib hoặc .ris.",
+          "No valid records parsed. Use Scopus/WoS CSV, BibTeX (.bib), or RIS (.ris).",
+          "未解析到有效记录。请上传 Scopus/WoS CSV、BibTeX（.bib）或 RIS（.ris）文件。"
+        )
       );
       return;
     }
@@ -76,9 +80,11 @@ export default function DataCleaningPrismaView({
       duplicates: res.duplicatesRemoved,
     });
     onToast(
-      isEn
-        ? `Loaded ${loaded.length} records (${res.duplicatesRemoved} duplicates detected)`
-        : `Đã nạp ${loaded.length} bản ghi (phát hiện ${res.duplicatesRemoved} bài trùng)`
+      t(
+        `Đã nạp ${loaded.length} bản ghi (phát hiện ${res.duplicatesRemoved} bài trùng)`,
+        `Loaded ${loaded.length} records (${res.duplicatesRemoved} duplicates detected)`,
+        `已导入 ${loaded.length} 条记录（检测到 ${res.duplicatesRemoved} 条重复）`
+      )
     );
   };
 
@@ -90,9 +96,11 @@ export default function DataCleaningPrismaView({
       duplicates: res.duplicatesRemoved,
     });
     onToast(
-      isEn
-        ? "Loaded realistic Scopus + WoS sample (10 rows, 2 duplicates)"
-        : "Đã nạp bộ dữ liệu mẫu Scopus + WoS (10 dòng, có 2 bài trùng)"
+      t(
+        "Đã nạp bộ dữ liệu mẫu Scopus + WoS (10 dòng, có 2 bài trùng)",
+        "Loaded realistic Scopus + WoS sample (10 rows, 2 duplicates)",
+        "已加载 Scopus + WoS 示例数据集（10 条记录，含 2 条重复）"
+      )
     );
   };
 
@@ -103,15 +111,19 @@ export default function DataCleaningPrismaView({
           <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-[#087f79] dark:text-teal-400">
             <Sparkles size={13} />
             <span>
-              {isEn
-                ? "Client-Side Engine · Zero Server Upload · 100% Private"
-                : "Xử lý 100% trên Trình duyệt · Không gửi file lên máy chủ"}
+              {t(
+                "Xử lý 100% trên Trình duyệt · Không gửi file lên máy chủ",
+                "Client-Side Engine · Zero Server Upload · 100% Private",
+                "100% 浏览器本地处理 · 无需上传服务器 · 隐私安全"
+              )}
             </span>
           </div>
           <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {isEn
-              ? "Real Scopus / WoS Deduplication, Metadata Audit & VOSviewer Thesaurus"
-              : "Xưởng Khử trùng lặp Scopus/WoS, Kiểm toán Metadata & Sinh Thesaurus VOSviewer"}
+            {t(
+              "Xưởng Khử trùng lặp Scopus/WoS, Kiểm toán Metadata & Sinh Thesaurus VOSviewer",
+              "Real Scopus / WoS Deduplication, Metadata Audit & VOSviewer Thesaurus",
+              "Scopus / WoS 文献去重、元数据审计与 VOSviewer 同义词表生成"
+            )}
           </h2>
         </div>
 
@@ -121,7 +133,7 @@ export default function DataCleaningPrismaView({
             onClick={loadDemoDataset}
             className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#087f79] hover:bg-teal-700 text-white cursor-pointer"
           >
-            {isEn ? "Load Demo Scopus + WoS" : "Thử bộ mẫu Scopus + WoS"}
+            {t("Thử bộ mẫu Scopus + WoS", "Load Demo Scopus + WoS", "加载 Scopus + WoS 示例")}
           </button>
           {records.length > 0 && (
             <button
@@ -130,7 +142,7 @@ export default function DataCleaningPrismaView({
               className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 inline-flex items-center gap-1 cursor-pointer"
             >
               <Trash2 size={12} />
-              {isEn ? "Clear" : "Xóa"}
+              {t("Xóa", "Clear", "清空")}
             </button>
           )}
         </div>
@@ -148,14 +160,18 @@ export default function DataCleaningPrismaView({
           />
           <Upload size={22} className="mx-auto text-[#087f79] mb-2" />
           <div className="text-sm font-bold text-slate-800 dark:text-slate-100">
-            {isEn
-              ? "Click or drop real Scopus / Web of Science files (.csv, .bib, .ris)"
-              : "Bấm chọn hoặc thả file xuất từ Scopus / Web of Science (.csv, .bib, .ris)"}
+            {t(
+              "Bấm chọn hoặc thả file xuất từ Scopus / Web of Science (.csv, .bib, .ris)",
+              "Click or drop real Scopus / Web of Science files (.csv, .bib, .ris)",
+              "点击选择或拖放 Scopus / Web of Science 导出文件（.csv、.bib、.ris）"
+            )}
           </div>
           <div className="text-xs text-slate-500 mt-1">
-            {isEn
-              ? "Supports multi-file merging: Tier-1 Exact DOI Hash + Tier-2 Fuzzy Title Similarity ≥ 0.90."
-              : "Hỗ trợ gộp nhiều file cùng lúc: Tầng 1 Exact DOI + Tầng 2 Khớp mờ tiêu đề (Dice ≥ 0.90)."}
+            {t(
+              "Hỗ trợ gộp nhiều file cùng lúc: Tầng 1 Exact DOI + Tầng 2 Khớp mờ tiêu đề (Dice ≥ 0.90).",
+              "Supports multi-file merging: Tier-1 Exact DOI Hash + Tier-2 Fuzzy Title Similarity ≥ 0.90.",
+              "支持多文件合并：一级精确 DOI 哈希 + 二级标题模糊相似度匹配（Dice ≥ 0.90）。"
+            )}
           </div>
         </label>
 
@@ -165,7 +181,7 @@ export default function DataCleaningPrismaView({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="p-3.5 rounded-xl bg-blue-50/80 dark:bg-blue-950/25 border border-blue-200 dark:border-blue-900">
                 <div className="text-[10px] font-mono uppercase font-bold text-blue-700 dark:text-blue-400">
-                  PRISMA · Identified
+                  {t("PRISMA · Đã thu thập", "PRISMA · Identified", "PRISMA · 检索识别")}
                 </div>
                 <div className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
                   {audit.identifiedTotal}
@@ -173,7 +189,7 @@ export default function DataCleaningPrismaView({
               </div>
               <div className="p-3.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-900">
                 <div className="text-[10px] font-mono uppercase font-bold text-rose-700 dark:text-rose-400">
-                  Duplicates Removed
+                  {t("Bản ghi trùng đã loại", "Duplicates Removed", "已去除重复")}
                 </div>
                 <div className="font-serif text-2xl font-bold text-rose-700 dark:text-rose-300">
                   −{audit.duplicatesRemoved}
@@ -181,7 +197,7 @@ export default function DataCleaningPrismaView({
               </div>
               <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900">
                 <div className="text-[10px] font-mono uppercase font-bold text-emerald-700 dark:text-emerald-400">
-                  Unique for Screening
+                  {t("Duy nhất để sàng lọc", "Unique for Screening", "去重后待筛选")}
                 </div>
                 <div className="font-serif text-2xl font-bold text-emerald-700 dark:text-emerald-300">
                   {audit.uniqueRecords.length}
@@ -189,7 +205,7 @@ export default function DataCleaningPrismaView({
               </div>
               <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900">
                 <div className="text-[10px] font-mono uppercase font-bold text-amber-700 dark:text-amber-400">
-                  Thesaurus Clusters
+                  {t("Cụm đồng nghĩa Thesaurus", "Thesaurus Clusters", "同义词表聚类")}
                 </div>
                 <div className="font-serif text-2xl font-bold text-amber-700 dark:text-amber-300">
                   {audit.thesaurusPairs.length}
@@ -200,17 +216,19 @@ export default function DataCleaningPrismaView({
             {/* Metadata Completeness Audit */}
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
               <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                {isEn
-                  ? "Metadata Completeness Audit (VOSviewer / Bibliometrix Readiness)"
-                  : "Kiểm toán Độ đầy đủ Metadata (Sẵn sàng nạp VOSviewer / Bibliometrix)"}
+                {t(
+                  "Kiểm toán Độ đầy đủ Metadata (Sẵn sàng nạp VOSviewer / Bibliometrix)",
+                  "Metadata Completeness Audit (VOSviewer / Bibliometrix Readiness)",
+                  "元数据完整度审计（VOSviewer / Bibliometrix 就绪度）"
+                )}
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
                 {[
                   { label: "DOI", pct: audit.completeness.doiPct },
-                  { label: "Abstract", pct: audit.completeness.abstractPct },
-                  { label: "Keywords", pct: audit.completeness.keywordsPct },
-                  { label: "References (CR)", pct: audit.completeness.referencesPct },
-                  { label: "Year", pct: audit.completeness.yearPct },
+                  { label: t("Tóm tắt", "Abstract", "摘要"), pct: audit.completeness.abstractPct },
+                  { label: t("Từ khóa", "Keywords", "关键词"), pct: audit.completeness.keywordsPct },
+                  { label: t("Tài liệu TK (CR)", "References (CR)", "参考文献（CR）"), pct: audit.completeness.referencesPct },
+                  { label: t("Năm", "Year", "年份"), pct: audit.completeness.yearPct },
                 ].map((m) => (
                   <div
                     key={m.label}
@@ -251,14 +269,18 @@ export default function DataCleaningPrismaView({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
                 <div className="font-bold text-slate-800 dark:text-slate-100">
-                  {isEn
-                    ? `Detected Duplicates (${audit.duplicatePairs.length})`
-                    : `Các cặp bài trùng đã phát hiện (${audit.duplicatePairs.length})`}
+                  {t(
+                    `Các cặp bài trùng đã phát hiện (${audit.duplicatePairs.length})`,
+                    `Detected Duplicates (${audit.duplicatePairs.length})`,
+                    `已检测到的重复文献（${audit.duplicatePairs.length}）`
+                  )}
                 </div>
                 {audit.duplicatePairs.length === 0 ? (
                   <div className="text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                     <CheckCircle2 size={14} />
-                    <span>{isEn ? "No duplicates found." : "Không phát hiện bài trùng."}</span>
+                    <span>
+                      {t("Không phát hiện bài trùng.", "No duplicates found.", "未检测到重复文献。")}
+                    </span>
                   </div>
                 ) : (
                   <div className="max-h-44 overflow-y-auto space-y-2">
@@ -270,11 +292,15 @@ export default function DataCleaningPrismaView({
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
                             {pair.reason === "exact-doi"
-                              ? "Exact DOI"
-                              : `Fuzzy Title ${(pair.similarity * 100).toFixed(0)}%`}
+                              ? t("Trùng DOI chính xác", "Exact DOI", "精确 DOI 重复")
+                              : t(
+                                  `Khớp mờ tiêu đề ${(pair.similarity * 100).toFixed(0)}%`,
+                                  `Fuzzy Title ${(pair.similarity * 100).toFixed(0)}%`,
+                                  `标题模糊匹配 ${(pair.similarity * 100).toFixed(0)}%`
+                                )}
                           </span>
                           <span className="text-[10px] text-slate-500">
-                            Kept: {pair.kept.sourceFile}
+                            {t("Giữ lại:", "Kept:", "保留：")} {pair.kept.sourceFile}
                           </span>
                         </div>
                         <div className="font-medium text-slate-800 dark:text-slate-200 line-clamp-2">
@@ -290,16 +316,20 @@ export default function DataCleaningPrismaView({
                 <div className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                   <Tags size={13} className="text-amber-600" />
                   <span>
-                    {isEn
-                      ? "Auto-Generated VOSviewer Thesaurus"
-                      : "Từ điển gộp từ khóa VOSviewer tự động"}
+                    {t(
+                      "Từ điển gộp từ khóa VOSviewer tự động",
+                      "Auto-Generated VOSviewer Thesaurus",
+                      "自动生成 VOSviewer 同义词表"
+                    )}
                   </span>
                 </div>
                 {audit.thesaurusPairs.length === 0 ? (
                   <div className="text-slate-500">
-                    {isEn
-                      ? "No spelling/hyphen keyword variants detected."
-                      : "Chưa phát hiện biến thể chính tả/gạch nối giữa các từ khóa."}
+                    {t(
+                      "Chưa phát hiện biến thể chính tả/gạch nối giữa các từ khóa.",
+                      "No spelling/hyphen keyword variants detected.",
+                      "暂未检测到关键词拼写或连字符变体。"
+                    )}
                   </div>
                 ) : (
                   <div className="max-h-44 overflow-y-auto space-y-1.5">
@@ -333,12 +363,14 @@ export default function DataCleaningPrismaView({
                       "cleaned_deduplicated_records.csv",
                       "text/csv;charset=utf-8;"
                     );
-                    onToast(isEn ? "Exported clean CSV" : "Đã tải file CSV sạch");
+                    onToast(
+                      t("Đã tải file CSV sạch", "Exported clean CSV", "已导出清洗后的 CSV 文件")
+                    );
                   }}
                   className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <FileSpreadsheet size={14} />
-                  <span>{isEn ? "Download Clean CSV" : "Tải CSV đã khử trùng"}</span>
+                  <span>{t("Tải CSV đã khử trùng", "Download Clean CSV", "下载去重后 CSV")}</span>
                 </button>
 
                 {audit.thesaurusPairs.length > 0 && (
@@ -351,13 +383,17 @@ export default function DataCleaningPrismaView({
                         "text/plain;charset=utf-8;"
                       );
                       onToast(
-                        isEn ? "Exported VOSviewer thesaurus.txt" : "Đã tải thesaurus.txt cho VOSviewer"
+                        t(
+                          "Đã tải thesaurus.txt cho VOSviewer",
+                          "Exported VOSviewer thesaurus.txt",
+                          "已导出 VOSviewer thesaurus.txt"
+                        )
                       );
                     }}
                     className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Download size={14} />
-                    <span>{isEn ? "Download thesaurus.txt" : "Tải thesaurus.txt"}</span>
+                    <span>{t("Tải thesaurus.txt", "Download thesaurus.txt", "下载 thesaurus.txt")}</span>
                   </button>
                 )}
               </div>
@@ -381,9 +417,11 @@ export default function DataCleaningPrismaView({
                   className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>
-                    {isEn
-                      ? "Send Unique Records to TF-IDF Screening"
-                      : "Đẩy sang Xưởng Sàng lọc TF-IDF"}
+                    {t(
+                      "Đẩy sang Xưởng Sàng lọc TF-IDF",
+                      "Send Unique Records to TF-IDF Screening",
+                      "将去重文献发送至 TF-IDF 筛选台"
+                    )}
                   </span>
                   <ArrowRight size={14} />
                 </button>

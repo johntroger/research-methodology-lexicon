@@ -8,13 +8,14 @@ import {
   AlertTriangle,
   Wand2,
 } from "lucide-react";
+import { tx, type SupportedLanguage } from "@/lib/i18n";
 import {
   extractPccFromText,
 } from "@/lib/marketing-lab-algorithms";
 import { TermEntry } from "@/lib/marketing-lab-data";
 
 interface PccAutoExtractorPanelProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   topicText: string;
   onChangeTopicText: (text: string) => void;
   onApplyExtracted: (payload: {
@@ -28,17 +29,23 @@ const SAMPLE_PROMPTS = [
   {
     labelVi: "Livestream & Mua sắm bốc đồng Gen Z",
     labelEn: "Gen Z Impulse Buying in Live Commerce",
-    text: "Tác động của tương tác người xem livestream đến hành vi mua sắm bốc đồng của Gen Z trên TikTok Shop",
+    labelZh: "直播电商与 Z 世代冲动购买",
+    textVi: "Tác động của tương tác người xem livestream đến hành vi mua sắm bốc đồng của Gen Z trên TikTok Shop",
+    textEn: "Impact of livestream viewer interaction on Gen Z impulse buying behavior on TikTok Shop",
   },
   {
     labelVi: "Greenwashing & Niềm tin thương hiệu",
     labelEn: "Greenwashing & Brand Trust",
-    text: "Hoài nghi greenwashing ảnh hưởng thế nào đến niềm tin thương hiệu và ý định mua xanh trên mạng xã hội",
+    labelZh: "漂绿行为与品牌信任",
+    textVi: "Hoài nghi greenwashing ảnh hưởng thế nào đến niềm tin thương hiệu và ý định mua xanh trên mạng xã hội",
+    textEn: "How greenwashing skepticism affects brand trust and green purchase intention on social media",
   },
   {
     labelVi: "Cá nhân hóa AI trong ứng dụng di động",
     labelEn: "AI Personalization in Mobile Apps",
-    text: "Vai trò của cá nhân hóa bằng AI đến sự hài lòng và trung thành khách hàng trong thương mại điện tử",
+    labelZh: "移动应用中的 AI 个性化推荐",
+    textVi: "Vai trò của cá nhân hóa bằng AI đến sự hài lòng và trung thành khách hàng trong thương mại điện tử",
+    textEn: "Role of AI personalization in customer satisfaction and loyalty in e-commerce",
   },
 ];
 
@@ -48,7 +55,9 @@ export default function PccAutoExtractorPanel({
   onChangeTopicText,
   onApplyExtracted,
 }: PccAutoExtractorPanelProps) {
-  const isEn = languageMode === "en";
+  const t = (vi: string, en: string, zh: string) =>
+    tx(languageMode, { vi, en, zh });
+  const useEnData = languageMode !== "vi";
 
   const extraction = useMemo(
     () => (topicText.trim() ? extractPccFromText(topicText) : null),
@@ -62,9 +71,11 @@ export default function PccAutoExtractorPanel({
           <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-purple-700 dark:text-purple-400">
             <Wand2 size={13} />
             <span>
-              {isEn
-                ? "Algorithm · Bilingual PCC Auto-Extractor & Clarity Scorer"
-                : "Thuật toán · Tự động Bóc tách PCC & Chấm điểm Câu hỏi"}
+              {t(
+                "Thuật toán · Tự động Bóc tách PCC & Chấm điểm Câu hỏi",
+                "Algorithm · Bilingual PCC Auto-Extractor & Clarity Scorer",
+                "算法 · PCC 自动提取与研究问题清晰度评分"
+              )}
             </span>
           </div>
           {extraction && (
@@ -77,27 +88,29 @@ export default function PccAutoExtractorPanel({
                     : "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
               }`}
             >
-              PCC Clarity: {extraction.clarityScore}/100
+              {t("Độ rõ PCC", "PCC Clarity", "PCC 清晰度")}: {extraction.clarityScore}/100
             </span>
           )}
         </div>
         <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
-          {isEn
-            ? "Paste any research topic to auto-extract P–C–C & sharper questions"
-            : "Dán tên đề tài bất kỳ — thuật toán tự tách P–C–C & chấm độ sắc nét"}
+          {t(
+            "Dán tên đề tài bất kỳ — thuật toán tự tách P–C–C & chấm độ sắc nét",
+            "Paste any research topic to auto-extract P–C–C & sharper questions",
+            "粘贴任意研究主题 — 自动提取 P–C–C 并优化研究问题"
+          )}
         </h2>
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-[11px] text-slate-500 font-semibold mr-1">
-            {isEn ? "Try:" : "Thử nhanh:"}
+            {t("Thử nhanh:", "Try:", "快速体验：")}
           </span>
           {SAMPLE_PROMPTS.map((s) => (
             <button
-              key={s.labelVi}
+              key={s.labelEn}
               type="button"
-              onClick={() => onChangeTopicText(s.text)}
+              onClick={() => onChangeTopicText(useEnData ? s.textEn : s.textVi)}
               className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-purple-500 cursor-pointer transition"
             >
-              {isEn ? s.labelEn : s.labelVi}
+              {t(s.labelVi, s.labelEn, s.labelZh)}
             </button>
           ))}
         </div>
@@ -108,11 +121,11 @@ export default function PccAutoExtractorPanel({
           rows={2}
           value={topicText}
           onChange={(e) => onChangeTopicText(e.target.value)}
-          placeholder={
-            isEn
-              ? "Paste your Vietnamese or English research topic/question here..."
-              : "Nhập tên đề tài hoặc câu hỏi nghiên cứu (tiếng Việt hoặc tiếng Anh)..."
-          }
+          placeholder={t(
+            "Nhập tên đề tài hoặc câu hỏi nghiên cứu (tiếng Việt hoặc tiếng Anh)...",
+            "Paste your Vietnamese or English research topic/question here...",
+            "请输入您的英文研究主题或研究问题..."
+          )}
           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/40"
         />
 
@@ -121,53 +134,47 @@ export default function PccAutoExtractorPanel({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               <div className="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/25 border border-blue-200 dark:border-blue-900">
                 <div className="text-[10px] font-mono uppercase font-bold text-blue-700 dark:text-blue-400 mb-1">
-                  P · Population
+                  {t("P · Đối tượng (Population)", "P · Population", "P · 研究对象（Population）")}
                 </div>
                 <div className="font-bold text-slate-900 dark:text-white">
                   {extraction.matchedPopulation
-                    ? isEn
+                    ? useEnData
                       ? extraction.matchedPopulation.en
                       : extraction.matchedPopulation.vi
-                    : isEn
-                      ? "Not detected yet"
-                      : "Chưa nhận diện rõ"}
+                    : t("Chưa nhận diện rõ", "Not detected yet", "暂未识别")}
                 </div>
               </div>
 
               <div className="p-3.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/25 border border-purple-200 dark:border-purple-900">
                 <div className="text-[10px] font-mono uppercase font-bold text-purple-700 dark:text-purple-400 mb-1">
-                  C · Concept
+                  {t("C · Khái niệm (Concept)", "C · Concept", "C · 核心概念（Concept）")}
                 </div>
                 <div className="font-bold text-slate-900 dark:text-white">
                   {extraction.matchedConcept
-                    ? isEn
+                    ? useEnData
                       ? extraction.matchedConcept.en
                       : extraction.matchedConcept.vi
-                    : isEn
-                      ? "Not detected yet"
-                      : "Chưa nhận diện rõ"}
+                    : t("Chưa nhận diện rõ", "Not detected yet", "暂未识别")}
                 </div>
               </div>
 
               <div className="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/25 border border-teal-200 dark:border-teal-900">
                 <div className="text-[10px] font-mono uppercase font-bold text-teal-700 dark:text-teal-400 mb-1">
-                  C · Context
+                  {t("C · Bối cảnh (Context)", "C · Context", "C · 研究情境（Context）")}
                 </div>
                 <div className="font-bold text-slate-900 dark:text-white">
                   {extraction.matchedContext
-                    ? isEn
+                    ? useEnData
                       ? extraction.matchedContext.en
                       : extraction.matchedContext.vi
-                    : isEn
-                      ? "Not detected yet"
-                      : "Chưa nhận diện rõ"}
+                    : t("Chưa nhận diện rõ", "Not detected yet", "暂未识别")}
                 </div>
               </div>
             </div>
 
-            {(isEn ? extraction.diagnosticsEn : extraction.diagnosticsVi).length > 0 && (
+            {(useEnData ? extraction.diagnosticsEn : extraction.diagnosticsVi).length > 0 && (
               <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 text-xs text-amber-950 dark:text-amber-100 space-y-1">
-                {(isEn ? extraction.diagnosticsEn : extraction.diagnosticsVi).map((d, i) => (
+                {(useEnData ? extraction.diagnosticsEn : extraction.diagnosticsVi).map((d, i) => (
                   <div key={i} className="flex items-start gap-1.5">
                     <AlertTriangle size={13} className="text-amber-600 shrink-0 mt-0.5" />
                     <span>{d}</span>
@@ -180,10 +187,14 @@ export default function PccAutoExtractorPanel({
               <div className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <Sparkles size={13} className="text-purple-600" />
                 <span>
-                  {isEn ? "Suggested sharpened research questions:" : "3 Gợi ý câu hỏi nghiên cứu sắc nét hơn:"}
+                  {t(
+                    "3 Gợi ý câu hỏi nghiên cứu sắc nét hơn:",
+                    "Suggested sharpened research questions:",
+                    "3 条更精准的研究问题建议："
+                  )}
                 </span>
               </div>
-              {(isEn
+              {(useEnData
                 ? extraction.suggestedQuestionsEn
                 : extraction.suggestedQuestionsVi
               ).map((q, i) => (
@@ -209,9 +220,11 @@ export default function PccAutoExtractorPanel({
                 className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
               >
                 <span>
-                  {isEn
-                    ? "Auto-fill into PCC Builder below"
-                    : "Tự động điền vào PCC Builder bên dưới"}
+                  {t(
+                    "Tự động điền vào PCC Builder bên dưới",
+                    "Auto-fill into PCC Builder below",
+                    "自动填充到下方 PCC 构建器"
+                  )}
                 </span>
                 <ArrowRight size={13} />
               </button>

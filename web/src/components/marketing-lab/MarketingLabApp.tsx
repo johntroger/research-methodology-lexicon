@@ -12,7 +12,12 @@ import {
   Trash2,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
-import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import {
+  useLanguage,
+  tx as txLang,
+  withLocalePrefix,
+  type SupportedLanguage,
+} from "@/lib/i18n";
 import PccLabView from "@/components/marketing-lab/PccLabView";
 import BooleanLabView from "@/components/marketing-lab/BooleanLabView";
 import DatabaseLabView from "@/components/marketing-lab/DatabaseLabView";
@@ -54,10 +59,17 @@ const METHODOLOGY_LINKS = [
   },
 ];
 
-function createDefaultProject(index = 1): SavedLabProject {
+function createDefaultProject(
+  index = 1,
+  lang: SupportedLanguage = "vi"
+): SavedLabProject {
   return {
     id: `proj-${Date.now()}-${index}`,
-    name: index === 1 ? "Dự án Marketing #1" : `Dự án Marketing #${index}`,
+    name: txLang(lang, {
+      vi: `Dự án Marketing #${index}`,
+      en: `Marketing Project #${index}`,
+      zh: `营销研究项目 #${index}`,
+    }),
     updatedAt: new Date().toISOString(),
     pccTopicText: "",
     booleanQuery: "",
@@ -74,11 +86,12 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
   const router = useRouter();
 
   const { lang: siteLang, setLanguage: setSiteLanguage, tx } = useLanguage();
-  const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
+  const t = useCallback(
+    (vi: string, en: string, zh: string) => tx({ vi, en, zh }),
+    [tx]
+  );
+  const legacyLang: "vi" | "en" = siteLang === "vi" ? "vi" : "en";
 
-  useEffect(() => {
-    setLanguageMode(siteLang === "vi" ? "vi" : "en");
-  }, [siteLang]);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [activeLab, setActiveLab] = useState<LabTab>(initialLab);
   const [handoffPayload, setHandoffPayload] = useState<HandoffPayload | null>(null);
@@ -87,17 +100,13 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
 
   // Persistent Project Workspace (up to 5 projects in localStorage)
   const [projects, setProjects] = useState<SavedLabProject[]>([
-    createDefaultProject(1),
+    createDefaultProject(1, siteLang),
   ]);
   const [activeProjectId, setActiveProjectId] = useState<string>("");
 
   useEffect(() => {
     const dark = initDocumentTheme();
     setIsDarkMode(dark);
-    const savedLang = localStorage.getItem("rv_lang");
-    if (savedLang === "en" || savedLang === "vi") {
-      setLanguageMode(savedLang);
-    }
 
     try {
       const raw = localStorage.getItem(STORAGE_PROJECTS_KEY);
@@ -112,10 +121,10 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
     } catch {
       // ignore storage errors
     }
-    const def = createDefaultProject(1);
+    const def = createDefaultProject(1, siteLang);
     setProjects([def]);
     setActiveProjectId(def.id);
-  }, []);
+  }, [siteLang]);
 
   useEffect(() => {
     const labParam = searchParams.get("lab");
@@ -162,9 +171,6 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
 
   const handleToggleLanguage = (mode: SupportedLanguage) => {
     setSiteLanguage(mode);
-    const effective: "vi" | "en" = mode === "vi" ? "vi" : "en";
-    setLanguageMode(effective);
-    localStorage.setItem("rv_lang", effective);
   };
 
   const handleToggleTheme = () => {
@@ -179,55 +185,66 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
 
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2600);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(timer);
   }, [toast]);
 
   const switchLab = (lab: LabTab) => {
     setActiveLab(lab);
-    router.replace(`/marketing-lab?lab=${lab}`, { scroll: false });
+    router.replace(withLocalePrefix(`/marketing-lab?lab=${lab}`, siteLang), {
+      scroll: false,
+    });
   };
 
   const handleHandoffToBoolean = useCallback(
     (payload: HandoffPayload) => {
       setHandoffPayload(payload);
       setActiveLab("boolean");
-      router.replace("/marketing-lab?lab=boolean", { scroll: false });
+      router.replace(withLocalePrefix("/marketing-lab?lab=boolean", siteLang), {
+        scroll: false,
+      });
       window.scrollTo({ top: 0, behavior: "smooth" });
     },
-    [router]
+    [router, siteLang]
   );
 
   const handleSendToScreening = useCallback(
     (docs: ScreeningDoc[]) => {
       setScreeningDocs(docs);
       setActiveLab("screening");
-      router.replace("/marketing-lab?lab=screening", { scroll: false });
+      router.replace(
+        withLocalePrefix("/marketing-lab?lab=screening", siteLang),
+        { scroll: false }
+      );
       window.scrollTo({ top: 0, behavior: "smooth" });
       showToast(
-        languageMode === "en"
-          ? `Loaded ${docs.length} papers into Active Screening (TF-IDF)`
-          : `Đã nạp ${docs.length} bài vào Xưởng Sàng lọc TF-IDF`
+        t(
+          `Đã nạp ${docs.length} bài vào Xưởng Sàng lọc TF-IDF`,
+          `Loaded ${docs.length} papers into Active Screening (TF-IDF)`,
+          `已将 ${docs.length} 篇文献导入主动学习筛选（TF-IDF）`
+        )
       );
     },
-    [router, languageMode, showToast]
+    [router, siteLang, t, showToast]
   );
 
   const handleCreateProject = () => {
     if (projects.length >= 5) {
       showToast(
-        languageMode === "en"
-          ? "Maximum 5 saved projects reached"
-          : "Tối đa 5 dự án lưu cục bộ"
+        t(
+          "Tối đa 5 dự án lưu cục bộ",
+          "Maximum 5 saved projects reached",
+          "最多可保存 5 个本地项目"
+        )
       );
       return;
     }
-    const created = createDefaultProject(projects.length + 1);
+    const created = createDefaultProject(projects.length + 1, siteLang);
     const next = [...projects, created];
     persistProjects(next);
     setActiveProjectId(created.id);
     showToast(
-      languageMode === "en" ? "Created new project slot" : "Đã tạo dự án mới"
+      t("Đã tạo dự án mới", "Created new project slot", "已创建新项目")
     );
   };
 
@@ -236,11 +253,11 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
     const next = projects.filter((p) => p.id !== activeProject.id);
     persistProjects(next);
     setActiveProjectId(next[0].id);
-    showToast(languageMode === "en" ? "Deleted project" : "Đã xóa dự án");
+    showToast(t("Đã xóa dự án", "Deleted project", "已删除项目"));
   };
 
   const handleExportProtocolPack = () => {
-    const md = buildPrismaProtocolMarkdown(activeProject, languageMode);
+    const md = buildPrismaProtocolMarkdown(activeProject, legacyLang);
     const blob = new Blob([md], { type: "text/markdown;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -249,13 +266,13 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
     a.click();
     URL.revokeObjectURL(url);
     showToast(
-      languageMode === "en"
-        ? "Exported PRISMA-S Protocol Pack (.md)"
-        : "Đã xuất Hồ sơ PRISMA-S trọn gói (.md)"
+      t(
+        "Đã xuất Hồ sơ PRISMA-S trọn gói (.md)",
+        "Exported PRISMA-S Protocol Pack (.md)",
+        "已导出 PRISMA-S 检索方案包（.md）"
+      )
     );
   };
-
-  const isEn = languageMode === "en";
 
   return (
     <div className={isDarkMode ? "dark w-full min-h-screen" : "w-full min-h-screen"}>
@@ -439,7 +456,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
                   className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-purple-600 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Download size={11} />
-                  <span>{isEn ? "PRISMA-S Pack (.md)" : "Xuất PRISMA-S (.md)"}</span>
+                  <span>{t("Xuất PRISMA-S (.md)", "PRISMA-S Pack (.md)", "导出 PRISMA-S（.md）")}</span>
                 </button>
               </div>
             </div>
@@ -450,7 +467,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
         <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8">
           {activeLab === "pcc" ? (
             <PccLabView
-              languageMode={languageMode}
+              languageMode={siteLang}
               onToast={showToast}
               onHandoffToBoolean={handleHandoffToBoolean}
               savedTopicText={activeProject.pccTopicText}
@@ -458,7 +475,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
             />
           ) : activeLab === "boolean" ? (
             <BooleanLabView
-              languageMode={languageMode}
+              languageMode={legacyLang}
               onToast={showToast}
               handoffPayload={handoffPayload}
               onClearHandoff={() => setHandoffPayload(null)}
@@ -471,7 +488,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
             />
           ) : activeLab === "database" ? (
             <DatabaseLabView
-              languageMode={languageMode}
+              languageMode={legacyLang}
               onToast={showToast}
               onPrismaUpdated={({ identified, duplicates }) =>
                 updateActiveProject({
@@ -483,7 +500,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
             />
           ) : (
             <ActiveScreeningLabView
-              languageMode={languageMode}
+              languageMode={siteLang}
               incomingDocs={screeningDocs}
               onStatsUpdated={({ included, excluded }) =>
                 updateActiveProject({
@@ -501,9 +518,11 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
           <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                {isEn
-                  ? "Official Methodological References:"
-                  : "Nguồn hướng dẫn phương pháp chính thức:"}
+                {t(
+                  "Nguồn hướng dẫn phương pháp chính thức:",
+                  "Official Methodological References:",
+                  "官方方法学参考指南："
+                )}
               </div>
               <button
                 type="button"
@@ -521,12 +540,16 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
                 className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
               >
                 {activeLab === "screening"
-                  ? isEn
-                    ? "← Back to 01. PCC Lab"
-                    : "← Quay về 01. PCC Lab"
-                  : isEn
-                    ? "Next pipeline step →"
-                    : "Sang bước tiếp theo →"}
+                  ? t(
+                      "← Quay về 01. PCC Lab",
+                      "← Back to 01. PCC Lab",
+                      "← 返回 01. PCC 实训"
+                    )
+                  : t(
+                      "Sang bước tiếp theo →",
+                      "Next pipeline step →",
+                      "进入下一步骤 →"
+                    )}
               </button>
             </div>
             <div className="flex flex-wrap gap-2">

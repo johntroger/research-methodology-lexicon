@@ -90,6 +90,22 @@ const CURATED_MODES = new Set<string>([
   "hdgs_2025"
 ]);
 
+const SUBMISSION_STATUS_ZH: Record<SubmissionStatus, string> = {
+  interested: "关注中",
+  drafting: "撰写中",
+  submitted: "已投稿",
+  revising: "修改中 (R&R)",
+  accepted: "已录用",
+  rejected: "已拒稿"
+};
+
+const CRITERIA_PRESET_LABELS: Record<string, { en: string; zh: string }> = {
+  phd_vn: { en: "PhD Output Standard", zh: "博士毕业发表标准" },
+  scopus_q1q2_safe: { en: "Scopus Q1–Q2 & Safe", zh: "Scopus Q1–Q2 且安全" },
+  hdgs_1: { en: "HDGSNN >= 1.0 pt", zh: "HDGSNN >= 1.0 分" },
+  abdc_a_star_a: { en: "ABDC A* / A", zh: "ABDC A* / A 级" }
+};
+
 function JournalSearchContent() {
   const searchParams = useSearchParams();
 
@@ -154,15 +170,20 @@ function JournalSearchContent() {
   const activeCriteriaLabel = useMemo(() => {
     if (!isCriteriaActive) return "";
     const presetObj = CRITERIA_PRESETS.find((p) => p.id === criteria.preset);
-    if (presetObj && presetObj.id !== "none") return presetObj.labelVi;
+    if (presetObj && presetObj.id !== "none") {
+      const localized = CRITERIA_PRESET_LABELS[presetObj.id];
+      return localized
+        ? tx({ vi: presetObj.labelVi, en: localized.en, zh: localized.zh })
+        : presetObj.labelVi;
+    }
     const parts: string[] = [];
     if (criteria.minQuartile) parts.push(`Scopus ≥ ${criteria.minQuartile}`);
     if (criteria.minAbdc) parts.push(`ABDC ≥ ${criteria.minAbdc}`);
-    if (criteria.minHdgsPoints) parts.push(`HĐGSNN ≥ ${criteria.minHdgsPoints}`);
+    if (criteria.minHdgsPoints) parts.push(`${tx({ vi: "HĐGSNN", en: "HDGSNN", zh: "HDGSNN" })} ≥ ${criteria.minHdgsPoints}`);
     if (criteria.requireSafe) parts.push(tx({ vi: "An toàn", en: "Safe only", zh: "仅限安全期刊" }));
     if (criteria.maxRetractions !== null) parts.push(`Retr. ≤ ${criteria.maxRetractions}`);
     return parts.join(" • ");
-  }, [criteria, isCriteriaActive, isEn]);
+  }, [criteria, isCriteriaActive, tx]);
 
   // Init Theme, Language & localStorage
   useEffect(() => {
@@ -548,7 +569,7 @@ function JournalSearchContent() {
   if (advFilters.minHdgsPoints && advFilters.minHdgsPoints > 0) {
     activeChips.push({
       key: "minHdgs",
-      label: `HĐGSNN ≥ ${advFilters.minHdgsPoints}`,
+      label: `${tx({ vi: "HĐGSNN", en: "HDGSNN", zh: "HDGSNN" })} ≥ ${advFilters.minHdgsPoints}`,
       onRemove: () => updateFilterAndApply({ minHdgsPoints: 0 })
     });
   }
@@ -565,12 +586,13 @@ function JournalSearchContent() {
     });
   }
 
+  const numberLocale = tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" });
   const statsDisplay = {
-    scopus: (searchResponse?.stats?.totalScopus || 31753).toLocaleString(isEn ? "en-US" : "vi-VN"),
-    disc: (searchResponse?.stats?.totalDiscontinued || 1169).toLocaleString(isEn ? "en-US" : "vi-VN"),
-    hijacked: (searchResponse?.stats?.totalHijacked || 593).toLocaleString(isEn ? "en-US" : "vi-VN"),
-    abdc: (searchResponse?.stats?.totalAbdc || 2648).toLocaleString(isEn ? "en-US" : "vi-VN"),
-    hdgs: (searchResponse?.stats?.totalHdgs || 663).toLocaleString(isEn ? "en-US" : "vi-VN")
+    scopus: (searchResponse?.stats?.totalScopus || 31753).toLocaleString(numberLocale),
+    disc: (searchResponse?.stats?.totalDiscontinued || 1169).toLocaleString(numberLocale),
+    hijacked: (searchResponse?.stats?.totalHijacked || 593).toLocaleString(numberLocale),
+    abdc: (searchResponse?.stats?.totalAbdc || 2648).toLocaleString(numberLocale),
+    hdgs: (searchResponse?.stats?.totalHdgs || 663).toLocaleString(numberLocale)
   };
 
   const canLoadMore = Boolean(
@@ -1155,9 +1177,11 @@ function JournalSearchContent() {
                                 : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                             }`}
                           >
-                            {isEn
-                              ? SUBMISSION_STATUS_META[st].labelEn
-                              : SUBMISSION_STATUS_META[st].labelVi}{" "}
+                            {tx({
+                              vi: SUBMISSION_STATUS_META[st].labelVi,
+                              en: SUBMISSION_STATUS_META[st].labelEn,
+                              zh: SUBMISSION_STATUS_ZH[st]
+                            })}{" "}
                             ({count})
                           </button>
                         );

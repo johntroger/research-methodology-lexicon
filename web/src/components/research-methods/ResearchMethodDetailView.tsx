@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
-import { METHOD_GROUP_ZH, METHOD_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
+import { METHOD_GROUP_ZH, METHOD_ZH, AI_SHIFT_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   ResearchMethodItem,
@@ -135,24 +135,39 @@ export default function ResearchMethodDetailView({
     applyDocumentTheme(next);
   };
 
-  const isZh = siteLang === "zh";
-  const isEn = siteLang !== "vi";
   const groupMeta = METHOD_GROUPS.find((g) => g.id === method.group);
   const shiftInfo = AI_SHIFT_LABELS[method.aiShiftLevel];
   const enr = useMemo(() => getMethodEnrichment(method.slug), [method.slug]);
+  const methodName = tx({
+    vi: method.nameVi,
+    en: method.nameEn,
+    zh: METHOD_ZH[method.slug]?.name ?? method.nameEn,
+  });
+  const sampleTopicDefault = tx({
+    vi: enr.sampleTopicVi,
+    en: enr.sampleTopicEn,
+    zh: `基于${METHOD_ZH[method.slug]?.name ?? method.shortName}的实证研究设计`,
+  });
 
-  const checklist = isEn ? enr.reportingChecklistEn : enr.reportingChecklistVi;
+  const checklist = tx({
+    vi: enr.reportingChecklistVi,
+    en: enr.reportingChecklistEn,
+    zh: enr.reportingChecklistEn,
+  });
   const readinessPct =
     checklist.length === 0
       ? 0
       : Math.round((checkedItems.length / checklist.length) * 100);
 
-  const livePrompt = (
-    isEn ? enr.aiPromptTemplateEn : enr.aiPromptTemplateVi
-  ).replace(
-    "[ĐỀ TÀI]",
-    userTopic.trim() || (isEn ? enr.sampleTopicEn : enr.sampleTopicVi)
-  );
+  const livePromptZh = `请以国际 Q1 期刊方法论评审专家的身份，针对以下研究课题制定完整的「${METHOD_ZH[method.slug]?.name ?? method.shortName}」研究方案：
+- 研究课题：${userTopic.trim() || sampleTopicDefault}
+- 请输出：1) 研究设计与识别策略；2) 样本量与核心检验阈值；3) 合规 AI 辅助环节与人工复核边界；4) 审稿人最可能提出的 3 个质疑及回应模板。`;
+
+  const livePrompt = tx({
+    vi: enr.aiPromptTemplateVi.replace("[ĐỀ TÀI]", userTopic.trim() || enr.sampleTopicVi),
+    en: enr.aiPromptTemplateEn.replace("[ĐỀ TÀI]", userTopic.trim() || enr.sampleTopicEn),
+    zh: livePromptZh,
+  });
 
   const handleCopyUrl = async () => {
     try {
@@ -204,17 +219,17 @@ export default function ResearchMethodDetailView({
   const handleCopyPlan = async () => {
     if (!applyResult) return;
     const text = [
-      `# ${isEn ? method.nameEn : method.nameVi} — ${userTopic}`,
-      `Fit Score: ${applyResult.fitScore}/100`,
+      `# ${methodName} — ${userTopic}`,
+      `${tx({ vi: "Điểm phù hợp", en: "Fit Score", zh: "匹配度评分" })}: ${applyResult.fitScore}/100`,
       applyResult.fitVerdict,
       "",
-      `## ${isEn ? "Design Steps" : "Các bước thiết kế"}`,
+      `## ${tx({ vi: "Các bước thiết kế", en: "Design Steps", zh: "研究设计步骤" })}`,
       ...applyResult.tailoredDesignSteps.map((s, i) => `${i + 1}. ${s}`),
       "",
-      `## ${isEn ? "AI Integration" : "Tích hợp AI an toàn"}`,
+      `## ${tx({ vi: "Tích hợp AI an toàn", en: "AI Integration", zh: "合规 AI 融合建议" })}`,
       ...applyResult.aiIntegrationSteps.map((s) => `- ${s}`),
       "",
-      `## ${isEn ? "Likely Q1 Reviewer Questions" : "Câu hỏi phản biện Q1 dự kiến"}`,
+      `## ${tx({ vi: "Câu hỏi phản biện Q1 dự kiến", en: "Likely Q1 Reviewer Questions", zh: "Q1 审稿人高频质疑" })}`,
       ...applyResult.likelyReviewerQuestions.map((s) => `- ${s}`),
     ].join("\n");
     try {
@@ -328,18 +343,28 @@ export default function ResearchMethodDetailView({
                   {method.code} / 26
                 </span>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                  {isZh && groupMeta ? METHOD_GROUP_ZH[groupMeta.id].name : isEn ? groupMeta?.nameEn : groupMeta?.nameVi}
+                  {groupMeta
+                    ? tx({
+                        vi: groupMeta.nameVi,
+                        en: groupMeta.nameEn,
+                        zh: METHOD_GROUP_ZH[groupMeta.id].name,
+                      })
+                    : ""}
                 </span>
                 <span
                   className={`text-xs font-bold px-2.5 py-1 rounded-full border ${shiftBadgeCls}`}
                 >
-                  {isEn ? shiftInfo.en : shiftInfo.vi}
+                  {tx({
+                    vi: shiftInfo.vi,
+                    en: shiftInfo.en,
+                    zh: AI_SHIFT_ZH[method.aiShiftLevel],
+                  })}
                 </span>
               </div>
 
               <div>
                 <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
-                  {isZh && METHOD_ZH[method.slug] ? METHOD_ZH[method.slug].name : isEn ? method.nameEn : method.nameVi}
+                  {methodName}
                 </h1>
                 {(siteLang === "vi" || siteLang === "zh") && (
                   <p className="font-mono text-sm text-amber-700 dark:text-amber-400 mt-1">
@@ -349,7 +374,11 @@ export default function ResearchMethodDetailView({
               </div>
 
               <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-4xl">
-                {isZh && METHOD_ZH[method.slug] ? METHOD_ZH[method.slug].summary : isEn ? method.summaryEn : method.summaryVi}
+                {tx({
+                  vi: method.summaryVi,
+                  en: method.summaryEn,
+                  zh: METHOD_ZH[method.slug]?.summary ?? method.summaryEn,
+                })}
               </p>
 
               <div className="p-4 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/80 dark:border-amber-900/50 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
@@ -360,7 +389,11 @@ export default function ResearchMethodDetailView({
                     zh: "适用场景与选择建议：",
                   })}
                 </strong>
-                {isEn ? method.whenToUseEn : method.whenToUseVi}
+                {tx({
+                  vi: method.whenToUseVi,
+                  en: method.whenToUseEn,
+                  zh: METHOD_ZH[method.slug]?.summary ?? method.whenToUseEn,
+                })}
               </div>
             </div>
 
@@ -372,26 +405,34 @@ export default function ResearchMethodDetailView({
                     <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400">
                       <Sparkles size={13} />
                       <span>
-                        {isEn
-                          ? "Interactive Method Workbench"
-                          : "Thực hành Áp dụng vào Đề tài của bạn"}
+                        {tx({
+                          vi: "Thực hành Áp dụng vào Đề tài của bạn",
+                          en: "Interactive Method Workbench",
+                          zh: "交互式课题应用工作台",
+                        })}
                       </span>
                     </div>
                     <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-0.5">
-                      {isEn
-                        ? `Apply ${method.shortName} to your own study`
-                        : `Nhập đề tài để nhận thiết kế ${method.shortName}, prompt & câu hỏi phản biện Q1`}
+                      {tx({
+                        vi: `Nhập đề tài để nhận thiết kế ${method.shortName}, prompt & câu hỏi phản biện Q1`,
+                        en: `Apply ${method.shortName} to your own study`,
+                        zh: `输入研究课题，生成 ${method.shortName} 研究方案、专属 Prompt 与 Q1 审稿预警`,
+                      })}
                     </h2>
                   </div>
                   <button
                     type="button"
                     onClick={() => {
-                      setUserTopic(isEn ? enr.sampleTopicEn : enr.sampleTopicVi);
+                      setUserTopic(sampleTopicDefault);
                       setApplyResult(null);
                     }}
                     className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-cyan-200 dark:border-cyan-800 text-cyan-800 dark:text-cyan-300 cursor-pointer"
                   >
-                    {isEn ? "Use sample topic" : "Dùng đề tài mẫu"}
+                    {tx({
+                      vi: "Dùng đề tài mẫu",
+                      en: "Use sample topic",
+                      zh: "填入示例课题",
+                    })}
                   </button>
                 </div>
 
@@ -400,22 +441,22 @@ export default function ResearchMethodDetailView({
                     type="text"
                     value={userTopic}
                     onChange={(e) => setUserTopic(e.target.value)}
-                    placeholder={
-                      isEn
-                        ? `Enter your topic (e.g., ${enr.sampleTopicEn})`
-                        : `Nhập tên đề tài của bạn (VD: ${enr.sampleTopicVi})`
-                    }
+                    placeholder={tx({
+                      vi: `Nhập tên đề tài của bạn (VD: ${enr.sampleTopicVi})`,
+                      en: `Enter your topic (e.g., ${enr.sampleTopicEn})`,
+                      zh: `输入您的研究课题（例如：${sampleTopicDefault}）`,
+                    })}
                     className="md:col-span-6 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
                   />
                   <input
                     type="text"
                     value={userDataNote}
                     onChange={(e) => setUserDataNote(e.target.value)}
-                    placeholder={
-                      isEn
-                        ? "Planned data / sample size (optional)"
-                        : "Dữ liệu / cỡ mẫu dự kiến (tùy chọn)"
-                    }
+                    placeholder={tx({
+                      vi: "Dữ liệu / cỡ mẫu dự kiến (tùy chọn)",
+                      en: "Planned data / sample size (optional)",
+                      zh: "预期数据来源 / 样本量（选填）",
+                    })}
                     className="md:col-span-3 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm"
                   />
                   <button
@@ -431,12 +472,8 @@ export default function ResearchMethodDetailView({
                     )}
                     <span>
                       {loadingApply
-                        ? isEn
-                          ? "Generating..."
-                          : "Đang tư vấn..."
-                        : isEn
-                          ? "Generate Plan"
-                          : "Tư vấn Thiết kế AI"}
+                        ? tx({ vi: "Đang tư vấn...", en: "Generating...", zh: "正在生成..." })
+                        : tx({ vi: "Tư vấn Thiết kế AI", en: "Generate Plan", zh: "生成 AI 设计方案" })}
                     </span>
                   </button>
                 </div>
@@ -447,9 +484,11 @@ export default function ResearchMethodDetailView({
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-cyan-300">
                       <Terminal size={13} />
                       <span>
-                        {isEn
-                          ? `Live Prompt Template for ${method.shortName}`
-                          : `Prompt AI chuyên biệt cho ${method.shortName} (tự điền đề tài)`}
+                        {tx({
+                          vi: `Prompt AI chuyên biệt cho ${method.shortName} (tự điền đề tài)`,
+                          en: `Live Prompt Template for ${method.shortName}`,
+                          zh: `${method.shortName} 专属 AI Prompt 模板（自动填入课题）`,
+                        })}
                       </span>
                     </span>
                     <button
@@ -458,7 +497,11 @@ export default function ResearchMethodDetailView({
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold cursor-pointer"
                     >
                       {copiedPrompt ? <Check size={12} /> : <Copy size={12} />}
-                      <span>{copiedPrompt ? (isEn ? "Copied" : "Đã chép") : (isEn ? "Copy" : "Chép Prompt")}</span>
+                      <span>
+                        {copiedPrompt
+                          ? tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })
+                          : tx({ vi: "Chép Prompt", en: "Copy", zh: "复制 Prompt" })}
+                      </span>
                     </button>
                   </div>
                   <pre className="text-xs font-mono text-slate-100 whitespace-pre-wrap leading-relaxed">
@@ -472,14 +515,12 @@ export default function ResearchMethodDetailView({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
-                          Fit Score: {applyResult.fitScore}/100
+                          {tx({ vi: "Độ phù hợp", en: "Fit Score", zh: "匹配度评分" })}: {applyResult.fitScore}/100
                         </span>
                         <span className="text-[10px] font-mono uppercase text-slate-500">
                           {applyResult.engine === "gemini"
                             ? `Gemini AI · ${applyResult.modelUsed || "live"}`
-                            : isEn
-                              ? "Rule Engine"
-                              : "Bộ máy Học thuật"}
+                            : tx({ vi: "Bộ máy Học thuật", en: "Rule Engine", zh: "学术规则引擎" })}
                         </span>
                       </div>
                       <button
@@ -488,7 +529,11 @@ export default function ResearchMethodDetailView({
                         className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
                       >
                         {copiedPlan ? <Check size={12} /> : <Copy size={12} />}
-                        <span>{copiedPlan ? (isEn ? "Copied" : "Đã chép") : (isEn ? "Copy Plan" : "Chép kế hoạch")}</span>
+                        <span>
+                          {copiedPlan
+                            ? tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })
+                            : tx({ vi: "Chép kế hoạch", en: "Copy Plan", zh: "复制方案" })}
+                        </span>
                       </button>
                     </div>
 
@@ -499,7 +544,11 @@ export default function ResearchMethodDetailView({
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                       <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
                         <strong className="text-amber-700 dark:text-amber-400 block">
-                          {isEn ? "4 Design Steps:" : "4 Bước thiết kế đề xuất:"}
+                          {tx({
+                            vi: "4 Bước thiết kế đề xuất:",
+                            en: "4 Design Steps:",
+                            zh: "4 步研究设计方案：",
+                          })}
                         </strong>
                         {applyResult.tailoredDesignSteps.map((s, i) => (
                           <div key={i} className="leading-relaxed">
@@ -509,7 +558,11 @@ export default function ResearchMethodDetailView({
                       </div>
                       <div className="p-3.5 rounded-xl bg-cyan-50/50 dark:bg-cyan-950/20 border border-cyan-200 dark:border-cyan-900 space-y-1.5">
                         <strong className="text-cyan-800 dark:text-cyan-300 block">
-                          {isEn ? "Safe AI Integration:" : "Tích hợp AI an toàn:"}
+                          {tx({
+                            vi: "Tích hợp AI an toàn:",
+                            en: "Safe AI Integration:",
+                            zh: "合规 AI 融合建议：",
+                          })}
                         </strong>
                         {applyResult.aiIntegrationSteps.map((s, i) => (
                           <div key={i} className="leading-relaxed">
@@ -519,7 +572,11 @@ export default function ResearchMethodDetailView({
                       </div>
                       <div className="p-3.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900 space-y-1.5">
                         <strong className="text-rose-700 dark:text-rose-300 block">
-                          {isEn ? "Likely Reviewer 2 Questions:" : "Câu hỏi Phản biện Q1 dự kiến:"}
+                          {tx({
+                            vi: "Câu hỏi Phản biện Q1 dự kiến:",
+                            en: "Likely Reviewer 2 Questions:",
+                            zh: "Q1 审稿人高频质疑：",
+                          })}
                         </strong>
                         {applyResult.likelyReviewerQuestions.map((s, i) => (
                           <div key={i} className="leading-relaxed">
@@ -537,20 +594,40 @@ export default function ResearchMethodDetailView({
                 <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Database size={16} className="text-amber-600" />
-                    <span>{isEn ? "Sample Size & Data Requirements" : "Yêu cầu Cỡ mẫu & Cấu trúc Dữ liệu"}</span>
+                    <span>
+                      {tx({
+                        vi: "Yêu cầu Cỡ mẫu & Cấu trúc Dữ liệu",
+                        en: "Sample Size & Data Requirements",
+                        zh: "样本量与数据结构要求",
+                      })}
+                    </span>
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                    {isEn ? enr.sampleAndDataEn : enr.sampleAndDataVi}
+                    {tx({
+                      vi: enr.sampleAndDataVi,
+                      en: enr.sampleAndDataEn,
+                      zh: enr.sampleAndDataEn,
+                    })}
                   </p>
                 </div>
 
                 <div className="p-5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-900/50 space-y-2.5">
                   <h3 className="text-sm font-bold text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
                     <ShieldCheck size={16} />
-                    <span>{isEn ? "Q1 Empirical & Reporting Benchmarks" : "Ngưỡng Thẩm định & Tiêu chuẩn Q1"}</span>
+                    <span>
+                      {tx({
+                        vi: "Ngưỡng Thẩm định & Tiêu chuẩn Q1",
+                        en: "Q1 Empirical & Reporting Benchmarks",
+                        zh: "Q1 实证检验与报告基准",
+                      })}
+                    </span>
                   </h3>
                   <ul className="space-y-1.5 text-xs sm:text-sm text-emerald-950 dark:text-emerald-100 leading-relaxed">
-                    {(isEn ? enr.benchmarksEn : enr.benchmarksVi).map((b, i) => (
+                    {tx({
+                      vi: enr.benchmarksVi,
+                      en: enr.benchmarksEn,
+                      zh: enr.benchmarksEn,
+                    }).map((b, i) => (
                       <li key={i}>• {b}</li>
                     ))}
                   </ul>
@@ -562,11 +639,19 @@ export default function ResearchMethodDetailView({
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest font-bold text-amber-800 dark:text-amber-300">
                   <Lightbulb size={15} />
                   <span>
-                    {isEn ? "Illustrative AI-Augmented Study" : "Ví dụ minh họa nghiên cứu kết hợp AI"}
+                    {tx({
+                      vi: "Ví dụ minh họa nghiên cứu kết hợp AI",
+                      en: "Illustrative AI-Augmented Study",
+                      zh: "AI 赋能研究示范案例",
+                    })}
                   </span>
                 </div>
                 <p className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
-                  {isEn ? enr.exampleStudyEn : enr.exampleStudyVi}
+                  {tx({
+                    vi: enr.exampleStudyVi,
+                    en: enr.exampleStudyEn,
+                    zh: enr.exampleStudyEn,
+                  })}
                 </p>
               </div>
 
@@ -575,9 +660,11 @@ export default function ResearchMethodDetailView({
                 <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <Compass size={20} className="text-amber-600" />
                   <span>
-                    {isEn
-                      ? "Traditional Workflow vs. AI-Augmented Workflow"
-                      : "So sánh Quy trình Truyền thống ↔ Khi tích hợp AI"}
+                    {tx({
+                      vi: "So sánh Quy trình Truyền thống ↔ Khi tích hợp AI",
+                      en: "Traditional Workflow vs. AI-Augmented Workflow",
+                      zh: "传统研究流程 ↔ AI 赋能流程对比",
+                    })}
                   </span>
                 </h2>
 
@@ -588,23 +675,23 @@ export default function ResearchMethodDetailView({
                       className="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden"
                     >
                       <div className="px-4 py-2 bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200">
-                        {idx + 1}. {isEn ? step.phaseEn : step.phaseVi}
+                        {idx + 1}. {tx({ vi: step.phaseVi, en: step.phaseEn, zh: step.phaseEn })}
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800">
                         <div className="p-4 bg-white dark:bg-slate-900 space-y-1">
                           <div className="text-[10px] font-mono uppercase tracking-wider font-bold text-slate-500">
-                            {isEn ? "Traditional" : "Truyền thống"}
+                            {tx({ vi: "Truyền thống", en: "Traditional", zh: "传统流程" })}
                           </div>
                           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                            {isEn ? step.traditionalEn : step.traditionalVi}
+                            {tx({ vi: step.traditionalVi, en: step.traditionalEn, zh: step.traditionalEn })}
                           </p>
                         </div>
                         <div className="p-4 bg-cyan-50/40 dark:bg-cyan-950/15 space-y-1">
                           <div className="text-[10px] font-mono uppercase tracking-wider font-bold text-cyan-700 dark:text-cyan-400">
-                            {isEn ? "AI-Augmented" : "Khi ứng dụng AI"}
+                            {tx({ vi: "Khi ứng dụng AI", en: "AI-Augmented", zh: "AI 赋能流程" })}
                           </div>
                           <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
-                            {isEn ? step.aiAugmentedEn : step.aiAugmentedVi}
+                            {tx({ vi: step.aiAugmentedVi, en: step.aiAugmentedEn, zh: step.aiAugmentedEn })}
                           </p>
                         </div>
                       </div>
@@ -618,12 +705,22 @@ export default function ResearchMethodDetailView({
                 <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
                   <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Wrench size={16} className="text-amber-600" />
-                    <span>{isEn ? "Software & AI Tooling" : "Phần mềm & Công cụ AI"}</span>
+                    <span>
+                      {tx({
+                        vi: "Phần mềm & Công cụ AI",
+                        en: "Software & AI Tooling",
+                        zh: "软件生态与 AI 工具链",
+                      })}
+                    </span>
                   </div>
                   <div className="space-y-2 text-xs">
                     <div>
                       <span className="text-slate-500 font-semibold block mb-1">
-                        {isEn ? "Standard Tools:" : "Công cụ chuẩn truyền thống:"}
+                        {tx({
+                          vi: "Công cụ chuẩn truyền thống:",
+                          en: "Standard Tools:",
+                          zh: "传统标准工具：",
+                        })}
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {method.traditionalTools.map((t) => (
@@ -638,7 +735,11 @@ export default function ResearchMethodDetailView({
                     </div>
                     <div>
                       <span className="text-cyan-700 dark:text-cyan-400 font-semibold block mb-1">
-                        {isEn ? "AI-Augmented Tools:" : "Công cụ AI bổ trợ:"}
+                        {tx({
+                          vi: "Công cụ AI bổ trợ:",
+                          en: "AI-Augmented Tools:",
+                          zh: "AI 辅助增强工具：",
+                        })}
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {method.aiTools.map((t) => (
@@ -658,20 +759,24 @@ export default function ResearchMethodDetailView({
                   <div className="text-sm font-bold text-rose-800 dark:text-rose-300 flex items-center gap-2">
                     <AlertTriangle size={16} />
                     <span>
-                      {isEn
-                        ? "Q1 Pitfalls & Ethical Boundaries with AI"
-                        : "Ranh giới đạo đức & Bẫy phản biện Q1"}
+                      {tx({
+                        vi: "Ranh giới đạo đức & Bẫy phản biện Q1",
+                        en: "Q1 Pitfalls & Ethical Boundaries with AI",
+                        zh: "Q1 审稿陷阱与 AI 学术伦理边界",
+                      })}
                     </span>
                   </div>
                   <ul className="space-y-2 text-xs sm:text-sm text-rose-950 dark:text-rose-100 leading-relaxed">
-                    {(isEn ? method.q1PitfallsEn : method.q1PitfallsVi).map(
-                      (pit, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <CheckCircle2 size={14} className="text-rose-500 shrink-0 mt-1" />
-                          <span>{pit}</span>
-                        </li>
-                      )
-                    )}
+                    {tx({
+                      vi: method.q1PitfallsVi,
+                      en: method.q1PitfallsEn,
+                      zh: method.q1PitfallsEn,
+                    }).map((pit, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <CheckCircle2 size={14} className="text-rose-500 shrink-0 mt-1" />
+                        <span>{pit}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </div>
@@ -680,9 +785,11 @@ export default function ResearchMethodDetailView({
               <section className="no-print p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">
-                    {isEn
-                      ? "Interactive Q1 Reporting Readiness Checklist"
-                      : "Checklist Tự kiểm tra Sẵn sàng Nộp bài Q1"}
+                    {tx({
+                      vi: "Checklist Tự kiểm tra Sẵn sàng Nộp bài Q1",
+                      en: "Interactive Q1 Reporting Readiness Checklist",
+                      zh: "Q1 投稿前交互式自查清单",
+                    })}
                   </h3>
                   <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
                     {checkedItems.length}/{checklist.length} ({readinessPct}%)
@@ -725,7 +832,13 @@ export default function ResearchMethodDetailView({
               <div className="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
                 <h3 className="text-xs font-mono uppercase tracking-wider font-bold text-slate-500 flex items-center gap-1.5">
                   <BookOpen size={13} />
-                  <span>{isEn ? "Seminal References" : "Tài liệu nền tảng (Seminal References)"}</span>
+                  <span>
+                    {tx({
+                      vi: "Tài liệu nền tảng (Seminal References)",
+                      en: "Seminal References",
+                      zh: "奠基性核心文献 (Seminal References)",
+                    })}
+                  </span>
                 </h3>
                 <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-400 font-serif">
                   {method.seminalCitations.map((ref, i) => (
@@ -741,7 +854,7 @@ export default function ResearchMethodDetailView({
                 {method.relatedDictTerms.map((term) => (
                   <Link
                     key={term.id}
-                    href={`/tra-cuu-tu-dien?term=${term.id}&lang=${languageMode}`}
+                    href={localizePath(`/tra-cuu-tu-dien?term=${term.id}&lang=${languageMode}`)}
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
                   >
                     <span>{term.label}</span>
@@ -749,14 +862,16 @@ export default function ResearchMethodDetailView({
                   </Link>
                 ))}
                 <Link
-                  href={method.relatedAiRoute.href}
+                  href={localizePath(method.relatedAiRoute.href)}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-800"
                 >
                   <Sparkles size={12} />
                   <span>
-                    {isEn
-                      ? method.relatedAiRoute.labelEn
-                      : method.relatedAiRoute.labelVi}
+                    {tx({
+                      vi: method.relatedAiRoute.labelVi,
+                      en: method.relatedAiRoute.labelEn,
+                      zh: `前往配套 AI 科研工具`,
+                    })}
                   </span>
                   <ArrowRight size={12} />
                 </Link>
@@ -768,16 +883,21 @@ export default function ResearchMethodDetailView({
           <div className="no-print grid grid-cols-1 sm:grid-cols-2 gap-4">
             {prevMethod ? (
               <Link
-                href={`/phuong-phap-nghien-cuu/${prevMethod.slug}`}
+                href={localizePath(`/phuong-phap-nghien-cuu/${prevMethod.slug}`)}
                 className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition flex items-center gap-3"
               >
                 <ArrowLeft size={16} className="text-amber-600 shrink-0" />
                 <div className="min-w-0">
                   <div className="text-[10px] font-mono text-slate-400 uppercase">
-                    {isEn ? "Previous" : "Phương pháp trước"}
+                    {tx({ vi: "Phương pháp trước", en: "Previous", zh: "上一方法" })}
                   </div>
                   <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
-                    {prevMethod.code}. {isEn ? prevMethod.nameEn : prevMethod.nameVi}
+                    {prevMethod.code}.{" "}
+                    {tx({
+                      vi: prevMethod.nameVi,
+                      en: prevMethod.nameEn,
+                      zh: METHOD_ZH[prevMethod.slug]?.name ?? prevMethod.nameEn,
+                    })}
                   </div>
                 </div>
               </Link>
@@ -787,15 +907,20 @@ export default function ResearchMethodDetailView({
 
             {nextMethod && (
               <Link
-                href={`/phuong-phap-nghien-cuu/${nextMethod.slug}`}
+                href={localizePath(`/phuong-phap-nghien-cuu/${nextMethod.slug}`)}
                 className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition flex items-center justify-end gap-3 text-right"
               >
                 <div className="min-w-0">
                   <div className="text-[10px] font-mono text-slate-400 uppercase">
-                    {isEn ? "Next" : "Phương pháp tiếp theo"}
+                    {tx({ vi: "Phương pháp tiếp theo", en: "Next", zh: "下一方法" })}
                   </div>
                   <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
-                    {nextMethod.code}. {isEn ? nextMethod.nameEn : nextMethod.nameVi}
+                    {nextMethod.code}.{" "}
+                    {tx({
+                      vi: nextMethod.nameVi,
+                      en: nextMethod.nameEn,
+                      zh: METHOD_ZH[nextMethod.slug]?.name ?? nextMethod.nameEn,
+                    })}
                   </div>
                 </div>
                 <ArrowRight size={16} className="text-amber-600 shrink-0" />
@@ -807,22 +932,28 @@ export default function ResearchMethodDetailView({
           {relatedMethods.length > 0 && (
             <section className="no-print space-y-3">
               <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">
-                {isEn
-                  ? `More in ${groupMeta?.nameEn}`
-                  : `Các phương pháp khác trong nhóm ${groupMeta?.nameVi}`}
+                {tx({
+                  vi: `Các phương pháp khác trong nhóm ${groupMeta?.nameVi ?? ""}`,
+                  en: `More in ${groupMeta?.nameEn ?? ""}`,
+                  zh: `同类别其他方法：${groupMeta ? METHOD_GROUP_ZH[groupMeta.id].name : ""}`,
+                })}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {relatedMethods.map((rel) => (
                   <Link
                     key={rel.slug}
-                    href={`/phuong-phap-nghien-cuu/${rel.slug}`}
+                    href={localizePath(`/phuong-phap-nghien-cuu/${rel.slug}`)}
                     className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition"
                   >
                     <div className="text-[10px] font-mono text-amber-700 dark:text-amber-400 font-bold mb-1">
                       {rel.code}
                     </div>
                     <div className="text-sm font-bold text-slate-900 dark:text-white">
-                      {isEn ? rel.nameEn : rel.nameVi}
+                      {tx({
+                        vi: rel.nameVi,
+                        en: rel.nameEn,
+                        zh: METHOD_ZH[rel.slug]?.name ?? rel.nameEn,
+                      })}
                     </div>
                   </Link>
                 ))}

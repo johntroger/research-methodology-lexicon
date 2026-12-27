@@ -72,12 +72,15 @@ function getHostname(url: string): string {
   }
 }
 
-function getAccessBadgeStyle(access?: string): {
+function getAccessBadgeStyle(access: string | undefined, lang: SupportedLanguage): {
   tone: "emerald" | "blue" | "amber" | "slate";
   label: string;
 } {
   if (!access || !access.trim()) {
-    return { tone: "emerald", label: "Mở / Miễn phí" };
+    return {
+      tone: "emerald",
+      label: lang === "zh" ? "开放 / 免费" : lang === "en" ? "Open / Free" : "Mở / Miễn phí"
+    };
   }
   const lower = access.toLowerCase();
   if (
@@ -94,11 +97,12 @@ function getAccessBadgeStyle(access?: string): {
   return { tone: "amber", label: access };
 }
 
-function formatUpdatedDate(iso: string, isEn: boolean): string {
+function formatUpdatedDate(iso: string, lang: SupportedLanguage): string {
   try {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleDateString(isEn ? "en-US" : "vi-VN", {
+    const locale = lang === "zh" ? "zh-CN" : lang === "en" ? "en-US" : "vi-VN";
+    return d.toLocaleDateString(locale, {
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
@@ -133,28 +137,21 @@ const DOMAIN_ICONS: Record<DomainKey, React.ReactNode> = {
   gov_repo: <Scale size={14} />,
 };
 
-const QUICK_SEARCH_SUGGESTIONS_VI = [
-  "Marketing",
-  "Quản trị",
-  "Việt Nam",
-  "ESG",
-  "Khởi nghiệp",
-  "Tài chính",
-  "Tiền lương",
-  "Giáo dục",
-  "Biến đổi khí hậu",
-];
-
-const QUICK_SEARCH_SUGGESTIONS_EN = [
-  "Marketing",
-  "Management",
-  "Vietnam",
-  "ESG",
-  "Entrepreneurship",
-  "Finance",
-  "Education",
-  "Climate",
-  "Replication",
+const QUICK_SEARCH_SUGGESTIONS: Array<{
+  vi: string;
+  en: string;
+  zh: string;
+  queryEn: string;
+}> = [
+  { vi: "Marketing", en: "Marketing", zh: "市场营销", queryEn: "Marketing" },
+  { vi: "Quản trị", en: "Management", zh: "企业管理", queryEn: "Management" },
+  { vi: "Việt Nam", en: "Vietnam", zh: "越南", queryEn: "Vietnam" },
+  { vi: "ESG", en: "ESG", zh: "ESG", queryEn: "ESG" },
+  { vi: "Khởi nghiệp", en: "Entrepreneurship", zh: "创业", queryEn: "Entrepreneurship" },
+  { vi: "Tài chính", en: "Finance", zh: "金融", queryEn: "Finance" },
+  { vi: "Tiền lương", en: "Education", zh: "教育", queryEn: "Education" },
+  { vi: "Biến đổi khí hậu", en: "Climate", zh: "气候变化", queryEn: "Climate" },
+  { vi: "Giáo dục", en: "Replication", zh: "复现数据", queryEn: "Replication" },
 ];
 
 const COLLAPSED_TOPICS_LIMIT = 10;
@@ -163,11 +160,12 @@ const ACCESS_FILTER_OPTIONS: {
   key: AccessFilter;
   label_vi: string;
   label_en: string;
+  label_zh: string;
 }[] = [
-  { key: "all", label_vi: "Tất cả", label_en: "All" },
-  { key: "direct_public", label_vi: "Tải trực tiếp", label_en: "Direct open" },
-  { key: "has_api", label_vi: "Có API / Bulk", label_en: "API / Bulk" },
-  { key: "academic_reg", label_vi: "Đăng ký học thuật", label_en: "Academic reg." },
+  { key: "all", label_vi: "Tất cả", label_en: "All", label_zh: "全部" },
+  { key: "direct_public", label_vi: "Tải trực tiếp", label_en: "Direct open", label_zh: "直接下载" },
+  { key: "has_api", label_vi: "Có API / Bulk", label_en: "API / Bulk", label_zh: "API / 批量" },
+  { key: "academic_reg", label_vi: "Đăng ký học thuật", label_en: "Academic reg.", label_zh: "学术注册" },
 ];
 
 function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
@@ -198,7 +196,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState<number>(12);
 
-  const { lang: siteLang, setLanguage: setSiteLanguage, tx } = useLanguage();
+  const { lang: siteLang, setLanguage: setSiteLanguage, tx, localizePath } = useLanguage();
   const languageMode: "vi" | "en" | "zh" = siteLang;
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
@@ -670,12 +668,12 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                 <RefreshCw size={13} className={isRefreshing ? "animate-spin" : ""} />
                 <span>
                   {isRefreshing
-                    ? isEn
-                      ? "Syncing..."
-                      : "Đang đồng bộ..."
-                    : isEn
-                      ? `Updated ${formatUpdatedDate(catalog.updated_at, true)}`
-                      : `Đồng bộ (${formatUpdatedDate(catalog.updated_at, false)})`}
+                    ? tx({ vi: "Đang đồng bộ...", en: "Syncing...", zh: "正在同步..." })
+                    : tx({
+                        vi: `Đồng bộ (${formatUpdatedDate(catalog.updated_at, "vi")})`,
+                        en: `Updated ${formatUpdatedDate(catalog.updated_at, "en")}`,
+                        zh: `更新于 ${formatUpdatedDate(catalog.updated_at, "zh")}`,
+                      })}
                 </span>
               </button>
             </div>
@@ -708,7 +706,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                 className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 cursor-pointer"
               >
                 <RotateCcw size={13} />
-                <span>{isEn ? "Reset" : "Đặt lại"}</span>
+                <span>{tx({ vi: "Đặt lại", en: "Reset", zh: "重置" })}</span>
               </button>
             )}
           </div>
@@ -794,7 +792,9 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                                 : "bg-slate-50/80 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700"
                             }`}
                           >
-                            <span className="truncate">{isEn ? opt.label_en : opt.label_vi}</span>
+                            <span className="truncate">
+                              {tx({ vi: opt.label_vi, en: opt.label_en, zh: opt.label_zh })}
+                            </span>
                             <span
                               className={`text-[10px] font-mono px-1 rounded ${
                                 active
@@ -853,7 +853,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                               {DOMAIN_ICONS[dom.key]}
                             </span>
                             <span className="text-xs font-semibold truncate">
-                              {isZh ? dom.short_zh : isEn ? dom.short_en : dom.short_vi}
+                              {tx({ vi: dom.short_vi, en: dom.short_en, zh: dom.short_zh })}
                             </span>
                           </div>
                           <span
@@ -880,9 +880,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                     className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider hover:text-slate-800 dark:hover:text-slate-200 transition cursor-pointer"
                   >
                     <span>
-                      {isEn
-                        ? `Topics (${visibleCategories.length})`
-                        : `Chủ đề (${visibleCategories.length})`}
+                      {tx({
+                        vi: `Chủ đề (${visibleCategories.length})`,
+                        en: `Topics (${visibleCategories.length})`,
+                        zh: `主题 (${visibleCategories.length})`,
+                      })}
                     </span>
                     {openSections.topics ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                   </button>
@@ -891,7 +893,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                       onClick={() => handleCategorySelect("all")}
                       className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
                     >
-                      {isEn ? "All" : "Tất cả"}
+                      {tx({ vi: "Tất cả", en: "All", zh: "全部" })}
                     </button>
                   )}
                 </div>
@@ -939,11 +941,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
 
                       {displayedCategories.map((cat) => {
                         const isSelected = activeCat === cat.key;
-                        const label = isZh
-                          ? CAT_ZH[cat.key] || cat.name
-                          : isEn
-                            ? cat.name
-                            : cat.name_vi || CAT_VI[cat.key] || cat.name;
+                        const label = tx({
+                          vi: cat.name_vi || CAT_VI[cat.key] || cat.name,
+                          en: cat.name,
+                          zh: CAT_ZH[cat.key] || cat.name,
+                        });
                         return (
                           <button
                             key={cat.key}
@@ -982,9 +984,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                         className="w-full py-1.5 rounded-lg text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition flex items-center justify-center gap-1 cursor-pointer"
                       >
                         <span>
-                          {isEn
-                            ? `+${hiddenTopicsCount} more topics`
-                            : `Xem thêm (+${hiddenTopicsCount} chủ đề)`}
+                          {tx({
+                            vi: `Xem thêm (+${hiddenTopicsCount} chủ đề)`,
+                            en: `+${hiddenTopicsCount} more topics`,
+                            zh: `展开更多 (+${hiddenTopicsCount} 个主题)`,
+                          })}
                         </span>
                         <ChevronDown size={13} />
                       </button>
@@ -1019,11 +1023,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                   type="text"
                   value={searchTerm}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  placeholder={
-                    isEn
-                      ? "Search by dataset name, domain, or keyword (e.g., marketing, ESG, Vietnam, Fama-French, WBES, climate)..."
-                      : "Tìm nhanh song ngữ Việt–Anh (vd: marketing, quản trị, Việt Nam, ESG, khởi nghiệp, tài chính, hành vi tiêu dùng, PCI)..."
-                  }
+                  placeholder={tx({
+                    vi: "Tìm nhanh song ngữ Việt–Anh (vd: marketing, quản trị, Việt Nam, ESG, khởi nghiệp, tài chính, hành vi tiêu dùng, PCI)...",
+                    en: "Search by dataset name, domain, or keyword (e.g., marketing, ESG, Vietnam, Fama-French, WBES, climate)...",
+                    zh: "按数据集名称、研究领域或关键词检索（如 marketing、ESG、Vietnam、Fama-French、WBES、climate）...",
+                  })}
                   className="w-full pl-12 pr-12 py-3 text-sm sm:text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/90 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition shadow-inner"
                 />
                 {searchTerm && (
@@ -1041,15 +1045,19 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                 <span className="text-slate-500 dark:text-slate-400 font-medium mr-1">
                   {tx({ vi: "Tìm nhanh:", en: "Popular:", zh: "热门检索：" })}
                 </span>
-                {(isEn ? QUICK_SEARCH_SUGGESTIONS_EN : QUICK_SEARCH_SUGGESTIONS_VI).map((kw) => (
-                  <button
-                    key={kw}
-                    onClick={() => handleQuickSearch(kw)}
-                    className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 border border-transparent hover:border-emerald-200 dark:hover:border-emerald-800 transition cursor-pointer"
-                  >
-                    {kw}
-                  </button>
-                ))}
+                {QUICK_SEARCH_SUGGESTIONS.map((kw) => {
+                  const displayLabel = tx({ vi: kw.vi, en: kw.en, zh: kw.zh });
+                  const searchQuery = languageMode === "vi" ? kw.vi : kw.queryEn;
+                  return (
+                    <button
+                      key={kw.queryEn}
+                      onClick={() => handleQuickSearch(searchQuery)}
+                      className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 border border-transparent hover:border-emerald-200 dark:hover:border-emerald-800 transition cursor-pointer"
+                    >
+                      {displayLabel}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -1078,11 +1086,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 hover:bg-emerald-100 transition cursor-pointer"
                     >
                       <span>
-                        {isZh
-                          ? DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_zh
-                          : isEn
-                            ? DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_en
-                            : DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_vi}
+                        {tx({
+                          vi: DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_vi || "",
+                          en: DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_en || "",
+                          zh: DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_zh || "",
+                        })}
                       </span>
                       <X size={11} />
                     </button>
@@ -1094,11 +1102,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800 hover:bg-teal-100 transition cursor-pointer"
                     >
                       <span>
-                        {isZh
-                          ? CAT_ZH[activeCat] || activeCat
-                          : isEn
-                            ? catalog.categories.find((c) => c.key === activeCat)?.name || activeCat
-                            : CAT_VI[activeCat] || activeCat}
+                        {tx({
+                          vi: CAT_VI[activeCat] || activeCat,
+                          en: catalog.categories.find((c) => c.key === activeCat)?.name || activeCat,
+                          zh: CAT_ZH[activeCat] || activeCat,
+                        })}
                       </span>
                       <X size={11} />
                     </button>
@@ -1130,9 +1138,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800 hover:bg-blue-100 transition cursor-pointer"
                     >
                       <span>
-                        {isEn
-                          ? ACCESS_FILTER_OPTIONS.find((o) => o.key === accessFilter)?.label_en
-                          : ACCESS_FILTER_OPTIONS.find((o) => o.key === accessFilter)?.label_vi}
+                        {tx({
+                          vi: ACCESS_FILTER_OPTIONS.find((o) => o.key === accessFilter)?.label_vi || "",
+                          en: ACCESS_FILTER_OPTIONS.find((o) => o.key === accessFilter)?.label_en || "",
+                          zh: ACCESS_FILTER_OPTIONS.find((o) => o.key === accessFilter)?.label_zh || "",
+                        })}
                       </span>
                       <X size={11} />
                     </button>
@@ -1218,12 +1228,12 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4 sm:gap-5">
                 {paginatedItems.map((item: DatasetItem, idx: number) => {
-                  const accessBadge = getAccessBadgeStyle(item.access);
+                  const accessBadge = getAccessBadgeStyle(item.access, languageMode);
                   const hostname = getHostname(item.url);
                   const isCopied = copiedUrl === item.url;
                   const catLabelVi = item.cat_vi || CAT_VI[item.cat_key] || item.cat;
                   const catLabelZh = CAT_ZH[item.cat_key] || item.cat;
-                  const catDisplay = isZh ? catLabelZh : isEn ? item.cat : catLabelVi;
+                  const catDisplay = tx({ vi: catLabelVi, en: item.cat, zh: catLabelZh });
 
                   const badgeColors = {
                     emerald:
@@ -1247,7 +1257,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                             <button
                               onClick={() => handleCategorySelect(item.cat_key)}
                               className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 hover:text-emerald-800 dark:hover:text-emerald-300 transition cursor-pointer"
-                              title={isZh ? `${catLabelZh} (${item.cat})` : isEn ? item.cat : `${catLabelVi} (${item.cat})`}
+                              title={tx({
+                                vi: `${catLabelVi} (${item.cat})`,
+                                en: item.cat,
+                                zh: `${catLabelZh} (${item.cat})`,
+                              })}
                             >
                               <span>{catDisplay}</span>
                             </button>
@@ -1364,14 +1378,14 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                   className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200/80 dark:border-slate-800"
                 >
                   <div className="text-xs text-slate-500 dark:text-slate-400">
-                    {isEn ? "Page " : "Trang "}
+                    {tx({ vi: "Trang ", en: "Page ", zh: "第 " })}
                     <strong className="text-slate-900 dark:text-white">{safePage}</strong>
                     {" / "}
                     <strong>{totalPages}</strong>
                     {" • "}
                     <span>
                       {startIdx + 1}–{endIdx} / {filteredItems.length}{" "}
-                      {isEn ? "datasets" : "bộ dữ liệu"}
+                      {tx({ vi: "bộ dữ liệu", en: "datasets", zh: "个数据集" })}
                     </span>
                   </div>
 
@@ -1426,21 +1440,31 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
             <div className="p-12 rounded-2xl bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-slate-800 text-center space-y-3">
               <Database className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                {isEn
-                  ? "No matching datasets found"
-                  : "Không tìm thấy bộ dữ liệu nào phù hợp"}
+                {tx({
+                  vi: "Không tìm thấy bộ dữ liệu nào phù hợp",
+                  en: "No matching datasets found",
+                  zh: "未找到匹配的数据集",
+                })}
               </h3>
               <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-                {isEn
-                  ? "Try broadening your keywords or clearing the active domain/topic filters."
-                  : "Thử tìm bằng từ khóa rộng hơn (tiếng Việt hoặc tiếng Anh) hoặc đặt lại bộ lọc nhóm ngành/chủ đề."}
+                {tx({
+                  vi: "Thử tìm bằng từ khóa rộng hơn (tiếng Việt hoặc tiếng Anh) hoặc đặt lại bộ lọc nhóm ngành/chủ đề.",
+                  en: "Try broadening your keywords or clearing the active domain/topic filters.",
+                  zh: "请尝试使用更宽泛的关键词，或重置当前的领域/主题筛选条件。",
+                })}
               </p>
               <button
                 onClick={handleResetFilters}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer"
               >
                 <RotateCcw size={14} />
-                <span>{isEn ? "Reset filters" : "Đặt lại tất cả bộ lọc"}</span>
+                <span>
+                  {tx({
+                    vi: "Đặt lại tất cả bộ lọc",
+                    en: "Reset filters",
+                    zh: "重置全部筛选",
+                  })}
+                </span>
               </button>
             </div>
           )}
@@ -1463,21 +1487,35 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                 />
                 <span className="text-[11px] font-bold text-slate-800 mt-2 uppercase tracking-wider flex items-center gap-1.5">
                   <QrCode size={13} className="text-blue-600" />
-                  Quét mã trên Zalo
+                  {tx({ vi: "Quét mã trên Zalo", en: "Scan on Zalo", zh: "使用 Zalo 扫码" })}
                 </span>
               </div>
 
               <div className="flex-1 text-center lg:text-left space-y-3">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold">
-                  <span>🤖 ZALO BOT HỖ TRỢ NGHIÊN CỨU KHOA HỌC (TẠP CHÍ & DỮ LIỆU MỞ)</span>
+                  <span>
+                    {tx({
+                      vi: "🤖 ZALO BOT HỖ TRỢ NGHIÊN CỨU KHOA HỌC (TẠP CHÍ & DỮ LIỆU MỞ)",
+                      en: "🤖 ZALO RESEARCH ASSISTANT BOT (JOURNALS & OPEN DATA)",
+                      zh: "🤖 ZALO 科研助手机器人（期刊核验与开放数据）",
+                    })}
+                  </span>
                 </div>
 
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                  Tra cứu nhanh tạp chí Scopus/WoS/HĐGSNN & Kho dữ liệu ngay trên Zalo
+                  {tx({
+                    vi: "Tra cứu nhanh tạp chí Scopus/WoS/HĐGSNN & Kho dữ liệu ngay trên Zalo",
+                    en: "Screen Scopus/WoS/HDGSNN journals & open datasets directly on Zalo",
+                    zh: "在 Zalo 移动端即时查询 Scopus/WoS/HDGSNN 期刊与开放数据集",
+                  })}
                 </h3>
 
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
-                  Quét mã QR bằng ứng dụng Zalo hoặc mở liên kết bên dưới để nhắn tin trực tiếp với Bot. Hệ thống đồng bộ dữ liệu liên tục giúp bạn kiểm tra phân vị tạp chí, cảnh báo bài rút và tìm nguồn dữ liệu thứ cấp mọi lúc, mọi nơi.
+                  {tx({
+                    vi: "Quét mã QR bằng ứng dụng Zalo hoặc mở liên kết bên dưới để nhắn tin trực tiếp với Bot. Hệ thống đồng bộ dữ liệu liên tục giúp bạn kiểm tra phân vị tạp chí, cảnh báo bài rút và tìm nguồn dữ liệu thứ cấp mọi lúc, mọi nơi.",
+                    en: "Scan the QR code with Zalo or open the link below to message the bot directly. Continuously synced to help you check journal quartiles, retraction alerts, and secondary datasets anytime, anywhere.",
+                    zh: "使用 Zalo 扫描二维码或点击下方链接即可直接与机器人对话。系统持续同步数据，助您随时随地核查期刊分区、撤稿预警并检索二手科研数据集。",
+                  })}
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
@@ -1487,16 +1525,22 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                     rel="noopener noreferrer"
                     className="px-5 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white font-bold text-sm transition flex items-center gap-2 shadow-lg shadow-blue-500/30"
                   >
-                    <span>Mở Bot trên Zalo</span>
+                    <span>{tx({ vi: "Mở Bot trên Zalo", en: "Open Bot on Zalo", zh: "在 Zalo 中打开机器人" })}</span>
                     <ExternalLink size={16} />
                   </a>
 
                   <Link
-                    href="/tap-chi"
+                    href={localizePath("/tap-chi")}
                     className="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm transition flex items-center gap-2"
                   >
                     <BookOpen size={15} />
-                    <span>Mở Cổng Tra cứu Tạp chí (/tap-chi)</span>
+                    <span>
+                      {tx({
+                        vi: "Mở Cổng Tra cứu Tạp chí (/tap-chi)",
+                        en: "Open Journal Verification Portal",
+                        zh: "打开期刊核验门户",
+                      })}
+                    </span>
                   </Link>
                 </div>
               </div>
@@ -1508,7 +1552,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
       {/* 7. BOTTOM FOOTER */}
       <footer className="mt-10 border-t border-slate-200 dark:border-slate-800 py-6 px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
         <p>
-          Kho Dữ liệu Mở & Từ điển Phương pháp Nghiên cứu Khoa học — Tổng hợp từ{" "}
+          {tx({
+            vi: "Kho Dữ liệu Mở & Từ điển Phương pháp Nghiên cứu Khoa học — Tổng hợp từ ",
+            en: "Open Research Datasets & Methodology Dictionary — Compiled from ",
+            zh: "科研开放数据库与研究方法词典 — 整合自 ",
+          })}
           <a
             href={catalog.source_url}
             target="_blank"
@@ -1517,27 +1565,31 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           >
             Todd Jones Open Datasets
           </a>{" "}
-          & bộ tuyển chọn Q1 (Business, Management, Marketing & Vietnam/ASEAN).
+          {tx({
+            vi: "& bộ tuyển chọn Q1 (Business, Management, Marketing & Vietnam/ASEAN).",
+            en: "& Q1 Curated Catalog (Business, Management, Marketing & Vietnam/ASEAN).",
+            zh: "及 Q1 精选目录（商业、管理、市场营销与越南/东盟）。",
+          })}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium">
-          <Link href="/" className="hover:text-blue-600 transition">
-            Trang chủ (/)
+          <Link href={localizePath("/")} className="hover:text-blue-600 transition">
+            {tx({ vi: "Trang chủ", en: "Home", zh: "首页" })}
           </Link>
           <span>•</span>
-          <Link href="/tra-cuu-tu-dien" className="hover:text-blue-600 transition">
-            Tra cứu Từ điển (/tra-cuu-tu-dien)
+          <Link href={localizePath("/tra-cuu-tu-dien")} className="hover:text-blue-600 transition">
+            {tx({ vi: "Tra cứu Từ điển", en: "Dictionary", zh: "学术词典" })}
           </Link>
           <span>•</span>
-          <Link href="/tap-chi" className="hover:text-blue-600 transition">
-            Tra cứu Tạp chí (/tap-chi)
+          <Link href={localizePath("/tap-chi")} className="hover:text-blue-600 transition">
+            {tx({ vi: "Tra cứu Tạp chí", en: "Journals", zh: "期刊核验" })}
           </Link>
           <span>•</span>
-          <Link href="/hall-of-fame" className="hover:text-blue-600 transition">
-            Bảng Vinh danh Học giả
+          <Link href={localizePath("/hall-of-fame")} className="hover:text-blue-600 transition">
+            {tx({ vi: "Bảng Vinh danh Học giả", en: "Hall of Fame", zh: "学者荣誉榜" })}
           </Link>
           <span>•</span>
-          <Link href="/founder" className="hover:text-blue-600 transition">
-            Admin / Founder (/founder)
+          <Link href={localizePath("/founder")} className="hover:text-blue-600 transition">
+            {tx({ vi: "Admin / Founder", en: "Founder", zh: "创始人" })}
           </Link>
         </div>
         <div className="pt-2 flex justify-center">

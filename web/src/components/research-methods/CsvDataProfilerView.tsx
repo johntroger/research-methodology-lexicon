@@ -11,6 +11,8 @@ import {
   AlertTriangle,
   Code2,
 } from "lucide-react";
+import { tx, withLocalePrefix, type SupportedLanguage } from "@/lib/i18n";
+import { METHOD_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
 import {
   CsvProfileResult,
   SAMPLE_CSV_DATASETS,
@@ -19,15 +21,44 @@ import {
 import { getMethodBySlug } from "@/lib/research-methods-data";
 
 interface CsvDataProfilerViewProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   onSaveCsvSummary?: (summary: string) => void;
+}
+
+const SAMPLE_CSV_ZH: Record<string, string> = {
+  "survey-likert": "示例 1：Likert 问卷调查 (SEM)",
+  "panel-esg": "示例 2：ESG 面板数据 (Panel)",
+  "rct-ab": "示例 3：A/B 随机实验 (RCT)",
+};
+
+function getRecommendedReasonZh(slug: string, profile: CsvProfileResult): string {
+  if (slug === "panel-time-series") {
+    return "检测到面板数据结构（个体 ID × 年份）— 推荐优先使用固定效应（Fixed Effects）或 System GMM。";
+  }
+  if (slug === "difference-in-differences") {
+    return "若跨期存在政策冲击或外生干预，可结合多期交错 DID（fixest / did）。";
+  }
+  if (slug === "cb-sem-pls-sem") {
+    return profile.nonNormalCols.length > 0 || profile.rowCount < 220
+      ? `检测到 ${profile.likertCount} 个 Likert 指标（n = ${profile.rowCount}，${profile.nonNormalCols.length} 列偏离正态）— 推荐优先采用 PLS-SEM。`
+      : `检测到 ${profile.likertCount} 个 Likert 指标（n = ${profile.rowCount}）— 适合采用 PLS-SEM 或 CB-SEM。`;
+  }
+  if (slug === "fsqca-configurational") {
+    return "可结合 fsQCA 探索引致结果的非对称充分条件组态。";
+  }
+  if (slug === "multivariate-multilevel-regression") {
+    return "适合采用多元回归并搭配稳健标准误（Robust SE）与 VIF 共线性诊断。";
+  }
+  if (slug === "randomized-controlled-trials") {
+    return "若数据包含随机分组处理变量（treatment / group），可直接估计 ATE 与 CATE。";
+  }
+  return "与当前 CSV 数据特征高度匹配。";
 }
 
 export default function CsvDataProfilerView({
   languageMode,
   onSaveCsvSummary,
 }: CsvDataProfilerViewProps) {
-  const isEn = languageMode === "en";
   const [profile, setProfile] = useState<CsvProfileResult | null>(null);
   const [codeLang, setCodeLang] = useState<"r" | "stata" | "python">("r");
   const [copiedCode, setCopiedCode] = useState(false);
@@ -74,20 +105,28 @@ export default function CsvDataProfilerView({
         <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-emerald-700 dark:text-emerald-400">
           <Sparkles size={13} />
           <span>
-            {isEn
-              ? "100% Browser-Local CSV Profiler · Zero Data Upload"
-              : "Kiểm toán Dữ liệu CSV 100% trên Trình duyệt · Không gửi file lên máy chủ"}
+            {tx(languageMode, {
+              vi: "Kiểm toán Dữ liệu CSV 100% trên Trình duyệt · Không gửi file lên máy chủ",
+              en: "100% Browser-Local CSV Profiler · Zero Data Upload",
+              zh: "100% 浏览器本地 CSV 数据审计 · 零文件上传服务器",
+            })}
           </span>
         </div>
         <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-          {isEn
-            ? "Drop your CSV to audit normality/panel/collinearity & generate matching code"
-            : "Kéo–thả file CSV thật để kiểm toán dữ liệu & tự sinh code R / Stata / Python"}
+          {tx(languageMode, {
+            vi: "Kéo–thả file CSV thật để kiểm toán dữ liệu & tự sinh code R / Stata / Python",
+            en: "Drop your CSV to audit normality/panel/collinearity & generate matching code",
+            zh: "拖放真实 CSV 数据集，自动审计正态性 / 面板结构 / 共线性并生成 R / Stata / Python 代码",
+          })}
         </h2>
 
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
           <span className="text-[11px] font-semibold text-slate-500 mr-1">
-            {isEn ? "Try sample CSV:" : "Thử bộ dữ liệu mẫu:"}
+            {tx(languageMode, {
+              vi: "Thử bộ dữ liệu mẫu:",
+              en: "Try sample CSV:",
+              zh: "试用示例数据集：",
+            })}
           </span>
           {SAMPLE_CSV_DATASETS.map((s) => (
             <button
@@ -96,7 +135,11 @@ export default function CsvDataProfilerView({
               onClick={() => runProfile(s.filename, s.csv)}
               className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer"
             >
-              {isEn ? s.labelEn : s.labelVi}
+              {tx(languageMode, {
+                vi: s.labelVi,
+                en: s.labelEn,
+                zh: SAMPLE_CSV_ZH[s.id] ?? s.labelEn,
+              })}
             </button>
           ))}
         </div>
@@ -112,14 +155,18 @@ export default function CsvDataProfilerView({
           />
           <Upload size={22} className="mx-auto text-emerald-600 mb-2" />
           <div className="text-sm font-bold text-slate-800 dark:text-slate-100">
-            {isEn
-              ? "Click or drop any .csv dataset (survey, panel, or experiment)"
-              : "Bấm chọn hoặc thả file .csv dữ liệu nghiên cứu của bạn"}
+            {tx(languageMode, {
+              vi: "Bấm chọn hoặc thả file .csv dữ liệu nghiên cứu của bạn",
+              en: "Click or drop any .csv dataset (survey, panel, or experiment)",
+              zh: "点击选择或拖放任意 .csv 研究数据集（问卷、面板或实验数据）",
+            })}
           </div>
           <div className="text-xs text-slate-500 mt-1">
-            {isEn
-              ? "Computes Mean, SD, Skewness, Kurtosis, Panel Detection & Collinearity locally."
-              : "Tự động tính Mean, SD, Skewness, Kurtosis, nhận diện Panel và cảnh báo đa cộng tuyến."}
+            {tx(languageMode, {
+              vi: "Tự động tính Mean, SD, Skewness, Kurtosis, nhận diện Panel và cảnh báo đa cộng tuyến.",
+              en: "Computes Mean, SD, Skewness, Kurtosis, Panel Detection & Collinearity locally.",
+              zh: "本地即时计算均值、标准差、偏度、峰度，自动识别面板结构并预警多重共线性。",
+            })}
           </div>
         </label>
 
@@ -131,24 +178,28 @@ export default function CsvDataProfilerView({
                 <div className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
                   {profile.rowCount}
                 </div>
-                <div className="text-[11px] text-slate-500">Rows (N)</div>
+                <div className="text-[11px] text-slate-500">
+                  {tx(languageMode, { vi: "Số dòng (N)", en: "Rows (N)", zh: "样本行数 (N)" })}
+                </div>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                 <div className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
                   {profile.colCount}
                 </div>
-                <div className="text-[11px] text-slate-500">Columns</div>
+                <div className="text-[11px] text-slate-500">
+                  {tx(languageMode, { vi: "Số cột", en: "Columns", zh: "变量列数" })}
+                </div>
               </div>
               <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
                 <div className="font-serif text-xl font-bold text-emerald-700 dark:text-emerald-300">
                   {profile.isPanel
-                    ? "Panel Data"
+                    ? tx(languageMode, { vi: "Dữ liệu bảng", en: "Panel Data", zh: "面板数据" })
                     : profile.likertCount >= 4
                       ? `${profile.likertCount} Likert`
-                      : "Cross-Sec"}
+                      : tx(languageMode, { vi: "Cắt ngang", en: "Cross-Sec", zh: "横截面" })}
                 </div>
                 <div className="text-[11px] text-emerald-700 dark:text-emerald-300">
-                  {isEn ? "Structure" : "Cấu trúc phát hiện"}
+                  {tx(languageMode, { vi: "Cấu trúc phát hiện", en: "Structure", zh: "识别数据结构" })}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
@@ -156,7 +207,7 @@ export default function CsvDataProfilerView({
                   {profile.highCorrelations.length}
                 </div>
                 <div className="text-[11px] text-amber-700 dark:text-amber-300">
-                  |r| ≥ 0.78 Pairs
+                  {tx(languageMode, { vi: "Cặp |r| ≥ 0.78", en: "|r| ≥ 0.78 Pairs", zh: "|r| ≥ 0.78 高相关对" })}
                 </div>
               </div>
             </div>
@@ -168,19 +219,35 @@ export default function CsvDataProfilerView({
                 return (
                   <Link
                     key={rec.slug}
-                    href={`/phuong-phap-nghien-cuu/${rec.slug}`}
+                    href={withLocalePrefix(`/phuong-phap-nghien-cuu/${rec.slug}`, languageMode)}
                     className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800 hover:border-emerald-500 transition flex flex-col justify-between gap-2"
                   >
                     <div>
                       <div className="font-serif font-bold text-base text-slate-900 dark:text-white">
-                        {m ? (isEn ? m.nameEn : m.nameVi) : rec.slug}
+                        {m
+                          ? tx(languageMode, {
+                              vi: m.nameVi,
+                              en: m.nameEn,
+                              zh: METHOD_ZH[m.slug]?.name ?? m.nameEn,
+                            })
+                          : rec.slug}
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-                        {isEn ? rec.reasonEn : rec.reasonVi}
+                        {tx(languageMode, {
+                          vi: rec.reasonVi,
+                          en: rec.reasonEn,
+                          zh: getRecommendedReasonZh(rec.slug, profile),
+                        })}
                       </p>
                     </div>
                     <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
-                      <span>{isEn ? "Open method profile" : "Mở trang phương pháp"}</span>
+                      <span>
+                        {tx(languageMode, {
+                          vi: "Mở trang phương pháp",
+                          en: "Open method profile",
+                          zh: "查看方法档案",
+                        })}
+                      </span>
                       <ArrowRight size={12} />
                     </span>
                   </Link>
@@ -193,7 +260,13 @@ export default function CsvDataProfilerView({
               <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800 text-xs text-amber-950 dark:text-amber-100 flex items-start gap-2">
                 <AlertTriangle size={15} className="text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong>{isEn ? "Collinearity alert: " : "Cảnh báo tương quan cao (nguy cơ VIF): "}</strong>
+                  <strong>
+                    {tx(languageMode, {
+                      vi: "Cảnh báo tương quan cao (nguy cơ VIF): ",
+                      en: "Collinearity alert: ",
+                      zh: "多重共线性预警（VIF 风险）：",
+                    })}
+                  </strong>
                   {profile.highCorrelations
                     .map((p) => `${p.colA} ↔ ${p.colB} (r = ${p.r})`)
                     .join("; ")}
@@ -206,13 +279,13 @@ export default function CsvDataProfilerView({
               <table className="w-full text-xs text-left">
                 <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 font-mono text-[11px]">
                   <tr>
-                    <th className="px-3 py-2">Column</th>
-                    <th className="px-3 py-2">Type</th>
-                    <th className="px-3 py-2">Missing</th>
-                    <th className="px-3 py-2">Mean</th>
-                    <th className="px-3 py-2">SD</th>
-                    <th className="px-3 py-2">Skewness</th>
-                    <th className="px-3 py-2">Kurtosis</th>
+                    <th className="px-3 py-2">{tx(languageMode, { vi: "Cột", en: "Column", zh: "列名" })}</th>
+                    <th className="px-3 py-2">{tx(languageMode, { vi: "Loại", en: "Type", zh: "类型" })}</th>
+                    <th className="px-3 py-2">{tx(languageMode, { vi: "Thiếu", en: "Missing", zh: "缺失率" })}</th>
+                    <th className="px-3 py-2">{tx(languageMode, { vi: "Mean", en: "Mean", zh: "均值" })}</th>
+                    <th className="px-3 py-2">{tx(languageMode, { vi: "SD", en: "SD", zh: "标准差" })}</th>
+                    <th className="px-3 py-2">{tx(languageMode, { vi: "Skewness", en: "Skewness", zh: "偏度" })}</th>
+                    <th className="px-3 py-2">{tx(languageMode, { vi: "Kurtosis", en: "Kurtosis", zh: "峰度" })}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -239,9 +312,11 @@ export default function CsvDataProfilerView({
                 <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
                   <Code2 size={14} />
                   <span>
-                    {isEn
-                      ? `Starter Code Matched to "${profile.filename}"`
-                      : `Mã lệnh khởi đầu khớp đúng tên cột "${profile.filename}"`}
+                    {tx(languageMode, {
+                      vi: `Mã lệnh khởi đầu khớp đúng tên cột "${profile.filename}"`,
+                      en: `Starter Code Matched to "${profile.filename}"`,
+                      zh: `匹配 "${profile.filename}" 精确列名的启动脚本`,
+                    })}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -265,7 +340,11 @@ export default function CsvDataProfilerView({
                     className="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer ml-1"
                   >
                     {copiedCode ? <Check size={11} /> : <Copy size={11} />}
-                    Copy
+                    <span>
+                      {copiedCode
+                        ? tx(languageMode, { vi: "Đã chép", en: "Copied", zh: "已复制" })
+                        : tx(languageMode, { vi: "Chép", en: "Copy", zh: "复制" })}
+                    </span>
                   </button>
                 </div>
               </div>

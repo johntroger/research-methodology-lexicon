@@ -173,7 +173,7 @@ function AiResearchHubContent({
     } catch {
       // Ignore
     }
-    router.push(TAB_ROUTES.tools);
+    router.push(localizePath(TAB_ROUTES.tools));
   };
 
   const handleJumpToPrompt = (promptId: string) => {
@@ -182,7 +182,7 @@ function AiResearchHubContent({
     } catch {
       // Ignore
     }
-    router.push(TAB_ROUTES.prompts);
+    router.push(localizePath(TAB_ROUTES.prompts));
   };
 
   const handleHandoffToolsToDisclosure = (toolIds: string[]) => {
@@ -191,11 +191,8 @@ function AiResearchHubContent({
     } catch {
       // Ignore
     }
-    router.push(TAB_ROUTES.disclosure);
+    router.push(localizePath(TAB_ROUTES.disclosure));
   };
-
-  const isEn = siteLang !== "vi";
-  const isZh = siteLang === "zh";
 
   return (
     <div
@@ -256,7 +253,11 @@ function AiResearchHubContent({
                     >
                       <Icon size={13} className="shrink-0" />
                       <span>
-                        {isZh ? AI_HUB_TABS_ZH[tab.id].label : isEn ? tab.labelEn : tab.labelVi}
+                        {tx({
+                          vi: tab.labelVi,
+                          en: tab.labelEn,
+                          zh: AI_HUB_TABS_ZH[tab.id].label,
+                        })}
                       </span>
                     </Link>
                   );
@@ -322,17 +323,21 @@ function AiResearchHubContent({
           <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                {isEn
-                  ? "Official International AI Publishing Guidelines:"
-                  : "Nguồn chính sách AI xuất bản quốc tế chính thức:"}
+                {tx({
+                  vi: "Nguồn chính sách AI xuất bản quốc tế chính thức:",
+                  en: "Official International AI Publishing Guidelines:",
+                  zh: "国际官方 AI 学术出版指南：",
+                })}
               </div>
               <Link
-                href={TAB_ROUTES.disclosure}
+                href={localizePath(TAB_ROUTES.disclosure)}
                 className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline"
               >
-                {isEn
-                  ? "Open Compliance & Disclosure →"
-                  : "Mở Kiểm tra Tuân thủ & Khai báo →"}
+                {tx({
+                  vi: "Mở Kiểm tra Tuân thủ & Khai báo →",
+                  en: "Open Compliance & Disclosure →",
+                  zh: "打开合规核查与 AI 披露 →",
+                })}
               </Link>
             </div>
             <div className="flex flex-wrap gap-2">

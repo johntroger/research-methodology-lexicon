@@ -67,7 +67,6 @@ export default function WorkflowMapView({
 }: WorkflowMapViewProps) {
   const { localizePath } = useLanguage();
   const isZh = languageMode === "zh";
-  const isEn = languageMode !== "vi";
   const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
   const [selectedStageId, setSelectedStageId] = useState<StageId>(
     projectContext.stageId
@@ -108,9 +107,11 @@ export default function WorkflowMapView({
     setSelectedStageId(ctx.stageId);
     setPlanResult(null);
     onToast(
-      isEn
-        ? "Sample project loaded — recommendations updated instantly"
-        : "Đã nạp đề tài mẫu — gợi ý cập nhật tức thì"
+      t(
+        "Đã nạp đề tài mẫu — gợi ý cập nhật tức thì",
+        "Sample project loaded — recommendations updated instantly",
+        "已加载示例研究主题——建议已实时更新",
+      ),
     );
   };
 
@@ -118,9 +119,11 @@ export default function WorkflowMapView({
     const topicToSend = projectContext.topic.trim();
     if (!topicToSend) {
       onToast(
-        isEn
-          ? "Please enter a research topic or pick a sample project first"
-          : "Vui lòng nhập tên đề tài hoặc chọn 1 đề tài mẫu trước"
+        t(
+          "Vui lòng nhập tên đề tài hoặc chọn 1 đề tài mẫu trước",
+          "Please enter a research topic or pick a sample project first",
+          "请先输入研究主题或选择一个示例研究主题",
+        ),
       );
       return;
     }
@@ -145,15 +148,17 @@ export default function WorkflowMapView({
       if (data?.success && data?.result) {
         setPlanResult(data.result);
         onToast(
-          isEn
-            ? "Personalized AI research plan ready"
-            : "Đã tạo lộ trình AI cá nhân hóa"
+          t(
+            "Đã tạo lộ trình AI cá nhân hóa",
+            "Personalized AI research plan ready",
+            "个性化 AI 科研规划已生成",
+          ),
         );
       } else {
-        onToast(data?.error || (isEn ? "Request failed" : "Có lỗi xảy ra"));
+        onToast(data?.error || t("Có lỗi xảy ra", "Request failed", "请求失败"));
       }
     } catch {
-      onToast(isEn ? "Network error" : "Lỗi kết nối máy chủ");
+      onToast(t("Lỗi kết nối máy chủ", "Network error", "网络连接错误"));
     } finally {
       setLoadingPlan(false);
     }
@@ -162,17 +167,17 @@ export default function WorkflowMapView({
   const handleCopyPlan = async () => {
     if (!planResult) return;
     const text = [
-      `# ${isEn ? "AI Research Plan" : "Lộ trình AI trong Nghiên cứu"}: ${projectContext.topic}`,
+      `# ${t("Lộ trình AI trong Nghiên cứu", "AI Research Plan", "AI 科研规划")}: ${projectContext.topic}`,
       "",
       planResult.executiveSummary,
       "",
-      `## ${isEn ? "Action Steps" : "Các bước hành động"}`,
+      `## ${t("Các bước hành động", "Action Steps", "具体行动步骤")}`,
       ...planResult.actionSteps.map((s, i) => `${i + 1}. ${s}`),
       "",
-      `## ${isEn ? "Potential Gap Angles" : "Hướng khoảng trống tiềm năng"}`,
+      `## ${t("Hướng khoảng trống tiềm năng", "Potential Gap Angles", "潜在研究缺口方向")}`,
       ...planResult.gapAngles.map((s) => `- ${s}`),
       "",
-      `## ${isEn ? "Risk & Ethics Warnings" : "Cảnh báo rủi ro & đạo đức"}`,
+      `## ${t("Cảnh báo rủi ro & đạo đức", "Risk & Ethics Warnings", "风险与伦理预警")}`,
       ...planResult.riskWarnings.map((s) => `- ${s}`),
     ].join("\n");
     try {
@@ -238,11 +243,11 @@ export default function WorkflowMapView({
                 }
                 className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 hover:text-cyan-700 dark:hover:text-cyan-300 transition cursor-pointer"
               >
-                {isZh && SAMPLE_PROJECT_ZH[sample.id]
-                  ? SAMPLE_PROJECT_ZH[sample.id].label
-                  : isEn
-                    ? sample.labelEn
-                    : sample.labelVi}
+                {t(
+                  sample.labelVi,
+                  sample.labelEn,
+                  SAMPLE_PROJECT_ZH[sample.id]?.label ?? sample.labelEn,
+                )}
               </button>
             ))}
           </div>
@@ -315,7 +320,7 @@ export default function WorkflowMapView({
                 >
                   {WORKFLOW_STAGES.map((st) => (
                     <option key={st.id} value={st.id}>
-                      {st.number}. {isZh ? AI_STAGE_ZH[st.id].shortTitle : isEn ? st.shortTitleEn : st.shortTitleVi}
+                      {st.number}. {t(st.shortTitleVi, st.shortTitleEn, AI_STAGE_ZH[st.id].shortTitle)}
                     </option>
                   ))}
                 </select>
@@ -399,11 +404,11 @@ export default function WorkflowMapView({
             <div className={`p-3.5 rounded-xl border text-xs leading-relaxed flex items-start gap-2.5 ${privacyBannerCls}`}>
               <ShieldCheck size={16} className="shrink-0 mt-0.5" />
               <span>
-                {isZh
-                  ? getPrivacyAlertZh(projectContext.privacyLevel)
-                  : isEn
-                    ? instantRec.privacyAlertEn
-                    : instantRec.privacyAlertVi}
+                {t(
+                  instantRec.privacyAlertVi,
+                  instantRec.privacyAlertEn,
+                  getPrivacyAlertZh(projectContext.privacyLevel),
+                )}
               </span>
             </div>
 
@@ -448,11 +453,11 @@ export default function WorkflowMapView({
                           className="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-teal-500 flex items-center justify-between gap-2 transition cursor-pointer"
                         >
                           <span className="truncate">
-                            {isZh && AI_PROMPT_ZH[p.id]
-                              ? AI_PROMPT_ZH[p.id].title
-                              : isEn
-                                ? p.titleEn
-                                : p.titleVi}
+                            {t(
+                              p.titleVi,
+                              p.titleEn,
+                              AI_PROMPT_ZH[p.id]?.title ?? p.titleEn,
+                            )}
                           </span>
                           <ArrowRight size={12} className="shrink-0 text-teal-600" />
                         </button>
@@ -477,7 +482,7 @@ export default function WorkflowMapView({
                       projectContext.researchType,
                       projectContext.outputGoal,
                     )
-                  : isEn
+                  : languageMode === "en"
                     ? instantRec.actionChecklistEn
                     : instantRec.actionChecklistVi
                 ).map((step, i) => (
@@ -501,9 +506,7 @@ export default function WorkflowMapView({
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-600 text-white uppercase">
                   {planResult.engine === "gemini"
                     ? `Gemini AI · ${planResult.modelUsed || "live"}`
-                    : isEn
-                      ? "Smart Rule Engine"
-                      : "Bộ máy Quy tắc Học thuật"}
+                    : t("Bộ máy Quy tắc Học thuật", "Smart Rule Engine", "学术规则引擎")}
                 </span>
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
                   {t("Phân tích Cá nhân hóa cho Đề tài", "Tailored Research Analysis", "定制化研究主题分析")}
@@ -617,7 +620,7 @@ export default function WorkflowMapView({
                   {t(`BƯỚC ${stage.number}`, `STAGE ${stage.number}`, `阶段 ${stage.number}`)}
                 </div>
                 <div className="text-xs font-bold leading-snug">
-                  {isZh ? AI_STAGE_ZH[stage.id].shortTitle : isEn ? stage.shortTitleEn : stage.shortTitleVi}
+                  {t(stage.shortTitleVi, stage.shortTitleEn, AI_STAGE_ZH[stage.id].shortTitle)}
                 </div>
               </button>
             );
@@ -629,10 +632,10 @@ export default function WorkflowMapView({
           <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
             <h4 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1">
               {activeStage.number}.{" "}
-              {isZh ? AI_STAGE_ZH[activeStage.id].title : isEn ? activeStage.titleEn : activeStage.titleVi}
+              {t(activeStage.titleVi, activeStage.titleEn, AI_STAGE_ZH[activeStage.id].title)}
             </h4>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-              {isZh ? AI_STAGE_ZH[activeStage.id].summary : isEn ? activeStage.summaryEn : activeStage.summaryVi}
+              {t(activeStage.summaryVi, activeStage.summaryEn, AI_STAGE_ZH[activeStage.id].summary)}
             </p>
           </div>
 
@@ -643,7 +646,7 @@ export default function WorkflowMapView({
                 <span>{t("Xanh · Nên sử dụng", "Green · Recommended Uses", "绿灯 · 推荐使用")}</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-emerald-950 dark:text-emerald-100 leading-relaxed">
-                {(isZh ? AI_STAGE_ZH[activeStage.id].greenTasks : isEn ? activeStage.greenTasksEn : activeStage.greenTasksVi).map((item, idx) => (
+                {(isZh ? AI_STAGE_ZH[activeStage.id].greenTasks : languageMode === "en" ? activeStage.greenTasksEn : activeStage.greenTasksVi).map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
                     <span>{item}</span>
@@ -658,7 +661,7 @@ export default function WorkflowMapView({
                 <span>{t("Vàng · Cần kiểm chứng chặt", "Amber · Verify (HITL)", "黄灯 · 须人工核验 (HITL)")}</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed">
-                {(isZh ? AI_STAGE_ZH[activeStage.id].amberTasks : isEn ? activeStage.amberTasksEn : activeStage.amberTasksVi).map((item, idx) => (
+                {(isZh ? AI_STAGE_ZH[activeStage.id].amberTasks : languageMode === "en" ? activeStage.amberTasksEn : activeStage.amberTasksVi).map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0" />
                     <span>{item}</span>
@@ -673,7 +676,7 @@ export default function WorkflowMapView({
                 <span>{t("Đỏ · Cấm / Rủi ro rút bài", "Red · Prohibited", "红灯 · 严禁使用")}</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-rose-950 dark:text-rose-100 leading-relaxed">
-                {(isZh ? AI_STAGE_ZH[activeStage.id].redTasks : isEn ? activeStage.redTasksEn : activeStage.redTasksVi).map((item, idx) => (
+                {(isZh ? AI_STAGE_ZH[activeStage.id].redTasks : languageMode === "en" ? activeStage.redTasksEn : activeStage.redTasksVi).map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0" />
                     <span>{item}</span>
@@ -712,11 +715,11 @@ export default function WorkflowMapView({
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-800 hover:bg-cyan-100 transition"
                 >
                   <span>
-                    {isZh
-                      ? AI_STAGE_ZH[activeStage.id].ecosystemLinks[idx] ?? link.labelEn
-                      : isEn
-                        ? link.labelEn
-                        : link.labelVi}
+                    {t(
+                      link.labelVi,
+                      link.labelEn,
+                      AI_STAGE_ZH[activeStage.id].ecosystemLinks[idx] ?? link.labelEn,
+                    )}
                   </span>
                   <ArrowRight size={11} />
                 </Link>

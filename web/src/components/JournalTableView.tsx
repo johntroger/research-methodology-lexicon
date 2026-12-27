@@ -19,9 +19,20 @@ import {
   getJournalKey,
   JournalCriteria,
   SavedJournalEntry,
+  SubmissionStatus,
   SUBMISSION_STATUS_META
 } from "@/lib/journal-storage";
 import { getJournalStrings, JournalLang } from "@/lib/journal-i18n";
+import { tx } from "@/lib/i18n";
+
+const SUBMISSION_STATUS_ZH: Record<SubmissionStatus, string> = {
+  interested: "关注中",
+  drafting: "撰写中",
+  submitted: "已投稿",
+  revising: "修改中 (R&R)",
+  accepted: "已录用",
+  rejected: "已拒稿"
+};
 
 interface JournalTableViewProps {
   items: JournalItemResult[];
@@ -167,9 +178,11 @@ export default function JournalTableView({
                           <span
                             className={`px-1.5 py-0.2 rounded text-[10px] font-semibold border ${SUBMISSION_STATUS_META[savedEntry.submissionStatus].badgeClass}`}
                           >
-                            {languageMode !== "vi"
-                              ? SUBMISSION_STATUS_META[savedEntry.submissionStatus].labelEn
-                              : SUBMISSION_STATUS_META[savedEntry.submissionStatus].labelVi}
+                            {tx(languageMode, {
+                              vi: SUBMISSION_STATUS_META[savedEntry.submissionStatus].labelVi,
+                              en: SUBMISSION_STATUS_META[savedEntry.submissionStatus].labelEn,
+                              zh: SUBMISSION_STATUS_ZH[savedEntry.submissionStatus]
+                            })}
                           </span>
                         )}
                       </div>
@@ -232,7 +245,8 @@ export default function JournalTableView({
                           .join(" | ")}
                       >
                         <span className="font-bold text-indigo-700 dark:text-indigo-300 font-mono">
-                          {item.hdgsnn.maxPoints}đ
+                          {item.hdgsnn.maxPoints}
+                          {tx(languageMode, { vi: "đ", en: " pt", zh: " 分" })}
                         </span>
                         <div className="text-[10px] text-slate-500 truncate max-w-[140px]">
                           {item.hdgsnn.councils[0]?.council}

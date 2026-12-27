@@ -45,7 +45,6 @@ export default function AiToolsDirectoryView({
   onHandoffToDisclosure,
 }: AiToolsDirectoryViewProps) {
   const isZh = languageMode === "zh";
-  const isEn = languageMode !== "vi";
   const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
 
   // Stack Recommender state
@@ -190,11 +189,11 @@ export default function AiToolsDirectoryView({
                 {(Object.keys(TOOL_CATEGORY_LABELS) as ToolCategory[]).map(
                   (cat) => (
                     <option key={cat} value={cat}>
-                      {isZh
-                        ? AI_TOOL_CAT_ZH[cat]
-                        : isEn
-                          ? TOOL_CATEGORY_LABELS[cat].en
-                          : TOOL_CATEGORY_LABELS[cat].vi}
+                      {t(
+                        TOOL_CATEGORY_LABELS[cat].vi,
+                        TOOL_CATEGORY_LABELS[cat].en,
+                        AI_TOOL_CAT_ZH[cat],
+                      )}
                     </option>
                   )
                 )}
@@ -268,7 +267,7 @@ export default function AiToolsDirectoryView({
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300">
-                      #{idx + 1} · {tool.matchScore}% Match
+                      #{idx + 1} · {tool.matchScore}% {t("Khớp", "Match", "匹配")}
                     </span>
                     <span className="text-[10px] font-semibold text-slate-500">
                       {getPricingLabel(tool.pricing)}
@@ -278,11 +277,11 @@ export default function AiToolsDirectoryView({
                     {tool.name}
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {isZh && AI_TOOL_ZH[tool.id]
-                      ? AI_TOOL_ZH[tool.id].bestFor
-                      : isEn
-                        ? tool.bestForEn
-                        : tool.bestForVi}
+                    {t(
+                      tool.bestForVi,
+                      tool.bestForEn,
+                      AI_TOOL_ZH[tool.id]?.bestFor ?? tool.bestForEn,
+                    )}
                   </p>
                 </div>
                 <a
@@ -306,7 +305,7 @@ export default function AiToolsDirectoryView({
               </div>
               {(isZh
                 ? STACK_WORKFLOW_STEPS_ZH
-                : isEn
+                : languageMode === "en"
                   ? stackRec.workflowStepsEn
                   : stackRec.workflowStepsVi
               ).map(
@@ -406,7 +405,7 @@ export default function AiToolsDirectoryView({
             </option>
             {WORKFLOW_STAGES.map((st) => (
               <option key={st.id} value={st.id}>
-                {st.number}. {isZh ? AI_STAGE_ZH[st.id].shortTitle : isEn ? st.shortTitleEn : st.shortTitleVi}
+                {st.number}. {t(st.shortTitleVi, st.shortTitleEn, AI_STAGE_ZH[st.id].shortTitle)}
               </option>
             ))}
           </select>
@@ -425,11 +424,11 @@ export default function AiToolsDirectoryView({
             {(Object.keys(TOOL_CATEGORY_LABELS) as ToolCategory[]).map(
               (cat) => (
                 <option key={cat} value={cat}>
-                  {isZh
-                    ? AI_TOOL_CAT_ZH[cat]
-                    : isEn
-                      ? TOOL_CATEGORY_LABELS[cat].en
-                      : TOOL_CATEGORY_LABELS[cat].vi}
+                  {t(
+                    TOOL_CATEGORY_LABELS[cat].vi,
+                    TOOL_CATEGORY_LABELS[cat].en,
+                    AI_TOOL_CAT_ZH[cat],
+                  )}
                 </option>
               )
             )}
@@ -528,11 +527,11 @@ export default function AiToolsDirectoryView({
                         </span>
                       </div>
                       <span className="text-[11px] font-semibold text-cyan-700 dark:text-cyan-400">
-                        {isZh
-                          ? AI_TOOL_CAT_ZH[tool.category]
-                          : isEn
-                            ? TOOL_CATEGORY_LABELS[tool.category].en
-                            : TOOL_CATEGORY_LABELS[tool.category].vi}
+                        {t(
+                          TOOL_CATEGORY_LABELS[tool.category].vi,
+                          TOOL_CATEGORY_LABELS[tool.category].en,
+                          AI_TOOL_CAT_ZH[tool.category],
+                        )}
                       </span>
                     </div>
                     <span
@@ -544,7 +543,7 @@ export default function AiToolsDirectoryView({
                   </div>
 
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {isZh && zhTool ? zhTool.summary : isEn ? tool.summaryEn : tool.summaryVi}
+                    {t(tool.summaryVi, tool.summaryEn, zhTool?.summary ?? tool.summaryEn)}
                   </p>
 
                   <div className="grid grid-cols-1 gap-2 text-xs">
@@ -552,19 +551,19 @@ export default function AiToolsDirectoryView({
                       <span className="font-bold text-emerald-700 dark:text-emerald-400">
                         {t("Điểm mạnh: ", "Strengths: ", "核心优势：")}
                       </span>
-                      {(isZh && zhTool ? zhTool.strengths : isEn ? tool.strengthsEn : tool.strengthsVi).join(" ")}
+                      {(isZh && zhTool ? zhTool.strengths : languageMode === "en" ? tool.strengthsEn : tool.strengthsVi).join(" ")}
                     </div>
                     <div className="p-2.5 rounded-lg bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-amber-950 dark:text-amber-100">
                       <span className="font-bold text-amber-700 dark:text-amber-400">
                         {t("Lưu ý học thuật: ", "Watch out: ", "学术注意：")}
                       </span>
-                      {(isZh && zhTool ? zhTool.caveats : isEn ? tool.caveatsEn : tool.caveatsVi).join(" ")}
+                      {(isZh && zhTool ? zhTool.caveats : languageMode === "en" ? tool.caveatsEn : tool.caveatsVi).join(" ")}
                     </div>
                   </div>
 
                   <div className="flex items-start gap-2 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                     <Lock size={13} className="shrink-0 mt-0.5 text-slate-400" />
-                    <span>{isZh && zhTool ? zhTool.dataPrivacy : isEn ? tool.dataPrivacyEn : tool.dataPrivacyVi}</span>
+                    <span>{t(tool.dataPrivacyVi, tool.dataPrivacyEn, zhTool?.dataPrivacy ?? tool.dataPrivacyEn)}</span>
                   </div>
                 </div>
 
@@ -573,7 +572,7 @@ export default function AiToolsDirectoryView({
                     <span className="font-semibold text-slate-800 dark:text-slate-200">
                       {t("Phù hợp nhất: ", "Best for: ", "适用场景：")}
                     </span>
-                    {isZh && zhTool ? zhTool.bestFor : isEn ? tool.bestForEn : tool.bestForVi}
+                    {t(tool.bestForVi, tool.bestForEn, zhTool?.bestFor ?? tool.bestForEn)}
                   </div>
                   <a
                     href={tool.url}

@@ -40,9 +40,10 @@ import {
 } from "@/lib/marketing-lab-data";
 import { ScreeningDoc } from "@/lib/marketing-lab-algorithms";
 import BooleanLiveWorkbench from "@/components/marketing-lab/BooleanLiveWorkbench";
+import { type SupportedLanguage, tx, useLanguage } from "@/lib/i18n";
 
 interface BooleanLabViewProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   onToast: (msg: string) => void;
   handoffPayload: HandoffPayload | null;
   onClearHandoff: () => void;
@@ -105,7 +106,11 @@ export default function BooleanLabView({
   onLiveHitsRecorded,
   onSendToScreening,
 }: BooleanLabViewProps) {
-  const isEn = languageMode === "en";
+  const { lang: siteLang } = useLanguage();
+  const activeLang: SupportedLanguage =
+    languageMode === "zh" ? "zh" : siteLang === "zh" ? "zh" : languageMode;
+  const t = (vi: string, en: string, zh: string) => tx(activeLang, { vi, en, zh });
+  const bi = (vi: string, en: string) => (activeLang === "vi" ? vi : en);
 
   const [tab, setTab] = useState<BoolTab>(1);
   const [showIntroHistory, setShowIntroHistory] = useState(false);
@@ -118,10 +123,34 @@ export default function BooleanLabView({
   // Tab 02 state
   const [builderMode, setBuilderMode] = useState<"preset" | "custom">("preset");
   const [presetId, setPresetId] = useState(PRESET_TOPICS[0].id);
-  const [groupALabel, setGroupALabel] = useState("Người xem livestream mua sắm");
-  const [groupBLabel, setGroupBLabel] = useState("Mua sắm bốc đồng");
-  const [groupCLabel, setGroupCLabel] = useState("Thương mại phát trực tiếp (Live Commerce)");
-  const [groupDLabel, setGroupDLabel] = useState("Nhóm bổ sung");
+  const [groupALabel, setGroupALabel] = useState(() =>
+    tx(activeLang, {
+      vi: "Người xem livestream mua sắm",
+      en: "Livestream Shopping Viewers",
+      zh: "直播购物观众",
+    })
+  );
+  const [groupBLabel, setGroupBLabel] = useState(() =>
+    tx(activeLang, {
+      vi: "Mua sắm bốc đồng",
+      en: "Impulse Buying",
+      zh: "冲动购买",
+    })
+  );
+  const [groupCLabel, setGroupCLabel] = useState(() =>
+    tx(activeLang, {
+      vi: "Thương mại phát trực tiếp (Live Commerce)",
+      en: "Live Commerce",
+      zh: "直播电商 (Live Commerce)",
+    })
+  );
+  const [groupDLabel, setGroupDLabel] = useState(() =>
+    tx(activeLang, {
+      vi: "Nhóm bổ sung",
+      en: "Additional Group",
+      zh: "附加概念组",
+    })
+  );
   const [groupATerms, setGroupATerms] = useState<string[]>([
     '"livestream* viewer*"',
     '"live-streaming shopper*"',
@@ -181,15 +210,31 @@ export default function BooleanLabView({
   useEffect(() => {
     if (!handoffPayload) return;
     setBuilderMode("custom");
-    setGroupALabel(handoffPayload.populationLabel || (isEn ? "Population" : "Đối tượng"));
-    setGroupBLabel(handoffPayload.conceptLabel || (isEn ? "Concept" : "Khái niệm"));
-    setGroupCLabel(handoffPayload.contextLabel || (isEn ? "Context" : "Bối cảnh"));
+    setGroupALabel(
+      handoffPayload.populationLabel ||
+        tx(activeLang, { vi: "Đối tượng", en: "Population", zh: "研究对象" })
+    );
+    setGroupBLabel(
+      handoffPayload.conceptLabel ||
+        tx(activeLang, { vi: "Khái niệm", en: "Concept", zh: "核心概念" })
+    );
+    setGroupCLabel(
+      handoffPayload.contextLabel ||
+        tx(activeLang, { vi: "Bối cảnh", en: "Context", zh: "研究情境" })
+    );
     setGroupATerms(handoffPayload.populationTerms);
     setGroupBTerms(handoffPayload.conceptTerms);
     setGroupCTerms(handoffPayload.contextTerms);
     if (handoffPayload.subTerms.length > 0) {
       setShowGroupD(true);
-      setGroupDLabel(handoffPayload.subLabel || (isEn ? "Context modifier" : "Đặc trưng bối cảnh"));
+      setGroupDLabel(
+        handoffPayload.subLabel ||
+          tx(activeLang, {
+            vi: "Đặc trưng bối cảnh",
+            en: "Context modifier",
+            zh: "情境限定特征",
+          })
+      );
       setGroupDTerms(handoffPayload.subTerms);
     }
     setTopology(
@@ -199,12 +244,14 @@ export default function BooleanLabView({
     );
     setTab(2);
     onToast(
-      isEn
-        ? "Imported keyword groups from PCC Lab!"
-        : "Đã nạp bộ từ khóa từ PCC Lab sang Tab 02!"
+      tx(activeLang, {
+        vi: "Đã nạp bộ từ khóa từ PCC Lab sang Tab 02!",
+        en: "Imported keyword groups from PCC Lab!",
+        zh: "已从 PCC Lab 导入关键词组至标签页 02！",
+      })
     );
     onClearHandoff();
-  }, [handoffPayload, isEn, onClearHandoff, onToast]);
+  }, [handoffPayload, activeLang, onClearHandoff, onToast]);
 
   const applyPreset = (id: string) => {
     setPresetId(id);
@@ -214,19 +261,25 @@ export default function BooleanLabView({
     const c = MKT_CONCEPTS.find((x) => x.id === ex.conceptId);
     const ctx = MKT_CONTEXTS.find((x) => x.id === ex.contextId);
     if (p) {
-      setGroupALabel(isEn ? p.en : p.vi);
-      setGroupATerms(p.terms.filter((t) => t.defaultSelected !== false).map((t) => t.term));
+      setGroupALabel(bi(p.vi, p.en));
+      setGroupATerms(p.terms.filter((termItem) => termItem.defaultSelected !== false).map((termItem) => termItem.term));
     }
     if (c) {
-      setGroupBLabel(isEn ? c.en : c.vi);
-      setGroupBTerms(c.terms.filter((t) => t.defaultSelected !== false).map((t) => t.term));
+      setGroupBLabel(bi(c.vi, c.en));
+      setGroupBTerms(c.terms.filter((termItem) => termItem.defaultSelected !== false).map((termItem) => termItem.term));
     }
     if (ctx) {
-      setGroupCLabel(isEn ? ctx.en : ctx.vi);
-      setGroupCTerms(ctx.terms.filter((t) => t.defaultSelected !== false).map((t) => t.term));
+      setGroupCLabel(bi(ctx.vi, ctx.en));
+      setGroupCTerms(ctx.terms.filter((termItem) => termItem.defaultSelected !== false).map((termItem) => termItem.term));
     }
     setTopology("A_AND_B_AND_C");
-    onToast(isEn ? `Loaded preset: ${ex.titleEn}` : `Đã chọn chủ đề mẫu: ${ex.titleVi}`);
+    onToast(
+      t(
+        `Đã chọn chủ đề mẫu: ${ex.titleVi}`,
+        `Loaded preset: ${ex.titleEn}`,
+        `已加载示例主题：${ex.titleEn}`
+      )
+    );
   };
 
   const liveQuery = useMemo(
@@ -246,44 +299,51 @@ export default function BooleanLabView({
   );
 
   const plainExplanation = useMemo(() => {
-    const map: Record<BooleanTopology, { vi: string; en: string }> = {
+    const map: Record<BooleanTopology, { vi: string; en: string; zh: string }> = {
       A_AND_B: {
         vi: "Chỉ lấy bài chứa đồng thời cả nhóm A (Đối tượng) VÀ nhóm B (Khái niệm).",
         en: "Matches papers containing BOTH Group A AND Group B.",
+        zh: "仅匹配同时包含 A 组（研究对象）AND B 组（核心概念）的文献。",
       },
       A_OR_B: {
         vi: "Lấy bài có ít nhất một trong hai nhóm A HOẶC B (rộng hơn).",
         en: "Matches papers containing EITHER Group A OR Group B (broader).",
+        zh: "匹配包含 A 组 OR B 组中任意一组的文献（范围更广）。",
       },
       A_AND_B_AND_C: {
         vi: "Chỉ lấy bài chứa đồng thời cả 3 nhóm: A, B VÀ C (chặt chẽ, chuẩn PCC).",
         en: "Matches papers containing ALL three groups: A, B, AND C.",
+        zh: "仅匹配同时包含 A、B AND C 全部三组的文献（精准，符合 PCC 结构）。",
       },
       A_ONLY: {
         vi: "Chỉ lọc theo nhóm A để đo độ lớn ban đầu của đối tượng.",
         en: "Filters solely by Group A to gauge baseline volume.",
+        zh: "仅按 A 组检索，用于评估研究对象的基线文献规模。",
       },
       A_OR_B_AND_C: {
         vi: "Lấy bài có (A HOẶC B) nhưng bắt buộc phải gắn với bối cảnh C.",
         en: "Matches (A OR B) only when paired with context C.",
+        zh: "匹配包含（A OR B）且必须同时关联情境 C 的文献。",
       },
       A_OR_BC: {
         vi: "Lấy bài có A, HOẶC bài có đồng thời cả B lẫn C.",
         en: "Matches either A alone, OR the intersection of B AND C.",
+        zh: "匹配包含 A 的文献，OR 同时包含 B AND C 的文献。",
       },
       AB_NOT_C: {
         vi: "Lấy bài chứa cả A VÀ B, nhưng LOẠI TRỪ các bài có nhóm C.",
         en: "Matches A AND B while EXCLUDING records matching C.",
+        zh: "匹配同时包含 A AND B 的文献，但 NOT 排除包含 C 组的记录。",
       },
     };
-    return isEn ? map[topology].en : map[topology].vi;
-  }, [topology, isEn]);
+    return tx(activeLang, map[topology]);
+  }, [topology, activeLang]);
 
   const copyText = (id: string, text: string) => {
     if (!text) return;
     navigator.clipboard.writeText(text);
     setCopiedId(id);
-    onToast(isEn ? "Copied!" : "Đã sao chép!");
+    onToast(t("Đã sao chép!", "Copied!", "已复制！"));
     setTimeout(() => setCopiedId(null), 1600);
   };
 
@@ -334,7 +394,13 @@ export default function BooleanLabView({
       newTerm: variantPreview,
     });
     setSelectedVariantTarget({ group: variantTarget.group, term: variantPreview });
-    onToast(isEn ? "Applied syntax variant to query!" : "Đã áp dụng biến thể vào chuỗi!");
+    onToast(
+      t(
+        "Đã áp dụng biến thể vào chuỗi!",
+        "Applied syntax variant to query!",
+        "已将语法变体应用到检索式！"
+      )
+    );
   };
 
   const undoVariant = () => {
@@ -349,12 +415,18 @@ export default function BooleanLabView({
       term: variantHistory.oldTerm,
     });
     setVariantHistory(null);
-    onToast(isEn ? "Reverted previous term." : "Đã hoàn tác từ khóa.");
+    onToast(t("Đã hoàn tác từ khóa.", "Reverted previous term.", "已撤销至原检索词。"));
   };
 
   const handleAppendLog = () => {
     if (!liveQuery) {
-      onToast(isEn ? "Build a query in Tab 02 first." : "Hãy tạo chuỗi ở Tab 02 trước.");
+      onToast(
+        t(
+          "Hãy tạo chuỗi ở Tab 02 trước.",
+          "Build a query in Tab 02 first.",
+          "请先在标签页 02 中构建检索式。"
+        )
+      );
       return;
     }
     const today = new Date().toISOString().slice(0, 10);
@@ -367,14 +439,26 @@ export default function BooleanLabView({
         date: today,
         database: db,
         query: liveQuery,
-        adjustment: isEn ? `Topology: ${topology}` : `Cấu trúc: ${topology} (${scope})`,
-        reason: newLogReason.trim() || (isEn ? "Iterative refinement" : "Tinh chỉnh phạm vi"),
+        adjustment: t(
+          `Cấu trúc: ${topology} (${scope})`,
+          `Topology: ${topology}`,
+          `逻辑结构：${topology} (${scope})`
+        ),
+        reason:
+          newLogReason.trim() ||
+          t("Tinh chỉnh phạm vi", "Iterative refinement", "迭代优化检索范围"),
         hits: newLogHits.trim() || "—",
       },
     ]);
     setNewLogReason("");
     setNewLogHits("");
-    onToast(isEn ? "Added query snapshot to log." : "Đã thêm phiên bản vào nhật ký!");
+    onToast(
+      t(
+        "Đã thêm phiên bản vào nhật ký!",
+        "Added query snapshot to log.",
+        "已将当前检索式版本保存到日志！"
+      )
+    );
   };
 
   const handleDownloadCsv = () => {
@@ -438,7 +522,11 @@ export default function BooleanLabView({
               type="text"
               value={searchVal}
               onChange={(e) => setDictSearch((p) => ({ ...p, [key]: e.target.value }))}
-              placeholder={isEn ? "Search Marketing dictionary..." : "Tìm nhanh trong từ điển..."}
+              placeholder={t(
+                "Tìm nhanh trong từ điển...",
+                "Search Marketing dictionary...",
+                "快速搜索营销学术词典..."
+              )}
               className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
             />
             {matches.length > 0 && (
@@ -448,23 +536,23 @@ export default function BooleanLabView({
                     key={m.id}
                     type="button"
                     onClick={() => {
-                      const defaults = m.terms.filter((t) => t.defaultSelected !== false).map((t) => t.term);
+                      const defaults = m.terms.filter((termItem) => termItem.defaultSelected !== false).map((termItem) => termItem.term);
                       if (key === "A") {
-                        setGroupALabel(isEn ? m.en : m.vi);
+                        setGroupALabel(bi(m.vi, m.en));
                         setGroupATerms(defaults);
                       } else if (key === "B") {
-                        setGroupBLabel(isEn ? m.en : m.vi);
+                        setGroupBLabel(bi(m.vi, m.en));
                         setGroupBTerms(defaults);
                       } else {
-                        setGroupCLabel(isEn ? m.en : m.vi);
+                        setGroupCLabel(bi(m.vi, m.en));
                         setGroupCTerms(defaults);
                       }
                       setDictSearch((p) => ({ ...p, [key]: "" }));
                     }}
                     className="w-full text-left px-3 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
-                    <div className="font-semibold text-slate-900 dark:text-white">{isEn ? m.en : m.vi}</div>
-                    <div className="text-[11px] text-slate-500">{m.terms.map((t) => t.term).join(", ")}</div>
+                    <div className="font-semibold text-slate-900 dark:text-white">{bi(m.vi, m.en)}</div>
+                    <div className="text-[11px] text-slate-500">{m.terms.map((termItem) => termItem.term).join(", ")}</div>
                   </button>
                 ))}
               </div>
@@ -491,7 +579,7 @@ export default function BooleanLabView({
           ))}
           {terms.length === 0 && (
             <span className="text-xs italic text-slate-400">
-              {isEn ? "No terms yet" : "Chưa có từ khóa"}
+              {t("Chưa có từ khóa", "No terms yet", "暂无检索词")}
             </span>
           )}
         </div>
@@ -507,7 +595,11 @@ export default function BooleanLabView({
                 addSynonym(key);
               }
             }}
-            placeholder={isEn ? "Add English synonym..." : "Thêm từ đồng nghĩa tiếng Anh..."}
+            placeholder={t(
+              "Thêm từ đồng nghĩa tiếng Anh...",
+              "Add English synonym...",
+              "添加英文同义检索词..."
+            )}
             className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
           />
           <button
@@ -526,16 +618,18 @@ export default function BooleanLabView({
     <div className="space-y-6">
       {/* Algorithmic Boolean AST Linter + Live OpenAlex Sandbox */}
       <BooleanLiveWorkbench
-        languageMode={languageMode}
+        languageMode={activeLang}
         queryText={savedBooleanQuery || liveQuery}
         onChangeQueryText={(q) => onSaveBooleanQuery?.(q)}
         targetDb={db}
         onSyncFromBuilder={() => {
           onSaveBooleanQuery?.(liveQuery);
           onToast(
-            isEn
-              ? "Synced query from Boolean Builder!"
-              : "Đã đồng bộ chuỗi từ Boolean Builder!"
+            t(
+              "Đã đồng bộ chuỗi từ Boolean Builder!",
+              "Synced query from Boolean Builder!",
+              "已从 Boolean 构建器同步检索式！"
+            )
           );
         }}
         onLiveHitsRecorded={onLiveHitsRecorded}
@@ -547,15 +641,25 @@ export default function BooleanLabView({
       <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white border border-slate-800 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-2 max-w-2xl">
           <span className="text-[11px] font-mono tracking-widest uppercase text-teal-400 font-bold">
-            {isEn ? "Boolean Lab · Marketing Search Workshop" : "Boolean Lab · Hiểu toán tử, tìm đúng phạm vi"}
+            {t(
+              "Boolean Lab · Hiểu toán tử, tìm đúng phạm vi",
+              "Boolean Lab · Marketing Search Workshop",
+              "Boolean Lab · 市场营销布尔检索工作坊"
+            )}
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-tight">
-            {isEn ? "Master operators. Target the right literature." : "Hiểu toán tử. Tìm đúng phạm vi Marketing."}
+            {t(
+              "Hiểu toán tử. Tìm đúng phạm vi Marketing.",
+              "Master operators. Target the right literature.",
+              "精通布尔运算符，精准锁定目标文献"
+            )}
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            {isEn
-              ? "Practice OR / AND / NOT, test wildcards and proximity operators, maintain a PRISMA-S search log, and validate your skills with a 10-question quiz."
-              : "Thực hành OR / AND / NOT, thử nghiệm ký tự đại diện và khoảng cách từ, lưu nhật ký tìm kiếm chuẩn PRISMA-S và tự kiểm tra kiến thức."}
+            {t(
+              "Thực hành OR / AND / NOT, thử nghiệm ký tự đại diện và khoảng cách từ, lưu nhật ký tìm kiếm chuẩn PRISMA-S và tự kiểm tra kiến thức.",
+              "Practice OR / AND / NOT, test wildcards and proximity operators, maintain a PRISMA-S search log, and validate your skills with a 10-question quiz.",
+              "练习 OR / AND / NOT 逻辑组合，测试截词符与邻近运算符，维护符合 PRISMA-S 标准的检索日志，并通过 10 道自测题巩固技能。"
+            )}
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
@@ -564,14 +668,14 @@ export default function BooleanLabView({
             onClick={() => setShowIntroHistory((v) => !v)}
             className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 cursor-pointer transition"
           >
-            {isEn ? "What is Boolean?" : "Boolean dùng để làm gì?"}
+            {t("Boolean dùng để làm gì?", "What is Boolean?", "什么是 Boolean 检索？")}
           </button>
           <button
             type="button"
             onClick={() => setTab(2)}
             className="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition"
           >
-            <span>{isEn ? "Start building" : "Bắt đầu thực hành"}</span>
+            <span>{t("Bắt đầu thực hành", "Start building", "开始构建检索式")}</span>
             <ArrowRight size={14} />
           </button>
         </div>
@@ -580,11 +684,17 @@ export default function BooleanLabView({
       {showIntroHistory && (
         <div className="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
           <strong className="text-slate-900 dark:text-white">
-            {isEn ? "Foundations (George Boole & PRISMA-S):" : "Nền tảng của cách tìm (George Boole & PRISMA-S):"}
+            {t(
+              "Nền tảng của cách tìm (George Boole & PRISMA-S):",
+              "Foundations (George Boole & PRISMA-S):",
+              "理论基础（George Boole 与 PRISMA-S）："
+            )}
           </strong>{" "}
-          {isEn
-            ? "Boolean logic lets Scopus and Web of Science evaluate exact set relationships (union, intersection, exclusion). Documenting every Boolean revision follows PRISMA-S reproducibility standards."
-            : "Logic đại số của George Boole (1854) giúp Scopus và Web of Science tính toán chính xác phép hợp (OR), phép giao (AND) và phép loại trừ (NOT). Ghi lại đầy đủ các phiên bản chuỗi là yêu cầu bắt buộc của PRISMA-S."}
+          {t(
+            "Logic đại số của George Boole (1854) giúp Scopus và Web of Science tính toán chính xác phép hợp (OR), phép giao (AND) và phép loại trừ (NOT). Ghi lại đầy đủ các phiên bản chuỗi là yêu cầu bắt buộc của PRISMA-S.",
+            "Boolean logic lets Scopus and Web of Science evaluate exact set relationships (union, intersection, exclusion). Documenting every Boolean revision follows PRISMA-S reproducibility standards.",
+            "布尔代数逻辑使 Scopus 和 WoS 能够精确计算文献集合的并集（OR）、交集（AND）与差集（NOT）。完整记录每次 Boolean 检索式修订是 PRISMA-S 可复现性标准的核心要求。"
+          )}
         </div>
       )}
 
@@ -594,11 +704,11 @@ export default function BooleanLabView({
         className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"
       >
         {[
-          { id: 1 as BoolTab, code: "01", vi: "Hiểu toán tử", en: "Operators" },
-          { id: 2 as BoolTab, code: "02", vi: "Ghép từ khóa", en: "Query Builder" },
-          { id: 3 as BoolTab, code: "03", vi: "Thử biến thể", en: "Variants" },
-          { id: 4 as BoolTab, code: "04", vi: "Nhật ký tìm kiếm", en: "Search Log" },
-          { id: 5 as BoolTab, code: "05", vi: "Tự kiểm tra", en: "Self-Check" },
+          { id: 1 as BoolTab, code: "01", vi: "Hiểu toán tử", en: "Operators", zh: "运算符解析" },
+          { id: 2 as BoolTab, code: "02", vi: "Ghép từ khóa", en: "Query Builder", zh: "检索式构建" },
+          { id: 3 as BoolTab, code: "03", vi: "Thử biến thể", en: "Variants", zh: "语法变体" },
+          { id: 4 as BoolTab, code: "04", vi: "Nhật ký tìm kiếm", en: "Search Log", zh: "检索日志" },
+          { id: 5 as BoolTab, code: "05", vi: "Tự kiểm tra", en: "Self-Check", zh: "自测练习" },
         ].map((item) => {
           const active = tab === item.id;
           return (
@@ -621,7 +731,7 @@ export default function BooleanLabView({
               >
                 {item.code}
               </span>
-              <span className="truncate">{isEn ? item.en : item.vi}</span>
+              <span className="truncate">{t(item.vi, item.en, item.zh)}</span>
             </button>
           );
         })}
@@ -632,7 +742,7 @@ export default function BooleanLabView({
         <div className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {BOOLEAN_OPERATORS.filter((o) => o.group === "core").map((op) => {
-              const t = TONE_MAP[op.tone];
+              const toneStyle = TONE_MAP[op.tone];
               const isSelected = op.id === activeOp.id;
               return (
                 <button
@@ -642,16 +752,16 @@ export default function BooleanLabView({
                     setSelectedOpId(op.id);
                     setShowOpNote(false);
                   }}
-                  className={`text-left p-5 rounded-2xl border transition cursor-pointer ${t.card} ${isSelected ? t.active : "hover:shadow-sm"}`}
+                  className={`text-left p-5 rounded-2xl border transition cursor-pointer ${toneStyle.card} ${isSelected ? toneStyle.active : "hover:shadow-sm"}`}
                 >
-                  <span className={`inline-block px-3 py-1 rounded-lg font-mono font-bold text-base mb-3 ${t.badge}`}>
+                  <span className={`inline-block px-3 py-1 rounded-lg font-mono font-bold text-base mb-3 ${toneStyle.badge}`}>
                     {op.symbol}
                   </span>
                   <h3 className="font-bold text-base text-slate-900 dark:text-white">
-                    {isEn ? op.nameEn : op.nameVi}
+                    {bi(op.nameVi, op.nameEn)}
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-                    {isEn ? op.shortEn : op.shortVi}
+                    {bi(op.shortVi, op.shortEn)}
                   </p>
                 </button>
               );
@@ -667,16 +777,18 @@ export default function BooleanLabView({
             >
               <Sparkles size={15} className="text-purple-500" />
               <span>
-                {isEn
-                  ? "Parentheses, quotes & advanced syntax (6)"
-                  : "Ngoặc, cụm từ và ký hiệu nâng cao (6)"}
+                {t(
+                  "Ngoặc, cụm từ và ký hiệu nâng cao (6)",
+                  "Parentheses, quotes & advanced syntax (6)",
+                  "括号、引号与高级检索语法（6 项）"
+                )}
               </span>
               {showAdvancedOps ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
             </button>
             {showAdvancedOps && (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {BOOLEAN_OPERATORS.filter((o) => o.group === "advanced").map((op) => {
-                  const t = TONE_MAP[op.tone];
+                  const toneStyle = TONE_MAP[op.tone];
                   const isSelected = op.id === activeOp.id;
                   return (
                     <button
@@ -686,16 +798,16 @@ export default function BooleanLabView({
                         setSelectedOpId(op.id);
                         setShowOpNote(false);
                       }}
-                      className={`text-left p-4 rounded-xl border transition cursor-pointer ${t.card} ${isSelected ? t.active : "hover:shadow-sm"}`}
+                      className={`text-left p-4 rounded-xl border transition cursor-pointer ${toneStyle.card} ${isSelected ? toneStyle.active : "hover:shadow-sm"}`}
                     >
-                      <span className={`inline-block px-2.5 py-0.5 rounded font-mono font-bold text-xs mb-2 ${t.badge}`}>
+                      <span className={`inline-block px-2.5 py-0.5 rounded font-mono font-bold text-xs mb-2 ${toneStyle.badge}`}>
                         {op.symbol}
                       </span>
                       <div className="font-bold text-sm text-slate-900 dark:text-white">
-                        {isEn ? op.nameEn : op.nameVi}
+                        {bi(op.nameVi, op.nameEn)}
                       </div>
                       <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                        {isEn ? op.shortEn : op.shortVi}
+                        {bi(op.shortVi, op.shortEn)}
                       </div>
                     </button>
                   );
@@ -712,7 +824,7 @@ export default function BooleanLabView({
                   {activeOp.symbol}
                 </span>
                 <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
-                  {isEn ? activeOp.nameEn : activeOp.nameVi}
+                  {bi(activeOp.nameVi, activeOp.nameEn)}
                 </h3>
               </div>
               <button
@@ -720,12 +832,12 @@ export default function BooleanLabView({
                 onClick={() => setTab(2)}
                 className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
-                <span>{isEn ? "Practice combining" : "Thực hành kết hợp"}</span>
+                <span>{t("Thực hành kết hợp", "Practice combining", "前往组合演练")}</span>
                 <ArrowRight size={13} />
               </button>
             </div>
             <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-              {isEn ? activeOp.meaningEn : activeOp.meaningVi}
+              {bi(activeOp.meaningVi, activeOp.meaningEn)}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">
@@ -744,12 +856,12 @@ export default function BooleanLabView({
                 className="flex items-center gap-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400 cursor-pointer"
               >
                 <AlertTriangle size={14} />
-                <span>{isEn ? "Important caution" : "Điều cần lưu ý"}</span>
+                <span>{t("Điều cần lưu ý", "Important caution", "注意事项")}</span>
                 {showOpNote ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
               </button>
               {showOpNote && (
                 <p className="mt-2 text-xs text-amber-900 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/40 p-3 rounded-lg border border-amber-200 dark:border-amber-800/70">
-                  {isEn ? activeOp.noteEn : activeOp.noteVi}
+                  {bi(activeOp.noteVi, activeOp.noteEn)}
                 </p>
               )}
             </div>
@@ -770,7 +882,7 @@ export default function BooleanLabView({
                   builderMode === "preset" ? "bg-blue-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                 }`}
               >
-                {isEn ? "Sample Marketing topic" : "Thử chủ đề mẫu"}
+                {t("Thử chủ đề mẫu", "Sample Marketing topic", "试用营销示例主题")}
               </button>
               <button
                 type="button"
@@ -779,7 +891,7 @@ export default function BooleanLabView({
                   builderMode === "custom" ? "bg-purple-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                 }`}
               >
-                {isEn ? "Use my own topic" : "Dùng chủ đề của tôi"}
+                {t("Dùng chủ đề của tôi", "Use my own topic", "使用自定义主题")}
               </button>
             </div>
             {builderMode === "preset" && (
@@ -791,7 +903,7 @@ export default function BooleanLabView({
               >
                 {PRESET_TOPICS.map((ex) => (
                   <option key={ex.id} value={ex.id}>
-                    {isEn ? ex.titleEn : ex.titleVi}
+                    {bi(ex.titleVi, ex.titleEn)}
                   </option>
                 ))}
               </select>
@@ -814,14 +926,24 @@ export default function BooleanLabView({
               className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
             >
               <Plus size={14} />
-              <span>{isEn ? "Add an extra required group (D)" : "Thêm một ý bắt buộc (Nhóm D)"}</span>
+              <span>
+                {t(
+                  "Thêm một ý bắt buộc (Nhóm D)",
+                  "Add an extra required group (D)",
+                  "添加额外必选概念组（D 组）"
+                )}
+              </span>
             </button>
           )}
 
           {/* Topology Selector */}
           <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
-              {isEn ? "Group Relationship Topology" : "Đổi quan hệ giữa các nhóm"}
+              {t(
+                "Đổi quan hệ giữa các nhóm",
+                "Group Relationship Topology",
+                "切换概念组逻辑关系"
+              )}
             </div>
             <div className="flex flex-wrap gap-2">
               {[
@@ -847,7 +969,13 @@ export default function BooleanLabView({
                 onClick={() => setShowMoreTopologies((v) => !v)}
                 className="px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 cursor-pointer flex items-center gap-1"
               >
-                <span>{isEn ? "More & exclusions" : "Cấu trúc khác & loại trừ"}</span>
+                <span>
+                  {t(
+                    "Cấu trúc khác & loại trừ",
+                    "More & exclusions",
+                    "更多组合与排除结构"
+                  )}
+                </span>
                 {showMoreTopologies ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
               </button>
             </div>
@@ -880,7 +1008,11 @@ export default function BooleanLabView({
           <div className="p-5 sm:p-6 rounded-2xl bg-slate-900 dark:bg-slate-950 text-white border border-slate-800 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="text-[11px] font-mono uppercase tracking-widest text-teal-400 font-bold">
-                {isEn ? "Live English Search String" : "Chuỗi tiếng Anh đang tạo"}
+                {t(
+                  "Chuỗi tiếng Anh đang tạo",
+                  "Live English Search String",
+                  "实时生成的英文检索式"
+                )}
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <div className="flex rounded-lg bg-slate-800 p-0.5 border border-slate-700 text-xs font-semibold">
@@ -905,21 +1037,30 @@ export default function BooleanLabView({
                     onClick={() => setScope("all")}
                     className={`px-2.5 py-1 rounded-md cursor-pointer ${scope === "all" ? "bg-slate-600 text-white" : "text-slate-300"}`}
                   >
-                    {isEn ? "Title-Abs-Key" : "Tiêu đề, tóm tắt, từ khóa"}
+                    {t(
+                      "Tiêu đề, tóm tắt, từ khóa",
+                      "Title-Abs-Key",
+                      "标题、摘要与关键词"
+                    )}
                   </button>
                   <button
                     type="button"
                     onClick={() => setScope("title")}
                     className={`px-2.5 py-1 rounded-md cursor-pointer ${scope === "title" ? "bg-slate-600 text-white" : "text-slate-300"}`}
                   >
-                    {isEn ? "Title only" : "Chỉ tiêu đề"}
+                    {t("Chỉ tiêu đề", "Title only", "仅限标题")}
                   </button>
                 </div>
               </div>
             </div>
 
             <pre className="p-4 rounded-xl bg-black/50 border border-slate-800 text-xs sm:text-sm font-mono text-emerald-300 whitespace-pre-wrap break-words">
-              {liveQuery || "(Add at least one term)"}
+              {liveQuery ||
+                t(
+                  "(Hãy thêm ít nhất một từ khóa)",
+                  "(Add at least one term)",
+                  "(请至少添加一个检索词)"
+                )}
             </pre>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -933,7 +1074,7 @@ export default function BooleanLabView({
                 className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 {copiedId === "live" ? <Check size={14} /> : <Copy size={14} />}
-                <span>{isEn ? "Copy query" : "Sao chép chuỗi"}</span>
+                <span>{t("Sao chép chuỗi", "Copy query", "复制检索式")}</span>
               </button>
             </div>
           </div>
@@ -946,12 +1087,20 @@ export default function BooleanLabView({
           <div>
             <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Wand2 size={18} className="text-amber-500" />
-              <span>{isEn ? "Syntax Variant Transformer" : "Thử nghiệm biến thể từ khóa"}</span>
+              <span>
+                {t(
+                  "Thử nghiệm biến thể từ khóa",
+                  "Syntax Variant Transformer",
+                  "关键词语法变体测试器"
+                )}
+              </span>
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              {isEn
-                ? "Pick any active keyword from Tab 02 and preview how quotes, truncation (*), or proximity (W/3 · NEAR/3) transform it."
-                : "Chọn một từ khóa đang có ở Tab 02 để xem trước khi chuyển sang cụm từ chính xác, cắt gốc từ (*) hoặc toán tử khoảng cách."}
+              {t(
+                "Chọn một từ khóa đang có ở Tab 02 để xem trước khi chuyển sang cụm từ chính xác, cắt gốc từ (*) hoặc toán tử khoảng cách.",
+                "Pick any active keyword from Tab 02 and preview how quotes, truncation (*), or proximity (W/3 · NEAR/3) transform it.",
+                "从标签页 02 中任选一个检索词，预览短语引号、词干截断（*）或邻近运算符（W/3 · NEAR/3）的转换效果。"
+              )}
             </p>
           </div>
 
@@ -978,11 +1127,11 @@ export default function BooleanLabView({
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {[
-              { id: "phrase" as const, vi: "Cụm từ", en: "Phrase" },
-              { id: "and_words" as const, vi: "Tách AND", en: "Split AND" },
-              { id: "exact" as const, vi: "Khớp tuyệt đối", en: "Exact" },
-              { id: "wildcard" as const, vi: "Cắt gốc *", en: "Wildcard *" },
-              { id: "proximity" as const, vi: "Khoảng cách", en: "Proximity" },
+              { id: "phrase" as const, vi: "Cụm từ", en: "Phrase", zh: "短语引号" },
+              { id: "and_words" as const, vi: "Tách AND", en: "Split AND", zh: "拆分为 AND" },
+              { id: "exact" as const, vi: "Khớp tuyệt đối", en: "Exact", zh: "精确匹配" },
+              { id: "wildcard" as const, vi: "Cắt gốc *", en: "Wildcard *", zh: "截词符 *" },
+              { id: "proximity" as const, vi: "Khoảng cách", en: "Proximity", zh: "邻近检索" },
             ].map((m) => (
               <button
                 key={m.id}
@@ -994,7 +1143,7 @@ export default function BooleanLabView({
                     : "bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                 }`}
               >
-                {isEn ? m.en : m.vi}
+                {t(m.vi, m.en, m.zh)}
               </button>
             ))}
           </div>
@@ -1003,7 +1152,7 @@ export default function BooleanLabView({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                 <div className="text-[11px] font-mono uppercase text-slate-500 mb-1">
-                  {isEn ? "Current term" : "Cách tìm hiện tại"}
+                  {t("Cách tìm hiện tại", "Current term", "当前检索词")}
                 </div>
                 <code className="text-sm font-mono font-bold text-slate-900 dark:text-white">
                   {variantTarget.term}
@@ -1011,7 +1160,7 @@ export default function BooleanLabView({
               </div>
               <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
                 <div className="text-[11px] font-mono uppercase text-amber-700 dark:text-amber-300 mb-1">
-                  {isEn ? "Preview variant" : "Cách tìm dự kiến"} ({db.toUpperCase()})
+                  {t("Cách tìm dự kiến", "Preview variant", "预览变体")} ({db.toUpperCase()})
                 </div>
                 <code className="text-sm font-mono font-bold text-amber-900 dark:text-amber-100">
                   {variantPreview}
@@ -1026,7 +1175,7 @@ export default function BooleanLabView({
               onClick={applyVariant}
               className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer"
             >
-              {isEn ? "Apply to query" : "Áp dụng vào chuỗi"}
+              {t("Áp dụng vào chuỗi", "Apply to query", "应用到检索式")}
             </button>
             {variantHistory && (
               <button
@@ -1035,7 +1184,7 @@ export default function BooleanLabView({
                 className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw size={13} />
-                <span>{isEn ? "Undo" : "Hoàn tác"}</span>
+                <span>{t("Hoàn tác", "Undo", "撤销")}</span>
               </button>
             )}
           </div>
@@ -1050,12 +1199,20 @@ export default function BooleanLabView({
               <div>
                 <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <ClipboardList size={18} className="text-teal-600 dark:text-teal-400" />
-                  <span>{isEn ? "PRISMA-S Search Log" : "Nhật ký tìm kiếm (PRISMA-S)"}</span>
+                  <span>
+                    {t(
+                      "Nhật ký tìm kiếm (PRISMA-S)",
+                      "PRISMA-S Search Log",
+                      "PRISMA-S 检索日志"
+                    )}
+                  </span>
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  {isEn
-                    ? "Track every query revision, rationale, and hit count for peer-review reproducibility."
-                    : "Lưu lịch sử tinh chỉnh chuỗi, lý do và số lượng bài trả về để đảm bảo minh bạch khi gửi bài."}
+                  {t(
+                    "Lưu lịch sử tinh chỉnh chuỗi, lý do và số lượng bài trả về để đảm bảo minh bạch khi gửi bài.",
+                    "Track every query revision, rationale, and hit count for peer-review reproducibility.",
+                    "记录每次检索式修订、调整理由与命中数量，确保同行评审阶段的可复现性。"
+                  )}
                 </p>
               </div>
               <button
@@ -1064,24 +1221,32 @@ export default function BooleanLabView({
                 className="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 <Download size={14} />
-                <span>{isEn ? "Export CSV" : "Tải nhật ký CSV"}</span>
+                <span>{t("Tải nhật ký CSV", "Export CSV", "导出 CSV 日志")}</span>
               </button>
             </div>
 
             {/* Append Current Query */}
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
               <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                {isEn ? "Log your current live query from Tab 02:" : "Ghi nhận chuỗi hiện tại từ Tab 02:"}
+                {t(
+                  "Ghi nhận chuỗi hiện tại từ Tab 02:",
+                  "Log your current live query from Tab 02:",
+                  "记录标签页 02 当前的实时检索式："
+                )}
               </div>
               <code className="block text-[11px] font-mono text-emerald-700 dark:text-emerald-300 break-words">
-                {liveQuery || "(Chưa có chuỗi)"}
+                {liveQuery || t("(Chưa có chuỗi)", "(No query yet)", "(暂无检索式)")}
               </code>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <input
                   type="text"
                   value={newLogReason}
                   onChange={(e) => setNewLogReason(e.target.value)}
-                  placeholder={isEn ? "Reason for adjustment..." : "Lý do điều chỉnh..."}
+                  placeholder={t(
+                    "Lý do điều chỉnh...",
+                    "Reason for adjustment...",
+                    "调整理由..."
+                  )}
                   className="sm:col-span-2 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
                 />
                 <div className="flex gap-2">
@@ -1089,7 +1254,7 @@ export default function BooleanLabView({
                     type="text"
                     value={newLogHits}
                     onChange={(e) => setNewLogHits(e.target.value)}
-                    placeholder={isEn ? "Hit count" : "Số kết quả"}
+                    placeholder={t("Số kết quả", "Hit count", "命中数")}
                     className="w-24 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
                   />
                   <button
@@ -1097,7 +1262,7 @@ export default function BooleanLabView({
                     onClick={handleAppendLog}
                     className="flex-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
                   >
-                    {isEn ? "Save" : "Lưu dòng"}
+                    {t("Lưu dòng", "Save", "保存")}
                   </button>
                 </div>
               </div>
@@ -1107,11 +1272,11 @@ export default function BooleanLabView({
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
-                    <th className="py-2 pr-3 font-semibold">{isEn ? "Version" : "Phiên bản"}</th>
-                    <th className="py-2 pr-3 font-semibold">{isEn ? "Date / DB" : "Ngày / CSDL"}</th>
-                    <th className="py-2 pr-3 font-semibold">{isEn ? "Adjustment" : "Điều chỉnh"}</th>
-                    <th className="py-2 pr-3 font-semibold">{isEn ? "Reason" : "Lý do"}</th>
-                    <th className="py-2 font-semibold">{isEn ? "Hits" : "Kết quả"}</th>
+                    <th className="py-2 pr-3 font-semibold">{t("Phiên bản", "Version", "版本")}</th>
+                    <th className="py-2 pr-3 font-semibold">{t("Ngày / CSDL", "Date / DB", "日期 / 数据库")}</th>
+                    <th className="py-2 pr-3 font-semibold">{t("Điều chỉnh", "Adjustment", "调整内容")}</th>
+                    <th className="py-2 pr-3 font-semibold">{t("Lý do", "Reason", "理由")}</th>
+                    <th className="py-2 font-semibold">{t("Kết quả", "Hits", "命中数")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -1151,19 +1316,27 @@ export default function BooleanLabView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
-                  {isEn ? "10-Question Marketing Boolean Quiz" : "Trắc nghiệm nhanh Boolean Marketing (10 câu)"}
+                  {t(
+                    "Trắc nghiệm nhanh Boolean Marketing (10 câu)",
+                    "10-Question Marketing Boolean Quiz",
+                    "市场营销 Boolean 检索 10 题自测"
+                  )}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  {isEn ? `Question ${quizIndex + 1} / ${MKT_BOOLEAN_QUIZ.length}` : `Câu ${quizIndex + 1} / ${MKT_BOOLEAN_QUIZ.length}`}
+                  {t(
+                    `Câu ${quizIndex + 1} / ${MKT_BOOLEAN_QUIZ.length}`,
+                    `Question ${quizIndex + 1} / ${MKT_BOOLEAN_QUIZ.length}`,
+                    `第 ${quizIndex + 1} / ${MKT_BOOLEAN_QUIZ.length} 题`
+                  )}
                 </p>
               </div>
               <span className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                {quizScore} / {MKT_BOOLEAN_QUIZ.length} {isEn ? "correct" : "câu đúng"}
+                {quizScore} / {MKT_BOOLEAN_QUIZ.length} {t("câu đúng", "correct", "题正确")}
               </span>
             </div>
 
             <p className="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed">
-              {isEn ? currentQuiz.promptEn : currentQuiz.promptVi}
+              {bi(currentQuiz.promptVi, currentQuiz.promptEn)}
             </p>
 
             <div className="space-y-2">
@@ -1206,7 +1379,7 @@ export default function BooleanLabView({
                     : "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-100"
                 }`}
               >
-                {isEn ? currentQuiz.explanationEn : currentQuiz.explanationVi}
+                {bi(currentQuiz.explanationVi, currentQuiz.explanationEn)}
               </div>
             )}
 
@@ -1218,7 +1391,7 @@ export default function BooleanLabView({
                   onClick={() => setQuizIndex((i) => Math.max(0, i - 1))}
                   className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold disabled:opacity-40 cursor-pointer"
                 >
-                  ← {isEn ? "Prev" : "Câu trước"}
+                  ← {t("Câu trước", "Prev", "上一题")}
                 </button>
                 <button
                   type="button"
@@ -1226,7 +1399,7 @@ export default function BooleanLabView({
                   onClick={() => setQuizIndex((i) => Math.min(MKT_BOOLEAN_QUIZ.length - 1, i + 1))}
                   className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold disabled:opacity-40 cursor-pointer"
                 >
-                  {isEn ? "Next" : "Câu tiếp"} →
+                  {t("Câu tiếp", "Next", "下一题")} →
                 </button>
               </div>
               <div className="flex gap-2">
@@ -1239,7 +1412,7 @@ export default function BooleanLabView({
                   }}
                   className="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
                 >
-                  {isEn ? "Reset quiz" : "Làm lại 10 câu"}
+                  {t("Làm lại 10 câu", "Reset quiz", "重置测验")}
                 </button>
                 <button
                   type="button"
@@ -1249,7 +1422,7 @@ export default function BooleanLabView({
                   }
                   className="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold disabled:opacity-40 cursor-pointer"
                 >
-                  {isEn ? "Check answer" : "Kiểm tra"}
+                  {t("Kiểm tra", "Check answer", "核对答案")}
                 </button>
               </div>
             </div>
@@ -1264,10 +1437,15 @@ export default function BooleanLabView({
             >
               <div>
                 <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-white">
-                  {isEn ? "Hands-on: Fix 3 broken Boolean strings" : "Thực hành sửa 3 chuỗi lỗi"}
+                  {t(
+                    "Thực hành sửa 3 chuỗi lỗi",
+                    "Hands-on: Fix 3 broken Boolean strings",
+                    "实战练习：修复 3 条有误的 Boolean 检索式"
+                  )}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {fixScore} / {MKT_FIXIT_DRILLS.length} {isEn ? "strings fixed" : "chuỗi đã sửa đúng"}
+                  {fixScore} / {MKT_FIXIT_DRILLS.length}{" "}
+                  {t("chuỗi đã sửa đúng", "strings fixed", "条已正确修复")}
                 </p>
               </div>
               {showFixIt ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
@@ -1283,10 +1461,10 @@ export default function BooleanLabView({
                       className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5"
                     >
                       <div className="font-bold text-sm text-slate-900 dark:text-white">
-                        {isEn ? drill.titleEn : drill.titleVi}
+                        {bi(drill.titleVi, drill.titleEn)}
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-300">
-                        {isEn ? drill.promptEn : drill.promptVi}
+                        {bi(drill.promptVi, drill.promptEn)}
                       </p>
                       <input
                         type="text"
@@ -1307,7 +1485,7 @@ export default function BooleanLabView({
                           }
                           className="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold cursor-pointer"
                         >
-                          {isEn ? "Verify string" : "Kiểm tra chuỗi"}
+                          {t("Kiểm tra chuỗi", "Verify string", "验证检索式")}
                         </button>
                         <button
                           type="button"
@@ -1316,7 +1494,7 @@ export default function BooleanLabView({
                           }
                           className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium cursor-pointer"
                         >
-                          {isEn ? "Hint" : "Gợi ý"}
+                          {t("Gợi ý", "Hint", "提示")}
                         </button>
                         <button
                           type="button"
@@ -1325,12 +1503,12 @@ export default function BooleanLabView({
                           }
                           className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium cursor-pointer"
                         >
-                          {isEn ? "Model answer" : "Một cách sửa"}
+                          {t("Một cách sửa", "Model answer", "参考答案")}
                         </button>
                       </div>
                       {fixHintsOpen[drill.id] && (
                         <p className="text-xs text-amber-800 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-lg">
-                          💡 {isEn ? drill.hintEn : drill.hintVi}
+                          💡 {bi(drill.hintVi, drill.hintEn)}
                         </p>
                       )}
                       {fixSolutionOpen[drill.id] && (
@@ -1346,7 +1524,7 @@ export default function BooleanLabView({
                               : "bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200"
                           }`}
                         >
-                          {isEn ? res.feedbackEn : res.feedbackVi}
+                          {bi(res.feedbackVi, res.feedbackEn)}
                         </div>
                       )}
                     </div>

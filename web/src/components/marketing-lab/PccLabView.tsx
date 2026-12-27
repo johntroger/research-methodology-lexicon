@@ -33,11 +33,12 @@ import {
   searchTermEntries,
   formatGroupBoolean,
 } from "@/lib/marketing-lab-data";
+import { tx, type SupportedLanguage } from "@/lib/i18n";
 import { removeVietnameseTones } from "@/lib/vietnamese-normalizer";
 import PccAutoExtractorPanel from "@/components/marketing-lab/PccAutoExtractorPanel";
 
 interface PccLabViewProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   onToast: (msg: string) => void;
   onHandoffToBoolean: (payload: HandoffPayload) => void;
   savedTopicText?: string;
@@ -56,7 +57,7 @@ interface ComboboxProps {
   onSelectEntry: (entry: TermEntry) => void;
   onClear: () => void;
   placeholder: string;
-  isEn: boolean;
+  languageMode: SupportedLanguage;
   guideTitle: string;
 }
 
@@ -99,9 +100,12 @@ function TermCombobox({
   onSelectEntry,
   onClear,
   placeholder,
-  isEn,
+  languageMode,
   guideTitle,
 }: ComboboxProps) {
+  const t = (vi: string, en: string, zh: string) =>
+    tx(languageMode, { vi, en, zh });
+  const useEnData = languageMode !== "vi";
   const [open, setOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -155,7 +159,7 @@ function TermCombobox({
         </div>
         {!required && (
           <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0">
-            {isEn ? "Optional" : "Tùy chọn"}
+            {t("Tùy chọn", "Optional", "可选")}
           </span>
         )}
       </div>
@@ -183,7 +187,7 @@ function TermCombobox({
               <button
                 type="button"
                 onClick={onClear}
-                aria-label={isEn ? "Clear input" : "Xóa nội dung"}
+                aria-label={t("Xóa nội dung", "Clear input", "清空输入")}
                 className="p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X size={14} />
@@ -211,11 +215,17 @@ function TermCombobox({
                     }`}
                   >
                     <div>
-                      <div className="font-semibold text-slate-900 dark:text-white">{isEn ? entry.en : entry.vi}</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">{isEn ? entry.vi : entry.en}</div>
+                      <div className="font-semibold text-slate-900 dark:text-white">
+                        {useEnData ? entry.en : entry.vi}
+                      </div>
+                      {!useEnData && (
+                        <div className="text-xs text-slate-500 dark:text-slate-400">
+                          {entry.en}
+                        </div>
+                      )}
                     </div>
                     <span className="text-[11px] font-mono text-slate-400 shrink-0">
-                      {entry.terms.length} terms
+                      {entry.terms.length} {t("từ khóa", "terms", "个检索词")}
                     </span>
                   </button>
                 </li>
@@ -228,15 +238,15 @@ function TermCombobox({
         {selectedEntry && (
           <div className="space-y-1.5">
             <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              {isEn ? "Mapped English search terms:" : "Từ khóa tiếng Anh gợi ý:"}
+              {t("Từ khóa tiếng Anh gợi ý:", "Mapped English search terms:", "推荐英文检索词：")}
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {selectedEntry.terms.map((t) => (
+              {selectedEntry.terms.map((item) => (
                 <span
-                  key={t.term}
+                  key={item.term}
                   className={`px-2 py-0.5 rounded-md border text-[11px] font-mono ${s.pill}`}
                 >
-                  {t.term}
+                  {item.term}
                 </span>
               ))}
             </div>
@@ -269,7 +279,7 @@ function TermCombobox({
                       : s.pill
                   }`}
                 >
-                  {isEn ? entry.en : entry.vi}
+                  {useEnData ? entry.en : entry.vi}
                 </button>
               ))}
             </div>
@@ -287,7 +297,9 @@ export default function PccLabView({
   savedTopicText = "",
   onSaveTopicText,
 }: PccLabViewProps) {
-  const isEn = languageMode === "en";
+  const t = (vi: string, en: string, zh: string) =>
+    tx(languageMode, { vi, en, zh });
+  const useEnData = languageMode !== "vi";
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [mode, setMode] = useState<ResearchMode>("bibliometric");
@@ -355,23 +367,23 @@ export default function PccLabView({
     kind: "concept" | "population" | "context",
     entry: TermEntry
   ) => {
-    const defaults = entry.terms.filter((t) => t.defaultSelected !== false).map((t) => t.term);
+    const defaults = entry.terms.filter((item) => item.defaultSelected !== false).map((item) => item.term);
     if (kind === "concept") {
       setConceptEntry(entry);
-      setConceptText(isEn ? entry.en : entry.vi);
+      setConceptText(useEnData ? entry.en : entry.vi);
       setSelectedConceptTerms(defaults.length > 0 ? defaults : [entry.terms[0].term]);
     } else if (kind === "population") {
       setPopulationEntry(entry);
-      setPopulationText(isEn ? entry.en : entry.vi);
+      setPopulationText(useEnData ? entry.en : entry.vi);
       setSelectedPopulationTerms(defaults.length > 0 ? defaults : [entry.terms[0].term]);
     } else {
       setContextEntry(entry);
-      setContextText(isEn ? entry.en : entry.vi);
+      setContextText(useEnData ? entry.en : entry.vi);
       setSelectedContextTerms(defaults.length > 0 ? defaults : [entry.terms[0].term]);
       if (entry.subFeature) {
         const subDefaults = entry.subFeature.terms
-          .filter((t) => t.defaultSelected !== false)
-          .map((t) => t.term);
+          .filter((item) => item.defaultSelected !== false)
+          .map((item) => item.term);
         setSelectedSubTerms(subDefaults.length > 0 ? subDefaults : [entry.subFeature.terms[0].term]);
       } else {
         setSelectedSubTerms([]);
@@ -387,15 +399,18 @@ export default function PccLabView({
     if (c) applyEntryDefaults("concept", c);
     if (p) applyEntryDefaults("population", p);
     if (ctx) applyEntryDefaults("context", ctx);
-    setQuestionText(isEn ? ex.questionEn : ex.questionVi);
+    setQuestionText(useEnData ? ex.questionEn : ex.questionVi);
     onToast(
-      isEn
-        ? `Loaded example: ${ex.titleEn}`
-        : `Đã điền ví dụ: ${ex.titleVi}`
+      t(
+        `Đã điền ví dụ: ${ex.titleVi}`,
+        `Loaded example: ${ex.titleEn}`,
+        `已加载示例：${ex.titleEn}`
+      )
     );
   };
 
-  const activeConceptLabel = conceptText.trim() || (isEn ? "your concept" : "khái niệm nghiên cứu");
+  const activeConceptLabel =
+    conceptText.trim() || t("khái niệm nghiên cứu", "your concept", "研究核心概念");
   const activePopulationLabel = populationText.trim();
   const activeContextLabel = contextText.trim();
 
@@ -405,23 +420,27 @@ export default function PccLabView({
   const handleGoToStep2 = () => {
     if (!conceptText.trim()) {
       onToast(
-        isEn
-          ? "Please enter or choose a Concept (C) first."
-          : "Vui lòng nhập hoặc chọn Khái niệm (C) trước."
+        t(
+          "Vui lòng nhập hoặc chọn Khái niệm (C) trước.",
+          "Please enter or choose a Concept (C) first.",
+          "请先输入或选择一个核心概念（C）。"
+        )
       );
       return;
     }
     if (!conceptEntry && !customAck) {
       setShowCustomNotice(true);
       onToast(
-        isEn
-          ? "Please confirm custom term acknowledgment below."
-          : "Vui lòng xác nhận dùng nội dung tự nhập bên dưới."
+        t(
+          "Vui lòng xác nhận dùng nội dung tự nhập bên dưới.",
+          "Please confirm custom term acknowledgment below.",
+          "请先在下方确认使用自定义术语。"
+        )
       );
       return;
     }
     if (!questionText.trim()) {
-      const generated = isEn
+      const generated = useEnData
         ? currentAngle.templateEn[mode](activeConceptLabel, activePopulationLabel, activeContextLabel)
         : currentAngle.templateVi[mode](activeConceptLabel, activePopulationLabel, activeContextLabel);
       setQuestionText(generated);
@@ -435,7 +454,7 @@ export default function PccLabView({
     const ang = MKT_QUESTION_ANGLES.find((a) => a.id === angleId);
     if (ang) {
       setQuestionText(
-        isEn
+        useEnData
           ? ang.templateEn[mode](activeConceptLabel, activePopulationLabel, activeContextLabel)
           : ang.templateVi[mode](activeConceptLabel, activePopulationLabel, activeContextLabel)
       );
@@ -444,7 +463,13 @@ export default function PccLabView({
 
   const handleGoToStep3 = () => {
     if (!questionText.trim()) {
-      onToast(isEn ? "Please enter a research question." : "Vui lòng nhập câu hỏi nghiên cứu.");
+      onToast(
+        t(
+          "Vui lòng nhập câu hỏi nghiên cứu.",
+          "Please enter a research question.",
+          "请输入研究问题。"
+        )
+      );
       return;
     }
     if (!conceptEntry && selectedConceptTerms.length === 0 && conceptText.trim()) {
@@ -503,7 +528,7 @@ export default function PccLabView({
     if (!text) return;
     navigator.clipboard.writeText(text);
     setCopiedId(id);
-    onToast(isEn ? "Copied to clipboard!" : "Đã sao chép vào bộ nhớ tạm!");
+    onToast(t("Đã sao chép vào bộ nhớ tạm!", "Copied to clipboard!", "已复制到剪贴板！"));
     setTimeout(() => setCopiedId(null), 1800);
   };
 
@@ -598,12 +623,8 @@ export default function PccLabView({
             }`}
           >
             {isEnabled
-              ? isEn
-                ? "✓ Included in query"
-                : "✓ Đang dùng trong chuỗi"
-              : isEn
-                ? "+ Include in query"
-                : "+ Thêm vào chuỗi"}
+              ? t("✓ Đang dùng trong chuỗi", "✓ Included in query", "✓ 已纳入检索式")
+              : t("+ Thêm vào chuỗi", "+ Include in query", "+ 加入检索式")}
           </button>
         </div>
 
@@ -646,7 +667,7 @@ export default function PccLabView({
                 <AlertTriangle size={14} className="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
                 <span>
                   <strong className="font-mono">{w.term}:</strong>{" "}
-                  {isEn ? w.warningEn || w.warningVi : w.warningVi}
+                  {useEnData ? w.warningEn || w.warningVi : w.warningVi}
                 </span>
               </div>
             ))}
@@ -666,11 +687,11 @@ export default function PccLabView({
                 addCustomTerm(groupKey, setSelected);
               }
             }}
-            placeholder={
-              isEn
-                ? "Add custom English term (e.g., \"brand equity\")"
-                : "Thêm từ khóa tiếng Anh (VD: \"brand equity\")"
-            }
+            placeholder={t(
+              "Thêm từ khóa tiếng Anh (VD: \"brand equity\")",
+              "Add custom English term (e.g., \"brand equity\")",
+              "添加自定义英文检索词（如 \"brand equity\"）"
+            )}
             className="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
           />
           <button
@@ -679,7 +700,7 @@ export default function PccLabView({
             className="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition cursor-pointer shrink-0 flex items-center gap-1"
           >
             <Plus size={13} />
-            <span>{isEn ? "Add" : "Thêm"}</span>
+            <span>{t("Thêm", "Add", "添加")}</span>
           </button>
         </div>
       </div>
@@ -699,9 +720,11 @@ export default function PccLabView({
           if (context) applyEntryDefaults("context", context);
           setStep(1);
           onToast(
-            isEn
-              ? "Auto-filled extracted P–C–C into Builder!"
-              : "Đã tự động điền P–C–C vào PCC Builder!"
+            t(
+              "Đã tự động điền P–C–C vào PCC Builder!",
+              "Auto-filled extracted P–C–C into Builder!",
+              "已自动将提取的 P–C–C 填充到构建器！"
+            )
           );
         }}
       />
@@ -709,9 +732,9 @@ export default function PccLabView({
       {/* Step Progress Bar */}
       <div className="no-print flex flex-wrap items-center justify-center gap-2 sm:gap-4 p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
         {[
-          { num: 1 as const, code: "01", vi: "Xác định PCC", en: "Define PCC", color: "bg-blue-600" },
-          { num: 2 as const, code: "02", vi: "Chọn câu hỏi", en: "Select Question", color: "bg-purple-600" },
-          { num: 3 as const, code: "03", vi: "Chọn từ khóa", en: "Build Keywords", color: "bg-teal-600" },
+          { num: 1 as const, code: "01", vi: "Xác định PCC", en: "Define PCC", zh: "确定 PCC", color: "bg-blue-600" },
+          { num: 2 as const, code: "02", vi: "Chọn câu hỏi", en: "Select Question", zh: "选择研究问题", color: "bg-purple-600" },
+          { num: 3 as const, code: "03", vi: "Chọn từ khóa", en: "Build Keywords", zh: "构建检索词", color: "bg-teal-600" },
         ].map((item, idx) => {
           const isCurrent = step === item.num;
           const isPast = step > item.num;
@@ -735,7 +758,7 @@ export default function PccLabView({
                 >
                   {isPast ? <Check size={13} /> : item.code}
                 </span>
-                <span>{isEn ? item.en : item.vi}</span>
+                <span>{tx(languageMode, item)}</span>
               </button>
               {idx < 2 && (
                 <ArrowRight size={14} className="text-slate-300 dark:text-slate-600 hidden sm:block" />
@@ -753,10 +776,18 @@ export default function PccLabView({
             <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
               <div>
                 <span className="text-[11px] font-mono font-bold tracking-widest uppercase text-blue-600 dark:text-blue-400">
-                  {isEn ? "Step 01 · Scope your Marketing review" : "Bước 01 · Khoanh vùng đề tài Marketing"}
+                  {t(
+                    "Bước 01 · Khoanh vùng đề tài Marketing",
+                    "Step 01 · Scope your Marketing review",
+                    "步骤 01 · 界定营销综述主题范围"
+                  )}
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
-                  {isEn ? "Choose research type & PCC components" : "Chọn loại nghiên cứu và xác định PCC"}
+                  {t(
+                    "Chọn loại nghiên cứu và xác định PCC",
+                    "Choose research type & PCC components",
+                    "选择研究类型并确定 PCC 要素"
+                  )}
                 </h2>
               </div>
 
@@ -771,12 +802,14 @@ export default function PccLabView({
                   }`}
                 >
                   <div className="font-bold text-sm text-slate-900 dark:text-white">
-                    {isEn ? "Bibliometric analysis" : "Trắc lượng thư mục"}
+                    {t("Trắc lượng thư mục", "Bibliometric analysis", "文献计量分析")}
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                    {isEn
-                      ? "Trends, citation networks, co-occurrence clusters (Donthu et al., 2021)."
-                      : "Xu hướng, mạng lưới đồng trích dẫn, cụm chủ đề (Donthu et al., 2021)."}
+                    {t(
+                      "Xu hướng, mạng lưới đồng trích dẫn, cụm chủ đề (Donthu et al., 2021).",
+                      "Trends, citation networks, co-occurrence clusters (Donthu et al., 2021).",
+                      "发表趋势、共被引网络与关键词共现聚类（Donthu et al., 2021）。"
+                    )}
                   </p>
                 </button>
                 <button
@@ -789,12 +822,14 @@ export default function PccLabView({
                   }`}
                 >
                   <div className="font-bold text-sm text-slate-900 dark:text-white">
-                    {isEn ? "Scoping / SLR review" : "Tổng quan phạm vi (Scoping)"}
+                    {t("Tổng quan phạm vi (Scoping)", "Scoping / SLR review", "范围综述 / 系统综述（Scoping / SLR）")}
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                    {isEn
-                      ? "Concepts, scales, mechanisms, evidence gaps (JBI & SPAR-4-SLR)."
-                      : "Khái niệm, thang đo, cơ chế, bằng chứng & khoảng trống (JBI & SPAR-4-SLR)."}
+                    {t(
+                      "Khái niệm, thang đo, cơ chế, bằng chứng & khoảng trống (JBI & SPAR-4-SLR).",
+                      "Concepts, scales, mechanisms, evidence gaps (JBI & SPAR-4-SLR).",
+                      "构念定义、测量量表、作用机制与证据缺口（JBI & SPAR-4-SLR）。"
+                    )}
                   </p>
                 </button>
               </div>
@@ -809,29 +844,33 @@ export default function PccLabView({
                 >
                   <span className="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
                     <Info size={16} className="text-blue-600 dark:text-blue-400" />
-                    <span>{isEn ? "What is the PCC framework?" : "PCC là gì?"}</span>
+                    <span>{t("PCC là gì?", "What is the PCC framework?", "什么是 PCC 框架？")}</span>
                   </span>
                   {showPccTheory ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                 </button>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                  {isEn
-                    ? "Developed by JBI for scoping reviews and adapted effectively to bibliometric marketing queries: Concept (what), Population (who), and Context (where/which channel)."
-                    : "Khung do Viện Joanna Briggs (JBI) đề xuất cho tổng quan phạm vi và rất hữu ích để thiết kế câu hỏi trắc lượng thư mục Marketing: Khái niệm (C), Đối tượng (P), Bối cảnh (C)."}
+                  {t(
+                    "Khung do Viện Joanna Briggs (JBI) đề xuất cho tổng quan phạm vi và rất hữu ích để thiết kế câu hỏi trắc lượng thư mục Marketing: Khái niệm (C), Đối tượng (P), Bối cảnh (C).",
+                    "Developed by JBI for scoping reviews and adapted effectively to bibliometric marketing queries: Concept (what), Population (who), and Context (where/which channel).",
+                    "由 JBI 提出并广泛用于范围综述与营销文献计量检索的构念框架：核心概念（Concept）、研究对象（Population）与研究情境（Context）。"
+                  )}
                 </p>
                 {showPccTheory && (
                   <ul className="mt-3 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 border-t border-slate-200/70 dark:border-slate-800 pt-3">
-                    <li><strong className="text-purple-700 dark:text-purple-300">C · Concept:</strong> {isEn ? "Core construct (e.g., Brand Trust, Impulse Buying)." : "Biến/khái niệm trung tâm (VD: Niềm tin thương hiệu, Mua bốc đồng)."}</li>
-                    <li><strong className="text-blue-700 dark:text-blue-300">P · Population:</strong> {isEn ? "Target consumers or firms (e.g., Gen Z, SMEs)." : "Nhóm khách hàng/doanh nghiệp (VD: Gen Z, B2B buyers)."}</li>
-                    <li><strong className="text-teal-700 dark:text-teal-300">C · Context:</strong> {isEn ? "Channel, industry, or market (e.g., Live Commerce, Vietnam)." : "Kênh, ngành hàng, thị trường (VD: Live Commerce, Việt Nam)."}</li>
+                    <li><strong className="text-purple-700 dark:text-purple-300">C · Concept:</strong> {t("Biến/khái niệm trung tâm (VD: Niềm tin thương hiệu, Mua bốc đồng).", "Core construct (e.g., Brand Trust, Impulse Buying).", "核心构念或变量（如 Brand Trust、Impulse Buying）。")}</li>
+                    <li><strong className="text-blue-700 dark:text-blue-300">P · Population:</strong> {t("Nhóm khách hàng/doanh nghiệp (VD: Gen Z, B2B buyers).", "Target consumers or firms (e.g., Gen Z, SMEs).", "目标消费者或企业群体（如 Z 世代、中小企业）。")}</li>
+                    <li><strong className="text-teal-700 dark:text-teal-300">C · Context:</strong> {t("Kênh, ngành hàng, thị trường (VD: Live Commerce, Việt Nam).", "Channel, industry, or market (e.g., Live Commerce, Vietnam).", "渠道、行业或市场情境（如直播电商、新兴市场）。")}</li>
                   </ul>
                 )}
               </div>
               <div className="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800 flex items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 <Sparkles size={13} className="text-amber-500" />
                 <span>
-                  {isEn
-                    ? "36 Marketing examples · 65 bilingual terms"
-                    : "36 ví dụ Marketing · 65 thuật ngữ song ngữ"}
+                  {t(
+                    "36 ví dụ Marketing · 65 thuật ngữ song ngữ",
+                    "36 Marketing examples · 65 bilingual terms",
+                    "36 个营销研究示例 · 65 个标准化检索词条"
+                  )}
                 </span>
               </div>
             </div>
@@ -843,12 +882,14 @@ export default function PccLabView({
               <div>
                 <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
                   <BookOpen size={17} className="text-blue-600 dark:text-blue-400" />
-                  <span>{isEn ? "Marketing Example Library" : "Tìm ví dụ Marketing"}</span>
+                  <span>{t("Tìm ví dụ Marketing", "Marketing Example Library", "营销研究示例库")}</span>
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  {isEn
-                    ? `Showing ${Math.min(exVisibleCount, filteredExamples.length)} / ${filteredExamples.length} examples — click any card to autofill PCC.`
-                    : `Hiển thị ${Math.min(exVisibleCount, filteredExamples.length)} / ${filteredExamples.length} ví dụ — bấm để điền nhanh vào 3 ô PCC.`}
+                  {t(
+                    `Hiển thị ${Math.min(exVisibleCount, filteredExamples.length)} / ${filteredExamples.length} ví dụ — bấm để điền nhanh vào 3 ô PCC.`,
+                    `Showing ${Math.min(exVisibleCount, filteredExamples.length)} / ${filteredExamples.length} examples — click any card to autofill PCC.`,
+                    `当前显示 ${Math.min(exVisibleCount, filteredExamples.length)} / ${filteredExamples.length} 个示例 — 点击任意卡片即可自动填充 PCC。`
+                  )}
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -861,7 +902,7 @@ export default function PccLabView({
                       setExQuery(e.target.value);
                       setExVisibleCount(6);
                     }}
-                    placeholder={isEn ? "Search topic..." : "Tìm chủ đề..."}
+                    placeholder={t("Tìm chủ đề...", "Search topic...", "搜索主题...")}
                     className="pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 w-full sm:w-52"
                   />
                 </div>
@@ -871,13 +912,13 @@ export default function PccLabView({
                     setExCategory(e.target.value);
                     setExVisibleCount(6);
                   }}
-                  aria-label={isEn ? "Filter by Marketing category" : "Lọc nhóm chủ đề Marketing"}
+                  aria-label={t("Lọc nhóm chủ đề Marketing", "Filter by Marketing category", "按营销类别筛选")}
                   className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                 >
-                  <option value="all">{isEn ? "All categories (10)" : "Tất cả nhóm (10)"}</option>
+                  <option value="all">{t("Tất cả nhóm (10)", "All categories (10)", "全部分类（10）")}</option>
                   {MKT_CATEGORIES.map((cat) => (
                     <option key={cat.id} value={cat.id}>
-                      {isEn ? cat.en : cat.vi}
+                      {useEnData ? cat.en : cat.vi}
                     </option>
                   ))}
                 </select>
@@ -896,14 +937,14 @@ export default function PccLabView({
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-300 truncate">
-                        {isEn ? cat?.en : cat?.vi}
+                        {useEnData ? cat?.en : cat?.vi}
                       </span>
                       <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
                         {ex.mode === "bibliometric" ? "Biblio" : "Scoping"}
                       </span>
                     </div>
                     <div className="font-semibold text-sm text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-300 transition">
-                      {isEn ? ex.titleEn : ex.titleVi}
+                      {useEnData ? ex.titleEn : ex.titleVi}
                     </div>
                   </button>
                 );
@@ -917,9 +958,11 @@ export default function PccLabView({
                   onClick={() => setExVisibleCount((c) => c + 6)}
                   className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
                 >
-                  {isEn
-                    ? `Show 6 more (${filteredExamples.length - exVisibleCount} left)`
-                    : `Xem thêm 6 ví dụ (còn ${filteredExamples.length - exVisibleCount})`}
+                  {t(
+                    `Xem thêm 6 ví dụ (còn ${filteredExamples.length - exVisibleCount})`,
+                    `Show 6 more (${filteredExamples.length - exVisibleCount} left)`,
+                    `再显示 6 个示例（剩余 ${filteredExamples.length - exVisibleCount} 个）`
+                  )}
                 </button>
               </div>
             )}
@@ -928,16 +971,16 @@ export default function PccLabView({
           {/* 3 PCC Combobox Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <TermCombobox
-              label={isEn ? "Concept (Core construct)" : "Concept (Khái niệm)"}
+              label={t("Concept (Khái niệm)", "Concept (Core construct)", "Concept（核心概念）")}
               badge="C"
               required
               accent="purple"
               entries={MKT_CONCEPTS}
               value={conceptText}
               selectedEntry={conceptEntry}
-              onChangeText={(t) => {
-                setConceptText(t);
-                if (conceptEntry && t !== (isEn ? conceptEntry.en : conceptEntry.vi)) {
+              onChangeText={(txt) => {
+                setConceptText(txt);
+                if (conceptEntry && txt !== (useEnData ? conceptEntry.en : conceptEntry.vi)) {
                   setConceptEntry(null);
                 }
               }}
@@ -947,20 +990,24 @@ export default function PccLabView({
                 setConceptEntry(null);
                 setSelectedConceptTerms([]);
               }}
-              placeholder={isEn ? "e.g., brand trust, impulse buying..." : "VD: niềm tin thương hiệu, mua bốc đồng..."}
-              isEn={isEn}
-              guideTitle={isEn ? "Browse Concepts" : "Định hướng C"}
+              placeholder={t(
+                "VD: niềm tin thương hiệu, mua bốc đồng...",
+                "e.g., brand trust, impulse buying...",
+                "例如：brand trust、impulse buying..."
+              )}
+              languageMode={languageMode}
+              guideTitle={t("Định hướng C", "Browse Concepts", "浏览核心概念 C")}
             />
             <TermCombobox
-              label={isEn ? "Population (Target group)" : "Population (Đối tượng)"}
+              label={t("Population (Đối tượng)", "Population (Target group)", "Population（研究对象）")}
               badge="P"
               accent="blue"
               entries={MKT_POPULATIONS}
               value={populationText}
               selectedEntry={populationEntry}
-              onChangeText={(t) => {
-                setPopulationText(t);
-                if (populationEntry && t !== (isEn ? populationEntry.en : populationEntry.vi)) {
+              onChangeText={(txt) => {
+                setPopulationText(txt);
+                if (populationEntry && txt !== (useEnData ? populationEntry.en : populationEntry.vi)) {
                   setPopulationEntry(null);
                 }
               }}
@@ -970,20 +1017,24 @@ export default function PccLabView({
                 setPopulationEntry(null);
                 setSelectedPopulationTerms([]);
               }}
-              placeholder={isEn ? "e.g., Gen Z, SMEs, online shoppers..." : "VD: Gen Z, SMEs, người mua online..."}
-              isEn={isEn}
-              guideTitle={isEn ? "Browse Populations" : "Định hướng P"}
+              placeholder={t(
+                "VD: Gen Z, SMEs, người mua online...",
+                "e.g., Gen Z, SMEs, online shoppers...",
+                "例如：Gen Z、SMEs、online shoppers..."
+              )}
+              languageMode={languageMode}
+              guideTitle={t("Định hướng P", "Browse Populations", "浏览研究对象 P")}
             />
             <TermCombobox
-              label={isEn ? "Context (Channel / Market)" : "Context (Bối cảnh)"}
+              label={t("Context (Bối cảnh)", "Context (Channel / Market)", "Context（研究情境）")}
               badge="C"
               accent="teal"
               entries={MKT_CONTEXTS}
               value={contextText}
               selectedEntry={contextEntry}
-              onChangeText={(t) => {
-                setContextText(t);
-                if (contextEntry && t !== (isEn ? contextEntry.en : contextEntry.vi)) {
+              onChangeText={(txt) => {
+                setContextText(txt);
+                if (contextEntry && txt !== (useEnData ? contextEntry.en : contextEntry.vi)) {
                   setContextEntry(null);
                   setSelectedSubTerms([]);
                 }
@@ -995,9 +1046,13 @@ export default function PccLabView({
                 setSelectedContextTerms([]);
                 setSelectedSubTerms([]);
               }}
-              placeholder={isEn ? "e.g., live commerce, TikTok, Vietnam..." : "VD: live commerce, TikTok, Việt Nam..."}
-              isEn={isEn}
-              guideTitle={isEn ? "Browse Contexts" : "Định hướng C"}
+              placeholder={t(
+                "VD: live commerce, TikTok, Việt Nam...",
+                "e.g., live commerce, TikTok, Vietnam...",
+                "例如：live commerce、TikTok、emerging markets..."
+              )}
+              languageMode={languageMode}
+              guideTitle={t("Định hướng C", "Browse Contexts", "浏览研究情境 C")}
             />
           </div>
 
@@ -1009,18 +1064,22 @@ export default function PccLabView({
               className="w-full flex items-center justify-between text-xs font-semibold text-amber-900 dark:text-amber-200 cursor-pointer"
             >
               <span>
-                {isEn
-                  ? "My topic is not listed in suggestions"
-                  : "Vấn đề của tôi chưa có trong gợi ý"}
+                {t(
+                  "Vấn đề của tôi chưa có trong gợi ý",
+                  "My topic is not listed in suggestions",
+                  "我的研究主题不在推荐列表中"
+                )}
               </span>
               {showCustomNotice ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             </button>
             {showCustomNotice && (
               <div className="mt-2.5 space-y-2 text-xs text-amber-900 dark:text-amber-200">
                 <p>
-                  {isEn
-                    ? "You can type any custom Marketing concept directly into the PCC inputs above. Please double-check English synonyms before searching Scopus/Web of Science."
-                    : "Bạn hoàn toàn có thể nhập thuật ngữ riêng vào 3 ô PCC bên trên. Hãy tự kiểm chứng từ đồng nghĩa tiếng Anh chuẩn học thuật trước khi chạy trên Scopus/Web of Science."}
+                  {t(
+                    "Bạn hoàn toàn có thể nhập thuật ngữ riêng vào 3 ô PCC bên trên. Hãy tự kiểm chứng từ đồng nghĩa tiếng Anh chuẩn học thuật trước khi chạy trên Scopus/Web of Science.",
+                    "You can type any custom Marketing concept directly into the PCC inputs above. Please double-check English synonyms before searching Scopus/Web of Science.",
+                    "您可以直接在上方 3 个 PCC 输入框中键入自定义营销构念。在 Scopus / Web of Science 执行检索前，请自行核对标准英文同义词。"
+                  )}
                 </p>
                 <label className="flex items-center gap-2 cursor-pointer font-medium">
                   <input
@@ -1030,9 +1089,11 @@ export default function PccLabView({
                     className="rounded border-amber-400"
                   />
                   <span>
-                    {isEn
-                      ? "I want to use my custom term and will verify English keywords myself."
-                      : "Tôi muốn dùng nội dung này và sẽ tự kiểm tra thuật ngữ tiếng Anh."}
+                    {t(
+                      "Tôi muốn dùng nội dung này và sẽ tự kiểm tra thuật ngữ tiếng Anh.",
+                      "I want to use my custom term and will verify English keywords myself.",
+                      "我确认使用自定义内容，并将自行核查英文检索词。"
+                    )}
                   </span>
                 </label>
               </div>
@@ -1046,7 +1107,7 @@ export default function PccLabView({
               onClick={handleGoToStep2}
               className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition flex items-center gap-2 cursor-pointer"
             >
-              <span>{isEn ? "Explore research questions" : "Khám phá câu hỏi"}</span>
+              <span>{t("Khám phá câu hỏi", "Explore research questions", "探索研究问题")}</span>
               <ArrowRight size={16} />
             </button>
           </div>
@@ -1061,8 +1122,8 @@ export default function PccLabView({
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-200">
                 {mode === "bibliometric"
-                  ? isEn ? "Bibliometric" : "Trắc lượng thư mục"
-                  : isEn ? "Scoping Review" : "Tổng quan phạm vi"}
+                  ? t("Trắc lượng thư mục", "Bibliometric", "文献计量")
+                  : t("Tổng quan phạm vi", "Scoping Review", "范围综述")}
               </span>
               <span className="px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 font-medium">
                 C: {activeConceptLabel}
@@ -1084,7 +1145,7 @@ export default function PccLabView({
               className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
             >
               <ArrowLeft size={13} />
-              <span>{isEn ? "Edit PCC" : "Chỉnh PCC"}</span>
+              <span>{t("Chỉnh PCC", "Edit PCC", "修改 PCC")}</span>
             </button>
           </div>
 
@@ -1092,7 +1153,7 @@ export default function PccLabView({
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                {isEn ? "Choose a research question angle" : "Chọn góc nhìn câu hỏi nghiên cứu"}
+                {t("Chọn góc nhìn câu hỏi nghiên cứu", "Choose a research question angle", "选择研究问题切入角度")}
               </h2>
               <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                 {Math.min(anglesVisible, MKT_QUESTION_ANGLES.length)} / {MKT_QUESTION_ANGLES.length}
@@ -1102,7 +1163,7 @@ export default function PccLabView({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {MKT_QUESTION_ANGLES.slice(0, anglesVisible).map((ang) => {
                 const selected = selectedAngleId === ang.id;
-                const qPreview = isEn
+                const qPreview = useEnData
                   ? ang.templateEn[mode](activeConceptLabel, activePopulationLabel, activeContextLabel)
                   : ang.templateVi[mode](activeConceptLabel, activePopulationLabel, activeContextLabel);
                 return (
@@ -1121,7 +1182,7 @@ export default function PccLabView({
                         {ang.code}
                       </span>
                       <span className="font-bold text-sm text-slate-900 dark:text-white">
-                        {isEn ? ang.labelEn : ang.labelVi}
+                        {useEnData ? ang.labelEn : ang.labelVi}
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -1139,7 +1200,7 @@ export default function PccLabView({
                   onClick={() => setAnglesVisible((v) => Math.min(v + 3, MKT_QUESTION_ANGLES.length))}
                   className="px-4 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                 >
-                  {isEn ? "Show 3 more angles" : "Xem thêm 3 góc nhìn"}
+                  {t("Xem thêm 3 góc nhìn", "Show 3 more angles", "展开更多 3 个角度")}
                 </button>
               )}
               {anglesVisible > 3 && (
@@ -1148,7 +1209,7 @@ export default function PccLabView({
                   onClick={() => setAnglesVisible(3)}
                   className="px-4 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
                 >
-                  {isEn ? "Collapse" : "Thu gọn câu hỏi"}
+                  {t("Thu gọn câu hỏi", "Collapse", "收起问题")}
                 </button>
               )}
             </div>
@@ -1157,7 +1218,7 @@ export default function PccLabView({
           {/* Editable Question Box */}
           <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
             <label className="block text-xs font-mono font-bold tracking-wider uppercase text-purple-700 dark:text-purple-400">
-              {isEn ? "Your research question" : "Câu hỏi của bạn"}
+              {t("Câu hỏi của bạn", "Your research question", "您的研究问题")}
             </label>
             <textarea
               rows={3}
@@ -1173,26 +1234,32 @@ export default function PccLabView({
                 className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer"
               >
                 <Info size={14} className="text-purple-600 dark:text-purple-400" />
-                <span>{isEn ? "Goal, data needed, approach & limitations" : "Mục tiêu, dữ liệu và giới hạn"}</span>
+                <span>
+                  {t(
+                    "Mục tiêu, dữ liệu và giới hạn",
+                    "Goal, data needed, approach & limitations",
+                    "研究目标、所需数据、方法与局限性"
+                  )}
+                </span>
                 {showAngleGuide ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
               </button>
               {showAngleGuide && (
                 <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div className="font-bold text-slate-900 dark:text-white mb-1">{isEn ? "Goal" : "Mục tiêu"}</div>
-                    <p className="text-slate-600 dark:text-slate-400">{isEn ? currentAngle.goalEn : currentAngle.goalVi}</p>
+                    <div className="font-bold text-slate-900 dark:text-white mb-1">{t("Mục tiêu", "Goal", "研究目标")}</div>
+                    <p className="text-slate-600 dark:text-slate-400">{useEnData ? currentAngle.goalEn : currentAngle.goalVi}</p>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div className="font-bold text-slate-900 dark:text-white mb-1">{isEn ? "Data needed" : "Dữ liệu cần có"}</div>
-                    <p className="text-slate-600 dark:text-slate-400">{isEn ? currentAngle.dataNeededEn : currentAngle.dataNeededVi}</p>
+                    <div className="font-bold text-slate-900 dark:text-white mb-1">{t("Dữ liệu cần có", "Data needed", "所需数据")}</div>
+                    <p className="text-slate-600 dark:text-slate-400">{useEnData ? currentAngle.dataNeededEn : currentAngle.dataNeededVi}</p>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div className="font-bold text-slate-900 dark:text-white mb-1">{isEn ? "Approach" : "Cách tiếp cận"}</div>
-                    <p className="text-slate-600 dark:text-slate-400">{isEn ? currentAngle.approachEn : currentAngle.approachVi}</p>
+                    <div className="font-bold text-slate-900 dark:text-white mb-1">{t("Cách tiếp cận", "Approach", "分析方法")}</div>
+                    <p className="text-slate-600 dark:text-slate-400">{useEnData ? currentAngle.approachEn : currentAngle.approachVi}</p>
                   </div>
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <div className="font-bold text-slate-900 dark:text-white mb-1">{isEn ? "Limitations" : "Giới hạn kết luận"}</div>
-                    <p className="text-slate-600 dark:text-slate-400">{isEn ? currentAngle.limitationsEn : currentAngle.limitationsVi}</p>
+                    <div className="font-bold text-slate-900 dark:text-white mb-1">{t("Giới hạn kết luận", "Limitations", "结论局限")}</div>
+                    <p className="text-slate-600 dark:text-slate-400">{useEnData ? currentAngle.limitationsEn : currentAngle.limitationsVi}</p>
                   </div>
                 </div>
               )}
@@ -1204,7 +1271,7 @@ export default function PccLabView({
                 onClick={handleGoToStep3}
                 className="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-md transition flex items-center gap-2 cursor-pointer"
               >
-                <span>{isEn ? "Suggest keywords" : "Đề xuất từ khóa"}</span>
+                <span>{t("Đề xuất từ khóa", "Suggest keywords", "生成检索词建议")}</span>
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -1219,7 +1286,7 @@ export default function PccLabView({
           <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="text-[11px] font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400 font-bold mb-1">
-                {isEn ? "Selected research question" : "Câu hỏi đang xây dựng từ khóa"}
+                {t("Câu hỏi đang xây dựng từ khóa", "Selected research question", "当前构建检索词的研究问题")}
               </div>
               <p className="font-serif text-base sm:text-lg text-slate-900 dark:text-white font-semibold">
                 {questionText}
@@ -1231,7 +1298,7 @@ export default function PccLabView({
               className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 shrink-0 cursor-pointer"
             >
               <ArrowLeft size={13} />
-              <span>{isEn ? "Change question" : "Đổi hoặc sửa câu hỏi"}</span>
+              <span>{t("Đổi hoặc sửa câu hỏi", "Change question", "修改研究问题")}</span>
             </button>
           </div>
 
@@ -1239,10 +1306,12 @@ export default function PccLabView({
           <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 flex items-start gap-3 text-xs sm:text-sm text-amber-900 dark:text-amber-100">
             <AlertTriangle size={18} className="shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
             <div>
-              <strong>{isEn ? "Methodological note:" : "Lưu ý phương pháp:"}</strong>{" "}
-              {isEn
-                ? "Toggle individual English synonyms carefully. Broad terms may require an extra Context block (AND) to keep Marketing relevance high. Always pilot your query and inspect the first 20–30 titles."
-                : "Hãy bật/tắt từng từ đồng nghĩa tiếng Anh cẩn thận. Các từ rộng nên đi kèm nhóm Bối cảnh (AND) để giữ đúng phạm vi Marketing. Luôn chạy thử và đọc nhanh 20–30 tiêu đề đầu tiên."}
+              <strong>{t("Lưu ý phương pháp:", "Methodological note:", "方法学提示：")}</strong>{" "}
+              {t(
+                "Hãy bật/tắt từng từ đồng nghĩa tiếng Anh cẩn thận. Các từ rộng nên đi kèm nhóm Bối cảnh (AND) để giữ đúng phạm vi Marketing. Luôn chạy thử và đọc nhanh 20–30 tiêu đề đầu tiên.",
+                "Toggle individual English synonyms carefully. Broad terms may require an extra Context block (AND) to keep Marketing relevance high. Always pilot your query and inspect the first 20–30 titles.",
+                "请谨慎启用或停用英文同义词。较宽泛的术语建议搭配研究情境（AND）组块，以保持营销领域相关性。正式检索前请先试检并浏览前 20–30 篇文献标题。"
+              )}
             </div>
           </div>
 
@@ -1251,7 +1320,11 @@ export default function PccLabView({
             {renderTermGroupCard({
               groupKey: "concept",
               badge: "C",
-              title: isEn ? `Concept: ${activeConceptLabel}` : `Concept · Khái niệm: ${activeConceptLabel}`,
+              title: t(
+                `Concept · Khái niệm: ${activeConceptLabel}`,
+                `Concept: ${activeConceptLabel}`,
+                `核心概念（Concept）：${activeConceptLabel}`
+              ),
               accent: "purple",
               entry: conceptEntry,
               selected: selectedConceptTerms,
@@ -1262,7 +1335,11 @@ export default function PccLabView({
               renderTermGroupCard({
                 groupKey: "population",
                 badge: "P",
-                title: isEn ? `Population: ${activePopulationLabel}` : `Population · Đối tượng: ${activePopulationLabel}`,
+                title: t(
+                  `Population · Đối tượng: ${activePopulationLabel}`,
+                  `Population: ${activePopulationLabel}`,
+                  `研究对象（Population）：${activePopulationLabel}`
+                ),
                 accent: "blue",
                 entry: populationEntry,
                 selected: selectedPopulationTerms,
@@ -1273,7 +1350,11 @@ export default function PccLabView({
               renderTermGroupCard({
                 groupKey: "context",
                 badge: "C",
-                title: isEn ? `Context: ${activeContextLabel}` : `Context · Bối cảnh: ${activeContextLabel}`,
+                title: t(
+                  `Context · Bối cảnh: ${activeContextLabel}`,
+                  `Context: ${activeContextLabel}`,
+                  `研究情境（Context）：${activeContextLabel}`
+                ),
                 accent: "teal",
                 entry: contextEntry,
                 selected: selectedContextTerms,
@@ -1284,7 +1365,7 @@ export default function PccLabView({
               renderTermGroupCard({
                 groupKey: "sub",
                 badge: "C+",
-                title: isEn ? contextEntry.subFeature.labelEn : contextEntry.subFeature.labelVi,
+                title: useEnData ? contextEntry.subFeature.labelEn : contextEntry.subFeature.labelVi,
                 accent: "teal",
                 entry: null,
                 selected: selectedSubTerms,
@@ -1299,10 +1380,18 @@ export default function PccLabView({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="text-[11px] font-mono tracking-widest uppercase text-teal-400 font-bold">
-                  {isEn ? "Format 01 · Ready for database" : "Dạng 01 · Dùng trên cơ sở dữ liệu"}
+                  {t(
+                    "Dạng 01 · Dùng trên cơ sở dữ liệu",
+                    "Format 01 · Ready for database",
+                    "格式 01 · 数据库直接检索式"
+                  )}
                 </div>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  {isEn ? "Paste directly into Advanced Search." : "Dán trực tiếp vào ô Advanced Search."}
+                  {t(
+                    "Dán trực tiếp vào ô Advanced Search.",
+                    "Paste directly into Advanced Search.",
+                    "可直接粘贴至高级检索（Advanced Search）框。"
+                  )}
                 </p>
               </div>
               <div className="flex items-center rounded-lg bg-slate-800 p-1 border border-slate-700 text-xs font-semibold">
@@ -1328,7 +1417,8 @@ export default function PccLabView({
             </div>
 
             <pre className="p-4 rounded-xl bg-black/50 border border-slate-800 text-xs sm:text-sm font-mono text-emerald-300 whitespace-pre-wrap break-words leading-relaxed">
-              {fullDatabaseQuery || (isEn ? "(Select at least one keyword)" : "(Chọn ít nhất một từ khóa)")}
+              {fullDatabaseQuery ||
+                t("(Chọn ít nhất một từ khóa)", "(Select at least one keyword)", "（请至少选择一个检索词）")}
             </pre>
 
             <div className="flex justify-end">
@@ -1340,8 +1430,8 @@ export default function PccLabView({
                 {copiedId === "full" ? <Check size={14} /> : <Copy size={14} />}
                 <span>
                   {copiedId === "full"
-                    ? isEn ? "Copied" : "Đã sao chép"
-                    : isEn ? "Copy full query" : "Sao chép chuỗi đầy đủ"}
+                    ? t("Đã sao chép", "Copied", "已复制")
+                    : t("Sao chép chuỗi đầy đủ", "Copy full query", "复制完整检索式")}
                 </span>
               </button>
             </div>
@@ -1351,7 +1441,11 @@ export default function PccLabView({
           <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-[11px] font-mono tracking-widest uppercase text-slate-500 dark:text-slate-400 font-bold">
-                {isEn ? "Format 02 · Manual copy by group" : "Dạng 02 · Sao chép và ghép thủ công"}
+                {t(
+                  "Dạng 02 · Sao chép và ghép thủ công",
+                  "Format 02 · Manual copy by group",
+                  "格式 02 · 分组复制与手动拼接"
+                )}
               </div>
               <button
                 type="button"
@@ -1359,7 +1453,7 @@ export default function PccLabView({
                 className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 {copiedId === "manual" ? <Check size={13} /> : <Copy size={13} />}
-                <span>{isEn ? "Copy combined string" : "Sao chép bộ từ khóa"}</span>
+                <span>{t("Sao chép bộ từ khóa", "Copy combined string", "复制组合检索词")}</span>
               </button>
             </div>
             <div className="space-y-2.5">
@@ -1387,7 +1481,7 @@ export default function PccLabView({
                         className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 shrink-0 cursor-pointer flex items-center gap-1"
                       >
                         {copiedId === g.id ? <Check size={12} /> : <Copy size={12} />}
-                        <span>{isEn ? "Copy" : "Sao chép nhóm"}</span>
+                        <span>{t("Sao chép nhóm", "Copy", "复制本组")}</span>
                       </button>
                     </div>
                     {idx < arr.length - 1 && (
@@ -1408,7 +1502,7 @@ export default function PccLabView({
               className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 cursor-pointer"
             >
               <Info size={14} />
-              <span>{isEn ? "Search verification checklist" : "Kiểm tra chuỗi tìm kiếm"}</span>
+              <span>{t("Kiểm tra chuỗi tìm kiếm", "Search verification checklist", "检索式核查清单")}</span>
               {showCheckTips ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             </button>
 
@@ -1419,7 +1513,7 @@ export default function PccLabView({
                 className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer"
               >
                 <Download size={14} />
-                <span>{isEn ? "Download (.txt)" : "Tải kết quả"}</span>
+                <span>{t("Tải kết quả", "Download (.txt)", "下载结果（.txt）")}</span>
               </button>
               <button
                 type="button"
@@ -1427,7 +1521,7 @@ export default function PccLabView({
                 className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer"
               >
                 <Printer size={14} />
-                <span>{isEn ? "Print / PDF" : "In / Lưu PDF"}</span>
+                <span>{t("In / Lưu PDF", "Print / PDF", "打印 / 保存 PDF")}</span>
               </button>
               <button
                 type="button"
@@ -1441,7 +1535,7 @@ export default function PccLabView({
                     contextTerms: enabledGroups.context ? selectedContextTerms : [],
                     subTerms: enabledGroups.sub ? selectedSubTerms : [],
                     subLabel: contextEntry?.subFeature
-                      ? isEn
+                      ? useEnData
                         ? contextEntry.subFeature.labelEn
                         : contextEntry.subFeature.labelVi
                       : undefined,
@@ -1450,7 +1544,7 @@ export default function PccLabView({
                 }
                 className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm cursor-pointer transition"
               >
-                <span>{isEn ? "Continue in Boolean Lab" : "Tiếp tục với Boolean"}</span>
+                <span>{t("Tiếp tục với Boolean", "Continue in Boolean Lab", "前往 Boolean 实训台")}</span>
                 <ArrowRight size={14} />
               </button>
             </div>
@@ -1458,9 +1552,27 @@ export default function PccLabView({
 
           {showCheckTips && (
             <ul className="p-4 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 space-y-1.5 list-disc pl-8">
-              <li>{isEn ? "Verify every OR synonym block is wrapped in parentheses." : "Kiểm tra mọi nhóm từ đồng nghĩa OR đều đã được bọc trong ngoặc đơn ( )."}</li>
-              <li>{isEn ? "Check that at least 3–5 known seminal marketing papers appear in the hits." : "Đảm bảo 3–5 bài báo kinh điển bạn đã biết đều nằm trong kết quả trả về."}</li>
-              <li>{isEn ? "Export the exact string, database name, run date, and hit count to Boolean Lab Tab 04." : "Lưu lại nguyên văn chuỗi, CSDL, ngày chạy và số kết quả ở tab Nhật ký tìm kiếm của Boolean Lab."}</li>
+              <li>
+                {t(
+                  "Kiểm tra mọi nhóm từ đồng nghĩa OR đều đã được bọc trong ngoặc đơn ( ).",
+                  "Verify every OR synonym block is wrapped in parentheses.",
+                  "确认每个 OR 同义词组块均已用圆括号 ( ) 括起。"
+                )}
+              </li>
+              <li>
+                {t(
+                  "Đảm bảo 3–5 bài báo kinh điển bạn đã biết đều nằm trong kết quả trả về.",
+                  "Check that at least 3–5 known seminal marketing papers appear in the hits.",
+                  "核查已知的 3–5 篇领域经典营销文献是否均出现在检索结果中。"
+                )}
+              </li>
+              <li>
+                {t(
+                  "Lưu lại nguyên văn chuỗi, CSDL, ngày chạy và số kết quả ở tab Nhật ký tìm kiếm của Boolean Lab.",
+                  "Export the exact string, database name, run date, and hit count to Boolean Lab Tab 04.",
+                  "将完整检索式、数据库名称、检索日期和命中数记录在 Boolean Lab 的检索日志中。"
+                )}
+              </li>
             </ul>
           )}
         </div>
@@ -1474,9 +1586,11 @@ export default function PccLabView({
           className="w-full flex items-center justify-between text-left py-2 cursor-pointer"
         >
           <span className="font-serif font-bold text-lg text-slate-900 dark:text-white">
-            {isEn
-              ? "Methodological Foundation: JBI, PCC & SPAR-4-SLR in Marketing"
-              : "Cơ sở phương pháp JBI, PCC & SPAR-4-SLR trong Marketing"}
+            {t(
+              "Cơ sở phương pháp JBI, PCC & SPAR-4-SLR trong Marketing",
+              "Methodological Foundation: JBI, PCC & SPAR-4-SLR in Marketing",
+              "方法学基础：营销研究中的 JBI、PCC 与 SPAR-4-SLR"
+            )}
           </span>
           {showMethodFoundation ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
         </button>
@@ -1484,29 +1598,41 @@ export default function PccLabView({
           <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
             <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
               <div className="font-mono text-[11px] font-bold text-blue-600 dark:text-blue-400">01 · SCOPING & SLR</div>
-              <h4 className="font-bold text-slate-900 dark:text-white">{isEn ? "Review transparency" : "Với nghiên cứu tổng quan"}</h4>
+              <h4 className="font-bold text-slate-900 dark:text-white">
+                {t("Với nghiên cứu tổng quan", "Review transparency", "综述透明度")}
+              </h4>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                {isEn
-                  ? "Paul et al. (2021) SPAR-4-SLR stresses clear assembly, arrangement, and assessment protocols. Scoping reviews map conceptual evidence before narrow meta-analyses."
-                  : "Giao thức SPAR-4-SLR (Paul et al., 2021) yêu cầu quy trình thu thập, sàng lọc và tổng hợp minh bạch để bài tổng quan Marketing đạt chuẩn Q1."}
+                {t(
+                  "Giao thức SPAR-4-SLR (Paul et al., 2021) yêu cầu quy trình thu thập, sàng lọc và tổng hợp minh bạch để bài tổng quan Marketing đạt chuẩn Q1.",
+                  "Paul et al. (2021) SPAR-4-SLR stresses clear assembly, arrangement, and assessment protocols. Scoping reviews map conceptual evidence before narrow meta-analyses.",
+                  "SPAR-4-SLR 协议（Paul et al., 2021）强调清晰透明的文献收集、整理与评估流程，确保营销系统综述达到 Q1 期刊标准。"
+                )}
               </p>
             </div>
             <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
               <div className="font-mono text-[11px] font-bold text-purple-600 dark:text-purple-400">02 · PCC FORMULA</div>
-              <h4 className="font-bold text-slate-900 dark:text-white">{isEn ? "Balanced query design" : "Với công thức PCC"}</h4>
+              <h4 className="font-bold text-slate-900 dark:text-white">
+                {t("Với công thức PCC", "Balanced query design", "均衡检索式设计")}
+              </h4>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                {isEn
-                  ? "Unlike clinical PICO, PCC avoids forcing an intervention/comparator when researching constructs such as Brand Love, eWOM, or AI Personalization."
-                  : "Khác PICO của y khoa, PCC không ép phải có biến can thiệp/đối chứng nên rất phù hợp với các khái niệm Marketing như Tình yêu thương hiệu, eWOM hay Cá nhân hóa AI."}
+                {t(
+                  "Khác PICO của y khoa, PCC không ép phải có biến can thiệp/đối chứng nên rất phù hợp với các khái niệm Marketing như Tình yêu thương hiệu, eWOM hay Cá nhân hóa AI.",
+                  "Unlike clinical PICO, PCC avoids forcing an intervention/comparator when researching constructs such as Brand Love, eWOM, or AI Personalization.",
+                  "不同于医学领域的 PICO，PCC 不强制要求干预/对照组，因而高度契合品牌之爱、电子口碑（eWOM）与 AI 个性化等营销构念。"
+                )}
               </p>
             </div>
             <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
               <div className="font-mono text-[11px] font-bold text-teal-600 dark:text-teal-400">03 · BIBLIOMETRICS</div>
-              <h4 className="font-bold text-slate-900 dark:text-white">{isEn ? "Corpus integrity" : "Với trắc lượng thư mục"}</h4>
+              <h4 className="font-bold text-slate-900 dark:text-white">
+                {t("Với trắc lượng thư mục", "Corpus integrity", "语料完整性")}
+              </h4>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                {isEn
-                  ? "Donthu et al. (2021) caution that bibliometric maps are only as reliable as the search string: missing synonyms distort thematic clusters."
-                  : "Donthu et al. (2021) nhấn mạnh chất lượng bản đồ VOSviewer/Bibliometrix phụ thuộc trực tiếp vào độ chuẩn của chuỗi từ khóa Boolean đầu vào."}
+                {t(
+                  "Donthu et al. (2021) nhấn mạnh chất lượng bản đồ VOSviewer/Bibliometrix phụ thuộc trực tiếp vào độ chuẩn của chuỗi từ khóa Boolean đầu vào.",
+                  "Donthu et al. (2021) caution that bibliometric maps are only as reliable as the search string: missing synonyms distort thematic clusters.",
+                  "Donthu et al.（2021）指出，VOSviewer / Bibliometrix 图谱的可靠性直接取决于输入 Boolean 检索式的完备性，遗漏同义词会导致主题聚类失真。"
+                )}
               </p>
             </div>
           </div>

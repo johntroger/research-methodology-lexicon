@@ -22,6 +22,7 @@ import {
   analyzeRelevanceFeedback,
   ScreeningDoc,
 } from "@/lib/marketing-lab-algorithms";
+import { type SupportedLanguage, tx, useLanguage } from "@/lib/i18n";
 
 interface LiveWorkItem {
   id: string;
@@ -44,7 +45,7 @@ interface LiveSearchResult {
 }
 
 interface BooleanLiveWorkbenchProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   queryText: string;
   onChangeQueryText: (q: string) => void;
   targetDb: DatabaseSyntax;
@@ -67,7 +68,12 @@ export default function BooleanLiveWorkbench({
   onSendToScreening,
   onToast,
 }: BooleanLiveWorkbenchProps) {
-  const isEn = languageMode === "en";
+  const { lang: siteLang } = useLanguage();
+  const activeLang: SupportedLanguage =
+    languageMode === "zh" ? "zh" : siteLang === "zh" ? "zh" : languageMode;
+  const t = (vi: string, en: string, zh: string) => tx(activeLang, { vi, en, zh });
+  const bi = (vi: string, en: string) => (activeLang === "vi" ? vi : en);
+
   const [yearFrom, setYearFrom] = useState(2016);
   const [yearTo, setYearTo] = useState(2026);
   const [loadingLive, setLoadingLive] = useState(false);
@@ -93,17 +99,23 @@ export default function BooleanLiveWorkbench({
     try {
       await navigator.clipboard.writeText(text);
       setCopiedKey(key);
-      onToast(isEn ? "Copied to clipboard" : "Đã sao chép");
+      onToast(t("Đã sao chép", "Copied to clipboard", "已复制到剪贴板"));
       setTimeout(() => setCopiedKey(null), 1800);
     } catch {
-      onToast(isEn ? "Copy failed" : "Không thể sao chép");
+      onToast(t("Không thể sao chép", "Copy failed", "复制失败"));
     }
   };
 
   const handleRunLiveSearch = async () => {
     const qToRun = lint.openAlexQuery || queryText.trim();
     if (!qToRun) {
-      onToast(isEn ? "Enter a Boolean query first" : "Vui lòng nhập chuỗi Boolean trước");
+      onToast(
+        t(
+          "Vui lòng nhập chuỗi Boolean trước",
+          "Enter a Boolean query first",
+          "请先输入 Boolean 检索式"
+        )
+      );
       return;
     }
     setLoadingLive(true);
@@ -125,15 +137,23 @@ export default function BooleanLiveWorkbench({
         setLiveResult(data.result);
         onLiveHitsRecorded?.(data.result.totalHits);
         onToast(
-          isEn
-            ? `Found ${data.result.totalHits.toLocaleString("en-US")} real articles on OpenAlex`
-            : `Tìm thấy ${data.result.totalHits.toLocaleString("vi-VN")} bài báo thật trên OpenAlex`
+          t(
+            `Tìm thấy ${data.result.totalHits.toLocaleString("vi-VN")} bài báo thật trên OpenAlex`,
+            `Found ${data.result.totalHits.toLocaleString("en-US")} real articles on OpenAlex`,
+            `在 OpenAlex 中找到 ${data.result.totalHits.toLocaleString("zh-CN")} 篇真实文献`
+          )
         );
       } else {
-        setLiveError(data?.error || "Search failed");
+        setLiveError(data?.error || t("Truy vấn thất bại", "Search failed", "检索失败"));
       }
     } catch {
-      setLiveError(isEn ? "Network error reaching OpenAlex" : "Lỗi kết nối OpenAlex");
+      setLiveError(
+        t(
+          "Lỗi kết nối OpenAlex",
+          "Network error reaching OpenAlex",
+          "连接 OpenAlex 时发生网络错误"
+        )
+      );
     } finally {
       setLoadingLive(false);
     }
@@ -147,9 +167,11 @@ export default function BooleanLiveWorkbench({
       : `${base} ${feedback.suggestedNotClause}`;
     onChangeQueryText(updated);
     onToast(
-      isEn
-        ? "Appended NOT noise filter to query — re-run Live Search to verify"
-        : "Đã thêm bộ lọc loại nhiễu NOT vào chuỗi — bấm Chạy thử lại để kiểm chứng"
+      t(
+        "Đã thêm bộ lọc loại nhiễu NOT vào chuỗi — bấm Chạy thử lại để kiểm chứng",
+        "Appended NOT noise filter to query — re-run Live Search to verify",
+        "已将 NOT 降噪条件追加到检索式 — 请重新运行实时检索以验证"
+      )
     );
   };
 
@@ -165,15 +187,19 @@ export default function BooleanLiveWorkbench({
           <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-teal-700 dark:text-teal-400">
             <Sparkles size={13} />
             <span>
-              {isEn
-                ? "Boolean AST Linter · 2-Way Translator · Live OpenAlex Sandbox (250M+ Works)"
-                : "Trình Kiểm lỗi AST · Dịch Scopus↔WoS · Chạy thử trên 250M+ Bài báo Thật"}
+              {t(
+                "Trình Kiểm lỗi AST · Dịch Scopus↔WoS · Chạy thử trên 250M+ Bài báo Thật",
+                "Boolean AST Linter · 2-Way Translator · Live OpenAlex Sandbox (250M+ Works)",
+                "Boolean AST 语法检查 · Scopus↔WoS 双向转换 · OpenAlex 实时沙盒（2.5亿+文献）"
+              )}
             </span>
           </div>
           <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {isEn
-              ? "Paste or sync your Boolean query to audit syntax & test real hits"
-              : "Dán chuỗi Boolean bất kỳ để kiểm lỗi cú pháp & chạy thử ra bài báo thật"}
+            {t(
+              "Dán chuỗi Boolean bất kỳ để kiểm lỗi cú pháp & chạy thử ra bài báo thật",
+              "Paste or sync your Boolean query to audit syntax & test real hits",
+              "粘贴或同步任意 Boolean 检索式，检查语法并实时验证文献命中量"
+            )}
           </h2>
         </div>
 
@@ -184,7 +210,7 @@ export default function BooleanLiveWorkbench({
               onClick={onSyncFromBuilder}
               className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-teal-800 dark:text-teal-300 cursor-pointer"
             >
-              {isEn ? "Sync from Builder" : "Lấy chuỗi từ Builder"}
+              {t("Lấy chuỗi từ Builder", "Sync from Builder", "从构建器同步检索式")}
             </button>
           )}
           <button
@@ -192,7 +218,7 @@ export default function BooleanLiveWorkbench({
             onClick={() => onChangeQueryText(SAMPLE_BROKEN_QUERY)}
             className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 cursor-pointer"
           >
-            {isEn ? "Test broken query" : "Thử chuỗi có lỗi"}
+            {t("Thử chuỗi có lỗi", "Test broken query", "测试含错检索式")}
           </button>
         </div>
       </div>
@@ -219,17 +245,18 @@ export default function BooleanLiveWorkbench({
                       : "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
                 }`}
               >
-                Health Score: {lint.healthScore}/100
+                {t("Điểm sức khỏe:", "Health Score:", "健康评分：")} {lint.healthScore}/100
               </span>
               <span className="text-slate-500">
-                {lint.stats.groupCount} groups · {lint.stats.phraseCount} phrases ·{" "}
-                {lint.stats.wildcardCount} wildcards
+                {lint.stats.groupCount} {t("nhóm", "groups", "组")} · {lint.stats.phraseCount}{" "}
+                {t("cụm từ", "phrases", "短语")} · {lint.stats.wildcardCount}{" "}
+                {t("ký tự đại diện", "wildcards", "通配符")}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               <label className="text-xs text-slate-500 flex items-center gap-1">
-                <span>{isEn ? "Years:" : "Năm:"}</span>
+                <span>{t("Năm:", "Years:", "年份：")}</span>
                 <input
                   type="number"
                   value={yearFrom}
@@ -258,12 +285,16 @@ export default function BooleanLiveWorkbench({
                 )}
                 <span>
                   {loadingLive
-                    ? isEn
-                      ? "Querying OpenAlex..."
-                      : "Đang truy vấn OpenAlex..."
-                    : isEn
-                      ? "Run Live Search (250M+ Works)"
-                      : "Chạy thử trên Kho bài báo thật"}
+                    ? t(
+                        "Đang truy vấn OpenAlex...",
+                        "Querying OpenAlex...",
+                        "正在查询 OpenAlex..."
+                      )
+                    : t(
+                        "Chạy thử trên Kho bài báo thật",
+                        "Run Live Search (250M+ Works)",
+                        "实时检索（2.5亿+真实文献）"
+                      )}
                 </span>
               </button>
             </div>
@@ -276,15 +307,21 @@ export default function BooleanLiveWorkbench({
             {/* Diagnostics */}
             <div className="lg:col-span-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
               <div className="font-bold text-slate-800 dark:text-slate-100">
-                {isEn ? "AST Syntax Diagnostics" : "Kết quả Kiểm lỗi Cú pháp (AST Linter)"}
+                {t(
+                  "Kết quả Kiểm lỗi Cú pháp (AST Linter)",
+                  "AST Syntax Diagnostics",
+                  "AST 语法诊断结果"
+                )}
               </div>
               {lint.diagnostics.length === 0 ? (
                 <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-medium">
                   <CheckCircle2 size={15} />
                   <span>
-                    {isEn
-                      ? "Clean Boolean syntax! No parentheses, precedence, or wildcard errors."
-                      : "Cú pháp chuẩn mực! Không có lỗi ngoặc, thứ tự ưu tiên hay wildcard."}
+                    {t(
+                      "Cú pháp chuẩn mực! Không có lỗi ngoặc, thứ tự ưu tiên hay wildcard.",
+                      "Clean Boolean syntax! No parentheses, precedence, or wildcard errors.",
+                      "Boolean 语法规范！未发现括号配对、运算优先级或通配符错误。"
+                    )}
                   </span>
                 </div>
               ) : (
@@ -304,11 +341,11 @@ export default function BooleanLiveWorkbench({
                         ) : (
                           <AlertTriangle size={13} className="shrink-0" />
                         )}
-                        <span>{isEn ? d.messageEn : d.messageVi}</span>
+                        <span>{bi(d.messageVi, d.messageEn)}</span>
                       </div>
                       {(d.fixHintVi || d.fixHintEn) && (
                         <div className="mt-0.5 opacity-90 pl-5">
-                          → {isEn ? d.fixHintEn : d.fixHintVi}
+                          → {bi(d.fixHintVi || "", d.fixHintEn || "")}
                         </div>
                       )}
                     </div>
@@ -321,7 +358,13 @@ export default function BooleanLiveWorkbench({
             <div className="lg:col-span-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
               <div className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                 <GitBranch size={13} className="text-teal-600" />
-                <span>{isEn ? "Visual Logic Tree & 2-Way Translation" : "Cây Logic & Dịch 2 chiều Scopus ↔ WoS"}</span>
+                <span>
+                  {t(
+                    "Cây Logic & Dịch 2 chiều Scopus ↔ WoS",
+                    "Visual Logic Tree & 2-Way Translation",
+                    "可视化逻辑树与 Scopus ↔ WoS 双向转换"
+                  )}
+                </span>
               </div>
 
               {lint.visualTree.length > 0 && (
@@ -360,7 +403,7 @@ export default function BooleanLiveWorkbench({
                       className="text-[11px] font-semibold text-teal-700 dark:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
                     >
                       {copiedKey === "scopus" ? <Check size={11} /> : <Copy size={11} />}
-                      Copy
+                      {t("Sao chép", "Copy", "复制")}
                     </button>
                   </div>
                   <div className="font-mono text-[11px] truncate text-slate-600 dark:text-slate-300">
@@ -378,7 +421,7 @@ export default function BooleanLiveWorkbench({
                       className="text-[11px] font-semibold text-teal-700 dark:text-teal-400 inline-flex items-center gap-1 cursor-pointer"
                     >
                       {copiedKey === "wos" ? <Check size={11} /> : <Copy size={11} />}
-                      Copy
+                      {t("Sao chép", "Copy", "复制")}
                     </button>
                   </div>
                   <div className="font-mono text-[11px] truncate text-slate-600 dark:text-slate-300">
@@ -404,12 +447,19 @@ export default function BooleanLiveWorkbench({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
               <div className="lg:col-span-4 space-y-1.5">
                 <div className="text-[10px] font-mono uppercase tracking-wider font-bold text-teal-700 dark:text-teal-400">
-                  OpenAlex Real Hit Count ({yearFrom}–{yearTo})
+                  {t(
+                    "Số bài thật trên OpenAlex",
+                    "OpenAlex Real Hit Count",
+                    "OpenAlex 真实文献命中数"
+                  )}{" "}
+                  ({yearFrom}–{yearTo})
                 </div>
                 <div className="font-serif text-3xl font-bold text-slate-900 dark:text-white">
-                  {liveResult.totalHits.toLocaleString(isEn ? "en-US" : "vi-VN")}{" "}
+                  {liveResult.totalHits.toLocaleString(
+                    activeLang === "vi" ? "vi-VN" : activeLang === "zh" ? "zh-CN" : "en-US"
+                  )}{" "}
                   <span className="text-sm font-sans font-normal text-slate-500">
-                    {isEn ? "articles" : "bài báo"}
+                    {t("bài báo", "articles", "篇文献")}
                   </span>
                 </div>
                 <span
@@ -422,23 +472,33 @@ export default function BooleanLiveWorkbench({
                   }`}
                 >
                   {liveResult.hitVerdict === "optimal"
-                    ? isEn
-                      ? "Sweet spot for SLR / Bibliometrics"
-                      : "Phạm vi đẹp cho SLR / Bibliometrics"
+                    ? t(
+                        "Phạm vi đẹp cho SLR / Bibliometrics",
+                        "Sweet spot for SLR / Bibliometrics",
+                        "适合系统综述 / 文献计量的理想体量"
+                      )
                     : liveResult.hitVerdict === "too-narrow"
-                      ? isEn
-                        ? "Too narrow (<30) — add OR synonyms"
-                        : "Quá hẹp (<30) — nên thêm từ đồng nghĩa OR"
-                      : isEn
-                        ? "Very broad (>5,000) — add AND / W/3"
-                        : "Rất rộng (>5.000) — nên thêm nhóm AND hoặc thu hẹp"}
+                      ? t(
+                          "Quá hẹp (<30) — nên thêm từ đồng nghĩa OR",
+                          "Too narrow (<30) — add OR synonyms",
+                          "范围过窄（<30）— 建议用 OR 补充同义词"
+                        )
+                      : t(
+                          "Rất rộng (>5.000) — nên thêm nhóm AND hoặc thu hẹp",
+                          "Very broad (>5,000) — add AND / W/3",
+                          "范围过宽（>5,000）— 建议增加 AND 限定组或使用 W/3"
+                        )}
                 </span>
               </div>
 
               {/* Inline SVG Bar Chart */}
               <div className="lg:col-span-8 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                 <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-2">
-                  {isEn ? "Publication Trend by Year" : "Xu hướng số bài báo theo năm"}
+                  {t(
+                    "Xu hướng số bài báo theo năm",
+                    "Publication Trend by Year",
+                    "按年份发文趋势"
+                  )}
                 </div>
                 <div className="flex items-end gap-1.5 h-24">
                   {liveResult.yearTrend.map((d) => {
@@ -468,13 +528,19 @@ export default function BooleanLiveWorkbench({
               <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div>
                   <strong className="text-slate-900 dark:text-white">
-                    {isEn ? "Interactive Precision Check: " : "Chấm điểm độ chính xác (Precision@10): "}
+                    {t(
+                      "Chấm điểm độ chính xác (Precision@10): ",
+                      "Interactive Precision Check: ",
+                      "交互式查准率评估（Precision@10）："
+                    )}
                   </strong>
                   {feedback.judgedCount === 0 ? (
                     <span className="text-slate-500">
-                      {isEn
-                        ? "Click Relevant or Noise on sample papers below to compute precision & auto-detect noise words."
-                        : "Bấm Đúng chủ đề hoặc Nhiễu trên các bài mẫu bên dưới để tự tính % Precision và tìm từ khóa nhiễu."}
+                      {t(
+                        "Bấm Đúng chủ đề hoặc Nhiễu trên các bài mẫu bên dưới để tự tính % Precision và tìm từ khóa nhiễu.",
+                        "Click Relevant or Noise on sample papers below to compute precision & auto-detect noise words.",
+                        "在下方样本文献上点击「相关」或「噪声」，系统将自动计算查准率并提取噪声词。"
+                      )}
                     </span>
                   ) : (
                     <span>
@@ -515,7 +581,11 @@ export default function BooleanLiveWorkbench({
                       className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
                     >
                       <span>
-                        {isEn ? "Send to TF-IDF Screening" : "Đẩy sang Sàng lọc TF-IDF"}
+                        {t(
+                          "Đẩy sang Sàng lọc TF-IDF",
+                          "Send to TF-IDF Screening",
+                          "推送至 TF-IDF 文献筛选"
+                        )}
                       </span>
                       <ArrowRight size={12} />
                     </button>
@@ -544,7 +614,7 @@ export default function BooleanLiveWorkbench({
                         {w.title}
                       </div>
                       <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
-                        {w.year || "n.d."} · {w.citedBy} cites
+                        {w.year || "n.d."} · {w.citedBy} {t("trích dẫn", "cites", "被引")}
                       </span>
                     </div>
                     <div className="text-[11px] text-slate-500">
@@ -569,7 +639,7 @@ export default function BooleanLiveWorkbench({
                           }`}
                         >
                           <ThumbsUp size={11} />
-                          {isEn ? "Relevant" : "Đúng"}
+                          {t("Đúng", "Relevant", "相关")}
                         </button>
                         <button
                           type="button"
@@ -583,7 +653,7 @@ export default function BooleanLiveWorkbench({
                           }`}
                         >
                           <ThumbsDown size={11} />
-                          {isEn ? "Noise" : "Nhiễu"}
+                          {t("Nhiễu", "Noise", "噪声")}
                         </button>
                       </div>
                       {w.doi && (

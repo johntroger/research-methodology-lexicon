@@ -41,9 +41,10 @@ import {
 } from "@/lib/marketing-database-lab-data";
 import { ScreeningDoc } from "@/lib/marketing-lab-algorithms";
 import DataCleaningPrismaView from "@/components/marketing-lab/DataCleaningPrismaView";
+import { type SupportedLanguage, tx, useLanguage } from "@/lib/i18n";
 
 interface DatabaseLabViewProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   onToast: (msg: string) => void;
   onPrismaUpdated?: (stats: { identified: number; duplicates: number }) => void;
   onSendToScreening?: (docs: ScreeningDoc[]) => void;
@@ -99,14 +100,14 @@ const TONE_STYLES: Record<
   },
 };
 
-const STEP_META: { num: StepNum; code: string; vi: string; en: string; tone: DbTone }[] = [
-  { num: 1, code: "01", vi: "Mở thẻ nguồn", en: "Source cards", tone: "teal" },
-  { num: 2, code: "02", vi: "Chọn nguồn", en: "Choose source", tone: "blue" },
-  { num: 3, code: "03", vi: "Trường dữ liệu", en: "Metadata fields", tone: "purple" },
-  { num: 4, code: "04", vi: "Xuất thử", en: "Export simulator", tone: "amber" },
-  { num: 5, code: "05", vi: "Nguồn bổ trợ", en: "Open & local", tone: "rose" },
-  { num: 6, code: "06", vi: "Tài liệu", en: "Resources", tone: "teal" },
-  { num: 7, code: "07", vi: "Trắc nghiệm", en: "Quiz (10)", tone: "navy" },
+const STEP_META: { num: StepNum; code: string; vi: string; en: string; zh: string; tone: DbTone }[] = [
+  { num: 1, code: "01", vi: "Mở thẻ nguồn", en: "Source cards", zh: "数据源卡片", tone: "teal" },
+  { num: 2, code: "02", vi: "Chọn nguồn", en: "Choose source", zh: "选择数据源", tone: "blue" },
+  { num: 3, code: "03", vi: "Trường dữ liệu", en: "Metadata fields", zh: "元数据字段", tone: "purple" },
+  { num: 4, code: "04", vi: "Xuất thử", en: "Export simulator", zh: "导出模拟", tone: "amber" },
+  { num: 5, code: "05", vi: "Nguồn bổ trợ", en: "Open & local", zh: "补充数据源", tone: "rose" },
+  { num: 6, code: "06", vi: "Tài liệu", en: "Resources", zh: "模板与资料", tone: "teal" },
+  { num: 7, code: "07", vi: "Trắc nghiệm", en: "Quiz (10)", zh: "自测（10题）", tone: "navy" },
 ];
 
 function triggerDownload(content: string, filename: string, mime: string) {
@@ -125,7 +126,11 @@ export default function DatabaseLabView({
   onPrismaUpdated,
   onSendToScreening,
 }: DatabaseLabViewProps) {
-  const isEn = languageMode === "en";
+  const { lang: siteLang } = useLanguage();
+  const activeLang: SupportedLanguage =
+    languageMode === "zh" ? "zh" : siteLang === "zh" ? "zh" : languageMode;
+  const t = (vi: string, en: string, zh: string) => tx(activeLang, { vi, en, zh });
+  const bi = (vi: string, en: string) => (activeLang === "vi" ? vi : en);
 
   const [step, setStep] = useState<StepNum>(1);
   const [showAll, setShowAll] = useState(false);
@@ -210,9 +215,11 @@ export default function DatabaseLabView({
     setSimValidated(null);
     setMissingFields([]);
     onToast(
-      isEn
-        ? "Applied recommended fields for this goal!"
-        : "Đã chọn bộ trường gợi ý cho mục tiêu!"
+      t(
+        "Đã chọn bộ trường gợi ý cho mục tiêu!",
+        "Applied recommended fields for this goal!",
+        "已自动勾选该分析目标的推荐字段！"
+      )
     );
   };
 
@@ -229,25 +236,49 @@ export default function DatabaseLabView({
       "DU_LIEU_MINH_HOA_MARKETING_KHONG_DUNG_NGHIEN_CUU.csv",
       "text/csv;charset=utf-8;"
     );
-    onToast(isEn ? "Downloaded sample CSV!" : "Đã tải file CSV minh họa!");
+    onToast(t("Đã tải file CSV minh họa!", "Downloaded sample CSV!", "已下载示例 CSV 文件！"));
   };
 
   // Step 06 helpers
   const checklistCount = MKT_CHECKLIST_ITEMS.filter((c) => checkedItems[c.id]).length;
   const handleDownloadSummaryTxt = () => {
-    const lines = [
-      "=== MARKETING DATABASE LAB — TÀI LIỆU TỔNG HỢP ===",
-      "",
-      "1. 5 nguồn chính: Scopus, Web of Science Core Collection, Business Source Complete (EBSCO), Google Scholar, Publish or Perish (PoP).",
-      "2. 9 trường cốt lõi: AU, TI, AB, DE/ID, C1, AU_CO*, DI, CR, TC.",
-      "3. Nguyên tắc vàng:",
-      "   - Luôn tách rõ CR (chiều đi ra: A -> B, C) và TC (chiều đi vào: X -> A).",
-      "   - Không nhầm quốc gia cơ quan tác giả (AU_CO*) với địa bàn thu thập mẫu.",
-      "   - Không cộng gộp trực tiếp lượt trích dẫn từ 2 CSDL khác nhau.",
-      "   - Lưu đủ hồ sơ PRISMA-S 7 mục để đảm bảo khả năng tái lập.",
-    ].join("\n");
-    triggerDownload(lines, "Marketing_Database_Lab_Tong_hop.txt", "text/plain;charset=utf-8");
-    onToast(isEn ? "Downloaded summary guide!" : "Đã tải tài liệu tổng hợp!");
+    const lines = t(
+      [
+        "=== MARKETING DATABASE LAB — TÀI LIỆU TỔNG HỢP ===",
+        "",
+        "1. 5 nguồn chính: Scopus, Web of Science Core Collection, Business Source Complete (EBSCO), Google Scholar, Publish or Perish (PoP).",
+        "2. 9 trường cốt lõi: AU, TI, AB, DE/ID, C1, AU_CO*, DI, CR, TC.",
+        "3. Nguyên tắc vàng:",
+        "   - Luôn tách rõ CR (chiều đi ra: A -> B, C) và TC (chiều đi vào: X -> A).",
+        "   - Không nhầm quốc gia cơ quan tác giả (AU_CO*) với địa bàn thu thập mẫu.",
+        "   - Không cộng gộp trực tiếp lượt trích dẫn từ 2 CSDL khác nhau.",
+        "   - Lưu đủ hồ sơ PRISMA-S 7 mục để đảm bảo khả năng tái lập.",
+      ].join("\n"),
+      [
+        "=== MARKETING DATABASE LAB — SUMMARY CHEAT SHEET ===",
+        "",
+        "1. 5 primary sources: Scopus, Web of Science Core Collection, Business Source Complete (EBSCO), Google Scholar, Publish or Perish (PoP).",
+        "2. 9 core metadata fields: AU, TI, AB, DE/ID, C1, AU_CO*, DI, CR, TC.",
+        "3. Golden rules:",
+        "   - Always distinguish CR (outgoing references: A -> B, C) from TC (incoming citations: X -> A).",
+        "   - Do not confuse author affiliation country (AU_CO*) with empirical sampling location.",
+        "   - Never sum raw citation counts across two different databases.",
+        "   - Maintain all 7 PRISMA-S audit items for reproducibility.",
+      ].join("\n"),
+      [
+        "=== 市场营销数据库实验室 — 核心速查手册 ===",
+        "",
+        "1. 5 个核心数据源：Scopus、WoS Core Collection、Business Source Complete (EBSCO)、Google Scholar、Publish or Perish (PoP)。",
+        "2. 9 个核心 Metadata 字段：AU、TI、AB、DE/ID、C1、AU_CO*、DI、CR、TC。",
+        "3. 黄金准则：",
+        "   - 始终区分 CR（出向参考文献：A -> B, C）与 TC（入向被引频次：X -> A）。",
+        "   - 切勿将作者机构所在国家（AU_CO*）与实证样本采集地混淆。",
+        "   - 切勿直接合并相加两个不同数据库的原始被引次数。",
+        "   - 完整记录 7 项 PRISMA-S 检索档案以确保研究可复现。",
+      ].join("\n")
+    );
+    triggerDownload(lines, "Marketing_Database_Lab_Summary.txt", "text/plain;charset=utf-8");
+    onToast(t("Đã tải tài liệu tổng hợp!", "Downloaded summary guide!", "已下载核心速查手册！"));
   };
 
   // Step 07 helpers
@@ -261,7 +292,7 @@ export default function DatabaseLabView({
     <div className="space-y-6">
       {/* Real Client-Side Deduplication, Metadata Audit & VOSviewer Thesaurus */}
       <DataCleaningPrismaView
-        languageMode={languageMode}
+        languageMode={activeLang === "vi" ? "vi" : "en"}
         onPrismaUpdated={onPrismaUpdated}
         onSendToScreening={onSendToScreening}
         onToast={onToast}
@@ -271,19 +302,25 @@ export default function DatabaseLabView({
       <div className="p-5 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-2 max-w-2xl">
           <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#087f79] dark:text-teal-400">
-            {isEn
-              ? "Database Lab · Interactive Bibliometric Workshop"
-              : "Database Lab · Học qua khám phá · Áp dụng vào Marketing"}
+            {t(
+              "Database Lab · Học qua khám phá · Áp dụng vào Marketing",
+              "Database Lab · Interactive Bibliometric Workshop",
+              "Database Lab · 市场营销文献计量数据库交互工作坊"
+            )}
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#173548] dark:text-white leading-tight">
-            {isEn
-              ? "Understand Marketing databases. Practice every step."
-              : "Hiểu nguồn dữ liệu Marketing. Thử ngay từng bước."}
+            {t(
+              "Hiểu nguồn dữ liệu Marketing. Thử ngay từng bước.",
+              "Understand Marketing databases. Practice every step.",
+              "深入掌握营销学术数据库，逐步实操演练"
+            )}
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            {isEn
-              ? "Compare Scopus, WoS, EBSCO, Google Scholar & PoP; inspect 9 core metadata fields; simulate exports; manage PRISMA-S logs; and test your knowledge."
-              : "So sánh Scopus, WoS, EBSCO, Google Scholar & PoP; khám phá 9 trường metadata; xuất thử dữ liệu; chuẩn hóa nhật ký PRISMA-S và tự kiểm tra 10 câu."}
+            {t(
+              "So sánh Scopus, WoS, EBSCO, Google Scholar & PoP; khám phá 9 trường metadata; xuất thử dữ liệu; chuẩn hóa nhật ký PRISMA-S và tự kiểm tra 10 câu.",
+              "Compare Scopus, WoS, EBSCO, Google Scholar & PoP; inspect 9 core metadata fields; simulate exports; manage PRISMA-S logs; and test your knowledge.",
+              "系统对比 Scopus、WoS、EBSCO、Google Scholar 与 PoP；剖析 9 个核心 Metadata 字段；演练数据导出与 PRISMA-S 日志规范，并完成 10 题自测。"
+            )}
           </p>
         </div>
 
@@ -295,7 +332,7 @@ export default function DatabaseLabView({
               className="px-3.5 py-2 rounded-xl bg-[#087f79] hover:bg-[#066863] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition"
             >
               <Download size={14} />
-              <span>{isEn ? "Resources" : "Tải tài liệu"}</span>
+              <span>{t("Tải tài liệu", "Resources", "下载资料")}</span>
             </button>
             <button
               type="button"
@@ -305,12 +342,8 @@ export default function DatabaseLabView({
               <Eye size={14} />
               <span>
                 {showAll
-                  ? isEn
-                    ? "Step-by-step view"
-                    : "Học từng bước"
-                  : isEn
-                    ? "Show all 7 steps"
-                    : "Xem toàn bộ"}
+                  ? t("Học từng bước", "Step-by-step view", "分步学习视图")
+                  : t("Xem toàn bộ", "Show all 7 steps", "展开全部 7 步")}
               </span>
             </button>
           </div>
@@ -319,7 +352,9 @@ export default function DatabaseLabView({
               <span className="px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-[#087f79] dark:text-teal-300 font-bold">
                 {currentStepMeta.code}
               </span>
-              <span>{isEn ? "OF 07 DISCOVERY STEPS" : "TRONG 07 BƯỚC KHÁM PHÁ"}</span>
+              <span>
+                {t("TRONG 07 BƯỚC KHÁM PHÁ", "OF 07 DISCOVERY STEPS", "共 07 个探索步骤")}
+              </span>
             </div>
           )}
         </div>
@@ -328,12 +363,12 @@ export default function DatabaseLabView({
       {/* 7-Step Tab Bar */}
       <div
         role="tablist"
-        aria-label={isEn ? "Database Lab steps" : "Các bước học Database Lab"}
+        aria-label={t("Các bước học Database Lab", "Database Lab steps", "Database Lab 学习步骤")}
         className="no-print grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"
       >
         {STEP_META.map((item) => {
           const isCurrent = !showAll && step === item.num;
-          const t = TONE_STYLES[item.tone];
+          const toneStyle = TONE_STYLES[item.tone];
           return (
             <button
               key={item.num}
@@ -346,18 +381,18 @@ export default function DatabaseLabView({
               }}
               className={`px-2.5 py-2.5 rounded-xl border text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer ${
                 isCurrent
-                  ? `${t.activeTab} shadow-sm`
+                  ? `${toneStyle.activeTab} shadow-sm`
                   : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400"
               }`}
             >
               <span
                 className={`w-5 h-5 rounded-full font-mono text-[10px] font-bold flex items-center justify-center shrink-0 ${
-                  isCurrent ? "bg-white/25 text-white" : `${t.badge} opacity-90`
+                  isCurrent ? "bg-white/25 text-white" : `${toneStyle.badge} opacity-90`
                 }`}
               >
                 {item.code}
               </span>
-              <span className="truncate">{isEn ? item.en : item.vi}</span>
+              <span className="truncate">{t(item.vi, item.en, item.zh)}</span>
             </button>
           );
         })}
@@ -372,12 +407,14 @@ export default function DatabaseLabView({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#087f79] dark:text-teal-400">
-                {isEn ? "01 / Identify sources" : "01 / Nhận diện nguồn"}
+                {t("01 / Nhận diện nguồn", "01 / Identify sources", "01 / 识别数据源")}
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-                {isEn
-                  ? "Recognize the 5 core Marketing databases"
-                  : "Nhận diện nhanh 5 nguồn dữ liệu Marketing cốt lõi"}
+                {t(
+                  "Nhận diện nhanh 5 nguồn dữ liệu Marketing cốt lõi",
+                  "Recognize the 5 core Marketing databases",
+                  "快速认识 5 大核心市场营销数据库"
+                )}
               </h3>
             </div>
             <div className="flex gap-2">
@@ -390,35 +427,37 @@ export default function DatabaseLabView({
                 }
                 className="px-3 py-1.5 rounded-lg border border-teal-300 dark:border-teal-800 text-xs font-semibold text-[#087f79] dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/40 cursor-pointer"
               >
-                {isEn ? "Expand all 5" : "Mở 5 thẻ"}
+                {t("Mở 5 thẻ", "Expand all 5", "展开全部 5 张")}
               </button>
               <button
                 type="button"
                 onClick={() => setOpenSources({})}
                 className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
-                {isEn ? "Collapse" : "Thu gọn"}
+                {t("Thu gọn", "Collapse", "全部收起")}
               </button>
             </div>
           </div>
 
           <div className="px-3.5 py-2.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-900 text-xs text-slate-700 dark:text-slate-300">
-            <strong>{isEn ? "Try now:" : "Thử ngay:"}</strong>{" "}
-            {isEn
-              ? "Click any card to inspect its role, Marketing use case, and key caution."
-              : "Bấm hoặc chạm vào từng thẻ để xem rõ đây là gì, dùng khi nào và ví dụ áp dụng trong Marketing."}
+            <strong>{t("Thử ngay:", "Try now:", "立即尝试：")}</strong>{" "}
+            {t(
+              "Bấm hoặc chạm vào từng thẻ để xem rõ đây là gì, dùng khi nào và ví dụ áp dụng trong Marketing.",
+              "Click any card to inspect its role, Marketing use case, and key caution.",
+              "点击任意卡片，查看该数据库的定位、市场营销适用场景与关键注意事项。"
+            )}
           </div>
 
           {/* 6-col balanced grid: 3-up top, 2-up bottom */}
           <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
             {MKT_PRIMARY_SOURCES.map((src, idx) => {
-              const t = TONE_STYLES[src.tone];
+              const toneStyle = TONE_STYLES[src.tone];
               const isOpen = Boolean(openSources[src.id]);
               const spanClass = idx < 3 ? "md:col-span-2" : "md:col-span-3";
               return (
                 <div
                   key={src.id}
-                  className={`${spanClass} rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 overflow-hidden transition ${t.borderTop}`}
+                  className={`${spanClass} rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 overflow-hidden transition ${toneStyle.borderTop}`}
                 >
                   <button
                     type="button"
@@ -428,24 +467,24 @@ export default function DatabaseLabView({
                     className="w-full text-left p-4 sm:p-5 space-y-2.5 hover:bg-slate-100/70 dark:hover:bg-slate-900/70 transition cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`px-2.5 py-1 rounded-lg font-mono font-bold text-xs ${t.badge}`}>
+                      <span className={`px-2.5 py-1 rounded-lg font-mono font-bold text-xs ${toneStyle.badge}`}>
                         {src.badge}
                       </span>
                       <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
-                        {isEn ? src.roleEn : src.roleVi}
+                        {bi(src.roleVi, src.roleEn)}
                       </span>
                     </div>
                     <div className="font-bold text-base text-slate-900 dark:text-white">
                       {src.name}
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {isEn ? src.subtitleEn : src.subtitleVi}
+                      {bi(src.subtitleVi, src.subtitleEn)}
                     </p>
-                    <div className={`text-xs font-semibold flex items-center gap-1 pt-1 ${t.text}`}>
+                    <div className={`text-xs font-semibold flex items-center gap-1 pt-1 ${toneStyle.text}`}>
                       <span>
                         {isOpen
-                          ? isEn ? "Hide details" : "Thu gọn"
-                          : isEn ? "Details & usage" : "Thông tin và cách dùng"}
+                          ? t("Thu gọn", "Hide details", "收起详情")
+                          : t("Thông tin và cách dùng", "Details & usage", "查看详情与用法")}
                       </span>
                       {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                     </div>
@@ -456,35 +495,35 @@ export default function DatabaseLabView({
                       <dl className="space-y-2.5">
                         <div>
                           <dt className="font-bold text-slate-900 dark:text-white">
-                            {isEn ? "What is it?" : "Đây là gì?"}
+                            {t("Đây là gì?", "What is it?", "这是什么？")}
                           </dt>
                           <dd className="text-slate-600 dark:text-slate-300 mt-0.5">
-                            {isEn ? src.whatIsItEn : src.whatIsItVi}
+                            {bi(src.whatIsItVi, src.whatIsItEn)}
                           </dd>
                         </div>
                         <div>
                           <dt className="font-bold text-slate-900 dark:text-white">
-                            {isEn ? "When to use?" : "Dùng khi nào?"}
+                            {t("Dùng khi nào?", "When to use?", "何时使用？")}
                           </dt>
                           <dd className="text-slate-600 dark:text-slate-300 mt-0.5">
-                            {isEn ? src.whenToUseEn : src.whenToUseVi}
+                            {bi(src.whenToUseVi, src.whenToUseEn)}
                           </dd>
                         </div>
                         <div>
                           <dt className="font-bold text-slate-900 dark:text-white">
-                            {isEn ? "Marketing example" : "Ví dụ áp dụng"}
+                            {t("Ví dụ áp dụng", "Marketing example", "营销应用示例")}
                           </dt>
                           <dd className="text-slate-600 dark:text-slate-300 mt-0.5">
-                            {isEn ? src.exampleEn : src.exampleVi}
+                            {bi(src.exampleVi, src.exampleEn)}
                           </dd>
                         </div>
                       </dl>
-                      <div className={`p-3 rounded-xl border ${t.softBg}`}>
+                      <div className={`p-3 rounded-xl border ${toneStyle.softBg}`}>
                         <span className="font-bold text-slate-900 dark:text-white">
-                          {isEn ? "Remember: " : "Ghi nhớ: "}
+                          {t("Ghi nhớ: ", "Remember: ", "要点提示：")}
                         </span>
                         <span className="text-slate-700 dark:text-slate-200">
-                          {isEn ? src.rememberEn : src.rememberVi}
+                          {bi(src.rememberVi, src.rememberEn)}
                         </span>
                       </div>
                       <a
@@ -493,7 +532,9 @@ export default function DatabaseLabView({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                       >
-                        <span>{isEn ? "Official documentation" : "Đọc từ nguồn chính thức"}</span>
+                        <span>
+                          {t("Đọc từ nguồn chính thức", "Official documentation", "查看官方文档")}
+                        </span>
                         <ExternalLink size={12} />
                       </a>
                     </div>
@@ -504,10 +545,12 @@ export default function DatabaseLabView({
           </div>
 
           <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-100">
-            <strong>{isEn ? "Key takeaway:" : "Điểm cần nhớ:"}</strong>{" "}
-            {isEn
-              ? "Publish or Perish (PoP) retrieves records from external databases—always verify which underlying source is selected before trusting its metadata."
-              : "Publish or Perish (PoP) chỉ là phần mềm trung gian lấy dữ liệu từ nguồn ngoài (Google Scholar, OpenAlex, Crossref...). Chất lượng trường dữ liệu phụ thuộc hoàn toàn vào nguồn bạn chọn."}
+            <strong>{t("Điểm cần nhớ:", "Key takeaway:", "核心要点：")}</strong>{" "}
+            {t(
+              "Publish or Perish (PoP) chỉ là phần mềm trung gian lấy dữ liệu từ nguồn ngoài (Google Scholar, OpenAlex, Crossref...). Chất lượng trường dữ liệu phụ thuộc hoàn toàn vào nguồn bạn chọn.",
+              "Publish or Perish (PoP) retrieves records from external databases—always verify which underlying source is selected before trusting its metadata.",
+              "Publish or Perish (PoP) 只是从外部数据库（如 Google Scholar、OpenAlex、Crossref 等）抓取数据的工具，Metadata 字段质量完全取决于所选的底层数据源。"
+            )}
           </div>
         </section>
       )}
@@ -520,12 +563,14 @@ export default function DatabaseLabView({
         >
           <div>
             <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#2766c6] dark:text-blue-400">
-              {isEn ? "02 / Choose source" : "02 / Chọn nguồn theo mục tiêu"}
+              {t("02 / Chọn nguồn theo mục tiêu", "02 / Choose source", "02 / 按目标选择数据源")}
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-              {isEn
-                ? "4 Evaluation Criteria & 3 Marketing Scenarios"
-                : "4 tiêu chí đánh giá & 3 tình huống chọn nguồn"}
+              {t(
+                "4 tiêu chí đánh giá & 3 tình huống chọn nguồn",
+                "4 Evaluation Criteria & 3 Marketing Scenarios",
+                "4 项评估维度与 3 个市场营销选库情境"
+              )}
             </h3>
           </div>
 
@@ -547,10 +592,10 @@ export default function DatabaseLabView({
                   >
                     <div>
                       <div className="text-[11px] font-mono font-bold text-[#2766c6] dark:text-blue-400">
-                        {crit.num} · {isEn ? crit.titleEn : crit.titleVi}
+                        {crit.num} · {bi(crit.titleVi, crit.titleEn)}
                       </div>
                       <div className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
-                        {isEn ? crit.promptEn : crit.promptVi}
+                        {bi(crit.promptVi, crit.promptEn)}
                       </div>
                     </div>
                     {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -558,7 +603,7 @@ export default function DatabaseLabView({
                   {isOpen && (
                     <div className="px-4 pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3">
                       <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                        {isEn ? crit.guidanceEn : crit.guidanceVi}
+                        {bi(crit.guidanceVi, crit.guidanceEn)}
                       </p>
                       <table className="w-full text-xs border-collapse">
                         <tbody>
@@ -571,7 +616,7 @@ export default function DatabaseLabView({
                                 {r.source}
                               </td>
                               <td className="py-2 text-slate-600 dark:text-slate-300">
-                                {isEn ? r.noteEn : r.noteVi}
+                                {bi(r.noteVi, r.noteEn)}
                               </td>
                             </tr>
                           ))}
@@ -589,10 +634,10 @@ export default function DatabaseLabView({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="text-[10px] font-mono tracking-widest uppercase text-teal-300 font-bold">
-                  {isEn ? "Interactive Practice" : "Thực hành tình huống"}
+                  {t("Thực hành tình huống", "Interactive Practice", "情境交互演练")}
                 </div>
                 <h4 className="font-serif text-lg sm:text-xl font-bold mt-0.5">
-                  {isEn ? "Which approach would you pick?" : "Bạn sẽ chọn cách nào?"}
+                  {t("Bạn sẽ chọn cách nào?", "Which approach would you pick?", "你会选择哪种方案？")}
                 </h4>
               </div>
               <div className="flex flex-wrap gap-1.5 bg-black/25 p-1 rounded-xl">
@@ -607,7 +652,7 @@ export default function DatabaseLabView({
                         : "text-slate-200 hover:bg-white/10"
                     }`}
                   >
-                    {isEn ? sc.tabEn : sc.tabVi}
+                    {bi(sc.tabVi, sc.tabEn)}
                   </button>
                 ))}
               </div>
@@ -615,10 +660,10 @@ export default function DatabaseLabView({
 
             <div className="space-y-2">
               <div className="font-bold text-sm text-teal-200">
-                {isEn ? activeScenario.titleEn : activeScenario.titleVi}
+                {bi(activeScenario.titleVi, activeScenario.titleEn)}
               </div>
               <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">
-                {isEn ? activeScenario.promptEn : activeScenario.promptVi}
+                {bi(activeScenario.promptVi, activeScenario.promptEn)}
               </p>
             </div>
 
@@ -648,7 +693,7 @@ export default function DatabaseLabView({
                       {opt.letter}
                     </span>
                     <span className="text-xs leading-relaxed">
-                      {isEn ? opt.textEn : opt.textVi}
+                      {bi(opt.textVi, opt.textEn)}
                     </span>
                   </button>
                 );
@@ -670,10 +715,10 @@ export default function DatabaseLabView({
                 >
                   <strong>
                     {chosenOpt.isCorrect
-                      ? isEn ? "Strong fit: " : "Phù hợp với tình huống: "
-                      : isEn ? "Reconsider: " : "Hãy cân nhắc lại: "}
+                      ? t("Phù hợp với tình huống: ", "Strong fit: ", "高度契合该情境：")
+                      : t("Hãy cân nhắc lại: ", "Reconsider: ", "建议重新考量：")}
                   </strong>
-                  {isEn ? chosenOpt.feedbackEn : chosenOpt.feedbackVi}
+                  {bi(chosenOpt.feedbackVi, chosenOpt.feedbackEn)}
                 </div>
               );
             })()}
@@ -689,12 +734,14 @@ export default function DatabaseLabView({
         >
           <div>
             <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#7455aa] dark:text-purple-400">
-              {isEn ? "03 / Read metadata fields" : "03 / Đọc hiểu 9 trường dữ liệu"}
+              {t("03 / Đọc hiểu 9 trường dữ liệu", "03 / Read metadata fields", "03 / 解读 9 个核心 Metadata 字段")}
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-              {isEn
-                ? "Click any region on the sample Marketing record"
-                : "Bấm vào từng vùng trên bản ghi Marketing mẫu"}
+              {t(
+                "Bấm vào từng vùng trên bản ghi Marketing mẫu",
+                "Click any region on the sample Marketing record",
+                "点击市场营销示例文献记录的任意区域进行剖析"
+              )}
             </h3>
           </div>
 
@@ -702,9 +749,11 @@ export default function DatabaseLabView({
             {/* Left: Interactive Mock Record */}
             <article className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 overflow-hidden">
               <div className="px-4 py-2.5 bg-slate-200/70 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-[10px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-300 font-bold">
-                {isEn
-                  ? "Fictional record · Practice only · Paper A (2025)"
-                  : "Bản ghi hư cấu · Chỉ dùng để thực hành · Bài A · Năm 2025 giả định"}
+                {t(
+                  "Bản ghi hư cấu · Chỉ dùng để thực hành · Bài A · Năm 2025 giả định",
+                  "Fictional record · Practice only · Paper A (2025)",
+                  "虚构示例记录 · 仅供练习 · 论文 A（2025）"
+                )}
               </div>
               <div className="p-3 sm:p-4 space-y-2">
                 {MKT_RECORD_FIELDS.map((field) => {
@@ -725,7 +774,7 @@ export default function DatabaseLabView({
                           {field.index} {field.code}
                         </span>
                         <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                          {isEn ? field.enName : field.viName}
+                          {bi(field.viName, field.enName)}
                         </span>
                       </div>
                       <div className={`text-xs sm:text-sm ${field.id === "TI" ? "font-bold text-slate-900 dark:text-white" : "text-slate-700 dark:text-slate-300"}`}>
@@ -741,9 +790,11 @@ export default function DatabaseLabView({
             <aside className="lg:col-span-5 lg:sticky lg:top-36 p-5 rounded-2xl border border-purple-200 dark:border-purple-800/70 bg-[#f2eef8]/60 dark:bg-purple-950/25 space-y-4">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="font-mono font-bold text-[#7455aa] dark:text-purple-300">
-                  {isEn
-                    ? `Explored ${visitedFields.length}/9 fields`
-                    : `Đã khám phá ${visitedFields.length}/9 trường`}
+                  {t(
+                    `Đã khám phá ${visitedFields.length}/9 trường`,
+                    `Explored ${visitedFields.length}/9 fields`,
+                    `已探索 ${visitedFields.length}/9 个字段`
+                  )}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-[#7455aa] text-white font-mono text-[11px] font-bold">
                   {activeField.code}
@@ -752,33 +803,33 @@ export default function DatabaseLabView({
 
               <div>
                 <h4 className="font-serif text-lg font-bold text-slate-900 dark:text-white">
-                  {isEn ? activeField.enName : activeField.viName}
+                  {bi(activeField.viName, activeField.enName)}
                 </h4>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
-                  {isEn ? activeField.viName : activeField.enName}
+                  {activeLang === "vi" ? activeField.enName : activeField.code}
                 </div>
               </div>
 
               <div className="space-y-3 text-xs">
                 <div>
                   <div className="font-bold text-slate-900 dark:text-white mb-0.5">
-                    {isEn ? "What is it?" : "Là gì?"}
+                    {t("Là gì?", "What is it?", "字段含义")}
                   </div>
                   <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                    {isEn ? activeField.whatIsItEn : activeField.whatIsItVi}
+                    {bi(activeField.whatIsItVi, activeField.whatIsItEn)}
                   </p>
                 </div>
                 <div>
                   <div className="font-bold text-slate-900 dark:text-white mb-0.5">
-                    {isEn ? "What is it used for?" : "Dùng làm gì?"}
+                    {t("Dùng làm gì?", "What is it used for?", "主要用途")}
                   </div>
                   <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-                    {isEn ? activeField.usedForEn : activeField.usedForVi}
+                    {bi(activeField.usedForVi, activeField.usedForEn)}
                   </p>
                 </div>
                 <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-100">
-                  <strong>{isEn ? "Common pitfall: " : "Dễ nhầm ở đâu? "}</strong>
-                  {isEn ? activeField.pitfallEn : activeField.pitfallVi}
+                  <strong>{t("Dễ nhầm ở đâu? ", "Common pitfall: ", "常见误区：")}</strong>
+                  {bi(activeField.pitfallVi, activeField.pitfallEn)}
                 </div>
               </div>
 
@@ -812,7 +863,7 @@ export default function DatabaseLabView({
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
-                {isEn ? "Which way do citations flow?" : "Trích dẫn đi theo chiều nào?"}
+                {t("Trích dẫn đi theo chiều nào?", "Which way do citations flow?", "引文方向如何流动？")}
               </h4>
               <div className="flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-xs font-semibold">
                 <button
@@ -824,7 +875,7 @@ export default function DatabaseLabView({
                       : "text-slate-600 dark:text-slate-300"
                   }`}
                 >
-                  {isEn ? "A cites whom? (CR)" : "A trích dẫn ai? (CR)"}
+                  {t("A trích dẫn ai? (CR)", "A cites whom? (CR)", "论文 A 引用了谁？（CR）")}
                 </button>
                 <button
                   type="button"
@@ -835,7 +886,7 @@ export default function DatabaseLabView({
                       : "text-slate-600 dark:text-slate-300"
                   }`}
                 >
-                  {isEn ? "Who cites A? (TC)" : "Ai trích dẫn A? (TC)"}
+                  {t("Ai trích dẫn A? (TC)", "Who cites A? (TC)", "谁引用了论文 A？（TC）")}
                 </button>
               </div>
             </div>
@@ -848,11 +899,13 @@ export default function DatabaseLabView({
                     : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 opacity-50"
                 }`}
               >
-                <div className="text-xs">{isEn ? "Newer Paper X (2026)" : "Bài X mới hơn (2026)"}</div>
+                <div className="text-xs">
+                  {t("Bài X mới hơn (2026)", "Newer Paper X (2026)", "较新论文 X（2026）")}
+                </div>
                 <div className="text-[11px] font-mono mt-0.5">TC count →</div>
               </div>
               <div className="p-3.5 rounded-xl border-2 border-slate-900 dark:border-white bg-white dark:bg-slate-900 font-bold text-sm">
-                {isEn ? "Target Paper A (2025)" : "Bài A đang xem (2025)"}
+                {t("Bài A đang xem (2025)", "Target Paper A (2025)", "当前目标论文 A（2025）")}
               </div>
               <div
                 className={`p-3.5 rounded-xl border transition ${
@@ -867,12 +920,16 @@ export default function DatabaseLabView({
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 text-center">
               {citationDir === "outgoing"
-                ? isEn
-                  ? "CR captures outgoing references cited BY Paper A — essential for co-citation and bibliographic coupling."
-                  : "Trường CR lưu danh sách tài liệu gốc mà Bài A trích dẫn ở cuối bài — nền tảng bắt buộc cho phân tích đồng trích dẫn."
-                : isEn
-                  ? "TC counts subsequent papers (like Paper X) that cite Paper A — reflects citation impact over time."
-                  : "Trường TC đếm số bài xuất bản sau (như Bài X) đã trích dẫn lại Bài A — đo tầm ảnh hưởng học thuật."}
+                ? t(
+                    "Trường CR lưu danh sách tài liệu gốc mà Bài A trích dẫn ở cuối bài — nền tảng bắt buộc cho phân tích đồng trích dẫn.",
+                    "CR captures outgoing references cited BY Paper A — essential for co-citation and bibliographic coupling.",
+                    "CR 字段记录论文 A 文末所引用的参考文献列表，是开展共被引与文献耦合分析的必备基础。"
+                  )
+                : t(
+                    "Trường TC đếm số bài xuất bản sau (như Bài X) đã trích dẫn lại Bài A — đo tầm ảnh hưởng học thuật.",
+                    "TC counts subsequent papers (like Paper X) that cite Paper A — reflects citation impact over time.",
+                    "TC 字段统计后续发表并引用论文 A 的文献数量（如论文 X），用于衡量随时间推移的学术影响力。"
+                  )}
             </p>
           </div>
 
@@ -885,7 +942,11 @@ export default function DatabaseLabView({
                 className="w-full px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-950 cursor-pointer"
               >
                 <span>
-                  {isEn ? "Summary table of 9 metadata fields" : "Bảng 9 trường dữ liệu và ký hiệu viết tắt"}
+                  {t(
+                    "Bảng 9 trường dữ liệu và ký hiệu viết tắt",
+                    "Summary table of 9 metadata fields",
+                    "9 个核心 Metadata 字段与代码汇总表"
+                  )}
                 </span>
                 {showFieldTable ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
               </button>
@@ -894,19 +955,19 @@ export default function DatabaseLabView({
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                        <th className="py-2 pr-3">{isEn ? "Field" : "Trường"}</th>
-                        <th className="py-2 pr-3">{isEn ? "Code" : "Viết tắt"}</th>
-                        <th className="py-2 pr-3">{isEn ? "Usage" : "Dùng để làm gì?"}</th>
-                        <th className="py-2">{isEn ? "Caution" : "Cần lưu ý"}</th>
+                        <th className="py-2 pr-3">{t("Trường", "Field", "字段")}</th>
+                        <th className="py-2 pr-3">{t("Viết tắt", "Code", "代码")}</th>
+                        <th className="py-2 pr-3">{t("Dùng để làm gì?", "Usage", "用途")}</th>
+                        <th className="py-2">{t("Cần lưu ý", "Caution", "注意事项")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {MKT_RECORD_FIELDS.map((f) => (
                         <tr key={f.id}>
-                          <td className="py-2 pr-3 font-semibold whitespace-nowrap">{isEn ? f.enName : f.viName}</td>
+                          <td className="py-2 pr-3 font-semibold whitespace-nowrap">{bi(f.viName, f.enName)}</td>
                           <td className="py-2 pr-3 font-mono font-bold text-[#7455aa] dark:text-purple-300">{f.code}</td>
-                          <td className="py-2 pr-3 text-slate-600 dark:text-slate-300">{isEn ? f.usedForEn : f.usedForVi}</td>
-                          <td className="py-2 text-slate-600 dark:text-slate-400">{isEn ? f.pitfallEn : f.pitfallVi}</td>
+                          <td className="py-2 pr-3 text-slate-600 dark:text-slate-300">{bi(f.usedForVi, f.usedForEn)}</td>
+                          <td className="py-2 text-slate-600 dark:text-slate-400">{bi(f.pitfallVi, f.pitfallEn)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -922,7 +983,11 @@ export default function DatabaseLabView({
                 className="w-full px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-950 cursor-pointer"
               >
                 <span>
-                  {isEn ? "Tag crosswalk: WoS vs. Scopus vs. EBSCO" : "Đối chiếu ký hiệu giữa WoS, Scopus và EBSCO"}
+                  {t(
+                    "Đối chiếu ký hiệu giữa WoS, Scopus và EBSCO",
+                    "Tag crosswalk: WoS vs. Scopus vs. EBSCO",
+                    "字段代码对照表：WoS、Scopus 与 EBSCO"
+                  )}
                 </span>
                 {showCrosswalk ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
               </button>
@@ -931,7 +996,7 @@ export default function DatabaseLabView({
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
                       <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                        <th className="py-2 pr-3">{isEn ? "Field" : "Trường"}</th>
+                        <th className="py-2 pr-3">{t("Trường", "Field", "字段")}</th>
                         <th className="py-2 pr-3">WoS Plain Text</th>
                         <th className="py-2 pr-3">Scopus CSV</th>
                         <th className="py-2">EBSCO</th>
@@ -940,7 +1005,7 @@ export default function DatabaseLabView({
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                       {MKT_RECORD_FIELDS.map((f) => (
                         <tr key={f.id}>
-                          <td className="py-2 pr-3 font-semibold">{isEn ? f.enName : f.viName}</td>
+                          <td className="py-2 pr-3 font-semibold">{bi(f.viName, f.enName)}</td>
                           <td className="py-2 pr-3 font-mono">{f.wosTag}</td>
                           <td className="py-2 pr-3 font-mono">{f.scopusCol}</td>
                           <td className="py-2 font-mono">{f.ebscoTag}</td>
@@ -963,19 +1028,25 @@ export default function DatabaseLabView({
         >
           <div>
             <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#aa6018] dark:text-amber-400">
-              {isEn ? "04 / Export simulator (practice only)" : "04 / Xuất thử · Mô phỏng học tập"}
+              {t(
+                "04 / Xuất thử · Mô phỏng học tập",
+                "04 / Export simulator (practice only)",
+                "04 / 导出模拟器（教学演练）"
+              )}
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-              {isEn
-                ? "Configure & validate your export fields"
-                : "Chọn đúng trường dữ liệu trước khi bấm Xuất file"}
+              {t(
+                "Chọn đúng trường dữ liệu trước khi bấm Xuất file",
+                "Configure & validate your export fields",
+                "点击导出前正确配置并校验 Metadata 字段"
+              )}
             </h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <label className="space-y-1 text-xs">
               <span className="font-bold text-slate-700 dark:text-slate-300">
-                {isEn ? "1. Source database" : "1. Nguồn xuất"}
+                {t("1. Nguồn xuất", "1. Source database", "1. 导出数据源")}
               </span>
               <select
                 value={simSource}
@@ -988,7 +1059,7 @@ export default function DatabaseLabView({
             </label>
             <label className="space-y-1 text-xs">
               <span className="font-bold text-slate-700 dark:text-slate-300">
-                {isEn ? "2. Analysis goal" : "2. Mục tiêu trong bài tập"}
+                {t("2. Mục tiêu trong bài tập", "2. Analysis goal", "2. 分析目标")}
               </span>
               <select
                 value={simGoal}
@@ -997,14 +1068,14 @@ export default function DatabaseLabView({
               >
                 {MKT_EXPORT_GOALS.map((g) => (
                   <option key={g.id} value={g.id}>
-                    {isEn ? g.labelEn : g.labelVi}
+                    {bi(g.labelVi, g.labelEn)}
                   </option>
                 ))}
               </select>
             </label>
             <label className="space-y-1 text-xs">
               <span className="font-bold text-slate-700 dark:text-slate-300">
-                {isEn ? "3. File format" : "3. Định dạng dự kiến"}
+                {t("3. Định dạng dự kiến", "3. File format", "3. 目标文件格式")}
               </span>
               <select
                 value={simFormat}
@@ -1023,9 +1094,11 @@ export default function DatabaseLabView({
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-bold text-slate-700 dark:text-slate-300">
-                {isEn
-                  ? `4. Select fields to keep (${simFields.length}/9)`
-                  : `4. Chọn các trường cần giữ (${simFields.length}/9 trường)`}
+                {t(
+                  `4. Chọn các trường cần giữ (${simFields.length}/9 trường)`,
+                  `4. Select fields to keep (${simFields.length}/9)`,
+                  `4. 选择需保留的字段（已选 ${simFields.length}/9）`
+                )}
               </span>
               <button
                 type="button"
@@ -1033,7 +1106,7 @@ export default function DatabaseLabView({
                 className="text-[#aa6018] dark:text-amber-400 font-semibold hover:underline cursor-pointer flex items-center gap-1"
               >
                 <Sparkles size={13} />
-                <span>{isEn ? "Auto-pick recommended" : "Chọn bộ gợi ý"}</span>
+                <span>{t("Chọn bộ gợi ý", "Auto-pick recommended", "一键勾选推荐字段")}</span>
               </button>
             </div>
 
@@ -1062,7 +1135,7 @@ export default function DatabaseLabView({
                       {f.code}
                     </span>
                     <span className="text-slate-700 dark:text-slate-200 truncate">
-                      {isEn ? f.enName : f.viName}
+                      {bi(f.viName, f.enName)}
                     </span>
                   </label>
                 );
@@ -1073,7 +1146,7 @@ export default function DatabaseLabView({
           {/* Live column chips preview */}
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
             <div className="text-[11px] font-mono uppercase text-slate-500 font-bold">
-              {isEn ? "Simulated CSV columns preview" : "Xem trước cột trong file CSV"}
+              {t("Xem trước cột trong file CSV", "Simulated CSV columns preview", "模拟 CSV 列字段预览")}
             </div>
             <div className="flex flex-wrap gap-1.5">
               {simFields.map((fid) => {
@@ -1109,7 +1182,7 @@ export default function DatabaseLabView({
               onClick={validateSim}
               className="px-4 py-2 rounded-xl bg-[#aa6018] hover:bg-[#8e4f13] text-white text-xs font-semibold cursor-pointer"
             >
-              {isEn ? "Validate selection" : "Kiểm tra lựa chọn"}
+              {t("Kiểm tra lựa chọn", "Validate selection", "校验字段配置")}
             </button>
             <button
               type="button"
@@ -1118,7 +1191,7 @@ export default function DatabaseLabView({
               className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 dark:disabled:bg-slate-700 disabled:cursor-not-allowed text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             >
               <Download size={14} />
-              <span>{isEn ? "Download sample CSV" : "Tải CSV minh họa"}</span>
+              <span>{t("Tải CSV minh họa", "Download sample CSV", "下载示例 CSV")}</span>
             </button>
           </div>
 
@@ -1126,9 +1199,11 @@ export default function DatabaseLabView({
             <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-100 flex items-start gap-2">
               <AlertTriangle size={15} className="shrink-0 mt-0.5 text-amber-600" />
               <span>
-                {isEn
-                  ? `Missing required fields: ${missingFields.join(", ")}. Highlighted checkboxes must be selected before downloading.`
-                  : `Cần điều chỉnh lựa chọn. Thiếu các trường bắt buộc: ${missingFields.join(", ")}. Ô có viền cam là trường còn thiếu.`}
+                {t(
+                  `Cần điều chỉnh lựa chọn. Thiếu các trường bắt buộc: ${missingFields.join(", ")}. Ô có viền cam là trường còn thiếu.`,
+                  `Missing required fields: ${missingFields.join(", ")}. Highlighted checkboxes must be selected before downloading.`,
+                  `缺少必填字段：${missingFields.join(", ")}。请先勾选橙色高亮标记的字段后再下载。`
+                )}
               </span>
             </div>
           )}
@@ -1138,15 +1213,17 @@ export default function DatabaseLabView({
               <div className="font-bold flex items-center gap-1.5">
                 <CheckCircle2 size={15} className="text-emerald-600" />
                 <span>
-                  {isEn
-                    ? "Valid configuration! Sample CSV download is unlocked."
-                    : "Đủ nhóm trường cho mục tiêu của bài tập! Đã mở khóa tải CSV minh họa."}
+                  {t(
+                    "Đủ nhóm trường cho mục tiêu của bài tập! Đã mở khóa tải CSV minh họa.",
+                    "Valid configuration! Sample CSV download is unlocked.",
+                    "字段配置完整！已解锁示例 CSV 下载。"
+                  )}
                 </span>
               </div>
               <p>
                 {simSource === "scopus"
-                  ? isEn ? currentGoalDef.tipScopusEn : currentGoalDef.tipScopusVi
-                  : isEn ? currentGoalDef.tipWosEn : currentGoalDef.tipWosVi}
+                  ? bi(currentGoalDef.tipScopusVi, currentGoalDef.tipScopusEn)
+                  : bi(currentGoalDef.tipWosVi, currentGoalDef.tipWosEn)}
               </p>
             </div>
           )}
@@ -1158,7 +1235,13 @@ export default function DatabaseLabView({
               onClick={() => setShowRealGuides((v) => !v)}
               className="w-full px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-950 cursor-pointer"
             >
-              <span>{isEn ? "Real-world export instructions for 5 sources" : "Hướng dẫn xuất thực tế cho 5 nguồn"}</span>
+              <span>
+                {t(
+                  "Hướng dẫn xuất thực tế cho 5 nguồn",
+                  "Real-world export instructions for 5 sources",
+                  "5 大数据库真实导出步骤指南"
+                )}
+              </span>
               {showRealGuides ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
             </button>
             {showRealGuides && (
@@ -1167,7 +1250,7 @@ export default function DatabaseLabView({
                   <div key={g.id} className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                       <div className="font-bold text-slate-900 dark:text-white">{g.name}</div>
-                      <p className="text-slate-600 dark:text-slate-300 mt-0.5">{isEn ? g.stepsEn : g.stepsVi}</p>
+                      <p className="text-slate-600 dark:text-slate-300 mt-0.5">{bi(g.stepsVi, g.stepsEn)}</p>
                     </div>
                     <a
                       href={g.url}
@@ -1175,7 +1258,7 @@ export default function DatabaseLabView({
                       rel="noopener noreferrer"
                       className="text-blue-600 dark:text-blue-400 font-semibold hover:underline shrink-0 inline-flex items-center gap-1"
                     >
-                      <span>{isEn ? "Guide" : "Hướng dẫn"}</span>
+                      <span>{t("Hướng dẫn", "Guide", "操作指南")}</span>
                       <ExternalLink size={11} />
                     </a>
                   </div>
@@ -1194,12 +1277,18 @@ export default function DatabaseLabView({
         >
           <div>
             <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#ad4c70] dark:text-rose-400">
-              {isEn ? "05 / Open & local sources" : "05 / Nguồn bổ trợ & danh mục Marketing"}
+              {t(
+                "05 / Nguồn bổ trợ & danh mục Marketing",
+                "05 / Open & local sources",
+                "05 / 开放获取与补充数据源"
+              )}
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-              {isEn
-                ? "Expand coverage with Open Access & local journals"
-                : "Mở rộng độ phủ bằng nguồn mở và nguồn tiếng Việt"}
+              {t(
+                "Mở rộng độ phủ bằng nguồn mở và nguồn tiếng Việt",
+                "Expand coverage with Open Access & local journals",
+                "结合开放获取与区域期刊拓展文献覆盖度"
+              )}
             </h3>
           </div>
 
@@ -1225,15 +1314,15 @@ export default function DatabaseLabView({
                     </div>
                     <div className="font-bold text-sm text-slate-900 dark:text-white">{s.name}</div>
                     <div className="text-xs text-[#ad4c70] dark:text-rose-300 font-medium">
-                      {isEn ? s.needEn : s.needVi}
+                      {bi(s.needVi, s.needEn)}
                     </div>
                   </button>
                   {open && (
                     <div className="px-4 pb-4 pt-2 border-t border-rose-200/60 dark:border-rose-900/50 space-y-2 text-xs">
-                      <p className="text-slate-700 dark:text-slate-300">{isEn ? s.descEn : s.descVi}</p>
+                      <p className="text-slate-700 dark:text-slate-300">{bi(s.descVi, s.descEn)}</p>
                       <p className="text-amber-800 dark:text-amber-200">
-                        <strong>{isEn ? "Check: " : "Cần kiểm tra: "}</strong>
-                        {isEn ? s.mustCheckEn : s.mustCheckVi}
+                        <strong>{t("Cần kiểm tra: ", "Check: ", "核查要点：")}</strong>
+                        {bi(s.mustCheckVi, s.mustCheckEn)}
                       </p>
                       <a
                         href={s.docUrl}
@@ -1241,7 +1330,7 @@ export default function DatabaseLabView({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                       >
-                        <span>{isEn ? "Official site" : "Tài liệu chính thức"}</span>
+                        <span>{t("Tài liệu chính thức", "Official site", "访问官网")}</span>
                         <ExternalLink size={11} />
                       </a>
                     </div>
@@ -1256,9 +1345,11 @@ export default function DatabaseLabView({
             <h4 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
               <Layers size={16} className="text-[#ad4c70] dark:text-rose-400" />
               <span>
-                {isEn
-                  ? "Specialist quality lists for Marketing research"
-                  : "Thêm lựa chọn chuẩn chất lượng cho nghiên cứu Marketing"}
+                {t(
+                  "Thêm lựa chọn chuẩn chất lượng cho nghiên cứu Marketing",
+                  "Specialist quality lists for Marketing research",
+                  "市场营销研究权威期刊分级目录"
+                )}
               </span>
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -1275,7 +1366,7 @@ export default function DatabaseLabView({
                     <ExternalLink size={11} className="text-slate-400" />
                   </div>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {isEn ? item.descEn : item.descVi}
+                    {bi(item.descVi, item.descEn)}
                   </p>
                 </a>
               ))}
@@ -1283,10 +1374,12 @@ export default function DatabaseLabView({
           </div>
 
           <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-100">
-            <strong>{isEn ? "Warning:" : "Lưu ý quan trọng:"}</strong>{" "}
-            {isEn
-              ? "Never sum raw citation counts across merged databases (e.g., Scopus + Google Scholar) without deduplicating the citing sets first."
-              : "Tuyệt đối không cộng trực tiếp số lượt trích dẫn từ nhiều nguồn khác nhau (VD: Scopus + Google Scholar) vì sẽ gây đếm trùng nghiêm trọng."}
+            <strong>{t("Lưu ý quan trọng:", "Warning:", "重要警示：")}</strong>{" "}
+            {t(
+              "Tuyệt đối không cộng trực tiếp số lượt trích dẫn từ nhiều nguồn khác nhau (VD: Scopus + Google Scholar) vì sẽ gây đếm trùng nghiêm trọng.",
+              "Never sum raw citation counts across merged databases (e.g., Scopus + Google Scholar) without deduplicating the citing sets first.",
+              "切勿在未对施引文献去重的情况下，直接将不同数据库（如 Scopus 与 Google Scholar）的原始被引次数相加，否则会造成严重的重复计数。"
+            )}
           </div>
         </section>
       )}
@@ -1299,12 +1392,18 @@ export default function DatabaseLabView({
         >
           <div>
             <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#087f79] dark:text-teal-400">
-              {isEn ? "06 / Templates & checklist" : "06 / Tài liệu & hồ sơ tái lập"}
+              {t(
+                "06 / Tài liệu & hồ sơ tái lập",
+                "06 / Templates & checklist",
+                "06 / 模板下载与可复现核查表"
+              )}
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-              {isEn
-                ? "Downloadable templates & 7-item PRISMA-S checklist"
-                : "Tài nguyên tải về & bảng kiểm quy trình 7 mục"}
+              {t(
+                "Tài nguyên tải về & bảng kiểm quy trình 7 mục",
+                "Downloadable templates & 7-item PRISMA-S checklist",
+                "可下载研究模板与 7 项 PRISMA-S 核查清单"
+              )}
             </h3>
           </div>
 
@@ -1316,10 +1415,14 @@ export default function DatabaseLabView({
             >
               <FileText size={20} className="text-[#087f79] dark:text-teal-400" />
               <div className="font-bold text-sm text-slate-900 dark:text-white">
-                {isEn ? "Summary Cheat Sheet (.txt)" : "Tài liệu tổng hợp (.txt)"}
+                {t("Tài liệu tổng hợp (.txt)", "Summary Cheat Sheet (.txt)", "核心速查手册 (.txt)")}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300">
-                {isEn ? "Key rules for Marketing databases & citations." : "Tóm tắt 5 nguồn chính, 9 trường & nguyên tắc vàng."}
+                {t(
+                  "Tóm tắt 5 nguồn chính, 9 trường & nguyên tắc vàng.",
+                  "Key rules for Marketing databases & citations.",
+                  "汇总 5 大数据源、9 个核心字段与引文规范。"
+                )}
               </p>
             </button>
             <button
@@ -1330,16 +1433,22 @@ export default function DatabaseLabView({
                   "Marketing_Database_Lab_Bang_ma_truong.csv",
                   "text/csv;charset=utf-8;"
                 );
-                onToast(isEn ? "Downloaded field code CSV!" : "Đã tải bảng mã trường CSV!");
+                onToast(
+                  t("Đã tải bảng mã trường CSV!", "Downloaded field code CSV!", "已下载字段代码对照 CSV！")
+                );
               }}
               className="text-left p-4 rounded-2xl border border-purple-200 dark:border-purple-800 bg-purple-50/60 dark:bg-purple-950/30 hover:bg-purple-100/70 transition cursor-pointer space-y-2"
             >
               <FileSpreadsheet size={20} className="text-[#7455aa] dark:text-purple-400" />
               <div className="font-bold text-sm text-slate-900 dark:text-white">
-                {isEn ? "Metadata Field Map (.csv)" : "Bảng mã trường dữ liệu (.csv)"}
+                {t("Bảng mã trường dữ liệu (.csv)", "Metadata Field Map (.csv)", "Metadata 字段对照表 (.csv)")}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300">
-                {isEn ? "9-row WoS, Scopus & EBSCO crosswalk." : "Đối chiếu 9 trường chuẩn giữa WoS, Scopus và EBSCO."}
+                {t(
+                  "Đối chiếu 9 trường chuẩn giữa WoS, Scopus và EBSCO.",
+                  "9-row WoS, Scopus & EBSCO crosswalk.",
+                  "WoS、Scopus 与 EBSCO 的 9 行标准字段对照。"
+                )}
               </p>
             </button>
             <button
@@ -1350,16 +1459,26 @@ export default function DatabaseLabView({
                   "Marketing_Database_Lab_Nhat_ky_tim_kiem_PRISMA_S.csv",
                   "text/csv;charset=utf-8;"
                 );
-                onToast(isEn ? "Downloaded 23-col PRISMA-S log!" : "Đã tải mẫu nhật ký PRISMA-S!");
+                onToast(
+                  t(
+                    "Đã tải mẫu nhật ký PRISMA-S!",
+                    "Downloaded 23-col PRISMA-S log!",
+                    "已下载 23 列 PRISMA-S 检索日志模板！"
+                  )
+                );
               }}
               className="text-left p-4 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50/60 dark:bg-blue-950/30 hover:bg-blue-100/70 transition cursor-pointer space-y-2"
             >
               <BookOpen size={20} className="text-[#2766c6] dark:text-blue-400" />
               <div className="font-bold text-sm text-slate-900 dark:text-white">
-                {isEn ? "PRISMA-S Search Log (.csv)" : "Nhật ký tìm kiếm PRISMA-S (.csv)"}
+                {t("Nhật ký tìm kiếm PRISMA-S (.csv)", "PRISMA-S Search Log (.csv)", "PRISMA-S 检索日志 (.csv)")}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300">
-                {isEn ? "23-column reproducible audit template." : "Mẫu 23 cột chuẩn quốc tế kèm 1 dòng ví dụ Marketing."}
+                {t(
+                  "Mẫu 23 cột chuẩn quốc tế kèm 1 dòng ví dụ Marketing.",
+                  "23-column reproducible audit template.",
+                  "国际标准 23 列可复现检索审计模板（附营销示例行）。"
+                )}
               </p>
             </button>
           </div>
@@ -1387,10 +1506,10 @@ export default function DatabaseLabView({
                     />
                     <div className="text-xs">
                       <div className="font-bold text-slate-900 dark:text-white">
-                        {isEn ? item.titleEn : item.titleVi}
+                        {bi(item.titleVi, item.titleEn)}
                       </div>
                       <p className="text-slate-600 dark:text-slate-300 mt-0.5">
-                        {isEn ? item.descEn : item.descVi}
+                        {bi(item.descVi, item.descEn)}
                       </p>
                     </div>
                   </label>
@@ -1400,7 +1519,7 @@ export default function DatabaseLabView({
             <aside className="lg:col-span-4 lg:sticky lg:top-36 p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
               <div className="text-xs font-mono font-bold text-[#087f79] dark:text-teal-400">
                 {checklistCount} / {MKT_CHECKLIST_ITEMS.length}{" "}
-                {isEn ? "items prepared" : "mục đã chuẩn bị"}
+                {t("mục đã chuẩn bị", "items prepared", "项已就绪")}
               </div>
               <progress
                 value={checklistCount}
@@ -1413,7 +1532,7 @@ export default function DatabaseLabView({
                 className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw size={13} />
-                <span>{isEn ? "Reset checklist" : "Bỏ chọn checklist"}</span>
+                <span>{t("Bỏ chọn checklist", "Reset checklist", "重置核查清单")}</span>
               </button>
             </aside>
           </div>
@@ -1429,18 +1548,22 @@ export default function DatabaseLabView({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[#173b50] dark:text-slate-300">
-                {isEn ? "07 / Self-check quiz" : "07 / Trắc nghiệm cuối bài"}
+                {t("07 / Trắc nghiệm cuối bài", "07 / Self-check quiz", "07 / 课后自测")}
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-                {isEn
-                  ? "10-Question Marketing Database Assessment"
-                  : "Kiểm tra nhanh 10 câu (Tối đa 10 điểm)"}
+                {t(
+                  "Kiểm tra nhanh 10 câu (Tối đa 10 điểm)",
+                  "10-Question Marketing Database Assessment",
+                  "市场营销数据库 10 题综合测评（满分 10 分）"
+                )}
               </h3>
             </div>
             <div className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300">
-              {isEn
-                ? `Answered ${answeredCount}/${MKT_DB_QUIZ.length}`
-                : `Đã trả lời ${answeredCount}/${MKT_DB_QUIZ.length} câu`}
+              {t(
+                `Đã trả lời ${answeredCount}/${MKT_DB_QUIZ.length} câu`,
+                `Answered ${answeredCount}/${MKT_DB_QUIZ.length}`,
+                `已作答 ${answeredCount}/${MKT_DB_QUIZ.length} 题`
+              )}
             </div>
           </div>
 
@@ -1463,7 +1586,7 @@ export default function DatabaseLabView({
                     <span className="font-mono text-[#173b50] dark:text-blue-400 mr-1.5">
                       {idx + 1}.
                     </span>
-                    {isEn ? q.promptEn : q.promptVi}
+                    {bi(q.promptVi, q.promptEn)}
                   </div>
                   <div className="space-y-1.5">
                     {q.options.map((opt) => {
@@ -1490,7 +1613,7 @@ export default function DatabaseLabView({
                           }`}
                         >
                           <strong className="mr-1.5">{opt.letter}.</strong>
-                          {isEn ? opt.en : opt.vi}
+                          {bi(opt.vi, opt.en)}
                         </button>
                       );
                     })}
@@ -1505,10 +1628,10 @@ export default function DatabaseLabView({
                     >
                       <strong>
                         {ok
-                          ? isEn ? `Correct (${q.correct}). ` : `Đúng. Đáp án ${q.correct}. `
-                          : isEn ? `Answer: ${q.correct}. ` : `Chưa đúng. Đáp án ${q.correct}. `}
+                          ? t(`Đúng. Đáp án ${q.correct}. `, `Correct (${q.correct}). `, `回答正确（${q.correct}）。`)
+                          : t(`Chưa đúng. Đáp án ${q.correct}. `, `Answer: ${q.correct}. `, `正确答案：${q.correct}。`)}
                       </strong>
-                      {isEn ? q.explanationEn : q.explanationVi}
+                      {bi(q.explanationVi, q.explanationEn)}
                     </div>
                   )}
                 </div>
@@ -1523,37 +1646,43 @@ export default function DatabaseLabView({
                 onClick={() => setQuizSubmitted(true)}
                 className="px-5 py-2.5 rounded-xl bg-[#173b50] hover:bg-[#0f2938] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
-                {isEn ? "Submit & view score" : "Nộp bài và xem kết quả"}
+                {t("Nộp bài và xem kết quả", "Submit & view score", "提交并查看成绩")}
               </button>
             ) : (
               <>
                 <div className="px-4 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-sm font-bold text-emerald-800 dark:text-emerald-200">
-                  {quizScore} / {MKT_DB_QUIZ.length} {isEn ? "points" : "điểm"} ·{" "}
+                  {quizScore} / {MKT_DB_QUIZ.length} {t("điểm", "points", "分")} ·{" "}
                   {quizScore >= 8
-                    ? isEn ? "Excellent mastery!" : "Nắm vững nội dung!"
-                    : isEn ? "Review Step 03 & try again" : "Ôn lại Bước 03 & thử lại"}
+                    ? t("Nắm vững nội dung!", "Excellent mastery!", "掌握非常扎实！")
+                    : t("Ôn lại Bước 03 & thử lại", "Review Step 03 & try again", "建议复习第 03 步后重试")}
                 </div>
                 <button
                   type="button"
                   onClick={() => {
                     triggerDownload(
-                      buildQuizResultCsv(quizScore, quizAnswers, isEn),
+                      buildQuizResultCsv(quizScore, quizAnswers, activeLang !== "vi"),
                       "Marketing_Database_Lab_Ket_qua_trac_nghiem.csv",
                       "text/csv;charset=utf-8;"
                     );
-                    onToast(isEn ? "Downloaded quiz results CSV!" : "Đã tải kết quả trắc nghiệm CSV!");
+                    onToast(
+                      t(
+                        "Đã tải kết quả trắc nghiệm CSV!",
+                        "Downloaded quiz results CSV!",
+                        "已下载测验成绩 CSV！"
+                      )
+                    );
                   }}
                   className="px-4 py-2 rounded-xl bg-[#087f79] hover:bg-[#066863] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download size={14} />
-                  <span>{isEn ? "Export CSV" : "Tải kết quả CSV"}</span>
+                  <span>{t("Tải kết quả CSV", "Export CSV", "导出成绩 CSV")}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => jumpToStep(3)}
                   className="px-3.5 py-2 rounded-xl border border-purple-300 dark:border-purple-700 text-xs font-semibold text-[#7455aa] dark:text-purple-300 cursor-pointer"
                 >
-                  {isEn ? "Review Step 03 →" : "Ôn lại bảng trường →"}
+                  {t("Ôn lại bảng trường →", "Review Step 03 →", "复习第 03 步字段表 →")}
                 </button>
               </>
             )}
@@ -1565,7 +1694,7 @@ export default function DatabaseLabView({
               }}
               className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
             >
-              {isEn ? "Reset quiz" : "Làm lại"}
+              {t("Làm lại", "Reset quiz", "重新作答")}
             </button>
           </div>
         </section>
@@ -1581,11 +1710,11 @@ export default function DatabaseLabView({
             className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 flex items-center gap-1.5 cursor-pointer"
           >
             <ArrowLeft size={14} />
-            <span>{isEn ? "Previous" : "Bước trước"}</span>
+            <span>{t("Bước trước", "Previous", "上一步")}</span>
           </button>
           <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-            {isEn ? `Step ${step} / 7` : `Bước ${step} / 7`} ·{" "}
-            {isEn ? currentStepMeta.en : currentStepMeta.vi}
+            {t(`Bước ${step} / 7`, `Step ${step} / 7`, `第 ${step} / 7 步`)} ·{" "}
+            {t(currentStepMeta.vi, currentStepMeta.en, currentStepMeta.zh)}
           </span>
           <button
             type="button"
@@ -1593,7 +1722,7 @@ export default function DatabaseLabView({
             onClick={() => setStep((s) => Math.min(7, s + 1) as StepNum)}
             className="px-4 py-2 rounded-xl bg-[#087f79] hover:bg-[#066863] text-white text-xs font-semibold disabled:opacity-40 flex items-center gap-1.5 cursor-pointer"
           >
-            <span>{isEn ? "Next step" : "Bước tiếp"}</span>
+            <span>{t("Bước tiếp", "Next step", "下一步")}</span>
             <ArrowRight size={14} />
           </button>
         </div>

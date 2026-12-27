@@ -38,6 +38,76 @@ interface PromptRunResult {
   modelUsed?: string;
 }
 
+const PROMPT_NOTES_ZH: Record<
+  string,
+  { antiHallucinationNote: string; verificationSteps: string[] }
+> = {
+  "pcc-framing": {
+    antiHallucinationNote: "明确禁止生成引文，确保模型聚焦于研究问题结构与核心术语。",
+    verificationSteps: [
+      "对照所属领域 Q1 期刊标题与摘要中的常用表达，核查每个 Concept 关键词是否规范。",
+      "将精炼后的关键词带入营销实验室（/zh/marketing-lab?lab=pcc）构建 Boolean 检索式。",
+    ],
+  },
+  "boolean-scopus-wos": {
+    antiHallucinationNote: "禁止 AI 估算或虚构 Scopus / WoS 数据库的文献命中数量（hit count）。",
+    verificationSteps: [
+      "在 Scopus / WoS 试运行检索式，确认 5 篇已知种子论文均出现在结果中（查全率核验）。",
+      "将准确的检索日期、筛选条件与记录总数记入 PRISMA-S 检索日志。",
+    ],
+  },
+  "synthesis-matrix": {
+    antiHallucinationNote: "通过强制“未在摘录中报告”兜底规则，最大限度防止 AI 自行编造数据。",
+    verificationSteps: [
+      "逐项核对 PDF 原文表格中的样本量 n、统计方法以及效应方向（+/-）。",
+    ],
+  },
+  "gap-stress-test": {
+    antiHallucinationNote: "设定严苛的 Q1 主编角色，避免 AI 给出敷衍的赞美或空泛肯定。",
+    verificationSteps: [
+      "提炼最尖锐的质疑点，并用已精读核验的一手文献证据直接回应。",
+    ],
+  },
+  "stats-code-debug": {
+    antiHallucinationNote: "仅提供变量名与数据结构（schema），全程确保原始研究数据隐私安全。",
+    verificationSteps: [
+      "在本地运行代码并对照软件包官方文档（如 fixest、lavaan、statsmodels）核验默认参数。",
+      "确认未将任何可识别受访者身份的原始数据行粘贴至 Prompt 中。",
+    ],
+  },
+  "qualitative-coding": {
+    antiHallucinationNote: "仅使用已完全去除姓名、机构、地址与身份标识的脱敏访谈文本。",
+    verificationSteps: [
+      "逐字核对输出中的每条原话引用是否与原始访谈逐字稿完全一致。",
+      "由研究者亲自完成二阶主题（2nd-order themes）与聚合维度提炼，并在 Methods 中披露 AI 辅助。",
+    ],
+  },
+  "academic-editing": {
+    antiHallucinationNote: "拦截高频 LLM 套话（cliches），严格保护学术表达的审慎措辞（hedging）。",
+    verificationSteps: [
+      "对比修改前后的动词强度，确保未将审慎表述拔高为绝对断言（如 suggests 被改为 proves）。",
+    ],
+  },
+  "reviewer-2-sim": {
+    antiHallucinationNote: "防止 AI 在模拟审稿意见中虚构并推荐不存在的参考文献。",
+    verificationSteps: [
+      "结合自身学科专业判断筛选真正有价值的批评意见，切勿机械照单全收。",
+    ],
+  },
+  "response-to-reviewers": {
+    antiHallucinationNote: "禁止模型擅自承诺或虚构尚未运行的稳健性检验或附录表格。",
+    verificationSteps: [
+      "补全所有 [Section X, p. Y] 占位符，并核对引用的修改段落与修订模式（tracked changes）一致。",
+    ],
+  },
+  "alignment-check": {
+    antiHallucinationNote: "及早发现学位论文与期刊稿件中“前后脱节、所测非所言”的结构隐患。",
+    verificationSteps: [
+      "统一概念模型图、回归结果表与讨论正文中的构念名称，确保 100% 一致。",
+    ],
+  },
+};
+
 export default function PromptLibraryView({
   languageMode,
   projectContext,
@@ -47,7 +117,6 @@ export default function PromptLibraryView({
   onToast,
 }: PromptLibraryViewProps) {
   const isZh = languageMode === "zh";
-  const isEn = languageMode !== "vi";
   const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<PromptCategory | "all">("all");
@@ -187,13 +256,19 @@ export default function PromptLibraryView({
       await navigator.clipboard.writeText(text);
       setCopiedId(id);
       onToast(
-        isEn ? "Prompt copied to clipboard" : "Đã sao chép mẫu prompt"
+        t(
+          "Đã sao chép mẫu prompt",
+          "Prompt copied to clipboard",
+          "Prompt 模板已复制",
+        ),
       );
       setTimeout(() => {
         setCopiedId((prev) => (prev === id ? null : prev));
       }, 2000);
     } catch {
-      onToast(isEn ? "Copy failed" : "Không thể sao chép tự động");
+      onToast(
+        t("Không thể sao chép tự động", "Copy failed", "自动复制失败"),
+      );
     }
   };
 
@@ -218,13 +293,20 @@ export default function PromptLibraryView({
       if (data?.success && data?.result) {
         setRunResults((prev) => ({ ...prev, [promptId]: data.result }));
         onToast(
-          isEn ? "Prompt executed successfully" : "Đã chạy thử prompt thành công"
+          t(
+            "Đã chạy thử prompt thành công",
+            "Prompt executed successfully",
+            "Prompt 试运行成功",
+          ),
         );
       } else {
-        onToast(data?.error || (isEn ? "Failed to run prompt" : "Không thể chạy prompt"));
+        onToast(
+          data?.error ||
+            t("Không thể chạy prompt", "Failed to run prompt", "无法运行 Prompt"),
+        );
       }
     } catch {
-      onToast(isEn ? "Network error" : "Lỗi kết nối máy chủ");
+      onToast(t("Lỗi kết nối máy chủ", "Network error", "网络连接错误"));
     } finally {
       setRunningId(null);
     }
@@ -453,11 +535,11 @@ export default function PromptLibraryView({
                       : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                   }`}
                 >
-                  {isZh
-                    ? PROMPT_CATEGORY_ZH[cat]
-                    : isEn
-                      ? PROMPT_CATEGORY_LABELS[cat].en
-                      : PROMPT_CATEGORY_LABELS[cat].vi}
+                  {t(
+                    PROMPT_CATEGORY_LABELS[cat].vi,
+                    PROMPT_CATEGORY_LABELS[cat].en,
+                    PROMPT_CATEGORY_ZH[cat],
+                  )}
                 </button>
               )
             )}
@@ -489,11 +571,11 @@ export default function PromptLibraryView({
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-cyan-700 dark:text-cyan-400">
-                      {isZh
-                        ? PROMPT_CATEGORY_ZH[p.category]
-                        : isEn
-                          ? PROMPT_CATEGORY_LABELS[p.category].en
-                          : PROMPT_CATEGORY_LABELS[p.category].vi}
+                      {t(
+                        PROMPT_CATEGORY_LABELS[p.category].vi,
+                        PROMPT_CATEGORY_LABELS[p.category].en,
+                        PROMPT_CATEGORY_ZH[p.category],
+                      )}
                     </span>
                     {isFocused && (
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-600 text-white">
@@ -502,10 +584,10 @@ export default function PromptLibraryView({
                     )}
                   </div>
                   <h3 className="font-serif font-bold text-lg text-slate-900 dark:text-white">
-                    {isZh && AI_PROMPT_ZH[p.id] ? AI_PROMPT_ZH[p.id].title : isEn ? p.titleEn : p.titleVi}
+                    {t(p.titleVi, p.titleEn, AI_PROMPT_ZH[p.id]?.title ?? p.titleEn)}
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                    {isZh && AI_PROMPT_ZH[p.id] ? AI_PROMPT_ZH[p.id].goal : isEn ? p.goalEn : p.goalVi}
+                    {t(p.goalVi, p.goalEn, AI_PROMPT_ZH[p.id]?.goal ?? p.goalEn)}
                   </p>
                 </div>
 
@@ -516,7 +598,7 @@ export default function PromptLibraryView({
                     onClick={() =>
                       handleRunPrompt(
                         p.id,
-                        isEn ? p.titleEn : p.titleVi,
+                        t(p.titleVi, p.titleEn, AI_PROMPT_ZH[p.id]?.title ?? p.titleEn),
                         rendered
                       )
                     }
@@ -529,12 +611,8 @@ export default function PromptLibraryView({
                     )}
                     <span>
                       {isRunning
-                        ? isEn
-                          ? "Running..."
-                          : "Đang chạy..."
-                        : isEn
-                          ? "Try with AI"
-                          : "Chạy thử AI"}
+                        ? t("Đang chạy...", "Running...", "正在运行...")
+                        : t("Chạy thử AI", "Try with AI", "AI 试运行")}
                     </span>
                   </button>
 
@@ -550,12 +628,8 @@ export default function PromptLibraryView({
                     {isCopied ? <Check size={14} /> : <Copy size={14} />}
                     <span>
                       {isCopied
-                        ? isEn
-                          ? "Copied"
-                          : "Đã chép"
-                        : isEn
-                          ? "Copy"
-                          : "Chép"}
+                        ? t("Đã chép", "Copied", "已复制")
+                        : t("Chép", "Copy", "复制")}
                     </span>
                   </button>
                 </div>
@@ -581,9 +655,11 @@ export default function PromptLibraryView({
                               },
                             }))
                           }
-                          placeholder={
-                            isEn ? "Override placeholder..." : "Ghi đè biến (tùy chọn)..."
-                          }
+                          placeholder={t(
+                            "Ghi đè biến (tùy chọn)...",
+                            "Override placeholder...",
+                            "自定义替换变量（可选）...",
+                          )}
                           className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
                         />
                       </div>
@@ -604,9 +680,11 @@ export default function PromptLibraryView({
                         <span>
                           {runOut.engine === "gemini"
                             ? `Gemini AI · ${runOut.modelUsed || "live"}`
-                            : isEn
-                              ? "Interactive Preview (Rule Engine)"
-                              : "Xem trước Tương tác (Bộ máy Nội bộ)"}
+                            : t(
+                                "Xem trước Tương tác (Bộ máy Nội bộ)",
+                                "Interactive Preview (Rule Engine)",
+                                "交互式预览（内置规则引擎）",
+                              )}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
@@ -615,7 +693,7 @@ export default function PromptLibraryView({
                           onClick={() => handleCopy(`${p.id}-out`, runOut.output)}
                           className="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer"
                         >
-                          {isEn ? "Copy output" : "Chép kết quả"}
+                          {t("Chép kết quả", "Copy output", "复制结果")}
                         </button>
                         <button
                           type="button"
@@ -647,14 +725,19 @@ export default function PromptLibraryView({
                     />
                     <div>
                       <span className="font-bold text-cyan-900 dark:text-cyan-200 block mb-0.5">
-                        {isEn
-                          ? "Anti-hallucination Design"
-                          : "Cơ chế chống bịa nguồn"}
+                        {t(
+                          "Cơ chế chống bịa nguồn",
+                          "Anti-hallucination Design",
+                          "防幻觉约束机制",
+                        )}
                       </span>
                       <span className="text-cyan-900/80 dark:text-cyan-100/80">
-                        {isEn
-                          ? p.antiHallucinationNoteEn
-                          : p.antiHallucinationNoteVi}
+                        {t(
+                          p.antiHallucinationNoteVi,
+                          p.antiHallucinationNoteEn,
+                          PROMPT_NOTES_ZH[p.id]?.antiHallucinationNote ??
+                            p.antiHallucinationNoteEn,
+                        )}
                       </span>
                     </div>
                   </div>
@@ -665,14 +748,18 @@ export default function PromptLibraryView({
                     />
                     <div>
                       <span className="font-bold text-emerald-900 dark:text-emerald-200 block mb-0.5">
-                        {isEn
-                          ? "Post-run Verification"
-                          : "Lưu ý kiểm chứng sau khi chạy"}
+                        {t(
+                          "Lưu ý kiểm chứng sau khi chạy",
+                          "Post-run Verification",
+                          "运行后人工核验要点",
+                        )}
                       </span>
                       <ul className="space-y-0.5 text-emerald-900/80 dark:text-emerald-100/80">
-                        {(isEn
-                          ? p.verificationStepsEn
-                          : p.verificationStepsVi
+                        {(isZh && PROMPT_NOTES_ZH[p.id]
+                          ? PROMPT_NOTES_ZH[p.id].verificationSteps
+                          : languageMode === "en"
+                            ? p.verificationStepsEn
+                            : p.verificationStepsVi
                         ).map((step, i) => (
                           <li key={i}>• {step}</li>
                         ))}

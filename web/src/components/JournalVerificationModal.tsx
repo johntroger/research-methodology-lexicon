@@ -24,6 +24,7 @@ import { JournalItemResult, JournalSearchResponse } from "@/lib/journal-search";
 import JournalVerificationCard from "./JournalVerificationCard";
 
 import type { JournalLang } from "@/lib/journal-i18n";
+import { tx } from "@/lib/i18n";
 
 interface JournalVerificationModalProps {
   isOpen: boolean;
@@ -42,8 +43,6 @@ export default function JournalVerificationModal({
   const [activeFilter, setActiveFilter] = useState<"all" | "vn16" | "discontinued_biz">("all");
   const [isFullscreen, setIsFullscreen] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  const isEn = languageMode !== "vi";
 
   // Tự động focus ô tìm kiếm khi mở Modal
   useEffect(() => {
@@ -144,19 +143,29 @@ export default function JournalVerificationModal({
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight truncate">
-                  {isEn ? "Journal Integrity & Index Verification" : "Hệ thống Tra cứu & Thẩm định Tạp chí Khoa học"}
+                  {tx(languageMode, {
+                    vi: "Hệ thống Tra cứu & Thẩm định Tạp chí Khoa học",
+                    en: "Journal Integrity & Index Verification",
+                    zh: "学术期刊检索与诚信核验系统"
+                  })}
                 </h2>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-700 shrink-0">
-                  Scopus • WoS • HĐGSNN
+                  {tx(languageMode, { vi: "Scopus • WoS • HĐGSNN", en: "Scopus • WoS • HDGSNN", zh: "Scopus • WoS • HDGSNN" })}
                 </span>
                 <span className="hidden xl:inline text-[11px] font-mono text-slate-400 dark:text-slate-500">
-                  (Dữ liệu Zalo Bot tự động)
+                  {tx(languageMode, {
+                    vi: "(Dữ liệu Zalo Bot tự động)",
+                    en: "(Synced with Zalo Bot)",
+                    zh: "（与 Zalo 机器人实时同步）"
+                  })}
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate hidden sm:block">
-                {isEn
-                  ? "Verify Scopus Quartile (Q1–Q4), WoS status, Discontinued risk, ABDC rank & HĐGSNN criteria"
-                  : "Kiểm tra phân vị Scopus (Q1–Q4), Cảnh báo loại trừ, Giả mạo tên miền, ABDC và khung điểm HĐGSNN"}
+                {tx(languageMode, {
+                  vi: "Kiểm tra phân vị Scopus (Q1–Q4), Cảnh báo loại trừ, Giả mạo tên miền, ABDC và khung điểm HĐGSNN",
+                  en: "Verify Scopus Quartile (Q1–Q4), WoS status, Discontinued risk, ABDC rank & HDGSNN criteria",
+                  zh: "核查 Scopus 分区 (Q1–Q4)、WoS 状态、剔除风险、劫持域名、ABDC 分级与 HDGSNN 评分"
+                })}
               </p>
             </div>
           </div>
@@ -166,7 +175,11 @@ export default function JournalVerificationModal({
             <button
               onClick={() => setIsFullscreen(!isFullscreen)}
               className="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
-              title={isFullscreen ? "Thu nhỏ cửa sổ" : "Mở rộng tối đa màn hình"}
+              title={
+                isFullscreen
+                  ? tx(languageMode, { vi: "Thu nhỏ cửa sổ", en: "Exit fullscreen", zh: "缩小窗口" })
+                  : tx(languageMode, { vi: "Mở rộng tối đa màn hình", en: "Expand fullscreen", zh: "全屏展开" })
+              }
             >
               {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
             </button>
@@ -175,7 +188,7 @@ export default function JournalVerificationModal({
             <button
               onClick={onClose}
               className="p-2 rounded-lg text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer"
-              title="Đóng (Esc)"
+              title={tx(languageMode, { vi: "Đóng (Esc)", en: "Close (Esc)", zh: "关闭 (Esc)" })}
             >
               <X size={18} />
             </button>
@@ -194,18 +207,18 @@ export default function JournalVerificationModal({
                 setSearchTerm(e.target.value);
                 setActiveFilter("all");
               }}
-              placeholder={
-                isEn
-                  ? "Enter ISSN (e.g. 0148-2963), acronym (JABES, JBR, VJCS) or journal title..."
-                  : "Nhập mã ISSN (vd: 0148-2963), tên viết tắt (JABES, JBR, VJCS) hoặc tên tạp chí..."
-              }
+              placeholder={tx(languageMode, {
+                vi: "Nhập mã ISSN (vd: 0148-2963), tên viết tắt (JABES, JBR, VJCS) hoặc tên tạp chí...",
+                en: "Enter ISSN (e.g. 0148-2963), acronym (JABES, JBR, VJCS) or journal title...",
+                zh: "输入 ISSN（如 0148-2963）、缩写（JABES、JBR、VJCS）或期刊全称..."
+              })}
               className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/90 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition shadow-xs"
             />
             {searchTerm && (
               <button
                 onClick={handleResetSearch}
                 className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-md transition"
-                title="Xóa tìm kiếm"
+                title={tx(languageMode, { vi: "Xóa tìm kiếm", en: "Clear search", zh: "清空检索" })}
               >
                 <X size={14} />
               </button>
@@ -221,7 +234,7 @@ export default function JournalVerificationModal({
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
             <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mr-1 flex items-center gap-1">
               <Sparkles size={12} className="text-amber-500" />
-              {isEn ? "Quick Views:" : "Khám phá nhanh:"}
+              {tx(languageMode, { vi: "Khám phá nhanh:", en: "Quick Views:", zh: "快捷浏览：" })}
             </span>
             <button
               onClick={() => handleQuickFilter("vn16")}
@@ -232,7 +245,13 @@ export default function JournalVerificationModal({
               }`}
             >
               <span>🇻🇳</span>
-              <span>{isEn ? "16 VN Journals in Scopus/WoS" : "16 Tạp chí VN trong Scopus"}</span>
+              <span>
+                {tx(languageMode, {
+                  vi: "16 Tạp chí VN trong Scopus",
+                  en: "16 VN Journals in Scopus/WoS",
+                  zh: "16 本越南期刊（Scopus/WoS）"
+                })}
+              </span>
             </button>
 
             <button
@@ -244,12 +263,18 @@ export default function JournalVerificationModal({
               }`}
             >
               <FileWarning size={13} />
-              <span>{isEn ? "Scopus Delisted in Business/Econ" : "Tạp chí Kinh tế bị Scopus loại"}</span>
+              <span>
+                {tx(languageMode, {
+                  vi: "Tạp chí Kinh tế bị Scopus loại",
+                  en: "Scopus Delisted in Business/Econ",
+                  zh: "经管类被 Scopus 剔除期刊"
+                })}
+              </span>
             </button>
 
             {/* Quick search keywords */}
             <div className="hidden lg:flex items-center gap-1 text-[11px] text-slate-400 dark:text-slate-500 ml-auto">
-              <span>Gợi ý:</span>
+              <span>{tx(languageMode, { vi: "Gợi ý:", en: "Try:", zh: "推荐：" })}</span>
               <button
                 onClick={() => {
                   setSearchTerm("JABES");
@@ -302,14 +327,22 @@ export default function JournalVerificationModal({
           {searchResponse && (
             <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pb-1">
               <span>
-                {isEn ? "Found" : "Tìm thấy"}{" "}
+                {tx(languageMode, { vi: "Tìm thấy", en: "Found", zh: "共找到" })}{" "}
                 <strong className="text-slate-900 dark:text-white">{searchResponse.totalFound}</strong>{" "}
-                {isEn ? "journal results" : "kết quả tạp chí"}
+                {tx(languageMode, { vi: "kết quả tạp chí", en: "journal results", zh: "条期刊结果" })}
               </span>
               <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 {activeFilter === "discontinued_biz"
-                  ? "Danh mục Scopus Discontinued (T9/2026)"
-                  : "Dữ liệu CSDL: Cập nhật T9/2026"}
+                  ? tx(languageMode, {
+                      vi: "Danh mục Scopus Discontinued (T9/2026)",
+                      en: "Scopus Discontinued List (Sep 2026)",
+                      zh: "Scopus 剔除名单（2026 年 9 月）"
+                    })
+                  : tx(languageMode, {
+                      vi: "Dữ liệu CSDL: Cập nhật T9/2026",
+                      en: "Database updated Sep 2026",
+                      zh: "数据库更新至 2026 年 9 月"
+                    })}
               </span>
             </div>
           )}
@@ -318,24 +351,32 @@ export default function JournalVerificationModal({
           {searchResponse?.results && searchResponse.results.length > 0 ? (
             <div className={searchResponse.results.length > 1 ? "grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6" : "space-y-4"}>
               {searchResponse.results.map((item) => (
-                <JournalVerificationCard key={item.id} item={item} />
+                <JournalVerificationCard key={item.id} item={item} languageMode={languageMode} />
               ))}
             </div>
           ) : searchResponse && searchResponse.totalFound === 0 ? (
             <div className="text-center py-10 px-4 bg-slate-50 dark:bg-slate-900/40 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
               <Info className="w-8 h-8 text-slate-400 mx-auto mb-2" />
               <p className="font-semibold text-sm text-slate-700 dark:text-slate-300">
-                {isEn ? "No journal matched your query" : "Không tìm thấy tạp chí phù hợp"}
+                {tx(languageMode, {
+                  vi: "Không tìm thấy tạp chí phù hợp",
+                  en: "No journal matched your query",
+                  zh: "未找到匹配的期刊"
+                })}
               </p>
               <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-                {isEn
-                  ? "Try searching by ISSN (e.g. 0148-2963), acronym (JABES, JBR) or partial journal name."
-                  : "Hãy thử tra cứu theo mã số ISSN (vd: 0148-2963), tên viết tắt (JABES, JBR) hoặc một phần tên tạp chí."}
+                {tx(languageMode, {
+                  vi: "Hãy thử tra cứu theo mã số ISSN (vd: 0148-2963), tên viết tắt (JABES, JBR) hoặc một phần tên tạp chí.",
+                  en: "Try searching by ISSN (e.g. 0148-2963), acronym (JABES, JBR) or partial journal name.",
+                  zh: "请尝试按 ISSN（如 0148-2963）、缩写（JABES、JBR）或期刊名称片段检索。"
+                })}
               </p>
 
               {searchResponse.didYouMean && searchResponse.didYouMean.length > 0 && (
                 <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800">
-                  <span className="text-xs text-slate-500 mr-2">Có phải bạn muốn tìm:</span>
+                  <span className="text-xs text-slate-500 mr-2">
+                    {tx(languageMode, { vi: "Có phải bạn muốn tìm:", en: "Did you mean:", zh: "您是否在找：" })}
+                  </span>
                   <div className="inline-flex flex-wrap gap-1.5 mt-1">
                     {searchResponse.didYouMean.map((title, idx) => (
                       <button
@@ -367,25 +408,39 @@ export default function JournalVerificationModal({
                 <div className="p-2.5 bg-white rounded-xl shadow-lg shrink-0 flex flex-col items-center group">
                   <img
                     src="/images/zalo-bot-qr.svg"
-                    alt="QR Code Zalo Bot Tra Cứu Tạp Chí"
+                    alt="QR Code Zalo Bot"
                     className="w-28 h-28 sm:w-32 sm:h-32 object-contain group-hover:scale-105 transition-transform duration-200"
                   />
                   <span className="text-[10px] font-bold text-slate-800 mt-1 uppercase tracking-wider flex items-center gap-1">
                     <QrCode size={11} className="text-blue-600" />
-                    Quét mã Zalo
+                    {tx(languageMode, { vi: "Quét mã Zalo", en: "Scan Zalo QR", zh: "扫码打开 Zalo" })}
                   </span>
                 </div>
 
                 {/* Content & Action Button */}
                 <div className="flex-1 text-center md:text-left space-y-2">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold">
-                    <span>🤖 Zalo Bot Thẩm Định Tạp Chí & Cảnh Báo Sớm</span>
+                    <span>
+                      {tx(languageMode, {
+                        vi: "🤖 Zalo Bot Thẩm Định Tạp Chí & Cảnh Báo Sớm",
+                        en: "🤖 Zalo Journal Screening & Alert Bot",
+                        zh: "🤖 Zalo 期刊核验与早期预警机器人"
+                      })}
+                    </span>
                   </div>
                   <h4 className="text-base sm:text-lg font-bold tracking-tight text-white">
-                    Tra cứu tạp chí & nhận cảnh báo tự động ngay trên Zalo
+                    {tx(languageMode, {
+                      vi: "Tra cứu tạp chí & nhận cảnh báo tự động ngay trên Zalo",
+                      en: "Screen journals & receive automatic alerts on Zalo",
+                      zh: "在 Zalo 移动端即时查询期刊并接收自动预警"
+                    })}
                   </h4>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-                    Quét mã QR bằng ứng dụng Zalo trên điện thoại hoặc mở liên kết bên dưới để nhắn tin tra cứu nhanh ISSN, phân vị Scopus, chỉ số SJR, ABDC và nhận cảnh báo bài bị rút <em>(Retraction Watch)</em> mỗi ngày hoàn toàn miễn phí.
+                    {tx(languageMode, {
+                      vi: "Quét mã QR bằng ứng dụng Zalo trên điện thoại hoặc mở liên kết bên dưới để nhắn tin tra cứu nhanh ISSN, phân vị Scopus, chỉ số SJR, ABDC và nhận cảnh báo bài bị rút (Retraction Watch) mỗi ngày hoàn toàn miễn phí.",
+                      en: "Scan the QR code with Zalo or open the link below to look up ISSN, Scopus quartile, SJR, ABDC, and daily Retraction Watch alerts for free.",
+                      zh: "使用手机 Zalo 扫描二维码或点击下方链接，即可免费查询 ISSN、Scopus 分区、SJR、ABDC 分级及每日 Retraction Watch 撤稿预警。"
+                    })}
                   </p>
 
                   <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
@@ -395,11 +450,17 @@ export default function JournalVerificationModal({
                       rel="noopener noreferrer"
                       className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-2 shadow-lg shadow-blue-500/30 cursor-pointer"
                     >
-                      <span>Mở Bot trên Zalo (bot.zaloplatforms.com)</span>
+                      <span>
+                        {tx(languageMode, {
+                          vi: "Mở Bot trên Zalo (bot.zaloplatforms.com)",
+                          en: "Open Bot on Zalo",
+                          zh: "在 Zalo 中打开机器人"
+                        })}
+                      </span>
                       <ExternalLink size={14} />
                     </a>
                     <span className="text-xs text-slate-400 hidden sm:inline">
-                      ID Bot: <strong className="font-mono text-slate-300">916143010038410261</strong>
+                      Bot ID: <strong className="font-mono text-slate-300">916143010038410261</strong>
                     </span>
                   </div>
                 </div>
@@ -412,16 +473,19 @@ export default function JournalVerificationModal({
         <div className="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 shrink-0">
           <div className="flex items-center gap-3">
             <span className="hidden sm:inline">
-              Cơ sở dữ liệu: <strong>{searchResponse?.stats.totalScopus.toLocaleString() || "31.750+"}</strong> Scopus •{" "}
-              <strong>{searchResponse?.stats.totalDiscontinued.toLocaleString() || "1.160+"}</strong> Bị loại •{" "}
-              <strong>{searchResponse?.stats.totalHdgs.toLocaleString() || "660+"}</strong> HĐGSNN
+              {tx(languageMode, { vi: "Cơ sở dữ liệu:", en: "Database:", zh: "数据库：" })}{" "}
+              <strong>{searchResponse?.stats.totalScopus.toLocaleString() || "31,750+"}</strong> Scopus •{" "}
+              <strong>{searchResponse?.stats.totalDiscontinued.toLocaleString() || "1,160+"}</strong>{" "}
+              {tx(languageMode, { vi: "Bị loại", en: "Discontinued", zh: "已剔除" })} •{" "}
+              <strong>{searchResponse?.stats.totalHdgs.toLocaleString() || "660+"}</strong>{" "}
+              {tx(languageMode, { vi: "HĐGSNN", en: "HDGSNN", zh: "HDGSNN" })}
             </span>
           </div>
           <button
             onClick={onClose}
             className="px-4 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium transition cursor-pointer ml-auto"
           >
-            Đóng (Esc)
+            {tx(languageMode, { vi: "Đóng (Esc)", en: "Close (Esc)", zh: "关闭 (Esc)" })}
           </button>
         </div>
       </div>

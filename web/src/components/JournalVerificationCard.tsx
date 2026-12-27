@@ -23,6 +23,16 @@ import {
 } from "lucide-react";
 import { JournalItemResult } from "@/lib/journal-search";
 import { getJournalStrings, JournalLang } from "@/lib/journal-i18n";
+import { tx } from "@/lib/i18n";
+
+const SUBMISSION_STATUS_ZH: Record<SubmissionStatus, string> = {
+  interested: "关注中",
+  drafting: "撰写中",
+  submitted: "已投稿",
+  revising: "修改中 (R&R)",
+  accepted: "已录用",
+  rejected: "已拒稿"
+};
 import {
   buildExternalVerificationLinks,
   evaluateJournalCriteria,
@@ -146,7 +156,15 @@ export default function JournalVerificationCard({
                   ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800"
                   : "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800"
               }`}
-              title={criteriaEval.pass ? "Đạt bộ tiêu chí đang áp dụng" : `Chưa đạt: ${criteriaEval.failures.join(" • ")}`}
+              title={
+                criteriaEval.pass
+                  ? tx(languageMode, {
+                      vi: "Đạt bộ tiêu chí đang áp dụng",
+                      en: "Meets active criteria",
+                      zh: "符合当前筛选标准"
+                    })
+                  : `${tx(languageMode, { vi: "Chưa đạt:", en: "Failed:", zh: "未达标：" })} ${criteriaEval.failures.join(" • ")}`
+              }
             >
               {criteriaEval.pass ? <CheckCircle2 size={12} /> : <XCircle size={12} />}
               <span>{criteriaEval.pass ? s.cardCriteriaPass : s.cardCriteriaFail}</span>
@@ -154,9 +172,11 @@ export default function JournalVerificationCard({
           )}
           {savedStatus && (
             <span className={`px-2 py-0.5 rounded-md font-semibold text-[11px] border ${SUBMISSION_STATUS_META[savedStatus].badgeClass}`}>
-              {languageMode !== "vi"
-                ? SUBMISSION_STATUS_META[savedStatus].labelEn
-                : SUBMISSION_STATUS_META[savedStatus].labelVi}
+              {tx(languageMode, {
+                vi: SUBMISSION_STATUS_META[savedStatus].labelVi,
+                en: SUBMISSION_STATUS_META[savedStatus].labelEn,
+                zh: SUBMISSION_STATUS_ZH[savedStatus]
+              })}
             </span>
           )}
         </div>

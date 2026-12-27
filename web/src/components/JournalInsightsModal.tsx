@@ -17,6 +17,7 @@ import { JournalItemResult } from "@/lib/journal-search";
 import type { JournalInsightsResponse } from "@/app/api/journals/insights/route";
 
 import type { JournalLang } from "@/lib/journal-i18n";
+import { tx } from "@/lib/i18n";
 
 interface JournalInsightsModalProps {
   item: JournalItemResult;
@@ -29,7 +30,6 @@ export default function JournalInsightsModal({
   onClose,
   languageMode = "vi"
 }: JournalInsightsModalProps) {
-  const isEn = languageMode !== "vi";
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<JournalInsightsResponse | null>(null);
@@ -48,7 +48,14 @@ export default function JournalInsightsModal({
       .then(async (res) => {
         if (!res.ok) {
           const errJson = await res.json().catch(() => null);
-          throw new Error(errJson?.error || "Không thể tải dữ liệu phân tích sâu.");
+          throw new Error(
+            errJson?.error ||
+              tx(languageMode, {
+                vi: "Không thể tải dữ liệu phân tích sâu.",
+                en: "Unable to load deep insights data.",
+                zh: "无法加载深度分析数据。"
+              })
+          );
         }
         return res.json() as Promise<JournalInsightsResponse>;
       })
@@ -56,7 +63,15 @@ export default function JournalInsightsModal({
         if (!cancelled) setData(json);
       })
       .catch((err) => {
-        if (!cancelled) setError(err?.message || "Lỗi kết nối API mở (OpenAlex/Crossref).");
+        if (!cancelled)
+          setError(
+            err?.message ||
+              tx(languageMode, {
+                vi: "Lỗi kết nối API mở (OpenAlex/Crossref).",
+                en: "Failed to connect to open APIs (OpenAlex/Crossref).",
+                zh: "连接开放 API（OpenAlex/Crossref）失败。"
+              })
+          );
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -65,7 +80,7 @@ export default function JournalInsightsModal({
     return () => {
       cancelled = true;
     };
-  }, [item.issn, item.title]);
+  }, [item.issn, item.title, languageMode]);
 
   const maxYearly = data?.yearlyWorks?.reduce((m, y) => Math.max(m, y.worksCount), 0) || 1;
   const maxHist = data?.reviewSpeed?.histogram?.reduce((m, h) => Math.max(m, h.count), 0) || 1;
@@ -97,9 +112,11 @@ export default function JournalInsightsModal({
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
-                {isEn
-                  ? "Deep Insights: APC, Review Speed & Integrity Trends"
-                  : "Phân tích sâu: APC, Tốc độ phản biện & Xu hướng Liêm chính"}
+                {tx(languageMode, {
+                  vi: "Phân tích sâu: APC, Tốc độ phản biện & Xu hướng Liêm chính",
+                  en: "Deep Insights: APC, Review Speed & Integrity Trends",
+                  zh: "深度分析：APC 费用、审稿周期与学术诚信趋势"
+                })}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
                 {item.title} {item.issn && item.issn !== "N/A" ? `• ISSN: ${item.issn}` : ""}
@@ -110,7 +127,7 @@ export default function JournalInsightsModal({
           <button
             onClick={onClose}
             className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-500 transition cursor-pointer shrink-0"
-            aria-label="Đóng cửa sổ phân tích sâu"
+            aria-label={tx(languageMode, { vi: "Đóng cửa sổ phân tích sâu", en: "Close deep insights", zh: "关闭深度分析窗口" })}
           >
             <X size={18} />
           </button>
@@ -121,7 +138,13 @@ export default function JournalInsightsModal({
           {loading ? (
             <div className="py-16 flex flex-col items-center justify-center gap-3 text-slate-500">
               <RefreshCw className="w-6 h-6 text-teal-600 animate-spin" />
-              <p className="font-medium">Đang truy vấn dữ liệu mở từ OpenAlex & Crossref...</p>
+              <p className="font-medium">
+                {tx(languageMode, {
+                  vi: "Đang truy vấn dữ liệu mở từ OpenAlex & Crossref...",
+                  en: "Querying open metrics from OpenAlex & Crossref...",
+                  zh: "正在从 OpenAlex 与 Crossref 查询开放数据..."
+                })}
+              </p>
             </div>
           ) : error ? (
             <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 flex items-center gap-2">
@@ -135,7 +158,13 @@ export default function JournalInsightsModal({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-teal-700 dark:text-teal-400 flex items-center gap-1.5">
                     <DollarSign size={14} />
-                    <span>1. Phí đăng bài (APC), Mô hình OA & Chỉ số Mở (OpenAlex)</span>
+                    <span>
+                      {tx(languageMode, {
+                        vi: "1. Phí đăng bài (APC), Mô hình OA & Chỉ số Mở (OpenAlex)",
+                        en: "1. APC, Open Access Model & Open Metrics (OpenAlex)",
+                        zh: "1. 发文费用 (APC)、开放获取模式与开放指标 (OpenAlex)"
+                      })}
+                    </span>
                   </h4>
                   {data.openalex.homepageUrl && (
                     <a
@@ -144,7 +173,7 @@ export default function JournalInsightsModal({
                       rel="noopener noreferrer"
                       className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
                     >
-                      <span>Trang chủ tạp chí</span>
+                      <span>{tx(languageMode, { vi: "Trang chủ tạp chí", en: "Journal Homepage", zh: "期刊官网" })}</span>
                       <ExternalLink size={11} />
                     </a>
                   )}
@@ -153,50 +182,68 @@ export default function JournalInsightsModal({
                 {!data.openalex.found ? (
                   <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-500 flex items-center gap-2">
                     <Info size={15} />
-                    <span>Không tìm thấy hồ sơ nguồn mở tương ứng trên OpenAlex cho mã ISSN/tên tạp chí này.</span>
+                    <span>
+                      {tx(languageMode, {
+                        vi: "Không tìm thấy hồ sơ nguồn mở tương ứng trên OpenAlex cho mã ISSN/tên tạp chí này.",
+                        en: "No matching open source record found on OpenAlex for this ISSN/journal title.",
+                        zh: "未在 OpenAlex 中找到与该 ISSN 或期刊名称匹配的开放档案。"
+                      })}
+                    </span>
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-1">
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Mô hình truy cập</span>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                        {tx(languageMode, { vi: "Mô hình truy cập", en: "Access model", zh: "访问模式" })}
+                      </span>
                       <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold border ${oaBadgeClass(data.openalex.oaModel)}`}>
                         {data.openalex.oaModelLabel}
                       </span>
                       {data.openalex.isInDoaj && (
                         <span className="block text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
-                          ✓ Có mặt trong DOAJ
+                          {tx(languageMode, { vi: "✓ Có mặt trong DOAJ", en: "✓ Indexed in DOAJ", zh: "✓ 已收录于 DOAJ" })}
                         </span>
                       )}
                     </div>
 
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-1">
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Phí APC niêm yết</span>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                        {tx(languageMode, { vi: "Phí APC niêm yết", en: "Listed APC", zh: "公布 APC 费用" })}
+                      </span>
                       <div className="font-extrabold text-base text-slate-900 dark:text-white font-mono">
                         {data.openalex.apcUsd === 0
-                          ? "Miễn phí ($0)"
+                          ? tx(languageMode, { vi: "Miễn phí ($0)", en: "Free ($0)", zh: "免费 ($0)" })
                           : data.openalex.apcUsd !== null
                           ? `$${data.openalex.apcUsd.toLocaleString()}`
-                          : "Chưa công bố"}
+                          : tx(languageMode, { vi: "Chưa công bố", en: "Not listed", zh: "未公布" })}
                       </div>
-                      <span className="text-[10px] text-slate-400 block">Nguồn: OpenAlex / DOAJ</span>
+                      <span className="text-[10px] text-slate-400 block">
+                        {tx(languageMode, { vi: "Nguồn: OpenAlex / DOAJ", en: "Source: OpenAlex / DOAJ", zh: "来源：OpenAlex / DOAJ" })}
+                      </span>
                     </div>
 
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-1">
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block">Trích dẫn TB 2 năm</span>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                        {tx(languageMode, { vi: "Trích dẫn TB 2 năm", en: "2-year mean citedness", zh: "2 年篇均被引" })}
+                      </span>
                       <div className="font-extrabold text-base text-slate-900 dark:text-white font-mono">
                         {data.openalex.twoYearMeanCitedness ?? "—"}
                       </div>
-                      <span className="text-[10px] text-slate-400 block">Khác với JCR Impact Factor</span>
+                      <span className="text-[10px] text-slate-400 block">
+                        {tx(languageMode, { vi: "Khác với JCR Impact Factor", en: "Differs from JCR Impact Factor", zh: "不同于 JCR 影响因子" })}
+                      </span>
                     </div>
 
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-1">
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block">h-index & Tổng bài</span>
+                      <span className="text-[11px] text-slate-500 dark:text-slate-400 block">
+                        {tx(languageMode, { vi: "h-index & Tổng bài", en: "h-index & Total works", zh: "h-index 与总发文量" })}
+                      </span>
                       <div className="font-extrabold text-base text-slate-900 dark:text-white font-mono">
                         {data.openalex.hIndex ?? "—"}
                       </div>
                       <span className="text-[10px] text-slate-400 block">
                         {data.openalex.worksCount !== null
-                          ? `${data.openalex.worksCount.toLocaleString()} công bố`
+                          ? `${data.openalex.worksCount.toLocaleString()} ${tx(languageMode, { vi: "công bố", en: "works", zh: "篇论文" })}`
                           : "—"}
                       </span>
                     </div>
@@ -208,7 +255,13 @@ export default function JournalInsightsModal({
               <section className="space-y-3 pt-1 border-t border-slate-200/80 dark:border-slate-800/80">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
                   <Clock size={14} />
-                  <span>2. Tốc độ phản biện: Ngày nộp → Chấp nhận (Crossref)</span>
+                  <span>
+                    {tx(languageMode, {
+                      vi: "2. Tốc độ phản biện: Ngày nộp → Chấp nhận (Crossref)",
+                      en: "2. Review Speed: Received -> Accepted (Crossref)",
+                      zh: "2. 审稿周期：投稿至录用天数 (Crossref)"
+                    })}
+                  </span>
                 </h4>
 
                 {data.reviewSpeed.sampleCount === 0 ? (
@@ -220,34 +273,48 @@ export default function JournalInsightsModal({
                   <div className="space-y-3">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       <div className="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60">
-                        <span className="text-[11px] text-blue-700 dark:text-blue-300 block">Trung vị (Median)</span>
+                        <span className="text-[11px] text-blue-700 dark:text-blue-300 block">
+                          {tx(languageMode, { vi: "Trung vị (Median)", en: "Median", zh: "中位数 (Median)" })}
+                        </span>
                         <div className="font-extrabold text-lg text-blue-900 dark:text-white font-mono">
-                          {data.reviewSpeed.medianDays} ngày
+                          {data.reviewSpeed.medianDays} {tx(languageMode, { vi: "ngày", en: "days", zh: "天" })}
                         </div>
                       </div>
                       <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
-                        <span className="text-[11px] text-slate-500 block">Khoảng IQR (P25–P75)</span>
+                        <span className="text-[11px] text-slate-500 block">
+                          {tx(languageMode, { vi: "Khoảng IQR (P25–P75)", en: "IQR Range (P25–P75)", zh: "四分位距 (P25–P75)" })}
+                        </span>
                         <div className="font-bold text-sm text-slate-900 dark:text-white font-mono mt-1">
-                          {data.reviewSpeed.p25Days} – {data.reviewSpeed.p75Days} ngày
+                          {data.reviewSpeed.p25Days} – {data.reviewSpeed.p75Days} {tx(languageMode, { vi: "ngày", en: "days", zh: "天" })}
                         </div>
                       </div>
                       <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
-                        <span className="text-[11px] text-slate-500 block">Nhanh nhất / Chậm nhất</span>
+                        <span className="text-[11px] text-slate-500 block">
+                          {tx(languageMode, { vi: "Nhanh nhất / Chậm nhất", en: "Min / Max", zh: "最快 / 最慢" })}
+                        </span>
                         <div className="font-bold text-sm text-slate-900 dark:text-white font-mono mt-1">
-                          {data.reviewSpeed.minDays} – {data.reviewSpeed.maxDays} ngày
+                          {data.reviewSpeed.minDays} – {data.reviewSpeed.maxDays} {tx(languageMode, { vi: "ngày", en: "days", zh: "天" })}
                         </div>
                       </div>
                       <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
-                        <span className="text-[11px] text-slate-500 block">Kích thước mẫu (n)</span>
+                        <span className="text-[11px] text-slate-500 block">
+                          {tx(languageMode, { vi: "Kích thước mẫu (n)", en: "Sample size (n)", zh: "样本量 (n)" })}
+                        </span>
                         <div className="font-bold text-sm text-slate-900 dark:text-white font-mono mt-1">
-                          {data.reviewSpeed.sampleCount} bài
+                          {data.reviewSpeed.sampleCount} {tx(languageMode, { vi: "bài", en: "papers", zh: "篇" })}
                         </div>
                       </div>
                     </div>
 
                     {/* Histogram */}
                     <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-2">
-                      <span className="text-[11px] font-semibold text-slate-500">Phân bố thời gian phản biện (số ngày)</span>
+                      <span className="text-[11px] font-semibold text-slate-500">
+                        {tx(languageMode, {
+                          vi: "Phân bố thời gian phản biện (số ngày)",
+                          en: "Review duration distribution (days)",
+                          zh: "审稿周期分布（天数）"
+                        })}
+                      </span>
                       <div className="flex items-end gap-1.5 h-24 pt-2">
                         {data.reviewSpeed.histogram.map((b) => {
                           const heightPct = b.count > 0 ? Math.max(12, Math.round((b.count / maxHist) * 100)) : 3;
@@ -261,7 +328,7 @@ export default function JournalInsightsModal({
                                   b.count > 0 ? "bg-blue-500 dark:bg-blue-400" : "bg-slate-200 dark:bg-slate-800"
                                 }`}
                                 style={{ height: `${heightPct}%` }}
-                                title={`${b.label}: ${b.count} bài`}
+                                title={`${b.label}: ${b.count} ${tx(languageMode, { vi: "bài", en: "papers", zh: "篇" })}`}
                               />
                               <span className="text-[9px] sm:text-[10px] font-mono text-slate-500 truncate max-w-full">
                                 {b.label}
@@ -275,7 +342,13 @@ export default function JournalInsightsModal({
                     {/* Sample papers */}
                     {data.reviewSpeed.samples.length > 0 && (
                       <div className="space-y-1.5">
-                        <span className="text-[11px] font-semibold text-slate-500">Bài mẫu gần nhất có công khai ngày:</span>
+                        <span className="text-[11px] font-semibold text-slate-500">
+                          {tx(languageMode, {
+                            vi: "Bài mẫu gần nhất có công khai ngày:",
+                            en: "Recent sample papers with published dates:",
+                            zh: "近期公开审稿日期的样本论文："
+                          })}
+                        </span>
                         <div className="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
                           {data.reviewSpeed.samples.map((sp, i) => (
                             <div key={i} className="p-2.5 bg-white dark:bg-slate-900/40 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -293,11 +366,11 @@ export default function JournalInsightsModal({
                                   <span className="font-medium text-slate-800 dark:text-slate-200 line-clamp-1">{sp.title}</span>
                                 )}
                                 <div className="text-[10px] font-mono text-slate-500 mt-0.5">
-                                  Nhận: {sp.receivedDate} → Chấp nhận: {sp.acceptedDate}
+                                  {tx(languageMode, { vi: "Nhận:", en: "Received:", zh: "收稿：" })} {sp.receivedDate} → {tx(languageMode, { vi: "Chấp nhận:", en: "Accepted:", zh: "录用：" })} {sp.acceptedDate}
                                 </div>
                               </div>
                               <span className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-mono font-bold text-[11px] shrink-0">
-                                {sp.days} ngày
+                                {sp.days} {tx(languageMode, { vi: "ngày", en: "days", zh: "天" })}
                               </span>
                             </div>
                           ))}
@@ -314,26 +387,44 @@ export default function JournalInsightsModal({
               <section className="space-y-4 pt-1 border-t border-slate-200/80 dark:border-slate-800/80">
                 <h4 className="font-bold text-xs uppercase tracking-wider text-indigo-700 dark:text-indigo-400 flex items-center gap-1.5">
                   <Globe size={14} />
-                  <span>3. Biểu đồ Phát hiện Bất thường Liêm chính (Integrity Trends)</span>
+                  <span>
+                    {tx(languageMode, {
+                      vi: "3. Biểu đồ Phát hiện Bất thường Liêm chính (Integrity Trends)",
+                      en: "3. Integrity Anomaly Trends (Volume & Geography)",
+                      zh: "3. 学术诚信异常趋势图（发文量与作者地域分布）"
+                    })}
+                  </span>
                 </h4>
 
                 {/* Alert banners if anomalies detected */}
                 {data.volumeSpikeWarning && (
                   <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-xs text-red-800 dark:text-red-200 flex items-start gap-2">
                     <AlertTriangle size={15} className="text-red-600 shrink-0 mt-0.5" />
-                    <span><strong>Cảnh báo sản lượng:</strong> {data.volumeSpikeWarning}</span>
+                    <span>
+                      <strong>{tx(languageMode, { vi: "Cảnh báo sản lượng:", en: "Volume spike warning:", zh: "发文量异常预警：" })}</strong>{" "}
+                      {data.volumeSpikeWarning}
+                    </span>
                   </div>
                 )}
                 {data.countryConcentrationWarning && (
                   <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
                     <AlertTriangle size={15} className="text-amber-600 shrink-0 mt-0.5" />
-                    <span><strong>Cảnh báo tập trung địa lý:</strong> {data.countryConcentrationWarning}</span>
+                    <span>
+                      <strong>{tx(languageMode, { vi: "Cảnh báo tập trung địa lý:", en: "Geographic concentration warning:", zh: "地域过度集中预警：" })}</strong>{" "}
+                      {data.countryConcentrationWarning}
+                    </span>
                   </div>
                 )}
                 {!data.volumeSpikeWarning && !data.countryConcentrationWarning && data.yearlyWorks.length > 0 && (
                   <div className="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
                     <CheckCircle2 size={14} className="shrink-0" />
-                    <span>Chưa phát hiện biến động sản lượng đột biến hoặc tập trung địa lý bất thường.</span>
+                    <span>
+                      {tx(languageMode, {
+                        vi: "Chưa phát hiện biến động sản lượng đột biến hoặc tập trung địa lý bất thường.",
+                        en: "No abnormal publication volume spike or geographic concentration detected.",
+                        zh: "未检测到发文量异常激增或作者地域过度集中现象。"
+                      })}
+                    </span>
                   </div>
                 )}
 
@@ -341,11 +432,17 @@ export default function JournalInsightsModal({
                   {/* Yearly publications bar chart */}
                   <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-2">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-bold text-slate-700 dark:text-slate-200">Số bài xuất bản theo năm</span>
-                      <span className="text-slate-400">Cột mờ = năm chưa kết thúc</span>
+                      <span className="font-bold text-slate-700 dark:text-slate-200">
+                        {tx(languageMode, { vi: "Số bài xuất bản theo năm", en: "Annual publication count", zh: "年度发文量" })}
+                      </span>
+                      <span className="text-slate-400">
+                        {tx(languageMode, { vi: "Cột mờ = năm chưa kết thúc", en: "Faded bar = partial year", zh: "虚线柱 = 当年尚未结束" })}
+                      </span>
                     </div>
                     {data.yearlyWorks.length === 0 ? (
-                      <p className="text-xs text-slate-400 py-6 text-center">Không có dữ liệu sản lượng theo năm.</p>
+                      <p className="text-xs text-slate-400 py-6 text-center">
+                        {tx(languageMode, { vi: "Không có dữ liệu sản lượng theo năm.", en: "No annual volume data available.", zh: "暂无年度发文量数据。" })}
+                      </p>
                     ) : (
                       <div className="flex items-end gap-1.5 h-32 pt-3">
                         {data.yearlyWorks.map((yw) => {
@@ -362,7 +459,7 @@ export default function JournalInsightsModal({
                                     : "bg-indigo-600 dark:bg-indigo-500"
                                 }`}
                                 style={{ height: `${hPct}%` }}
-                                title={`${yw.year}${yw.isPartial ? " (chưa trọn năm)" : ""}: ${yw.worksCount.toLocaleString()} bài`}
+                                title={`${yw.year}${yw.isPartial ? tx(languageMode, { vi: " (chưa trọn năm)", en: " (partial year)", zh: "（未满全年）" }) : ""}: ${yw.worksCount.toLocaleString()} ${tx(languageMode, { vi: "bài", en: "works", zh: "篇" })}`}
                               />
                               <span className="text-[9px] sm:text-[10px] font-mono text-slate-500">
                                 {String(yw.year).slice(-2)}
@@ -377,11 +474,19 @@ export default function JournalInsightsModal({
                   {/* Author countries horizontal bar chart */}
                   <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 space-y-2.5">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-bold text-slate-700 dark:text-slate-200">Phân bổ quốc gia tác giả (3 năm gần nhất)</span>
+                      <span className="font-bold text-slate-700 dark:text-slate-200">
+                        {tx(languageMode, {
+                          vi: "Phân bổ quốc gia tác giả (3 năm gần nhất)",
+                          en: "Author country distribution (last 3 years)",
+                          zh: "作者国家分布（近 3 年）"
+                        })}
+                      </span>
                       <span className="text-slate-400">Top 8</span>
                     </div>
                     {data.countries.length === 0 ? (
-                      <p className="text-xs text-slate-400 py-6 text-center">Không có dữ liệu quốc gia tác giả.</p>
+                      <p className="text-xs text-slate-400 py-6 text-center">
+                        {tx(languageMode, { vi: "Không có dữ liệu quốc gia tác giả.", en: "No author country data available.", zh: "暂无作者国家分布数据。" })}
+                      </p>
                     ) : (
                       <div className="space-y-2">
                         {data.countries.map((c) => (

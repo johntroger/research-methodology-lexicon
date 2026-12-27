@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { tx } from "@/lib/i18n";
 
 export interface TocSectionItem {
   id: string;
@@ -12,7 +13,7 @@ export interface TocSectionItem {
 interface StickyTableOfContentsProps {
   sections: TocSectionItem[];
   containerRef?: React.RefObject<HTMLDivElement | null>;
-  languageMode?: "vi" | "en";
+  languageMode?: "vi" | "en" | "zh";
 }
 
 export default function StickyTableOfContents({
@@ -65,7 +66,7 @@ export default function StickyTableOfContents({
       className="no-print -mt-1 mb-4 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1.5 px-0.5"
     >
       <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider shrink-0 mr-1 hidden sm:inline">
-        {languageMode === "en" ? "Sections:" : "Chuyển nhanh:"}
+        {tx(languageMode, { vi: "Chuyển nhanh:", en: "Sections:", zh: "快速跳转：" })}
       </span>
       {sections.map((sec) => {
         const isActive = activeId === sec.id;
