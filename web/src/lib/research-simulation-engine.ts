@@ -809,6 +809,8 @@ export const MIXED_DESIGNS: DesignSubOption[] = [
 export interface SimulationConfig {
   problem: ParsedResearchProblem;
   track: ResearchTrack;
+  // Step 1C: RO-RQ Alignment
+  activeObjectiveIds: string[];
   // Step 2: Lit Review & Theories
   litStrategy: LitSearchStrategy;
   gapType: ResearchGapType;
@@ -818,6 +820,7 @@ export interface SimulationConfig {
   quanDesign: QuanDesignId;
   mixedDesign: MixedDesignId;
   preRegistered: boolean;
+  isModelAssembled: boolean;
   // Step 4: Instrument & Ethics
   qualProbes: number;
   qualTriangulation: boolean;
@@ -855,6 +858,7 @@ export interface SimulatedPathResult {
 }
 
 export interface QualSimulationOutput {
+  minRecommendedN: number;
   saturationCurve: { interview: number; newCodes: number; cumulativeThemes: number }[];
   saturationReachedAt: number | null;
   cohenKappa: number;
@@ -925,34 +929,83 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
   let quanOut: QuanSimulationOutput | undefined;
   const reviewerNotes: { type: "strength" | "warning" | "critical"; text: TriText }[] = [];
 
-  /* -------------------- STEP 2: LIT REVIEW & THEORY AUDIT -------------------- */
+  /* -------------------- STEP 1C: RO–RQ ALIGNMENT AUDIT -------------------- */
+  if (cfg.activeObjectiveIds.length < 4) {
+    reviewerNotes.push({
+      type: "warning",
+      text: {
+        vi: `Phản biện Mục tiêu–Câu hỏi (Bước 1C): Chỉ kích hoạt ${cfg.activeObjectiveIds.length}/4 cặp RO–RQ. Nên bao phủ đủ 4 lớp (Lý thuyết, Tác động, Cơ chế, Hàm ý) để đảm bảo tính nhất quán.`,
+        en: `RO–RQ Alignment Warning (Step 1C): Only ${cfg.activeObjectiveIds.length}/4 RO–RQ pairs active. Cover all 4 layers (Theory, Effects, Mechanism, Implications).`,
+        zh: `目标—问题对齐提示（第 1C 步）：仅启用 ${cfg.activeObjectiveIds.length}/4 组 RO–RQ，建议涵盖全部 4 层以确保逻辑闭环。`,
+      },
+    });
+  }
+
+  /* -------------------- STEP 2: LIT REVIEW, GAP FIT & THEORY AUDIT -------------------- */
   if (cfg.selectedTheories.length === 0) {
     reviewerNotes.push({
       type: "critical",
       text: {
-        vi: "Phản biện Lý thuyết (Bước 2): Bạn chưa chọn lý thuyết nền nào — mô hình dễ bị đánh trượt vì 'thiếu cơ sở lý thuyết' (Under-theorized).",
-        en: "Theory Critique (Step 2): Zero foundational theories selected — reviewers will flag this as under-theorized.",
-        zh: "理论审稿意见（第 2 步）：未选择任何基础理论，极易被审稿人以“缺乏理论支撑”拒稿。",
+        vi: "Phản biện Lý thuyết (Bước 2C): Bạn chưa chọn lý thuyết nền nào — mô hình dễ bị đánh trượt vì 'thiếu cơ sở lý thuyết' (Under-theorized).",
+        en: "Theory Critique (Step 2C): Zero foundational theories selected — reviewers will flag this as under-theorized.",
+        zh: "理论审稿意见（第 2C 步）：未选择任何基础理论，极易被审稿人以“缺乏理论支撑”拒稿。",
       },
     });
   } else {
+    const litLabel =
+      cfg.litStrategy === "systematic"
+        ? "PRISMA Systematic"
+        : cfg.litStrategy === "meta-analysis"
+          ? "Meta-Analysis"
+          : cfg.litStrategy === "scoping"
+            ? "Scoping (PRISMA-ScR)"
+            : cfg.litStrategy === "bibliometric"
+              ? "Bibliometric"
+              : cfg.litStrategy === "integrative"
+                ? "Integrative"
+                : cfg.litStrategy === "critical"
+                  ? "Critical"
+                  : cfg.litStrategy === "narrative"
+                    ? "Narrative"
+                    : "Ad-hoc";
     reviewerNotes.push({
       type: "strength",
       text: {
-        vi: `Nền tảng lý thuyết rõ ràng (${cfg.selectedTheories.join(", ")}) kết hợp tổng quan tài liệu ${cfg.litStrategy === "systematic" ? "hệ thống PRISMA" : "có trọng tâm"}.`,
-        en: `Solid theoretical grounding (${cfg.selectedTheories.join(", ")}) paired with ${cfg.litStrategy === "systematic" ? "PRISMA systematic review" : "targeted literature review"}.`,
-        zh: `理论基础扎实（${cfg.selectedTheories.join("、")}），文献综述策略清晰。`,
+        vi: `Nền tảng lý thuyết rõ ràng (${cfg.selectedTheories.join(", ")}) kết hợp chiến lược tổng quan ${litLabel}.`,
+        en: `Solid theoretical grounding (${cfg.selectedTheories.join(", ")}) paired with ${litLabel} literature review.`,
+        zh: `理论基础扎实（${cfg.selectedTheories.join("、")}），结合 ${litLabel} 文献综述策略。`,
       },
     });
   }
 
   if (cfg.litStrategy === "adhoc") {
     reviewerNotes.push({
+      type: "critical",
+      text: {
+        vi: "Phản biện Tổng quan (Bước 2A): Tìm tài liệu rời rạc (Ad-hoc) dễ bỏ sót bài Q1 quan trọng và bị phản biện đánh yếu ngay vòng sơ loại.",
+        en: "Lit Review Blocker (Step 2A): Ad-hoc searching misses key Q1 evidence and triggers desk-rejection risk.",
+        zh: "综述拦截项（第 2A 步）：零散检索易遗漏核心 Q1 文献，初审拒稿风险高。",
+      },
+    });
+  }
+
+  // Gap <-> Methodological Alignment Check
+  const gapAligned =
+    (cfg.gapType === "mechanism" && cfg.track !== "qualitative" && cfg.quanDesign === "pls-mediation") ||
+    (cfg.gapType === "paradox" && (cfg.quanDesign === "moderation" || cfg.track === "mixed")) ||
+    (cfg.gapType === "methodological" && (cfg.track === "mixed" || cfg.quanDesign === "experiment")) ||
+    ((cfg.gapType === "knowledge" || cfg.gapType === "practical") && (cfg.track === "qualitative" || cfg.track === "mixed")) ||
+    cfg.gapType === "context" ||
+    cfg.gapType === "population" ||
+    cfg.gapType === "empirical";
+
+  if (!gapAligned) {
+    reviewerNotes.push({
       type: "warning",
       text: {
-        vi: "Phản biện Tổng quan (Bước 2): Tìm tài liệu rời rạc dễ bỏ sót các bài Q1 mới nhất và làm yếu lập luận khoảng trống.",
-        en: "Lit Review Warning (Step 2): Ad-hoc searching risks missing recent Q1 studies and weakens the research gap.",
-        zh: "综述警告（第 2 步）：零散检索易遗漏最新 Q1 文献并削弱研究空白论证。",
+        vi: `Phản biện Khớp nối Gap–Phương pháp (Bước 2B ↔ 3): Loại khoảng trống "${cfg.gapType}" sẽ thuyết phục hơn nhiều nếu chọn đúng thiết kế tương ứng (VD: Methodological Gap → Mixed Methods/Thực nghiệm; Mechanism Gap → PLS-SEM Trung gian).`,
+        en: `Gap–Method Fit Tip (Step 2B ↔ 3): Your "${cfg.gapType}" gap aligns more strongly with a matching design (e.g., Methodological → Mixed/Experiment; Mechanism → Mediation).`,
+        zh: `空白—方法匹配建议（第 2B ↔ 3 步）：所选“${cfg.gapType}”空白与对应设计（如方法空白配混合/实验，机制空白配中介）契合度更高。`,
       },
     });
   }
@@ -962,15 +1015,30 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
     reviewerNotes.push({
       type: "critical",
       text: {
-        vi: "Phản biện Đạo đức (Bước 4): Thiếu Đồng thuận tham gia (Informed Consent) hoặc Cam kết ẩn danh — vi phạm chuẩn đạo đức nghiên cứu và làm tăng sai lệch kỳ vọng xã hội.",
-        en: "Ethics Blocker (Step 4): Missing Informed Consent or Anonymity violates IRB standards and inflates Social Desirability Bias.",
-        zh: "伦理拦截项（第 4 步）：缺少知情同意或匿名承诺，不符合科研伦理规范且易放大社会期许偏差。",
+        vi: "Phản biện Đạo đức (Bước 4B): Thiếu Đồng thuận tham gia (Informed Consent) hoặc Cam kết ẩn danh — vi phạm chuẩn đạo đức nghiên cứu và làm tăng sai lệch kỳ vọng xã hội.",
+        en: "Ethics Blocker (Step 4B): Missing Informed Consent or Anonymity violates IRB standards and inflates Social Desirability Bias.",
+        zh: "伦理拦截项（第 4B 步）：缺少知情同意或匿名承诺，不符合科研伦理规范且易放大社会期许偏差。",
       },
     });
   }
 
-  /* -------------------- QUALITATIVE SIMULATION -------------------- */
+  /* -------------------- QUALITATIVE SIMULATION (ALL 8 DESIGNS) -------------------- */
   if (cfg.track === "qualitative" || cfg.track === "mixed") {
+    // Design-specific methodological benchmarks (Creswell & Poth; Guest et al., 2006)
+    const qualSpecs: Record<
+      QualDesignId,
+      { minN: number; decay: number; baseKappa: number; needsTriangulation: boolean; needsMemberCheck: boolean }
+    > = {
+      grounded: { minN: 15, decay: 0.17, baseKappa: 0.6, needsTriangulation: false, needsMemberCheck: true },
+      phenomenology: { minN: 8, decay: 0.28, baseKappa: 0.62, needsTriangulation: false, needsMemberCheck: true },
+      "case-study": { minN: 6, decay: 0.3, baseKappa: 0.64, needsTriangulation: true, needsMemberCheck: false },
+      ethnography: { minN: 12, decay: 0.2, baseKappa: 0.59, needsTriangulation: true, needsMemberCheck: true },
+      narrative: { minN: 5, decay: 0.35, baseKappa: 0.63, needsTriangulation: false, needsMemberCheck: true },
+      "thematic-content": { minN: 12, decay: 0.22, baseKappa: 0.65, needsTriangulation: false, needsMemberCheck: false },
+      "focus-delphi": { minN: 10, decay: 0.25, baseKappa: 0.68, needsTriangulation: false, needsMemberCheck: true },
+      "action-research": { minN: 10, decay: 0.24, baseKappa: 0.61, needsTriangulation: true, needsMemberCheck: true },
+    };
+    const spec = qualSpecs[cfg.qualDesign] || qualSpecs.grounded;
     const n = cfg.qualSampleN;
     const curve: { interview: number; newCodes: number; cumulativeThemes: number }[] = [];
     let cum = 0;
@@ -978,10 +1046,10 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
     const baseRichness = cfg.qualProbes >= 8 ? 1 : 0.72;
 
     for (let i = 1; i <= n; i++) {
-      const rawNew = Math.max(0, Math.round(8.5 * baseRichness * Math.exp(-0.22 * (i - 1))));
+      const rawNew = Math.max(0, Math.round(8.5 * baseRichness * Math.exp(-spec.decay * (i - 1))));
       cum += rawNew;
       curve.push({ interview: i, newCodes: rawNew, cumulativeThemes: cum });
-      if (rawNew === 0 && satAt === null && i >= 6) {
+      if (rawNew === 0 && satAt === null && i >= Math.max(4, spec.minN - 3)) {
         satAt = i;
       }
     }
@@ -989,9 +1057,9 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
     const kappa = Number(
       Math.min(
         0.95,
-        0.58 +
-          (cfg.qualMemberCheck ? 0.13 : 0) +
-          (cfg.qualTriangulation ? 0.11 : 0) +
+        spec.baseKappa +
+          (cfg.qualMemberCheck ? 0.12 : 0) +
+          (cfg.qualTriangulation ? 0.1 : 0) +
           (cfg.verbatimTranscription ? 0.08 : 0) +
           (cfg.qualProbes >= 8 ? 0.04 : 0),
       ).toFixed(2),
@@ -1005,7 +1073,10 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
         (cfg.verbatimTranscription ? 12 : 0) +
         (cfg.qualProbes >= 8 ? 8 : 0),
     );
-    const transferability = Math.min(100, 40 + Math.min(35, n * 2.5) + (cfg.qualDesign === "case-study" ? 15 : 10));
+    const transferability = Math.min(
+      100,
+      40 + Math.min(35, Math.round((n / spec.minN) * 30)) + (cfg.qualTriangulation ? 18 : 8),
+    );
     const dependability = Math.min(
       100,
       45 + (cfg.qualSaturationRule ? 22 : 0) + (cfg.qualTriangulation ? 18 : 0) + (cfg.verbatimTranscription ? 15 : 0),
@@ -1013,29 +1084,30 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
     const confirmability = Math.min(100, 45 + (cfg.qualMemberCheck ? 28 : 0) + (cfg.qualTriangulation ? 22 : 0));
 
     const qualWarnings: TriText[] = [];
-    if (n < 10 && !satAt) {
+    if (n < spec.minN && !satAt) {
       qualWarnings.push({
-        vi: `Cỡ mẫu phỏng vấn (n = ${n}) quá nhỏ — đường cong mã mới chưa chạm điểm bão hòa (Data Saturation). Khuyến nghị nâng lên n ≥ 12–15.`,
-        en: `Interview sample (n = ${n}) is too small — new codes have not reached Data Saturation. Increase to n ≥ 12–15.`,
-        zh: `访谈样本量（n = ${n}）偏小，新编码尚未达到理论饱和点，建议提升至 n ≥ 12–15。`,
+        vi: `Cỡ mẫu định tính (n = ${n}) thấp hơn ngưỡng khuyến nghị cho thiết kế "${cfg.qualDesign}" (n ≥ ${spec.minN}) — chưa chạm điểm bão hòa dữ liệu.`,
+        en: `Qualitative sample (n = ${n}) is below the benchmark for "${cfg.qualDesign}" (n ≥ ${spec.minN}) — saturation not yet reached.`,
+        zh: `定性样本量（n = ${n}）低于“${cfg.qualDesign}”设计的推荐阈值（n ≥ ${spec.minN}），尚未达到理论饱和。`,
       });
     }
     if (!cfg.verbatimTranscription) {
       qualWarnings.push({
-        vi: "Chưa gỡ băng nguyên văn (Verbatim Transcription) — dễ bỏ sót sắc thái ngôn ngữ và giảm độ tin cậy mã hóa (Cohen's κ).",
+        vi: "Chưa gỡ băng nguyên văn (Verbatim Transcription) — dễ bỏ sót sắc thái ngôn ngữ và giảm Cohen's κ.",
         en: "Skipping Verbatim Transcription lowers coding fidelity and Cohen's κ.",
-        zh: "未采用逐字稿转录（Verbatim Transcription），降低了编码保真度与 Cohen's κ。",
+        zh: "未采用逐字稿转录，降低了编码保真度与 Cohen's κ。",
       });
     }
-    if (!cfg.qualTriangulation || !cfg.qualMemberCheck) {
+    if ((spec.needsTriangulation && !cfg.qualTriangulation) || (spec.needsMemberCheck && !cfg.qualMemberCheck)) {
       qualWarnings.push({
-        vi: "Thiếu Kiểm chứng chéo (Triangulation) hoặc Xác nhận người tham gia (Member Checking) làm giảm Credibility.",
-        en: "Missing Triangulation or Member Checking lowers qualitative Credibility.",
-        zh: "缺少三角验证或受访者回访核查，降低了定性研究可信度。",
+        vi: `Thiết kế "${cfg.qualDesign}" đặc biệt yêu cầu ${spec.needsTriangulation && !cfg.qualTriangulation ? "Kiểm chứng chéo (Triangulation)" : "Xác nhận người tham gia (Member Checking)"} để đảm bảo độ tin cậy.`,
+        en: `Design "${cfg.qualDesign}" strongly relies on ${spec.needsTriangulation && !cfg.qualTriangulation ? "Source Triangulation" : "Member Checking"} for trustworthiness.`,
+        zh: `“${cfg.qualDesign}”设计高度依赖${spec.needsTriangulation && !cfg.qualTriangulation ? "三角验证（Triangulation）" : "成员核查（Member Checking）"}以保障可信度。`,
       });
     }
 
     qualOut = {
+      minRecommendedN: spec.minN,
       saturationCurve: curve,
       saturationReachedAt: satAt,
       cohenKappa: kappa,
@@ -1267,15 +1339,19 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
 
   /* -------------------- OVERALL 8-STEP RIGOR SCORE -------------------- */
   let score = 100;
+  if (cfg.activeObjectiveIds.length < 4) score -= (4 - cfg.activeObjectiveIds.length) * 3;
   if (cfg.selectedTheories.length === 0) score -= 15;
-  if (cfg.litStrategy === "adhoc") score -= 8;
+  if (cfg.litStrategy === "adhoc") score -= 10;
+  else if (cfg.litStrategy === "narrative" || cfg.litStrategy === "critical") score -= 2;
+  if (!gapAligned) score -= 4;
   if (!cfg.preRegistered) score -= 4;
+  if (!cfg.isModelAssembled) score -= 5;
   if (!cfg.ethicsConsent) score -= 8;
   if (!cfg.ethicsAnonymity) score -= 7;
   if (cfg.acknowledgedLimitations.length < 2) score -= 5;
 
   if (qualOut) {
-    if (cfg.qualSampleN < 10 && !qualOut.saturationReachedAt) score -= 18;
+    if (cfg.qualSampleN < qualOut.minRecommendedN && !qualOut.saturationReachedAt) score -= 18;
     if (!cfg.qualTriangulation) score -= 8;
     if (!cfg.qualMemberCheck) score -= 7;
     if (!cfg.verbatimTranscription) score -= 6;

@@ -200,6 +200,7 @@ export default function ResearchSimulationLab() {
       runCascadingSimulation({
         problem: parsed,
         track,
+        activeObjectiveIds,
         litStrategy,
         gapType,
         selectedTheories,
@@ -207,6 +208,7 @@ export default function ResearchSimulationLab() {
         quanDesign,
         mixedDesign,
         preRegistered,
+        isModelAssembled,
         qualProbes,
         qualTriangulation,
         qualMemberCheck,
@@ -227,6 +229,7 @@ export default function ResearchSimulationLab() {
     [
       parsed,
       track,
+      activeObjectiveIds,
       litStrategy,
       gapType,
       selectedTheories,
@@ -234,6 +237,7 @@ export default function ResearchSimulationLab() {
       quanDesign,
       mixedDesign,
       preRegistered,
+      isModelAssembled,
       qualProbes,
       qualTriangulation,
       qualMemberCheck,
@@ -1471,8 +1475,23 @@ export default function ResearchSimulationLab() {
                     </h3>
                     <div>
                       <div className="flex justify-between text-xs font-semibold mb-1">
-                        <span>{tx({ vi: "Số người phỏng vấn (n)", en: "Number of Interviewees (n)", zh: "深度访谈人数 (n)" })}</span>
-                        <span className="font-mono text-purple-600 font-bold">n = {qualSampleN}</span>
+                        <span>
+                          {tx({ vi: "Số người phỏng vấn (n)", en: "Number of Interviewees (n)", zh: "深度访谈人数 (n)" })}{" "}
+                          {simResult.qual && (
+                            <span className="text-slate-400">
+                              (min ≥ {simResult.qual.minRecommendedN})
+                            </span>
+                          )}
+                        </span>
+                        <span
+                          className={`font-mono font-bold ${
+                            simResult.qual && qualSampleN < simResult.qual.minRecommendedN
+                              ? "text-rose-600"
+                              : "text-purple-600"
+                          }`}
+                        >
+                          n = {qualSampleN}
+                        </span>
                       </div>
                       <input type="range" min={4} max={26} value={qualSampleN} onChange={(e) => setQualSampleN(Number(e.target.value))} className="w-full accent-purple-600 cursor-pointer" />
                     </div>
@@ -1939,8 +1958,10 @@ export default function ResearchSimulationLab() {
               </div>
               <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
                 <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
-                  <div className="text-[9px] text-slate-400">Interviews (n)</div>
-                  <div className={`font-bold ${qualSampleN < 10 ? "text-rose-600" : "text-emerald-600"}`}>n = {qualSampleN}</div>
+                  <div className="text-[9px] text-slate-400">Interviews (n / min)</div>
+                  <div className={`font-bold ${qualSampleN < simResult.qual.minRecommendedN ? "text-rose-600" : "text-emerald-600"}`}>
+                    {qualSampleN} / {simResult.qual.minRecommendedN}
+                  </div>
                 </div>
                 <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
                   <div className="text-[9px] text-slate-400">Cohen&apos;s κ</div>
