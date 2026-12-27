@@ -231,9 +231,9 @@ interface DropdownConfig {
 const DROPDOWN_CONFIGS: Record<DropdownMenuId, DropdownConfig> = {
   "marketing-lab": {
     parentHref: "/marketing-lab",
-    headerVi: "Thực hành Nghiên cứu Marketing",
-    headerEn: "Marketing Research Lab",
-    headerZh: "市场营销研究实验室",
+    headerVi: "Research Lab — Thực hành Nghiên cứu",
+    headerEn: "Research Lab",
+    headerZh: "科研实训实验室",
     items: MARKETING_LAB_SUBITEMS,
     headerColor: "text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/50",
     subActiveClass: "bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-200 ring-1 ring-purple-200 dark:ring-purple-800",
@@ -331,9 +331,9 @@ const NAV_ITEMS = [
   {
     id: "marketing-lab",
     href: "/marketing-lab",
-    labelVi: "Marketing Lab",
-    labelEn: "Marketing Lab",
-    labelZh: "营销实验",
+    labelVi: "Research Lab",
+    labelEn: "Research Lab",
+    labelZh: "科研实验",
     icon: FlaskConical,
     match: (p: string) =>
       p.startsWith("/marketing-lab") || p.startsWith("/database-lab"),
