@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { LanguageProvider } from "@/lib/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -47,6 +48,15 @@ export const metadata: Metadata = {
     title: "Hệ sinh thái Phương pháp Nghiên cứu Khoa học",
     description: "Tra cứu thuật ngữ phương pháp nghiên cứu Q1, thẩm định tạp chí khoa học và kho dữ liệu mở."
   },
+  alternates: {
+    canonical: "/",
+    languages: {
+      vi: "/",
+      en: "/en",
+      "zh-Hans": "/zh",
+      "x-default": "/",
+    },
+  },
   verification: {
     google: "EWkHVVv_sCFv6T_iAX4S3VSWh7NT9LVN2CI10p5SGls",
   }
@@ -63,7 +73,7 @@ export default function RootLayout({
     "name": "Hệ sinh thái Phương pháp Nghiên cứu Khoa học (Research Methodology Ecosystem)",
     "url": "https://vnresearch-dictionary.vercel.app",
     "description": "Nền tảng học thuật mở về phương pháp nghiên cứu khoa học song ngữ Anh - Việt chuẩn mực quốc tế, tích hợp từ điển thuật ngữ Q1, thẩm định tạp chí và kho dữ liệu mở.",
-    "inLanguage": ["vi", "en"],
+    "inLanguage": ["vi", "en", "zh-CN"],
     "audience": {
       "@type": "EducationalAudience",
       "educationalRole": "researcher"
@@ -80,7 +90,7 @@ export default function RootLayout({
         <meta name="color-scheme" content="light dark" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("rv_theme");var m=document.querySelector('meta[name="color-scheme"]');if(t==="dark"||t==="light"){if(m)m.content=t;}else if(m){m.content="light dark";}var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`,
+            __html: `(function(){try{var p=location.pathname||"/";document.documentElement.lang=/^\\/zh(\\/|$)/i.test(p)?"zh-CN":/^\\/en(\\/|$)/i.test(p)?"en":"vi";var t=localStorage.getItem("rv_theme");var m=document.querySelector('meta[name="color-scheme"]');if(t==="dark"||t==="light"){if(m)m.content=t;}else if(m){m.content="light dark";}var d=t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`,
           }}
         />
         <script
@@ -90,7 +100,7 @@ export default function RootLayout({
         <GoogleAnalytics />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

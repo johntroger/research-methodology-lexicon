@@ -1,0 +1,150 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WEB_ROOT = path.resolve(__dirname, "..");
+const SRC_ROOT = path.join(WEB_ROOT, "src");
+
+const VN_DIACRITIC_RE =
+  /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/g;
+const CJK_RE = /[\u4e00-\u9fff]/;
+
+const errors = [];
+
+function fail(msg) {
+  errors.push(msg);
+}
+
+function stripComments(code) {
+  return code
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*\/\/.*$/gm, "");
+}
+
+function checkLocaleFile(name, { forbidVn, forbidCjk, requireCjk }) {
+  const fp = path.join(SRC_ROOT, "lib", "i18n", "locales", `${name}.ts`);
+  if (!fs.existsSync(fp)) {
+    fail(`Missing locale file: ${fp}`);
+    return "";
+  }
+  const raw = fs.readFileSync(fp, "utf8");
+  const code = stripComments(raw);
+  if (forbidVn) {
+    const vn = code.match(VN_DIACRITIC_RE) || [];
+    if (vn.length > 0) {
+      fail(`[locales/${name}.ts] Forbidden Vietnamese chars found: ${[...new Set(vn)].join(", ")}`);
+    }
+  }
+  if (forbidCjk && CJK_RE.test(code)) {
+    fail(`[locales/${name}.ts] Forbidden CJK characters found.`);
+  }
+  if (requireCjk && !CJK_RE.test(code)) {
+    fail(`[locales/${name}.ts] Expected Simplified Chinese CJK characters.`);
+  }
+  return code;
+}
+
+// 1. Check locale dictionaries
+const viCode = checkLocaleFile("vi", { forbidVn: false, forbidCjk: true, requireCjk: false });
+const enCode = checkLocaleFile("en", { forbidVn: true, forbidCjk: true, requireCjk: false });
+const zhCode = checkLocaleFile("zh", { forbidVn: true, forbidCjk: false, requireCjk: true });
+
+for (const section of ["common:", "brand:", "nav:", "aiSubnav:", "coffee:", "dictionaryNotice:", "footer:"]) {
+  if (!viCode.includes(section)) fail(`[locales/vi.ts] Missing section ${section}`);
+  if (!enCode.includes(section)) fail(`[locales/en.ts] Missing section ${section}`);
+  if (!zhCode.includes(section)) fail(`[locales/zh.ts] Missing section ${section}`);
+}
+
+// 2. Check all tx({ vi, en, zh }) calls across src/
+function walk(dir) {
+  let out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out = out.concat(walk(full));
+    else if (/\.(ts|tsx)$/.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+
+const txSingleRe =
+  /tx\(\{\s*vi:\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)\s*,\s*en:\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)(?:\s*,\s*zh:\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`))?,?\s*\}\)/g;
+
+for (const fp of walk(SRC_ROOT)) {
+  const rel = path.relative(WEB_ROOT, fp);
+  const content = fs.readFileSync(fp, "utf8");
+  let m;
+  while ((m = txSingleRe.exec(content)) !== null) {
+    const [, viStr, enStr, zhStr] = m;
+    if (CJK_RE.test(viStr)) {
+      fail(`[${rel}] tx.vi contains CJK: ${viStr.slice(0, 80)}`);
+    }
+    const enVn = enStr.match(VN_DIACRITIC_RE) || [];
+    if (enVn.length > 0 || CJK_RE.test(enStr)) {
+      fail(`[${rel}] tx.en is impure: ${enStr.slice(0, 80)}`);
+    }
+    if (!zhStr) {
+      fail(`[${rel}] tx() missing zh variant for: ${enStr.slice(0, 80)}`);
+    } else {
+      const zhVn = zhStr.match(VN_DIACRITIC_RE) || [];
+      if (zhVn.length > 0) {
+        fail(`[${rel}] tx.zh contains Vietnamese chars (${[...new Set(zhVn)].join(",")}): ${zhStr.slice(0, 80)}`);
+      }
+    }
+  }
+}
+
+// 3. Check *Vi / *En / *Zh object properties in key trilingual components
+const TRILINGUAL_COMPONENTS = [
+  "src/components/SiteNavTabs.tsx",
+  "src/components/LandingHomePage.tsx",
+  "src/components/FounderProfilePage.tsx",
+];
+
+const propEnRe = /\b([a-zA-Z0-9_]*En)\s*:\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)/g;
+const propZhRe = /\b([a-zA-Z0-9_]*Zh)\s*:\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)/g;
+const propViRe = /\b([a-zA-Z0-9_]*Vi)\s*:\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)/g;
+
+for (const rel of TRILINGUAL_COMPONENTS) {
+  const fp = path.join(WEB_ROOT, rel);
+  if (!fs.existsSync(fp)) continue;
+  const content = fs.readFileSync(fp, "utf8");
+  let m;
+  while ((m = propEnRe.exec(content)) !== null) {
+    const vn = m[2].match(VN_DIACRITIC_RE) || [];
+    if (vn.length > 0 || CJK_RE.test(m[2])) {
+      fail(`[${rel}] ${m[1]} is impure: ${m[2].slice(0, 80)}`);
+    }
+  }
+  while ((m = propZhRe.exec(content)) !== null) {
+    const vn = m[2].match(VN_DIACRITIC_RE) || [];
+    if (vn.length > 0) {
+      fail(`[${rel}] ${m[1]} contains Vietnamese chars: ${m[2].slice(0, 80)}`);
+    }
+  }
+  while ((m = propViRe.exec(content)) !== null) {
+    if (CJK_RE.test(m[2])) {
+      fail(`[${rel}] ${m[1]} contains CJK chars: ${m[2].slice(0, 80)}`);
+    }
+  }
+}
+
+// 4. Verify routing wiring
+const proxyPath = path.join(SRC_ROOT, "proxy.ts");
+const layoutPath = path.join(SRC_ROOT, "app", "layout.tsx");
+const gaPath = path.join(SRC_ROOT, "components", "GoogleAnalytics.tsx");
+if (!fs.existsSync(proxyPath)) fail("Missing src/proxy.ts for /en and /zh routing");
+if (!fs.readFileSync(layoutPath, "utf8").includes("LanguageProvider")) {
+  fail("src/app/layout.tsx must wrap children in LanguageProvider");
+}
+if (!fs.readFileSync(gaPath, "utf8").includes("isZhPathname")) {
+  fail("src/components/GoogleAnalytics.tsx must skip GA4 on /zh routes");
+}
+
+if (errors.length > 0) {
+  console.error(`\n❌ Trilingual purity check FAILED (${errors.length} issue(s)):\n`);
+  for (const e of errors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+
+console.log("✅ Trilingual purity check PASSED — VI (no CJK), EN (pure English), ZH (no Vietnamese).");

@@ -5,10 +5,11 @@ import Link from "next/link";
 import { Sun, Moon } from "lucide-react";
 import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
+import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 
 interface SiteHeaderProps {
-  languageMode: "vi" | "en";
-  onToggleLanguage: (mode: "vi" | "en") => void;
+  languageMode?: SupportedLanguage;
+  onToggleLanguage?: (mode: SupportedLanguage) => void;
   isDarkMode?: boolean;
   onToggleTheme?: () => void;
 }
@@ -19,25 +20,43 @@ export default function SiteHeader({
   isDarkMode,
   onToggleTheme,
 }: SiteHeaderProps) {
-  const isEn = languageMode === "en";
+  const ctx = useLanguage();
+  const activeLang: SupportedLanguage = languageMode ?? ctx.lang;
+  const handleLangChange = (mode: SupportedLanguage) => {
+    if (onToggleLanguage) {
+      onToggleLanguage(mode);
+    } else {
+      ctx.setLanguage(mode);
+    }
+  };
+  const isVi = activeLang === "vi";
+  const isEn = activeLang === "en";
+  const isZh = activeLang === "zh";
+
+  const tBrand = (viText: string, enText: string, zhText: string) =>
+    isZh ? zhText : isEn ? enText : viText;
 
   return (
     <>
       <header className="no-print sticky top-0 z-50 h-16 border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-[#070B14]/95 backdrop-blur-md px-4 sm:px-6 xl:px-10 flex items-center justify-between gap-3">
         {/* Brand Logo & Unified Title */}
         <Link
-          href="/"
+          href={ctx.localizePath("/")}
           className="flex items-center gap-2.5 group shrink-0"
-          title={
-            isEn
-              ? "Research Methodology Ecosystem Home"
-              : "Trang chủ Hệ sinh thái Phương pháp Nghiên cứu"
-          }
+          title={tBrand(
+            "Trang chủ Hệ sinh thái Phương pháp Nghiên cứu",
+            "Research Methodology Ecosystem Home",
+            "科学研究方法生态系统首页",
+          )}
         >
           <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm overflow-hidden p-0.5 shrink-0 group-hover:border-blue-400 transition">
             <img
               src="/images/logo.png"
-              alt="Hệ sinh thái Phương pháp Nghiên cứu"
+              alt={tBrand(
+                "Hệ sinh thái Phương pháp Nghiên cứu",
+                "Research Methodology Ecosystem",
+                "科学研究方法生态系统",
+              )}
               className="w-full h-full object-contain"
             />
           </div>
@@ -46,69 +65,87 @@ export default function SiteHeader({
               Research Methodology Ecosystem
             </span>
             <span className="font-serif font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight block leading-tight">
-              {isEn
-                ? "Research Methodology Ecosystem"
-                : "Hệ sinh thái Phương pháp Nghiên cứu"}
+              {tBrand(
+                "Hệ sinh thái Phương pháp Nghiên cứu",
+                "Research Methodology Ecosystem",
+                "科学研究方法生态系统",
+              )}
             </span>
           </div>
         </Link>
 
         {/* Center Unified Navigation Tabs */}
-        <SiteNavTabs languageMode={languageMode} />
+        <SiteNavTabs languageMode={activeLang} />
 
         {/* Right Controls: Language, Coffee, Theme */}
         <div className="flex items-center gap-2 shrink-0">
           <div
             role="group"
-            aria-label={isEn ? "Language switcher" : "Chuyển đổi ngôn ngữ"}
+            aria-label={tBrand("Chuyển đổi ngôn ngữ", "Language switcher", "语言切换")}
             className="flex items-center rounded-lg border border-slate-200 dark:border-slate-800 p-0.5 bg-slate-100 dark:bg-slate-900/80 text-[11px] font-bold tracking-wide whitespace-nowrap"
           >
             <button
-              onClick={() => onToggleLanguage("vi")}
-              aria-pressed={!isEn}
+              type="button"
+              onClick={() => handleLangChange("vi")}
+              aria-pressed={isVi}
               className={`px-2 py-1 rounded-md transition cursor-pointer ${
-                !isEn
+                isVi
                   ? "bg-white dark:bg-blue-600 text-blue-700 dark:text-white shadow-xs"
                   : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
               }`}
-              title="Tiếng Việt (Song ngữ Anh - Việt)"
+              title={tBrand(
+                "Tiếng Việt (Song ngữ Anh - Việt)",
+                "Vietnamese (with English technical terms)",
+                "越南语版本",
+              )}
             >
               VI
             </button>
             <button
-              onClick={() => onToggleLanguage("en")}
+              type="button"
+              onClick={() => handleLangChange("en")}
               aria-pressed={isEn}
               className={`px-2 py-1 rounded-md transition cursor-pointer ${
                 isEn
                   ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
               }`}
-              title="English"
+              title={tBrand("English (100% Tiếng Anh)", "English (Pure English)", "英文版（纯英文）")}
             >
               EN
+            </button>
+            <button
+              type="button"
+              onClick={() => handleLangChange("zh")}
+              aria-pressed={isZh}
+              className={`px-2 py-1 rounded-md transition cursor-pointer ${
+                isZh
+                  ? "bg-red-600 text-white shadow-xs"
+                  : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              }`}
+              title={tBrand("Tiếng Trung Giản thể (简体中文)", "Simplified Chinese", "简体中文")}
+            >
+              中文
             </button>
           </div>
 
           <BuyMeCoffeeButton
-            languageMode={languageMode}
+            languageMode={activeLang}
             size="sm"
             labelClassName="hidden 2xl:inline"
           />
 
           {onToggleTheme && (
             <button
+              type="button"
               onClick={onToggleTheme}
               className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shadow-2xs shrink-0"
               title={
                 isDarkMode
-                  ? isEn
-                    ? "Switch to Light Mode"
-                    : "Chuyển sang Chế độ Sáng"
-                  : isEn
-                    ? "Switch to Dark Mode"
-                    : "Chuyển sang Chế độ Tối"
+                  ? tBrand("Chuyển sang Chế độ Sáng", "Switch to Light Mode", "切换至浅色模式")
+                  : tBrand("Chuyển sang Chế độ Tối", "Switch to Dark Mode", "切换至深色模式")
               }
-              aria-label="Toggle theme mode"
+              aria-label={tBrand("Chuyển giao diện Sáng / Tối", "Toggle theme mode", "切换主题模式")}
             >
               {isDarkMode ? (
                 <Sun size={16} className="text-amber-400" />
@@ -119,7 +156,7 @@ export default function SiteHeader({
           )}
         </div>
       </header>
-      <MobileSiteNavBar languageMode={languageMode} />
+      <MobileSiteNavBar languageMode={activeLang} />
     </>
   );
 }

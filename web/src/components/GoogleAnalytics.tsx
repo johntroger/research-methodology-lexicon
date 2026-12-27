@@ -1,15 +1,19 @@
 "use client";
 
 import Script from "next/script";
+import { usePathname } from "next/navigation";
+import { isZhPathname } from "@/lib/i18n/i18nService";
 
 interface GoogleAnalyticsProps {
   measurementId?: string;
 }
 
 export default function GoogleAnalytics({ measurementId }: GoogleAnalyticsProps) {
+  const pathname = usePathname() || "/";
   const gaId = measurementId || process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
-  if (!gaId || gaId.trim() === "") {
+  // Mainland China GFW-safe: do not load Google Analytics on /zh routes
+  if (!gaId || gaId.trim() === "" || isZhPathname(pathname)) {
     return null;
   }
 

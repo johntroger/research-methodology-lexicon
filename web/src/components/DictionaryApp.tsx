@@ -5,6 +5,7 @@ import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import SiteHeader from "@/components/SiteHeader";
+import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import {
   Search,
   BookOpen,
@@ -143,9 +144,14 @@ export default function DictionaryApp({
     setIsEditModalOpen(true);
   };
   
-  // Phiên bản ngôn ngữ: 'vi' (Anh - Việt) hoặc 'en' (Anh - Anh thuần túy)
-  const [languageMode, setLanguageMode] = useState<"vi" | "en">("vi");
+  // Phiên bản ngôn ngữ: toàn site hỗ trợ VI / EN / ZH; riêng Từ điển chỉ có VI / EN (ZH hiển thị bản EN thuần túy)
+  const { lang: siteLang, setLanguage: setSiteLanguage, t: ti18n } = useLanguage();
+  const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
   const t = UI_I18N[languageMode];
+
+  useEffect(() => {
+    setLanguageMode(siteLang === "vi" ? "vi" : "en");
+  }, [siteLang]);
 
   // Firebase Auth & Cloud Bookmarks
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -183,15 +189,12 @@ export default function DictionaryApp({
     applyDocumentTheme(nextDark, nextDark ? "dark" : "light");
   };
 
-  const handleToggleLanguage = (mode: "vi" | "en") => {
-    setLanguageMode(mode);
+  const handleToggleLanguage = (mode: SupportedLanguage) => {
+    setSiteLanguage(mode);
+    const dictMode: "vi" | "en" = mode === "vi" ? "vi" : "en";
+    setLanguageMode(dictMode);
     if (typeof window !== "undefined") {
-      localStorage.setItem("rv_lexicon_mode", mode);
-      const currentUrl = new URL(window.location.href);
-      if (currentUrl.searchParams.has("term") || currentUrl.searchParams.has("q")) {
-        currentUrl.searchParams.set("lang", mode);
-        window.history.replaceState(null, "", currentUrl.toString());
-      }
+      localStorage.setItem("rv_lexicon_mode", dictMode);
     }
   };
 
@@ -745,11 +748,35 @@ export default function DictionaryApp({
       {!isZenMode && (
         <>
           <SiteHeader
-            languageMode={languageMode}
+            languageMode={siteLang}
             onToggleLanguage={handleToggleLanguage}
             isDarkMode={isDarkMode}
             onToggleTheme={handleToggleTheme}
           />
+          {siteLang === "zh" && (
+            <div className="no-print border-b border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/40 px-3 sm:px-6 xl:px-10 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
+              <div className="flex items-center gap-2 min-w-0">
+                <Globe size={14} className="text-amber-600 dark:text-amber-400 shrink-0" />
+                <span className="leading-snug">{ti18n("dictionaryNotice.message")}</span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleToggleLanguage("en")}
+                  className="px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-semibold transition cursor-pointer"
+                >
+                  {ti18n("dictionaryNotice.switchEn")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleToggleLanguage("vi")}
+                  className="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-amber-300 dark:border-amber-700 font-semibold transition cursor-pointer"
+                >
+                  {ti18n("dictionaryNotice.switchVi")}
+                </button>
+              </div>
+            </div>
+          )}
           <div className="no-print border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/80 px-3 sm:px-6 xl:px-10 py-1.5 flex items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 min-w-0">
               <BookOpen size={14} className="text-blue-600 dark:text-blue-400 shrink-0" />

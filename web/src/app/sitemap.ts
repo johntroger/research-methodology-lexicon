@@ -148,6 +148,40 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  // 1b. Phiên bản Tiếng Anh (/en/...) và Tiếng Trung (/zh/...) cho các trang tĩnh chính
+  // Ghi chú: Không đưa /zh/tra-cuu-tu-dien vào sitemap vì kho từ điển ZH sẽ triển khai ở giai đoạn sau.
+  const enPaths = [
+    "",
+    "/tra-cuu-tu-dien",
+    "/founder",
+    "/tap-chi",
+    "/data",
+    "/marketing-lab",
+    "/ai-nghien-cuu",
+    "/ai-nghien-cuu/hoach-dinh",
+    "/ai-nghien-cuu/cong-cu",
+    "/ai-nghien-cuu/prompt",
+    "/ai-nghien-cuu/khai-bao",
+    "/ai-nghien-cuu/cam-nang",
+    "/phuong-phap-nghien-cuu",
+  ];
+  const zhPaths = enPaths.filter((p) => p !== "/tra-cuu-tu-dien");
+
+  const localeRoutes: MetadataRoute.Sitemap = [
+    ...enPaths.map((p) => ({
+      url: `${baseUrl}/en${p}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: p === "" ? 0.95 : 0.85,
+    })),
+    ...zhPaths.map((p) => ({
+      url: `${baseUrl}/zh${p}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: p === "" ? 0.95 : 0.85,
+    })),
+  ];
+
   // 2. Toàn bộ 1,874 mục từ học thuật (Deep link tra cứu chuẩn SEO)
   const terms = getAllTerms();
   const termRoutes: MetadataRoute.Sitemap = terms.map((term) => ({
@@ -169,5 +203,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticRoutes, ...termRoutes, ...acronymRoutes];
+  return [...staticRoutes, ...localeRoutes, ...termRoutes, ...acronymRoutes];
 }

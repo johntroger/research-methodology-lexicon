@@ -22,6 +22,7 @@ import {
   Bookmark,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
+import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   ResearchMethodItem,
@@ -54,7 +55,12 @@ export default function ResearchMethodDetailView({
   nextMethod,
   relatedMethods,
 }: ResearchMethodDetailViewProps) {
-  const [languageMode, setLanguageMode] = useState<"vi" | "en">("vi");
+  const { lang: siteLang, setLanguage: setSiteLanguage } = useLanguage();
+  const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
+
+  useEffect(() => {
+    setLanguageMode(siteLang === "vi" ? "vi" : "en");
+  }, [siteLang]);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
@@ -115,9 +121,11 @@ export default function ResearchMethodDetailView({
     }
   };
 
-  const handleToggleLanguage = (mode: "vi" | "en") => {
-    setLanguageMode(mode);
-    localStorage.setItem("rv_lang", mode);
+  const handleToggleLanguage = (mode: SupportedLanguage) => {
+    setSiteLanguage(mode);
+    const effective: "vi" | "en" = mode === "vi" ? "vi" : "en";
+    setLanguageMode(effective);
+    localStorage.setItem("rv_lang", effective);
   };
 
   const handleToggleTheme = () => {
@@ -244,7 +252,7 @@ export default function ResearchMethodDetailView({
     <div className={isDarkMode ? "dark w-full min-h-screen" : "w-full min-h-screen"}>
       <div className="min-h-screen flex flex-col bg-[#faf8f4] dark:bg-[#070B14] text-slate-900 dark:text-slate-100 transition-colors duration-200">
         <SiteHeader
-          languageMode={languageMode}
+          languageMode={siteLang}
           onToggleLanguage={handleToggleLanguage}
           isDarkMode={isDarkMode}
           onToggleTheme={handleToggleTheme}

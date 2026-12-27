@@ -5,10 +5,8 @@ import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import SiteHeader from "@/components/SiteHeader";
+import { useLanguage } from "@/lib/i18n";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Award,
   BookOpen,
   Briefcase,
   Building2,
@@ -16,12 +14,9 @@ import {
   Globe,
   GraduationCap,
   Mail,
-  Moon,
   Sparkles,
-  Sun,
   UserCheck,
   FileText,
-  Compass
 } from "lucide-react";
 
 const RESEARCH_KEYWORDS = [
@@ -33,73 +28,94 @@ const RESEARCH_KEYWORDS = [
   "Search Engine Optimization (SEO)",
   "Blockchain & Digital Assets",
   "AI & Marketing Automation",
-  "Higher Education Accreditation"
+  "Higher Education Accreditation",
 ];
 
 const CAREER_TIMELINE = [
   {
-    period: "2025 – Hiện tại",
+    periodVi: "2025 – Hiện tại",
     periodEn: "2025 – Present",
+    periodZh: "2025 – 至今",
     roleVi: "Phó Trưởng bộ môn Kinh tế số",
     roleEn: "Deputy Head of Digital Economics Department",
-    org: "Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành (NTTU)",
+    roleZh: "数字经济教研室副主任",
+    orgVi: "Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành (NTTU)",
     orgEn: "Faculty of Business Administration, Nguyen Tat Thanh University (NTTU)",
-    type: "academic"
+    orgZh: "Nguyen Tat Thanh University (NTTU) 工商管理学院",
+    type: "academic",
   },
   {
-    period: "2022 – Hiện tại",
+    periodVi: "2022 – Hiện tại",
     periodEn: "2022 – Present",
+    periodZh: "2022 – 至今",
     roleVi: "Giảng viên cơ hữu ngành Digital Marketing",
     roleEn: "Full-time Lecturer in Digital Marketing",
-    org: "Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành (NTTU)",
+    roleZh: "Digital Marketing 专业全职讲师",
+    orgVi: "Khoa Quản trị Kinh doanh, Trường Đại học Nguyễn Tất Thành (NTTU)",
     orgEn: "Faculty of Business Administration, Nguyen Tat Thanh University (NTTU)",
-    type: "academic"
+    orgZh: "Nguyen Tat Thanh University (NTTU) 工商管理学院",
+    type: "academic",
   },
   {
-    period: "2021 – Hiện tại",
+    periodVi: "2021 – Hiện tại",
     periodEn: "2021 – Present",
+    periodZh: "2021 – 至今",
     roleVi: "Nhà sáng lập & Biên tập viên",
     roleEn: "Founder & Editor",
-    org: "VNEconomics — Nền tảng Nghiên cứu & Giáo dục Kinh tế số",
+    roleZh: "创始人兼主编",
+    orgVi: "VNEconomics — Nền tảng Nghiên cứu & Giáo dục Kinh tế số",
     orgEn: "VNEconomics — Research & Educational Platform",
-    type: "founder"
+    orgZh: "VNEconomics — 数字经济研究与开放教育平台",
+    type: "founder",
   },
   {
-    period: "2021 – 2022",
+    periodVi: "2021 – 2022",
     periodEn: "2021 – 2022",
+    periodZh: "2021 – 2022",
     roleVi: "Senior Digital Marketing Specialist",
     roleEn: "Senior Digital Marketing Specialist",
-    org: "KPMG Vietnam (Marketing & Communications)",
+    roleZh: "高级数字营销专员（Senior Digital Marketing Specialist）",
+    orgVi: "KPMG Vietnam (Marketing & Communications)",
     orgEn: "KPMG Vietnam (Marketing & Communications)",
-    type: "industry"
+    orgZh: "KPMG Vietnam（市场与传播部）",
+    type: "industry",
   },
   {
-    period: "2020 – 2021",
+    periodVi: "2020 – 2021",
     periodEn: "2020 – 2021",
+    periodZh: "2020 – 2021",
     roleVi: "Digital Marketing & Association Specialist",
     roleEn: "Digital Marketing & Association Specialist",
-    org: "VeXeRe Joint Stock Company (SaaS & Platform)",
+    roleZh: "数字营销与合作专员",
+    orgVi: "VeXeRe Joint Stock Company (SaaS & Platform)",
     orgEn: "VeXeRe Joint Stock Company (SaaS & Platform)",
-    type: "industry"
+    orgZh: "VeXeRe Joint Stock Company (SaaS & Platform)",
+    type: "industry",
   },
   {
-    period: "2017 – 2020",
+    periodVi: "2017 – 2020",
     periodEn: "2017 – 2020",
+    periodZh: "2017 – 2020",
     roleVi: "Senior Digital Planning Officer",
     roleEn: "Senior Digital Planning Officer",
-    org: "Chailease International Leasing Co., Ltd.",
+    roleZh: "高级数字策划主管",
+    orgVi: "Chailease International Leasing Co., Ltd.",
     orgEn: "Chailease International Leasing Co., Ltd.",
-    type: "industry"
+    orgZh: "Chailease International Leasing Co., Ltd.",
+    type: "industry",
   },
   {
-    period: "2016 – 2017",
+    periodVi: "2016 – 2017",
     periodEn: "2016 – 2017",
+    periodZh: "2016 – 2017",
     roleVi: "Marketing Executive",
     roleEn: "Marketing Executive",
-    org: "Prime Group",
+    roleZh: "市场执行专员",
+    orgVi: "Prime Group",
     orgEn: "Prime Group",
-    type: "industry"
-  }
+    orgZh: "Prime Group",
+    type: "industry",
+  },
 ];
 
 const EDUCATION_LIST = [
@@ -107,20 +123,26 @@ const EDUCATION_LIST = [
     period: "2014 – 2017",
     degreeVi: "Thạc sĩ Quản trị Kinh doanh (MBA)",
     degreeEn: "Master of Business Administration (MBA)",
+    degreeZh: "工商管理硕士（MBA）",
     schoolVi: "Trường Đại học Kinh tế TP. Hồ Chí Minh (UEH)",
     schoolEn: "University of Economics Ho Chi Minh City (UEH)",
+    schoolZh: "胡志明市经济大学（UEH）",
     deptVi: "Khoa Quản trị Kinh doanh",
-    deptEn: "School of Business Administration"
+    deptEn: "School of Business Administration",
+    deptZh: "工商管理学院",
   },
   {
     period: "2010 – 2014",
     degreeVi: "Cử nhân Quản trị Kinh doanh",
     degreeEn: "Bachelor of Business Administration & Management",
+    degreeZh: "工商管理学士",
     schoolVi: "Trường Đại học Kinh tế TP. Hồ Chí Minh (UEH)",
     schoolEn: "University of Economics Ho Chi Minh City (UEH)",
+    schoolZh: "胡志明市经济大学（UEH）",
     deptVi: "Khoa Quản trị Kinh doanh",
-    deptEn: "School of Business Administration"
-  }
+    deptEn: "School of Business Administration",
+    deptZh: "工商管理学院",
+  },
 ];
 
 const PUBLICATIONS = [
@@ -128,51 +150,52 @@ const PUBLICATIONS = [
     year: "2026",
     typeVi: "Sách chuyên khảo",
     typeEn: "Book",
-    title: "Thập kỷ Tài sản số Việt Nam: Pháp lý, Quản trị, Giáo dục, Marketing",
+    typeZh: "学术专著",
+    titleVi: "Thập kỷ Tài sản số Việt Nam: Pháp lý, Quản trị, Giáo dục, Marketing",
+    titleEn: "A Decade of Digital Assets in Vietnam: Law, Governance, Education, and Marketing",
+    titleZh: "越南数字资产十年：法律、治理、教育与营销",
     venueVi: "Xuất bản phẩm học thuật & chính sách",
     venueEn: "Academic & Policy Publication",
-    doi: ""
+    venueZh: "学术与政策出版物",
+    doi: "",
   },
   {
     year: "2023",
     typeVi: "Chương sách",
     typeEn: "Book Chapter",
-    title: "Chapter 9: Digital Marketing",
+    typeZh: "书目章节",
+    titleVi: "Chapter 9: Digital Marketing",
+    titleEn: "Chapter 9: Digital Marketing",
+    titleZh: "Chapter 9: Digital Marketing",
     venueVi: "Principles of Marketing (Giáo trình Nguyên lý Marketing)",
-    venueEn: "Principles of Marketing (Giáo trình Nguyên lý Marketing)",
-    doi: ""
+    venueEn: "Principles of Marketing (Textbook)",
+    venueZh: "Principles of Marketing（教材）",
+    doi: "",
   },
   {
     year: "2022",
     typeVi: "Bài báo khoa học",
     typeEn: "Journal Article",
-    title: "Ứng dụng mạng xã hội trong việc định hướng dư luận sinh viên tại các trường đại học ở Việt Nam",
+    typeZh: "期刊论文",
+    titleVi: "Ứng dụng mạng xã hội trong việc định hướng dư luận sinh viên tại các trường đại học ở Việt Nam",
+    titleEn: "Applying social media to shape student public opinion at universities in Vietnam",
+    titleZh: "社交媒体在越南高校学生舆论引导中的应用研究",
     venueVi: "Tạp chí Khoa học và Công nghệ - Trường Đại học Nguyễn Tất Thành",
     venueEn: "Journal of Science and Technology - Nguyen Tat Thanh University",
-    doi: "10.55401/75z0j675"
-  }
+    venueZh: "Journal of Science and Technology - Nguyen Tat Thanh University",
+    doi: "10.55401/75z0j675",
+  },
 ];
 
 export default function FounderProfilePage() {
-  const [languageMode, setLanguageMode] = useState<"vi" | "en">("vi");
+  const { lang, setLanguage, tx, localizePath } = useLanguage();
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("rv_lexicon_mode");
-      if (savedLang === "en" || savedLang === "vi") {
-        setLanguageMode(savedLang);
-      }
       setIsDarkMode(initDocumentTheme());
     }
   }, []);
-
-  const handleToggleLanguage = (mode: "vi" | "en") => {
-    setLanguageMode(mode);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("rv_lexicon_mode", mode);
-    }
-  };
 
   const handleToggleTheme = () => {
     const nextDark = !isDarkMode;
@@ -180,15 +203,13 @@ export default function FounderProfilePage() {
     applyDocumentTheme(nextDark, nextDark ? "dark" : "light");
   };
 
-  const isEn = languageMode === "en";
-
   return (
     <div className={isDarkMode ? "dark w-full min-h-screen" : "w-full min-h-screen"}>
       <div className="w-full min-h-screen bg-slate-50 dark:bg-[#070B14] text-slate-900 dark:text-slate-100 transition-colors duration-200 flex flex-col">
         {/* UNIFIED SITE HEADER */}
         <SiteHeader
-          languageMode={languageMode}
-          onToggleLanguage={handleToggleLanguage}
+          languageMode={lang}
+          onToggleLanguage={setLanguage}
           isDarkMode={isDarkMode}
           onToggleTheme={handleToggleTheme}
         />
@@ -219,7 +240,7 @@ export default function FounderProfilePage() {
                   <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl border-4 border-white dark:border-slate-900 shadow-lg overflow-hidden bg-slate-100 shrink-0">
                     <img
                       src="/images/founder.jpg"
-                      alt="ThS. Trần Thanh Tùng - Admin & Founder"
+                      alt="Tran Thanh Tung - Admin & Founder"
                       className="w-full h-full object-cover object-top"
                     />
                   </div>
@@ -228,7 +249,13 @@ export default function FounderProfilePage() {
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                         <UserCheck size={12} />
-                        <span>{isEn ? "Founder & Website Administrator" : "Nhà sáng lập & Quản trị Hệ thống"}</span>
+                        <span>
+                          {tx({
+                            vi: "Nhà sáng lập & Quản trị Hệ thống",
+                            en: "Founder & Website Administrator",
+                            zh: "创始人兼系统管理员",
+                          })}
+                        </span>
                       </span>
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                         <Building2 size={12} />
@@ -237,12 +264,18 @@ export default function FounderProfilePage() {
                     </div>
 
                     <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
-                      {isEn ? "Tran Thanh Tung, MBA" : "ThS. Trần Thanh Tùng (Tung Tran)"}
+                      {tx({
+                        vi: "ThS. Trần Thanh Tùng (Tung Tran)",
+                        en: "Tran Thanh Tung, MBA",
+                        zh: "Tran Thanh Tung, MBA",
+                      })}
                     </h1>
                     <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-1 font-medium">
-                      {isEn
-                        ? "Deputy Head of Digital Economics Department & Lecturer in Digital Marketing, Nguyen Tat Thanh University"
-                        : "Phó Trưởng bộ môn Kinh tế số · Giảng viên Digital Marketing, Trường Đại học Nguyễn Tất Thành (NTTU)"}
+                      {tx({
+                        vi: "Phó Trưởng bộ môn Kinh tế số · Giảng viên Digital Marketing, Trường Đại học Nguyễn Tất Thành (NTTU)",
+                        en: "Deputy Head of Digital Economics Department & Lecturer in Digital Marketing, Nguyen Tat Thanh University",
+                        zh: "Nguyen Tat Thanh University (NTTU) 数字经济教研室副主任兼 Digital Marketing 讲师",
+                      })}
                     </p>
                   </div>
                 </div>
@@ -301,10 +334,16 @@ export default function FounderProfilePage() {
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-200 dark:border-amber-800 transition"
                   >
                     <Building2 size={13} />
-                    <span>{isEn ? "NTTU Digital Economics" : "Bộ môn Kinh tế số NTTU"}</span>
+                    <span>
+                      {tx({
+                        vi: "Bộ môn Kinh tế số NTTU",
+                        en: "NTTU Digital Economics",
+                        zh: "NTTU 数字经济教研室",
+                      })}
+                    </span>
                     <ExternalLink size={12} />
                   </a>
-                  <BuyMeCoffeeButton languageMode={languageMode} size="sm" />
+                  <BuyMeCoffeeButton languageMode={lang} size="sm" />
                 </div>
               </div>
             </section>
@@ -314,10 +353,16 @@ export default function FounderProfilePage() {
               <section className="lg:col-span-8 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-blue-600 dark:text-blue-400 font-semibold">
                   <BookOpen size={15} />
-                  <span>{isEn ? "Academic & Professional Biography" : "Tiểu sử Học thuật & Chuyên môn"}</span>
+                  <span>
+                    {tx({
+                      vi: "Tiểu sử Học thuật & Chuyên môn",
+                      en: "Academic & Professional Biography",
+                      zh: "学术与专业履历",
+                    })}
+                  </span>
                 </div>
 
-                {isEn ? (
+                {lang === "en" && (
                   <div className="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                     <p>
                       <strong>Tran Thanh Tung, MBA</strong>, is the Deputy Head of the Digital Economics Department and a full-time Lecturer in the Faculty of Business Administration at <strong>Nguyen Tat Thanh University (NTTU)</strong>, Ho Chi Minh City, Vietnam. He holds a Master of Business Administration (MBA) and a Bachelor of Business Administration from the <strong>University of Economics Ho Chi Minh City (UEH)</strong>.
@@ -326,10 +371,26 @@ export default function FounderProfilePage() {
                       Prior to his academic career, he accumulated over a decade of industry leadership experience in digital marketing, marketing strategy, and CRM/analytics at leading multinational and technology enterprises, including <strong>KPMG Vietnam</strong>, <strong>Chailease International Leasing</strong>, <strong>VeXeRe</strong>, and <strong>Prime Group</strong>.
                     </p>
                     <p>
-                      At NTTU, he leads curriculum design for the Digital Economy program and actively contributes to higher education quality assurance and program accreditations (MOET Circulars 04 &amp; 17, and UPM standards). He is also the Founder of <strong>VNEconomics</strong> (vneconomics.com) and the <strong>Research Methodology Lexicon</strong>, open educational platforms dedicated to digital economics, emerging technologies, and rigorous empirical research.
+                      At NTTU, he leads curriculum design for the Digital Economy program and actively contributes to higher education quality assurance and program accreditations (MOET Circulars 04 &amp; 17, and UPM standards). He is also the Founder of <strong>VNEconomics</strong> (vneconomics.com) and the <strong>Research Methodology Ecosystem</strong>, open educational platforms dedicated to digital economics, emerging technologies, and rigorous empirical research.
                     </p>
                   </div>
-                ) : (
+                )}
+
+                {lang === "zh" && (
+                  <div className="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <p>
+                      <strong>Tran Thanh Tung, MBA</strong> 现任越南胡志明市 <strong>Nguyen Tat Thanh University (NTTU)</strong> 工商管理学院数字经济教研室副主任及全职讲师。他先后在<strong>胡志明市经济大学（UEH）</strong>获得工商管理学士与工商管理硕士（MBA）学位。
+                    </p>
+                    <p>
+                      转入高校全职教学与研究之前，他曾在 <strong>KPMG Vietnam</strong>、<strong>Chailease International Leasing</strong>、<strong>VeXeRe</strong> 与 <strong>Prime Group</strong> 等跨国及科技企业积累了十余年数字营销、营销战略与 CRM/数据分析实战管理经验。
+                    </p>
+                    <p>
+                      在 NTTU，他负责数字经济本科专业课程体系设计，并深度参与高等教育质量保障与专业认证工作（MOET 第 04/17 号通令及 UPM 评价标准）。同时，他也是开放教育平台 <strong>VNEconomics</strong>（vneconomics.com）与<strong>科学研究方法生态系统</strong>的创始人，致力于推动数字经济与严谨实证研究知识的开放共享。
+                    </p>
+                  </div>
+                )}
+
+                {lang === "vi" && (
                   <div className="space-y-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                     <p>
                       <strong>ThS. Trần Thanh Tùng</strong> hiện là Phó Trưởng bộ môn Kinh tế số và Giảng viên cơ hữu tại Khoa Quản trị Kinh doanh, <strong>Trường Đại học Nguyễn Tất Thành (NTTU)</strong>, TP. Hồ Chí Minh. Ông tốt nghiệp Thạc sĩ Quản trị Kinh doanh (MBA) và Cử nhân Quản trị Kinh doanh tại <strong>Trường Đại học Kinh tế TP. Hồ Chí Minh (UEH)</strong>.
@@ -347,7 +408,13 @@ export default function FounderProfilePage() {
               <section className="lg:col-span-4 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold">
                   <Sparkles size={15} />
-                  <span>{isEn ? "Research Interests" : "Hướng Nghiên cứu Chính"}</span>
+                  <span>
+                    {tx({
+                      vi: "Hướng Nghiên cứu Chính",
+                      en: "Research Interests",
+                      zh: "主要研究方向",
+                    })}
+                  </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {RESEARCH_KEYWORDS.map((kw) => (
@@ -360,20 +427,27 @@ export default function FounderProfilePage() {
                   ))}
                 </div>
                 <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  {isEn
-                    ? "Verified metadata synchronized from ORCID record 0009-0003-9206-916X."
-                    : "Thông tin học thuật được đối chiếu trực tiếp từ hồ sơ ORCID 0009-0003-9206-916X."}
+                  {tx({
+                    vi: "Thông tin học thuật được đối chiếu trực tiếp từ hồ sơ ORCID 0009-0003-9206-916X.",
+                    en: "Verified metadata synchronized from ORCID record 0009-0003-9206-916X.",
+                    zh: "学术信息与 ORCID 档案 0009-0003-9206-916X 核验同步。",
+                  })}
                 </div>
               </section>
             </div>
 
             {/* CAREER TIMELINE & EDUCATION */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Career */}
               <section className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-2xs">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold mb-6">
                   <Briefcase size={15} />
-                  <span>{isEn ? "Academic & Industry Appointments" : "Quá trình Công tác & Giảng dạy"}</span>
+                  <span>
+                    {tx({
+                      vi: "Quá trình Công tác & Giảng dạy",
+                      en: "Academic & Industry Appointments",
+                      zh: "学术与行业工作经历",
+                    })}
+                  </span>
                 </div>
                 <div className="space-y-5 relative before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200 dark:before:bg-slate-800">
                   {CAREER_TIMELINE.map((item, idx) => (
@@ -383,30 +457,47 @@ export default function FounderProfilePage() {
                           item.type === "academic"
                             ? "bg-blue-600"
                             : item.type === "founder"
-                            ? "bg-emerald-500"
-                            : "bg-slate-400 dark:bg-slate-600"
+                              ? "bg-emerald-500"
+                              : "bg-slate-400 dark:bg-slate-600"
                         }`}
                       />
                       <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                        {isEn ? item.periodEn : item.period}
+                        {tx({
+                          vi: item.periodVi,
+                          en: item.periodEn,
+                          zh: item.periodZh,
+                        })}
                       </div>
                       <h3 className="font-semibold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">
-                        {isEn ? item.roleEn : item.roleVi}
+                        {tx({
+                          vi: item.roleVi,
+                          en: item.roleEn,
+                          zh: item.roleZh,
+                        })}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                        {isEn ? item.orgEn : item.org}
+                        {tx({
+                          vi: item.orgVi,
+                          en: item.orgEn,
+                          zh: item.orgZh,
+                        })}
                       </p>
                     </div>
                   ))}
                 </div>
               </section>
 
-              {/* Education + Publications */}
               <div className="lg:col-span-5 space-y-6">
                 <section className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-2xs">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold mb-5">
                     <GraduationCap size={15} />
-                    <span>{isEn ? "Education" : "Quá trình Đào tạo"}</span>
+                    <span>
+                      {tx({
+                        vi: "Quá trình Đào tạo",
+                        en: "Education",
+                        zh: "教育背景",
+                      })}
+                    </span>
                   </div>
                   <div className="space-y-4">
                     {EDUCATION_LIST.map((edu, idx) => (
@@ -418,13 +509,25 @@ export default function FounderProfilePage() {
                           {edu.period}
                         </div>
                         <h3 className="font-semibold text-sm text-slate-900 dark:text-white mt-0.5">
-                          {isEn ? edu.degreeEn : edu.degreeVi}
+                          {tx({
+                            vi: edu.degreeVi,
+                            en: edu.degreeEn,
+                            zh: edu.degreeZh,
+                          })}
                         </h3>
                         <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                          {isEn ? edu.schoolEn : edu.schoolVi}
+                          {tx({
+                            vi: edu.schoolVi,
+                            en: edu.schoolEn,
+                            zh: edu.schoolZh,
+                          })}
                         </p>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                          {isEn ? edu.deptEn : edu.deptVi}
+                          {tx({
+                            vi: edu.deptVi,
+                            en: edu.deptEn,
+                            zh: edu.deptZh,
+                          })}
                         </p>
                       </div>
                     ))}
@@ -434,7 +537,13 @@ export default function FounderProfilePage() {
                 <section className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-2xs">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400 font-semibold mb-5">
                     <FileText size={15} />
-                    <span>{isEn ? "Selected Publications" : "Công bố Khoa học & Giáo trình"}</span>
+                    <span>
+                      {tx({
+                        vi: "Công bố Khoa học & Giáo trình",
+                        en: "Selected Publications",
+                        zh: "代表性学术成果与教材",
+                      })}
+                    </span>
                   </div>
                   <div className="space-y-3.5">
                     {PUBLICATIONS.map((pub, idx) => (
@@ -444,7 +553,12 @@ export default function FounderProfilePage() {
                       >
                         <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
                           <span className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800">
-                            {pub.year} · {isEn ? pub.typeEn : pub.typeVi}
+                            {pub.year} ·{" "}
+                            {tx({
+                              vi: pub.typeVi,
+                              en: pub.typeEn,
+                              zh: pub.typeZh,
+                            })}
                           </span>
                           {pub.doi && (
                             <a
@@ -459,10 +573,18 @@ export default function FounderProfilePage() {
                           )}
                         </div>
                         <h4 className="font-medium text-xs sm:text-sm text-slate-900 dark:text-white leading-snug pt-0.5">
-                          {pub.title}
+                          {tx({
+                            vi: pub.titleVi,
+                            en: pub.titleEn,
+                            zh: pub.titleZh,
+                          })}
                         </h4>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400 italic">
-                          {isEn ? pub.venueEn : pub.venueVi}
+                          {tx({
+                            vi: pub.venueVi,
+                            en: pub.venueEn,
+                            zh: pub.venueZh,
+                          })}
                         </p>
                       </div>
                     ))}
@@ -478,16 +600,35 @@ export default function FounderProfilePage() {
           <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex flex-col items-center sm:items-start gap-2">
               <div className="flex items-center gap-3">
-                <img src="/images/logo.png" alt="VNEconomics Logo" className="w-7 h-7 object-contain rounded bg-white p-0.5 border border-slate-200" />
-                <span>© {new Date().getFullYear()} Research Methodology Lexicon · VNEconomics</span>
+                <img
+                  src="/images/logo.png"
+                  alt="VNEconomics Logo"
+                  className="w-7 h-7 object-contain rounded bg-white p-0.5 border border-slate-200"
+                />
+                <span>
+                  © {new Date().getFullYear()}{" "}
+                  {tx({
+                    vi: "Research Methodology Ecosystem · VNEconomics",
+                    en: "Research Methodology Ecosystem · VNEconomics",
+                    zh: "科学研究方法生态系统 · VNEconomics",
+                  })}
+                </span>
               </div>
-              <BuyMeCoffeeButton languageMode={languageMode} size="sm" />
+              <BuyMeCoffeeButton languageMode={lang} size="sm" />
             </div>
             <div className="flex flex-wrap items-center gap-5">
-              <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition">Trang chủ (/)</Link>
-              <Link href="/tra-cuu-tu-dien" className="hover:text-slate-900 dark:hover:text-white transition">Tra cứu Từ điển</Link>
-              <Link href="/tap-chi" className="hover:text-slate-900 dark:hover:text-white transition">Tra cứu Tạp chí</Link>
-              <Link href="/data" className="hover:text-slate-900 dark:hover:text-white transition">Kho Dữ liệu Mở</Link>
+              <Link href={localizePath("/")} className="hover:text-slate-900 dark:hover:text-white transition">
+                {tx({ vi: "Trang chủ", en: "Home", zh: "首页" })}
+              </Link>
+              <Link href={localizePath("/tra-cuu-tu-dien")} className="hover:text-slate-900 dark:hover:text-white transition">
+                {tx({ vi: "Tra cứu Từ điển", en: "Dictionary", zh: "词典检索" })}
+              </Link>
+              <Link href={localizePath("/tap-chi")} className="hover:text-slate-900 dark:hover:text-white transition">
+                {tx({ vi: "Tra cứu Tạp chí", en: "Journals", zh: "期刊核验" })}
+              </Link>
+              <Link href={localizePath("/data")} className="hover:text-slate-900 dark:hover:text-white transition">
+                {tx({ vi: "Kho Dữ liệu Mở", en: "Open Data", zh: "开放数据" })}
+              </Link>
             </div>
           </div>
         </footer>

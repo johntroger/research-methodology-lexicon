@@ -2,25 +2,35 @@
 
 import React from "react";
 import { Coffee } from "lucide-react";
+import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 
 interface BuyMeCoffeeButtonProps {
-  languageMode?: "vi" | "en";
+  languageMode?: SupportedLanguage;
   size?: "sm" | "md";
   className?: string;
   labelClassName?: string;
 }
 
 export default function BuyMeCoffeeButton({
-  languageMode = "vi",
+  languageMode,
   size = "md",
   className = "",
   labelClassName = "",
 }: BuyMeCoffeeButtonProps) {
-  const isEn = languageMode === "en";
-  const label = isEn ? "Buy me a coffee" : "Mời tôi cà phê";
-  const title = isEn
-    ? "Support this open research lexicon on Ko-fi"
-    : "Ủng hộ dự án từ điển học thuật mở qua Ko-fi";
+  const ctx = useLanguage();
+  const activeLang: SupportedLanguage = languageMode ?? ctx.lang;
+  const label =
+    activeLang === "zh"
+      ? "请我喝杯咖啡"
+      : activeLang === "en"
+        ? "Buy me a coffee"
+        : "Mời tôi cà phê";
+  const title =
+    activeLang === "zh"
+      ? "通过 Ko-fi 支持开放学术研究平台"
+      : activeLang === "en"
+        ? "Support this open research lexicon on Ko-fi"
+        : "Ủng hộ dự án từ điển học thuật mở qua Ko-fi";
 
   const sizeClasses =
     size === "sm"

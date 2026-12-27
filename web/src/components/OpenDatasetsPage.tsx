@@ -5,6 +5,7 @@ import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import SiteHeader from "@/components/SiteHeader";
+import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { useSearchParams } from "next/navigation";
 import {
   Search,
@@ -195,7 +196,12 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState<number>(12);
 
-  const [languageMode, setLanguageMode] = useState<"vi" | "en">("vi");
+  const { lang: siteLang, setLanguage: setSiteLanguage } = useLanguage();
+  const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
+
+  useEffect(() => {
+    setLanguageMode(siteLang === "vi" ? "vi" : "en");
+  }, [siteLang]);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
   const [copiedShareLink, setCopiedShareLink] = useState(false);
@@ -281,10 +287,12 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
     applyDocumentTheme(nextDark, nextDark ? "dark" : "light");
   };
 
-  const handleToggleLanguage = (mode: "vi" | "en") => {
-    setLanguageMode(mode);
+  const handleToggleLanguage = (mode: SupportedLanguage) => {
+    setSiteLanguage(mode);
+    const effective: "vi" | "en" = mode === "vi" ? "vi" : "en";
+    setLanguageMode(effective);
     if (typeof window !== "undefined") {
-      localStorage.setItem("rv_lexicon_mode", mode);
+      localStorage.setItem("rv_lexicon_mode", effective);
     }
   };
 
@@ -603,7 +611,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
     >
       {/* 1. UNIFIED SITE HEADER */}
       <SiteHeader
-        languageMode={languageMode}
+        languageMode={siteLang}
         onToggleLanguage={handleToggleLanguage}
         isDarkMode={isDarkMode}
         onToggleTheme={handleToggleTheme}
