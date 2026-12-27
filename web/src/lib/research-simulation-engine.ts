@@ -24,7 +24,15 @@ export type ResearchGapType =
   | "population"
   | "context";
 
-export type QualDesignId = "grounded" | "phenomenology" | "case-study";
+export type QualDesignId =
+  | "grounded"
+  | "phenomenology"
+  | "case-study"
+  | "ethnography"
+  | "narrative"
+  | "thematic-content"
+  | "focus-delphi"
+  | "action-research";
 export type QuanDesignId = "pls-mediation" | "moderation" | "experiment";
 export type MixedDesignId = "exploratory-seq" | "explanatory-seq" | "convergent";
 
@@ -648,7 +656,7 @@ export interface DesignSubOption {
 export const QUAL_DESIGNS: DesignSubOption[] = [
   {
     id: "grounded",
-    title: { vi: "Lý thuyết nền tảng (Grounded Theory)", en: "Grounded Theory", zh: "扎根理论（Grounded Theory）" },
+    title: { vi: "1. Lý thuyết nền tảng (Grounded Theory)", en: "1. Grounded Theory", zh: "1. 扎根理论（Grounded Theory）" },
     desc: {
       vi: "Mã hóa Mở → Trục → Chọn lọc để xây dựng khung lý thuyết mới trực tiếp từ lời kể của người tham gia.",
       en: "Open → Axial → Selective coding to build a fresh conceptual framework directly from participant narratives.",
@@ -658,9 +666,9 @@ export const QUAL_DESIGNS: DesignSubOption[] = [
   },
   {
     id: "phenomenology",
-    title: { vi: "Hiện tượng học (Phenomenology)", en: "Phenomenology", zh: "现象学研究（Phenomenology）" },
+    title: { vi: "2. Hiện tượng học (Phenomenology)", en: "2. Phenomenology", zh: "2. 现象学研究（Phenomenology）" },
     desc: {
-      vi: "Khám phá trải nghiệm sống thực tế và cảm xúc chủ quan của người tham gia đối với hiện tượng nghiên cứu.",
+      vi: "Khám phá trải nghiệm sống thực tế và ý nghĩa chủ quan sâu sắc của cá nhân đối với hiện tượng nghiên cứu.",
       en: "Capture the lived experience and subjective meaning-making of individuals experiencing the phenomenon.",
       zh: "深入捕捉受访者对研究现象的亲身体验与主观意义建构。",
     },
@@ -668,13 +676,63 @@ export const QUAL_DESIGNS: DesignSubOption[] = [
   },
   {
     id: "case-study",
-    title: { vi: "Nghiên cứu Đa tình huống (Multiple-Case Study)", en: "Multiple-Case Study", zh: "多案例研究（Multiple-Case Study）" },
+    title: { vi: "3. Nghiên cứu Tình huống (Case Study)", en: "3. Case / Multiple-Case Study", zh: "3. 案例 / 多案例研究（Case Study）" },
     desc: {
-      vi: "So sánh chéo 3–6 tổ chức/nhóm điển hình kết hợp phỏng vấn, quan sát và tài liệu nội bộ.",
-      en: "Cross-case comparison across 3–6 purposive cases combining interviews, observations, and archival documents.",
-      zh: "跨 3–6 个典型案例对比，结合访谈、观察与二手档案进行三角验证。",
+      vi: "Phân tích sâu 1–6 doanh nghiệp/tình huống điển hình kết hợp phỏng vấn, quan sát và tài liệu nội bộ.",
+      en: "In-depth cross-case analysis of 1–6 purposive cases combining interviews, observations, and archival data.",
+      zh: "对 1–6 个典型案例进行深度跨案例对比，结合访谈、观察与档案三角验证。",
     },
     methodTag: "Cross-Case Triangulation",
+  },
+  {
+    id: "ethnography",
+    title: { vi: "4. Dân tộc học / Số (Ethnography & Netnography)", en: "4. Ethnography / Netnography", zh: "4. 民族志 / 网络民族志（Netnography）" },
+    desc: {
+      vi: "Hòa nhập quan sát thực địa hoặc cộng đồng mạng để hiểu văn hóa, thói quen và hành vi tự nhiên.",
+      en: "Immersive field or online-community observation to understand cultural norms and natural behaviors.",
+      zh: "沉浸式实地或网络社区观察，深入理解群体的文化规范与自然行为。",
+    },
+    methodTag: "Field & Digital Immersion",
+  },
+  {
+    id: "narrative",
+    title: { vi: "5. Nghiên cứu Tự sự (Narrative Research)", en: "5. Narrative Inquiry", zh: "5. 叙事研究（Narrative Inquiry）" },
+    desc: {
+      vi: "Thu thập và phân tích câu chuyện cuộc đời, hành trình khởi nghiệp hoặc nghề nghiệp theo dòng thời gian.",
+      en: "Collect and interpret individual life stories, career trajectories, or turning points over time.",
+      zh: "按时间脉络收集并阐释个人生命故事、创业历程或职业转折点。",
+    },
+    methodTag: "Story & Timeline Analysis",
+  },
+  {
+    id: "thematic-content",
+    title: { vi: "6. Phân tích Chủ đề / Nội dung (Thematic & Content)", en: "6. Thematic & Content Analysis", zh: "6. 主题与内容分析（Thematic/Content）" },
+    desc: {
+      vi: "Mã hóa hệ thống dữ liệu văn bản, bình luận khách hàng, báo cáo ESG hoặc bản ghi phỏng vấn bán cấu trúc.",
+      en: "Systematically code interview transcripts, customer reviews, media texts, or ESG reports into themes.",
+      zh: "对访谈文本、用户评论、媒体报道或 ESG 报告进行系统编码与主题提炼。",
+    },
+    methodTag: "Braun & Clarke 6-Phase",
+  },
+  {
+    id: "focus-delphi",
+    title: { vi: "7. Thảo luận Nhóm & Delphi (Focus Group / Delphi)", en: "7. Focus Group & Expert Delphi", zh: "7. 焦点小组与德尔菲法（Delphi）" },
+    desc: {
+      vi: "Thảo luận nhóm tương tác hoặc tham vấn chuyên gia nhiều vòng để đạt đồng thuận và hiệu chỉnh thang đo.",
+      en: "Interactive group discussions or multi-round expert Delphi panels to reach consensus and refine scales.",
+      zh: "通过焦点小组互动或多轮专家德尔菲法达成共识并修订测量量表。",
+    },
+    methodTag: "Group & Expert Consensus",
+  },
+  {
+    id: "action-research",
+    title: { vi: "8. Nghiên cứu Hành động (Action Research)", en: "8. Action Research", zh: "8. 行动研究（Action Research）" },
+    desc: {
+      vi: "Chu trình Lập kế hoạch → Can thiệp → Quan sát → Phản tư nhằm giải quyết trực tiếp bài toán tại tổ chức.",
+      en: "Iterative Plan → Act → Observe → Reflect cycles solving real organizational problems collaboratively.",
+      zh: "通过计划 → 行动 → 观察 → 反思循环，直接协同解决组织现实问题。",
+    },
+    methodTag: "Participatory Cycle",
   },
 ];
 
