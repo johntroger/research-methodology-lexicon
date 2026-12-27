@@ -16,6 +16,8 @@ import {
   BookOpen,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
+import DictionaryConceptStrip from "@/components/DictionaryConceptStrip";
+import { AI_RESEARCH_DICTIONARY_LINKS } from "@/lib/dictionary-links";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { AI_HUB_TABS_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
 
@@ -279,7 +281,12 @@ function AiResearchHubContent({
         </div>
 
         {/* Main Workspace */}
-        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8">
+        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-5">
+          <DictionaryConceptStrip
+            items={AI_RESEARCH_DICTIONARY_LINKS[activeTab]}
+            languageMode={siteLang}
+            accent="cyan"
+          />
           {activeTab === "workflow" && (
             <WorkflowMapView
               languageMode={siteLang}

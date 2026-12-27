@@ -69659,9 +69659,496 @@
       "is_flagship": true,
       "expert_status": "verified",
       "stt": 90
+    },
+    {
+      "id": "jbi-pcc-framework",
+      "term": "JBI PCC Framework (Population–Concept–Context)",
+      "vietnamese": "Khung câu hỏi nghiên cứu JBI PCC (Đối tượng – Khái niệm – Bối cảnh)",
+      "vietnamese_variants": [
+        "Khung PCC của Joanna Briggs Institute",
+        "Cấu trúc PCC trong Scoping Review"
+      ],
+      "domain_tags": [
+        "Phương pháp Tổng quan Tài liệu",
+        "Thiết kế Nghiên cứu",
+        "Marketing & Quản trị"
+      ],
+      "domain_tags_en": [
+        "Literature Review Methods",
+        "Research Design",
+        "Marketing & Management"
+      ],
+      "category": "Review & Evidence Synthesis",
+      "core_definition": "Khung cấu trúc chuẩn mực do Viện Joanna Briggs (JBI) đề xuất nhằm xác định phạm vi câu hỏi nghiên cứu và tiêu chí lựa chọn tài liệu cho tổng quan phạm vi (Scoping Review) và tổng quan hệ thống định hướng khái niệm. Khác với PICO vốn chuyên biệt cho thử nghiệm lâm sàng can thiệp, PCC gồm ba trụ cột: Population (đặc điểm đối tượng/quần thể), Concept (hiện tượng, biến số hoặc cơ chế cốt lõi), và Context (bối cảnh địa lý, ngành hàng, nền tảng số hoặc văn hóa).",
+      "core_definition_en": "The Population–Concept–Context (PCC) framework, developed by the Joanna Briggs Institute (JBI), provides a structured scaffold for formulating scoping review questions and eligibility criteria. Unlike PICO, which targets clinical intervention effectiveness, PCC maps three pillars: Population (relevant participant or unit characteristics), Concept (core phenomenon, construct, or intervention), and Context (geographical, organizational, cultural, or digital setting).",
+      "operational_mechanism": "Mỗi thành phần P, C, C được tách thành một khối từ khóa đồng nghĩa riêng (nối bằng OR), sau đó kết hợp các khối bằng toán tử AND để xây dựng chuỗi tìm kiếm Boolean có độ bao phủ cao trên Scopus và Web of Science.",
+      "operational_mechanism_en": "Each PCC pillar is operationalized into a dedicated block of synonyms joined by OR operators, and the three blocks are intersected with AND to construct reproducible Boolean search strings for Scopus and Web of Science.",
+      "benchmarks": "• Mỗi trụ cột P, C, C nên có tối thiểu 3–8 từ đồng nghĩa/biến thể chính tả (Mỹ & Anh).\n• Tiêu chí loại trừ (Exclusion Criteria) phải đối xứng trực tiếp với từng thành phần P, C, C.",
+      "benchmarks_en": "• Each PCC pillar should include 3–8 synonyms and spelling variants (US/UK).\n• Inclusion and exclusion criteria must map directly onto each PCC element.",
+      "pitfalls": "• BẪY THƯỜNG GẶP: Nhồi quá nhiều điều kiện vào khối Context khiến chuỗi Boolean bị thu hẹp quá mức (dưới 30 bài) và bỏ sót các nghiên cứu nền tảng.",
+      "pitfalls_en": "• COMMON PITFALL: Over-constraining the Context block produces overly narrow Boolean queries (<30 hits) that miss seminal cross-context studies.",
+      "seminal_citation": "Peters, M. D. J., Marnie, C., Tricco, A. C., Pollock, D., Munn, Z., Alexander, L., McInerney, P., Godfrey, C. M., & Khalil, H. (2020). Updated methodological guidance for the conduct of scoping reviews. JBI Evidence Synthesis, 18(10), 2119–2126.",
+      "apa_reference": "Peters, M. D. J., Marnie, C., Tricco, A. C., Pollock, D., Munn, Z., Alexander, L., McInerney, P., Godfrey, C. M., & Khalil, H. (2020). Updated methodological guidance for the conduct of scoping reviews. JBI Evidence Synthesis, 18(10), 2119–2126.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "scoping-review",
+        "spar-4-slr-protocol",
+        "boolean-search-strategy",
+        "prisma-2020-statement"
+      ]
+    },
+    {
+      "id": "prisma-s-search-reporting",
+      "term": "PRISMA-S (Extension for Reporting Literature Searches)",
+      "vietnamese": "Chuẩn báo cáo tìm kiếm tài liệu PRISMA-S",
+      "vietnamese_variants": [
+        "Báo cáo chuỗi tìm kiếm PRISMA-S",
+        "PRISMA-S Checklist"
+      ],
+      "domain_tags": [
+        "Phương pháp Tổng quan Tài liệu",
+        "Tái lập Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Literature Review Methods",
+        "Research Reproducibility"
+      ],
+      "category": "Review & Evidence Synthesis",
+      "core_definition": "Bản mở rộng gồm 16 mục của bộ chuẩn PRISMA nhằm đảm bảo mọi chiến lược tìm kiếm tài liệu trong tổng quan hệ thống và tổng quan phạm vi đều minh bạch, có thể kiểm toán và tái lập chính xác. PRISMA-S yêu cầu công bố nguyên văn chuỗi Boolean cho từng cơ sở dữ liệu (Scopus, Web of Science, PubMed...), ngày chạy truy vấn, bộ lọc áp dụng, số kết quả thô và quy trình khử trùng lặp.",
+      "core_definition_en": "PRISMA-S is a 16-item extension to the PRISMA statement designed to guarantee transparent, auditable, and reproducible reporting of literature searches in systematic and scoping reviews. It requires reporting exact database-specific Boolean strings, search dates, applied limits/filters, raw hit counts per source, and deduplication procedures.",
+      "operational_mechanism": "Nhà nghiên cứu lập nhật ký tìm kiếm (Search Log) ghi nhận chính xác ngày truy vấn, nền tảng, chuỗi cú pháp gốc, bộ lọc ngôn ngữ/năm xuất bản và tổng số bản ghi thu được trước khi gộp khử trùng.",
+      "operational_mechanism_en": "Researchers maintain a structured search log recording exact run dates, platform interfaces, verbatim search syntax, applied filters, and raw record counts prior to deduplication.",
+      "benchmarks": "• Bắt buộc công bố nguyên văn ít nhất 1 chuỗi tìm kiếm đầy đủ (không tóm tắt).\n• Ghi rõ ngày chạy truy vấn cuối cùng (thường không quá 6–12 tháng trước khi nộp bài Q1).",
+      "benchmarks_en": "• Publish at least one verbatim, copy-pasteable database search string.\n• Document exact search run dates (ideally within 6–12 months of manuscript submission).",
+      "pitfalls": "• BẪY PHẢN BIỆN: Chỉ liệt kê vài từ khóa rời rạc mà không nêu toán tử AND/OR, trường tìm kiếm (TITLE-ABS-KEY/TS) và ngày truy vấn khiến người phản biện không thể tái lập.",
+      "pitfalls_en": "• REVIEWER PITFALL: Listing loose keywords without field tags (TITLE-ABS-KEY/TS), Boolean operators, or search dates renders the review non-reproducible.",
+      "seminal_citation": "Rethlefsen, M. L., Kirtley, S., Waffenschmidt, S., Ayala, A. P., Moher, D., Page, M. J., & Koffel, J. B. (2021). PRISMA-S: An extension to the PRISMA statement for reporting literature searches in systematic reviews. Systematic Reviews, 10(1), 39.",
+      "apa_reference": "Rethlefsen, M. L., Kirtley, S., Waffenschmidt, S., Ayala, A. P., Moher, D., Page, M. J., & Koffel, J. B. (2021). PRISMA-S: An extension to the PRISMA statement for reporting literature searches in systematic reviews. Systematic Reviews, 10(1), 39.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "prisma-2020-statement",
+        "boolean-search-strategy",
+        "bibliographic-deduplication",
+        "systematic-literature-review"
+      ]
+    },
+    {
+      "id": "boolean-search-strategy",
+      "term": "Boolean Search Strategy (Scopus / Web of Science)",
+      "vietnamese": "Chiến lược Tìm kiếm Boolean (Scopus / Web of Science)",
+      "vietnamese_variants": [
+        "Chuỗi truy vấn Boolean",
+        "Cú pháp tìm kiếm Boolean học thuật"
+      ],
+      "domain_tags": [
+        "Phương pháp Tổng quan Tài liệu",
+        "Khoa học Thông tin"
+      ],
+      "domain_tags_en": [
+        "Literature Review Methods",
+        "Information Retrieval"
+      ],
+      "category": "Review & Evidence Synthesis",
+      "core_definition": "Kỹ thuật xây dựng biểu thức truy vấn logic sử dụng các toán tử AND, OR, NOT, dấu ngoặc đơn nhóm khối, dấu ngoặc kép tìm cụm từ chính xác, ký tự đại diện (*, ?) và toán tử khoảng cách (W/n trên Scopus, NEAR/n trên Web of Science) để cân bằng tối ưu giữa độ nhạy (Recall/Sensitivity) và độ chính xác (Precision) khi thu thập tài liệu khoa học.",
+      "core_definition_en": "A structured query-construction technique combining Boolean operators (AND, OR, NOT), parenthetical nesting, exact phrase quotation, truncation wildcards (*, ?), and proximity operators (W/n in Scopus; NEAR/n in Web of Science) to balance recall (sensitivity) and precision in academic database retrieval.",
+      "operational_mechanism": "Các từ đồng nghĩa trong cùng một khái niệm được gom trong ngoặc đơn và nối bằng OR; các khái niệm khác nhau được giao nhau bằng AND; trường tìm kiếm được khóa vào TITLE-ABS-KEY (Scopus) hoặc TS (Web of Science).",
+      "operational_mechanism_en": "Synonyms within each conceptual block are parenthesized and linked with OR, distinct blocks are combined with AND, and queries are scoped to TITLE-ABS-KEY (Scopus) or TS (Web of Science).",
+      "benchmarks": "• Kiểm thử chuỗi bằng bộ bài báo chuẩn vàng (Golden Benchmark Set 5–10 bài kinh điển): chuỗi tốt phải truy xuất được ≥ 90–100% các bài chuẩn này.",
+      "benchmarks_en": "• Validate recall against a golden benchmark set of 5–10 seminal papers; a well-calibrated query should retrieve ≥ 90–100% of them.",
+      "pitfalls": "• Lỗi thiếu dấu ngoặc đơn khi trộn AND với OR làm sai hoàn toàn thứ tự ưu tiên logic.\n• Lạm dụng toán tử NOT vô tình loại bỏ các bài báo quan trọng chỉ vì có nhắc tới từ khóa bị loại trong phần tóm tắt.",
+      "pitfalls_en": "• Missing parentheses when mixing AND and OR breaks operator precedence.\n• Overusing NOT accidentally excludes relevant papers that merely mention the excluded term in passing.",
+      "seminal_citation": "Bramer, W. M., de Jonge, G. B., Rethlefsen, M. L., Mast, F., & Kleijnen, J. (2018). A systematic approach to searching: An efficient and complete method to develop literature searches. Journal of the Medical Library Association, 106(4), 531–541.",
+      "apa_reference": "Bramer, W. M., de Jonge, G. B., Rethlefsen, M. L., Mast, F., & Kleijnen, J. (2018). A systematic approach to searching: An efficient and complete method to develop literature searches. Journal of the Medical Library Association, 106(4), 531–541.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "jbi-pcc-framework",
+        "prisma-s-search-reporting",
+        "systematic-literature-review",
+        "bibliographic-deduplication"
+      ]
+    },
+    {
+      "id": "bibliographic-deduplication",
+      "term": "Bibliographic Deduplication",
+      "vietnamese": "Khử trùng lặp dữ liệu thư mục (Deduplication)",
+      "vietnamese_variants": [
+        "Loại bỏ bản ghi trùng lặp Scopus/WoS",
+        "Hợp nhất tệp thư mục"
+      ],
+      "domain_tags": [
+        "Phương pháp Tổng quan Tài liệu",
+        "Quản lý Dữ liệu Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Literature Review Methods",
+        "Research Data Management"
+      ],
+      "category": "Review & Evidence Synthesis",
+      "core_definition": "Quy trình phát hiện và hợp nhất các bản ghi bài báo trùng lặp khi thu thập dữ liệu từ nhiều cơ sở dữ liệu thư mục cùng lúc (như Scopus, Web of Science, PubMed, ERIC). Khử trùng lặp chuẩn mực kết hợp khớp chính xác theo DOI với khớp mờ (fuzzy matching) theo tiêu đề chuẩn hóa, năm xuất bản và tác giả để vừa loại bỏ bản sao vừa bảo toàn metadata đầy đủ nhất.",
+      "core_definition_en": "The systematic process of identifying and merging duplicate publication records retrieved across multiple bibliographic databases (e.g., Scopus, Web of Science, PubMed). Rigorous deduplication combines exact DOI matching with normalized title, author, and year fuzzy matching while preserving the most complete metadata fields.",
+      "operational_mechanism": "Bước 1: Chuẩn hóa DOI (bỏ tiền tố URL, chuyển chữ thường) để gom trùng tuyệt đối. Bước 2: Chuẩn hóa tiêu đề (bỏ dấu câu, khoảng trắng thừa) và đối chiếu tương đồng chuỗi cho các bản ghi thiếu DOI. Bước 3: Báo cáo số bản ghi đã loại vào nhánh 'Duplicate records removed' của sơ đồ PRISMA 2020.",
+      "operational_mechanism_en": "Step 1 normalizes DOIs to catch exact matches; Step 2 normalizes titles and compares string similarity for records lacking DOIs; Step 3 logs exact removed counts into the PRISMA 2020 identification box.",
+      "benchmarks": "• Tỷ lệ trùng lặp giữa Scopus và Web of Science trong các ngành Kinh doanh/Marketing thường dao động 30%–65%.",
+      "benchmarks_en": "• Overlap between Scopus and Web of Science in Business/Marketing typically ranges from 30% to 65%.",
+      "pitfalls": "• BẪY DỮ LIỆU: Khử trùng chỉ dựa vào DOI sẽ bỏ sót các bài kỷ yếu hội nghị hoặc bài cũ không có DOI; ngược lại, khử trùng quá lỏng theo tiêu đề ngắn có thể xóa nhầm hai bài khác nhau (ví dụ: 'Editorial').",
+      "pitfalls_en": "• DATA PITFALL: DOI-only matching misses conference papers without DOIs, whereas overly loose title matching risks collapsing distinct short-titled items (e.g., 'Editorial').",
+      "seminal_citation": "Bramer, W. M., Giustini, D., de Jonge, G. B., Holland, L., & Bekhuis, T. (2016). De-duplication of database search results for systematic reviews in EndNote. Journal of the Medical Library Association, 104(3), 240–243.",
+      "apa_reference": "Bramer, W. M., Giustini, D., de Jonge, G. B., Holland, L., & Bekhuis, T. (2016). De-duplication of database search results for systematic reviews in EndNote. Journal of the Medical Library Association, 104(3), 240–243.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "prisma-2020-statement",
+        "prisma-flow-diagram",
+        "bibliometric-analysis",
+        "vosviewer-software"
+      ]
+    },
+    {
+      "id": "active-learning-screening-tfidf",
+      "term": "Active Learning Screening (TF-IDF & Cosine Reranking)",
+      "vietnamese": "Sàng lọc Tài liệu bằng Học máy Chủ động (TF-IDF & Cosine)",
+      "vietnamese_variants": [
+        "Sàng lọc học máy chủ động",
+        "Active Learning trong SLR"
+      ],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Tài liệu"
+      ],
+      "domain_tags_en": [
+        "AI in Research",
+        "Literature Review Methods"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Phương pháp sàng lọc tiêu đề và tóm tắt có sự tham gia của con người trong vòng lặp (human-in-the-loop), trong đó thuật toán học máy (như biểu diễn văn bản TF-IDF kết hợp độ tương đồng Cosine hoặc bộ phân loại Naive Bayes/SVM) liên tục học từ quyết định Chọn/Loại của nhà nghiên cứu để đẩy những bài báo có xác suất liên quan cao nhất lên đầu danh sách.",
+      "core_definition_en": "A human-in-the-loop title-and-abstract screening methodology in which a machine learning ranker (such as TF-IDF vectorization with cosine similarity or Naive Bayes/SVM classifiers) iteratively learns from researcher include/exclude labels to prioritize the most relevant remaining records.",
+      "operational_mechanism": "Nhà nghiên cứu gán nhãn tập hạt giống ban đầu; hệ thống tính vectơ TF-IDF cho toàn bộ kho tài liệu, cập nhật điểm tương đồng với tập bài 'Include' và xếp hạng lại theo thời gian thực cho đến khi đạt quy tắc dừng (Stopping Rule, ví dụ 50–100 bài loại liên tiếp).",
+      "operational_mechanism_en": "Researchers label initial seed records; the algorithm vectorizes abstracts via TF-IDF, scores similarity to included records, and reranks unseen items in real time until a pre-specified stopping rule (e.g., 50–100 consecutive irrelevant records) is met.",
+      "benchmarks": "• Nghiên cứu ASReview (van de Schoot et al., 2021) chứng minh Active Learning giúp phát hiện tới 95% bài báo liên quan khi mới sàng lọc 8%–33% tổng tập dữ liệu.",
+      "benchmarks_en": "• ASReview benchmarks (van de Schoot et al., 2021) show active learning identifies ~95% of relevant records after screening only 8%–33% of the corpus.",
+      "pitfalls": "• BẪY PHƯƠNG PHÁP: Không khai báo rõ quy tắc dừng (Stopping Rule) và để AI tự động loại bài hoàn toàn không có con người kiểm duyệt có thể bị tạp chí Q1 bác bỏ vì rủi ro bỏ sót bằng chứng.",
+      "pitfalls_en": "• METHODOLOGICAL PITFALL: Omitting a transparent stopping rule or delegating exclusion entirely to an unsupervised model risks missing key studies and triggering reviewer rejection.",
+      "seminal_citation": "van de Schoot, R., de Bruin, J., Schram, R., Zahedi, P., de Boer, J., Weijdema, F., Kramer, B., Huijts, M., Hoogerwerf, M., Ferdinands, G., Harkema, A., Willemsen, J., Ma, Y., Fang, Q., Hindriks, S., Tummers, L., & Oberski, D. L. (2021). An open source machine learning framework for efficient and transparent systematic reviews. Nature Machine Intelligence, 3(2), 125–133.",
+      "apa_reference": "van de Schoot, R., de Bruin, J., Schram, R., Zahedi, P., de Boer, J., Weijdema, F., ... & Oberski, D. L. (2021). An open source machine learning framework for efficient and transparent systematic reviews. Nature Machine Intelligence, 3(2), 125–133.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "systematic-literature-review",
+        "prisma-2020-statement",
+        "retrieval-augmented-generation-rag"
+      ]
+    },
+    {
+      "id": "large-language-models-in-research",
+      "term": "Large Language Models (LLMs) & Generative AI in Research",
+      "vietnamese": "Mô hình Ngôn ngữ Lớn (LLM) & AI Tạo sinh trong Nghiên cứu Khoa học",
+      "vietnamese_variants": [
+        "AI tạo sinh trong nghiên cứu",
+        "Ứng dụng LLM trong khoa học xã hội"
+      ],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "AI in Research",
+        "Research Methodology"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Các mô hình học sâu kiến trúc Transformer được huấn luyện trên kho văn bản khổng lồ có khả năng tổng hợp văn bản, mã hóa dữ liệu định tính, sinh mã thống kê (R/Python/Stata), hỗ trợ thiết kế khảo sát và biên tập học thuật. Trong nghiên cứu khoa học chuẩn Q1, LLM đóng vai trò trợ lý phương pháp có kiểm soát (human-in-the-loop) chứ không phải tác giả hay nguồn bằng chứng độc lập.",
+      "core_definition_en": "Transformer-based deep learning models trained on vast corpora capable of text synthesis, qualitative coding assistance, statistical code generation (R/Python/Stata), survey pretesting, and academic editing. In Q1 research, LLMs operate as audited human-in-the-loop assistants rather than autonomous authors or primary evidentiary sources.",
+      "operational_mechanism": "LLM dự đoán chuỗi token tiếp theo dựa trên xác suất ngữ cảnh; do đó đầu ra mang tính xác suất, chịu ảnh hưởng bởi nhiệt độ (temperature), ngữ cảnh đầu vào và cần kiểm định độ tin cậy (ví dụ Cohen's κ giữa AI và mã hóa viên con người).",
+      "operational_mechanism_en": "LLMs generate probabilistic token continuations conditioned on context and decoding parameters (e.g., temperature), requiring formal validation such as human–AI inter-coder reliability (Cohen's κ) when used for data annotation.",
+      "benchmarks": "• Khi dùng LLM gán nhãn/mã hóa văn bản, cần đối chiếu với mẫu kiểm định của con người (≥ 10–20% dữ liệu) và báo cáo chỉ số đồng thuận (Cohen's κ ≥ 0.70–0.80 hoặc F1-score).",
+      "benchmarks_en": "• When using LLMs for text classification or coding, validate against a human-coded gold sample (≥ 10–20% of records) and report agreement (Cohen's κ ≥ 0.70–0.80 or F1-score).",
+      "pitfalls": "• Ảo giác khoa học (Illusions of Understanding, Messeri & Crockett, 2024): tin rằng đầu ra trôi chảy đồng nghĩa với đúng phương pháp.\n• Tải dữ liệu phỏng vấn chưa ẩn danh (PII/IRB) lên các bản AI công cộng vi phạm đạo đức nghiên cứu.",
+      "pitfalls_en": "• Illusions of understanding (Messeri & Crockett, 2024): mistaking fluent prose for methodological validity.\n• Uploading non-anonymized human-subject data to public LLM endpoints violates IRB confidentiality.",
+      "seminal_citation": "Bail, C. A. (2024). Can generative AI improve social science? Proceedings of the National Academy of Sciences (PNAS), 121(21), e2314021121.",
+      "apa_reference": "Bail, C. A. (2024). Can generative AI improve social science? Proceedings of the National Academy of Sciences, 121(21), e2314021121.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "ai-hallucination",
+        "prompt-engineering-research",
+        "ai-disclosure-statement",
+        "retrieval-augmented-generation-rag"
+      ]
+    },
+    {
+      "id": "ai-hallucination",
+      "term": "AI Hallucination & Citation Fabrication",
+      "vietnamese": "Ảo giác AI & Bịa đặt Trích dẫn (AI Hallucination)",
+      "vietnamese_variants": [
+        "Ảo giác mô hình ngôn ngữ",
+        "Trích dẫn ma do AI tạo ra"
+      ],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Đạo đức Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "AI in Research",
+        "Research Ethics"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Hiện tượng mô hình ngôn ngữ lớn (LLM) tạo ra thông tin sai sự thật, số liệu thống kê không có trong dữ liệu gốc, hoặc tài liệu tham khảo hoàn toàn hư cấu (tác giả có thật ghép với tiêu đề, tên tạp chí và mã DOI bịa đặt) nhưng trình bày bằng văn phong học thuật rất thuyết phục.",
+      "core_definition_en": "The phenomenon wherein a large language model generates factually false claims, fabricated statistical findings, or non-existent bibliographic citations (often blending real author names with invented titles, journals, or DOIs) delivered in highly plausible academic prose.",
+      "operational_mechanism": "Do LLM tối ưu hóa xác suất ngữ nghĩa của chuỗi từ thay vì truy vấn trực tiếp vào cơ sở dữ liệu tri thức đã xác thực, mô hình có xu hướng 'điền khuyết' các chi tiết thư mục hợp lý về mặt hình thức khi thiếu nguồn neo (grounding).",
+      "operational_mechanism_en": "Because LLMs optimize next-token likelihood rather than querying verified bibliographic databases, they interpolate plausible-sounding metadata whenever ungrounded.",
+      "benchmarks": "• Quy tắc 100% DOI Verification: Mọi trích dẫn do AI gợi ý phải được kiểm chứng tồn tại trên Crossref / OpenAlex / Scopus / Google Scholar và đọc trực tiếp toàn văn trước khi đưa vào bản thảo.",
+      "benchmarks_en": "• 100% DOI Verification Rule: Every AI-suggested reference must be verified via Crossref, OpenAlex, or Scopus and checked against the full text before citation.",
+      "pitfalls": "• Nộp bản thảo chứa trích dẫn ma (fabricated references) thường dẫn đến từ chối ngay (Desk Reject) hoặc thu hồi bài báo (Retraction) vì vi phạm nghiêm trọng liêm chính khoa học.",
+      "pitfalls_en": "• Submitting manuscripts containing fabricated citations triggers immediate desk rejection or post-publication retraction for research integrity breaches.",
+      "seminal_citation": "Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. Scientific Reports, 13(1), 14045.",
+      "apa_reference": "Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. Scientific Reports, 13(1), 14045.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "retrieval-augmented-generation-rag",
+        "large-language-models-in-research",
+        "ai-disclosure-statement"
+      ]
+    },
+    {
+      "id": "prompt-engineering-research",
+      "term": "Prompt Engineering in Scientific Research",
+      "vietnamese": "Kỹ thuật Thiết kế Câu lệnh Học thuật (Prompt Engineering)",
+      "vietnamese_variants": [
+        "Thiết kế prompt nghiên cứu",
+        "Kỹ nghệ câu lệnh AI"
+      ],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Tái lập Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "AI in Research",
+        "Research Reproducibility"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Phương pháp cấu trúc hóa chỉ dẫn đầu vào cho mô hình ngôn ngữ lớn (gồm vai trò chuyên gia, bối cảnh lý thuyết, tiêu chí đánh giá, ví dụ mẫu few-shot, ràng buộc chống bịa nguồn và định dạng đầu ra) nhằm tối đa hóa độ chính xác, tính nhất quán và khả năng tái lập khi ứng dụng AI trong các tác vụ nghiên cứu.",
+      "core_definition_en": "The systematic design and iterative refinement of structured LLM instructions—specifying domain persona, theoretical framing, evaluation criteria, few-shot exemplars, grounding constraints, and output schemas—to maximize accuracy, consistency, and reproducibility in research workflows.",
+      "operational_mechanism": "Áp dụng các kỹ thuật như Few-Shot Prompting (cung cấp 2–5 ví dụ mã hóa chuẩn), Chain-of-Thought (yêu cầu lập luận từng bước trước khi kết luận) và Negative Constraints (cấm tự tạo trích dẫn ngoài văn bản cung cấp).",
+      "operational_mechanism_en": "Combines structured techniques such as Few-Shot Prompting (2–5 gold exemplars), Chain-of-Thought reasoning, and explicit negative constraints (prohibiting external or unverified citations).",
+      "benchmarks": "• Trong các nghiên cứu dùng LLM phân tích nội dung, toàn bộ prompt cuối cùng, tên phiên bản mô hình và ngày chạy cần được lưu vào Phụ lục trực tuyến (Online Appendix / OSF) để đảm bảo tái lập.",
+      "benchmarks_en": "• Archive final prompt templates, exact model versions, and run dates in an Online Appendix or OSF repository to ensure methodological reproducibility.",
+      "pitfalls": "• Câu lệnh mơ hồ hoặc dẫn dắt thiên lệch (leading prompts) khiến AI xác nhận giả thuyết của tác giả (Confirmation Bias) thay vì phản biện khách quan.",
+      "pitfalls_en": "• Vague or leading prompts induce sycophancy and confirmation bias, causing the model to validate rather than critically stress-test research claims.",
+      "seminal_citation": "Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. Advances in Neural Information Processing Systems, 35, 24824–24837.",
+      "apa_reference": "Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. Advances in Neural Information Processing Systems, 35, 24824–24837.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "large-language-models-in-research",
+        "ai-hallucination",
+        "reproducible-research-workflow"
+      ]
+    },
+    {
+      "id": "ai-disclosure-statement",
+      "term": "AI Disclosure Statement (COPE / ICMJE / APA 7th)",
+      "vietnamese": "Tuyên bố Minh bạch Sử dụng AI (AI Disclosure Statement)",
+      "vietnamese_variants": [
+        "Khai báo sử dụng AI trong bài báo khoa học",
+        "Công bố AI theo chuẩn COPE/Elsevier/Springer"
+      ],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu",
+        "Xuất bản Học thuật",
+        "Trí tuệ Nhân tạo & NLP"
+      ],
+      "domain_tags_en": [
+        "Research Ethics",
+        "Scholarly Publishing",
+        "AI in Research"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Đoạn tuyên bố minh bạch bắt buộc theo hướng dẫn của COPE, ICMJE và các nhà xuất bản lớn (Elsevier, Springer Nature, Sage, Wiley, APA), ghi rõ tên công cụ AI tạo sinh, phiên bản, mục đích sử dụng cụ thể (ví dụ biên tập ngôn ngữ, kiểm thử mã R/Python) và khẳng định tác giả con người đã rà soát toàn diện và chịu hoàn toàn trách nhiệm học thuật.",
+      "core_definition_en": "A mandatory transparency statement aligned with COPE, ICMJE, and major publisher policies (Elsevier, Springer Nature, Sage, Wiley, APA) documenting the exact generative AI tool, version, scope of assistance (e.g., language editing, code debugging), and affirming full human verification and authorship accountability.",
+      "operational_mechanism": "Thường đặt tại mục riêng 'Declaration of Generative AI and AI-assisted technologies' trước Tài liệu tham khảo (đối với hỗ trợ ngôn ngữ) hoặc mô tả chi tiết ngay trong mục Methods (nếu AI tham gia trực tiếp vào thu thập, mã hóa hay phân tích dữ liệu).",
+      "operational_mechanism_en": "Placed in a dedicated declaration section before References for language assistance, or documented transparently inside the Methods section whenever AI participates in data collection, coding, or analysis.",
+      "benchmarks": "• Nguyên tắc cốt lõi của COPE & ICMJE: Công cụ AI KHÔNG được phép đứng tên đồng tác giả vì không thể chịu trách nhiệm pháp lý và đạo đức về nội dung bài báo.",
+      "benchmarks_en": "• Core COPE & ICMJE principle: AI tools cannot be listed as co-authors because they cannot assume legal or ethical accountability for scholarly work.",
+      "pitfalls": "• Che giấu việc sử dụng AI trong khi văn bản có dấu hiệu biên tập bằng LLM hoặc quên khai báo AI trong phần viết mã phân tích dữ liệu.",
+      "pitfalls_en": "• Failing to disclose AI assistance—especially in data analysis or manuscript drafting—violates journal submission policies.",
+      "seminal_citation": "Committee on Publication Ethics (COPE). (2023). Authorship and AI tools: COPE position statement.",
+      "apa_reference": "Committee on Publication Ethics. (2023). Authorship and AI tools: COPE position statement. https://publicationethics.org/cope-position-statements/ai-author",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "large-language-models-in-research",
+        "ai-hallucination",
+        "institutional-review-board-irb",
+        "conflict-of-interest-disclosure-coi"
+      ]
+    },
+    {
+      "id": "minimum-detectable-effect-mde",
+      "term": "Minimum Detectable Effect (MDE)",
+      "vietnamese": "Hiệu ứng Tối thiểu Có thể Phát hiện (MDE)",
+      "vietnamese_variants": [
+        "Kích thước tác động tối thiểu phát hiện được",
+        "Phân tích độ nhạy MDE"
+      ],
+      "domain_tags": [
+        "Thống kê & Công suất",
+        "Thiết kế Thực nghiệm",
+        "Kinh tế lượng Nhân quả"
+      ],
+      "domain_tags_en": [
+        "Statistical Power",
+        "Experimental Design",
+        "Causal Econometrics"
+      ],
+      "category": "Quantitative & Econometric Methods",
+      "core_definition": "Kích thước tác động (effect size) nhỏ nhất mà một thiết kế nghiên cứu với cỡ mẫu cố định N, mức ý nghĩa α và lực thống kê (1 − β, thường 80%) có thể phát hiện có ý nghĩa thống kê. Phân tích MDE (Sensitivity Power Analysis) đặc biệt quan trọng khi ngân sách hoặc số lượng đối tượng nghiên cứu bị giới hạn trước.",
+      "core_definition_en": "The smallest true effect size that a study with a fixed sample size N, significance level α, and target statistical power (1 − β, typically 80%) can reliably detect. Sensitivity power analysis via MDE is essential whenever sample size or research budgets are constrained a priori.",
+      "operational_mechanism": "Với thiết kế so sánh hai nhóm cân bằng (50/50), MDE xấp xỉ (z_{1-α/2} + z_{1-β}) × √(4 / N) theo đơn vị độ lệch chuẩn (SD); cỡ mẫu càng lớn hoặc phương sai nhiễu càng nhỏ (nhờ thêm biến hiệp phương sai tốt) thì MDE càng nhỏ (càng nhạy).",
+      "operational_mechanism_en": "For a balanced two-arm trial, MDE ≈ (z_{1-α/2} + z_{1-β}) × √(4 / N) in standard deviation units; larger N or variance-reducing covariates shrink the MDE and sharpen sensitivity.",
+      "benchmarks": "• Nếu MDE tính ra lớn hơn nhiều so với kích thước tác động thực tế kỳ vọng trong y văn (ví dụ MDE = 0.60 SD trong khi tác động thực chỉ ~0.20 SD), nghiên cứu bị thiếu lực thống kê nghiêm trọng (underpowered).",
+      "benchmarks_en": "• If the computed MDE substantially exceeds plausible effect sizes in prior literature (e.g., MDE = 0.60 SD vs. realistic 0.20 SD), the design is severely underpowered.",
+      "pitfalls": "• Nhầm lẫn kết quả không có ý nghĩa thống kê (p > 0.05) với 'không có tác động' trong khi MDE quá lớn khiến nghiên cứu không đủ lực phát hiện tác động thực tế.",
+      "pitfalls_en": "• Interpreting a null result (p > 0.05) as evidence of no effect when the study's MDE was too large to detect meaningful effects.",
+      "seminal_citation": "Bloom, H. S. (1995). Minimum detectable effects: A simple way to report the statistical power of experimental designs. Evaluation Review, 19(5), 547–556.",
+      "apa_reference": "Bloom, H. S. (1995). Minimum detectable effects: A simple way to report the statistical power of experimental designs. Evaluation Review, 19(5), 547–556.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "sample-size-determination-via-power-analysis",
+        "sensitivity-statistical-power",
+        "effect-size",
+        "cohens-d"
+      ]
+    },
+    {
+      "id": "inverse-square-root-method-pls-sem",
+      "term": "Inverse Square Root Method (PLS-SEM Sample Size)",
+      "vietnamese": "Phương pháp Căn bậc hai Nghịch đảo tính Cỡ mẫu PLS-SEM",
+      "vietnamese_variants": [
+        "Công thức Kock & Hadaya (2018)",
+        "Tính cỡ mẫu tối thiểu PLS-SEM"
+      ],
+      "domain_tags": [
+        "Mô hình Phương trình Cấu trúc (SEM)",
+        "Thống kê & Công suất"
+      ],
+      "domain_tags_en": [
+        "Structural Equation Modeling",
+        "Statistical Power"
+      ],
+      "category": "Quantitative & Econometric Methods",
+      "core_definition": "Phương pháp tính cỡ mẫu tối thiểu chuẩn mực cho mô hình PLS-SEM do Kock & Hadaya (2018) đề xuất và được Hair et al. (2022) khuyến nghị thay thế hoàn toàn 'quy tắc 10 lần' (10-times rule) lỗi thời. Phương pháp dựa trên hệ số đường dẫn có ý nghĩa nhỏ nhất kỳ vọng (|β_min|), mức ý nghĩa α và công suất thống kê (1 − β).",
+      "core_definition_en": "The standard minimum sample size estimation method for PLS-SEM introduced by Kock and Hadaya (2018) and endorsed by Hair et al. (2022) to replace the discredited 10-times rule. It computes required N directly from the smallest expected statistically significant path coefficient (|β_min|), significance level α, and statistical power (1 − β).",
+      "operational_mechanism": "Công thức chuẩn ở mức α = 0.05 (2 phía) và công suất 80%: N > (2.486 / |β_min|)² (hoặc tổng quát N > ((z_{1-α/2} + z_{1-β}) / |β_min|)²). Ví dụ với |β_min| = 0.20, cỡ mẫu tối thiểu là n = 155 (hoặc n = 243 khi |β_min| = 0.18).",
+      "operational_mechanism_en": "At α = 0.05 (two-tailed) and 80% power, N > (2.486 / |β_min|)², or generally N > ((z_{1-α/2} + z_{1-β}) / |β_min|)². For |β_min| = 0.20, the minimum sample size is n = 155.",
+      "benchmarks": "• |β_min| = 0.11–0.20 → n ≥ 155 (α = 0.05, power 80%).\n• |β_min| = 0.21–0.30 → n ≥ 69.\n• Luôn cộng thêm 15–20% mẫu dự phòng cho phiếu không hợp lệ / straightlining.",
+      "benchmarks_en": "• |β_min| = 0.11–0.20 requires n ≥ 155 (α = 0.05, 80% power).\n• |β_min| = 0.21–0.30 requires n ≥ 69.\n• Add a 15–20% buffer for invalid responses or straightlining.",
+      "pitfalls": "• BẪY PHẢN BIỆN Q1: Viện dẫn 'quy tắc 10 lần số mũi tên' hoặc 'n = 5 × số biến quan sát' để biện minh cỡ mẫu nhỏ cho PLS-SEM rất dễ bị phản biện Q1 bác bỏ.",
+      "pitfalls_en": "• Q1 REVIEWER PITFALL: Citing the legacy 10-times rule to justify small PLS-SEM samples is routinely rejected by top-tier journal reviewers.",
+      "seminal_citation": "Kock, N., & Hadaya, P. (2018). Minimum sample size estimation in PLS-SEM: The inverse square root and gamma-exponential methods. Information Systems Journal, 28(1), 227–261.",
+      "apa_reference": "Kock, N., & Hadaya, P. (2018). Minimum sample size estimation in PLS-SEM: The inverse square root and gamma-exponential methods. Information Systems Journal, 28(1), 227–261.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "partial-least-squares-sem-pls-sem",
+        "sample-size-determination-via-power-analysis",
+        "model-fit-in-pls-sem"
+      ]
+    },
+    {
+      "id": "design-effect-deff",
+      "term": "Design Effect (DEFF in Multilevel & Cluster Sampling)",
+      "vietnamese": "Hiệu ứng Thiết kế (Design Effect – DEFF trong Chọn mẫu Cụm & Đa tầng)",
+      "vietnamese_variants": [
+        "Hệ số hiệu ứng thiết kế DEFF",
+        "Hệ số phồng phương sai cụm"
+      ],
+      "domain_tags": [
+        "Thống kê & Công suất",
+        "Mô hình Đa tầng (HLM)",
+        "Thiết kế Khảo sát"
+      ],
+      "domain_tags_en": [
+        "Statistical Power",
+        "Multilevel Modeling",
+        "Survey Design"
+      ],
+      "category": "Quantitative & Econometric Methods",
+      "core_definition": "Tỷ số giữa phương sai của ước lượng trong thiết kế chọn mẫu phức hợp/phân cụm (như nhân viên lồng trong doanh nghiệp, học sinh lồng trong lớp học) so với chọn mẫu ngẫu nhiên đơn (SRS). DEFF cho biết cần phải nhân cỡ mẫu tính theo OLS/SRS lên bao nhiêu lần để bù đắp cho sự tương quan nội cụm (ICC).",
+      "core_definition_en": "The ratio of the variance of an estimator under a complex or clustered sampling design (e.g., employees nested in firms, students in classrooms) to its variance under simple random sampling (SRS). DEFF quantifies the inflation factor by which an OLS/SRS sample size must be multiplied to account for intraclass correlation (ICC).",
+      "operational_mechanism": "Công thức Kish (1965): DEFF = 1 + (m − 1) × ICC, trong đó m là quy mô trung bình mỗi cụm và ICC là hệ số tương quan nội cụm. Cỡ mẫu hiệu dụng N_eff = N_total / DEFF, và cỡ mẫu yêu cầu N_HLM = N_SRS × DEFF.",
+      "operational_mechanism_en": "Following Kish (1965), DEFF = 1 + (m − 1) × ICC, where m is the average cluster size and ICC is the intraclass correlation coefficient. Required clustered sample size is N_HLM = N_SRS × DEFF.",
+      "benchmarks": "• Khi DEFF > 1.5–2.0 (thường xảy ra ngay cả khi ICC chỉ 0.05–0.10 nếu m ≥ 15), bắt buộc phải dùng mô hình đa tầng (HLM) hoặc sai số chuẩn cụm (Cluster-Robust SE).\n• Theo Maas & Hox (2005), cần tối thiểu 30–50 cụm bậc 2.",
+      "benchmarks_en": "• Whenever DEFF > 1.5–2.0 (common even at ICC = 0.05–0.10 with m ≥ 15), multilevel modeling (HLM) or cluster-robust standard errors are required.\n• Target at least 30–50 level-2 clusters (Maas & Hox, 2005).",
+      "pitfalls": "• Bỏ qua DEFF khi tính cỡ mẫu cho dữ liệu phân cụm khiến cỡ mẫu hiệu dụng thấp hơn nhiều so với thực tế và làm phồng sai lầm loại I (false positives).",
+      "pitfalls_en": "• Ignoring DEFF in clustered designs dramatically overstates effective sample size and inflates Type I error rates.",
+      "seminal_citation": "Kish, L. (1965). Survey sampling. John Wiley & Sons.",
+      "apa_reference": "Kish, L. (1965). Survey sampling. John Wiley & Sons.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "intraclass-correlation-coefficient-iccrel",
+        "sample-size-determination-via-power-analysis",
+        "cross-level-interaction"
+      ]
+    },
+    {
+      "id": "partial-least-squares-sem-pls-sem",
+      "term": "Partial Least Squares Structural Equation Modeling (PLS-SEM)",
+      "vietnamese": "Mô hình Phương trình Cấu trúc Bình phương Tối thiểu Từng phần (PLS-SEM)",
+      "vietnamese_variants": [
+        "Phân tích PLS-SEM",
+        "Mô hình cấu trúc dựa trên phương sai (VB-SEM)"
+      ],
+      "domain_tags": [
+        "Mô hình Phương trình Cấu trúc (SEM)",
+        "Marketing & Quản trị",
+        "Phương pháp Định lượng"
+      ],
+      "domain_tags_en": [
+        "Structural Equation Modeling",
+        "Marketing & Management",
+        "Quantitative Methods"
+      ],
+      "category": "Quantitative & Econometric Methods",
+      "core_definition": "Phương pháp mô hình hóa phương trình cấu trúc dựa trên phương sai (variance-based / composite-based SEM) tối đa hóa phương sai giải thích (R²) của các biến tiềm ẩn nội sinh. PLS-SEM đặc biệt mạnh trong nghiên cứu định hướng dự báo–giải thích (causal-predictive), mô hình phức tạp nhiều trung gian/điều tiết và mô hình có chứa biến đo lường cấu tạo (formative constructs).",
+      "core_definition_en": "A variance-based (composite-based) structural equation modeling approach that maximizes explained variance (R²) of endogenous constructs. PLS-SEM is well suited for causal-predictive research, complex models with multiple mediators/moderators, and models incorporating formatively measured constructs.",
+      "operational_mechanism": "Đánh giá theo hai giai đoạn chuẩn Hair et al. (2022): (1) Mô hình đo lường (Outer loadings ≥ 0.708, CR 0.70–0.95, AVE ≥ 0.50, HTMT < 0.85; VIF < 3 cho formative), và (2) Mô hình cấu trúc (VIF < 3.3, bootstrapping 5.000–10.000 mẫu, R², f², và kiểm định dự báo ngoài mẫu PLSpredict).",
+      "operational_mechanism_en": "Evaluated in two stages (Hair et al., 2022): (1) measurement model assessment (outer loadings ≥ 0.708, CR 0.70–0.95, AVE ≥ 0.50, HTMT < 0.85; VIF < 3 for formative indicators), and (2) structural model assessment (VIF < 3.3, 5,000–10,000 bootstrap subsamples, R², f², and out-of-sample PLSpredict).",
+      "benchmarks": "• Độ giá trị phân biệt: HTMT < 0.85 (chặt) hoặc < 0.90 (các khái niệm gần nhau).\n• Dự báo ngoài mẫu: PLSpredict RMSE thấp hơn mô hình hồi quy tuyến tính (LM) ở đa số chỉ báo.",
+      "benchmarks_en": "• Discriminant validity: HTMT < 0.85 (strict) or < 0.90 (conceptually close constructs).\n• Out-of-sample prediction: PLSpredict RMSE lower than the linear model (LM) benchmark for most indicators.",
+      "pitfalls": "• Sử dụng PLS-SEM chỉ vì 'cỡ mẫu nhỏ' hoặc 'dữ liệu không chuẩn' mà không giải trình mục tiêu dự báo–giải thích và kiểm tra nội sinh (Gaussian Copula) dễ bị phản biện Q1 chỉ trích.",
+      "pitfalls_en": "• Justifying PLS-SEM solely on small sample size or non-normality—without addressing causal-predictive goals or endogeneity (e.g., Gaussian Copula)—draws Q1 reviewer criticism.",
+      "seminal_citation": "Hair, J. F., Hult, G. T. M., Ringle, C. M., & Sarstedt, M. (2022). A primer on partial least squares structural equation modeling (PLS-SEM) (3rd ed.). Sage.",
+      "apa_reference": "Hair, J. F., Hult, G. T. M., Ringle, C. M., & Sarstedt, M. (2022). A primer on partial least squares structural equation modeling (PLS-SEM) (3rd ed.). Sage.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "covariance-based-sem-cb-sem",
+        "inverse-square-root-method-pls-sem",
+        "model-fit-in-pls-sem",
+        "pls-predict"
+      ]
     }
   ],
   "last_updated": "2026-11-19T02:36:18.301Z",
   "version": "11.0-peer-reviewed-bilingual-complete",
-  "count": 1725
+  "count": 1725,
+  "total_terms": 1738
 }

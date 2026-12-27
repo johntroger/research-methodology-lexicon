@@ -14,6 +14,8 @@ import {
   Trash2,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
+import DictionaryConceptStrip from "@/components/DictionaryConceptStrip";
+import { MARKETING_LAB_DICTIONARY_LINKS } from "@/lib/dictionary-links";
 import {
   useLanguage,
   tx as txLang,
@@ -502,7 +504,12 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
         </div>
 
         {/* Main Workspace */}
-        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8">
+        <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-5">
+          <DictionaryConceptStrip
+            items={MARKETING_LAB_DICTIONARY_LINKS[activeLab]}
+            languageMode={siteLang}
+            accent="purple"
+          />
           {activeLab === "pcc" ? (
             <PccLabView
               languageMode={siteLang}

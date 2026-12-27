@@ -1,0 +1,227 @@
+/**
+ * Centralized, verified mapping between concepts used in:
+ *  - Research Methods Hub (/phuong-phap-nghien-cuu & 26 method pages)
+ *  - Marketing Research Lab (/marketing-lab)
+ *  - AI in Scientific Research (/ai-nghien-cuu)
+ * and their canonical Dictionary entries (/tra-cuu-tu-dien/<slug>).
+ *
+ * Every slug listed here MUST exist in `web/public/data/lexicon_index.json`.
+ */
+
+export interface DictionaryLinkItem {
+  slug: string;
+  labelVi: string;
+  labelEn: string;
+  labelZh: string;
+}
+
+/** Primary & related dictionary terms for each of the 26 research methods */
+export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
+  "survey-research": [
+    { slug: "total-survey-error-tse", labelVi: "Total Survey Error (TSE)", labelEn: "Total Survey Error (TSE)", labelZh: "总调查误差 (TSE)" },
+    { slug: "common-method-bias", labelVi: "Common Method Bias (CMB)", labelEn: "Common Method Bias (CMB)", labelZh: "共同方法偏差 (CMB)" },
+    { slug: "acquiescence-bias-straightlining", labelVi: "Straightlining", labelEn: "Straightlining", labelZh: "直线敷衍作答" },
+  ],
+  "cb-sem-pls-sem": [
+    { slug: "partial-least-squares-sem-pls-sem", labelVi: "PLS-SEM", labelEn: "PLS-SEM", labelZh: "PLS-SEM" },
+    { slug: "covariance-based-sem-cb-sem", labelVi: "CB-SEM", labelEn: "CB-SEM", labelZh: "CB-SEM" },
+    { slug: "inverse-square-root-method-pls-sem", labelVi: "Inverse Square Root", labelEn: "Inverse Square Root", labelZh: "逆平方根法" },
+    { slug: "root-mean-square-error-of-approximation", labelVi: "RMSEA", labelEn: "RMSEA", labelZh: "RMSEA" },
+  ],
+  "multivariate-multilevel-regression": [
+    { slug: "design-effect-deff", labelVi: "Design Effect (DEFF)", labelEn: "Design Effect (DEFF)", labelZh: "设计效应 (DEFF)" },
+    { slug: "intraclass-correlation-coefficient-iccrel", labelVi: "ICC", labelEn: "Intraclass Correlation (ICC)", labelZh: "组内相关系数 (ICC)" },
+    { slug: "cross-level-interaction", labelVi: "Cross-Level Interaction", labelEn: "Cross-Level Interaction", labelZh: "跨层交互效应" },
+  ],
+  "scale-development-psychometrics": [
+    { slug: "quy-trinh-8-buoc-phat-trien-thang-do-cua-devellis", labelVi: "Quy trình DeVellis 8 bước", labelEn: "DeVellis 8-Step Scale Process", labelZh: "DeVellis 8 步量表开发" },
+    { slug: "reliability", labelVi: "Reliability (Độ tin cậy)", labelEn: "Reliability", labelZh: "信度 (Reliability)" },
+    { slug: "item-response-theory-irt", labelVi: "Item Response Theory (IRT)", labelEn: "Item Response Theory (IRT)", labelZh: "项目反应理论 (IRT)" },
+  ],
+  "panel-time-series": [
+    { slug: "dynamic-panel-data", labelVi: "Dynamic Panel Data", labelEn: "Dynamic Panel Data", labelZh: "动态面板数据" },
+    { slug: "fixed-effects-estimator-within-estimator", labelVi: "Fixed Effects (FE)", labelEn: "Fixed Effects Estimator", labelZh: "固定效应估计量 (FE)" },
+  ],
+  "randomized-controlled-trials": [
+    { slug: "randomized-controlled-trial", labelVi: "Randomized Controlled Trial (RCT)", labelEn: "Randomized Controlled Trial (RCT)", labelZh: "随机对照实验 (RCT)" },
+    { slug: "cohens-d", labelVi: "Cohen's d", labelEn: "Cohen's d", labelZh: "Cohen's d 效应量" },
+    { slug: "preregistration", labelVi: "Preregistration", labelEn: "Preregistration", labelZh: "研究预注册" },
+  ],
+  "difference-in-differences": [
+    { slug: "difference-in-differences", labelVi: "Difference-in-Differences (DID)", labelEn: "Difference-in-Differences (DID)", labelZh: "双重差分法 (DID)" },
+    { slug: "callaway-santanna-staggered-did", labelVi: "Staggered DID (Callaway & Sant'Anna)", labelEn: "Callaway & Sant'Anna DID", labelZh: "交错 DID" },
+    { slug: "minimum-detectable-effect-mde", labelVi: "Minimum Detectable Effect (MDE)", labelEn: "Minimum Detectable Effect (MDE)", labelZh: "最小可检测效应 (MDE)" },
+  ],
+  "regression-discontinuity-design": [
+    { slug: "regression-discontinuity-design-rdd", labelVi: "Regression Discontinuity (RDD)", labelEn: "Regression Discontinuity (RDD)", labelZh: "断点回归设计 (RDD)" },
+    { slug: "fuzzy-rdd", labelVi: "Fuzzy RDD", labelEn: "Fuzzy RDD", labelZh: "模糊断点回归" },
+  ],
+  "instrumental-variables-2sls": [
+    { slug: "two-stage-least-squares", labelVi: "2SLS (Two-Stage Least Squares)", labelEn: "Two-Stage Least Squares (2SLS)", labelZh: "两阶段最小二乘法 (2SLS)" },
+    { slug: "instrumental-variable-relevance", labelVi: "Instrumental Variable Relevance", labelEn: "Instrumental Variable Relevance", labelZh: "工具变量相关性" },
+  ],
+  "synthetic-control-matching": [
+    { slug: "synthetic-control-method", labelVi: "Synthetic Control Method (SCM)", labelEn: "Synthetic Control Method (SCM)", labelZh: "合成控制法 (SCM)" },
+    { slug: "propensity-score-matching-2033", labelVi: "Propensity Score Matching (PSM)", labelEn: "Propensity Score Matching (PSM)", labelZh: "倾向得分匹配 (PSM)" },
+  ],
+  "case-study-research": [
+    { slug: "case-study", labelVi: "Case Study Research", labelEn: "Case Study Research", labelZh: "案例研究法" },
+    { slug: "theoretical-sampling", labelVi: "Theoretical Sampling", labelEn: "Theoretical Sampling", labelZh: "理论抽样" },
+  ],
+  "gioia-grounded-theory": [
+    { slug: "gioia-methodology", labelVi: "Gioia Methodology", labelEn: "Gioia Methodology", labelZh: "Gioia 方法论" },
+    { slug: "grounded-theory", labelVi: "Grounded Theory", labelEn: "Grounded Theory", labelZh: "扎根理论" },
+    { slug: "data-saturation-vs-theoretical-saturation", labelVi: "Theoretical Saturation", labelEn: "Theoretical Saturation", labelZh: "理论饱和度" },
+  ],
+  "thematic-content-analysis": [
+    { slug: "thematic-analysis", labelVi: "Thematic Analysis (Braun & Clarke)", labelEn: "Thematic Analysis", labelZh: "主题分析法" },
+    { slug: "qualitative-content-analysis-mayring", labelVi: "Qualitative Content Analysis", labelEn: "Qualitative Content Analysis", labelZh: "定性内容分析" },
+  ],
+  "phenomenology-narrative": [
+    { slug: "phenomenology", labelVi: "Phenomenology", labelEn: "Phenomenology", labelZh: "现象学研究" },
+    { slug: "bracketing-epoche", labelVi: "Bracketing (Epoché)", labelEn: "Bracketing (Epoché)", labelZh: "悬置 (Epoché)" },
+  ],
+  "ethnography-netnography": [
+    { slug: "ethnography", labelVi: "Ethnography", labelEn: "Ethnography", labelZh: "民族志研究" },
+    { slug: "auto-netnography", labelVi: "Netnography / Auto-Netnography", labelEn: "Netnography", labelZh: "网络民族志" },
+  ],
+  "mixed-methods-research": [
+    { slug: "explanatory-sequential-design", labelVi: "Explanatory Sequential (QUAN → qual)", labelEn: "Explanatory Sequential Design", labelZh: "解释性顺序设计" },
+    { slug: "exploratory-sequential-design", labelVi: "Exploratory Sequential (QUAL → quan)", labelEn: "Exploratory Sequential Design", labelZh: "探索性顺序设计" },
+    { slug: "pragmatism", labelVi: "Pragmatism", labelEn: "Pragmatism", labelZh: "实用主义范式" },
+  ],
+  "action-design-science-research": [
+    { slug: "design-science-research-dsr", labelVi: "Design Science Research (DSR)", labelEn: "Design Science Research (DSR)", labelZh: "设计科学研究 (DSR)" },
+    { slug: "action-research", labelVi: "Action Research", labelEn: "Action Research", labelZh: "行动研究" },
+  ],
+  "delphi-expert-consensus": [
+    { slug: "delphi-technique", labelVi: "Delphi Technique", labelEn: "Delphi Technique", labelZh: "德尔菲法" },
+    { slug: "delphi-consensus-criteria", labelVi: "Delphi Consensus Criteria", labelEn: "Delphi Consensus Criteria", labelZh: "德尔菲共识标准" },
+  ],
+  "systematic-literature-review": [
+    { slug: "systematic-literature-review", labelVi: "Systematic Literature Review (SLR)", labelEn: "Systematic Literature Review (SLR)", labelZh: "系统文献综述 (SLR)" },
+    { slug: "prisma-2020-statement", labelVi: "PRISMA 2020", labelEn: "PRISMA 2020", labelZh: "PRISMA 2020" },
+    { slug: "spar-4-slr-protocol", labelVi: "SPAR-4-SLR", labelEn: "SPAR-4-SLR Protocol", labelZh: "SPAR-4-SLR 协议" },
+  ],
+  "scoping-review": [
+    { slug: "scoping-review", labelVi: "Scoping Review (PRISMA-ScR)", labelEn: "Scoping Review (PRISMA-ScR)", labelZh: "范围综述 (PRISMA-ScR)" },
+    { slug: "jbi-pcc-framework", labelVi: "JBI PCC Framework", labelEn: "JBI PCC Framework", labelZh: "JBI PCC 框架" },
+  ],
+  "meta-analysis": [
+    { slug: "fixed-effect-vs-random-effects-meta-analysis", labelVi: "Fixed vs Random-Effects Meta-Analysis", labelEn: "Fixed vs Random-Effects Meta-Analysis", labelZh: "固定/随机效应元分析" },
+    { slug: "heterogeneity-in-meta-analysis", labelVi: "Heterogeneity (Q & I²)", labelEn: "Meta-Analysis Heterogeneity", labelZh: "元分析异质性 (Q & I²)" },
+    { slug: "forest-plot", labelVi: "Forest Plot", labelEn: "Forest Plot", labelZh: "森林图 (Forest Plot)" },
+  ],
+  "bibliometric-analysis": [
+    { slug: "bibliometric-analysis", labelVi: "Bibliometric Analysis", labelEn: "Bibliometric Analysis", labelZh: "文献计量分析" },
+    { slug: "co-citation-analysis", labelVi: "Co-Citation Analysis", labelEn: "Co-Citation Analysis", labelZh: "共被引分析" },
+    { slug: "vosviewer-software", labelVi: "VOSviewer", labelEn: "VOSviewer", labelZh: "VOSviewer" },
+  ],
+  "computational-text-nlp": [
+    { slug: "latent-dirichlet-allocation", labelVi: "LDA Topic Modeling", labelEn: "LDA Topic Modeling", labelZh: "LDA 主题模型" },
+    { slug: "large-language-models-in-research", labelVi: "LLMs in Research", labelEn: "LLMs in Research", labelZh: "科研大语言模型 (LLM)" },
+  ],
+  "social-network-analysis": [
+    { slug: "social-network-analysis-sna", labelVi: "Social Network Analysis (SNA)", labelEn: "Social Network Analysis (SNA)", labelZh: "社会网络分析 (SNA)" },
+  ],
+  "agent-based-modeling": [
+    { slug: "agent-based-modeling-abm", labelVi: "Agent-Based Modeling (ABM)", labelEn: "Agent-Based Modeling (ABM)", labelZh: "基于主体的建模 (ABM)" },
+  ],
+  "fsqca-configurational": [
+    { slug: "fuzzy-set-qca-fsqca", labelVi: "fsQCA", labelEn: "fsQCA", labelZh: "模糊集定性比较分析 (fsQCA)" },
+    { slug: "calibration-of-fuzzy-sets", labelVi: "Fuzzy-Set Calibration", labelEn: "Fuzzy-Set Calibration", labelZh: "模糊集校准" },
+    { slug: "consistency-benchmark-in-fsqca", labelVi: "Consistency Benchmark", labelEn: "Consistency Benchmark", labelZh: "一致性基准" },
+  ],
+};
+
+/** Dictionary concepts linked inside the 3 Research Methods interactive labs */
+export const METHOD_LAB_DICTIONARY_LINKS: Record<"power" | "dag" | "csv", DictionaryLinkItem[]> = {
+  power: [
+    { slug: "sample-size-determination-via-power-analysis", labelVi: "Power Analysis", labelEn: "Power Analysis", labelZh: "统计功效分析" },
+    { slug: "minimum-detectable-effect-mde", labelVi: "MDE (Minimum Detectable Effect)", labelEn: "Minimum Detectable Effect (MDE)", labelZh: "最小可检测效应 (MDE)" },
+    { slug: "inverse-square-root-method-pls-sem", labelVi: "Inverse Square Root (PLS-SEM)", labelEn: "Inverse Square Root (PLS-SEM)", labelZh: "PLS-SEM 逆平方根法" },
+    { slug: "root-mean-square-error-of-approximation", labelVi: "RMSEA", labelEn: "RMSEA", labelZh: "RMSEA" },
+    { slug: "effect-size", labelVi: "Effect Size", labelEn: "Effect Size", labelZh: "效应量 (Effect Size)" },
+    { slug: "design-effect-deff", labelVi: "Design Effect (DEFF)", labelEn: "Design Effect (DEFF)", labelZh: "设计效应 (DEFF)" },
+    { slug: "intraclass-correlation-coefficient-iccrel", labelVi: "ICC", labelEn: "ICC", labelZh: "组内相关系数 (ICC)" },
+    { slug: "data-saturation-vs-theoretical-saturation", labelVi: "Theoretical Saturation", labelEn: "Theoretical Saturation", labelZh: "理论饱和度" },
+  ],
+  dag: [
+    { slug: "directed-acyclic-graphs-dags", labelVi: "Causal DAG", labelEn: "Directed Acyclic Graphs (DAGs)", labelZh: "因果有向无环图 (DAG)" },
+    { slug: "confounder", labelVi: "Confounder (Biến nhiễu)", labelEn: "Confounder", labelZh: "混杂变量 (Confounder)" },
+    { slug: "collider-bias", labelVi: "Collider Bias", labelEn: "Collider Bias", labelZh: "对撞偏误 (Collider Bias)" },
+    { slug: "d-separation", labelVi: "d-Separation", labelEn: "d-Separation", labelZh: "d-分离准则" },
+  ],
+  csv: [
+    { slug: "skewness-and-kurtosis", labelVi: "Skewness & Kurtosis", labelEn: "Skewness & Kurtosis", labelZh: "偏度与峰度" },
+    { slug: "common-method-bias", labelVi: "Common Method Bias (CMB)", labelEn: "Common Method Bias (CMB)", labelZh: "共同方法偏差 (CMB)" },
+    { slug: "total-survey-error-tse", labelVi: "Total Survey Error (TSE)", labelEn: "Total Survey Error (TSE)", labelZh: "总调查误差 (TSE)" },
+    { slug: "reliability", labelVi: "Reliability", labelEn: "Reliability", labelZh: "信度 (Reliability)" },
+  ],
+};
+
+/** Dictionary concepts linked inside Marketing Research Lab (/marketing-lab) by active tab */
+export const MARKETING_LAB_DICTIONARY_LINKS: Record<
+  "pcc" | "boolean" | "database" | "screening",
+  DictionaryLinkItem[]
+> = {
+  pcc: [
+    { slug: "jbi-pcc-framework", labelVi: "JBI PCC Framework", labelEn: "JBI PCC Framework", labelZh: "JBI PCC 框架" },
+    { slug: "spar-4-slr-protocol", labelVi: "SPAR-4-SLR Protocol", labelEn: "SPAR-4-SLR Protocol", labelZh: "SPAR-4-SLR 协议" },
+    { slug: "scoping-review", labelVi: "Scoping Review (PRISMA-ScR)", labelEn: "Scoping Review", labelZh: "范围综述" },
+    { slug: "systematic-literature-review", labelVi: "Systematic Literature Review", labelEn: "Systematic Literature Review", labelZh: "系统文献综述 (SLR)" },
+  ],
+  boolean: [
+    { slug: "boolean-search-strategy", labelVi: "Boolean Search Strategy", labelEn: "Boolean Search Strategy", labelZh: "Boolean 布尔检索策略" },
+    { slug: "prisma-s-search-reporting", labelVi: "PRISMA-S Search Reporting", labelEn: "PRISMA-S", labelZh: "PRISMA-S 检索报告" },
+    { slug: "prisma-2020-statement", labelVi: "PRISMA 2020", labelEn: "PRISMA 2020", labelZh: "PRISMA 2020" },
+    { slug: "jbi-pcc-framework", labelVi: "JBI PCC Framework", labelEn: "JBI PCC Framework", labelZh: "JBI PCC 框架" },
+  ],
+  database: [
+    { slug: "bibliographic-deduplication", labelVi: "Bibliographic Deduplication", labelEn: "Bibliographic Deduplication", labelZh: "文献去重 (Deduplication)" },
+    { slug: "prisma-flow-diagram", labelVi: "PRISMA Flow Diagram", labelEn: "PRISMA Flow Diagram", labelZh: "PRISMA 流程图" },
+    { slug: "bibliometric-analysis", labelVi: "Bibliometric Analysis", labelEn: "Bibliometric Analysis", labelZh: "文献计量分析" },
+    { slug: "vosviewer-software", labelVi: "VOSviewer", labelEn: "VOSviewer", labelZh: "VOSviewer" },
+    { slug: "co-citation-analysis", labelVi: "Co-Citation Analysis", labelEn: "Co-Citation Analysis", labelZh: "共被引分析" },
+  ],
+  screening: [
+    { slug: "active-learning-screening-tfidf", labelVi: "Active Learning Screening (TF-IDF)", labelEn: "Active Learning Screening", labelZh: "主动学习筛选 (TF-IDF)" },
+    { slug: "prisma-2020-statement", labelVi: "PRISMA 2020", labelEn: "PRISMA 2020", labelZh: "PRISMA 2020" },
+    { slug: "reproducible-research-workflow", labelVi: "Reproducible Workflow", labelEn: "Reproducible Workflow", labelZh: "可复现科研工作流" },
+  ],
+};
+
+/** Dictionary concepts linked inside AI in Scientific Research (/ai-nghien-cuu) by active tab */
+export const AI_RESEARCH_DICTIONARY_LINKS: Record<
+  "workflow" | "tools" | "prompts" | "disclosure" | "guides",
+  DictionaryLinkItem[]
+> = {
+  workflow: [
+    { slug: "large-language-models-in-research", labelVi: "LLMs & Generative AI", labelEn: "LLMs in Research", labelZh: "科研大语言模型 (LLM)" },
+    { slug: "retrieval-augmented-generation-rag", labelVi: "RAG trong nghiên cứu", labelEn: "Retrieval-Augmented Generation (RAG)", labelZh: "检索增强生成 (RAG)" },
+    { slug: "preregistration", labelVi: "Preregistration", labelEn: "Preregistration", labelZh: "研究预注册" },
+    { slug: "reproducible-research-workflow", labelVi: "Reproducible Workflow", labelEn: "Reproducible Workflow", labelZh: "可复现科研工作流" },
+  ],
+  tools: [
+    { slug: "retrieval-augmented-generation-rag", labelVi: "RAG", labelEn: "RAG", labelZh: "RAG" },
+    { slug: "active-learning-screening-tfidf", labelVi: "Active Learning Screening", labelEn: "Active Learning Screening", labelZh: "主动学习筛选" },
+    { slug: "systematic-literature-review", labelVi: "Systematic Literature Review", labelEn: "Systematic Literature Review", labelZh: "系统文献综述 (SLR)" },
+    { slug: "bibliometric-analysis", labelVi: "Bibliometric Analysis", labelEn: "Bibliometric Analysis", labelZh: "文献计量分析" },
+  ],
+  prompts: [
+    { slug: "prompt-engineering-research", labelVi: "Prompt Engineering", labelEn: "Prompt Engineering", labelZh: "提示工程 (Prompt Engineering)" },
+    { slug: "ai-hallucination", labelVi: "AI Hallucination", labelEn: "AI Hallucination", labelZh: "AI 幻觉与虚假引文" },
+    { slug: "large-language-models-in-research", labelVi: "LLMs in Research", labelEn: "LLMs in Research", labelZh: "科研大语言模型 (LLM)" },
+  ],
+  disclosure: [
+    { slug: "ai-disclosure-statement", labelVi: "AI Disclosure Statement", labelEn: "AI Disclosure Statement", labelZh: "AI 使用披露声明" },
+    { slug: "institutional-review-board-irb", labelVi: "IRB (Đạo đức nghiên cứu)", labelEn: "Institutional Review Board (IRB)", labelZh: "伦理审查委员会 (IRB)" },
+    { slug: "conflict-of-interest-disclosure-coi", labelVi: "Conflict of Interest (COI)", labelEn: "Conflict of Interest (COI)", labelZh: "利益冲突披露 (COI)" },
+  ],
+  guides: [
+    { slug: "ai-hallucination", labelVi: "AI Hallucination & Citation Fabrication", labelEn: "AI Hallucination", labelZh: "AI 幻觉与虚假引文" },
+    { slug: "ai-disclosure-statement", labelVi: "AI Disclosure Statement", labelEn: "AI Disclosure Statement", labelZh: "AI 使用披露声明" },
+    { slug: "thematic-analysis", labelVi: "Thematic Analysis", labelEn: "Thematic Analysis", labelZh: "主题分析法" },
+    { slug: "reproducible-research-workflow", labelVi: "Reproducible Workflow", labelEn: "Reproducible Workflow", labelZh: "可复现科研工作流" },
+  ],
+};

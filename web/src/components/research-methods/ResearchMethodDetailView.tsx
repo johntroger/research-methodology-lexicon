@@ -23,6 +23,8 @@ import {
   Download,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
+import DictionaryConceptStrip from "@/components/DictionaryConceptStrip";
+import { METHOD_DICTIONARY_LINKS } from "@/lib/dictionary-links";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { useAiConfig } from "@/lib/ai-config";
 import { getProviderDisplayName } from "@/lib/ai-provider-client";
@@ -425,6 +427,13 @@ export default function ResearchMethodDetailView({
                   zh: METHOD_ZH[method.slug]?.summary ?? method.summaryEn,
                 })}
               </p>
+
+              <DictionaryConceptStrip
+                items={METHOD_DICTIONARY_LINKS[method.slug] ?? []}
+                languageMode={siteLang}
+                accent="amber"
+                compact
+              />
 
               <div className="p-4 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/80 dark:border-amber-900/50 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                 <strong className="text-amber-800 dark:text-amber-300">

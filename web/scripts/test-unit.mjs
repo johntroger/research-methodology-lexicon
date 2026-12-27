@@ -89,3 +89,16 @@ test("lexicon_index.json exists and is >75% smaller than methodology_terms.json"
   assert.ok(Array.isArray(parsed.terms) && parsed.terms.length > 1000);
   assert.equal(parsed.terms[0]._lite, true);
 });
+
+test("dictionary-links.ts: 100% of linked slugs exist in lexicon_index.json", () => {
+  const litePath = path.join(WEB_ROOT, "public", "data", "lexicon_index.json");
+  const linksPath = path.join(WEB_ROOT, "src", "lib", "dictionary-links.ts");
+  const indexIds = new Set(
+    JSON.parse(fs.readFileSync(litePath, "utf8")).terms.map((t) => t.id)
+  );
+  const src = fs.readFileSync(linksPath, "utf8");
+  const slugs = [...new Set([...src.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]))];
+  assert.ok(slugs.length >= 40, `Expected at least 40 unique slugs, found ${slugs.length}`);
+  const missing = slugs.filter((s) => !indexIds.has(s));
+  assert.deepEqual(missing, [], `Broken dictionary slugs found: ${missing.join(", ")}`);
+});

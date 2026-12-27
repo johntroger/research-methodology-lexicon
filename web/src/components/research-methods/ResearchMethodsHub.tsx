@@ -24,6 +24,11 @@ import {
   Download,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
+import DictionaryConceptStrip from "@/components/DictionaryConceptStrip";
+import {
+  METHOD_DICTIONARY_LINKS,
+  METHOD_LAB_DICTIONARY_LINKS,
+} from "@/lib/dictionary-links";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { useAiConfig } from "@/lib/ai-config";
 import { getProviderDisplayName } from "@/lib/ai-provider-client";
@@ -722,6 +727,14 @@ export default function ResearchMethodsHub({
         </div>
 
         <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
+          {(viewMode === "power" || viewMode === "dag" || viewMode === "csv") && (
+            <DictionaryConceptStrip
+              items={METHOD_LAB_DICTIONARY_LINKS[viewMode]}
+              languageMode={siteLang}
+              accent="amber"
+            />
+          )}
+
           {viewMode === "power" && (
             <SampleSizeCalculatorView
               languageMode={siteLang}
@@ -1260,6 +1273,16 @@ export default function ResearchMethodsHub({
                             >
                               {tx({ vi: "So sánh", en: "Compare", zh: "对比" })}
                             </Link>
+                            {METHOD_DICTIONARY_LINKS[m.slug]?.[0] && (
+                              <Link
+                                href={localizePath(
+                                  `/tra-cuu-tu-dien/${METHOD_DICTIONARY_LINKS[m.slug][0].slug}`
+                                )}
+                                className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                              >
+                                {tx({ vi: "Từ điển", en: "Lexicon", zh: "词典" })}
+                              </Link>
+                            )}
                           </div>
                           <Link
                             href={localizePath(`/phuong-phap-nghien-cuu/${m.slug}`)}
