@@ -219,7 +219,8 @@ export default function ResearchMethodsHub() {
     applyDocumentTheme(next);
   };
 
-  const isEn = languageMode === "en";
+  const isZh = siteLang === "zh";
+  const isEn = siteLang !== "vi";
 
   const mcda = useMemo(
     () =>
@@ -828,7 +829,7 @@ export default function ResearchMethodsHub() {
                             : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-amber-400"
                         }`}
                       >
-                        {g.number}. {isEn ? g.nameEn : g.nameVi}
+                        {g.number}. {isZh ? METHOD_GROUP_ZH[g.id].name : isEn ? g.nameEn : g.nameVi}
                       </button>
                     ))}
                   </div>
@@ -858,13 +859,13 @@ export default function ResearchMethodsHub() {
                             </span>
                           </div>
 
-                          <Link href={`/phuong-phap-nghien-cuu/${m.slug}`}>
+                          <Link href={localizePath(`/phuong-phap-nghien-cuu/${m.slug}`)}>
                             <h3 className="font-serif font-bold text-lg text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 leading-snug">
-                              {isEn ? m.nameEn : m.nameVi}
+                              {isZh && METHOD_ZH[m.slug] ? METHOD_ZH[m.slug].name : isEn ? m.nameEn : m.nameVi}
                             </h3>
                           </Link>
                           <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
-                            {isEn ? m.summaryEn : m.summaryVi}
+                            {isZh && METHOD_ZH[m.slug] ? METHOD_ZH[m.slug].summary : isEn ? m.summaryEn : m.summaryVi}
                           </p>
                           <div className="text-[11px] text-slate-500 line-clamp-2">
                             <strong className="text-slate-700 dark:text-slate-200">
@@ -904,7 +905,7 @@ export default function ResearchMethodsHub() {
                             </button>
                           </div>
                           <Link
-                            href={`/phuong-phap-nghien-cuu/${m.slug}`}
+                            href={localizePath(`/phuong-phap-nghien-cuu/${m.slug}`)}
                             className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline"
                           >
                             <span>{isEn ? "Open" : "Mở hồ sơ"}</span>

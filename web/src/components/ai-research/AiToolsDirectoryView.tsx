@@ -122,28 +122,28 @@ export default function AiToolsDirectoryView({
   const getReliabilityBadge = (r: CitationReliability) => {
     if (r === "verified-doi") {
       return {
-        label: isEn ? "DOI-Grounded" : "Gắn DOI thật",
+        label: t("Gắn DOI thật", "DOI-Grounded", "真实 DOI 溯源"),
         cls: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
         icon: <CheckCircle2 size={12} />,
       };
     }
     if (r === "grounded-source") {
       return {
-        label: isEn ? "Source-Grounded" : "Bám nguồn cung cấp",
+        label: t("Bám nguồn cung cấp", "Source-Grounded", "严格基于原文"),
         cls: "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800",
         icon: <ShieldCheck size={12} />,
       };
     }
     return {
-      label: isEn ? "Verify Citations" : "Cần kiểm chứng nguồn",
+      label: t("Cần kiểm chứng nguồn", "Verify Citations", "须人工核验引文"),
       cls: "bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800",
       icon: <AlertCircle size={12} />,
     };
   };
 
   const getPricingLabel = (p: ToolPricing) => {
-    if (p === "free") return isEn ? "Free / Open" : "Miễn phí";
-    if (p === "edu") return isEn ? "Paid / Edu" : "Trả phí / Edu";
+    if (p === "free") return t("Miễn phí", "Free / Open", "免费 / 开源");
+    if (p === "edu") return t("Trả phí / Edu", "Paid / Edu", "付费 / 教育版");
     return "Freemium";
   };
 
@@ -155,15 +155,19 @@ export default function AiToolsDirectoryView({
           <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 mb-1">
             <Sparkles size={13} />
             <span>
-              {isEn
-                ? "Interactive AI Tool Stack Recommender"
-                : "Bộ Gợi ý Combo Công cụ AI Tự động"}
+              {t(
+                "Bộ Gợi ý Combo Công cụ AI Tự động",
+                "Interactive AI Tool Stack Recommender",
+                "AI 科研工具组合智能推荐",
+              )}
             </span>
           </div>
           <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-            {isEn
-              ? "Pick your goal, budget, and privacy tier — get a matched 3-tool stack"
-              : "Chọn nhu cầu, ngân sách & bảo mật — nhận ngay bộ 3 công cụ tối ưu"}
+            {t(
+              "Chọn nhu cầu, ngân sách & bảo mật — nhận ngay bộ 3 công cụ tối ưu",
+              "Pick your goal, budget, and privacy tier — get a matched 3-tool stack",
+              "选择研究需求、预算与隐私等级，立即匹配最佳 3 工具组合",
+            )}
           </h2>
         </div>
 
@@ -171,7 +175,7 @@ export default function AiToolsDirectoryView({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                {isEn ? "1. Primary research need" : "1. Nhu cầu chính"}
+                {t("1. Nhu cầu chính", "1. Primary research need", "1. 核心研究需求")}
               </label>
               <select
                 value={stackGoal}
@@ -181,9 +185,11 @@ export default function AiToolsDirectoryView({
                 {(Object.keys(TOOL_CATEGORY_LABELS) as ToolCategory[]).map(
                   (cat) => (
                     <option key={cat} value={cat}>
-                      {isEn
-                        ? TOOL_CATEGORY_LABELS[cat].en
-                        : TOOL_CATEGORY_LABELS[cat].vi}
+                      {isZh
+                        ? AI_TOOL_CAT_ZH[cat]
+                        : isEn
+                          ? TOOL_CATEGORY_LABELS[cat].en
+                          : TOOL_CATEGORY_LABELS[cat].vi}
                     </option>
                   )
                 )}
@@ -192,14 +198,14 @@ export default function AiToolsDirectoryView({
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                {isEn ? "2. Budget preference" : "2. Ngân sách"}
+                {t("2. Ngân sách", "2. Budget preference", "2. 预算偏好")}
               </label>
               <div className="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                 {(
                   [
-                    { id: "free", vi: "Miễn phí", en: "Free" },
-                    { id: "freemium", vi: "Freemium", en: "Freemium" },
-                    { id: "any", vi: "Tất cả", en: "Any" },
+                    { id: "free", vi: "Miễn phí", en: "Free", zh: "免费" },
+                    { id: "freemium", vi: "Freemium", en: "Freemium", zh: "免费增值" },
+                    { id: "any", vi: "Tất cả", en: "Any", zh: "不限" },
                   ] as const
                 ).map((b) => (
                   <button
@@ -212,7 +218,7 @@ export default function AiToolsDirectoryView({
                         : "text-slate-600 dark:text-slate-400"
                     }`}
                   >
-                    {isEn ? b.en : b.vi}
+                    {t(b.vi, b.en, b.zh)}
                   </button>
                 ))}
               </div>
@@ -220,14 +226,14 @@ export default function AiToolsDirectoryView({
 
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                {isEn ? "3. Data sensitivity" : "3. Độ nhạy cảm dữ liệu"}
+                {t("3. Độ nhạy cảm dữ liệu", "3. Data sensitivity", "3. 数据敏感度")}
               </label>
               <div className="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">
                 {(
                   [
-                    { id: "public", vi: "Công khai", en: "Public" },
-                    { id: "deidentified", vi: "Ẩn danh", en: "Anon." },
-                    { id: "sensitive", vi: "Mật/IRB", en: "Strict" },
+                    { id: "public", vi: "Công khai", en: "Public", zh: "公开" },
+                    { id: "deidentified", vi: "Ẩn danh", en: "Anon.", zh: "已脱敏" },
+                    { id: "sensitive", vi: "Mật/IRB", en: "Strict", zh: "涉密/IRB" },
                   ] as const
                 ).map((s) => (
                   <button
@@ -240,7 +246,7 @@ export default function AiToolsDirectoryView({
                         : "text-slate-600 dark:text-slate-400"
                     }`}
                   >
-                    {isEn ? s.en : s.vi}
+                    {t(s.vi, s.en, s.zh)}
                   </button>
                 ))}
               </div>
@@ -303,9 +309,11 @@ export default function AiToolsDirectoryView({
               className="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start lg:self-center"
             >
               <span>
-                {isEn
-                  ? "Send stack to Disclosure Builder"
-                  : "Tạo khai báo AI với bộ này"}
+                {t(
+                  "Tạo khai báo AI với bộ này",
+                  "Send stack to Disclosure Builder",
+                  "将此组合发送至 AI 披露生成器",
+                )}
               </span>
               <ArrowRight size={14} />
             </button>
@@ -318,14 +326,18 @@ export default function AiToolsDirectoryView({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
-              {isEn
-                ? "Full Directory (16 Audited AI Tools)"
-                : "Danh mục đầy đủ (16 Công cụ AI Học thuật)"}
+              {t(
+                "Danh mục đầy đủ (16 Công cụ AI Học thuật)",
+                "Full Directory (16 Audited AI Tools)",
+                "完整工具库（16 款核验 AI 学术工具）",
+              )}
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              {isEn
-                ? `Showing ${filteredTools.length} of ${AI_TOOLS.length} tools.`
-                : `Đang hiển thị ${filteredTools.length} / ${AI_TOOLS.length} công cụ.`}
+              {t(
+                `Đang hiển thị ${filteredTools.length} / ${AI_TOOLS.length} công cụ.`,
+                `Showing ${filteredTools.length} of ${AI_TOOLS.length} tools.`,
+                `当前显示 ${filteredTools.length} / ${AI_TOOLS.length} 款工具。`,
+              )}
             </p>
           </div>
           {hasFilters && (

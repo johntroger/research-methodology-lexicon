@@ -296,7 +296,7 @@ function AiResearchHubContent({
           )}
           {activeTab === "prompts" && (
             <PromptLibraryView
-              languageMode={languageMode}
+              languageMode={siteLang}
               projectContext={projectContext}
               onChangeContext={handleUpdateContext}
               focusedPromptId={focusedPromptId}
@@ -306,14 +306,14 @@ function AiResearchHubContent({
           )}
           {activeTab === "disclosure" && (
             <DisclosureBuilderView
-              languageMode={languageMode}
+              languageMode={siteLang}
               handoffToolIds={handoffToolIds}
               onClearHandoff={() => setHandoffToolIds(null)}
               onToast={showToast}
             />
           )}
           {activeTab === "guides" && (
-            <AiGuidesView languageMode={languageMode} onToast={showToast} />
+            <AiGuidesView languageMode={siteLang} onToast={showToast} />
           )}
         </main>
 

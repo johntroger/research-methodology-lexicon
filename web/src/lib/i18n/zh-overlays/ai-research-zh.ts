@@ -318,3 +318,92 @@ export const AI_TOOL_ZH: Record<string, AiToolZhEntry> = {
     caveats: ["可能引用低质量网页或非同行评审博客", "无法替代 Scopus/WoS 系统检索"],
   },
 };
+
+export const AI_PROMPT_ZH: Record<string, { title: string; goal: string }> = {
+  "pcc-framing": {
+    title: "基于 JBI PCC / PICO 框架界定研究问题",
+    goal: "将模糊主题拆解为研究对象（Population）、核心概念（Concept）与研究情境（Context）。",
+  },
+  "boolean-scopus-wos": {
+    title: "构建与调试 Scopus / WoS Boolean 检索式",
+    goal: "生成语法严谨、括号闭合且兼顾查全率与查准率的系统检索式。",
+  },
+  "synthesis-matrix": {
+    title: "从给定文本中提取文献综合矩阵（Synthesis Matrix）",
+    goal: "严格依据提供的原文提取研究设计、样本、核心变量、发现与局限性。",
+  },
+  "gap-stress-test": {
+    title: "研究缺口压力测试（'So What?' 审计）",
+    goal: "以 Q1 期刊副主编视角质疑所提研究缺口是否具有实质理论与实践贡献。",
+  },
+  "stats-code-debug": {
+    title: "编写与调试统计分析代码（R / Python / Stata）",
+    goal: "辅助构建可复现的数据清洗、稳健性检验与回归可视化脚本。",
+  },
+  "qualitative-coding": {
+    title: "辅助质性数据初步编码（Gioia 一阶概念）",
+    goal: "在脱敏访谈文本上提炼贴近受访者原话的一阶概念标签（须人工复核）。",
+  },
+  "academic-editing": {
+    title: "学术英文润色（保留原意与术语准确）",
+    goal: "提升句式流畅度、简洁度与学术正式感，不改动原研究发现与数字。",
+  },
+  "reviewer-2-sim": {
+    title: "模拟 'Reviewer 2' 桌面拒稿审计",
+    goal: "投稿前识别内生性、样本偏差、理论脱节等高频拒稿隐患。",
+  },
+  "response-to-reviewers": {
+    title: "起草结构化审稿回复表（Response to Reviewers）",
+    goal: "按“审稿意见 → 修改说明 → 稿件对应位置”生成专业礼貌的逐条回复表。",
+  },
+  "alignment-check": {
+    title: "全篇逻辑主线一致性审计（Golden Thread）",
+    goal: "检查研究问题、假设、方法、实证结果与结论是否首尾呼应。",
+  },
+};
+
+export const PUBLISHER_POLICY_ZH: Record<string, { summary: string }> = {
+  elsevier: {
+    summary: "允许在作者全程监督下用于提升可读性与语言润色；严禁列为作者，须在文末单独披露。",
+  },
+  "springer-nature": {
+    summary: "禁止 LLM 作为作者；常规拼写校对无需披露，实质性生成辅助须在 Methods 或 Acknowledgements 中说明。",
+  },
+  wiley: {
+    summary: "AI 工具不能承担作者责任；使用生成式 AI 辅助撰写、制图或分析均须透明披露工具名称与用途。",
+  },
+  "taylor-francis": {
+    summary: "要求作者对全部内容真实性负全责，并在投稿时透明声明 AI 工具的版本与具体使用范围。",
+  },
+  sage: {
+    summary: "区分辅助润色与实质性内容生成；禁止将未发表稿件上传至公开 AI 进行同行评审。",
+  },
+  ieee: {
+    summary: "要求在致谢（Acknowledgments）中披露 AI 生成的文本、图表或代码片段，严禁未核验引用。",
+  },
+  apa: {
+    summary: "遵循 APA 7th 标准：在 Methods/正文说明提示语与用途，并将 AI 工具列入参考文献。",
+  },
+  "cope-icmje": {
+    summary: "全球出版伦理联合准则：AI 无资格署名作者，人类作者对原创性、准确性与学术诚信承担全部责任。",
+  },
+};
+
+export const AI_GUIDE_ZH: Record<string, { title: string; summary: string }> = {
+  "verify-citations": {
+    title: "AI 幻觉引文排查与 DOI 核验清单",
+    summary: "四步交叉核验法：通过 Crossref、Scopus、OpenAlex 与出版社官网杜绝虚假参考文献。",
+  },
+  "avoid-ai-slop": {
+    title: "消除 AI 套话（Cliches）与保留学者声音",
+    summary: "识别并替换 delve、tapestry、pivotal、underscore 等高频机械化表达，提升论文专业质感。",
+  },
+  "privacy-irb": {
+    title: "研究数据隐私保护与 IRB 伦理合规",
+    summary: "上传 AI 前的脱敏标准、涉密审稿稿件红线以及本地离线工具替代方案。",
+  },
+  "disclosure-writing": {
+    title: "如何撰写高质量的 AI 披露声明（附中英文示例）",
+    summary: "覆盖 Elsevier、Springer Nature、Wiley、APA 7th 与高校学位论文的规范声明模板。",
+  },
+};

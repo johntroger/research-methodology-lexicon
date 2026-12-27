@@ -135,7 +135,9 @@ export default function ResearchMethodDetailView({
     applyDocumentTheme(next);
   };
 
-  const isEn = languageMode === "en";
+  const isZh = siteLang === "zh";
+  const isEn = siteLang !== "vi";
+  void isZh; void METHOD_ZH;
   const groupMeta = METHOD_GROUPS.find((g) => g.id === method.group);
   const shiftInfo = AI_SHIFT_LABELS[method.aiShiftLevel];
   const enr = useMemo(() => getMethodEnrichment(method.slug), [method.slug]);

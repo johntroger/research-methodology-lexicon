@@ -18,9 +18,11 @@ import {
   auditAcademicText,
   auditCitationsText,
 } from "@/lib/ai-research-data";
+import { tx, type SupportedLanguage } from "@/lib/i18n";
+import { AI_GUIDE_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
 
 interface AiGuidesViewProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   onToast: (msg: string) => void;
 }
 
@@ -32,7 +34,10 @@ Smith, J. & Doe, A. (2029). Future imagined study on consumer AI adoption. Journ
 Prior research highlights the importance of rigor (Hair et al., 2022) and validity (Gioia et al., 2013).`;
 
 export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProps) {
-  const isEn = languageMode === "en";
+  const isZh = languageMode === "zh";
+  const isEn = languageMode !== "vi";
+  const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
+  void isZh; void t; void AI_GUIDE_ZH;
   const [selectedGuideId, setSelectedGuideId] = useState<string>(AI_GUIDES[0].id);
 
   // Quick Auditor state

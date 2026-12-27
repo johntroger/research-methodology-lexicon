@@ -19,9 +19,11 @@ import {
   PromptCategory,
   ResearchProjectContext,
 } from "@/lib/ai-research-data";
+import { tx, type SupportedLanguage } from "@/lib/i18n";
+import { AI_PROMPT_ZH, PROMPT_CATEGORY_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
 
 interface PromptLibraryViewProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   projectContext: ResearchProjectContext;
   onChangeContext: (ctx: ResearchProjectContext) => void;
   focusedPromptId: string | null;
@@ -44,10 +46,13 @@ export default function PromptLibraryView({
   onClearFocus,
   onToast,
 }: PromptLibraryViewProps) {
-  const isEn = languageMode === "en";
+  const isZh = languageMode === "zh";
+  const isEn = languageMode !== "vi";
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<PromptCategory | "all">("all");
-  const [promptLang, setPromptLang] = useState<"vi" | "en">(languageMode);
+  const [promptLang, setPromptLang] = useState<"vi" | "en">(
+    languageMode === "vi" ? "vi" : "en",
+  );
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [varValues, setVarValues] = useState<
     Record<string, Record<string, string>>

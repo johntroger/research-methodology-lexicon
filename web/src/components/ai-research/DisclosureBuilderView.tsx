@@ -22,9 +22,11 @@ import {
   COMPLIANCE_ACTIVITIES,
   evaluateCompliance,
 } from "@/lib/ai-research-data";
+import { tx, type SupportedLanguage } from "@/lib/i18n";
+import { PUBLISHER_POLICY_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
 
 interface DisclosureBuilderViewProps {
-  languageMode: "vi" | "en";
+  languageMode: SupportedLanguage;
   handoffToolIds?: string[] | null;
   onClearHandoff?: () => void;
   onToast: (msg: string) => void;
@@ -36,7 +38,10 @@ export default function DisclosureBuilderView({
   onClearHandoff,
   onToast,
 }: DisclosureBuilderViewProps) {
-  const isEn = languageMode === "en";
+  const isZh = languageMode === "zh";
+  const isEn = languageMode !== "vi";
+  const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
+  void isZh; void t; void PUBLISHER_POLICY_ZH;
 
   // Compliance Checker state
   const [checkedActivities, setCheckedActivities] = useState<string[]>([

@@ -172,10 +172,10 @@ export default function WorkflowMapView({
     try {
       await navigator.clipboard.writeText(text);
       setCopiedPlan(true);
-      onToast(isEn ? "Plan copied to clipboard" : "Đã chép lộ trình");
+      onToast(t("Đã chép lộ trình", "Plan copied to clipboard", "研究规划已复制"));
       setTimeout(() => setCopiedPlan(false), 2000);
     } catch {
-      onToast(isEn ? "Copy failed" : "Không thể sao chép");
+      onToast(t("Không thể sao chép", "Copy failed", "复制失败"));
     }
   };
 
@@ -195,25 +195,29 @@ export default function WorkflowMapView({
             <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400">
               <Zap size={13} />
               <span>
-                {isEn
-                  ? "Interactive AI Research Planner"
-                  : "Trợ lý Hoạch định AI theo Đề tài của bạn"}
+                {t(
+                  "Trợ lý Hoạch định AI theo Đề tài của bạn",
+                  "Interactive AI Research Planner",
+                  "交互式 AI 科研规划助手",
+                )}
               </span>
             </div>
             <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-cyan-100/80 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">
-              {isEn ? "Instant Suggestions + AI Advisor" : "Gợi ý tức thì + Phân tích AI"}
+              {t("Gợi ý tức thì + Phân tích AI", "Instant Suggestions + AI Advisor", "即时建议 + AI 深度顾问")}
             </span>
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            {isEn
-              ? "Tell us about your study to get tailored AI guidance"
-              : "Nhập đề tài để nhận ngay lộ trình, công cụ & prompt phù hợp"}
+            {t(
+              "Nhập đề tài để nhận ngay lộ trình, công cụ & prompt phù hợp",
+              "Tell us about your study to get tailored AI guidance",
+              "输入您的研究主题，立即获取定制 AI 路线、工具与 Prompt",
+            )}
           </h2>
 
           {/* Quick sample pills */}
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
             <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mr-1">
-              {isEn ? "Try a sample:" : "Thử đề tài mẫu:"}
+              {t("Thử đề tài mẫu:", "Try a sample:", "试试示例主题：")}
             </span>
             {SAMPLE_RESEARCH_PROJECTS.map((sample) => (
               <button
@@ -233,7 +237,7 @@ export default function WorkflowMapView({
           <div className="lg:col-span-5 space-y-4">
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
-                {isEn ? "Research topic / working title" : "Tên đề tài / chủ đề nghiên cứu"}
+                {t("Tên đề tài / chủ đề nghiên cứu", "Research topic / working title", "研究主题 / 暂定题目")}
               </label>
               <textarea
                 rows={2}
@@ -241,11 +245,11 @@ export default function WorkflowMapView({
                 onChange={(e) =>
                   onChangeContext({ ...projectContext, topic: e.target.value })
                 }
-                placeholder={
-                  isEn
-                    ? "e.g., Impact of greenwashing on Gen Z brand trust..."
-                    : "Ví dụ: Tác động của Greenwashing đến niềm tin thương hiệu của Gen Z..."
-                }
+                placeholder={t(
+                  "Ví dụ: Tác động của Greenwashing đến niềm tin thương hiệu của Gen Z...",
+                  "e.g., Impact of greenwashing on Gen Z brand trust...",
+                  "例如：漂绿行为（Greenwashing）对 Z 世代品牌信任的影响...",
+                )}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
               />
             </div>
@@ -253,7 +257,7 @@ export default function WorkflowMapView({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
-                  {isEn ? "Research type" : "Loại hình nghiên cứu"}
+                  {t("Loại hình nghiên cứu", "Research type", "研究类型")}
                 </label>
                 <select
                   value={projectContext.researchType}
@@ -266,23 +270,23 @@ export default function WorkflowMapView({
                   className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
                 >
                   <option value="quantitative">
-                    {isEn ? "Quantitative (SEM/Econ)" : "Định lượng (SEM/KTL)"}
+                    {t("Định lượng (SEM/KTL)", "Quantitative (SEM/Econ)", "定量研究（SEM/计量）")}
                   </option>
                   <option value="qualitative">
-                    {isEn ? "Qualitative (Gioia/Case)" : "Định tính (Gioia/Case)"}
+                    {t("Định tính (Gioia/Case)", "Qualitative (Gioia/Case)", "质性研究（Gioia/案例）")}
                   </option>
                   <option value="mixed">
-                    {isEn ? "Mixed-Methods" : "Phương pháp hỗn hợp"}
+                    {t("Phương pháp hỗn hợp", "Mixed-Methods", "混合研究方法")}
                   </option>
                   <option value="slr">
-                    {isEn ? "SLR / Scoping (PRISMA)" : "Tổng quan SLR / PRISMA"}
+                    {t("Tổng quan SLR / PRISMA", "SLR / Scoping (PRISMA)", "系统综述 SLR / PRISMA")}
                   </option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
-                  {isEn ? "Current stage" : "Giai đoạn hiện tại"}
+                  {t("Giai đoạn hiện tại", "Current stage", "当前研究阶段")}
                 </label>
                 <select
                   value={projectContext.stageId}
@@ -295,7 +299,7 @@ export default function WorkflowMapView({
                 >
                   {WORKFLOW_STAGES.map((st) => (
                     <option key={st.id} value={st.id}>
-                      {st.number}. {isEn ? st.shortTitleEn : st.shortTitleVi}
+                      {st.number}. {isZh ? AI_STAGE_ZH[st.id].shortTitle : isEn ? st.shortTitleEn : st.shortTitleVi}
                     </option>
                   ))}
                 </select>
@@ -303,7 +307,7 @@ export default function WorkflowMapView({
 
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
-                  {isEn ? "Data privacy" : "Mức bảo mật dữ liệu"}
+                  {t("Mức bảo mật dữ liệu", "Data privacy", "数据保密级别")}
                 </label>
                 <select
                   value={projectContext.privacyLevel}
@@ -316,20 +320,20 @@ export default function WorkflowMapView({
                   className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100"
                 >
                   <option value="public">
-                    {isEn ? "Public literature/data" : "Công khai (bài báo/mở)"}
+                    {t("Công khai (bài báo/mở)", "Public literature/data", "公开文献/开放数据")}
                   </option>
                   <option value="deidentified">
-                    {isEn ? "De-identified data" : "Đã ẩn danh"}
+                    {t("Đã ẩn danh", "De-identified data", "已脱敏数据")}
                   </option>
                   <option value="sensitive">
-                    {isEn ? "Confidential / IRB" : "Mật / Chưa ẩn danh"}
+                    {t("Mật / Chưa ẩn danh", "Confidential / IRB", "涉密 / IRB 隐私数据")}
                   </option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1">
-                  {isEn ? "Target output" : "Mục tiêu công bố"}
+                  {t("Mục tiêu công bố", "Target output", "目标发表类型")}
                 </label>
                 <select
                   value={projectContext.outputGoal}
@@ -343,13 +347,13 @@ export default function WorkflowMapView({
                 >
                   <option value="q1">Q1 / Q2 Scopus / WoS</option>
                   <option value="thesis">
-                    {isEn ? "Master / PhD Thesis" : "Luận văn / Luận án"}
+                    {t("Luận văn / Luận án", "Master / PhD Thesis", "硕士/博士学位论文")}
                   </option>
                   <option value="conference">
-                    {isEn ? "Conference Paper" : "Hội thảo khoa học"}
+                    {t("Hội thảo khoa học", "Conference Paper", "国际学术会议论文")}
                   </option>
                   <option value="domestic">
-                    {isEn ? "Domestic (HĐGSNN)" : "Tạp chí trong nước"}
+                    {t("Tạp chí trong nước", "Domestic (HDGSNN)", "国内期刊 (HDGSNN)")}
                   </option>
                 </select>
               </div>
@@ -368,12 +372,8 @@ export default function WorkflowMapView({
               )}
               <span>
                 {loadingPlan
-                  ? isEn
-                    ? "Analyzing topic..."
-                    : "Đang phân tích đề tài..."
-                  : isEn
-                    ? "Analyze Topic with AI Advisor"
-                    : "Phân tích sâu đề tài này bằng AI"}
+                  ? t("Đang phân tích đề tài...", "Analyzing topic...", "正在分析研究主题...")
+                  : t("Phân tích sâu đề tài này bằng AI", "Analyze Topic with AI Advisor", "使用 AI 顾问深度分析主题")}
               </span>
             </button>
           </div>
@@ -392,7 +392,7 @@ export default function WorkflowMapView({
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
                 <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-cyan-700 dark:text-cyan-400 flex items-center gap-1.5">
                   <Wrench size={13} />
-                  <span>{isEn ? "Top Matched Tools" : "Công cụ gợi ý tức thì"}</span>
+                  <span>{t("Công cụ gợi ý tức thì", "Top Matched Tools", "即时匹配推荐工具")}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {instantTools.map(
@@ -415,7 +415,7 @@ export default function WorkflowMapView({
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
                 <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-teal-700 dark:text-teal-400 flex items-center gap-1.5">
                   <Terminal size={13} />
-                  <span>{isEn ? "Next Best Prompts" : "Prompt nên dùng ngay"}</span>
+                  <span>{t("Prompt nên dùng ngay", "Next Best Prompts", "推荐立即使用的 Prompt")}</span>
                 </div>
                 <div className="space-y-1.5">
                   {instantPrompts.map(
@@ -441,9 +441,11 @@ export default function WorkflowMapView({
             {/* Instant 4-Step Checklist */}
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
               <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-600 dark:text-slate-400">
-                {isEn
-                  ? "Recommended 4-Step Action Checklist"
-                  : "Lộ trình 4 bước đề xuất ngay"}
+                {t(
+                  "Lộ trình 4 bước đề xuất ngay",
+                  "Recommended 4-Step Action Checklist",
+                  "推荐 4 步行动清单",
+                )}
               </div>
               <ol className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                 {(isEn
