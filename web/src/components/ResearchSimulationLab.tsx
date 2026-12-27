@@ -1305,6 +1305,7 @@ export default function ResearchSimulationLab() {
               <InteractiveModelAssembler
                 problem={parsed}
                 track={track}
+                qualDesign={qualDesign}
                 quanDesign={quanDesign}
                 onValidChange={setIsModelAssembled}
               />
@@ -1574,141 +1575,227 @@ export default function ResearchSimulationLab() {
           {/* ================================================================ */}
           {/* STEP 6: LIVE ANALYSIS & SIMULATION RESULTS                       */}
           {/* ================================================================ */}
-          {step === 6 && (
-            <div className="space-y-5">
-              {simResult.qual && (
-                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-bold text-base text-purple-700 dark:text-purple-400 flex items-center gap-2">
-                      <BarChart3 size={18} />
-                      {tx({ vi: "6A. Kết quả Định tính: Đường cong Bão hòa & Độ tin cậy", en: "6A. Qualitative Output: Saturation Curve & Trustworthiness", zh: "6A. 定性模拟结果：理论饱和度曲线与可信度" })}
-                    </h3>
-                    <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold">
-                      Cohen&apos;s κ = {simResult.qual.cohenKappa}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-                    <div className="xl:col-span-7 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                      <svg viewBox="0 0 460 145" className="w-full h-auto">
-                        {simResult.qual.saturationCurve.map((pt, idx) => {
-                          const bw = Math.max(8, Math.floor(400 / simResult.qual!.saturationCurve.length) - 4);
-                          const x = 30 + idx * (bw + 4);
-                          const h = Math.min(100, pt.newCodes * 11);
-                          return (
-                            <g key={pt.interview}>
-                              <rect x={x} y={115 - h} width={bw} height={Math.max(2, h)} rx="3" className={pt.newCodes === 0 ? "fill-emerald-500" : "fill-purple-500"} />
-                              <text x={x + bw / 2} y="132" textAnchor="middle" className="fill-slate-400 text-[8px] font-mono">{pt.interview}</text>
-                            </g>
-                          );
-                        })}
-                      </svg>
-                    </div>
-                    <div className="xl:col-span-5 space-y-2.5">
-                      {[
-                        { label: "Credibility", score: simResult.qual.credibilityScore },
-                        { label: "Transferability", score: simResult.qual.transferabilityScore },
-                        { label: "Dependability", score: simResult.qual.dependabilityScore },
-                        { label: "Confirmability", score: simResult.qual.confirmabilityScore },
-                      ].map((c) => (
-                        <div key={c.label}>
-                          <div className="flex justify-between text-xs font-semibold mb-1">
-                            <span>{c.label}</span>
-                            <span className="font-mono">{c.score}/100</span>
-                          </div>
-                          <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                            <div className={`h-full rounded-full ${c.score >= 75 ? "bg-emerald-500" : "bg-amber-500"}`} style={{ width: `${c.score}%` }} />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+          {step === 6 && (() => {
+            const qualCard = simResult.qual ? (
+              <div key="qual-card" className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-bold text-base text-purple-700 dark:text-purple-400 flex items-center gap-2">
+                    <BarChart3 size={18} />
+                    {tx({ vi: "Kết quả Định tính: Đường cong Bão hòa & Độ tin cậy", en: "Qualitative Output: Saturation Curve & Trustworthiness", zh: "定性模拟结果：理论饱和度曲线与可信度" })}
+                  </h3>
+                  <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold">
+                    Cohen&apos;s κ = {simResult.qual.cohenKappa}
+                  </span>
                 </div>
-              )}
 
-              {simResult.quan && (
-                <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-bold text-base text-indigo-700 dark:text-indigo-400 flex items-center gap-2">
-                      <BarChart3 size={18} />
-                      {tx({
-                        vi: `6B. Kết quả Định lượng (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%)`,
-                        en: `6B. Quantitative Results (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%)`,
-                        zh: `6B. 定量模拟结果（N = ${quanSampleN}，R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%）`,
-                      })}
-                    </h3>
-                    <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${simResult.quan.measurementPassed ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"}`}>
-                      {simResult.quan.measurementPassed ? tx({ vi: "Đo lường: ĐẠT", en: "Measurement: PASSED", zh: "测量模型：通过" }) : tx({ vi: "Đo lường: KHÔNG ĐẠT", en: "Measurement: FAILED", zh: "测量模型：未通过" })}
-                    </span>
+                {/* Method-Specific Qualitative Deliverable Card */}
+                <div className="p-3.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800/70 text-xs">
+                  <div className="font-bold text-purple-900 dark:text-purple-200">
+                    {pickTri(lang, simResult.qual.deliverableTitle)}
                   </div>
+                  <p className="text-slate-600 dark:text-slate-300 mt-0.5">
+                    {pickTri(lang, simResult.qual.deliverableSummary)}
+                  </p>
+                </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono text-xs">
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                  <div className="xl:col-span-7 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <svg viewBox="0 0 460 145" className="w-full h-auto">
+                      {simResult.qual.saturationCurve.map((pt, idx) => {
+                        const bw = Math.max(8, Math.floor(400 / simResult.qual!.saturationCurve.length) - 4);
+                        const x = 30 + idx * (bw + 4);
+                        const h = Math.min(100, pt.newCodes * 11);
+                        return (
+                          <g key={pt.interview}>
+                            <rect x={x} y={115 - h} width={bw} height={Math.max(2, h)} rx="3" className={pt.newCodes === 0 ? "fill-emerald-500" : "fill-purple-500"} />
+                            <text x={x + bw / 2} y="132" textAnchor="middle" className="fill-slate-400 text-[8px] font-mono">{pt.interview}</text>
+                          </g>
+                        );
+                      })}
+                    </svg>
+                  </div>
+                  <div className="xl:col-span-5 space-y-2.5">
                     {[
-                      { name: "Alpha (≥0.70)", val: simResult.quan.cronbachAlpha.toFixed(3), ok: simResult.quan.cronbachAlpha >= 0.7 },
-                      { name: "AVE (≥0.50)", val: simResult.quan.ave.toFixed(3), ok: simResult.quan.ave >= 0.5 },
-                      { name: "HTMT (<0.85)", val: simResult.quan.maxHtmt.toFixed(3), ok: simResult.quan.maxHtmt < 0.85 },
-                      { name: "CMB (<50%)", val: `${simResult.quan.harmanCmbPct}%`, ok: simResult.quan.harmanCmbPct < 50 },
-                      { name: "VIF (<3.0)", val: simResult.quan.maxVif.toFixed(2), ok: simResult.quan.maxVif < 3.0 },
-                      { name: "SRMR (<0.08)", val: simResult.quan.srmr.toFixed(3), ok: simResult.quan.srmr < 0.08 },
-                    ].map((m) => (
-                      <div key={m.name} className={`p-3 rounded-xl border ${m.ok ? "bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800" : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800"}`}>
-                        <div className="text-[10px] text-slate-500">{m.name}</div>
-                        <div className={`text-base font-bold mt-0.5 ${m.ok ? "text-emerald-600" : "text-rose-600"}`}>{m.val}</div>
+                      { label: "Credibility", score: simResult.qual.credibilityScore },
+                      { label: "Transferability", score: simResult.qual.transferabilityScore },
+                      { label: "Dependability", score: simResult.qual.dependabilityScore },
+                      { label: "Confirmability", score: simResult.qual.confirmabilityScore },
+                    ].map((c) => (
+                      <div key={c.label}>
+                        <div className="flex justify-between text-xs font-semibold mb-1">
+                          <span>{c.label}</span>
+                          <span className="font-mono">{c.score}/100</span>
+                        </div>
+                        <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                          <div className={`h-full rounded-full ${c.score >= 75 ? "bg-emerald-500" : "bg-amber-500"}`} style={{ width: `${c.score}%` }} />
+                        </div>
                       </div>
                     ))}
                   </div>
+                </div>
+              </div>
+            ) : null;
 
-                  <div className="overflow-x-auto">
+            const quanCard = simResult.quan ? (
+              <div key="quan-card" className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-bold text-base text-indigo-700 dark:text-indigo-400 flex items-center gap-2">
+                    <BarChart3 size={18} />
+                    {tx({
+                      vi: `Kết quả Định lượng (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%)`,
+                      en: `Quantitative Results (N = ${quanSampleN}, R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%)`,
+                      zh: `定量模拟结果（N = ${quanSampleN}，R² = ${(simResult.quan.r2Y * 100).toFixed(1)}%）`,
+                    })}
+                  </h3>
+                  <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${simResult.quan.measurementPassed ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"}`}>
+                    {simResult.quan.measurementPassed ? tx({ vi: "Đo lường: ĐẠT", en: "Measurement: PASSED", zh: "测量模型：通过" }) : tx({ vi: "Đo lường: KHÔNG ĐẠT", en: "Measurement: FAILED", zh: "测量模型：未通过" })}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono text-xs">
+                  {[
+                    { name: "Alpha (≥0.70)", val: simResult.quan.cronbachAlpha.toFixed(3), ok: simResult.quan.cronbachAlpha >= 0.7 },
+                    { name: "AVE (≥0.50)", val: simResult.quan.ave.toFixed(3), ok: simResult.quan.ave >= 0.5 },
+                    { name: "HTMT (<0.85)", val: simResult.quan.maxHtmt.toFixed(3), ok: simResult.quan.maxHtmt < 0.85 },
+                    { name: "CMB (<50%)", val: `${simResult.quan.harmanCmbPct}%`, ok: simResult.quan.harmanCmbPct < 50 },
+                    { name: "VIF (<3.0)", val: simResult.quan.maxVif.toFixed(2), ok: simResult.quan.maxVif < 3.0 },
+                    { name: "SRMR (<0.08)", val: simResult.quan.srmr.toFixed(3), ok: simResult.quan.srmr < 0.08 },
+                  ].map((m) => (
+                    <div key={m.name} className={`p-3 rounded-xl border ${m.ok ? "bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800" : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800"}`}>
+                      <div className="text-[10px] text-slate-500">{m.name}</div>
+                      <div className={`text-base font-bold mt-0.5 ${m.ok ? "text-emerald-600" : "text-rose-600"}`}>{m.val}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 font-mono">
+                        <th className="py-2 text-left">Path</th>
+                        <th className="py-2 text-right">β</th>
+                        <th className="py-2 text-right">SE</th>
+                        <th className="py-2 text-right">t</th>
+                        <th className="py-2 text-right">p</th>
+                        <th className="py-2 text-right hidden sm:table-cell">95% CI</th>
+                        <th className="py-2 text-right">Result</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+                      {simResult.quan.paths.map((p) => (
+                        <tr key={p.id} className={p.pathType === "indirect" ? "bg-purple-50/30 dark:bg-purple-950/10" : ""}>
+                          <td className="py-2.5 font-semibold">
+                            <span className="font-mono text-indigo-600 mr-1.5">{p.id}</span>
+                            {p.label}
+                            {p.pathType === "indirect" && (
+                              <span className="ml-1.5 text-[9px] px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-mono">
+                                Indirect
+                              </span>
+                            )}
+                            {p.isType2Warning && (
+                              <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-mono">
+                                Type II Error (N too small!)
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-2.5 text-right font-mono">{p.beta.toFixed(3)}</td>
+                          <td className="py-2.5 text-right font-mono text-slate-500">{p.se.toFixed(3)}</td>
+                          <td className="py-2.5 text-right font-mono">{p.tStat.toFixed(3)}</td>
+                          <td className="py-2.5 text-right font-mono">{p.pValue < 0.001 ? "< 0.001" : p.pValue.toFixed(3)}</td>
+                          <td className="py-2.5 text-right font-mono text-[11px] text-slate-500 hidden sm:table-cell">
+                            [{p.ciLow.toFixed(3)}, {p.ciHigh.toFixed(3)}]
+                          </td>
+                          <td className="py-2.5 text-right">
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${p.supported ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"}`}>
+                              {p.supported ? tx({ vi: "Chấp nhận", en: "Supported", zh: "支持" }) : tx({ vi: "Bác bỏ", en: "Rejected", zh: "未支持" })}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : null;
+
+            return (
+              <div className="space-y-5">
+                {/* Mixed Methods Dynamic Sequence Banner & Ordering */}
+                {track === "mixed" && simResult.qual && simResult.quan && (
+                  <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-950 to-purple-950 text-white border border-indigo-800 space-y-1.5">
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-amber-300 font-bold">
+                      {mixedDesign === "exploratory-seq"
+                        ? tx({ vi: "TRÌNH TỰ KHÁM PHÁ: PHA 1 ĐỊNH TÍNH → CẦU NỐI THANG ĐO → PHA 2 ĐỊNH LƯỢNG", en: "EXPLORATORY SEQUENCE: PHASE 1 QUAL → SCALE BRIDGE → PHASE 2 QUAN", zh: "探索性序列：第 1 阶段定性 → 量表修订桥 → 第 2 阶段定量" })
+                        : mixedDesign === "explanatory-seq"
+                          ? tx({ vi: "TRÌNH TỰ GIẢI THÍCH: PHA 1 ĐỊNH LƯỢNG → PHÁT HIỆN BÁC BỎ → PHA 2 ĐỊNH TÍNH GIẢI MÃ", en: "EXPLANATORY SEQUENCE: PHASE 1 QUAN → ANOMALY/NULL → PHASE 2 QUAL EXPLAINS WHY", zh: "解释性序列：第 1 阶段定量 → 识别未支持路径 → 第 2 阶段定性深挖原因" })
+                          : tx({ vi: "HỘI TỤ SONG SONG: ĐỐI CHIẾU JOINT DISPLAY (QUAL + QUAN)", en: "CONVERGENT PARALLEL: JOINT DISPLAY TRIANGULATION (QUAL + QUAN)", zh: "收敛并行设计：定性 + 定量联合展示表（Joint Display）" })}
+                    </div>
+                    <p className="text-xs text-slate-200 leading-relaxed">
+                      {mixedDesign === "exploratory-seq"
+                        ? tx({ vi: "Pha 1 phỏng vấn đã giúp hiệu chỉnh câu hỏi rõ nghĩa hơn, nhờ đó AVE và Cronbach's Alpha ở Pha 2 tăng lên rõ rệt (+0.03).", en: "Phase 1 interviews refined ambiguous items, boosting Phase 2 AVE and Cronbach's Alpha (+0.03).", zh: "第 1 阶段访谈优化了题项表述，直接提升了第 2 阶段的 AVE 与信度（+0.03）。" })
+                        : mixedDesign === "explanatory-seq"
+                          ? tx({ vi: "Pha 1 định lượng được hiển thị trước để xác định đường dẫn không có ý nghĩa (vd: H5); Pha 2 phỏng vấn sâu phía dưới giải thích cơ chế 'điều kiện nền tảng' đứng sau kết quả đó.", en: "Phase 1 quantitative results appear first to flag null paths (e.g., H5); Phase 2 interviews below explain the underlying hygiene-factor mechanism.", zh: "第 1 阶段定量先定位不显著路径（如 H5），随后第 2 阶段定性访谈专门解释其背后的深层机理。" })
+                          : tx({ vi: "Dữ liệu định tính và định lượng được thu thập song song và đối chiếu trực diện trong Bảng Joint Display bên dưới.", en: "Qualitative and quantitative strands are merged side-by-side in the Joint Display below.", zh: "定性与定量证据在下方联合展示表中进行并排交叉验证。" })}
+                    </p>
+                  </div>
+                )}
+
+                {/* Convergent Joint Display Table */}
+                {track === "mixed" && mixedDesign === "convergent" && simResult.qual && simResult.quan && (
+                  <div className="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-800 p-5 overflow-x-auto">
+                    <h4 className="font-bold text-sm text-emerald-700 dark:text-emerald-400 mb-3">
+                      {tx({ vi: "Bảng Đối chiếu Hội tụ (Joint Display: QUAL + QUAN)", en: "Convergent Joint Display Matrix (QUAL + QUAN)", zh: "收敛联合展示矩阵（Joint Display）" })}
+                    </h4>
                     <table className="w-full text-xs">
                       <thead>
                         <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 font-mono">
-                          <th className="py-2 text-left">Path</th>
-                          <th className="py-2 text-right">β</th>
-                          <th className="py-2 text-right">SE</th>
-                          <th className="py-2 text-right">t</th>
-                          <th className="py-2 text-right">p</th>
-                          <th className="py-2 text-right hidden sm:table-cell">95% CI</th>
-                          <th className="py-2 text-right">Result</th>
+                          <th className="py-2 text-left">{tx({ vi: "Chủ đề / Biến", en: "Theme / Construct", zh: "主题 / 构念" })}</th>
+                          <th className="py-2 text-left">{tx({ vi: "Bằng chứng Định tính", en: "Qualitative Evidence", zh: "定性访谈证据" })}</th>
+                          <th className="py-2 text-left">{tx({ vi: "Bằng chứng Định lượng", en: "Quantitative Evidence", zh: "定量统计证据" })}</th>
+                          <th className="py-2 text-right">{tx({ vi: "Kết luận Hội tụ", en: "Meta-Inference", zh: "整合结论" })}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
-                        {simResult.quan.paths.map((p) => (
-                          <tr key={p.id} className={p.pathType === "indirect" ? "bg-purple-50/30 dark:bg-purple-950/10" : ""}>
-                            <td className="py-2.5 font-semibold">
-                              <span className="font-mono text-indigo-600 mr-1.5">{p.id}</span>
-                              {p.label}
-                              {p.pathType === "indirect" && (
-                                <span className="ml-1.5 text-[9px] px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-mono">
-                                  Indirect
+                        {simResult.qual.emergentThemes.slice(0, 3).map((th, idx) => {
+                          const matchPath = simResult.quan!.paths[idx + 3] || simResult.quan!.paths[idx];
+                          const isConv = matchPath ? matchPath.supported : true;
+                          return (
+                            <tr key={th.code}>
+                              <td className="py-2.5 font-bold">{th.name}</td>
+                              <td className="py-2.5 text-slate-600 dark:text-slate-300 font-mono">{th.quoteCount} quotes ({th.code})</td>
+                              <td className="py-2.5 font-mono">
+                                {matchPath ? `β = ${matchPath.beta.toFixed(3)}, p = ${matchPath.pValue < 0.001 ? "<0.001" : matchPath.pValue.toFixed(3)}` : "—"}
+                              </td>
+                              <td className="py-2.5 text-right">
+                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isConv ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"}`}>
+                                  {isConv
+                                    ? tx({ vi: "Hội tụ (Convergent)", en: "Convergent", zh: "高度收敛" })
+                                    : tx({ vi: "Phân kỳ — Cần giải mã", en: "Divergent — Nuance", zh: "存在分歧—需深挖" })}
                                 </span>
-                              )}
-                              {p.isType2Warning && (
-                                <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-mono">
-                                  Type II Error (N too small!)
-                                </span>
-                              )}
-                            </td>
-                            <td className="py-2.5 text-right font-mono">{p.beta.toFixed(3)}</td>
-                            <td className="py-2.5 text-right font-mono text-slate-500">{p.se.toFixed(3)}</td>
-                            <td className="py-2.5 text-right font-mono">{p.tStat.toFixed(3)}</td>
-                            <td className="py-2.5 text-right font-mono">{p.pValue < 0.001 ? "< 0.001" : p.pValue.toFixed(3)}</td>
-                            <td className="py-2.5 text-right font-mono text-[11px] text-slate-500 hidden sm:table-cell">
-                              [{p.ciLow.toFixed(3)}, {p.ciHigh.toFixed(3)}]
-                            </td>
-                            <td className="py-2.5 text-right">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${p.supported ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"}`}>
-                                {p.supported ? tx({ vi: "Chấp nhận", en: "Supported", zh: "支持" }) : tx({ vi: "Bác bỏ", en: "Rejected", zh: "未支持" })}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
+                              </td>
+                            </tr>
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>
-                </div>
-              )}
-            </div>
-          )}
+                )}
+
+                {/* Order Phase 1 & Phase 2 dynamically according to Mixed Methods sequence */}
+                {track === "mixed" && mixedDesign === "explanatory-seq" ? (
+                  <>
+                    {quanCard}
+                    {qualCard}
+                  </>
+                ) : (
+                  <>
+                    {qualCard}
+                    {quanCard}
+                  </>
+                )}
+              </div>
+            );
+          })()}
 
           {/* ================================================================ */}
           {/* STEP 7: DISCUSSION, LIMITATIONS & MANAGERIAL IMPLICATIONS (NEW!) */}
@@ -1722,6 +1809,22 @@ export default function ResearchSimulationLab() {
                   {tx({ vi: "7A. Thảo luận Lý thuyết & Xử lý Giả thuyết Bị bác bỏ", en: "7A. Theoretical Discussion & Interpreting Null Findings", zh: "7A. 理论讨论与未支持假设的学术解读" })}
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+                  <div className="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800">
+                    <div className="font-bold text-blue-800 dark:text-blue-300 mb-1">
+                      {pickTri(lang, simResult.litArtifact.title)}
+                    </div>
+                    <p className="text-slate-700 dark:text-slate-200">
+                      {pickTri(lang, simResult.litArtifact.summary)}
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                    <div className="font-bold text-emerald-800 dark:text-emerald-300 mb-1">
+                      {tx({ vi: "Đóng góp giải quyết Khoảng trống (Từ Bước 2B)", en: "Research Gap Contribution (From Step 2B)", zh: "填补研究空白的学术贡献（联动第 2B 步）" })}
+                    </div>
+                    <p className="text-slate-700 dark:text-slate-200">
+                      {pickTri(lang, simResult.gapResolution)}
+                    </p>
+                  </div>
                   <div className="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
                     <div className="font-bold text-indigo-800 dark:text-indigo-300 mb-1">
                       {tx({ vi: "Đối chiếu với Lý thuyết nền đã chọn", en: "Dialogue with Selected Theories", zh: "与所选基础理论对话" })}

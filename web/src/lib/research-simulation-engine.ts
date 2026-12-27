@@ -859,6 +859,9 @@ export interface SimulatedPathResult {
 
 export interface QualSimulationOutput {
   minRecommendedN: number;
+  processLabel: TriText;
+  deliverableTitle: TriText;
+  deliverableSummary: TriText;
   saturationCurve: { interview: number; newCodes: number; cumulativeThemes: number }[];
   saturationReachedAt: number | null;
   cohenKappa: number;
@@ -893,12 +896,59 @@ export interface QuanSimulationOutput {
 export interface SimulationResult {
   qual?: QualSimulationOutput;
   quan?: QuanSimulationOutput;
+  litArtifact: { title: TriText; summary: TriText };
+  gapResolution: TriText;
   rigorScore: number;
   grade: "A" | "B" | "C" | "D";
   publicationTier: TriText;
   reviewerNotes: { type: "strength" | "warning" | "critical"; text: TriText }[];
 }
 
+export const QUAL_PROCESS_LABELS: Record<QualDesignId, TriText> = {
+  grounded: { vi: "Mã hóa Mở → Trục → Chọn lọc", en: "Open → Axial → Selective Coding", zh: "开放 → 主轴 → 选择性编码" },
+  phenomenology: { vi: "Tách định kiến → Bản chất trải nghiệm", en: "Bracketing → Lived Essences", zh: "悬置预设 → 提炼体验本质" },
+  "case-study": { vi: "Phân tích Nội & Chéo Đa tình huống", en: "Within- & Cross-Case Analysis", zh: "案例内与跨案例对比分析" },
+  ethnography: { vi: "Quan sát Tham dự & Ghi chép Thực địa", en: "Field Immersion & Ethnographic Notes", zh: "参与式观察与田野笔记" },
+  narrative: { vi: "Tái cấu trúc Câu chuyện & Dòng thời gian", en: "Restorying & Chronological Arc", zh: "叙事重构与时间轴分析" },
+  "thematic-content": { vi: "Phân tích Chủ đề 6 bước (Braun & Clarke)", en: "6-Phase Thematic Coding", zh: "六步主题编码分析" },
+  "focus-delphi": { vi: "Đồng thuận Nhóm / Chuyên gia Nhiều vòng", en: "Multi-Round Consensus Panel", zh: "多轮焦点小组/德尔菲共识" },
+  "action-research": { vi: "Chu trình Can thiệp → Quan sát → Phản tư", en: "Plan → Act → Observe → Reflect", zh: "计划 → 行动 → 观察 → 反思循环" },
+};
+
+const QUAL_DELIVERABLES: Record<QualDesignId, { title: TriText; summary: TriText }> = {
+  grounded: {
+    title: { vi: "Sản phẩm đặc thù: Khung Lý thuyết Nền tảng (Substantive Theory)", en: "Deliverable: Substantive Grounded Theory Model", zh: "专属产出：实质性扎根理论框架" },
+    summary: { vi: "Hình thành hệ thống mệnh đề lý thuyết mới từ dữ liệu thực địa thay vì áp đặt mô hình cũ.", en: "Generates novel theoretical propositions inductively from field narratives.", zh: "从田野资料中自下而上归纳出新的理论命题与核心类属。" },
+  },
+  phenomenology: {
+    title: { vi: "Sản phẩm đặc thù: Mô tả Bản chất Trải nghiệm Sống (Essence)", en: "Deliverable: Essence of Lived Experience", zh: "专属产出：亲身体验本质结构描述" },
+    summary: { vi: "Tái hiện sâu sắc cảm xúc, rào cản tâm lý và ý nghĩa chủ quan của người tham gia.", en: "Captures deep emotional, cognitive, and subjective meaning-making.", zh: "深度还原受访者的主观意义建构与情感体验本质。" },
+  },
+  "case-study": {
+    title: { vi: "Sản phẩm đặc thù: Ma trận So sánh Chéo Đa tình huống", en: "Deliverable: Cross-Case Replication Matrix", zh: "专属产出：多案例跨案例对比矩阵" },
+    summary: { vi: "Đối chiếu điểm tương đồng & khác biệt giữa các tổ chức/nhóm điển hình kèm kiểm chứng tài liệu.", en: "Contrasts literal and theoretical replication patterns across purposive cases.", zh: "对比不同典型案例间的共性与差异规律，并辅以档案三角验证。" },
+  },
+  ethnography: {
+    title: { vi: "Sản phẩm đặc thù: Chân dung Văn hóa & Hành vi Tự nhiên", en: "Deliverable: Cultural & Behavioral Portrait", zh: "专属产出：群体文化与自然行为画像" },
+    summary: { vi: "Phác họa quy tắc ngầm, nghi thức tương tác và hành vi thực tế trong môi trường tự nhiên/số.", en: "Documents tacit norms, rituals, and organic practices in situ.", zh: "呈现真实或网络社区中的隐性规范、互动习惯与文化脉络。" },
+  },
+  narrative: {
+    title: { vi: "Sản phẩm đặc thù: Bản đồ Hành trình Tự sự & Điểm ngoặt", en: "Deliverable: Chronological Narrative Arc", zh: "专属产出：时间轴叙事轨迹与关键转折点" },
+    summary: { vi: "Trình bày chuỗi biến cố, quyết định bước ngoặt và sự chuyển hóa nhận thức theo thời gian.", en: "Maps key turning points, epiphanies, and identity shifts across time.", zh: "沿时间脉络揭示关键事件、决策转折与认知演变历程。" },
+  },
+  "thematic-content": {
+    title: { vi: "Sản phẩm đặc thù: Bản đồ Chủ đề & Tần suất Mã (Thematic Map)", en: "Deliverable: Hierarchical Thematic Map & Codebook", zh: "专属产出：层级主题图谱与编码频次表" },
+    summary: { vi: "Hệ thống hóa chủ đề bậc 1 – bậc 2 từ văn bản, bình luận hoặc bản ghi phỏng vấn.", en: "Organizes first- and second-order themes with transparent coding frequencies.", zh: "将访谈或文本资料系统归类为一阶、二阶主题与核心维度。" },
+  },
+  "focus-delphi": {
+    title: { vi: "Sản phẩm đặc thù: Bảng Đồng thuận Chuyên gia & Thang đo Hiệu chỉnh", en: "Deliverable: Expert Consensus & Refined Scale", zh: "专属产出：专家共识表与修订量表" },
+    summary: { vi: "Tổng hợp góp ý chuyên gia/người dùng để loại câu hỏi mơ hồ và chuẩn hóa thuật ngữ bối cảnh.", en: "Synthesizes expert & user consensus to eliminate ambiguous items before survey launch.", zh: "汇总多轮专家与用户意见，消除题项歧义并完成情境本土化。" },
+  },
+  "action-research": {
+    title: { vi: "Sản phẩm đặc thù: Báo cáo Chu trình Cải tiến Thực tiễn", en: "Deliverable: Iterative Intervention & Reflection Report", zh: "专属产出：组织干预与反思改进报告" },
+    summary: { vi: "Đo lường thay đổi trước–sau can thiệp ngay trong tổ chức và rút bài học phản tư.", en: "Documents pre/post organizational improvements and participatory lessons learned.", zh: "记录组织内部干预前后的实际改善成效与参与式反思经验。" },
+  },
+};
 function topicSeed(text: string): number {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) {
@@ -1108,6 +1158,9 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
 
     qualOut = {
       minRecommendedN: spec.minN,
+      processLabel: QUAL_PROCESS_LABELS[cfg.qualDesign] || QUAL_PROCESS_LABELS.grounded,
+      deliverableTitle: (QUAL_DELIVERABLES[cfg.qualDesign] || QUAL_DELIVERABLES.grounded).title,
+      deliverableSummary: (QUAL_DELIVERABLES[cfg.qualDesign] || QUAL_DELIVERABLES.grounded).summary,
       saturationCurve: curve,
       saturationReachedAt: satAt,
       cohenKappa: kappa,
@@ -1387,9 +1440,89 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
             zh: "存在较高拒稿风险——建议在正式收集数据前先修正设计、样本量或伦理项",
           };
 
+  const litArtifacts: Record<LitSearchStrategy, { title: TriText; summary: TriText }> = {
+    systematic: {
+      title: { vi: "Nền tảng PRISMA 2020 (Scopus / WoS)", en: "PRISMA 2020 Systematic Evidence Base", zh: "PRISMA 2020 系统综述证据库" },
+      summary: { vi: "Sàng lọc minh bạch qua chuỗi Boolean giúp phần Thảo luận đối chiếu trực tiếp với chuẩn mực Q1 mới nhất.", en: "Transparent Boolean screening anchors the discussion directly against top Q1 benchmarks.", zh: "透明布尔检索使讨论环节能够直接对标最新 Q1 期刊基准。" },
+    },
+    scoping: {
+      title: { vi: "Bản đồ Phạm vi PRISMA-ScR / JBI", en: "PRISMA-ScR / JBI Scoping Evidence Map", zh: "PRISMA-ScR / JBI 范围证据图谱" },
+      summary: { vi: "Xác lập rõ ranh giới khái niệm và các vùng tri thức chưa được khai phá cho chủ đề mới.", en: "Establishes conceptual boundaries and uncharted evidence zones for emerging domains.", zh: "清晰界定新兴领域的概念边界与尚未探索的知识盲区。" },
+    },
+    "meta-analysis": {
+      title: { vi: "Định chuẩn Effect Size (Meta-Analysis)", en: "Meta-Analytic Effect Size Benchmark", zh: "元分析效应量基准（Forest Plot）" },
+      summary: { vi: "So sánh hệ số β thực nghiệm của bạn với hiệu ứng gộp trung bình của hàng chục nghiên cứu trước.", en: "Benchmarks your estimated betas against pooled effect sizes across prior empirical studies.", zh: "将你的实证路径系数与既有数十项研究的合并效应量进行精准对比。" },
+    },
+    bibliometric: {
+      title: { vi: "Mạng Đồng trích dẫn (VOSviewer / Biblioshiny)", en: "Bibliometric Co-Citation Cluster Map", zh: "文献计量共被引网络图谱" },
+      summary: { vi: "Định vị rõ vị trí đóng góp của đề tài trong cụm nghiên cứu đang tăng trưởng nhanh nhất.", en: "Positions your contribution inside the fastest-growing thematic cluster.", zh: "明确本研究在增长最快的学术前沿聚类中的定位。" },
+    },
+    integrative: {
+      title: { vi: "Ma trận Khái niệm Tích hợp (Integrative Matrix)", en: "Integrative Conceptual Synthesis", zh: "整合性概念综合矩阵" },
+      summary: { vi: "Hòa quyện cả dòng nghiên cứu định tính và định lượng để mở rộng khung lý thuyết.", en: "Bridges qualitative and quantitative streams into an expanded conceptual framework.", zh: "融合定性与定量文献脉络，拓展原有理论框架。" },
+    },
+    narrative: {
+      title: { vi: "Tổng hợp Tường thuật Chọn lọc", en: "Targeted Narrative Synthesis", zh: "精选叙事性文献综合" },
+      summary: { vi: "Tập trung biện luận trực tiếp từ các bài kinh điển và nghiên cứu gần đây; nên nêu rõ tiêu chí chọn bài.", en: "Focuses on seminal and recent papers; explicitly note selection criteria to strengthen rigor.", zh: "聚焦经典与近期核心文献，建议补充文献筛选标准以增强严谨度。" },
+    },
+    critical: {
+      title: { vi: "Đánh giá Phê bình Lý thuyết", en: "Critical Theoretical Appraisal", zh: "批判性理论评估" },
+      summary: { vi: "Chỉ rõ các giả định mâu thuẫn trong tài liệu trước để làm nổi bật đóng góp phản biện.", en: "Highlights contested assumptions in prior work to sharpen your theoretical critique.", zh: "直指既有研究中的冲突假设，凸显本研究的批判性贡献。" },
+    },
+    adhoc: {
+      title: { vi: "Cảnh báo: Nền tảng tài liệu rời rạc (Ad-hoc)", en: "Warning: Unstructured Ad-hoc Literature Base", zh: "警告：零散检索文献基础薄弱" },
+      summary: { vi: "Phần Thảo luận có nguy cơ thiếu đối chiếu học thuật sâu — hãy nâng cấp Bước 2A sang PRISMA hoặc Scoping.", en: "Discussion lacks systematic scholarly anchoring — upgrade Step 2A to PRISMA or Scoping.", zh: "讨论缺乏系统文献支撑，建议将第 2A 步升级为 PRISMA 或范围综述。" },
+    },
+  };
+
+  const gapResolutions: Record<ResearchGapType, TriText> = {
+    mechanism: {
+      vi: `Lấp đầy Khoảng trống Cơ chế: mở hộp đen truyền dẫn từ "${cfg.problem.factorX}" sang "${cfg.problem.outcomeY}" qua các biến trung gian.`,
+      en: `Closes the Mechanism Gap by opening the black box from "${cfg.problem.factorX}" to "${cfg.problem.outcomeY}".`,
+      zh: `填补机制空白：打开从“${cfg.problem.factorX}”到“${cfg.problem.outcomeY}”的传导黑箱。`,
+    },
+    paradox: {
+      vi: `Giải mã Nghịch lý Bằng chứng: lý giải vì sao "${cfg.problem.factorX}" vừa tạo lợi ích vừa có điều kiện biên hạn chế tác động.`,
+      en: `Resolves the Evidence Paradox by explaining when "${cfg.problem.factorX}" succeeds versus hits boundary limits.`,
+      zh: `破解证据悖论：阐明“${cfg.problem.factorX}”在何种边界条件下生效或受阻。`,
+    },
+    knowledge: {
+      vi: `Bổ sung Tri thức nền tảng cho hiện tượng mới "${cfg.problem.factorX}" trong bối cảnh ${cfg.problem.population}.`,
+      en: `Builds foundational scholarly knowledge on the emerging phenomenon "${cfg.problem.factorX}".`,
+      zh: `为新兴现象“${cfg.problem.factorX}”补充系统的基础学术认知。`,
+    },
+    empirical: {
+      vi: `Cung cấp Bằng chứng Thực nghiệm đầu tiên kiểm chứng khung khái niệm "${cfg.problem.factorX} → ${cfg.problem.outcomeY}" bằng dữ liệu thực tế.`,
+      en: `Supplies concrete empirical evidence testing the conceptual link "${cfg.problem.factorX} → ${cfg.problem.outcomeY}".`,
+      zh: `用真实数据为“${cfg.problem.factorX} → ${cfg.problem.outcomeY}”概念框架提供首次实证检验。`,
+    },
+    methodological: {
+      vi: `Đột phá Khoảng trống Phương pháp thông qua thiết kế ${cfg.track === "mixed" ? "Mixed Methods tích hợp" : cfg.quanDesign === "experiment" ? "Thực nghiệm A/B" : "đa tầng"} vượt qua hạn chế mô tả đơn lẻ.`,
+      en: `Addresses the Methodological Gap via ${cfg.track === "mixed" ? "integrated Mixed Methods" : cfg.quanDesign === "experiment" ? "causal A/B Experiment" : "rigorous modeling"}.`,
+      zh: `通过${cfg.track === "mixed" ? "整合混合方法" : cfg.quanDesign === "experiment" ? "因果 A/B 实验" : "严谨建模"}突破既往单一方法局限。`,
+    },
+    practical: {
+      vi: `Thu hẹp Khoảng cách Thực tiễn–Lý thuyết bằng các hàm ý vận hành sát thực tế cho ${cfg.problem.population}.`,
+      en: `Bridges the Practical-Knowledge Gap with evidence-based guidance for practitioners.`,
+      zh: `通过循证管理启示弥合学术理论与企业实践之间的落差。`,
+    },
+    population: {
+      vi: `Mở rộng bằng chứng cho nhóm đối tượng ít được nghiên cứu: ${cfg.problem.population}.`,
+      en: `Extends empirical coverage to an under-studied cohort: ${cfg.problem.population}.`,
+      zh: `将实证证据拓展至既往关注不足的群体：${cfg.problem.population}。`,
+    },
+    context: {
+      vi: `Kiểm chứng độ vững của lý thuyết (${cfg.selectedTheories.join(", ") || "nền tảng"}) trong bối cảnh thị trường mới nổi.`,
+      en: `Tests the cross-contextual robustness of (${cfg.selectedTheories.join(", ") || "core theories"}) in an emerging market.`,
+      zh: `在新兴市场情境中检验（${cfg.selectedTheories.join("、") || "核心理论"}）的跨情境稳健性。`,
+    },
+  };
+
   return {
     qual: qualOut,
     quan: quanOut,
+    litArtifact: litArtifacts[cfg.litStrategy] || litArtifacts.systematic,
+    gapResolution: gapResolutions[cfg.gapType] || gapResolutions.mechanism,
     rigorScore,
     grade,
     publicationTier,

@@ -13,11 +13,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
-import type {
-  ParsedResearchProblem,
-  ResearchTrack,
-  QuanDesignId,
+import {
+  QUAL_PROCESS_LABELS,
+  type ParsedResearchProblem,
+  type ResearchTrack,
+  type QualDesignId,
+  type QuanDesignId,
 } from "@/lib/research-simulation-engine";
+import { pickTri } from "@/lib/research-simulation-data";
 
 export type SlotRole = "predictor" | "mediator" | "moderator" | "process" | "outcome";
 
@@ -56,6 +59,7 @@ interface ArrowSlot {
 interface InteractiveModelAssemblerProps {
   problem: ParsedResearchProblem;
   track: ResearchTrack;
+  qualDesign: QualDesignId;
   quanDesign: QuanDesignId;
   onValidChange: (isValid: boolean) => void;
 }
@@ -63,6 +67,7 @@ interface InteractiveModelAssemblerProps {
 export default function InteractiveModelAssembler({
   problem,
   track,
+  qualDesign,
   quanDesign,
   onValidChange,
 }: InteractiveModelAssemblerProps) {
@@ -73,7 +78,7 @@ export default function InteractiveModelAssembler({
     const Y = problem.outcomeY;
     const [m1, m2, m3] = problem.suggestedMediators;
     const W = problem.suggestedModerator;
-    const key = `${track}|${quanDesign}|${X}|${Y}|${m1},${m2},${m3}|${W}`;
+    const key = `${track}|${qualDesign}|${quanDesign}|${X}|${Y}|${m1},${m2},${m3}|${W}`;
 
     if (track === "qualitative") {
       const s: ModelSlot[] = [
@@ -113,7 +118,7 @@ export default function InteractiveModelAssembler({
         { id: "tile-x", label: X, role: "predictor", kind: "variable" },
         {
           id: "tile-proc",
-          label: tx({ vi: "Mã hóa Mở → Trục → Chọn lọc", en: "Open → Axial → Selective", zh: "开放 → 主轴 → 选择性编码" }),
+          label: pickTri(lang, QUAL_PROCESS_LABELS[qualDesign] || QUAL_PROCESS_LABELS.grounded),
           role: "process",
           kind: "variable",
         },
@@ -312,7 +317,7 @@ export default function InteractiveModelAssembler({
       { id: "H3", code: "H3", label: `H3: X → M3 (+)`, expectedArrowId: "arr-h3", kind: "hypothesis" },
     ];
     return { slots: s, varTiles: vt, arrowSlots: as, hypTiles: ht, puzzleKey: key };
-  }, [track, quanDesign, problem, tx]);
+  }, [track, qualDesign, quanDesign, problem, lang, tx]);
 
   // Placed variables: slotId -> tileId
   const [placedVars, setPlacedVars] = useState<Record<string, string>>({});
