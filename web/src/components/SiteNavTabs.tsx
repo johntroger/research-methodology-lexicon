@@ -16,6 +16,13 @@ import {
   Wrench,
   Terminal,
   Scale,
+  LayoutGrid,
+  Calculator,
+  FileSpreadsheet,
+  Columns2,
+  Target,
+  SearchCode,
+  Filter,
 } from "lucide-react";
 import {
   stripLocalePrefix,
@@ -29,7 +36,66 @@ interface SiteNavTabsProps {
   className?: string;
 }
 
-export const AI_RESEARCH_SUBITEMS = [
+interface SubMenuItem {
+  id: string;
+  href: string;
+  labelVi: string;
+  labelEn: string;
+  labelZh: string;
+  descVi: string;
+  descEn: string;
+  descZh: string;
+  icon: typeof GitBranch;
+}
+
+export const MARKETING_LAB_SUBITEMS: SubMenuItem[] = [
+  {
+    id: "pcc",
+    href: "/marketing-lab/pcc",
+    labelVi: "01. PCC Lab",
+    labelEn: "01. PCC Lab",
+    labelZh: "01. PCC 实训",
+    descVi: "Tách PCC tự động & xây dựng câu hỏi JBI",
+    descEn: "Auto-extract PCC & build JBI research questions",
+    descZh: "自动提取 PCC 并构建 JBI 研究问题",
+    icon: Target,
+  },
+  {
+    id: "boolean",
+    href: "/marketing-lab/boolean",
+    labelVi: "02. Boolean & Live",
+    labelEn: "02. Boolean & Live",
+    labelZh: "02. Boolean 检索",
+    descVi: "Kiểm lỗi AST & chạy thử 250M+ bài OpenAlex",
+    descEn: "AST syntax linter & live OpenAlex 250M+ search",
+    descZh: "AST 语法检查与 2.5 亿+ OpenAlex 实时检索",
+    icon: SearchCode,
+  },
+  {
+    id: "database",
+    href: "/marketing-lab/data-prisma",
+    labelVi: "03. Data & PRISMA",
+    labelEn: "03. Data & PRISMA",
+    labelZh: "03. 数据库与 PRISMA",
+    descVi: "Khử trùng Scopus/WoS, VOSviewer & PRISMA 2020",
+    descEn: "Scopus/WoS deduplication, VOSviewer & PRISMA",
+    descZh: "Scopus/WoS 去重、VOSviewer 与 PRISMA 2020",
+    icon: Database,
+  },
+  {
+    id: "screening",
+    href: "/marketing-lab/screening",
+    labelVi: "04. Screening AI",
+    labelEn: "04. Screening AI",
+    labelZh: "04. AI 筛选",
+    descVi: "Sàng lọc học máy TF-IDF + Cosine cục bộ",
+    descEn: "Local active-learning screening (TF-IDF + Cosine)",
+    descZh: "本地主动学习文献筛选（TF-IDF + Cosine）",
+    icon: Filter,
+  },
+];
+
+export const AI_RESEARCH_SUBITEMS: SubMenuItem[] = [
   {
     id: "workflow",
     href: "/ai-nghien-cuu/hoach-dinh",
@@ -87,6 +153,128 @@ export const AI_RESEARCH_SUBITEMS = [
   },
 ];
 
+export const RESEARCH_METHODS_SUBITEMS: SubMenuItem[] = [
+  {
+    id: "directory",
+    href: "/phuong-phap-nghien-cuu",
+    labelVi: "01. Chẩn đoán & 26 PP",
+    labelEn: "01. 26 Methods",
+    labelZh: "01. 26 种方法",
+    descVi: "Chẩn đoán MCDA & danh mục 26 phương pháp Q1",
+    descEn: "MCDA diagnostic & 26 Q1 research methods",
+    descZh: "MCDA 诊断与 26 种 Q1 研究方法目录",
+    icon: LayoutGrid,
+  },
+  {
+    id: "power",
+    href: "/phuong-phap-nghien-cuu/tinh-co-mau",
+    labelVi: "02. Tính Cỡ mẫu",
+    labelEn: "02. Sample Size",
+    labelZh: "02. 样本量计算",
+    descVi: "10 thiết kế Q1, cấu hình G*Power 3.1 & R/Python",
+    descEn: "10 Q1 designs, G*Power 3.1 spec & R/Python",
+    descZh: "10 类 Q1 设计、G*Power 3.1 配置与代码",
+    icon: Calculator,
+  },
+  {
+    id: "dag",
+    href: "/phuong-phap-nghien-cuu/so-do-dag",
+    labelVi: "03. Sơ đồ DAG",
+    labelEn: "03. Causal DAG",
+    labelZh: "03. 因果 DAG",
+    descVi: "Phát hiện biến nhiễu, Collider & công thức hồi quy",
+    descEn: "Detect confounders, colliders & adjustment sets",
+    descZh: "识别混杂/对撞变量并导出回归控制集",
+    icon: GitBranch,
+  },
+  {
+    id: "csv",
+    href: "/phuong-phap-nghien-cuu/kiem-toan-csv",
+    labelVi: "04. Kiểm toán CSV",
+    labelEn: "04. CSV Profiler",
+    labelZh: "04. CSV 审计",
+    descVi: "Kiểm tra phân phối, khuyết & gợi ý kiểm định",
+    descEn: "Local CSV missingness, skewness & test advisor",
+    descZh: "本地 CSV 缺失值、偏度体检与检验推荐",
+    icon: FileSpreadsheet,
+  },
+  {
+    id: "compare",
+    href: "/phuong-phap-nghien-cuu/so-sanh",
+    labelVi: "05. So sánh",
+    labelEn: "05. Compare",
+    labelZh: "05. 方法对比",
+    descVi: "Đối chiếu trực tiếp 2 phương pháp bất kỳ",
+    descEn: "Side-by-side comparison of any 2 methods",
+    descZh: "任意两种研究方法并排深度对比",
+    icon: Columns2,
+  },
+];
+
+type DropdownMenuId = "marketing-lab" | "ai-research" | "research-methods";
+
+interface DropdownConfig {
+  parentHref: string;
+  headerVi: string;
+  headerEn: string;
+  headerZh: string;
+  alignRight?: boolean;
+  items: SubMenuItem[];
+  headerColor: string;
+  subActiveClass: string;
+  subIconActive: string;
+  subIconIdle: string;
+  mobileActiveBtn: string;
+  mobileSubActive: string;
+}
+
+const DROPDOWN_CONFIGS: Record<DropdownMenuId, DropdownConfig> = {
+  "marketing-lab": {
+    parentHref: "/marketing-lab",
+    headerVi: "Thực hành Nghiên cứu Marketing",
+    headerEn: "Marketing Research Lab",
+    headerZh: "市场营销研究实验室",
+    items: MARKETING_LAB_SUBITEMS,
+    headerColor: "text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/50",
+    subActiveClass: "bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-200 ring-1 ring-purple-200 dark:ring-purple-800",
+    subIconActive: "bg-purple-600 text-white",
+    subIconIdle: "bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400",
+    mobileActiveBtn: "bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800",
+    mobileSubActive: "bg-purple-600 text-white",
+  },
+  "ai-research": {
+    parentHref: "/ai-nghien-cuu",
+    headerVi: "AI trong Nghiên cứu Khoa học",
+    headerEn: "AI in Scientific Research",
+    headerZh: "AI 赋能科学研究",
+    items: AI_RESEARCH_SUBITEMS,
+    headerColor: "text-cyan-700 dark:text-cyan-400 hover:bg-cyan-50 dark:hover:bg-cyan-950/50",
+    subActiveClass: "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 ring-1 ring-cyan-200 dark:ring-cyan-800",
+    subIconActive: "bg-cyan-600 text-white",
+    subIconIdle: "bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400",
+    mobileActiveBtn: "bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800",
+    mobileSubActive: "bg-cyan-600 text-white",
+  },
+  "research-methods": {
+    parentHref: "/phuong-phap-nghien-cuu",
+    headerVi: "Phòng Lab Phương pháp Nghiên cứu",
+    headerEn: "Research Methodology Lab",
+    headerZh: "科研方法实验室",
+    alignRight: true,
+    items: RESEARCH_METHODS_SUBITEMS,
+    headerColor: "text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/50",
+    subActiveClass: "bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 ring-1 ring-amber-200 dark:ring-amber-800",
+    subIconActive: "bg-amber-600 text-white",
+    subIconIdle: "bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400",
+    mobileActiveBtn: "bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800",
+    mobileSubActive: "bg-amber-600 text-white",
+  },
+};
+
+function isDropdownId(id: string): id is DropdownMenuId {
+  return id === "marketing-lab" || id === "ai-research" || id === "research-methods";
+}
+
 const NAV_ITEMS = [
   {
     id: "home",
@@ -143,9 +331,9 @@ const NAV_ITEMS = [
   {
     id: "marketing-lab",
     href: "/marketing-lab",
-    labelVi: "Thực hành",
-    labelEn: "Practice",
-    labelZh: "实训",
+    labelVi: "Thực hành Marketing",
+    labelEn: "Marketing Lab",
+    labelZh: "营销实验室",
     icon: FlaskConical,
     match: (p: string) =>
       p.startsWith("/marketing-lab") || p.startsWith("/database-lab"),
@@ -155,7 +343,7 @@ const NAV_ITEMS = [
   },
   {
     id: "ai-research",
-    href: "/ai-nghien-cuu/hoach-dinh",
+    href: "/ai-nghien-cuu",
     labelVi: "AI Nghiên cứu",
     labelEn: "AI Research",
     labelZh: "AI 科研",
@@ -203,25 +391,22 @@ export default function SiteNavTabs({
   const activeLang: SupportedLanguage = languageMode ?? ctx.lang;
   const hrefFor = (href: string) => withLocalePrefix(href, activeLang);
 
-  const [aiMenuOpen, setAiMenuOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [openMenu, setOpenMenu] = useState<DropdownMenuId | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setAiMenuOpen(false);
+    setOpenMenu(null);
   }, [rawPathname]);
 
   useEffect(() => {
     const onOutsideClick = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setAiMenuOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setAiMenuOpen(false);
+      if (e.key === "Escape") setOpenMenu(null);
     };
     document.addEventListener("mousedown", onOutsideClick);
     document.addEventListener("keydown", onKeyDown);
@@ -231,22 +416,23 @@ export default function SiteNavTabs({
     };
   }, []);
 
-  const handleMouseEnter = () => {
+  const handleMouseEnter = (id: DropdownMenuId) => {
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
-    setAiMenuOpen(true);
+    setOpenMenu(id);
   };
 
   const handleMouseLeave = () => {
     closeTimerRef.current = setTimeout(() => {
-      setAiMenuOpen(false);
+      setOpenMenu(null);
     }, 150);
   };
 
   return (
     <nav
+      ref={navRef}
       aria-label={pickLabel(activeLang, "Điều hướng chính", "Primary navigation", "主导航")}
       className={`hidden lg:flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shrink-0 ${className}`}
     >
@@ -254,13 +440,16 @@ export default function SiteNavTabs({
         const Icon = item.icon;
         const isActive = item.match(pathname);
 
-        if (item.id === "ai-research") {
+        if (isDropdownId(item.id)) {
+          const menuId = item.id;
+          const cfg = DROPDOWN_CONFIGS[menuId];
+          const isOpen = openMenu === menuId;
+
           return (
             <div
               key={item.id}
-              ref={dropdownRef}
               className="relative"
-              onMouseEnter={handleMouseEnter}
+              onMouseEnter={() => handleMouseEnter(menuId)}
               onMouseLeave={handleMouseLeave}
             >
               <div
@@ -271,9 +460,9 @@ export default function SiteNavTabs({
                 }`}
               >
                 <Link
-                  href={hrefFor("/ai-nghien-cuu")}
+                  href={hrefFor(cfg.parentHref)}
                   aria-current={isActive ? "page" : undefined}
-                  onClick={() => setAiMenuOpen(false)}
+                  onClick={() => setOpenMenu(null)}
                   className="pl-2 xl:pl-2.5 pr-1 py-1.5 flex items-center gap-1.5"
                 >
                   <Icon
@@ -289,23 +478,23 @@ export default function SiteNavTabs({
                 <button
                   type="button"
                   aria-haspopup="menu"
-                  aria-expanded={aiMenuOpen}
+                  aria-expanded={isOpen}
                   aria-label={pickLabel(
                     activeLang,
-                    "Mở menu con AI Nghiên cứu",
-                    "Toggle AI Research submenu",
-                    "展开 AI 科研子菜单",
+                    `Mở menu con ${item.labelVi}`,
+                    `Toggle ${item.labelEn} submenu`,
+                    `展开 ${item.labelZh} 子菜单`,
                   )}
                   onClick={(e) => {
                     e.stopPropagation();
-                    setAiMenuOpen((prev) => !prev);
+                    setOpenMenu((prev) => (prev === menuId ? null : menuId));
                   }}
                   className="pr-1.5 pl-0.5 py-1.5 flex items-center cursor-pointer"
                 >
                   <ChevronDown
                     size={13}
                     className={`shrink-0 transition-transform duration-150 ${
-                      aiMenuOpen ? "rotate-180" : ""
+                      isOpen ? "rotate-180" : ""
                     } ${
                       isActive
                         ? item.iconColor
@@ -315,35 +504,27 @@ export default function SiteNavTabs({
                 </button>
               </div>
 
-              {aiMenuOpen && (
-                <div className="absolute left-0 top-full pt-2 z-50">
+              {isOpen && (
+                <div
+                  className={`absolute ${cfg.alignRight ? "right-0" : "left-0"} top-full pt-2 z-50`}
+                >
                   <div
                     role="menu"
-                    aria-label={pickLabel(
-                      activeLang,
-                      "Các mục AI trong Nghiên cứu",
-                      "AI in Research sections",
-                      "AI 科研功能模块",
-                    )}
-                    className="w-72 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/10 dark:shadow-black/40 p-2 space-y-1"
+                    aria-label={pickLabel(activeLang, cfg.headerVi, cfg.headerEn, cfg.headerZh)}
+                    className="w-76 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/10 dark:shadow-black/40 p-2 space-y-1"
                   >
                     <Link
-                      href={hrefFor("/ai-nghien-cuu")}
+                      href={hrefFor(cfg.parentHref)}
                       role="menuitem"
-                      onClick={() => setAiMenuOpen(false)}
-                      className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 transition"
+                      onClick={() => setOpenMenu(null)}
+                      className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[10px] font-mono uppercase tracking-widest font-bold transition ${cfg.headerColor}`}
                     >
                       <span>
-                        {pickLabel(
-                          activeLang,
-                          "AI trong Nghiên cứu Khoa học",
-                          "AI in Scientific Research",
-                          "AI 赋能科学研究",
-                        )}
+                        {pickLabel(activeLang, cfg.headerVi, cfg.headerEn, cfg.headerZh)}
                       </span>
                       <span>→</span>
                     </Link>
-                    {AI_RESEARCH_SUBITEMS.map((sub) => {
+                    {cfg.items.map((sub) => {
                       const SubIcon = sub.icon;
                       const subActive = pathname === sub.href;
                       return (
@@ -351,18 +532,16 @@ export default function SiteNavTabs({
                           key={sub.id}
                           href={hrefFor(sub.href)}
                           role="menuitem"
-                          onClick={() => setAiMenuOpen(false)}
+                          onClick={() => setOpenMenu(null)}
                           className={`flex items-start gap-2.5 px-2.5 py-2 rounded-xl transition ${
                             subActive
-                              ? "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 ring-1 ring-cyan-200 dark:ring-cyan-800"
+                              ? cfg.subActiveClass
                               : "text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80"
                           }`}
                         >
                           <div
                             className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
-                              subActive
-                                ? "bg-cyan-600 text-white"
-                                : "bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400"
+                              subActive ? cfg.subIconActive : cfg.subIconIdle
                             }`}
                           >
                             <SubIcon size={14} />
@@ -423,11 +602,13 @@ export function MobileSiteNavBar({
   const activeLang: SupportedLanguage = languageMode ?? ctx.lang;
   const hrefFor = (href: string) => withLocalePrefix(href, activeLang);
 
-  const [mobileAiOpen, setMobileAiOpen] = useState(false);
+  const [mobileMenu, setMobileMenu] = useState<DropdownMenuId | null>(null);
 
   useEffect(() => {
-    setMobileAiOpen(false);
+    setMobileMenu(null);
   }, [rawPathname]);
+
+  const activeMobileCfg = mobileMenu ? DROPDOWN_CONFIGS[mobileMenu] : null;
 
   return (
     <div className="no-print lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070B14]/95 backdrop-blur">
@@ -439,25 +620,29 @@ export function MobileSiteNavBar({
           const Icon = item.icon;
           const isActive = item.match(pathname);
 
-          if (item.id === "ai-research") {
+          if (isDropdownId(item.id)) {
+            const menuId = item.id;
+            const cfg = DROPDOWN_CONFIGS[menuId];
+            const isOpen = mobileMenu === menuId;
+
             return (
               <div
                 key={item.id}
                 className={`rounded-lg text-xs font-semibold transition flex items-center whitespace-nowrap shrink-0 ${
-                  isActive || mobileAiOpen
-                    ? "bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800"
+                  isActive || isOpen
+                    ? cfg.mobileActiveBtn
                     : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent"
                 }`}
               >
                 <Link
-                  href={hrefFor("/ai-nghien-cuu")}
-                  onClick={() => setMobileAiOpen(false)}
+                  href={hrefFor(cfg.parentHref)}
+                  onClick={() => setMobileMenu(null)}
                   className="pl-2.5 pr-1 py-1 flex items-center gap-1"
                 >
                   <Icon
                     size={13}
                     className={`shrink-0 ${
-                      isActive || mobileAiOpen
+                      isActive || isOpen
                         ? item.iconColor
                         : "text-slate-400 dark:text-slate-500"
                     }`}
@@ -466,21 +651,19 @@ export function MobileSiteNavBar({
                 </Link>
                 <button
                   type="button"
-                  aria-expanded={mobileAiOpen}
+                  aria-expanded={isOpen}
                   aria-label={pickLabel(
                     activeLang,
-                    "Mở menu con AI Nghiên cứu",
-                    "Toggle AI Research submenu",
-                    "展开 AI 科研子菜单",
+                    `Mở menu con ${item.labelVi}`,
+                    `Toggle ${item.labelEn} submenu`,
+                    `展开 ${item.labelZh} 子菜单`,
                   )}
-                  onClick={() => setMobileAiOpen((prev) => !prev)}
+                  onClick={() => setMobileMenu((prev) => (prev === menuId ? null : menuId))}
                   className="pr-2 pl-0.5 py-1 flex items-center cursor-pointer"
                 >
                   <ChevronDown
                     size={12}
-                    className={`transition-transform ${
-                      mobileAiOpen ? "rotate-180" : ""
-                    }`}
+                    className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
                   />
                 </button>
               </div>
@@ -512,19 +695,19 @@ export function MobileSiteNavBar({
         })}
       </nav>
 
-      {mobileAiOpen && (
+      {activeMobileCfg && (
         <div className="px-3 pb-2.5 pt-1 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-1.5 bg-slate-50/70 dark:bg-slate-950/60">
-          {AI_RESEARCH_SUBITEMS.map((sub) => {
+          {activeMobileCfg.items.map((sub) => {
             const SubIcon = sub.icon;
             const subActive = pathname === sub.href;
             return (
               <Link
                 key={sub.id}
                 href={hrefFor(sub.href)}
-                onClick={() => setMobileAiOpen(false)}
+                onClick={() => setMobileMenu(null)}
                 className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition ${
                   subActive
-                    ? "bg-cyan-600 text-white"
+                    ? activeMobileCfg.mobileSubActive
                     : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800"
                 }`}
               >

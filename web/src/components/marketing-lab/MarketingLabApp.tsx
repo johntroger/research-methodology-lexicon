@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, Suspense } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
@@ -33,6 +34,15 @@ import {
 } from "@/lib/marketing-lab-algorithms";
 
 const STORAGE_PROJECTS_KEY = "rv_mkt_lab_projects_v1";
+const STORAGE_HANDOFF_KEY = "rv_mkt_lab_handoff_v1";
+const STORAGE_SCREENING_KEY = "rv_mkt_lab_screening_docs_v1";
+
+const LAB_ROUTE_MAP: Record<LabTab, string> = {
+  pcc: "/marketing-lab/pcc",
+  boolean: "/marketing-lab/boolean",
+  database: "/marketing-lab/data-prisma",
+  screening: "/marketing-lab/screening",
+};
 
 const METHODOLOGY_LINKS = [
   {
@@ -129,6 +139,27 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
   }, [siteLang]);
 
   useEffect(() => {
+    setActiveLab(initialLab);
+  }, [initialLab]);
+
+  useEffect(() => {
+    try {
+      const rawHandoff = sessionStorage.getItem(STORAGE_HANDOFF_KEY);
+      if (rawHandoff) {
+        setHandoffPayload(JSON.parse(rawHandoff));
+        sessionStorage.removeItem(STORAGE_HANDOFF_KEY);
+      }
+      const rawDocs = sessionStorage.getItem(STORAGE_SCREENING_KEY);
+      if (rawDocs) {
+        setScreeningDocs(JSON.parse(rawDocs));
+        sessionStorage.removeItem(STORAGE_SCREENING_KEY);
+      }
+    } catch {
+      // ignore sessionStorage errors
+    }
+  }, [initialLab]);
+
+  useEffect(() => {
     const labParam = searchParams.get("lab");
     if (
       labParam === "boolean" ||
@@ -193,7 +224,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
 
   const switchLab = (lab: LabTab) => {
     setActiveLab(lab);
-    router.replace(withLocalePrefix(`/marketing-lab?lab=${lab}`, siteLang), {
+    router.push(withLocalePrefix(LAB_ROUTE_MAP[lab], siteLang), {
       scroll: false,
     });
   };
@@ -201,11 +232,15 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
   const handleHandoffToBoolean = useCallback(
     (payload: HandoffPayload) => {
       setHandoffPayload(payload);
+      try {
+        sessionStorage.setItem(STORAGE_HANDOFF_KEY, JSON.stringify(payload));
+      } catch {
+        // ignore
+      }
       setActiveLab("boolean");
-      router.replace(withLocalePrefix("/marketing-lab?lab=boolean", siteLang), {
-        scroll: false,
+      router.push(withLocalePrefix(LAB_ROUTE_MAP.boolean, siteLang), {
+        scroll: true,
       });
-      window.scrollTo({ top: 0, behavior: "smooth" });
     },
     [router, siteLang]
   );
@@ -213,12 +248,15 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
   const handleSendToScreening = useCallback(
     (docs: ScreeningDoc[]) => {
       setScreeningDocs(docs);
+      try {
+        sessionStorage.setItem(STORAGE_SCREENING_KEY, JSON.stringify(docs));
+      } catch {
+        // ignore
+      }
       setActiveLab("screening");
-      router.replace(
-        withLocalePrefix("/marketing-lab?lab=screening", siteLang),
-        { scroll: false }
-      );
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      router.push(withLocalePrefix(LAB_ROUTE_MAP.screening, siteLang), {
+        scroll: true,
+      });
       showToast(
         t(
           `Đã nạp ${docs.length} bài vào Xưởng Sàng lọc TF-IDF`,
@@ -347,8 +385,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto max-w-full">
-              <div
-                role="tablist"
+              <nav
                 aria-label={tx({ vi: "Chuyển đổi phòng thực hành", en: "Switch practice lab", zh: "切换实训实验室" })}
                 className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold"
               >
@@ -359,23 +396,22 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
                     { id: "database", label: tx({ vi: "03. Data & PRISMA", en: "03. Data & PRISMA", zh: "03. 数据库与 PRISMA" }), active: "bg-white dark:bg-[#087f79] text-[#087f79] dark:text-white shadow-xs" },
                     { id: "screening", label: tx({ vi: "04. Screening AI", en: "04. Screening AI", zh: "04. AI 筛选" }), active: "bg-white dark:bg-cyan-600 text-cyan-700 dark:text-white shadow-xs" },
                   ] as const
-                ).map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeLab === t.id}
-                    onClick={() => switchLab(t.id)}
-                    className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap ${
-                      activeLab === t.id
-                        ? t.active
+                ).map((item) => (
+                  <Link
+                    key={item.id}
+                    href={withLocalePrefix(LAB_ROUTE_MAP[item.id], siteLang)}
+                    aria-current={activeLab === item.id ? "page" : undefined}
+                    onClick={() => setActiveLab(item.id)}
+                    className={`px-2.5 py-1.5 rounded-lg transition whitespace-nowrap ${
+                      activeLab === item.id
+                        ? item.active
                         : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
-                    {t.label}
-                  </button>
+                    {item.label}
+                  </Link>
                 ))}
-              </div>
+              </nav>
 
               <button
                 type="button"
