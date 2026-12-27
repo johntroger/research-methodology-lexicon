@@ -70812,10 +70812,129 @@
         "snowballing-citation-chaining",
         "systematic-literature-review"
       ]
+    },
+    {
+      "id": "discrete-choice-experiment-dce",
+      "term": "Discrete Choice Experiment (DCE)",
+      "vietnamese": "Thí nghiệm Lựa chọn Rời rạc",
+      "vietnamese_variants": [
+        "Thí nghiệm lựa chọn rời rạc (DCE)",
+        "Choice-Based Conjoint (CBC)",
+        "Mô hình lựa chọn rời rạc"
+      ],
+      "domain_tags": [
+        "Suy luận Nhân quả & Thực nghiệm",
+        "Kinh tế học Hành vi",
+        "Marketing"
+      ],
+      "domain_tags_en": [
+        "Causal Inference & Experiments",
+        "Behavioral Economics",
+        "Marketing"
+      ],
+      "category": "Causal Inference & Experiments",
+      "core_definition": "Thiết kế thực nghiệm khảo sát dựa trên Lý thuyết Hữu dụng Ngẫu nhiên (Random Utility Theory — McFadden, 1974), trong đó người tham gia chọn phương án ưa thích nhất từ một tập hợp các kịch bản giả định (choice sets) thay đổi đồng thời nhiều thuộc tính và mức giá để ước lượng giá trị biên (part-worth utility) và mức sẵn lòng chi trả (WTP).",
+      "core_definition_en": "A stated-preference experimental design grounded in Random Utility Theory (McFadden, 1974), in which respondents repeatedly choose their preferred alternative from choice sets varying systematically across product or policy attributes to estimate part-worth utilities and willingness to pay (WTP).",
+      "operational_mechanism": "1. Xác định các thuộc tính (attributes) và mức độ (levels) qua nghiên cứu định tính.\n2. Thiết kế ma trận trực giao hoặc D-efficient design (Ngene / idefix) nhằm tối đa hóa thông tin Fisher.\n3. Trình bày các bộ lựa chọn (thường 8–12 choice tasks, kèm phương án không chọn opt-out).\n4. Ước lượng bằng Conditional Logit, Mixed Logit (Random Parameters Logit) hoặc Latent Class Logit để nắm bắt tính bất đồng nhất thị hiếu.",
+      "operational_mechanism_en": "1. Identify relevant attributes and levels via qualitative formative work.\n2. Construct an orthogonal or D-efficient experimental design (e.g., Ngene, idefix) to minimize parameter variance.\n3. Administer repeated choice tasks (typically 8–12 sets, ideally including an opt-out option).\n4. Estimate part-worth utilities and WTP via Conditional Logit, Mixed Logit (Random Parameters Logit), or Latent Class Logit.",
+      "benchmarks": "D-error càng nhỏ càng tốt; quy tắc Orme: n >= 500 * c / (t * a) (c: số mức tối đa, t: số choice tasks, a: số phương án mỗi task); báo cáo log-likelihood, McFadden pseudo-R², AIC/BIC và khoảng tin cậy Krinsky-Robb hoặc Delta method cho WTP.",
+      "benchmarks_en": "Minimize D-error in experimental design; Orme rule of thumb n >= 500 * c / (t * a); report log-likelihood, McFadden pseudo-R^2, AIC/BIC, and Krinsky-Robb or Delta-method confidence intervals for WTP.",
+      "pitfalls": "Quá tải nhận thức nếu đưa quá 6–7 thuộc tính hoặc >12 câu hỏi lựa chọn; thiên lệch giả định (hypothetical bias) khi không dùng cheap-talk script; hoặc bỏ qua phương án opt-out khiến ước lượng cầu bị phóng đại.",
+      "pitfalls_en": "Cognitive overload from exceeding 6–7 attributes or 12 choice tasks; hypothetical bias without cheap-talk scripts; and omitting an opt-out alternative, which inflates predicted market demand.",
+      "seminal_citation": "McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), Frontiers in Econometrics (pp. 105–142). Academic Press.",
+      "apa_reference": "McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), Frontiers in Econometrics (pp. 105–142). Academic Press. / Train, K. E. (2009). Discrete choice methods with simulation (2nd ed.). Cambridge University Press.",
+      "related_terms": [
+        "conjoint-analysis",
+        "randomized-controlled-trial",
+        "latent-class-analysis-lca"
+      ],
+      "stt": 91,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
+    },
+    {
+      "id": "q-methodology",
+      "term": "Q-Methodology",
+      "vietnamese": "Phương pháp Q",
+      "vietnamese_variants": [
+        "Phương pháp luận Q",
+        "Kỹ thuật sắp xếp Q-sort",
+        "Phân tích nhân tố đảo (Inverted Factor Analysis)"
+      ],
+      "domain_tags": [
+        "Phương pháp Hỗn hợp",
+        "Nghiên cứu Định tính",
+        "Tâm lý học"
+      ],
+      "domain_tags_en": [
+        "Mixed Methods",
+        "Qualitative Inquiry",
+        "Psychology"
+      ],
+      "category": "Mixed Methods",
+      "core_definition": "Phương pháp nghiên cứu hỗn hợp do William Stephenson (1935) đề xuất nhằm đo lường có hệ thống tính chủ quan (subjectivity) của con người thông qua việc yêu cầu người tham gia sắp xếp một tập hợp các phát biểu (Q-set) vào lưới phân phối chuẩn cưỡng bức (Q-sort), sau đó chạy phân tích nhân tố đảo (inverted factor analysis) theo người tham gia thay vì theo biến số.",
+      "core_definition_en": "A mixed-methods approach introduced by William Stephenson (1935) for the systematic study of human subjectivity, in which participants rank-order a curated set of statements (Q-set) onto a forced quasi-normal grid (Q-sort), followed by by-person (inverted) factor analysis to reveal shared viewpoints.",
+      "operational_mechanism": "1. Xây dựng tập phát ngôn (Concourse) từ phỏng vấn và tài liệu rồi tinh lọc thành Q-set (thường 30–60 phát biểu).\n2. Chọn mẫu P-set có chủ đích (thường 20–50 người đại diện đa dạng góc nhìn).\n3. Thực hiện Q-sorting trên lưới cưỡng bức (vd: từ -4 đến +4) kèm phỏng vấn ngắn sau khi xếp.\n4. Phân tích nhân tố đảo (Centroid/PCA + xoay Varimax/thủ công) để nhận diện các nhóm quan điểm (factors), phát biểu đồng thuận (consensus) và phát biểu phân hóa (distinguishing statements).",
+      "operational_mechanism_en": "1. Collect a broad concourse of statements and distill a balanced Q-set (typically 30–60 statements).\n2. Recruit a purposive P-set (typically 20–50 participants representing diverse perspectives).\n3. Conduct Q-sorting onto a forced quasi-normal grid (e.g., -4 to +4) paired with post-sort interviews.\n4. Run by-person factor analysis (Centroid/PCA with Varimax or judgmental rotation) to extract shared viewpoints, consensus statements, and distinguishing statements.",
+      "benchmarks": "Eigenvalue >= 1.00; mỗi nhân tố có tối thiểu 2–3 Q-sort tải thuần túy (pure loadings vượt ngưỡng 2.58 / sqrt(N_items) ở p < 0.01); giải thích phương sai tổng thường >= 35–40%; diễn giải bằng cả Z-score, mảng nhân tố (factor arrays) và lời giải thích định tính sau sắp xếp.",
+      "benchmarks_en": "Eigenvalue >= 1.00; at least 2–3 significantly loading Q-sorts per factor (exceeding 2.58 / sqrt(N_items) at p < 0.01); cumulative explained variance typically >= 35–40%; interpret holistically using factor arrays, Z-scores, and post-sort qualitative interviews.",
+      "pitfalls": "Diễn giải kết quả Q-Methodology như tỷ lệ phổ biến trong tổng thể dân số (Q-Methodology khám phá cấu trúc các quan điểm tồn tại chứ không suy rộng tỷ lệ % dân số); bỏ qua phỏng vấn sau Q-sort làm mất chiều sâu ngữ cảnh.",
+      "pitfalls_en": "Misinterpreting factor proportions as population prevalence (Q-methodology identifies the range of shared viewpoints rather than population percentages), or omitting post-sort interviews needed to interpret why participants ranked key statements at the extremes.",
+      "seminal_citation": "Watts, S., & Stenner, P. (2012). Doing Q methodological research: Theory, method and interpretation. Sage.",
+      "apa_reference": "Stephenson, W. (1935). Technique of factor analysis. Nature, 136(3434), 297. / Watts, S., & Stenner, P. (2012). Doing Q methodological research: Theory, method and interpretation. Sage.",
+      "related_terms": [
+        "exploratory-factor-analysis-efa",
+        "pragmatism",
+        "thematic-analysis"
+      ],
+      "stt": 92,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
+    },
+    {
+      "id": "mahalanobis-distance",
+      "term": "Mahalanobis Distance",
+      "vietnamese": "Khoảng cách Mahalanobis",
+      "vietnamese_variants": [
+        "Khoảng cách Mahalanobis (D²)",
+        "Phát hiện ngoại lai đa biến Mahalanobis"
+      ],
+      "domain_tags": [
+        "Phương pháp Định lượng",
+        "Thống kê Ứng dụng",
+        "Làm sạch Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "Quantitative Methodology",
+        "Applied Statistics",
+        "Data Cleaning"
+      ],
+      "category": "Quantitative Methodology",
+      "core_definition": "Thước đo khoảng cách đa biến giữa một điểm quan sát và tâm phân phối (centroid) của tập dữ liệu có tính đến ma trận hiệp phương sai giữa các biến (Mahalanobis, 1936), giúp phát hiện các giá trị ngoại lai đa biến (multivariate outliers) mà các ngưỡng đơn biến (Z-score / IQR) bỏ sót.",
+      "core_definition_en": "A scale-invariant multivariate distance metric measuring how far an observation lies from the multivariate centroid of a distribution while accounting for the covariance structure among variables (Mahalanobis, 1936), widely used to detect multivariate outliers invisible to univariate Z-score checks.",
+      "operational_mechanism": "Tính D² = (x - mu)^T * Sigma^(-1) * (x - mu), trong đó x là vector quan sát, mu là vector trung bình và Sigma là ma trận hiệp phương sai. Dưới giả định phân phối chuẩn đa biến, D² tuân theo phân phối Chi-square với bậc tự do df bằng số biến p.",
+      "operational_mechanism_en": "Computed as D^2 = (x - mu)^T * Sigma^(-1) * (x - mu), where x is an observation vector, mu is the mean vector, and Sigma is the covariance matrix. Under multivariate normality, D^2 follows a chi-square distribution with df equal to the number of variables p.",
+      "benchmarks": "Ngưỡng phổ biến trong tâm lý học và quản trị: p < 0.001 theo phân phối Chi-square với df = số biến liên tục (Tabachnick & Fidell, 2019). Nên kết hợp đánh giá tác động (Cook's distance) và kiểm tra độ nhạy có/không có ngoại lai trước khi quyết định loại bỏ.",
+      "benchmarks_en": "Standard conservative cutoff is chi-square p < 0.001 with df = number of continuous variables (Tabachnick & Fidell, 2019). Pair with influence diagnostics (Cook's distance) and report sensitivity analyses with and without flagged cases before deletion.",
+      "pitfalls": "Xóa tự động toàn bộ quan sát vượt ngưỡng D² mà không kiểm tra xem đó là lỗi nhập liệu, phản hồi cẩu thả hay một phân khúc thực thụ; hiệu ứng che khuất (masking effect) khi nhiều ngoại lai cùng làm lệch ma trận hiệp phương sai.",
+      "pitfalls_en": "Mechanically deleting every observation exceeding the D^2 threshold without distinguishing data errors from legitimate extreme subpopulations, or ignoring masking effects where clustered outliers distort the sample covariance matrix.",
+      "seminal_citation": "Mahalanobis, P. C. (1936). On the generalized distance in statistics. Proceedings of the National Institute of Sciences of India, 2(1), 49–55.",
+      "apa_reference": "Mahalanobis, P. C. (1936). On the generalized distance in statistics. Proceedings of the National Institute of Sciences of India, 2(1), 49–55. / Tabachnick, B. G., & Fidell, L. S. (2019). Using multivariate statistics (7th ed.). Pearson.",
+      "related_terms": [
+        "skewness-and-kurtosis",
+        "multicollinearity-vif",
+        "acquiescence-bias-straightlining"
+      ],
+      "stt": 93,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
     }
   ],
-  "last_updated": "2026-12-28T06:10:00.000Z",
+  "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
-  "count": 1729,
-  "total_terms": 1756
+  "count": 1759,
+  "total_terms": 1759
 }

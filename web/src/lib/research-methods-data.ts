@@ -1604,6 +1604,391 @@ export const RESEARCH_METHODS: ResearchMethodItem[] = [
       labelEn: "Get fsQCA R prompt",
     },
   },
+  {
+    slug: "necessary-condition-analysis",
+    code: "27",
+    group: "computational",
+    nameVi: "Phân tích Điều kiện Cần (NCA)",
+    nameEn: "Necessary Condition Analysis (NCA)",
+    shortName: "NCA",
+    aiShiftLevel: "augment",
+    goalTags: ["test-model", "explore"],
+    dataTags: ["survey", "panel-secondary"],
+    summaryVi:
+      "Xác định các yếu tố bắt buộc phải có ('must-have') để đạt được mức kết quả mục tiêu, vượt qua giới hạn logic trung bình cộng bù trừ của hồi quy và SEM.",
+    summaryEn:
+      "Identifies must-have bottleneck conditions required to achieve target outcome levels, complementing average-effect sufficiency logic in regression and SEM.",
+    whenToUseVi:
+      "Lý tưởng khi kết hợp với PLS-SEM (Richter et al., 2020) hoặc fsQCA để phân biệt yếu tố 'có thì tốt hơn' (should-have) với yếu tố 'thiếu là thất bại' (must-have).",
+    whenToUseEn:
+      "Ideal alongside PLS-SEM (Richter et al., 2020) or fsQCA to separate 'should-have' determinants from non-compensatory 'must-have' bottlenecks.",
+    seminalCitations: [
+      "Dul, J. (2016). Necessary condition analysis (NCA): Logic and methodology of 'necessary but not sufficient' causality. Organizational Research Methods, 19(1), 10–52.",
+      "Richter, N. F., Schubring, S., Hauff, S., Ringle, C. M., & Sarstedt, M. (2020). When predictors of outcomes are necessary: Guidelines for the combined use of PLS-SEM and NCA. Industrial Management & Data Systems, 120(12), 2243–2267.",
+    ],
+    workflowComparison: [
+      {
+        phaseVi: "Ước lượng đường trần (Ceiling Line)",
+        phaseEn: "Ceiling Line Estimation",
+        traditionalVi: "Chạy thủ công gói NCA trong R để vẽ biểu đồ phân tán và đường trần CE-FDH / CR-FDH.",
+        traditionalEn: "Manual scripting in R's NCA package to fit CE-FDH and CR-FDH ceiling lines.",
+        aiAugmentedVi: "AI sinh script tái lập kết hợp điểm biến tiềm ẩn từ PLS-SEM (seminr) sang NCA kèm kiểm định hoán vị 10.000 lần và kiểm tra ngoại lai đường trần.",
+        aiAugmentedEn: "AI pipelines latent variable scores from PLS-SEM directly into NCA with 10,000-permutation tests and ceiling-outlier diagnostics.",
+      },
+      {
+        phaseVi: "Diễn giải Bảng cổ chai (Bottleneck)",
+        phaseEn: "Bottleneck Table Interpretation",
+        traditionalVi: "Đọc thủ công từng mức ngưỡng 10%–100% và viết hàm ý quản trị.",
+        traditionalEn: "Manually translating percentile bottleneck thresholds into managerial rules.",
+        aiAugmentedVi: "Tự động chuyển hóa bảng Bottleneck thành lộ trình ưu tiên đầu tư nguồn lực theo từng nấc mục tiêu KPI.",
+        aiAugmentedEn: "Translates bottleneck tables into phased resource-allocation roadmaps tied to target outcome tiers.",
+      },
+    ],
+    aiBreakthroughVi:
+      "Tự động hóa trọn gói quy trình **PLS-SEM + NCA** (trích latent scores, chạy permutation p-value, lọc ceiling outliers và tạo bảng Bottleneck chuẩn tạp chí Q1).",
+    aiBreakthroughEn:
+      "Automates end-to-end **PLS-SEM + NCA** workflows including permutation testing, ceiling-outlier checks, and publication-ready bottleneck tables.",
+    traditionalTools: ["R (NCA)", "SmartPLS 4"],
+    aiTools: ["Claude / ChatGPT (R NCA + seminr pipeline)"],
+    q1PitfallsVi: [
+      "Chỉ báo cáo effect size d mà quên kiểm định ý nghĩa thống kê bằng permutation test (10.000 mẫu, p < 0.05).",
+      "Không kiểm tra ngoại lai ở góc trên bên trái (ceiling zone) làm thổi phồng hoặc bóp méo hiệu ứng d.",
+    ],
+    q1PitfallsEn: [
+      "Reporting effect size d without running the permutation significance test (10,000 resamples, p < 0.05).",
+      "Ignoring single outliers in the upper-left empty space that artificially inflate or collapse ceiling effect sizes.",
+    ],
+    relatedDictTerms: [
+      { id: "necessary-condition-analysis", label: "NCA" },
+      { id: "effect-size-d-in-nca", label: "NCA Effect Size (d)" },
+    ],
+    relatedAiRoute: {
+      href: "/ai-nghien-cuu/prompt",
+      labelVi: "Prompt viết script PLS-SEM + NCA",
+      labelEn: "Get PLS-SEM + NCA prompt",
+    },
+  },
+  {
+    slug: "double-causal-ml",
+    code: "28",
+    group: "causal",
+    nameVi: "Học máy Nhân quả & Double ML (DML / Causal Forests)",
+    nameEn: "Causal Machine Learning & Double ML (DML / Causal Forests)",
+    shortName: "DoubleML",
+    aiShiftLevel: "transform",
+    goalTags: ["causal", "test-model"],
+    dataTags: ["panel-secondary", "survey"],
+    summaryVi:
+      "Kết hợp suy luận nhân quả kinh tế lượng với thuật toán học máy (Random Forests, Gradient Boosting, Lasso) để kiểm soát hàng trăm biến nhiễu phi tuyến và ước lượng hiệu ứng bất đồng nhất CATE.",
+    summaryEn:
+      "Combines econometric causal inference with machine learning (Random Forests, GBM, Lasso) to control high-dimensional nonlinear confounders and estimate heterogeneous treatment effects (CATE).",
+    whenToUseVi:
+      "Khi có rất nhiều biến kiểm soát (high-dimensional controls), mối quan hệ phi tuyến phức tạp, hoặc cần khám phá chính sách/can thiệp tác động mạnh nhất lên phân khúc nào (CATE).",
+    whenToUseEn:
+      "Use when facing high-dimensional nonlinear confounders or when targeting heterogeneous treatment effects (CATE) across subgroups in large observational or experimental datasets.",
+    seminalCitations: [
+      "Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. The Econometrics Journal, 21(1), C1–C68.",
+      "Wager, S., & Athey, S. (2018). Estimation and inference of heterogeneous treatment effects using random forests. Journal of the American Statistical Association, 113(523), 1228–1242.",
+    ],
+    workflowComparison: [
+      {
+        phaseVi: "Khử nhiễu & Cross-fitting",
+        phaseEn: "Orthogonalization & Cross-Fitting",
+        traditionalVi: "Tự chọn biến kiểm soát thủ công theo cảm tính và giả định quan hệ tuyến tính trong OLS.",
+        traditionalEn: "Ad-hoc linear covariate selection prone to functional-form misspecification.",
+        aiAugmentedVi: "Dùng Neyman orthogonalization + K-fold cross-fitting (`DoubleML` / `EconML`) để loại thiên lệch regularization và suy luận khoảng tin cậy chuẩn.",
+        aiAugmentedEn: "Applies Neyman orthogonalization with K-fold cross-fitting (`DoubleML`/`EconML`) to achieve root-N valid inference despite ML nuisance estimators.",
+      },
+      {
+        phaseVi: "Phân tích hiệu ứng dị biệt (CATE)",
+        phaseEn: "Heterogeneous Effects (CATE)",
+        traditionalVi: "Tự cắt phân nhóm thủ công (subgroup analysis) dễ dính lỗi p-hacking.",
+        traditionalEn: "Manual subgroup slicing vulnerable to multiple-testing and p-hacking.",
+        aiAugmentedVi: "Dùng Honest Causal Forests (`grf`) kèm kiểm định calibration / AUTOC để phát hiện chính xác phân khúc hưởng lợi cao nhất.",
+        aiAugmentedEn: "Honest Causal Forests (`grf`) with omnibus calibration and TOC/AUTOC tests uncover valid treatment heterogeneity.",
+      },
+    ],
+    aiBreakthroughVi:
+      "Bản thân phương pháp là bước nhảy vọt giao thoa AI × Kinh tế lượng: vừa giữ chuẩn suy luận nhân quả không chệch, vừa tận dụng sức mạnh học phi tuyến của Machine Learning.",
+    aiBreakthroughEn:
+      "Inherently fuses ML predictive power with econometric causal identification, enabling unbiased ATE/CATE inference in high-dimensional settings.",
+    traditionalTools: ["R (grf, DoubleML)", "Python (EconML, DoubleML, DoWhy)"],
+    aiTools: ["Causal Forests (grf)", "EconML / DoubleML", "Claude / ChatGPT (pipeline audit)"],
+    q1PitfallsVi: [
+      "ML KHÔNG thể tự giải quyết biến nhiễu không quan sát được (unobserved confounding) — vẫn bắt buộc phải có chiến lược định danh (CIA, IV, hoặc RCT).",
+      "Bỏ qua cross-fitting khiến sai số chuẩn bị bóp méo do overfitting của mô hình nuisance.",
+    ],
+    q1PitfallsEn: [
+      "ML cannot fix unobserved confounding—identification still rests on unconfoundedness, IV, or randomization.",
+      "Omitting cross-fitting induces regularization and overfitting bias in treatment effect standard errors.",
+    ],
+    relatedDictTerms: [
+      { id: "double-machine-learning", label: "Double Machine Learning" },
+      { id: "causal-forest", label: "Causal Forest" },
+    ],
+    relatedAiRoute: {
+      href: "/ai-nghien-cuu/hoach-dinh",
+      labelVi: "Hoạch định nghiên cứu Causal ML",
+      labelEn: "Plan Causal ML study",
+    },
+  },
+  {
+    slug: "discrete-choice-conjoint",
+    code: "29",
+    group: "causal",
+    nameVi: "Thí nghiệm Lựa chọn Rời rạc & Conjoint (DCE / CBC)",
+    nameEn: "Discrete Choice Experiments & Conjoint Analysis (DCE / CBC)",
+    shortName: "DCE / Conjoint",
+    aiShiftLevel: "augment",
+    goalTags: ["causal", "test-model"],
+    dataTags: ["survey"],
+    summaryVi:
+      "Đặt người tham gia vào chuỗi tình huống lựa chọn đa thuộc tính (choice sets) dựa trên Lý thuyết Hữu dụng Ngẫu nhiên để đo lường tầm quan trọng thuộc tính và Mức sẵn lòng chi trả (WTP).",
+    summaryEn:
+      "Presents respondents with multi-attribute choice tasks grounded in Random Utility Theory to estimate causal part-worth utilities, attribute importance, and Willingness to Pay (WTP).",
+    whenToUseVi:
+      "Cực mạnh trong Marketing, Kinh tế hành vi, Chính sách công và Y tế khi cần đo sự đánh đổi (trade-off) giữa giá, nhãn sinh thái, thương hiệu hoặc gói chính sách chưa xuất hiện trên thị trường.",
+    whenToUseEn:
+      "Ideal in marketing, behavioral economics, public policy, and health economics for quantifying attribute trade-offs and WTP for novel products or policies.",
+    seminalCitations: [
+      "McFadden, D. (1974). Conditional logit analysis of qualitative choice behavior. In P. Zarembka (Ed.), Frontiers in Econometrics (pp. 105–142). Academic Press.",
+      "Train, K. E. (2009). Discrete choice methods with simulation (2nd ed.). Cambridge University Press.",
+    ],
+    workflowComparison: [
+      {
+        phaseVi: "Thiết kế ma trận D-efficient",
+        phaseEn: "D-Efficient Design",
+        traditionalVi: "Thiết kế thủ công dễ bị trùng tổ hợp chi phối (dominant alternatives) hoặc quá nhiều choice tasks.",
+        traditionalEn: "Manual choice-set construction risks dominant alternatives and respondent fatigue.",
+        aiAugmentedVi: "Dùng thuật toán tối ưu D-error (`idefix`, `Ngene`) và AI kiểm thử độ dễ hiểu của thẻ lựa chọn (choice cards) trước khi chạy pilot.",
+        aiAugmentedEn: "Bayesian D-efficient optimization (`idefix`/`Ngene`) combined with AI cognitive-load auditing of choice cards prior to piloting.",
+      },
+      {
+        phaseVi: "Ước lượng Mixed Logit & WTP",
+        phaseEn: "Mixed Logit & WTP Estimation",
+        traditionalVi: "Chạy Conditional Logit cơ bản (dễ vi phạm giả định IIA).",
+        traditionalEn: "Basic Conditional Logit prone to IIA violations.",
+        aiAugmentedVi: "Tự động sinh script `apollo` / `mlogit` chạy Mixed Logit (WTP-space), Latent Class Logit và mô phỏng thị phần kịch bản.",
+        aiAugmentedEn: "Reproducible `apollo`/`mlogit` scripts estimating WTP-space Mixed Logit, Latent Class Logit, and market-share simulations.",
+      },
+    ],
+    aiBreakthroughVi:
+      "Rút ngắn thiết kế thí nghiệm D-efficient, tự động hóa kiểm tra giả định IIA, ước lượng Mixed Logit trong không gian WTP và mô phỏng thị phần tương tác.",
+    aiBreakthroughEn:
+      "Accelerates D-efficient choice-set construction, WTP-space Mixed Logit estimation, and counterfactual market-share simulation.",
+    traditionalTools: ["R (apollo, mlogit, idefix)", "Sawtooth Software", "Ngene", "Stata (mixlogit)"],
+    aiTools: ["Claude / ChatGPT (apollo & idefix scripts)", "Python (Biogeme)"],
+    q1PitfallsVi: [
+      "Đưa quá 6–7 thuộc tính hoặc >12 câu hỏi lựa chọn gây mệt mỏi nhận thức (attribute non-attendance).",
+      "Không có phương án 'Không chọn' (opt-out) và không dùng cheap-talk script để giảm thiên lệch giả định (hypothetical bias).",
+    ],
+    q1PitfallsEn: [
+      "Exceeding 6–7 attributes or 12 choice tasks triggers cognitive fatigue and attribute non-attendance.",
+      "Omitting an opt-out option or cheap-talk script inflates willingness-to-pay via hypothetical bias.",
+    ],
+    relatedDictTerms: [
+      { id: "discrete-choice-experiment-dce", label: "Discrete Choice Experiment (DCE)" },
+      { id: "conjoint-analysis", label: "Conjoint Analysis" },
+    ],
+    relatedAiRoute: {
+      href: "/ai-nghien-cuu/prompt",
+      labelVi: "Prompt thiết kế kịch bản DCE",
+      labelEn: "Get DCE design prompt",
+    },
+  },
+  {
+    slug: "latent-class-profile-analysis",
+    code: "30",
+    group: "quantitative",
+    nameVi: "Phân tích Lớp Ẩn & Hồ sơ Ẩn (LCA / LPA / FIMIX-PLS)",
+    nameEn: "Latent Class & Latent Profile Analysis (LCA / LPA / FIMIX-PLS)",
+    shortName: "LCA / LPA",
+    aiShiftLevel: "accelerate",
+    goalTags: ["explore", "test-model"],
+    dataTags: ["survey", "panel-secondary"],
+    summaryVi:
+      "Phương pháp hướng con người (person-centered) giúp phát hiện các phân khúc ẩn đồng nhất bên trong dữ liệu mà phân tích hướng biến số (variable-centered) truyền thống bỏ qua.",
+    summaryEn:
+      "Person-centered finite mixture modeling that uncovers unobserved homogeneous subpopulations hidden within aggregate variable-centered analyses.",
+    whenToUseVi:
+      "Khi nghi ngờ tồn tại nhiều nhóm khách hàng/nhân viên có cấu trúc hành vi khác biệt rõ rệt, hoặc cần kiểm chứng tính bất đồng nhất ẩn (unobserved heterogeneity) trong SEM bằng FIMIX-PLS.",
+    whenToUseEn:
+      "Use when theoretical or empirical heterogeneity suggests distinct latent consumer/employee profiles, or to audit unobserved heterogeneity in SEM via FIMIX-PLS.",
+    seminalCitations: [
+      "Nylund, K. L., Asparouhov, T., & Muthén, B. O. (2007). Deciding on the number of classes in latent class analysis and growth mixture modeling: A Monte Carlo simulation study. Structural Equation Modeling, 14(4), 535–569.",
+      "Spurk, D., Hirschi, A., Wang, M., Valero, D., & Kauffeld, S. (2020). Latent profile analysis: A review and 'how to' guide of its application within vocational behavior research. Journal of Vocational Behavior, 120, 103445.",
+    ],
+    workflowComparison: [
+      {
+        phaseVi: "Chọn số lượng lớp tối ưu (K)",
+        phaseEn: "Class Enumeration",
+        traditionalVi: "Chạy lặp thủ công từng mô hình K = 1..6 trong Mplus và chép tay bảng AIC/BIC/BLRT.",
+        traditionalEn: "Manually running sequential K = 1..6 Mplus models and transcribing fit indices.",
+        aiAugmentedVi: "AI sinh script `tidyLPA` / `MplusAutomation` tự chạy K = 1..7, tổng hợp bảng AIC, BIC, SABIC, Entropy, LMR/BLRT và vẽ biểu đồ profile tự động.",
+        aiAugmentedEn: "Automates K = 1..7 enumeration via `tidyLPA`/`MplusAutomation`, tabulating BIC, SABIC, Entropy, and BLRT with profile plots.",
+      },
+      {
+        phaseVi: "Liên kết biến tiền đề & kết quả",
+        phaseEn: "Antecedents & Distal Outcomes",
+        traditionalVi: "Gán cứng nhãn lớp (hard classify-analyze) rồi chạy ANOVA làm lệch sai số chuẩn.",
+        traditionalEn: "Naive hard classify-analyze causing classification-error bias.",
+        aiAugmentedVi: "Triển khai đúng quy trình 3 bước hiện đại (R3STEP cho biến tiền đề, BCH cho biến kết quả) để bảo toàn bất định phân loại.",
+        aiAugmentedEn: "Implements bias-adjusted 3-step procedures (R3STEP for predictors, BCH for distal outcomes) preserving classification uncertainty.",
+      },
+    ],
+    aiBreakthroughVi:
+      "Tự động hóa trọn gói bảng so sánh mô hình K-lớp, kiểm tra hội tụ đa điểm khởi tạo (random starts) và sinh trực quan hóa biểu đồ hồ sơ chuẩn tạp chí.",
+    aiBreakthroughEn:
+      "Streamlines multi-class model enumeration, multi-start convergence checks, and publication-grade latent profile visualization.",
+    traditionalTools: ["Mplus", "R (tidyLPA, poLCA, mclust)", "SmartPLS 4 (FIMIX-PLS)"],
+    aiTools: ["Claude / ChatGPT (MplusAutomation & tidyLPA scripts)"],
+    q1PitfallsVi: [
+      "Chỉ dựa vào Entropy cao mà bỏ qua BIC/SABIC, kiểm định BLRT và tính diễn giải lý thuyết của lớp nhỏ (< 5% mẫu).",
+      "Gán cứng phân loại (modal assignment) rồi chạy hồi quy thông thường thay vì dùng phương pháp R3STEP / BCH.",
+    ],
+    q1PitfallsEn: [
+      "Selecting class count on Entropy alone while ignoring BIC/SABIC, BLRT, and small spurious classes (< 5% of sample).",
+      "Using naive modal class assignment in downstream regressions instead of bias-adjusted R3STEP or BCH.",
+    ],
+    relatedDictTerms: [
+      { id: "latent-class-analysis-lca", label: "LCA" },
+      { id: "latent-profile-analysis-lpa", label: "LPA" },
+      { id: "fimix-pls", label: "FIMIX-PLS" },
+    ],
+    relatedAiRoute: {
+      href: "/ai-nghien-cuu/prompt",
+      labelVi: "Prompt chạy LPA / FIMIX-PLS",
+      labelEn: "Get LPA / FIMIX-PLS prompt",
+    },
+  },
+  {
+    slug: "bayesian-modeling",
+    code: "31",
+    group: "quantitative",
+    nameVi: "Mô hình hóa & Suy luận Bayes (Bayesian Inference / MCMC)",
+    nameEn: "Bayesian Modeling & Inference (MCMC / Stan)",
+    shortName: "Bayesian",
+    aiShiftLevel: "augment",
+    goalTags: ["test-model", "simulate"],
+    dataTags: ["survey", "panel-secondary"],
+    summaryVi:
+      "Cập nhật niềm tin tiên nghiệm (prior) bằng dữ liệu thực nghiệm (likelihood) để thu được phân phối hậu nghiệm (posterior) trực quan và khoảng tin cậy Bayes (Credible Interval), khắc phục hạn chế của p-value truyền thống.",
+    summaryEn:
+      "Updates prior knowledge with observed likelihood to yield full posterior distributions and intuitive Credible Intervals, overcoming null-hypothesis p-value limitations.",
+    whenToUseVi:
+      "Rất hiệu quả khi cỡ mẫu vừa/nhỏ, mô hình phân cấp phức tạp khó hội tụ bằng ML, cần lượng hóa trực tiếp bằng chứng ủng hộ giả thuyết không ($BF_{01}$), hoặc muốn tích hợp tri thức từ các nghiên cứu trước.",
+    whenToUseEn:
+      "Ideal for complex hierarchical models, small-to-moderate samples, quantifying evidence for null hypotheses (Bayes Factors), or formally incorporating prior meta-analytic knowledge.",
+    seminalCitations: [
+      "Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., & Rubin, D. B. (2013). Bayesian data analysis (3rd ed.). Chapman and Hall/CRC.",
+      "McElreath, R. (2020). Statistical rethinking: A Bayesian course with examples in R and Stan (2nd ed.). CRC Press.",
+    ],
+    workflowComparison: [
+      {
+        phaseVi: "Đặc tả Prior & lấy mẫu MCMC",
+        phaseEn: "Prior Specification & MCMC",
+        traditionalVi: "Viết mã Stan/JAGS phức tạp và mất nhiều giờ tinh chỉnh divergent transitions.",
+        traditionalEn: "Hand-coding low-level Stan/JAGS models and debugging divergent transitions.",
+        aiAugmentedVi: "AI sinh nhanh mã `brms` (R) / `PyMC` (Python) kèm prior predictive checks, R-hat, ESS và posterior predictive checks tự động.",
+        aiAugmentedEn: "Generates clean `brms`/`PyMC` code with automated prior/posterior predictive checks, R-hat, and ESS diagnostics.",
+      },
+      {
+        phaseVi: "Kiểm tra độ nhạy Prior",
+        phaseEn: "Prior Sensitivity Analysis",
+        traditionalVi: "Thường chỉ chạy một bộ prior mặc định nên dễ bị phản biện chất vấn tính chủ quan.",
+        traditionalEn: "Single default prior run easily criticized as subjective.",
+        aiAugmentedVi: "Tự động chạy lưới so sánh giữa weakly informative, skeptical và informative priors kèm LOO-CV.",
+        aiAugmentedEn: "Runs systematic prior-sensitivity grids (weakly informative vs. skeptical) alongside LOO-CV model comparison.",
+      },
+    ],
+    aiBreakthroughVi:
+      "Xóa rào cản kỹ thuật khi chuyển từ Frequentist sang Bayesian (`brms`/`PyMC`), tự động chẩn đoán hội tụ MCMC và kiểm tra độ nhạy prior chuẩn WAMBS.",
+    aiBreakthroughEn:
+      "Lowers technical barriers to `brms`/`PyMC` Bayesian workflows with automated MCMC diagnostics and WAMBS prior-sensitivity reporting.",
+    traditionalTools: ["R (brms, rstan, blavaan)", "Python (PyMC, Stan)", "JASP"],
+    aiTools: ["Claude / ChatGPT (brms & PyMC diagnostics)"],
+    q1PitfallsVi: [
+      "Dùng flat prior mù quáng dẫn đến kết quả vô lý hoặc không chạy prior predictive checks.",
+      "Bỏ qua chẩn đoán hội tụ MCMC (R-hat <= 1.01, Bulk/Tail ESS >= 400, không có divergent transitions).",
+    ],
+    q1PitfallsEn: [
+      "Using default flat priors without prior predictive checks or theoretical justification.",
+      "Omitting MCMC convergence checks (R-hat <= 1.01, Bulk/Tail ESS >= 400, zero divergent transitions).",
+    ],
+    relatedDictTerms: [
+      { id: "bayesian-inference-paradigm", label: "Bayesian Inference" },
+      { id: "bayesian-credible-interval", label: "Credible Interval" },
+    ],
+    relatedAiRoute: {
+      href: "/ai-nghien-cuu/prompt",
+      labelVi: "Prompt viết mã brms / PyMC",
+      labelEn: "Get brms / PyMC prompt",
+    },
+  },
+  {
+    slug: "q-methodology",
+    code: "32",
+    group: "mixed",
+    nameVi: "Phương pháp Q (Q-Methodology)",
+    nameEn: "Q-Methodology (Systematic Study of Subjectivity)",
+    shortName: "Q-Method",
+    aiShiftLevel: "augment",
+    goalTags: ["explore", "test-model"],
+    dataTags: ["text-interview", "survey"],
+    summaryVi:
+      "Kết hợp định tính và phân tích nhân tố đảo (by-person factor analysis) qua kỹ thuật sắp xếp thẻ Q-sort để nhận diện có hệ thống các luồng quan điểm chủ quan trong một cộng đồng chuyên môn hoặc nhóm bên liên quan.",
+    summaryEn:
+      "Bridges qualitative nuance and inverted (by-person) factor analysis via Q-sorting to systematically uncover shared subjective viewpoints among stakeholders.",
+    whenToUseVi:
+      "Xuất sắc khi muốn hiểu sâu các luồng quan điểm trái chiều về chính sách, đạo đức AI, bền vững hay văn hóa tổ chức trên mẫu P-set tinh gọn (25–50 người) có cấu trúc chặt chẽ.",
+    whenToUseEn:
+      "Excels at mapping contested stakeholder perspectives on policy, AI ethics, sustainability, or organizational change with purposive samples of 25–50 participants.",
+    seminalCitations: [
+      "Watts, S., & Stenner, P. (2012). Doing Q methodological research: Theory, method and interpretation. Sage.",
+      "Brown, S. R. (1980). Political subjectivity: Applications of Q methodology in political science. Yale University Press.",
+    ],
+    workflowComparison: [
+      {
+        phaseVi: "Tinh lọc Concourse → Q-set",
+        phaseEn: "Concourse to Q-Set Sampling",
+        traditionalVi: "Tự đọc hàng trăm trích dẫn và rút gọn thủ công xuống 40–50 phát biểu dễ mất cân bằng chiều.",
+        traditionalEn: "Manual statement pruning risking unbalanced coverage of viewpoints.",
+        aiAugmentedVi: "Dùng AI nhóm chủ đề từ kho concourse, phát hiện phát biểu trùng lặp/đa nghĩa và cân bằng ma trận thiết kế Fisher block.",
+        aiAugmentedEn: "AI clusters concourse statements, flags redundant/double-barreled items, and verifies balanced Fisher-block coverage.",
+      },
+      {
+        phaseVi: "Phân tích nhân tố đảo & diễn giải",
+        phaseEn: "By-Person Factor Analysis",
+        traditionalVi: "Chạy PQMethod / KADE rồi đối chiếu thủ công Z-score với phỏng vấn sau Q-sort.",
+        traditionalEn: "Running KADE/qmethod and manually cross-referencing factor arrays with post-sort interviews.",
+        aiAugmentedVi: "Chạy `qmethod` (R) / KADE và dùng AI đối chiếu nhanh distinguishing statements với trích dẫn phỏng vấn sau sắp xếp (với kiểm duyệt của nhà nghiên cứu).",
+        aiAugmentedEn: "Combines R `qmethod`/KADE factor arrays with AI-assisted cross-indexing of post-sort interview rationales under researcher control.",
+      },
+    ],
+    aiBreakthroughVi:
+      "Tăng độ bao quát và cân bằng khi rút trích Q-set từ concourse lớn, đồng thời hỗ trợ liên kết mảng Z-score với lời giải thích định tính sau Q-sort.",
+    aiBreakthroughEn:
+      "Strengthens Q-set concourse balance and streamlines holistic factor interpretation linking Z-scores with post-sort qualitative quotes.",
+    traditionalTools: ["KADE", "PQMethod", "R (qmethod)", "EQ Web Sort"],
+    aiTools: ["Claude / ChatGPT (concourse balancing & R qmethod)"],
+    q1PitfallsVi: [
+      "Suy diễn tỷ lệ % người thuộc mỗi nhân tố ra tổng thể dân số (Q-Methodology khám phá cấu trúc quan điểm, không đo tỷ lệ dân số).",
+      "Thiếu phỏng vấn giải thích ngay sau khi xếp các thẻ ở hai cực (+4 / -4) làm diễn giải nhân tố bị hời hợt.",
+    ],
+    q1PitfallsEn: [
+      "Claiming factor proportions generalize to population prevalence (Q-methodology maps viewpoint structures, not population frequencies).",
+      "Skipping post-sort interviews explaining extreme rankings (+4 / -4), weakening qualitative factor interpretation.",
+    ],
+    relatedDictTerms: [
+      { id: "q-methodology", label: "Q-Methodology" },
+      { id: "pragmatism", label: "Pragmatism" },
+    ],
+    relatedAiRoute: {
+      href: "/ai-nghien-cuu/prompt",
+      labelVi: "Prompt xây dựng Q-set cân bằng",
+      labelEn: "Get Q-set design prompt",
+    },
+  },
 ];
 
 export function getMethodBySlug(slug: string): ResearchMethodItem | undefined {

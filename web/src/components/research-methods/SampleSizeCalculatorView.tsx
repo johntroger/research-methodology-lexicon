@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import {
   Calculator,
   Copy,
@@ -12,6 +12,8 @@ import {
   AlertTriangle,
   Users,
   BookOpen,
+  ArrowLeftRight,
+  Table2,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
@@ -41,6 +43,76 @@ export default function SampleSizeCalculatorView({
   const [params, setParams] = useState<SampleCalcParams>(DEFAULT_SAMPLE_PARAMS);
   const [codeTab, setCodeTab] = useState<"gpower" | "r" | "python">("gpower");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [esInputKind, setEsInputKind] = useState<"d" | "r" | "f2" | "eta2" | "or">("d");
+  const [esInputVal, setEsInputVal] = useState<number>(0.5);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const designParam = new URLSearchParams(window.location.search).get("design");
+    if (designParam && SAMPLE_DESIGNS.some((d) => d.id === designParam)) {
+      setParams((prev) => ({ ...prev, design: designParam as SampleDesignId }));
+    }
+  }, []);
+
+  const convertedEs = useMemo(() => {
+    const v = Number(esInputVal) || 0;
+    let d = 0.5;
+    if (esInputKind === "d") d = Math.max(0.01, Math.min(4, Math.abs(v)));
+    else if (esInputKind === "r") {
+      const r = Math.max(0.01, Math.min(0.95, Math.abs(v)));
+      d = (2 * r) / Math.sqrt(1 - r * r);
+    } else if (esInputKind === "f2") {
+      const f2 = Math.max(0.001, Math.min(4, Math.abs(v)));
+      const r2 = f2 / (1 + f2);
+      const r = Math.sqrt(r2);
+      d = (2 * r) / Math.sqrt(1 - r * r);
+    } else if (esInputKind === "eta2") {
+      const e2 = Math.max(0.001, Math.min(0.9, Math.abs(v)));
+      const f = Math.sqrt(e2 / (1 - e2));
+      d = 2 * f;
+    } else if (esInputKind === "or") {
+      const or = Math.max(1.01, Math.min(50, v));
+      d = (Math.log(or) * Math.sqrt(3)) / Math.PI;
+    }
+    const r = d / Math.sqrt(d * d + 4);
+    const r2 = r * r;
+    const f2 = r2 / Math.max(0.0001, 1 - r2);
+    const eta2 = r2;
+    const or = Math.exp((d * Math.PI) / Math.sqrt(3));
+    return {
+      d: d.toFixed(3),
+      r: r.toFixed(3),
+      f2: f2.toFixed(3),
+      eta2: eta2.toFixed(3),
+      or: or.toFixed(2),
+    };
+  }, [esInputKind, esInputVal]);
+
+  const sensitivityMatrix = useMemo(() => {
+    const powers: (0.8 | 0.85 | 0.9 | 0.95)[] = [0.8, 0.85, 0.9, 0.95];
+    const mults = [
+      { labelVi: "Nhỏ (-25%)", labelEn: "Conservative (-25%)", labelZh: "保守 (-25%)", factor: 0.75 },
+      { labelVi: "Kỳ vọng (100%)", labelEn: "Target (100%)", labelZh: "目标 (100%)", factor: 1.0 },
+      { labelVi: "Lạc quan (+25%)", labelEn: "Optimistic (+25%)", labelZh: "乐观 (+25%)", factor: 1.25 },
+    ];
+    return mults.map((m) => ({
+      ...m,
+      cells: powers.map((pw) => {
+        const next: SampleCalcParams = {
+          ...params,
+          direction: "apriori",
+          power: pw,
+          minBeta: Math.max(0.06, Math.min(0.6, params.minBeta * m.factor)),
+          cohensD: Math.max(0.1, Math.min(1.5, params.cohensD * m.factor)),
+          cohensF: Math.max(0.08, Math.min(0.8, params.cohensF * m.factor)),
+          cohensF2: Math.max(0.02, Math.min(0.5, params.cohensF2 * m.factor)),
+          didMdeSd: Math.max(0.05, Math.min(1.0, params.didMdeSd * m.factor)),
+        };
+        const out = computeSampleSizeSuite(next);
+        return { power: pw, n: out.recommendedN };
+      }),
+    }));
+  }, [params]);
 
   const patch = (next: Partial<SampleCalcParams>) =>
     setParams((prev) => ({ ...prev, ...next }));
@@ -953,6 +1025,133 @@ export default function SampleSizeCalculatorView({
             <pre className="p-4 text-xs font-mono text-slate-100 whitespace-pre-wrap overflow-x-auto leading-relaxed">
               {activeCode}
             </pre>
+          </div>
+
+          {/* Effect Size Converter + Sensitivity Matrix (Q1 Appendix Ready) */}
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-xs font-bold text-slate-900 dark:text-white inline-flex items-center gap-1.5">
+                  <ArrowLeftRight size={14} className="text-amber-600" />
+                  <span>
+                    {t(
+                      "Bộ chuyển đổi Effect Size (d ↔ r ↔ f² ↔ η² ↔ OR)",
+                      "Effect Size Converter (d ↔ r ↔ f² ↔ η² ↔ OR)",
+                      "效应量实时换算器 (d ↔ r ↔ f² ↔ η² ↔ OR)"
+                    )}
+                  </span>
+                </div>
+                <GlossaryLink slug="effect-size" compact />
+              </div>
+              <div className="flex items-center gap-2">
+                <select
+                  value={esInputKind}
+                  onChange={(e) =>
+                    setEsInputKind(e.target.value as "d" | "r" | "f2" | "eta2" | "or")
+                  }
+                  className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-bold"
+                >
+                  <option value="d">Cohen&apos;s d</option>
+                  <option value="r">Pearson r</option>
+                  <option value="f2">Cohen&apos;s f²</option>
+                  <option value="eta2">Eta² (η²)</option>
+                  <option value="or">Odds Ratio (OR)</option>
+                </select>
+                <input
+                  type="number"
+                  step="0.05"
+                  value={esInputVal}
+                  onChange={(e) => setEsInputVal(Number(e.target.value))}
+                  className="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-bold"
+                />
+              </div>
+              <div className="grid grid-cols-5 gap-1.5 text-center">
+                {[
+                  { k: "d", v: convertedEs.d },
+                  { k: "r", v: convertedEs.r },
+                  { k: "f²", v: convertedEs.f2 },
+                  { k: "η²", v: convertedEs.eta2 },
+                  { k: "OR", v: convertedEs.or },
+                ].map((item) => (
+                  <div
+                    key={item.k}
+                    className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+                  >
+                    <div className="text-[10px] font-mono text-slate-500">{item.k}</div>
+                    <div className="text-xs font-mono font-bold text-amber-700 dark:text-amber-400">
+                      {item.v}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {activeMeta.supportsDirections && (
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white inline-flex items-center gap-1.5">
+                    <Table2 size={14} className="text-indigo-600" />
+                    <span>
+                      {t(
+                        "Ma trận Độ nhạy Cỡ mẫu (Effect × Power)",
+                        "Sample Size Sensitivity Matrix (Effect × Power)",
+                        "样本量敏感性矩阵（效应量 × 统计功效）"
+                      )}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const md = [
+                        "| Effect Scenario | Power 80% | Power 85% | Power 90% | Power 95% |",
+                        "|---|---:|---:|---:|---:|",
+                        ...sensitivityMatrix.map(
+                          (row) =>
+                            `| ${row.labelEn} | ${row.cells.map((c) => c.n).join(" | ")} |`
+                        ),
+                      ].join("\n");
+                      copyItem("sens-matrix", md);
+                    }}
+                    className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    {copiedKey === "sens-matrix" ? <Check size={11} /> : <Copy size={11} />}
+                    <span>Markdown</span>
+                  </button>
+                </div>
+                <table className="w-full text-[11px] text-right">
+                  <thead className="text-slate-500 font-mono">
+                    <tr>
+                      <th className="text-left pb-1">{t("Kịch bản", "Scenario", "情景")}</th>
+                      <th className="pb-1">80%</th>
+                      <th className="pb-1">85%</th>
+                      <th className="pb-1">90%</th>
+                      <th className="pb-1">95%</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                    {sensitivityMatrix.map((row) => (
+                      <tr key={row.labelEn}>
+                        <td className="text-left py-1.5 font-sans font-semibold text-slate-700 dark:text-slate-300">
+                          {t(row.labelVi, row.labelEn, row.labelZh)}
+                        </td>
+                        {row.cells.map((c) => (
+                          <td
+                            key={c.power}
+                            className={`py-1.5 ${
+                              row.factor === 1 && Math.abs(c.power - params.power) < 0.01
+                                ? "font-bold text-amber-700 dark:text-amber-400"
+                                : "text-slate-700 dark:text-slate-300"
+                            }`}
+                          >
+                            {c.n}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </div>
       </div>

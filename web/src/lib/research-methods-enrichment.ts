@@ -858,6 +858,210 @@ export const METHOD_ENRICHMENTS: Record<string, MethodEnrichment> = {
       "Present Fiss configuration tables (● / ⊗) with coverage and consistency.",
     ],
   },
+  "necessary-condition-analysis": {
+    sampleAndDataVi:
+      "Dùng trực tiếp điểm biến tiềm ẩn chuẩn hóa từ PLS-SEM (n ≥ 150–300) hoặc dữ liệu định lượng/nhị phân có thang đo rõ ràng. Chạy kiểm định hoán vị (permutation test) tối thiểu 10.000 lần.",
+    sampleAndDataEn:
+      "Uses standardized latent scores from PLS-SEM (n ≥ 150–300) or continuous/ordinal archival data, evaluated with at least 10,000 permutation resamples.",
+    benchmarksVi: [
+      "Effect size d: 0 < d < 0.10 (nhỏ), 0.10 ≤ d < 0.30 (trung bình), 0.30 ≤ d < 0.50 (lớn), d ≥ 0.50 (rất lớn) kèm p < 0.05 (Dul, 2016).",
+      "Báo cáo song song cả hai đường trần CE-FDH (bậc thang) và CR-FDH (tuyến tính) cùng độ chính xác đường trần (ceiling accuracy ≥ 95%).",
+      "Trình bày Bảng Cổ chai (Bottleneck Table) tại các mốc 0%–100% kết quả mục tiêu.",
+    ],
+    benchmarksEn: [
+      "Effect size d: 0 < d < 0.10 (small), 0.10 ≤ d < 0.30 (medium), 0.30 ≤ d < 0.50 (large), d ≥ 0.50 (very large) with permutation p < 0.05 (Dul, 2016).",
+      "Report both CE-FDH and CR-FDH ceiling lines alongside ceiling accuracy (≥ 95%).",
+      "Include a Bottleneck Table across 0%–100% target outcome levels.",
+    ],
+    exampleStudyVi:
+      "Nghiên cứu 360 doanh nghiệp SME: PLS-SEM cho thấy Năng lực số và Văn hóa đổi mới đều có β dương, nhưng NCA chỉ ra chỉ Năng lực số là điều kiện cần bắt buộc (d = 0.24, p < 0.001) để đạt mức chuyển đổi số ≥ 70%.",
+    exampleStudyEn:
+      "Study of 360 SMEs: PLS-SEM showed positive β for both Digital Capability and Innovation Culture, yet NCA proved only Digital Capability is a must-have bottleneck (d = 0.24, p < 0.001) for achieving ≥ 70% digital maturity.",
+    sampleTopicVi: "Xác định các điều kiện cần (must-have) để doanh nghiệp SME chuyển đổi số thành công (PLS-SEM + NCA)",
+    sampleTopicEn: "Identifying must-have necessary conditions for SME digital transformation success (PLS-SEM + NCA)",
+    aiPromptTemplateVi: `Tôi kết hợp PLS-SEM và Necessary Condition Analysis (NCA) cho đề tài: [ĐỀ TÀI].\nHãy viết script R dùng gói NCA trên file latent_scores.csv để ước lượng CE-FDH, CR-FDH, kiểm định hoán vị 10.000 lần và xuất Bottleneck Table.`,
+    aiPromptTemplateEn: `Write an R script using the NCA package on latent_scores.csv for [ĐỀ TÀI], estimating CE-FDH and CR-FDH ceilings, 10,000 permutation tests, and a Bottleneck Table.`,
+    reportingChecklistVi: [
+      "Giải thích rõ bản chất logic điều kiện cần (in kind & in degree) so với logic hiệu ứng trung bình.",
+      "Báo cáo d (CE-FDH & CR-FDH), p-value hoán vị 10.000 lần và kiểm tra ngoại lai vùng trần.",
+      "Đính kèm Bảng Bottleneck và đối chiếu kết quả giữa PLS-SEM và NCA (ma trận 4 ô của Richter et al., 2020).",
+    ],
+    reportingChecklistEn: [
+      "Clearly distinguish necessary-condition logic from average-effect sufficiency logic.",
+      "Report CE-FDH & CR-FDH effect sizes d, 10,000-resample permutation p-values, and ceiling-outlier checks.",
+      "Present the Bottleneck Table and Richter et al. (2020) combined PLS-SEM/NCA interpretation matrix.",
+    ],
+  },
+  "double-causal-ml": {
+    sampleAndDataVi:
+      "Phù hợp dữ liệu quan sát hoặc thí nghiệm quy mô vừa–lớn (n ≥ 1.000–50.000+) với số lượng lớn biến kiểm soát (p từ 20 đến hàng trăm biến) để khai thác lợi thế học phi tuyến và cross-fitting.",
+    sampleAndDataEn:
+      "Best suited to medium-to-large observational or experimental datasets (n ≥ 1,000–50,000+) with high-dimensional covariates (20 to hundreds of features) for cross-fitted ML nuisance estimation.",
+    benchmarksVi: [
+      "Dùng K-fold cross-fitting (K = 5 hoặc 10) với Neyman-orthogonal score (PLR / IRM / PLIV).",
+      "Kiểm tra độ ổn định ATE giữa ít nhất 3 thuật toán nuisance (Lasso, Random Forest, XGBoost).",
+      "Với CATE (Causal Forests): báo cáo kiểm định omnibus calibration (best linear projection) và đường cong RATE/AUTOC.",
+    ],
+    benchmarksEn: [
+      "Use K-fold cross-fitting (K = 5 or 10) with Neyman-orthogonal scores (PLR/IRM/PLIV).",
+      "Verify ATE stability across at least 3 nuisance learners (Lasso, Random Forest, XGBoost).",
+      "For Causal Forests CATE: report omnibus calibration tests and RATE/AUTOC targeting curves.",
+    ],
+    exampleStudyVi:
+      "Dữ liệu 18.500 khách hàng ngân hàng: dùng DoubleML (XGBoost + Random Forest) ước lượng tác động nhân quả của gói tư vấn tài chính AI, sau đó dùng `grf` Causal Forests xác định phân khúc có CATE cao gấp 2.4 lần trung bình.",
+    exampleStudyEn:
+      "Panel of 18,500 retail banking clients: DoubleML (XGBoost & Random Forest) estimated the causal ATE of AI financial advisory, and `grf` Causal Forests pinpointed a segment with 2.4x higher CATE.",
+    sampleTopicVi: "Ước lượng hiệu ứng nhân quả dị biệt (CATE) của trợ lý tư vấn AI lên hành vi đầu tư cá nhân bằng DoubleML",
+    sampleTopicEn: "Estimating heterogeneous causal effects (CATE) of AI robo-advisors on retail investment behavior via DoubleML",
+    aiPromptTemplateVi: `Tôi ứng dụng Double Machine Learning (DoubleML) / Causal Forests cho đề tài: [ĐỀ TÀI].\nHãy viết mã Python (doubleml/econml) hoặc R (grf) có K-fold cross-fitting, so sánh 3 learners (Lasso, RF, XGBoost) và kiểm tra overlap (propensity score).`,
+    aiPromptTemplateEn: `Write reproducible Python (doubleml/econml) or R (grf) code for [ĐỀ TÀI] with 5-fold cross-fitting, 3 nuisance learners (Lasso, RF, XGBoost), and propensity overlap diagnostics.`,
+    reportingChecklistVi: [
+      "Trình bày rõ giả định định danh nhân quả (CIA / Unconfoundedness hoặc IV) tách biệt với thuật toán ML.",
+      "Báo cáo kiểm tra common support / overlap của propensity score và độ nhạy biến nhiễu ẩn (Cinelli & Hazlett).",
+      "Công bố số fold cross-fitting, hyperparameters và tính nhất quán qua các learner khác nhau.",
+    ],
+    reportingChecklistEn: [
+      "Explicitly state causal identification assumptions (CIA/unconfoundedness or IV) separate from ML learners.",
+      "Report propensity overlap checks and unobserved-confounding sensitivity bounds.",
+      "Document cross-fitting folds, learner tuning, and stability across nuisance models.",
+    ],
+  },
+  "discrete-choice-conjoint": {
+    sampleAndDataVi:
+      "Thường n ≥ 250–600 người tham gia (mỗi người làm 8–12 choice tasks → 2.000–7.200 quan sát lựa chọn). Kiểm tra quy tắc Orme: n ≥ 500·c / (t·a) hoặc D-efficient sample calculation (de Bekker-Grob et al., 2015).",
+    sampleAndDataEn:
+      "Typically n ≥ 250–600 respondents completing 8–12 choice tasks each (2,000–7,200 choice observations), verified via Orme's rule n ≥ 500·c/(t·a) or de Bekker-Grob et al. (2015) power calculation.",
+    benchmarksVi: [
+      "Thiết kế D-efficient (Bayesian priors từ pilot n = 30–50); tránh phương án chi phối hoàn toàn.",
+      "Ước lượng Mixed Logit (500–1.000 Halton/Sobol draws) hoặc WTP-space; so sánh AIC/BIC/McFadden R² với MNL.",
+      "Báo cáo khoảng tin cậy 95% của WTP (Krinsky-Robb hoặc Delta method) và tỷ lệ chọn phương án opt-out.",
+    ],
+    benchmarksEn: [
+      "Bayesian D-efficient design informed by a pilot (n = 30–50) with dominance checks.",
+      "Estimate Mixed Logit (500–1,000 Halton/Sobol draws) or WTP-space models; compare AIC/BIC/McFadden R² against MNL.",
+      "Report 95% WTP CIs (Krinsky-Robb or Delta method) and opt-out selection rates.",
+    ],
+    exampleStudyVi:
+      "Thí nghiệm lựa chọn rời rạc trên 420 người tiêu dùng Việt Nam (10 choice sets × 3 phương án + opt-out) ước lượng bằng R `apollo` Mixed Logit cho thấy người mua sẵn sàng trả thêm 14% cho chứng nhận carbon trung tính được kiểm toán độc lập.",
+    exampleStudyEn:
+      "DCE with 420 consumers (10 choice sets × 3 profiles + opt-out) estimated via R `apollo` Mixed Logit revealed a 14% price premium WTP for independently audited carbon-neutral labels.",
+    sampleTopicVi: "Đo lường mức sẵn lòng chi trả (WTP) của người tiêu dùng đối với bao bì trung hòa carbon qua Thí nghiệm Lựa chọn Rời rạc",
+    sampleTopicEn: "Measuring consumer willingness to pay (WTP) for carbon-neutral packaging via a Discrete Choice Experiment",
+    aiPromptTemplateVi: `Tôi thiết kế Discrete Choice Experiment (DCE) cho đề tài: [ĐỀ TÀI].\nHãy đề xuất bảng 4–5 thuộc tính và mức độ (attributes & levels) hợp lý, kịch bản cheap-talk giảm thiên lệch giả định và mã R (apollo) ước lượng Mixed Logit.`,
+    aiPromptTemplateEn: `Design a 4–5 attribute DCE table (attributes & levels) for [ĐỀ TÀI], draft a short cheap-talk script to mitigate hypothetical bias, and provide R apollo Mixed Logit starter code.`,
+    reportingChecklistVi: [
+      "Trình bày đầy đủ bảng thuộc tính/mức độ, nguồn định tính chọn thuộc tính và 1 thẻ lựa chọn mẫu (sample choice card).",
+      "Nêu rõ phương pháp tối ưu thiết kế (D-error), số block, số task/người và có phương án opt-out.",
+      "Báo cáo kiểm tra lựa chọn chi phối (dominance test), thời gian trả lời và số lượng Halton/Sobol draws.",
+    ],
+    reportingChecklistEn: [
+      "Present the full attributes/levels table, formative justification, and an illustrative choice card.",
+      "Document experimental design optimality (D-error), blocking, tasks per respondent, and opt-out framing.",
+      "Report dominance checks, straight-lining/speeders, and simulation draws used in Mixed Logit.",
+    ],
+  },
+  "latent-class-profile-analysis": {
+    sampleAndDataVi:
+      "Nên có n ≥ 300–500 (để đạt lực thống kê cho kiểm định BLRT và phát hiện lớp nhỏ ≥ 5% mẫu; Spurk et al., 2020). Với FIMIX-PLS: sử dụng ngay tập mẫu PLS-SEM (n ≥ 200+).",
+    sampleAndDataEn:
+      "Recommended n ≥ 300–500 for adequate BLRT power and stable small-class recovery (≥ 5% class share; Spurk et al., 2020). For FIMIX-PLS, apply directly to PLS-SEM samples (n ≥ 200+).",
+    benchmarksVi: [
+      "So sánh liên tiếp K = 1..6 lớp theo BIC, SABIC, AIC, Entropy (≥ 0.80 lý tưởng), LMR-LRT & BLRT (p < 0.05).",
+      "Không chấp nhận lớp quá nhỏ (< 5% mẫu hoặc < 25 quan sát) thiếu ý nghĩa lý thuyết.",
+      "Dùng quy trình 3 bước chỉnh sai số phân loại (R3STEP cho biến tiền đề, BCH cho biến kết quả).",
+    ],
+    benchmarksEn: [
+      "Compare K = 1..6 classes via BIC, SABIC, AIC, Entropy (≥ 0.80 ideal), LMR-LRT, and BLRT (p < 0.05).",
+      "Avoid spurious tiny classes (< 5% of sample or < 25 cases) lacking theoretical meaning.",
+      "Use bias-adjusted 3-step methods (R3STEP for predictors, BCH for distal outcomes).",
+    ],
+    exampleStudyVi:
+      "Phân tích hồ sơ ẩn (LPA) trên 540 nhân viên tri thức bằng Mplus/tidyLPA nhận diện 4 hồ sơ tương tác AI ('Người tiên phong', 'Người thận trọng', 'Người phụ thuộc', 'Người kháng cự') khác biệt có ý nghĩa về kiệt sức công việc (BCH χ² = 34.2, p < 0.001).",
+    exampleStudyEn:
+      "LPA of 540 knowledge workers in Mplus/tidyLPA uncovered 4 AI-engagement profiles differing significantly in job burnout (BCH χ² = 34.2, p < 0.001).",
+    sampleTopicVi: "Nhận diện các hồ sơ ẩn (Latent Profiles) về mức độ chấp nhận và lo âu AI của nhân viên văn phòng",
+    sampleTopicEn: "Identifying latent profiles of workplace AI adoption and AI anxiety among knowledge workers",
+    aiPromptTemplateVi: `Tôi thực hiện Latent Profile Analysis (LPA) cho đề tài: [ĐỀ TÀI].\nHãy viết mã R (tidyLPA / mclust) chạy mô hình từ 1 đến 6 hồ sơ, xuất bảng chỉ số BIC/SABIC/Entropy/BLRT và vẽ biểu đồ hồ sơ chuẩn hóa.`,
+    aiPromptTemplateEn: `Write R code (tidyLPA/mclust) for an LPA study on [ĐỀ TÀI] enumerating 1 to 6 profiles, tabulating BIC/SABIC/Entropy/BLRT, and plotting standardized profile means.`,
+    reportingChecklistVi: [
+      "Báo cáo đầy đủ bảng so sánh chỉ số khớp từ K = 1 đến K_max kèm tỷ lệ % mẫu ở lớp nhỏ nhất.",
+      "Ghi rõ cấu trúc hiệp phương sai giữa các lớp (varying/equal variances & covariances) và số điểm khởi tạo ngẫu nhiên.",
+      "Trình bày biểu đồ hồ sơ (profile plot) kèm kiểm định hậu nghiệm R3STEP / BCH.",
+    ],
+    reportingChecklistEn: [
+      "Present full model-fit comparison table from K = 1 to K_max including smallest class share.",
+      "Specify variance-covariance parameterization and number of random starts used to avoid local maxima.",
+      "Include a clear profile plot and bias-adjusted R3STEP/BCH auxiliary tests.",
+    ],
+  },
+  "bayesian-modeling": {
+    sampleAndDataVi:
+      "Linh hoạt từ mẫu nhỏ (n = 30–100 khi có informative prior có cơ sở lý thuyết) đến dữ liệu đa tầng lớn (n = 1.000–50.000+). Chạy tối thiểu 4 chuỗi MCMC độc lập.",
+    sampleAndDataEn:
+      "Flexible from small samples (n = 30–100 with theoretically justified priors) to large hierarchical datasets (n = 1,000–50,000+), estimated with at least 4 independent MCMC chains.",
+    benchmarksVi: [
+      "Hội tụ MCMC: R-hat ≤ 1.01, Bulk ESS & Tail ESS ≥ 400, 0 divergent transitions.",
+      "Báo cáo Posterior Mean/Median, 95% Credible Interval (ETI hoặc HDI), Probability of Direction (pd) và Bayes Factor / ROPE.",
+      "Thực hiện Prior Predictive Check, Posterior Predictive Check (PPC) và so sánh mô hình bằng LOO-CV / WAIC.",
+    ],
+    benchmarksEn: [
+      "MCMC convergence: R-hat ≤ 1.01, Bulk & Tail ESS ≥ 400, zero divergent transitions.",
+      "Report posterior mean/median, 95% Credible Intervals (ETI/HDI), probability of direction (pd), and Bayes Factor/ROPE.",
+      "Conduct prior predictive checks, posterior predictive checks (PPC), and LOO-CV/WAIC model comparisons.",
+    ],
+    exampleStudyVi:
+      "Phân tích dữ liệu 48 dự án khởi nghiệp sáng tạo (mẫu nhỏ, phân cấp theo ngành): dùng R `brms` với weakly informative priors xác nhận tác động dương của cố vấn đa ngành (95% CrI [0.12, 0.54], pd = 99.4%) và kiểm chứng ổn định qua 3 kịch bản prior.",
+    exampleStudyEn:
+      "Small-sample hierarchical study of 48 startups using R `brms` with weakly informative priors confirmed a positive mentoring effect (95% CrI [0.12, 0.54], pd = 99.4%) robust across 3 prior sensitivity specifications.",
+    sampleTopicVi: "Ước lượng Bayes đa tầng về tác động của vốn xã hội đến khả năng gọi vốn của startup giai đoạn sớm",
+    sampleTopicEn: "Bayesian hierarchical modeling of social capital effects on early-stage startup fundraising",
+    aiPromptTemplateVi: `Tôi dùng hồi quy Bayes đa tầng (R brms hoặc Python PyMC) cho đề tài: [ĐỀ TÀI].\nHãy viết mã mẫu có weakly informative priors, 4 chuỗi MCMC, kiểm tra R-hat/ESS, posterior predictive check và phân tích độ nhạy prior (WAMBS).`,
+    aiPromptTemplateEn: `Write R (brms) or Python (PyMC) code for a Bayesian model on [ĐỀ TÀI] with weakly informative priors, 4 chains, R-hat/ESS checks, PPC, and prior sensitivity analysis.`,
+    reportingChecklistVi: [
+      "Khai báo tường minh phân phối prior cho mọi tham số và lý do chọn (weakly informative vs. informative).",
+      "Báo cáo đầy đủ số chuỗi, warmup, iterations, R-hat, ESS và kiểm tra không có divergent transitions.",
+      "Trình bày kiểm định độ nhạy prior (prior sensitivity) và diễn giải đúng nghĩa Credible Interval.",
+    ],
+    reportingChecklistEn: [
+      "Explicitly specify and justify all parameter priors.",
+      "Report chains, warmup, iterations, R-hat, ESS, and zero divergent transitions.",
+      "Include prior sensitivity checks and interpret Credible Intervals accurately.",
+    ],
+  },
+  "q-methodology": {
+    sampleAndDataVi:
+      "Q-set gồm 30–60 phát biểu cân bằng (thường 40–48). Mẫu người tham gia (P-set) có chủ đích gồm 25–50 người đại diện đa dạng góc nhìn (tỷ lệ phổ biến P-set nhỏ hơn hoặc bằng Q-set).",
+    sampleAndDataEn:
+      "Balanced Q-set of 30–60 statements (commonly 40–48) sorted by a purposive P-set of 25–50 diverse participants (often keeping P-set smaller than or comparable to Q-set).",
+    benchmarksVi: [
+      "Eigenvalue ≥ 1.00; mỗi nhân tố có ≥ 2–3 Q-sort tải thuần túy vượt ngưỡng 2.58 / √(N_items) ở p < 0.01.",
+      "Tổng phương sai giải thích thường ≥ 35–40%; báo cáo đầy đủ bảng Z-score, Factor Arrays và Distinguishing / Consensus statements.",
+      "Bắt buộc có dữ liệu phỏng vấn giải thích sau Q-sort để diễn giải ý nghĩa từng nhân tố.",
+    ],
+    benchmarksEn: [
+      "Eigenvalue ≥ 1.00; at least 2–3 pure-loading Q-sorts per factor exceeding 2.58 / √(N_items) at p < 0.01.",
+      "Cumulative explained variance typically ≥ 35–40%; report Z-scores, factor arrays, and distinguishing/consensus statements.",
+      "Pair quantitative factor arrays with post-sort qualitative interview rationales.",
+    ],
+    exampleStudyVi:
+      "Nghiên cứu 36 giảng viên và nhà quản lý đại học sắp xếp 42 phát biểu về chính sách AI trong học thuật trên lưới -4 đến +4: phân tích KADE/R `qmethod` phát hiện 3 luồng quan điểm rõ rệt ('Thúc đẩy tích hợp', 'Quản trị rủi ro đạo đức', 'Bảo vệ kỹ năng nền tảng').",
+    exampleStudyEn:
+      "36 university faculty and administrators sorted 42 statements on academic AI policy onto a -4 to +4 grid; KADE/R `qmethod` uncovered 3 distinct viewpoints ('Proactive Integration', 'Ethical Governance', 'Foundational Skill Protection').",
+    sampleTopicVi: "Khám phá các luồng quan điểm chủ quan của giảng viên đại học về chính sách sử dụng AI trong đánh giá học phần",
+    sampleTopicEn: "Mapping university faculty viewpoints on AI assessment policies using Q-Methodology",
+    aiPromptTemplateVi: `Tôi thực hiện Q-Methodology cho đề tài: [ĐỀ TÀI].\nHãy giúp tôi xây dựng khung concourse gồm 4 chiều lý thuyết, đề xuất 24 phát biểu Q-set cân bằng (ngắn gọn, rõ ý, tránh phủ định kép) và thiết kế lưới Q-sort phân phối chuẩn cưỡng bức.`,
+    aiPromptTemplateEn: `Help structure a 4-dimension concourse for a Q-Methodology study on [ĐỀ TÀI], draft 24 concise balanced Q-set statements (avoiding double negatives), and propose a forced quasi-normal Q-sort grid.`,
+    reportingChecklistVi: [
+      "Mô tả rõ nguồn xây dựng Concourse, quy trình rút gọn xuống Q-set và đính kèm toàn bộ danh sách phát biểu.",
+      "Báo cáo phương pháp trích nhân tố (Centroid/PCA), xoay (Varimax/Judgmental), tiêu chí giữ nhân tố và ma trận tải nhân tố.",
+      "Nhấn mạnh phạm vi khái quát hóa lý thuyết (không suy diễn % dân số) và trích dẫn lời phỏng vấn sau Q-sort.",
+    ],
+    reportingChecklistEn: [
+      "Document concourse sources, Q-set sampling logic, and include the complete statement list.",
+      "Report extraction method (Centroid/PCA), rotation (Varimax/judgmental), retention criteria, and factor-loading matrix.",
+      "Clarify theoretical generalization scope (avoid population prevalence claims) and weave in post-sort quotes.",
+    ],
+  },
 };
 
 export function getMethodEnrichment(slug: string): MethodEnrichment {
@@ -954,8 +1158,38 @@ const KEYWORD_BOOSTS: { keywords: string[]; slugs: string[]; boost: number }[] =
     boost: 34,
   },
   {
-    keywords: ["fsqca", "qca", "cấu hình", "tổ hợp", "nca"],
+    keywords: ["fsqca", "qca", "cấu hình", "tổ hợp"],
     slugs: ["fsqca-configurational"],
+    boost: 34,
+  },
+  {
+    keywords: ["nca", "điều kiện cần", "necessary condition", "bottleneck", "must-have"],
+    slugs: ["necessary-condition-analysis", "cb-sem-pls-sem"],
+    boost: 36,
+  },
+  {
+    keywords: ["doubleml", "causal forest", "cate", "causal ml", "dị biệt", "heterogeneous", "double machine learning"],
+    slugs: ["double-causal-ml", "randomized-controlled-trials"],
+    boost: 36,
+  },
+  {
+    keywords: ["conjoint", "dce", "lựa chọn rời rạc", "wtp", "sẵn lòng chi trả", "choice experiment", "thuộc tính"],
+    slugs: ["discrete-choice-conjoint"],
+    boost: 36,
+  },
+  {
+    keywords: ["lca", "lpa", "lớp ẩn", "hồ sơ ẩn", "fimix", "phân khúc ẩn", "latent profile", "latent class"],
+    slugs: ["latent-class-profile-analysis"],
+    boost: 36,
+  },
+  {
+    keywords: ["bayes", "bayesian", "mcmc", "stan", "brms", "prior", "posterior", "credible interval"],
+    slugs: ["bayesian-modeling"],
+    boost: 36,
+  },
+  {
+    keywords: ["q-method", "q-sort", "phương pháp q", "chủ quan", "concourse", "quan điểm"],
+    slugs: ["q-methodology"],
     boost: 34,
   },
   {

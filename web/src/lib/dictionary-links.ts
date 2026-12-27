@@ -137,12 +137,45 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
     { slug: "calibration-of-fuzzy-sets", labelVi: "Fuzzy-Set Calibration", labelEn: "Fuzzy-Set Calibration", labelZh: "模糊集校准" },
     { slug: "consistency-benchmark-in-fsqca", labelVi: "Consistency Benchmark", labelEn: "Consistency Benchmark", labelZh: "一致性基准" },
   ],
+  "necessary-condition-analysis": [
+    { slug: "necessary-condition-analysis", labelVi: "Necessary Condition Analysis (NCA)", labelEn: "Necessary Condition Analysis (NCA)", labelZh: "必要条件分析 (NCA)" },
+    { slug: "effect-size-d-in-nca", labelVi: "NCA Effect Size (d)", labelEn: "NCA Effect Size (d)", labelZh: "NCA 效应量 (d)" },
+    { slug: "bottleneck-analysis-in-necessary-conditions", labelVi: "Bottleneck Table", labelEn: "Bottleneck Table", labelZh: "瓶颈表分析" },
+  ],
+  "double-causal-ml": [
+    { slug: "double-machine-learning", labelVi: "Double Machine Learning (DML)", labelEn: "Double Machine Learning (DML)", labelZh: "双重机器学习 (DML)" },
+    { slug: "causal-forest", labelVi: "Causal Forest (CATE)", labelEn: "Causal Forest (CATE)", labelZh: "因果森林 (Causal Forest)" },
+    { slug: "endogeneity", labelVi: "Endogeneity", labelEn: "Endogeneity", labelZh: "内生性 (Endogeneity)" },
+  ],
+  "discrete-choice-conjoint": [
+    { slug: "discrete-choice-experiment-dce", labelVi: "Discrete Choice Experiment (DCE)", labelEn: "Discrete Choice Experiment (DCE)", labelZh: "离散选择实验 (DCE)" },
+    { slug: "conjoint-analysis", labelVi: "Conjoint Analysis", labelEn: "Conjoint Analysis", labelZh: "联合分析 (Conjoint)" },
+    { slug: "randomized-controlled-trial", labelVi: "Experimental Design", labelEn: "Experimental Design", labelZh: "实验设计" },
+  ],
+  "latent-class-profile-analysis": [
+    { slug: "latent-class-analysis-lca", labelVi: "Latent Class Analysis (LCA)", labelEn: "Latent Class Analysis (LCA)", labelZh: "潜在类别分析 (LCA)" },
+    { slug: "latent-profile-analysis-lpa", labelVi: "Latent Profile Analysis (LPA)", labelEn: "Latent Profile Analysis (LPA)", labelZh: "潜在剖面分析 (LPA)" },
+    { slug: "fimix-pls", labelVi: "FIMIX-PLS", labelEn: "FIMIX-PLS", labelZh: "FIMIX-PLS" },
+  ],
+  "bayesian-modeling": [
+    { slug: "bayesian-inference-paradigm", labelVi: "Bayesian Inference", labelEn: "Bayesian Inference", labelZh: "贝叶斯推断" },
+    { slug: "bayesian-credible-interval", labelVi: "Credible Interval", labelEn: "Bayesian Credible Interval", labelZh: "贝叶斯可信区间" },
+    { slug: "posterior-distribution", labelVi: "Posterior Distribution", labelEn: "Posterior Distribution", labelZh: "后验分布" },
+  ],
+  "q-methodology": [
+    { slug: "q-methodology", labelVi: "Q-Methodology", labelEn: "Q-Methodology", labelZh: "Q 方法论 (Q-Methodology)" },
+    { slug: "pragmatism", labelVi: "Pragmatism", labelEn: "Pragmatism", labelZh: "实用主义范式" },
+  ],
 };
 
-/** Dictionary concepts linked inside the 3 Research Methods interactive labs */
-export const METHOD_LAB_DICTIONARY_LINKS: Record<"power" | "dag" | "csv", DictionaryLinkItem[]> = {
+/** Dictionary concepts linked inside the 5 Research Methods interactive labs */
+export const METHOD_LAB_DICTIONARY_LINKS: Record<
+  "power" | "dag" | "csv" | "decision-tree" | "methods-studio",
+  DictionaryLinkItem[]
+> = {
   power: [
     { slug: "sample-size-determination-via-power-analysis", labelVi: "Power Analysis", labelEn: "Power Analysis", labelZh: "统计功效分析" },
+    { slug: "effect-size", labelVi: "Effect Size (d / r / f²)", labelEn: "Effect Size", labelZh: "效应量转换" },
     { slug: "minimum-detectable-effect-mde", labelVi: "MDE", labelEn: "Minimum Detectable Effect (MDE)", labelZh: "最小可检测效应 (MDE)" },
     { slug: "post-hoc-power-analysis", labelVi: "Post-Hoc Power", labelEn: "Post-Hoc Power", labelZh: "事后功效检验" },
     { slug: "inverse-square-root-method-pls-sem", labelVi: "Inverse Square Root (PLS-SEM)", labelEn: "Inverse Square Root (PLS-SEM)", labelZh: "PLS-SEM 逆平方根法" },
@@ -155,6 +188,8 @@ export const METHOD_LAB_DICTIONARY_LINKS: Record<"power" | "dag" | "csv", Dictio
   dag: [
     { slug: "directed-acyclic-graphs-dags", labelVi: "Causal DAG", labelEn: "Directed Acyclic Graphs (DAGs)", labelZh: "因果有向无环图 (DAG)" },
     { slug: "backdoor-criterion-pearl", labelVi: "Backdoor Criterion", labelEn: "Backdoor Criterion", labelZh: "后门准则 (Backdoor)" },
+    { slug: "front-door-criterion", labelVi: "Front-Door Criterion", labelEn: "Front-Door Criterion", labelZh: "前门准则 (Front-Door)" },
+    { slug: "m-bias", labelVi: "M-Bias", labelEn: "M-Bias", labelZh: "M-偏误 (M-Bias)" },
     { slug: "confounder", labelVi: "Confounder (Biến nhiễu)", labelEn: "Confounder", labelZh: "混杂变量 (Confounder)" },
     { slug: "collider-bias", labelVi: "Collider Bias", labelEn: "Collider Bias", labelZh: "对撞偏误 (Collider Bias)" },
     { slug: "overcontrol-bias", labelVi: "Overcontrol Bias", labelEn: "Overcontrol Bias", labelZh: "过度控制偏误" },
@@ -162,9 +197,26 @@ export const METHOD_LAB_DICTIONARY_LINKS: Record<"power" | "dag" | "csv", Dictio
   ],
   csv: [
     { slug: "skewness-and-kurtosis", labelVi: "Skewness & Kurtosis", labelEn: "Skewness & Kurtosis", labelZh: "偏度与峰度" },
+    { slug: "cronbachs-alpha", labelVi: "Cronbach's Alpha (α)", labelEn: "Cronbach's Alpha (α)", labelZh: "Cronbach's α 信度" },
+    { slug: "kaiser-meyer-olkin-kmo", labelVi: "KMO Test", labelEn: "Kaiser-Meyer-Olkin (KMO)", labelZh: "KMO 抽样适度检验" },
+    { slug: "acquiescence-bias-straightlining", labelVi: "Straightlining", labelEn: "Straightlining", labelZh: "直线敷衍作答" },
+    { slug: "mahalanobis-distance", labelVi: "Mahalanobis Distance", labelEn: "Mahalanobis Distance", labelZh: "马氏距离 (Mahalanobis)" },
     { slug: "common-method-bias", labelVi: "Common Method Bias (CMB)", labelEn: "Common Method Bias (CMB)", labelZh: "共同方法偏差 (CMB)" },
-    { slug: "total-survey-error-tse", labelVi: "Total Survey Error (TSE)", labelEn: "Total Survey Error (TSE)", labelZh: "总调查误差 (TSE)" },
-    { slug: "reliability", labelVi: "Reliability", labelEn: "Reliability", labelZh: "信度 (Reliability)" },
+  ],
+  "decision-tree": [
+    { slug: "independent-samples-t-test", labelVi: "t-test / Welch", labelEn: "Independent t-test & Welch", labelZh: "独立样本 t 检验" },
+    { slug: "mann-whitney-u-test", labelVi: "Mann-Whitney U", labelEn: "Mann-Whitney U Test", labelZh: "Mann-Whitney U 检验" },
+    { slug: "kruskal-wallis-h-test", labelVi: "Kruskal-Wallis H", labelEn: "Kruskal-Wallis H Test", labelZh: "Kruskal-Wallis 检验" },
+    { slug: "ordinal-logistic-regression-proportional-odds", labelVi: "Ordinal Logit", labelEn: "Ordinal Logistic Regression", labelZh: "有序 Logit 回归" },
+    { slug: "tobit-model", labelVi: "Tobit Model", labelEn: "Tobit Model", labelZh: "Tobit 截断模型" },
+    { slug: "cox-proportional-hazards-model", labelVi: "Cox Hazards", labelEn: "Cox Proportional Hazards", labelZh: "Cox 比例风险模型" },
+  ],
+  "methods-studio": [
+    { slug: "rebuttal-response-to-reviewers", labelVi: "Response to Reviewers", labelEn: "Response to Reviewers", labelZh: "审稿意见回复矩阵" },
+    { slug: "endogeneity", labelVi: "Endogeneity", labelEn: "Endogeneity", labelZh: "内生性 (Endogeneity)" },
+    { slug: "common-method-bias", labelVi: "Common Method Bias (CMB)", labelEn: "Common Method Bias (CMB)", labelZh: "共同方法偏差 (CMB)" },
+    { slug: "ai-disclosure-statement", labelVi: "AI Disclosure Statement", labelEn: "AI Disclosure Statement", labelZh: "AI 使用披露声明" },
+    { slug: "preregistration", labelVi: "Preregistration", labelEn: "Preregistration", labelZh: "研究预注册" },
   ],
 };
 

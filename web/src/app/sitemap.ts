@@ -22,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/phuong-phap-nghien-cuu/so-do-dag", changeFrequency: "weekly", priority: 0.9 },
     { path: "/phuong-phap-nghien-cuu/kiem-toan-csv", changeFrequency: "weekly", priority: 0.9 },
     { path: "/phuong-phap-nghien-cuu/so-sanh", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/phuong-phap-nghien-cuu/chon-kiem-dinh", changeFrequency: "weekly", priority: 0.91 },
+    { path: "/phuong-phap-nghien-cuu/soan-phuong-phap", changeFrequency: "weekly", priority: 0.91 },
     { path: "/ai-nghien-cuu", changeFrequency: "weekly", priority: 0.93 },
     { path: "/ai-nghien-cuu/hoach-dinh", changeFrequency: "weekly", priority: 0.9 },
     { path: "/ai-nghien-cuu/cong-cu", changeFrequency: "weekly", priority: 0.9 },

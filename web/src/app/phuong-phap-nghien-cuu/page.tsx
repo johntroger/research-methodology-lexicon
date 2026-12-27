@@ -5,19 +5,19 @@ import { buildLocalizedMetadata } from "@/lib/seo-metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildLocalizedMetadata("/phuong-phap-nghien-cuu", {
     vi: {
-      title: "Phương pháp Nghiên cứu Khoa học (26 Phương pháp & Tác động AI) | Research Methodology Ecosystem",
+      title: "Phương pháp Nghiên cứu Khoa học (32 Phương pháp & 7 Phòng Lab Q1) | Research Methodology Ecosystem",
       description:
-        "Tổng hợp 26 phương pháp nghiên cứu phổ biến nhất thuộc 6 nhóm (Định lượng, Nhân quả, Định tính, Hỗn hợp, Tổng quan, Tính toán) kèm so sánh quy trình Truyền thống ↔ Khi tích hợp AI.",
+        "Tổng hợp 32 phương pháp nghiên cứu chuẩn Q1 thuộc 6 nhóm cùng 7 công cụ tương tác: Chẩn đoán MCDA, Tính cỡ mẫu, Custom Causal DAG, Kiểm toán CSV, So sánh Radar, Cây Kiểm định & Studio Methodology.",
     },
     en: {
-      title: "Scientific Research Methods Hub (26 Q1 Methods & AI Shifts) | Research Methodology Ecosystem",
+      title: "Scientific Research Methods Hub (32 Q1 Methods & 7 Interactive Labs) | Research Methodology Ecosystem",
       description:
-        "Interactive directory of 26 core scientific research methods across Quantitative, Causal Inference, Qualitative, Mixed, Review, and Computational paradigms with Traditional vs AI workflows.",
+        "Interactive directory of 32 core scientific research methods across 6 paradigms plus 7 interactive Q1 labs: MCDA diagnostics, G*Power calculator, Custom Causal DAG, CSV profiler, 3-method Radar comparator, Statistical Test Tree, and Reviewer-2 Studio.",
     },
     zh: {
-      title: "科学研究方法中心（26 种 Q1 核心方法与 AI 范式演进） | 科研方法生态系统",
+      title: "科学研究方法中心（32 种 Q1 核心方法与 7 大交互实验室） | 科研方法生态系统",
       description:
-        "系统梳理定量、因果推断、定性、混合、文献综述与计算科学 6 大类 26 种主流研究方法，对比传统流程与 AI 赋能工作流。",
+        "系统梳理 6 大类 32 种 Q1 主流研究方法，配套 7 大交互式科研实验室：MCDA 诊断、样本量功效、自定义 Causal DAG、CSV 审计、三方法雷达对比、统计检验决策树与审稿人答辩工作台。",
     },
   });
 }

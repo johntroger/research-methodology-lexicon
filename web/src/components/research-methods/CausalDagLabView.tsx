@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect, useRef } from "react";
 import {
   GitBranch,
   CheckCircle2,
@@ -9,6 +9,10 @@ import {
   Copy,
   Check,
   Download,
+  Plus,
+  Trash2,
+  Code2,
+  Image as ImageIcon,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
@@ -20,6 +24,8 @@ import {
 import {
   DAG_PRESETS,
   analyzeCausalDag,
+  type DagNode,
+  type DagEdge,
   type DagNodeDiagnosis,
   type DagPathReport,
 } from "@/lib/research-methods-algorithms";
@@ -75,6 +81,47 @@ const DAG_PRESET_LOCALIZED: Record<
       C: { en: "C (Industry Award)", zh: "C (行业奖项)" },
     },
   },
+  "m-bias": {
+    nameZh: "5. M-偏误（事前碰撞陷阱）",
+    descZh: "Z 是未观测 U1 与 U2 的共同结果（X ← U1 → Z ← U2 → Y）。即使 Z 发生在 X 之前，控制 Z 也会打开后门偏误！",
+    nodeLabels: {
+      X: { en: "X (AI Training)", zh: "X (AI 培训)" },
+      Y: { en: "Y (Productivity)", zh: "Y (生产率)" },
+      U1: { en: "U1 (Hidden Ability)", zh: "U1 (隐性能力)" },
+      U2: { en: "U2 (Firm Culture)", zh: "U2 (组织文化)" },
+      Z: { en: "Z (Entry Cert)", zh: "Z (准入证书)" },
+    },
+  },
+  "iv-dag": {
+    nameZh: "6. 工具变量识别 (IV / 2SLS)",
+    descZh: "未观测混杂变量 U 同时影响 X 与 Y；外生工具变量 Z 仅通过 X 影响 Y（Z → X → Y），实现 2SLS 因果识别。",
+    nodeLabels: {
+      Z: { en: "Z (Instrument)", zh: "Z (工具变量)" },
+      X: { en: "X (AI Adoption)", zh: "X (AI 应用)" },
+      Y: { en: "Y (Profit Margin)", zh: "Y (利润率)" },
+      U: { en: "U (Unobserved Mgmt)", zh: "U (未观测管理能力)" },
+    },
+  },
+  "front-door": {
+    nameZh: "7. 前门准则识别 (Front-Door)",
+    descZh: "即使 U 混杂 X 与 Y，若 X 对 Y 的全部效应经由不受 U 干扰的中介 M 传导，仍可通过前门准则实现无偏识别。",
+    nodeLabels: {
+      X: { en: "X (Bonus Policy)", zh: "X (激励政策)" },
+      M: { en: "M (Study Hours)", zh: "M (自主学习时长)" },
+      Y: { en: "Y (Creativity)", zh: "Y (创新产出)" },
+      U: { en: "U (Hidden Drive)", zh: "U (隐性动机)" },
+    },
+  },
+  "post-treatment": {
+    nameZh: "8. 干预后控制偏误 (Post-Treatment)",
+    descZh: "W 受 X 影响且与 Y 共享隐性原因 U。控制干预后变量 W 会同时引发过度控制与碰撞偏误！",
+    nodeLabels: {
+      X: { en: "X (Flash Discount)", zh: "X (限时折扣)" },
+      W: { en: "W (Return Rate)", zh: "W (退货率)" },
+      Y: { en: "Y (LTV)", zh: "Y (客户终身价值)" },
+      U: { en: "U (Price Sensitivity)", zh: "U (隐性价格敏感度)" },
+    },
+  },
 };
 
 function getClassificationLabelZh(c: DagNodeDiagnosis["classification"]): string {
@@ -116,34 +163,118 @@ export default function CausalDagLabView({
   onSaveFormula,
 }: CausalDagLabViewProps) {
   const [presetId, setPresetId] = useState(DAG_PRESETS[0].id);
+  const [nodes, setNodes] = useState<DagNode[]>(DAG_PRESETS[0].nodes);
+  const [edges, setEdges] = useState<DagEdge[]>(DAG_PRESETS[0].edges);
+  const [controlledIds, setControlledIds] = useState<string[]>(
+    DAG_PRESETS[0].defaultControlled
+  );
+  const [isCustomMode, setIsCustomMode] = useState(false);
+  const [newNodeId, setNewNodeId] = useState("");
+  const [newNodeUnobserved, setNewNodeUnobserved] = useState(false);
+  const [edgeFrom, setEdgeFrom] = useState("X");
+  const [edgeTo, setEdgeTo] = useState("Y");
+  const [dagCodeTab, setDagCodeTab] = useState<"r" | "python">("r");
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+
   const activePreset =
     DAG_PRESETS.find((p) => p.id === presetId) ?? DAG_PRESETS[0];
 
-  const [controlledIds, setControlledIds] = useState<string[]>(
-    activePreset.defaultControlled
-  );
-  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const p = new URLSearchParams(window.location.search).get("preset");
+    if (p) {
+      const found = DAG_PRESETS.find((item) => item.id === p);
+      if (found) {
+        setPresetId(found.id);
+        setNodes(found.nodes);
+        setEdges(found.edges);
+        setControlledIds(found.defaultControlled);
+        setIsCustomMode(false);
+      }
+    }
+  }, []);
 
   const handleSelectPreset = (id: string) => {
     const found = DAG_PRESETS.find((p) => p.id === id) ?? DAG_PRESETS[0];
     setPresetId(found.id);
+    setNodes(found.nodes);
+    setEdges(found.edges);
     setControlledIds(found.defaultControlled);
+    setIsCustomMode(false);
   };
 
   const toggleControl = (nodeId: string) => {
-    if (nodeId === "X" || nodeId === "Y") return;
+    const target = nodes.find((n) => n.id === nodeId);
+    if (!target || target.role !== "covariate" || target.unobserved) return;
     setControlledIds((prev) =>
       prev.includes(nodeId) ? prev.filter((x) => x !== nodeId) : [...prev, nodeId]
     );
   };
 
+  const handleAddNode = () => {
+    const clean = newNodeId.trim().replace(/[^A-Za-z0-9_]/g, "").slice(0, 6);
+    if (!clean || nodes.some((n) => n.id === clean)) return;
+    const covCount = nodes.filter((n) => n.role === "covariate").length;
+    const x = 140 + ((covCount * 95) % 260);
+    const y = covCount % 2 === 0 ? 52 : 205;
+    setNodes((prev) => [
+      ...prev,
+      {
+        id: clean,
+        label: newNodeUnobserved ? `${clean} (Unobserved)` : clean,
+        x,
+        y,
+        role: "covariate",
+        unobserved: newNodeUnobserved,
+      },
+    ]);
+    setNewNodeId("");
+    setIsCustomMode(true);
+  };
+
+  const handleRemoveNode = (id: string) => {
+    if (id === "X" || id === "Y") return;
+    setNodes((prev) => prev.filter((n) => n.id !== id));
+    setEdges((prev) => prev.filter((e) => e.from !== id && e.to !== id));
+    setControlledIds((prev) => prev.filter((c) => c !== id));
+    setIsCustomMode(true);
+  };
+
+  const handleAddEdge = () => {
+    if (!edgeFrom || !edgeTo || edgeFrom === edgeTo) return;
+    if (edges.some((e) => e.from === edgeFrom && e.to === edgeTo)) return;
+    setEdges((prev) => [...prev, { from: edgeFrom, to: edgeTo }]);
+    setIsCustomMode(true);
+  };
+
+  const handleRemoveEdge = (from: string, to: string) => {
+    setEdges((prev) => prev.filter((e) => !(e.from === from && e.to === to)));
+    setIsCustomMode(true);
+  };
+
+  const handleDownloadSvg = () => {
+    if (!svgRef.current) return;
+    const serializer = new XMLSerializer();
+    const source = serializer.serializeToString(svgRef.current);
+    const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `causal-dag-${isCustomMode ? "custom" : presetId}.svg`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const analysis = useMemo(
-    () => analyzeCausalDag(activePreset.nodes, activePreset.edges, controlledIds),
-    [activePreset, controlledIds]
+    () => analyzeCausalDag(nodes, edges, controlledIds),
+    [nodes, edges, controlledIds]
   );
 
   const activePresetMeta = DAG_PRESET_LOCALIZED[activePreset.id];
   const getNodeLabel = (nodeId: string, fallbackVi: string) => {
+    if (isCustomMode) return fallbackVi;
     const entry = activePresetMeta?.nodeLabels[nodeId];
     if (!entry) return fallbackVi;
     return tx(languageMode, { vi: fallbackVi, en: entry.en, zh: entry.zh });
@@ -154,17 +285,21 @@ export default function CausalDagLabView({
       ? `因果效应识别成立！所有后门路径均已关闭且无 Bad Control 偏误。推荐回归公式：${analysis.formula}。`
       : analysis.verdict === "bad-control"
         ? `检测到 Bad Control 偏误！您误控了中介变量 (Mediator) 或碰撞变量 (Collider)。正确回归公式应为：${analysis.formula}。`
-        : `存在未关闭的后门路径！当前 OLS 估计存在混杂内生性偏误，请将 [${analysis.minimalAdjustmentSet.join(", ")}] 纳入控制变量。`;
+        : analysis.hasUnobservedConfounder
+          ? "存在经过未观测变量 (Unobserved) 的未关闭后门路径！常规 OLS 无法消除偏误，请采用 IV/2SLS、DID、RDD 或前门准则识别。"
+          : `存在未关闭的后门路径！当前 OLS 估计存在混杂内生性偏误，请将 [${analysis.minimalAdjustmentSet.join(", ")}] 纳入控制变量。`;
 
   const handleCopyFormula = async () => {
     try {
       await navigator.clipboard.writeText(analysis.formula);
       setCopied(true);
-      const presetTitle = tx(languageMode, {
-        vi: activePreset.nameVi,
-        en: activePreset.nameEn,
-        zh: activePresetMeta?.nameZh ?? activePreset.nameEn,
-      });
+      const presetTitle = isCustomMode
+        ? "Custom DAG"
+        : tx(languageMode, {
+            vi: activePreset.nameVi,
+            en: activePreset.nameEn,
+            zh: activePresetMeta?.nameZh ?? activePreset.nameEn,
+          });
       onSaveFormula?.(`${presetTitle}: ${analysis.formula}`);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -172,10 +307,7 @@ export default function CausalDagLabView({
     }
   };
 
-  const nodeMap = useMemo(
-    () => new Map(activePreset.nodes.map((n) => [n.id, n])),
-    [activePreset]
-  );
+  const nodeMap = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
 
   return (
     <section className="rounded-2xl bg-white dark:bg-slate-900 border border-cyan-200/90 dark:border-cyan-900/60 shadow-sm overflow-hidden">
@@ -225,10 +357,25 @@ export default function CausalDagLabView({
       </div>
 
       <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Interactive SVG DAG */}
+        {/* Interactive SVG DAG + Custom Builder */}
         <div className="lg:col-span-6 space-y-3">
-          <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <svg viewBox="0 0 520 250" className="w-full h-64 select-none">
+          <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div className="flex items-center justify-between gap-2 text-[11px]">
+              <span className="font-mono font-bold text-slate-500">
+                {isCustomMode
+                  ? tx(languageMode, { vi: "Chế độ Tự thiết kế (Custom DAG)", en: "Custom DAG Mode", zh: "自定义 DAG 模式" })
+                  : tx(languageMode, { vi: "Nhấp vào biến quan sát để bật/tắt kiểm soát", en: "Click observed covariates to toggle control", zh: "点击可观测协变量切换控制状态" })}
+              </span>
+              <button
+                type="button"
+                onClick={handleDownloadSvg}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500 cursor-pointer"
+              >
+                <ImageIcon size={12} />
+                <span>{tx(languageMode, { vi: "Tải SVG", en: "Download SVG", zh: "下载 SVG" })}</span>
+              </button>
+            </div>
+            <svg ref={svgRef} viewBox="0 0 520 250" className="w-full h-64 select-none">
               <defs>
                 <marker
                   id="dag-arrow"
@@ -244,34 +391,36 @@ export default function CausalDagLabView({
               </defs>
 
               {/* Edges */}
-              {activePreset.edges.map((e, idx) => {
+              {edges.map((e, idx) => {
                 const from = nodeMap.get(e.from);
                 const to = nodeMap.get(e.to);
                 if (!from || !to) return null;
                 const dx = to.x - from.x;
                 const dy = to.y - from.y;
                 const dist = Math.hypot(dx, dy) || 1;
-                const r = 34;
+                const r = 32;
                 const x1 = from.x + (dx / dist) * r;
                 const y1 = from.y + (dy / dist) * r;
                 const x2 = to.x - (dx / dist) * (r + 5);
                 const y2 = to.y - (dy / dist) * (r + 5);
+                const dashed = from.unobserved || to.unobserved;
                 return (
                   <line
-                    key={idx}
+                    key={`${e.from}-${e.to}-${idx}`}
                     x1={x1}
                     y1={y1}
                     x2={x2}
                     y2={y2}
                     stroke="#64748b"
                     strokeWidth="2.2"
+                    strokeDasharray={dashed ? "5,4" : undefined}
                     markerEnd="url(#dag-arrow)"
                   />
                 );
               })}
 
               {/* Nodes */}
-              {activePreset.nodes.map((n) => {
+              {nodes.map((n) => {
                 const isCtrl = controlledIds.includes(n.id);
                 const diag = analysis.nodeDiagnoses.find((d) => d.id === n.id);
                 let fill = "#0f172a";
@@ -282,6 +431,9 @@ export default function CausalDagLabView({
                 } else if (n.role === "outcome") {
                   fill = "#059669";
                   stroke = "#047857";
+                } else if (n.unobserved) {
+                  fill = "#475569";
+                  stroke = "#cbd5e1";
                 } else if (isCtrl) {
                   fill =
                     diag?.classification === "collider" ||
@@ -298,15 +450,16 @@ export default function CausalDagLabView({
                   <g
                     key={n.id}
                     onClick={() => toggleControl(n.id)}
-                    className={n.role === "covariate" ? "cursor-pointer" : ""}
+                    className={n.role === "covariate" && !n.unobserved ? "cursor-pointer" : ""}
                   >
                     <circle
                       cx={n.x}
                       cy={n.y}
-                      r={28}
+                      r={27}
                       fill={fill}
                       stroke={stroke}
                       strokeWidth={isCtrl ? 3.5 : 2}
+                      strokeDasharray={n.unobserved ? "4,3" : undefined}
                     />
                     <text
                       x={n.x}
@@ -355,12 +508,171 @@ export default function CausalDagLabView({
             </svg>
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            {tx(languageMode, {
-              vi: activePreset.descVi,
-              en: activePreset.descEn,
-              zh: activePresetMeta?.descZh ?? activePreset.descEn,
-            })}
+            {isCustomMode
+              ? tx(languageMode, {
+                  vi: "Bạn đang chỉnh sửa DAG tùy biến. Nút nét đứt là biến không quan sát được (Unobserved U).",
+                  en: "Editing custom DAG. Dashed nodes represent unobserved variables (U).",
+                  zh: "正在编辑自定义 DAG。虚线节点表示未观测变量（Unobserved U）。",
+                })
+              : tx(languageMode, {
+                  vi: activePreset.descVi,
+                  en: activePreset.descEn,
+                  zh: activePresetMeta?.descZh ?? activePreset.descEn,
+                })}
           </p>
+
+          {/* Custom DAG Builder Controls */}
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+            <div className="font-bold text-slate-800 dark:text-slate-200">
+              {tx(languageMode, {
+                vi: "Tự dựng / Chỉnh sửa DAG cho đề tài của bạn (Custom Builder)",
+                en: "Custom DAG Builder (Add Nodes & Directed Edges)",
+                zh: "自定义 DAG 构建器（自由增删变量与有向边）",
+              })}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                type="text"
+                value={newNodeId}
+                onChange={(e) => setNewNodeId(e.target.value)}
+                placeholder={tx(languageMode, { vi: "Tên biến (VD: Z2, U)", en: "Node ID (e.g. Z2, U)", zh: "节点名（如 Z2, U）" })}
+                className="w-36 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono"
+              />
+              <label className="inline-flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={newNodeUnobserved}
+                  onChange={(e) => setNewNodeUnobserved(e.target.checked)}
+                />
+                <span>{tx(languageMode, { vi: "Biến ẩn (U)", en: "Unobserved", zh: "未观测 (U)" })}</span>
+              </label>
+              <button
+                type="button"
+                onClick={handleAddNode}
+                className="px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Plus size={12} />
+                <span>{tx(languageMode, { vi: "Thêm biến", en: "Add Node", zh: "添加节点" })}</span>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={edgeFrom}
+                onChange={(e) => setEdgeFrom(e.target.value)}
+                className="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs"
+              >
+                {nodes.map((n) => (
+                  <option key={n.id} value={n.id}>
+                    {n.id}
+                  </option>
+                ))}
+              </select>
+              <span className="font-mono font-bold text-slate-500">→</span>
+              <select
+                value={edgeTo}
+                onChange={(e) => setEdgeTo(e.target.value)}
+                className="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs"
+              >
+                {nodes.map((n) => (
+                  <option key={n.id} value={n.id}>
+                    {n.id}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={handleAddEdge}
+                className="px-2.5 py-1.5 rounded-lg bg-slate-800 dark:bg-slate-700 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Plus size={12} />
+                <span>{tx(languageMode, { vi: "Nối mũi tên", en: "Add Edge", zh: "添加箭头" })}</span>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {edges.map((e) => (
+                <span
+                  key={`${e.from}-${e.to}`}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[11px]"
+                >
+                  <span>
+                    {e.from}→{e.to}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveEdge(e.from, e.to)}
+                    className="text-rose-500 hover:text-rose-700 cursor-pointer"
+                    title="Remove edge"
+                  >
+                    <Trash2 size={10} />
+                  </button>
+                </span>
+              ))}
+              {nodes
+                .filter((n) => n.role === "covariate")
+                .map((n) => (
+                  <button
+                    key={`del-${n.id}`}
+                    type="button"
+                    onClick={() => handleRemoveNode(n.id)}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-mono text-[10px] cursor-pointer"
+                  >
+                    <span>× {n.id}</span>
+                  </button>
+                ))}
+            </div>
+          </div>
+
+          {/* Exportable dagitty (R) / DoWhy (Python) Code */}
+          <div className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
+            <div className="px-3.5 py-2 border-b border-slate-800 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold text-cyan-300 inline-flex items-center gap-1.5">
+                <Code2 size={13} />
+                <span>{tx(languageMode, { vi: "Xuất mã kiểm định DAG", en: "Export DAG Verification Code", zh: "导出 DAG 识别校验代码" })}</span>
+              </span>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setDagCodeTab("r")}
+                  className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold cursor-pointer ${
+                    dagCodeTab === "r" ? "bg-cyan-600 text-white" : "bg-slate-800 text-slate-300"
+                  }`}
+                >
+                  R (dagitty)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDagCodeTab("python")}
+                  className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold cursor-pointer ${
+                    dagCodeTab === "python" ? "bg-cyan-600 text-white" : "bg-slate-800 text-slate-300"
+                  }`}
+                >
+                  Python (DoWhy)
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const code = dagCodeTab === "r" ? analysis.dagittyCodeR : analysis.dowhyCodePython;
+                    try {
+                      await navigator.clipboard.writeText(code);
+                      setCopiedCode(true);
+                      setTimeout(() => setCopiedCode(false), 1600);
+                    } catch {
+                      // ignore
+                    }
+                  }}
+                  className="px-2 py-0.5 rounded bg-slate-700 text-white text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer ml-1"
+                >
+                  {copiedCode ? <Check size={10} /> : <Copy size={10} />}
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+            <pre className="p-3 text-[11px] font-mono text-slate-100 overflow-x-auto leading-relaxed">
+              {dagCodeTab === "r" ? analysis.dagittyCodeR : analysis.dowhyCodePython}
+            </pre>
+          </div>
         </div>
 
         {/* Live Pearl Diagnosis */}

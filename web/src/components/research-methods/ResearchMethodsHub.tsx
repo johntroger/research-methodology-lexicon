@@ -13,7 +13,6 @@ import {
   RotateCcw,
   X,
   AlertTriangle,
-  Wrench,
   Loader2,
   Copy,
   Check,
@@ -22,6 +21,9 @@ import {
   FileSpreadsheet,
   Bookmark,
   Download,
+  GitFork,
+  FileText,
+  Share2,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import DictionaryConceptStrip from "@/components/DictionaryConceptStrip";
@@ -42,6 +44,7 @@ import {
 import {
   METHOD_GROUP_ZH,
   METHOD_ZH,
+  METHOD_DETAIL_ZH,
   AI_SHIFT_ZH,
   getDeskRejectAlertsZh,
 } from "@/lib/i18n/zh-overlays/research-methods-zh";
@@ -57,6 +60,18 @@ const CausalDagLabView = dynamic(
 );
 const CsvDataProfilerView = dynamic(
   () => import("@/components/research-methods/CsvDataProfilerView"),
+  { ssr: false }
+);
+const MethodCompareView = dynamic(
+  () => import("@/components/research-methods/MethodCompareView"),
+  { ssr: false }
+);
+const StatisticalTestTreeView = dynamic(
+  () => import("@/components/research-methods/StatisticalTestTreeView"),
+  { ssr: false }
+);
+const MethodologyStudioView = dynamic(
+  () => import("@/components/research-methods/MethodologyStudioView"),
   { ssr: false }
 );
 import {
@@ -76,142 +91,6 @@ import {
   buildMethodologyBlueprintMarkdown,
 } from "@/lib/research-methods-algorithms";
 
-const METHOD_ZH_DETAILS: Record<
-  string,
-  { benchmark: string; sampleAndData: string; aiBreakthrough: string }
-> = {
-  "survey-research": {
-    benchmark: "Cronbach's α ≥ 0.70；CMB 检验（Harman < 50% 或标记变量法）；无回应偏差检验。",
-    sampleAndData: "通常需 n ≥ 200–400 份有效问卷；推荐分时点（time-lagged）或多源采集以缓解 CMB。",
-    aiBreakthrough: "AI 辅助预测试问卷歧义、检测敷衍作答与机器人流量，并自动化开放题编码。",
-  },
-  "cb-sem-pls-sem": {
-    benchmark: "HTMT < 0.85；AVE ≥ 0.50；VIF < 3.3；PLSpredict / CFI ≥ 0.95、RMSEA ≤ 0.06。",
-    sampleAndData: "PLS-SEM 按逆平方根法计算（通常 n ≥ 150–250）；CB-SEM 建议 n ≥ 250–300 且符合正态性。",
-    aiBreakthrough: "AI 辅助诊断构念效度、生成 R (lavaan / SEMinR) 检验脚本并排查内生性（Gaussian Copula）。",
-  },
-  "multivariate-multilevel-regression": {
-    benchmark: "VIF < 5；稳健标准误（HC3 / 聚类稳健）；HLM 需报告 ICC ≥ 0.05 及组数 ≥ 30。",
-    sampleAndData: "多元 OLS 建议 n ≥ 104 + k；多层次 HLM 需至少 30 个二层群组且每组 ≥ 10–15 个样本。",
-    aiBreakthrough: "结合正则化（Lasso/Ridge）筛选高维控制变量，并自动生成边际效应与交互作用可视化代码。",
-  },
-  "scale-development-psychometrics": {
-    benchmark: "跨独立样本验证 EFA + CFA；AVE ≥ 0.50；CR ≥ 0.70；跨群组测量不变性（Configural/Metric/Scalar）。",
-    sampleAndData: "至少需要 2–3 组独立样本（探索样本 n ≥ 200、验证样本 n ≥ 250、效标效度样本 n ≥ 150）。",
-    aiBreakthrough: "利用 LLM 辅助初始题项池生成、内容效度（CVI）预筛与跨文化语义对等回译检查。",
-  },
-  "panel-time-series": {
-    benchmark: "Hausman 检验（FE vs RE）；Hansen J 与 AR(2) 检验（System GMM）；聚类至个体/行业层稳健标准误。",
-    sampleAndData: "典型平衡/非平衡面板数据（N ≥ 50 个个体 × T ≥ 5 期）；时间序列建议 T ≥ 50–100 期。",
-    aiBreakthrough: "AI 协助清洗多源财务/宏观面板数据、构造滞后与交互项，并自动化多模型稳健性批量回归。",
-  },
-  "randomized-controlled-trials": {
-    benchmark: "随机化平衡性检验；操纵检验（Manipulation Check）；ITT 与 LATE 报告；事前预注册（AsPredicted/OSF）。",
-    sampleAndData: "依效应量 Cohen's d 进行功效分析（中等效应通常每组 n ≥ 65–100，含 15% 注意力检验缓冲）。",
-    aiBreakthrough: "结合 Causal Forests / Double ML 识别异质性处理效应（CATE），并用 AI 生成高仿真实验刺激材料。",
-  },
-  "difference-in-differences": {
-    benchmark: "事前平行趋势检验（Event-Study 图）；交错实施采用 Callaway-Sant'Anna / Sun-Abraham 估计量；安慰剂检验。",
-    sampleAndData: "处理组与对照组需覆盖政策前至少 3–5 期及政策后多期观测，建议总个体数 ≥ 30–50。",
-    aiBreakthrough: "自动执行多期交错 DID 稳健性套件、Bacon 分解诊断与平行趋势敏感性边界（HonestDiD）。",
-  },
-  "regression-discontinuity-design": {
-    benchmark: "McCrary 密度检验排除人为操纵；协变量在断点处连续性检验；多种带宽（MSE-optimal）与多项式阶数稳健性。",
-    sampleAndData: "需精确观测驱动变量（Running Variable）且在临界阈值附近具备充足局部有效样本。",
-    aiBreakthrough: "AI 辅助识别自然断点规则、批量运行 rdrobust 带宽敏感性与局部随机化检验脚本。",
-  },
-  "instrumental-variables-2sls": {
-    benchmark: "第一阶段 Kleibergen-Paap F ≥ 10（或 Anderson-Rubin 弱工具稳健检验）；排他性约束理论与证伪检验。",
-    sampleAndData: "大样本截面或面板数据（通常 n ≥ 300+），需具备外生冲击、地理/历史或 Shift-Share 工具变量。",
-    aiBreakthrough: "利用 LLM 梳理文献中的高频外生工具变量并执行 Conley 近似外生性敏感性分析。",
-  },
-  "synthetic-control-matching": {
-    benchmark: "事前拟合均方预测误差（RMSPE）极低；时间与空间安慰剂检验；PSM 需报告匹配后标准偏差 < 10%。",
-    sampleAndData: "SCM 适用于 1 个或少数处理单元 + 15–50 个对照池及较长事前周期；PSM 需充足共同支撑域。",
-    aiBreakthrough: "结合 Synthetic DID 与机器学习倾向得分（GBM/Random Forest）提升反事实权重匹配精度。",
-  },
-  "case-study-research": {
-    benchmark: "多源三角互证（访谈 + 档案 + 观察）；案例研究方案与证据链完整；清晰界定理论复制逻辑。",
-    sampleAndData: "单案例深度纵向追踪或 4–10 个极化/对比案例（Eisenhardt 范式），配合 20–40+ 份访谈与内部文档。",
-    aiBreakthrough: "AI 快速整合数百页年报与访谈纪要，自动构建跨案例对比矩阵与时间线事件表。",
-  },
-  "gioia-grounded-theory": {
-    benchmark: "完整呈现三层数据结构图（1st-order → 2nd-order → Aggregate Dimensions）；受访者原话佐证充分。",
-    sampleAndData: "通常需 20–35 场半结构化深度访谈，直至达到理论饱和（连续 2–3 场无新概念涌现）。",
-    aiBreakthrough: "AI 辅助初始开放编码、对比不同编码员一致性并快速检索支撑各二阶主题的原话引文。",
-  },
-  "thematic-content-analysis": {
-    benchmark: "清晰编码手册（Codebook）；编码员间信度 Krippendorff's α ≥ 0.80 或 Cohen's κ ≥ 0.75。",
-    sampleAndData: "15–30 场访谈文本、开放式问卷回答或数百至数千条媒体/社媒文档。",
-    aiBreakthrough: "以“人工黄金标准子集 + LLM 批量辅助编码”显著扩大语料规模，同时保持可审计的信度指标。",
-  },
-  "phenomenology-narrative": {
-    benchmark: "深度阐释主观生活经验；反思性备忘录（Reflexivity）与成员核查（Member Checking）透明完整。",
-    sampleAndData: "同质性小样本深度访谈（IPA 通常 6–12 人，叙事研究 8–15 人，每人可多轮深访）。",
-    aiBreakthrough: "AI 协助高精度语音转写、叙事时间线梳理与情感转折点标注，研究者聚焦深度现象学阐释。",
-  },
-  "ethnography-netnography": {
-    benchmark: "长期沉浸式田野记录；严格遵循线上社群隐私匿名化与知情同意伦理规范（Kozinets 准则）。",
-    sampleAndData: "持续数月至一年的田野笔记、社群帖子/评论语料及核心成员深度访谈。",
-    aiBreakthrough: "结合 NLP 主题聚类与多模态内容分析，高效提炼海量线上社群讨论中的文化符号与规范。",
-  },
-  "mixed-methods-research": {
-    benchmark: "明确整合设计类型（收敛/解释性序列/探索性序列）；呈现联合展示表（Joint Display）说明元推论。",
-    sampleAndData: "同时满足定量分支（n ≥ 200+）与质性分支（15–25 场访谈）的独立质量与样本标准。",
-    aiBreakthrough: "AI 辅助将质性访谈发现快速转化为定量量表题项，或定位定量异常值供质性深挖解释。",
-  },
-  "action-design-science-research": {
-    benchmark: "完整闭环（问题识别 → 人工制品构建 → 真实情境评估 → 提炼可迁移设计原则）；符合 Hevner 7 准则。",
-    sampleAndData: "多轮迭代开发日志、组织干预前后绩效指标及利益相关者评估反馈。",
-    aiBreakthrough: "借助生成式 AI 快速构建系统原型、模拟多场景用户测试并自动汇总迭代评估证据。",
-  },
-  "delphi-expert-consensus": {
-    benchmark: "2–3 轮匿名反馈；共识阈值明确（IQR ≤ 1.0、Kendall's W 显著或 ≥ 75% 专家认同）。",
-    sampleAndData: "15–30 位具备明确遴选标准的领域资深专家，需控制轮次间专家流失率 < 20%。",
-    aiBreakthrough: "AI 辅助综合首轮开放式专家意见、提炼结构化指标条目并生成各轮匿名统计反馈摘要。",
-  },
-  "systematic-literature-review": {
-    benchmark: "严格遵循 PRISMA 2020 流程图与 27 项清单；双人独立筛选与偏倚风险评估（RoB）。",
-    sampleAndData: "系统检索 Scopus、WoS 等至少 2–3 个核心数据库，经纳排后通常深度综合 40–150 篇核心文献。",
-    aiBreakthrough: "使用主动学习工具（ASReview）与 LLM 辅助初筛摘要及结构化数据提取，辅以人工全量复核。",
-  },
-  "scoping-review": {
-    benchmark: "遵循 PRISMA-ScR 清单与 JBI PCC（群体-概念-情境）框架；清晰绘制研究版图与知识空白。",
-    sampleAndData: "覆盖学术期刊与灰色文献的宽泛检索集，重点绘制主题、方法与地域分布图谱。",
-    aiBreakthrough: "AI 加速海量跨学科文献的主题分类与证据缺口矩阵（Evidence Gap Map）构建。",
-  },
-  "meta-analysis": {
-    benchmark: "随机效应模型合并效应量；报告异质性（I²、Q、τ²）、发表偏倚（漏斗图、Egger、Trim-and-Fill）及调节分析。",
-    sampleAndData: "至少 15–30 项独立实证研究，需提取标准化效应量（r、d、OR）及其样本量/标准误。",
-    aiBreakthrough: "AI 辅助从论文表格提取相关系数与样本量（须人工二次核验），并自动生成 R (metafor) 森林图脚本。",
-  },
-  "bibliometric-analysis": {
-    benchmark: "清洗合并同义关键词与作者名；结合绩效分析与科学图谱（共被引、文献耦合、主题演进）而非单纯堆砌图表。",
-    sampleAndData: "Scopus 或 WoS 导出的 300–5,000+ 篇结构化题录元数据（含完整参考文献字段）。",
-    aiBreakthrough: "AI 辅助解释聚类标签内涵、整合 Bibliometrix/VOSviewer 指标并提炼前沿研究议程。",
-  },
-  "computational-text-nlp": {
-    benchmark: "必须在人工标注黄金验证集（n ≥ 200–500）上报告 Precision / Recall / Macro-F1 及 Prompt 版本锁定。",
-    sampleAndData: "数千至数百万条财报文本、专利、社媒帖子或客户评论语料，配合随机抽样的人工校验集。",
-    aiBreakthrough: "以 LLM 零样本/少样本标注与语义嵌入取代传统词袋词典，大幅提升复杂构念的文本测量效度。",
-  },
-  "social-network-analysis": {
-    benchmark: "明确网络边界与关系定义；检验结构洞/中心度指标并用 ERGM 或 QAP 处理网络观测非独立性。",
-    sampleAndData: "完整的节点-边关系矩阵（企业联盟、供应链、合著网络或组织内部沟通网络）。",
-    aiBreakthrough: "结合图神经网络（GNN）与 LLM 从非结构化新闻/公告文本中自动抽取实体关系网络。",
-  },
-  "agent-based-modeling": {
-    benchmark: "遵循 ODD 协议完整记录模型；开展参数敏感性扫描（Sensitivity Analysis）及经验数据校准验证。",
-    sampleAndData: "微观主体决策规则（源于理论或实证调查）+ 宏观校准基准数据 + 数百次蒙特卡洛仿真运行。",
-    aiBreakthrough: "引入 LLM 驱动的生成式智能体（Generative Agents），模拟具备自然语言推理能力的异质性市场主体。",
-  },
-  "fsqca-configurational": {
-    benchmark: "透明报告校准锚点（完全隶属/交叉点/完全不隶属）；必要性检验（一致性 ≥ 0.90）；充分性真值表（PRI ≥ 0.70）。",
-    sampleAndData: "非常适合中小样本（n = 15–100 案例），也适用于大样本问卷（n > 300）的非对称组态补充检验。",
-    aiBreakthrough: "AI 辅助执行校准阈值敏感性检验、稳健性对比（核心条件 vs 边缘条件）并生成 R (QCA) 代码。",
-  },
-};
-
 const WORKSPACE_STORAGE_KEY = "rv_methodology_workspace_v1";
 
 const DEFAULT_WORKSPACE: SavedMethodologyWorkspace = {
@@ -220,13 +99,6 @@ const DEFAULT_WORKSPACE: SavedMethodologyWorkspace = {
   lastDagFormula: "",
   lastCsvSummary: "",
 };
-
-const QUICK_COMPARE_PAIRS = [
-  { label: "PLS-SEM vs. fsQCA", a: "cb-sem-pls-sem", b: "fsqca-configurational" },
-  { label: "DID vs. Synthetic Control", a: "difference-in-differences", b: "synthetic-control-matching" },
-  { label: "Gioia vs. Thematic Analysis", a: "gioia-grounded-theory", b: "thematic-content-analysis" },
-  { label: "SLR vs. Bibliometrics", a: "systematic-literature-review", b: "bibliometric-analysis" },
-];
 
 const SAMPLE_TOPICS = [
   {
@@ -279,7 +151,14 @@ const SAMPLE_TOPICS = [
   },
 ];
 
-export type HubViewMode = "directory" | "power" | "dag" | "csv" | "compare";
+export type HubViewMode =
+  | "directory"
+  | "power"
+  | "dag"
+  | "csv"
+  | "compare"
+  | "decision-tree"
+  | "methods-studio";
 
 const METHOD_HUB_TABS: {
   id: HubViewMode;
@@ -289,11 +168,13 @@ const METHOD_HUB_TABS: {
   zh: string;
   icon: typeof LayoutGrid;
 }[] = [
-  { id: "directory", href: "/phuong-phap-nghien-cuu", vi: "01. Chẩn đoán & 26 PP", en: "01. 26 Methods", zh: "01. 26 种方法", icon: LayoutGrid },
-  { id: "power", href: "/phuong-phap-nghien-cuu/tinh-co-mau", vi: "02. Tính Cỡ mẫu", en: "02. Sample Size", zh: "02. 样本量计算", icon: Calculator },
-  { id: "dag", href: "/phuong-phap-nghien-cuu/so-do-dag", vi: "03. Sơ đồ DAG", en: "03. Causal DAG", zh: "03. 因果 DAG", icon: GitBranch },
-  { id: "csv", href: "/phuong-phap-nghien-cuu/kiem-toan-csv", vi: "04. Kiểm toán CSV", en: "04. CSV Profiler", zh: "04. CSV 审计", icon: FileSpreadsheet },
-  { id: "compare", href: "/phuong-phap-nghien-cuu/so-sanh", vi: "05. So sánh", en: "05. Compare", zh: "05. 方法对比", icon: Columns2 },
+  { id: "directory", href: "/phuong-phap-nghien-cuu", vi: "01. 32 PP", en: "01. 32 Methods", zh: "01. 32 种方法", icon: LayoutGrid },
+  { id: "power", href: "/phuong-phap-nghien-cuu/tinh-co-mau", vi: "02. Cỡ mẫu", en: "02. Power", zh: "02. 样本量", icon: Calculator },
+  { id: "dag", href: "/phuong-phap-nghien-cuu/so-do-dag", vi: "03. DAG", en: "03. DAG", zh: "03. 因果 DAG", icon: GitBranch },
+  { id: "csv", href: "/phuong-phap-nghien-cuu/kiem-toan-csv", vi: "04. CSV", en: "04. CSV", zh: "04. CSV 审计", icon: FileSpreadsheet },
+  { id: "compare", href: "/phuong-phap-nghien-cuu/so-sanh", vi: "05. So sánh", en: "05. Compare", zh: "05. 对比", icon: Columns2 },
+  { id: "decision-tree", href: "/phuong-phap-nghien-cuu/chon-kiem-dinh", vi: "06. Kiểm định", en: "06. Test Tree", zh: "06. 检验决策", icon: GitFork },
+  { id: "methods-studio", href: "/phuong-phap-nghien-cuu/soan-phuong-phap", vi: "07. Studio R2", en: "07. R2 Studio", zh: "07. 撰稿答辩", icon: FileText },
 ];
 
 interface RecommendApiResult {
@@ -354,19 +235,7 @@ export default function ResearchMethodsHub({
   const [query, setQuery] = useState("");
   const [groupFilter, setGroupFilter] = useState<MethodGroupId | "all">("all");
   const [shiftFilter, setShiftFilter] = useState<AiShiftLevel | "all">("all");
-
-  // Comparator
-  const [compareA, setCompareA] = useState<string>("cb-sem-pls-sem");
-  const [compareB, setCompareB] = useState<string>("fsqca-configurational");
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const sp = new URLSearchParams(window.location.search);
-    const a = sp.get("a");
-    const b = sp.get("b");
-    if (a && RESEARCH_METHODS.some((m) => m.slug === a)) setCompareA(a);
-    if (b && RESEARCH_METHODS.some((m) => m.slug === b)) setCompareB(b);
-  }, []);
+  const [copiedShareLink, setCopiedShareLink] = useState(false);
 
   useEffect(() => {
     const dark = initDocumentTheme();
@@ -376,6 +245,16 @@ export default function ResearchMethodsHub({
       setLanguageMode(savedLang);
     }
     try {
+      const wsParam = new URLSearchParams(window.location.search).get("ws");
+      if (wsParam) {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(wsParam))));
+        if (decoded && typeof decoded === "object") {
+          const merged = { ...DEFAULT_WORKSPACE, ...decoded };
+          setWorkspace(merged);
+          localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(merged));
+          return;
+        }
+      }
       const raw = localStorage.getItem(WORKSPACE_STORAGE_KEY);
       if (raw) {
         setWorkspace({ ...DEFAULT_WORKSPACE, ...JSON.parse(raw) });
@@ -384,6 +263,19 @@ export default function ResearchMethodsHub({
       // ignore
     }
   }, []);
+
+  const handleShareWorkspace = async () => {
+    try {
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(workspace))));
+      const url = new URL(window.location.href);
+      url.searchParams.set("ws", encoded);
+      await navigator.clipboard.writeText(url.toString());
+      setCopiedShareLink(true);
+      setTimeout(() => setCopiedShareLink(false), 1800);
+    } catch {
+      // ignore
+    }
+  };
 
   const updateWorkspace = useCallback(
     (patch: Partial<SavedMethodologyWorkspace>) => {
@@ -603,11 +495,6 @@ export default function ResearchMethodsHub({
     );
   };
 
-  const methodA =
-    RESEARCH_METHODS.find((m) => m.slug === compareA) ?? RESEARCH_METHODS[0];
-  const methodB =
-    RESEARCH_METHODS.find((m) => m.slug === compareB) ?? RESEARCH_METHODS[1];
-
   const getShiftBadgeCls = (lvl: AiShiftLevel) => {
     if (lvl === "transform") {
       return "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800";
@@ -648,9 +535,9 @@ export default function ResearchMethodsHub({
                 </div>
                 <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
                   {tx({
-                    vi: "26 Phương pháp NC · Cỡ mẫu, Causal DAG & Kiểm toán CSV",
-                    en: "26 Research Methods · Power, Causal DAG & CSV Profiler",
-                    zh: "26 种研究方法 · 样本量计算、Causal DAG 与 CSV 审计",
+                    vi: "32 Phương pháp NC · 7 Phòng Lab Tương tác Q1",
+                    en: "32 Research Methods · 7 Interactive Q1 Labs",
+                    zh: "32 种研究方法 · 7 大 Q1 交互实验室",
                   })}
                 </h1>
               </div>
@@ -709,26 +596,44 @@ export default function ResearchMethodsHub({
                   CSV: <strong>{workspace.lastCsvSummary ? "✓" : "—"}</strong>
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={handleExportBlueprint}
-                className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-amber-600 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
-              >
-                <Download size={11} />
-                <span>
-                  {tx({
-                    vi: "Xuất Bản thiết kế (.md)",
-                    en: "Export Blueprint (.md)",
-                    zh: "导出研究蓝图 (.md)",
-                  })}
-                </span>
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleShareWorkspace}
+                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  {copiedShareLink ? <Check size={11} className="text-emerald-600" /> : <Share2 size={11} />}
+                  <span>
+                    {copiedShareLink
+                      ? tx({ vi: "Đã chép link", en: "Link Copied", zh: "已复制链接" })
+                      : tx({ vi: "Chia sẻ Workspace", en: "Share Link", zh: "分享工作区" })}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleExportBlueprint}
+                  className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-amber-600 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Download size={11} />
+                  <span>
+                    {tx({
+                      vi: "Xuất Bản thiết kế (.md)",
+                      en: "Export Blueprint (.md)",
+                      zh: "导出研究蓝图 (.md)",
+                    })}
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
         <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 space-y-8">
-          {(viewMode === "power" || viewMode === "dag" || viewMode === "csv") && (
+          {(viewMode === "power" ||
+            viewMode === "dag" ||
+            viewMode === "csv" ||
+            viewMode === "decision-tree" ||
+            viewMode === "methods-studio") && (
             <DictionaryConceptStrip
               items={METHOD_LAB_DICTIONARY_LINKS[viewMode]}
               languageMode={siteLang}
@@ -755,6 +660,14 @@ export default function ResearchMethodsHub({
               languageMode={siteLang}
               onSaveCsvSummary={(s) => updateWorkspace({ lastCsvSummary: s })}
             />
+          )}
+
+          {viewMode === "decision-tree" && (
+            <StatisticalTestTreeView languageMode={siteLang} />
+          )}
+
+          {viewMode === "methods-studio" && (
+            <MethodologyStudioView languageMode={siteLang} workspace={workspace} />
           )}
 
           {viewMode === "directory" && (
@@ -1110,9 +1023,9 @@ export default function ResearchMethodsHub({
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder={tx({
-                          vi: "Tìm trong 26 phương pháp (DID, Gioia, PLS-SEM, fsQCA, ABM...)",
-                          en: "Search 26 methods (DID, Gioia, PLS-SEM, fsQCA, ABM...)",
-                          zh: "在 26 种方法中搜索（DID、Gioia、PLS-SEM、fsQCA、ABM...）",
+                          vi: "Tìm trong 32 phương pháp (DID, NCA, DoubleML, DCE, LPA, Bayesian, fsQCA...)",
+                          en: "Search 32 methods (DID, NCA, DoubleML, DCE, LPA, Bayesian, fsQCA...)",
+                          zh: "在 32 种方法中搜索（DID、NCA、DoubleML、DCE、LPA、Bayesian、fsQCA...）",
                         })}
                         className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
                       />
@@ -1174,7 +1087,11 @@ export default function ResearchMethodsHub({
                           : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                       }`}
                     >
-                      {tx({ vi: "Tất cả (26)", en: "All (26)", zh: "全部（26）" })}
+                      {tx({
+                        vi: `Tất cả (${RESEARCH_METHODS.length})`,
+                        en: `All (${RESEARCH_METHODS.length})`,
+                        zh: `全部（${RESEARCH_METHODS.length}）`,
+                      })}
                     </button>
                     {METHOD_GROUPS.map((g) => (
                       <button
@@ -1242,7 +1159,7 @@ export default function ResearchMethodsHub({
                             {tx({
                               vi: enr.benchmarksVi[0],
                               en: enr.benchmarksEn[0],
-                              zh: METHOD_ZH_DETAILS[m.slug]?.benchmark ?? enr.benchmarksEn[0],
+                              zh: METHOD_DETAIL_ZH[m.slug]?.benchmark ?? enr.benchmarksEn[0],
                             })}
                           </div>
                         </div>
@@ -1298,109 +1215,7 @@ export default function ResearchMethodsHub({
           )}
 
           {viewMode === "compare" && (
-            <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-500">
-                    {tx({ vi: "Cặp so sánh phổ biến:", en: "Quick pairs:", zh: "热门对比组合：" })}
-                  </span>
-                  {QUICK_COMPARE_PAIRS.map((pair) => (
-                    <button
-                      key={pair.label}
-                      type="button"
-                      onClick={() => {
-                        setCompareA(pair.a);
-                        setCompareB(pair.b);
-                      }}
-                      className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 cursor-pointer"
-                    >
-                      {pair.label}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <select
-                    value={compareA}
-                    onChange={(e) => setCompareA(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-bold"
-                  >
-                    {RESEARCH_METHODS.map((m) => (
-                      <option key={m.slug} value={m.slug}>
-                        {m.code}. {tx({ vi: m.nameVi, en: m.nameEn, zh: METHOD_ZH[m.slug]?.name ?? m.nameEn })}
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    value={compareB}
-                    onChange={(e) => setCompareB(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-bold"
-                  >
-                    {RESEARCH_METHODS.map((m) => (
-                      <option key={m.slug} value={m.slug}>
-                        {m.code}. {tx({ vi: m.nameVi, en: m.nameEn, zh: METHOD_ZH[m.slug]?.name ?? m.nameEn })}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {[methodA, methodB].map((m) => {
-                  const enr = getMethodEnrichment(m.slug);
-                  return (
-                    <div
-                      key={m.slug}
-                      className="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 space-y-4"
-                    >
-                      <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white">
-                        {tx({ vi: m.nameVi, en: m.nameEn, zh: METHOD_ZH[m.slug]?.name ?? m.nameEn })}
-                      </h3>
-                      <div className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                        <strong className="block mb-0.5">{tx({ vi: "Cỡ mẫu & Dữ liệu:", en: "Sample & Data:", zh: "样本与数据要求：" })}</strong>
-                        {tx({
-                          vi: enr.sampleAndDataVi,
-                          en: enr.sampleAndDataEn,
-                          zh: METHOD_ZH_DETAILS[m.slug]?.sampleAndData ?? enr.sampleAndDataEn,
-                        })}
-                      </div>
-                      <div className="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 text-xs">
-                        <strong className="text-amber-800 dark:text-amber-300 block mb-0.5">
-                          {tx({ vi: "Đột phá khi có AI:", en: "AI Breakthrough:", zh: "AI 赋能突破：" })}
-                        </strong>
-                        {tx({
-                          vi: m.aiBreakthroughVi,
-                          en: m.aiBreakthroughEn,
-                          zh: METHOD_ZH_DETAILS[m.slug]?.aiBreakthrough ?? m.aiBreakthroughEn,
-                        })}
-                      </div>
-                      <div className="text-xs space-y-1">
-                        <strong className="flex items-center gap-1">
-                          <Wrench size={12} /> {tx({ vi: "Công cụ:", en: "Tools:", zh: "常用工具：" })}
-                        </strong>
-                        <div className="flex flex-wrap gap-1">
-                          {[...m.traditionalTools, ...m.aiTools].map((t) => (
-                            <span
-                              key={t}
-                              className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <Link
-                        href={localizePath(`/phuong-phap-nghien-cuu/${m.slug}`)}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline"
-                      >
-                        <span>{tx({ vi: "Mở trang chi tiết", en: "Open dedicated URL", zh: "查看完整方法页面" })}</span>
-                        <ArrowRight size={13} />
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
+            <MethodCompareView languageMode={siteLang} />
           )}
         </main>
       </div>

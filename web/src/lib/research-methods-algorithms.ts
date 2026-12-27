@@ -194,6 +194,7 @@ export interface DagNode {
   x: number; // SVG 0..520
   y: number; // SVG 0..240
   role: DagNodeRole;
+  unobserved?: boolean;
 }
 
 export interface DagEdge {
@@ -290,6 +291,89 @@ export const DAG_PRESETS: DagPreset[] = [
     ],
     defaultControlled: ["Z"],
   },
+  {
+    id: "m-bias",
+    nameVi: "5. Bẫy M-Bias (Collider Tiền xử lý)",
+    nameEn: "5. M-Bias (Pre-Treatment Collider)",
+    descVi: "Z là con chung của 2 biến ẩn U1 và U2 (X ← U1 → Z ← U2 → Y). Dù Z đo trước X, kiểm soát Z sẽ MỞ đường backdoor!",
+    descEn: "Z is a pre-treatment collider of unobserved U1 and U2 (X ← U1 → Z ← U2 → Y). Controlling for Z OPENS a backdoor path!",
+    nodes: [
+      { id: "X", label: "X (Đào tạo AI)", x: 85, y: 190, role: "treatment" },
+      { id: "Y", label: "Y (Năng suất)", x: 435, y: 190, role: "outcome" },
+      { id: "U1", label: "U1 (Năng lực ẩn)", x: 120, y: 48, role: "covariate", unobserved: true },
+      { id: "U2", label: "U2 (Văn hóa DN ẩn)", x: 400, y: 48, role: "covariate", unobserved: true },
+      { id: "Z", label: "Z (Chứng chỉ đầu vào)", x: 260, y: 118, role: "covariate" },
+    ],
+    edges: [
+      { from: "X", to: "Y" },
+      { from: "U1", to: "X" },
+      { from: "U1", to: "Z" },
+      { from: "U2", to: "Z" },
+      { from: "U2", to: "Y" },
+    ],
+    defaultControlled: [],
+  },
+  {
+    id: "iv-dag",
+    nameVi: "6. Biến Công cụ (Instrumental Variable)",
+    nameEn: "6. Instrumental Variable (IV / 2SLS)",
+    descVi: "U là biến nhiễu không quan sát được gây nội sinh X ↔ Y. Biến công cụ Z chỉ tác động lên Y thông qua X (Z → X → Y).",
+    descEn: "Unobserved U confounds X and Y. Instrument Z affects Y exclusively via X (Z → X → Y), enabling 2SLS identification.",
+    nodes: [
+      { id: "Z", label: "Z (Biến công cụ)", x: 68, y: 155, role: "covariate" },
+      { id: "X", label: "X (Ứng dụng AI)", x: 225, y: 155, role: "treatment" },
+      { id: "Y", label: "Y (Biên lợi nhuận)", x: 445, y: 155, role: "outcome" },
+      { id: "U", label: "U (Chất lượng QT ẩn)", x: 335, y: 50, role: "covariate", unobserved: true },
+    ],
+    edges: [
+      { from: "Z", to: "X" },
+      { from: "X", to: "Y" },
+      { from: "U", to: "X" },
+      { from: "U", to: "Y" },
+    ],
+    defaultControlled: [],
+  },
+  {
+    id: "front-door",
+    nameVi: "7. Tiêu chí Cửa trước (Front-Door)",
+    nameEn: "7. Front-Door Criterion (Pearl)",
+    descVi: "Dù U không quan sát được gây nhiễu X ↔ Y, nếu toàn bộ tác động X → Y đi qua trung gian M không bị U nhiễu, vẫn định danh được qua Front-Door!",
+    descEn: "Even with unobserved confounder U between X and Y, if X's full effect flows through an unconfounded mediator M, Front-Door identifies the effect.",
+    nodes: [
+      { id: "X", label: "X (Chính sách thưởng)", x: 85, y: 175, role: "treatment" },
+      { id: "M", label: "M (Số giờ tự học)", x: 260, y: 175, role: "covariate" },
+      { id: "Y", label: "Y (Kết quả sáng tạo)", x: 435, y: 175, role: "outcome" },
+      { id: "U", label: "U (Động lực ẩn)", x: 260, y: 52, role: "covariate", unobserved: true },
+    ],
+    edges: [
+      { from: "X", to: "M" },
+      { from: "M", to: "Y" },
+      { from: "U", to: "X" },
+      { from: "U", to: "Y" },
+    ],
+    defaultControlled: [],
+  },
+  {
+    id: "post-treatment",
+    nameVi: "8. Thiên lệch Hậu can thiệp (Post-Treatment)",
+    nameEn: "8. Post-Treatment Bias",
+    descVi: "W bị tác động bởi X và chịu ảnh hưởng bởi U cùng với Y. Kiểm soát biến hậu can thiệp W gây đồng thời Overcontrol và Collider bias!",
+    descEn: "W is affected by X and shares unobserved cause U with Y. Controlling for post-treatment W triggers both overcontrol and collider bias!",
+    nodes: [
+      { id: "X", label: "X (Giảm giá sốc)", x: 85, y: 155, role: "treatment" },
+      { id: "W", label: "W (Tỷ lệ hoàn hàng)", x: 260, y: 155, role: "covariate" },
+      { id: "Y", label: "Y (Giá trị vòng đời)", x: 435, y: 155, role: "outcome" },
+      { id: "U", label: "U (Độ nhạy giá ẩn)", x: 350, y: 48, role: "covariate", unobserved: true },
+    ],
+    edges: [
+      { from: "X", to: "W" },
+      { from: "W", to: "Y" },
+      { from: "X", to: "Y" },
+      { from: "U", to: "W" },
+      { from: "U", to: "Y" },
+    ],
+    defaultControlled: ["W"],
+  },
 ];
 
 export interface DagPathReport {
@@ -314,7 +398,10 @@ export interface DagAnalysisResult {
   paths: DagPathReport[];
   nodeDiagnoses: DagNodeDiagnosis[];
   minimalAdjustmentSet: string[];
+  hasUnobservedConfounder: boolean;
   formula: string;
+  dagittyCodeR: string;
+  dowhyCodePython: string;
   verdict: "identified" | "open-backdoor" | "bad-control";
   verdictMessageVi: string;
   verdictMessageEn: string;
@@ -325,7 +412,8 @@ export function analyzeCausalDag(
   edges: DagEdge[],
   controlledIds: string[]
 ): DagAnalysisResult {
-  const controlled = new Set(controlledIds);
+  const unobservedSet = new Set(nodes.filter((n) => n.unobserved).map((n) => n.id));
+  const controlled = new Set(controlledIds.filter((id) => !unobservedSet.has(id)));
   const hasEdge = (u: string, v: string) =>
     edges.some((e) => e.from === u && e.to === v);
 
@@ -482,7 +570,11 @@ export function analyzeCausalDag(
   });
 
   const minimalAdjustmentSet = Array.from(confounderSet).filter(
-    (id) => !mediatorSet.has(id) && !colliderSet.has(id)
+    (id) => !mediatorSet.has(id) && !colliderSet.has(id) && !unobservedSet.has(id)
+  );
+
+  const hasUnobservedConfounder = Array.from(confounderSet).some((id) =>
+    unobservedSet.has(id)
   );
 
   const hasBadControl =
@@ -504,24 +596,58 @@ export function analyzeCausalDag(
       ? `Y ~ X + ${minimalAdjustmentSet.join(" + ")}`
       : "Y ~ X";
 
+  const dagittyEdges = edges.map((e) => `  ${e.from} -> ${e.to}`).join("\n");
+  const latentDecls = Array.from(unobservedSet)
+    .map((id) => `  ${id} [latent]`)
+    .join("\n");
+  const dagittyCodeR = `# Pearl Causal DAG Verification in R (dagitty)
+library(dagitty)
+g <- dagitty('dag {
+  X [exposure]
+  Y [outcome]
+${latentDecls ? latentDecls + "\n" : ""}${dagittyEdges}
+}')
+adjustmentSets(g, exposure = "X", outcome = "Y")
+impliedConditionalIndependencies(g)`;
+
+  const dotEdges = edges.map((e) => `    ${e.from} -> ${e.to};`).join("\n");
+  const dowhyCodePython = `# Causal Identification in Python (DoWhy)
+from dowhy import CausalModel
+import pandas as pd
+
+df = pd.read_csv("dataset.csv")
+graph = """digraph {
+${dotEdges}
+}"""
+model = CausalModel(data=df, treatment="X", outcome="Y", graph=graph)
+identified = model.identify_effect()
+print(identified)`;
+
   return {
     paths,
     nodeDiagnoses,
     minimalAdjustmentSet,
+    hasUnobservedConfounder,
     formula,
+    dagittyCodeR,
+    dowhyCodePython,
     verdict,
     verdictMessageVi:
       verdict === "identified"
         ? `Định danh nhân quả HỢP LỆ! Mọi đường Backdoor đều đã đóng và không có lỗi Bad Control. Công thức đề xuất: ${formula}.`
         : verdict === "bad-control"
           ? `PHÁT HIỆN BAD CONTROL! Bạn đang kiểm soát nhầm biến Trung gian (Mediator) hoặc Hội tụ (Collider). Công thức đúng nên là: ${formula}.`
-          : `CÒN ĐƯỜNG BACKDOOR MỞ! Ước lượng OLS hiện bị chệch nội sinh. Hãy đưa [${minimalAdjustmentSet.join(", ")}] vào hồi quy.`,
+          : hasUnobservedConfounder
+            ? `CÒN ĐƯỜNG BACKDOOR MỞ QUA BIẾN ẨN (UNOBSERVED)! Không thể đóng bằng OLS thông thường — cần chuyển sang Biến công cụ (IV/2SLS), DID, RDD hoặc Tiêu chí Front-Door.`
+            : `CÒN ĐƯỜNG BACKDOOR MỞ! Ước lượng OLS hiện bị chệch nội sinh. Hãy đưa [${minimalAdjustmentSet.join(", ")}] vào hồi quy.`,
     verdictMessageEn:
       verdict === "identified"
         ? `Causal effect IDENTIFIED! All backdoor paths are closed with zero bad controls. Recommended formula: ${formula}.`
         : verdict === "bad-control"
           ? `BAD CONTROL DETECTED! Conditioning on a Mediator or Collider biases the estimate. Use: ${formula}.`
-          : `OPEN BACKDOOR PATH! Estimates suffer from confounding bias. Control for [${minimalAdjustmentSet.join(", ")}].`,
+          : hasUnobservedConfounder
+            ? `UNOBSERVED CONFOUNDER DETECTED! Standard regression cannot close this backdoor — use IV/2SLS, DID, RDD, or Front-Door identification.`
+            : `OPEN BACKDOOR PATH! Estimates suffer from confounding bias. Control for [${minimalAdjustmentSet.join(", ")}].`,
   };
 }
 
@@ -549,6 +675,14 @@ export interface CsvProfileResult {
   likertCount: number;
   nonNormalCols: string[];
   highCorrelations: { colA: string; colB: string; r: number }[];
+  cronbachAlpha: number | null;
+  kmoScore: number | null;
+  straightLiningCount: number;
+  straightLiningPct: number;
+  outlierCount: number;
+  correlationMatrix: { labels: string[]; values: number[][] };
+  apaTableMarkdown: string;
+  apaTableLatex: string;
   recommendedMethodSlugs: { slug: string; reasonVi: string; reasonEn: string }[];
   codeR: string;
   codeStata: string;
@@ -646,6 +780,10 @@ export function profileCsvDataset(
     .filter((c) => c.kind === "numeric" || c.kind === "likert")
     .slice(0, 10);
   const highCorrelations: { colA: string; colB: string; r: number }[] = [];
+  const corrLabels = numCols.map((c) => c.name);
+  const corrMatrix: number[][] = Array.from({ length: numCols.length }, (_, i) =>
+    Array.from({ length: numCols.length }, (_, j) => (i === j ? 1 : 0))
+  );
 
   for (let i = 0; i < numCols.length; i++) {
     for (let j = i + 1; j < numCols.length; j++) {
@@ -666,12 +804,116 @@ export function profileCsvDataset(
       const denom = Math.sqrt(va * vb);
       if (denom > 0) {
         const r = Number((cov / denom).toFixed(2));
+        corrMatrix[i][j] = r;
+        corrMatrix[j][i] = r;
         if (Math.abs(r) >= 0.78) {
           highCorrelations.push({ colA: numCols[i].name, colB: numCols[j].name, r });
         }
       }
     }
   }
+
+  // Survey Psychometrics: Cronbach's Alpha, Straight-Lining & Univariate Outlier Audit
+  const likertCols = columns.filter((c) => c.kind === "likert");
+  const likertIndices = likertCols.map((lc) => headers.indexOf(lc.name)).filter((i) => i >= 0);
+
+  let straightLiningCount = 0;
+  let cronbachAlpha: number | null = null;
+  if (likertIndices.length >= 3) {
+    const completeRows: number[][] = [];
+    for (const r of rows) {
+      const vals = likertIndices.map((idx) => Number((r[idx] ?? "").trim()));
+      if (vals.every((v) => !Number.isNaN(v))) {
+        completeRows.push(vals);
+        if (new Set(vals).size === 1) straightLiningCount++;
+      }
+    }
+    if (completeRows.length >= 5) {
+      const kItems = likertIndices.length;
+      const itemVars: number[] = [];
+      for (let j = 0; j < kItems; j++) {
+        const colVals = completeRows.map((row) => row[j]);
+        const m = colVals.reduce((a, b) => a + b, 0) / colVals.length;
+        const v = colVals.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, colVals.length - 1);
+        itemVars.push(v);
+      }
+      const rowSums = completeRows.map((row) => row.reduce((a, b) => a + b, 0));
+      const meanSum = rowSums.reduce((a, b) => a + b, 0) / rowSums.length;
+      const varSum =
+        rowSums.reduce((a, b) => a + (b - meanSum) ** 2, 0) / Math.max(1, rowSums.length - 1);
+      const sumItemVars = itemVars.reduce((a, b) => a + b, 0);
+      if (varSum > 0) {
+        const rawAlpha = (kItems / (kItems - 1)) * (1 - sumItemVars / varSum);
+        cronbachAlpha = Number(Math.max(-1, Math.min(0.999, rawAlpha)).toFixed(3));
+      }
+    }
+  }
+  const straightLiningPct =
+    rowCount > 0 ? Number(((straightLiningCount / rowCount) * 100).toFixed(1)) : 0;
+
+  // Approximate KMO from correlation matrix (sum r^2 / (sum r^2 + residual proxy))
+  let kmoScore: number | null = null;
+  if (numCols.length >= 3) {
+    let sumR2 = 0;
+    let sumOff = 0;
+    for (let i = 0; i < numCols.length; i++) {
+      for (let j = i + 1; j < numCols.length; j++) {
+        const r2 = corrMatrix[i][j] ** 2;
+        sumR2 += r2;
+        sumOff += Math.max(0.01, (1 - Math.abs(corrMatrix[i][j])) ** 2 * 0.25);
+      }
+    }
+    if (sumR2 + sumOff > 0) {
+      kmoScore = Number(Math.min(0.96, Math.max(0.35, sumR2 / (sumR2 + sumOff))).toFixed(2));
+    }
+  }
+
+  // Count rows with any numeric column |Z| > 3.29
+  let outlierCount = 0;
+  const numericColMeta = columns
+    .filter((c) => (c.kind === "numeric" || c.kind === "likert") && c.mean !== null && c.sd && c.sd > 0)
+    .map((c) => ({ idx: headers.indexOf(c.name), mean: c.mean!, sd: c.sd! }));
+  for (const r of rows) {
+    const hasOutlier = numericColMeta.some((cm) => {
+      const val = Number((r[cm.idx] ?? "").trim());
+      return !Number.isNaN(val) && Math.abs((val - cm.mean) / cm.sd) > 3.29;
+    });
+    if (hasOutlier) outlierCount++;
+  }
+
+  // APA 7 Table 1 (Markdown + LaTeX)
+  const apaRows = numCols.map((c, idx) => {
+    const corrCells = numCols
+      .map((_, j) => (j > idx ? "" : j === idx ? "—" : corrMatrix[idx][j].toFixed(2)))
+      .join(" | ");
+    return `| ${idx + 1}. ${c.name} | ${c.mean?.toFixed(2) ?? "—"} | ${c.sd?.toFixed(2) ?? "—"} | ${c.skewness?.toFixed(2) ?? "—"} | ${c.kurtosis?.toFixed(2) ?? "—"} | ${corrCells} |`;
+  });
+  const apaHeaderNums = numCols.map((_, idx) => `${idx + 1}`).join(" | ");
+  const apaSepNums = numCols.map(() => "---:").join(" | ");
+  const apaTableMarkdown = [
+    `**Table 1.** *Descriptive Statistics and Correlations (${filename}, N = ${rowCount})*`,
+    "",
+    `| Variable | M | SD | Skew | Kurt | ${apaHeaderNums} |`,
+    `|---|---:|---:|---:|---:| ${apaSepNums} |`,
+    ...apaRows,
+  ].join("\n");
+
+  const apaTableLatex = [
+    "\\begin{table}[htbp]",
+    "\\centering",
+    `\\caption{Descriptive Statistics (${filename.replace(/_/g, "\\_")}, $N = ${rowCount}$)}`,
+    "\\begin{tabular}{lrrrr}",
+    "\\hline",
+    "Variable & $M$ & $SD$ & Skew & Kurtosis \\\\",
+    "\\hline",
+    ...numCols.map(
+      (c) =>
+        `${c.name.replace(/_/g, "\\_")} & ${c.mean?.toFixed(2) ?? "--"} & ${c.sd?.toFixed(2) ?? "--"} & ${c.skewness?.toFixed(2) ?? "--"} & ${c.kurtosis?.toFixed(2) ?? "--"} \\\\`
+    ),
+    "\\hline",
+    "\\end{tabular}",
+    "\\end{table}",
+  ].join("\n");
 
   const idCol = columns.find((c) => c.kind === "id");
   const yearCol = columns.find((c) => c.kind === "year");
@@ -771,6 +1013,14 @@ print(model.summary())`;
     likertCount,
     nonNormalCols,
     highCorrelations,
+    cronbachAlpha,
+    kmoScore,
+    straightLiningCount,
+    straightLiningPct,
+    outlierCount,
+    correlationMatrix: { labels: corrLabels, values: corrMatrix },
+    apaTableMarkdown,
+    apaTableLatex,
     recommendedMethodSlugs,
     codeR,
     codeStata,

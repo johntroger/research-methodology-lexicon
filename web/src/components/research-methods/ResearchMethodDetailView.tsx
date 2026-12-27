@@ -21,6 +21,12 @@ import {
   Lightbulb,
   Bookmark,
   Download,
+  Code2,
+  Table2,
+  Calculator,
+  GitBranch,
+  FlaskConical,
+  FileText,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import DictionaryConceptStrip from "@/components/DictionaryConceptStrip";
@@ -34,14 +40,21 @@ import {
   downloadTextFile,
   makeReportFilename,
 } from "@/lib/export-report";
-import { METHOD_GROUP_ZH, METHOD_ZH, AI_SHIFT_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
+import {
+  METHOD_GROUP_ZH,
+  METHOD_ZH,
+  METHOD_DETAIL_ZH,
+  AI_SHIFT_ZH,
+} from "@/lib/i18n/zh-overlays/research-methods-zh";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   ResearchMethodItem,
   METHOD_GROUPS,
+  RESEARCH_METHODS,
   AI_SHIFT_LABELS,
 } from "@/lib/research-methods-data";
 import { getMethodEnrichment } from "@/lib/research-methods-enrichment";
+import { getMethodCodePack } from "@/lib/research-methods-code-templates";
 
 interface ResearchMethodDetailViewProps {
   method: ResearchMethodItem;
@@ -78,6 +91,9 @@ export default function ResearchMethodDetailView({
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [copiedPlan, setCopiedPlan] = useState(false);
+  const [starterCodeLang, setStarterCodeLang] = useState<"r" | "python" | "stata">("r");
+  const [copiedStarterCode, setCopiedStarterCode] = useState(false);
+  const [copiedTableTemplate, setCopiedTableTemplate] = useState(false);
 
   // Interactive Workbench state
   const aiConfig = useAiConfig();
@@ -152,6 +168,8 @@ export default function ResearchMethodDetailView({
   const groupMeta = METHOD_GROUPS.find((g) => g.id === method.group);
   const shiftInfo = AI_SHIFT_LABELS[method.aiShiftLevel];
   const enr = useMemo(() => getMethodEnrichment(method.slug), [method.slug]);
+  const codePack = useMemo(() => getMethodCodePack(method.slug), [method.slug]);
+  const zhDetail = METHOD_DETAIL_ZH[method.slug];
   const methodName = tx({
     vi: method.nameVi,
     en: method.nameEn,
@@ -166,7 +184,7 @@ export default function ResearchMethodDetailView({
   const checklist = tx({
     vi: enr.reportingChecklistVi,
     en: enr.reportingChecklistEn,
-    zh: enr.reportingChecklistEn,
+    zh: zhDetail?.reportingChecklist ?? enr.reportingChecklistEn,
   });
   const readinessPct =
     checklist.length === 0
@@ -387,7 +405,7 @@ export default function ResearchMethodDetailView({
             <div className="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/50 dark:from-amber-950/30 dark:via-slate-900 dark:to-slate-950 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-slate-900 dark:bg-slate-800 text-white">
-                  {method.code} / 26
+                  {method.code} / {RESEARCH_METHODS.length}
                 </span>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                   {groupMeta
@@ -713,7 +731,7 @@ export default function ResearchMethodDetailView({
                     {tx({
                       vi: enr.sampleAndDataVi,
                       en: enr.sampleAndDataEn,
-                      zh: enr.sampleAndDataEn,
+                      zh: zhDetail?.sampleAndData ?? enr.sampleAndDataEn,
                     })}
                   </p>
                 </div>
@@ -733,11 +751,188 @@ export default function ResearchMethodDetailView({
                     {tx({
                       vi: enr.benchmarksVi,
                       en: enr.benchmarksEn,
-                      zh: enr.benchmarksEn,
+                      zh: zhDetail ? [zhDetail.benchmark] : enr.benchmarksEn,
                     }).map((b, i) => (
                       <li key={i}>• {b}</li>
                     ))}
                   </ul>
+                </div>
+              </div>
+
+              {/* Quick-Launch Interactive Labs Strip */}
+              <div className="no-print p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/50 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs font-bold text-amber-900 dark:text-amber-300">
+                  {tx({
+                    vi: "Mở nhanh công cụ thực hành tương ứng cho phương pháp này:",
+                    en: "Launch matching interactive labs for this method:",
+                    zh: "一键跳转本方法配套交互实验室：",
+                  })}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {codePack.sampleDesignId && (
+                    <Link
+                      href={localizePath(`/phuong-phap-nghien-cuu/tinh-co-mau?design=${codePack.sampleDesignId}`)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700 text-xs font-semibold text-amber-800 dark:text-amber-300 hover:border-amber-500"
+                    >
+                      <Calculator size={13} />
+                      <span>{tx({ vi: "Tính Cỡ mẫu", en: "Sample Size", zh: "样本量计算" })}</span>
+                    </Link>
+                  )}
+                  {codePack.dagPresetId && (
+                    <Link
+                      href={localizePath(`/phuong-phap-nghien-cuu/so-do-dag?preset=${codePack.dagPresetId}`)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-cyan-300 dark:border-cyan-700 text-xs font-semibold text-cyan-800 dark:text-cyan-300 hover:border-cyan-500"
+                    >
+                      <GitBranch size={13} />
+                      <span>{tx({ vi: "Kiểm tra Causal DAG", en: "Causal DAG Lab", zh: "Causal DAG 检验" })}</span>
+                    </Link>
+                  )}
+                  <Link
+                    href={localizePath(`/phuong-phap-nghien-cuu/soan-phuong-phap?method=${method.slug}`)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-amber-600 text-white text-xs font-semibold hover:opacity-90"
+                  >
+                    <FileText size={13} />
+                    <span>{tx({ vi: "Soạn Mục 3 & Phản biện R2", en: "Draft Methods & R2 Defense", zh: "方法章节与审稿回复" })}</span>
+                  </Link>
+                  {codePack.simulationStageSlug && (
+                    <Link
+                      href={localizePath("/mo-phong")}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:border-emerald-500"
+                    >
+                      <FlaskConical size={13} />
+                      <span>{tx({ vi: "Phòng Mô phỏng", en: "Simulation Lab", zh: "科研仿真实验室" })}</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+
+              {/* Starter Code (R / Python / Stata) + Publication-Ready Table + Robustness Suite */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div className="lg:col-span-7 rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex flex-col">
+                  <div className="px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
+                      <Code2 size={14} />
+                      <span>
+                        {tx({
+                          vi: `Mã nguồn tái lập chuẩn Q1 (${method.shortName})`,
+                          en: `Reproducible Starter Code (${method.shortName})`,
+                          zh: `可复现启动代码模板（${method.shortName}）`,
+                        })}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {(["r", "python", "stata"] as const).map((langKey) => (
+                        <button
+                          key={langKey}
+                          type="button"
+                          onClick={() => setStarterCodeLang(langKey)}
+                          className={`px-2 py-0.5 rounded text-[11px] font-mono uppercase font-bold cursor-pointer ${
+                            starterCodeLang === langKey
+                              ? "bg-amber-600 text-white"
+                              : "bg-slate-800 text-slate-300 hover:text-white"
+                          }`}
+                        >
+                          {langKey}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const code =
+                            starterCodeLang === "r"
+                              ? codePack.codeR
+                              : starterCodeLang === "python"
+                                ? codePack.codePython
+                                : codePack.codeStata;
+                          try {
+                            await navigator.clipboard.writeText(code);
+                            setCopiedStarterCode(true);
+                            setTimeout(() => setCopiedStarterCode(false), 1800);
+                          } catch {
+                            // ignore
+                          }
+                        }}
+                        className="px-2.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer ml-1"
+                      >
+                        {copiedStarterCode ? <Check size={11} /> : <Copy size={11} />}
+                        <span>
+                          {copiedStarterCode
+                            ? tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })
+                            : tx({ vi: "Chép", en: "Copy", zh: "复制" })}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                  <pre className="p-4 text-xs font-mono text-slate-100 overflow-x-auto leading-relaxed flex-1">
+                    {starterCodeLang === "r"
+                      ? codePack.codeR
+                      : starterCodeLang === "python"
+                        ? codePack.codePython
+                        : codePack.codeStata}
+                  </pre>
+                </div>
+
+                <div className="lg:col-span-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                  <div className="space-y-2">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <ShieldCheck size={16} className="text-indigo-600 dark:text-indigo-400" />
+                      <span>
+                        {tx({
+                          vi: "Lộ trình Kiểm định Độ bền vượt R&R",
+                          en: "R&R Robustness & Sensitivity Suite",
+                          zh: "R&R 审稿稳健性与敏感性检验套件",
+                        })}
+                      </span>
+                    </h3>
+                    <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                      {tx({
+                        vi: codePack.robustnessSuiteVi,
+                        en: codePack.robustnessSuiteEn,
+                        zh: codePack.robustnessSuiteZh,
+                      }).map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 shrink-0 mt-0.5">
+                            R{idx + 1}
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5">
+                        <Table2 size={14} className="text-amber-600" />
+                        <span>
+                          {tx({
+                            vi: codePack.tableTemplateTitleVi,
+                            en: codePack.tableTemplateTitleEn,
+                            zh: codePack.tableTemplateTitleZh,
+                          })}
+                        </span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(codePack.tableTemplateMarkdown);
+                            setCopiedTableTemplate(true);
+                            setTimeout(() => setCopiedTableTemplate(false), 1800);
+                          } catch {
+                            // ignore
+                          }
+                        }}
+                        className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
+                      >
+                        {copiedTableTemplate ? <Check size={11} /> : <Copy size={11} />}
+                        <span>{copiedTableTemplate ? tx({ vi: "Đã chép", en: "Copied", zh: "已复制" }) : "Markdown"}</span>
+                      </button>
+                    </div>
+                    <pre className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10px] font-mono text-slate-700 dark:text-slate-300 overflow-x-auto leading-relaxed">
+                      {codePack.tableTemplateMarkdown}
+                    </pre>
+                  </div>
                 </div>
               </div>
 
@@ -757,7 +952,7 @@ export default function ResearchMethodDetailView({
                   {tx({
                     vi: enr.exampleStudyVi,
                     en: enr.exampleStudyEn,
-                    zh: enr.exampleStudyEn,
+                    zh: zhDetail?.aiBreakthrough ?? enr.exampleStudyEn,
                   })}
                 </p>
               </div>
@@ -877,7 +1072,7 @@ export default function ResearchMethodDetailView({
                     {tx({
                       vi: method.q1PitfallsVi,
                       en: method.q1PitfallsEn,
-                      zh: method.q1PitfallsEn,
+                      zh: zhDetail?.q1Pitfalls ?? method.q1PitfallsEn,
                     }).map((pit, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <CheckCircle2 size={14} className="text-rose-500 shrink-0 mt-1" />
@@ -958,13 +1153,15 @@ export default function ResearchMethodDetailView({
 
               {/* Ecosystem Cross-Links */}
               <div className="pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
-                {method.relatedDictTerms.map((term) => (
+                {(METHOD_DICTIONARY_LINKS[method.slug] ?? []).map((term) => (
                   <Link
-                    key={term.id}
-                    href={localizePath(`/tra-cuu-tu-dien?term=${term.id}&lang=${languageMode}`)}
+                    key={term.slug}
+                    href={localizePath(`/tra-cuu-tu-dien/${term.slug}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
                   >
-                    <span>{term.label}</span>
+                    <span>{tx({ vi: term.labelVi, en: term.labelEn, zh: term.labelZh })}</span>
                     <ArrowRight size={12} />
                   </Link>
                 ))}
