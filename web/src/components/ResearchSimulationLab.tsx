@@ -81,7 +81,7 @@ export default function ResearchSimulationLab() {
   const [selectedTheories, setSelectedTheories] = useState<string[]>(["TAM", "CTT", "TPB"]);
 
   // Step 3: Design & Pre-registration
-  const [qualDesign, setQualDesign] = useState<QualDesignId>("grounded");
+  const [qualDesign, setQualDesign] = useState<QualDesignId>("focus-delphi");
   const [quanDesign, setQuanDesign] = useState<QuanDesignId>("pls-mediation");
   const [mixedDesign, setMixedDesign] = useState<MixedDesignId>("exploratory-seq");
   const [preRegistered, setPreRegistered] = useState<boolean>(true);
@@ -100,7 +100,7 @@ export default function ResearchSimulationLab() {
   const [aiDisclosure, setAiDisclosure] = useState<boolean>(true);
 
   // Step 5: Sampling & Pre-analysis
-  const [qualSampleN, setQualSampleN] = useState<number>(14);
+  const [qualSampleN, setQualSampleN] = useState<number>(13);
   const [qualSaturationRule, setQualSaturationRule] = useState<boolean>(true);
   const [verbatimTranscription, setVerbatimTranscription] = useState<boolean>(true);
   const [quanSampleN, setQuanSampleN] = useState<number>(318);

@@ -84,7 +84,7 @@ export const SIMULATION_BANK_TOPICS: SimulationBankTopic[] = [
     domain: "ecommerce",
     difficulty: "beginner",
     recommendedTrack: "mixed",
-    qualDesign: "grounded",
+    qualDesign: "focus-delphi",
     quanDesign: "pls-mediation",
     mixedDesign: "exploratory-seq",
     gapType: "mechanism",
@@ -485,7 +485,7 @@ export const SIMULATION_BANK_TOPICS: SimulationBankTopic[] = [
     gapType: "paradox",
     theories: ["JDR", "SET"],
     defaultQuanN: 270,
-    defaultQualN: 14,
+    defaultQualN: 16,
     durationHint: { vi: "12–16 tuần", en: "12–16 wks", zh: "12–16 周" },
     title: {
       vi: "Làm việc kết hợp (Hybrid Work) & Kiệt sức nghề nghiệp",
