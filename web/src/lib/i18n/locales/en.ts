@@ -18,9 +18,9 @@ export const en: LocaleDictionary = {
     explore: "Explore now",
   },
   brand: {
-    eyebrow: "Research Methodology Ecosystem",
+    eyebrow: "VNEconomics",
     title: "Research Methodology Ecosystem",
-    homeTooltip: "Research Methodology Ecosystem Home",
+    homeTooltip: "VNEconomics — Research Methodology Ecosystem Home",
   },
   nav: {
     primaryLabel: "Primary navigation",

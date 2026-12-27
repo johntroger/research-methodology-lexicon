@@ -16,9 +16,9 @@ export const vi = {
     explore: "Khám phá ngay",
   },
   brand: {
-    eyebrow: "Research Methodology Ecosystem",
-    title: "Hệ sinh thái Phương pháp Nghiên cứu",
-    homeTooltip: "Trang chủ Hệ sinh thái Phương pháp Nghiên cứu",
+    eyebrow: "VNEconomics",
+    title: "Research Methodology Ecosystem",
+    homeTooltip: "Trang chủ VNEconomics — Research Methodology Ecosystem",
   },
   nav: {
     primaryLabel: "Điều hướng chính",

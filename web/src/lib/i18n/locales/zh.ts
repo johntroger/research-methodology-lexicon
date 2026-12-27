@@ -18,9 +18,9 @@ export const zh: LocaleDictionary = {
     explore: "立即探索",
   },
   brand: {
-    eyebrow: "Research Methodology Ecosystem",
-    title: "科学研究方法生态系统",
-    homeTooltip: "科学研究方法生态系统首页",
+    eyebrow: "VNEconomics",
+    title: "Research Methodology Ecosystem",
+    homeTooltip: "VNEconomics 科学研究方法生态系统首页",
   },
   nav: {
     primaryLabel: "主导航",

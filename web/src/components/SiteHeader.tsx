@@ -64,15 +64,11 @@ export default function SiteHeader({
             />
           </div>
           <div className="whitespace-nowrap">
-            <span className="text-[10px] font-mono tracking-widest text-blue-600 dark:text-blue-400 block uppercase leading-none mb-0.5">
-              Research Methodology Ecosystem
+            <span className="text-[10px] font-mono tracking-widest text-blue-600 dark:text-blue-400 block leading-none mb-0.5 font-semibold">
+              VNEconomics
             </span>
             <span className="font-serif font-bold text-sm sm:text-base text-slate-900 dark:text-white tracking-tight block leading-tight">
-              {tBrand(
-                "Hệ sinh thái Phương pháp Nghiên cứu",
-                "Research Methodology Ecosystem",
-                "科学研究方法生态系统",
-              )}
+              Research Methodology Ecosystem
             </span>
           </div>
         </Link>
