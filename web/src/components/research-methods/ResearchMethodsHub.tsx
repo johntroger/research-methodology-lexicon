@@ -24,7 +24,12 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
-import { METHOD_GROUP_ZH, METHOD_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
+import {
+  METHOD_GROUP_ZH,
+  METHOD_ZH,
+  AI_SHIFT_ZH,
+  getDeskRejectAlertsZh,
+} from "@/lib/i18n/zh-overlays/research-methods-zh";
 import SampleSizeCalculatorView from "@/components/research-methods/SampleSizeCalculatorView";
 import CausalDagLabView from "@/components/research-methods/CausalDagLabView";
 import CsvDataProfilerView from "@/components/research-methods/CsvDataProfilerView";
@@ -66,7 +71,10 @@ const SAMPLE_TOPICS = [
   {
     labelVi: "Khảo sát Greenwashing (PLS-SEM)",
     labelEn: "Greenwashing Survey (PLS-SEM)",
+    labelZh: "漂绿行为问卷调查（PLS-SEM）",
     textVi: "Khảo sát 400 Gen Z bằng bảng hỏi Likert kiểm định mô hình trung gian Greenwashing đến niềm tin thương hiệu xanh",
+    textEn: "Survey of 400 Gen Z consumers using Likert scales to test a mediation model of greenwashing on green brand trust",
+    textZh: "通过 Likert 量表调查 400 名 Z 世代消费者，检验漂绿行为对绿色品牌信任的中介模型",
     timeStructure: "cross-sectional" as TimeStructure,
     canIntervene: false,
     hasLatentConstructs: true,
@@ -75,7 +83,10 @@ const SAMPLE_TOPICS = [
   {
     labelVi: "Đánh giá chính sách ESG (DID)",
     labelEn: "ESG Policy Evaluation (DID)",
+    labelZh: "ESG 政策效应评估（DID）",
     textVi: "Đánh giá tác động nhân quả của chính sách bắt buộc công bố ESG lên chi phí vốn trên dữ liệu bảng doanh nghiệp ASEAN",
+    textEn: "Evaluate the causal impact of mandatory ESG disclosure policy on cost of capital using ASEAN corporate panel data",
+    textZh: "基于东盟上市公司面板数据，评估强制 ESG 信息披露政策对企业资本成本的因果影响",
     timeStructure: "pre-post-shock" as TimeStructure,
     canIntervene: false,
     hasLatentConstructs: false,
@@ -84,7 +95,10 @@ const SAMPLE_TOPICS = [
   {
     labelVi: "Phỏng vấn nhân viên dùng AI (Gioia)",
     labelEn: "Employee AI Adoption (Gioia)",
+    labelZh: "员工采用 AI 深度访谈（Gioia）",
     textVi: "Phỏng vấn sâu 25 nhân viên ngân hàng để khám phá trải nghiệm thích ứng nghề nghiệp khi triển khai AI tạo sinh",
+    textEn: "In-depth interviews with 25 bank employees exploring career adaptation when deploying generative AI",
+    textZh: "深度访谈 25 名银行员工，探索部署生成式 AI 过程中的职业适应体验",
     timeStructure: "cross-sectional" as TimeStructure,
     canIntervene: false,
     hasLatentConstructs: false,
@@ -93,7 +107,10 @@ const SAMPLE_TOPICS = [
   {
     labelVi: "Tổng quan 3.000 bài báo (SLR)",
     labelEn: "Review 3,000 Papers (SLR)",
+    labelZh: "3,000 篇文献系统综述（SLR）",
     textVi: "Tổng quan hệ thống PRISMA và bản đồ tri thức cho 3.000 bài báo Scopus về Live-stream Commerce",
+    textEn: "PRISMA systematic review and bibliometric knowledge mapping of 3,000 Scopus papers on live-stream commerce",
+    textZh: "针对 Scopus 中 3,000 篇直播电商论文开展 PRISMA 系统综述与知识图谱分析",
     timeStructure: "corpus-papers" as TimeStructure,
     canIntervene: false,
     hasLatentConstructs: false,
@@ -393,12 +410,12 @@ export default function ResearchMethodsHub() {
                 <span className="inline-flex items-center gap-1 font-bold text-amber-700 dark:text-amber-400">
                   <Bookmark size={12} />
                   <span>
-                    {isEn ? "Shortlist:" : "Đã đánh dấu:"}{" "}
+                    {tx({ vi: "Đã đánh dấu:", en: "Shortlist:", zh: "已收藏方法：" })}{" "}
                     {workspace.shortlistSlugs.length}
                   </span>
                 </span>
                 <span>
-                  {isEn ? "Power:" : "Cỡ mẫu:"}{" "}
+                  {tx({ vi: "Cỡ mẫu:", en: "Power:", zh: "样本量：" })}{" "}
                   <strong>{workspace.lastSampleSummary ? "✓" : "—"}</strong>
                 </span>
                 <span>
@@ -415,7 +432,11 @@ export default function ResearchMethodsHub() {
               >
                 <Download size={11} />
                 <span>
-                  {isEn ? "Export Blueprint (.md)" : "Xuất Bản thiết kế (.md)"}
+                  {tx({
+                    vi: "Xuất Bản thiết kế (.md)",
+                    en: "Export Blueprint (.md)",
+                    zh: "导出研究蓝图 (.md)",
+                  })}
                 </span>
               </button>
             </div>
@@ -452,26 +473,30 @@ export default function ResearchMethodsHub() {
                   <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-amber-700 dark:text-amber-400">
                     <Sparkles size={13} />
                     <span>
-                      {isEn
-                        ? "MCDA Diagnostic Engine · Desk-Reject Risk Detector"
-                        : "Thuật toán Chẩn đoán Đa tiêu chí (MCDA) & Cảnh báo Desk-Reject"}
+                      {tx({
+                        vi: "Thuật toán Chẩn đoán Đa tiêu chí (MCDA) & Cảnh báo Desk-Reject",
+                        en: "MCDA Diagnostic Engine · Desk-Reject Risk Detector",
+                        zh: "MCDA 多准则诊断引擎 · 桌面拒稿风险预警",
+                      })}
                     </span>
                   </div>
                   <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                    {isEn
-                      ? "Diagnose your study design across 4 dimensions"
-                      : "Chẩn đoán thiết kế nghiên cứu & nhận ngay Top 3 phương pháp tối ưu"}
+                    {tx({
+                      vi: "Chẩn đoán thiết kế nghiên cứu & nhận ngay Top 3 phương pháp tối ưu",
+                      en: "Diagnose your study design across 4 dimensions",
+                      zh: "从 4 大维度诊断研究设计，即刻匹配 Top 3 最佳研究方法",
+                    })}
                   </h2>
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
                     <span className="text-[11px] font-semibold text-slate-500 mr-1">
-                      {isEn ? "Try:" : "Thử nhanh:"}
+                      {tx({ vi: "Thử nhanh:", en: "Try:", zh: "快捷示例：" })}
                     </span>
                     {SAMPLE_TOPICS.map((s) => (
                       <button
                         key={s.labelVi}
                         type="button"
                         onClick={() => {
-                          setTopicText(s.textVi);
+                          setTopicText(isZh ? s.textZh : isEn ? s.textEn : s.textVi);
                           setTimeStructure(s.timeStructure);
                           setCanIntervene(s.canIntervene);
                           setHasLatentConstructs(s.hasLatentConstructs);
@@ -480,7 +505,7 @@ export default function ResearchMethodsHub() {
                         }}
                         className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-500 cursor-pointer"
                       >
-                        {isEn ? s.labelEn : s.labelVi}
+                        {tx({ vi: s.labelVi, en: s.labelEn, zh: s.labelZh })}
                       </button>
                     ))}
                   </div>
@@ -492,11 +517,11 @@ export default function ResearchMethodsHub() {
                       rows={2}
                       value={topicText}
                       onChange={(e) => setTopicText(e.target.value)}
-                      placeholder={
-                        isEn
-                          ? "Describe your research topic, variables, or available data..."
-                          : "Mô tả đề tài, biến đo hoặc dữ liệu bạn đang có..."
-                      }
+                      placeholder={tx({
+                        vi: "Mô tả đề tài, biến đo hoặc dữ liệu bạn đang có...",
+                        en: "Describe your research topic, variables, or available data...",
+                        zh: "描述您的研究主题、核心变量或手头已有的数据情况...",
+                      })}
                       className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
                     />
                     <button
@@ -512,12 +537,8 @@ export default function ResearchMethodsHub() {
                       )}
                       <span>
                         {loadingAdvice
-                          ? isEn
-                            ? "Analyzing..."
-                            : "Đang phân tích..."
-                          : isEn
-                            ? "Deep AI Advice"
-                            : "Phân tích sâu AI"}
+                          ? tx({ vi: "Đang phân tích...", en: "Analyzing...", zh: "正在分析..." })
+                          : tx({ vi: "Phân tích sâu AI", en: "Deep AI Advice", zh: "AI 深度诊断建议" })}
                       </span>
                     </button>
                   </div>
@@ -526,7 +547,7 @@ export default function ResearchMethodsHub() {
                   <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
                     <div>
                       <label className="block font-bold mb-1">
-                        {isEn ? "Time / Data Structure" : "Cấu trúc dữ liệu"}
+                        {tx({ vi: "Cấu trúc dữ liệu", en: "Time / Data Structure", zh: "时间 / 数据结构" })}
                       </label>
                       <select
                         value={timeStructure}
@@ -536,37 +557,37 @@ export default function ResearchMethodsHub() {
                         className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
                       >
                         <option value="cross-sectional">
-                          {isEn ? "Cross-sectional (1 wave)" : "Cắt ngang (1 đợt)"}
+                          {tx({ vi: "Cắt ngang (1 đợt)", en: "Cross-sectional (1 wave)", zh: "横截面数据（单期）" })}
                         </option>
                         <option value="panel-longitudinal">
-                          {isEn ? "Panel / Longitudinal" : "Dữ liệu bảng / Nhiều năm"}
+                          {tx({ vi: "Dữ liệu bảng / Nhiều năm", en: "Panel / Longitudinal", zh: "面板 / 纵向追踪数据" })}
                         </option>
                         <option value="pre-post-shock">
-                          {isEn ? "Policy / Pre–Post Shock" : "Chính sách / Trước–Sau"}
+                          {tx({ vi: "Chính sách / Trước–Sau", en: "Policy / Pre–Post Shock", zh: "政策冲击 / 前后对比" })}
                         </option>
                         <option value="corpus-papers">
-                          {isEn ? "Published Papers" : "Tập bài báo (Scopus/WoS)"}
+                          {tx({ vi: "Tập bài báo (Scopus/WoS)", en: "Published Papers", zh: "已发表文献库（Scopus/WoS）" })}
                         </option>
                       </select>
                     </div>
 
                     <div>
                       <label className="block font-bold mb-1">
-                        {isEn ? "Can randomize / intervene?" : "Có can thiệp thử nghiệm?"}
+                        {tx({ vi: "Có can thiệp thử nghiệm?", en: "Can randomize / intervene?", zh: "能否随机化 / 干预？" })}
                       </label>
                       <select
                         value={canIntervene ? "yes" : "no"}
                         onChange={(e) => setCanIntervene(e.target.value === "yes")}
                         className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
                       >
-                        <option value="no">{isEn ? "No (Observational)" : "Không (Quan sát)"}</option>
-                        <option value="yes">{isEn ? "Yes (Experiment)" : "Có (Thử nghiệm RCT)"}</option>
+                        <option value="no">{tx({ vi: "Không (Quan sát)", en: "No (Observational)", zh: "否（观察性研究）" })}</option>
+                        <option value="yes">{tx({ vi: "Có (Thử nghiệm RCT)", en: "Yes (Experiment)", zh: "是（随机实验 RCT）" })}</option>
                       </select>
                     </div>
 
                     <div>
                       <label className="block font-bold mb-1">
-                        {isEn ? "Latent constructs?" : "Biến tiềm ẩn (Likert)?"}
+                        {tx({ vi: "Biến tiềm ẩn (Likert)?", en: "Latent constructs?", zh: "包含潜变量（Likert）？" })}
                       </label>
                       <select
                         value={hasLatentConstructs ? "yes" : "no"}
@@ -575,14 +596,14 @@ export default function ResearchMethodsHub() {
                         }
                         className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
                       >
-                        <option value="yes">{isEn ? "Yes (Survey/Scales)" : "Có (Thang đo khảo sát)"}</option>
-                        <option value="no">{isEn ? "No (Observed/Text)" : "Không (Số liệu/Văn bản)"}</option>
+                        <option value="yes">{tx({ vi: "Có (Thang đo khảo sát)", en: "Yes (Survey/Scales)", zh: "是（问卷 / 量表）" })}</option>
+                        <option value="no">{tx({ vi: "Không (Số liệu/Văn bản)", en: "No (Observed/Text)", zh: "否（显变量 / 文本）" })}</option>
                       </select>
                     </div>
 
                     <div>
                       <label className="block font-bold mb-1">
-                        {isEn ? "Expected sample size" : "Quy mô mẫu dự kiến"}
+                        {tx({ vi: "Quy mô mẫu dự kiến", en: "Expected sample size", zh: "预期样本量规模" })}
                       </label>
                       <select
                         value={sampleBracket}
@@ -591,35 +612,41 @@ export default function ResearchMethodsHub() {
                         }
                         className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
                       >
-                        <option value="small">{isEn ? "Small (< 100)" : "Nhỏ (< 100)"}</option>
-                        <option value="medium">{isEn ? "Medium (100–300)" : "Vừa (100–300)"}</option>
-                        <option value="large">{isEn ? "Large (> 300)" : "Lớn (> 300)"}</option>
+                        <option value="small">{tx({ vi: "Nhỏ (< 100)", en: "Small (< 100)", zh: "小样本（< 100）" })}</option>
+                        <option value="medium">{tx({ vi: "Vừa (100–300)", en: "Medium (100–300)", zh: "中等（100–300）" })}</option>
+                        <option value="large">{tx({ vi: "Lớn (> 300)", en: "Large (> 300)", zh: "大样本（> 300）" })}</option>
                       </select>
                     </div>
 
                     <div>
                       <label className="block font-bold mb-1">
-                        {isEn ? "AI Integration" : "Mức ứng dụng AI"}
+                        {tx({ vi: "Mức ứng dụng AI", en: "AI Integration", zh: "AI 融合程度" })}
                       </label>
                       <select
                         value={aiPref}
                         onChange={(e) => setAiPref(e.target.value as AiPreference)}
                         className="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
                       >
-                        <option value="low">{isEn ? "Light" : "Ít AI"}</option>
-                        <option value="balanced">{isEn ? "Balanced" : "Cân bằng"}</option>
-                        <option value="high">{isEn ? "AI-First" : "Đột phá với AI"}</option>
+                        <option value="low">{tx({ vi: "Ít AI", en: "Light", zh: "轻度辅助" })}</option>
+                        <option value="balanced">{tx({ vi: "Cân bằng", en: "Balanced", zh: "均衡融合" })}</option>
+                        <option value="high">{tx({ vi: "Đột phá với AI", en: "AI-First", zh: "AI 深度驱动" })}</option>
                       </select>
                     </div>
                   </div>
 
                   {/* Automatic Desk-Reject Alerts */}
-                  {(isEn ? mcda.deskRejectAlertsEn : mcda.deskRejectAlertsVi).length >
-                    0 && (
+                  {(isZh
+                    ? getDeskRejectAlertsZh(timeStructure, canIntervene, hasLatentConstructs, sampleBracket)
+                    : isEn
+                      ? mcda.deskRejectAlertsEn
+                      : mcda.deskRejectAlertsVi
+                  ).length > 0 && (
                     <div className="p-3.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-800 text-xs text-rose-950 dark:text-rose-100 space-y-1">
-                      {(isEn
-                        ? mcda.deskRejectAlertsEn
-                        : mcda.deskRejectAlertsVi
+                      {(isZh
+                        ? getDeskRejectAlertsZh(timeStructure, canIntervene, hasLatentConstructs, sampleBracket)
+                        : isEn
+                          ? mcda.deskRejectAlertsEn
+                          : mcda.deskRejectAlertsVi
                       ).map((alert, i) => (
                         <div key={i} className="flex items-start gap-2">
                           <AlertTriangle
@@ -637,7 +664,7 @@ export default function ResearchMethodsHub() {
                     {mcda.topMethods.map((m, idx) => (
                       <Link
                         key={m.slug}
-                        href={`/phuong-phap-nghien-cuu/${m.slug}`}
+                        href={localizePath(`/phuong-phap-nghien-cuu/${m.slug}`)}
                         className="group p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-amber-500 transition flex flex-col justify-between gap-3"
                       >
                         <div className="space-y-2">
@@ -648,20 +675,22 @@ export default function ResearchMethodsHub() {
                             <span
                               className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${getShiftBadgeCls(m.aiShiftLevel)}`}
                             >
-                              {isEn
-                                ? AI_SHIFT_LABELS[m.aiShiftLevel].en
-                                : AI_SHIFT_LABELS[m.aiShiftLevel].vi}
+                              {isZh
+                                ? AI_SHIFT_ZH[m.aiShiftLevel]
+                                : isEn
+                                  ? AI_SHIFT_LABELS[m.aiShiftLevel].en
+                                  : AI_SHIFT_LABELS[m.aiShiftLevel].vi}
                             </span>
                           </div>
                           <h3 className="font-serif font-bold text-base text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400">
-                            {isEn ? m.nameEn : m.nameVi}
+                            {isZh && METHOD_ZH[m.slug] ? METHOD_ZH[m.slug].name : isEn ? m.nameEn : m.nameVi}
                           </h3>
                           {/* 4 mini dimension bars */}
                           <div className="grid grid-cols-2 gap-1.5 text-[10px] text-slate-500 pt-1">
                             {[
-                              { label: isEn ? "Fit" : "Khớp", val: m.dims.fit },
-                              { label: isEn ? "Causal" : "Nhân quả", val: m.dims.causal },
-                              { label: isEn ? "Feasible" : "Khả thi", val: m.dims.feasibility },
+                              { label: tx({ vi: "Khớp", en: "Fit", zh: "契合度" }), val: m.dims.fit },
+                              { label: tx({ vi: "Nhân quả", en: "Causal", zh: "因果力" }), val: m.dims.causal },
+                              { label: tx({ vi: "Khả thi", en: "Feasible", zh: "可行性" }), val: m.dims.feasibility },
                               { label: "AI", val: m.dims.aiLeverage },
                             ].map((d) => (
                               <div key={d.label}>
@@ -680,7 +709,7 @@ export default function ResearchMethodsHub() {
                           </div>
                         </div>
                         <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 inline-flex items-center gap-1">
-                          <span>{isEn ? "Open profile" : "Mở trang chi tiết"}</span>
+                          <span>{tx({ vi: "Mở trang chi tiết", en: "Open profile", zh: "查看方法档案" })}</span>
                           <ArrowRight size={13} />
                         </span>
                       </Link>
@@ -751,11 +780,11 @@ export default function ResearchMethodsHub() {
                         type="text"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder={
-                          isEn
-                            ? "Search 26 methods (DID, Gioia, PLS-SEM, fsQCA, ABM...)"
-                            : "Tìm trong 26 phương pháp (DID, Gioia, PLS-SEM, fsQCA, ABM...)"
-                        }
+                        placeholder={tx({
+                          vi: "Tìm trong 26 phương pháp (DID, Gioia, PLS-SEM, fsQCA, ABM...)",
+                          en: "Search 26 methods (DID, Gioia, PLS-SEM, fsQCA, ABM...)",
+                          zh: "在 26 种方法中搜索（DID、Gioia、PLS-SEM、fsQCA、ABM...）",
+                        })}
                         className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40"
                       />
                       {query && (
@@ -777,16 +806,16 @@ export default function ResearchMethodsHub() {
                       className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm"
                     >
                       <option value="all">
-                        {isEn ? "AI Shift: All levels" : "Mức biến đổi AI: Tất cả"}
+                        {tx({ vi: "Mức biến đổi AI: Tất cả", en: "AI Shift: All levels", zh: "AI 变革程度：全部" })}
                       </option>
                       <option value="accelerate">
-                        {isEn ? "Accelerates Workflow" : "Tăng tốc quy trình"}
+                        {tx({ vi: "Tăng tốc quy trình", en: "Accelerates Workflow", zh: "加速研究流程" })}
                       </option>
                       <option value="augment">
-                        {isEn ? "Augments Capability" : "Mở rộng năng lực"}
+                        {tx({ vi: "Mở rộng năng lực", en: "Augments Capability", zh: "增强分析能力" })}
                       </option>
                       <option value="transform">
-                        {isEn ? "Transforms Paradigm" : "Tái định hình phương pháp"}
+                        {tx({ vi: "Tái định hình phương pháp", en: "Transforms Paradigm", zh: "重塑研究范式" })}
                       </option>
                     </select>
 
@@ -801,7 +830,7 @@ export default function ResearchMethodsHub() {
                         className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer"
                       >
                         <RotateCcw size={13} />
-                        <span>{isEn ? "Reset" : "Đặt lại"}</span>
+                        <span>{tx({ vi: "Đặt lại", en: "Reset", zh: "重置" })}</span>
                       </button>
                     )}
                   </div>
@@ -816,7 +845,7 @@ export default function ResearchMethodsHub() {
                           : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                       }`}
                     >
-                      {isEn ? "All (26)" : "Tất cả (26)"}
+                      {tx({ vi: "Tất cả (26)", en: "All (26)", zh: "全部（26）" })}
                     </button>
                     {METHOD_GROUPS.map((g) => (
                       <button
@@ -848,14 +877,16 @@ export default function ResearchMethodsHub() {
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-[10px] font-mono font-bold text-slate-500">
-                              {m.code} · {isEn ? gMeta?.nameEn : gMeta?.nameVi}
+                              {m.code} · {isZh && gMeta ? METHOD_GROUP_ZH[gMeta.id].name : isEn ? gMeta?.nameEn : gMeta?.nameVi}
                             </span>
                             <span
                               className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${getShiftBadgeCls(m.aiShiftLevel)}`}
                             >
-                              {isEn
-                                ? AI_SHIFT_LABELS[m.aiShiftLevel].en
-                                : AI_SHIFT_LABELS[m.aiShiftLevel].vi}
+                              {isZh
+                                ? AI_SHIFT_ZH[m.aiShiftLevel]
+                                : isEn
+                                  ? AI_SHIFT_LABELS[m.aiShiftLevel].en
+                                  : AI_SHIFT_LABELS[m.aiShiftLevel].vi}
                             </span>
                           </div>
 
@@ -890,7 +921,11 @@ export default function ResearchMethodsHub() {
                                 size={12}
                                 className={isSaved ? "fill-current" : ""}
                               />
-                              <span>{isSaved ? (isEn ? "Saved" : "Đã lưu") : (isEn ? "Save" : "Lưu")}</span>
+                              <span>
+                                {isSaved
+                                  ? tx({ vi: "Đã lưu", en: "Saved", zh: "已收藏" })
+                                  : tx({ vi: "Lưu", en: "Save", zh: "收藏" })}
+                              </span>
                             </button>
                             <button
                               type="button"
@@ -901,14 +936,14 @@ export default function ResearchMethodsHub() {
                               }}
                               className="text-[11px] font-semibold text-slate-500 hover:text-amber-700 cursor-pointer"
                             >
-                              {isEn ? "Compare" : "So sánh"}
+                              {tx({ vi: "So sánh", en: "Compare", zh: "对比" })}
                             </button>
                           </div>
                           <Link
                             href={localizePath(`/phuong-phap-nghien-cuu/${m.slug}`)}
                             className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline"
                           >
-                            <span>{isEn ? "Open" : "Mở hồ sơ"}</span>
+                            <span>{tx({ vi: "Mở hồ sơ", en: "Open", zh: "查看详情" })}</span>
                             <ArrowRight size={13} />
                           </Link>
                         </div>
@@ -925,7 +960,7 @@ export default function ResearchMethodsHub() {
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-semibold text-slate-500">
-                    {isEn ? "Quick pairs:" : "Cặp so sánh phổ biến:"}
+                    {tx({ vi: "Cặp so sánh phổ biến:", en: "Quick pairs:", zh: "热门对比组合：" })}
                   </span>
                   {QUICK_COMPARE_PAIRS.map((pair) => (
                     <button
@@ -950,7 +985,7 @@ export default function ResearchMethodsHub() {
                   >
                     {RESEARCH_METHODS.map((m) => (
                       <option key={m.slug} value={m.slug}>
-                        {m.code}. {isEn ? m.nameEn : m.nameVi}
+                        {m.code}. {isZh && METHOD_ZH[m.slug] ? METHOD_ZH[m.slug].name : isEn ? m.nameEn : m.nameVi}
                       </option>
                     ))}
                   </select>
@@ -961,7 +996,7 @@ export default function ResearchMethodsHub() {
                   >
                     {RESEARCH_METHODS.map((m) => (
                       <option key={m.slug} value={m.slug}>
-                        {m.code}. {isEn ? m.nameEn : m.nameVi}
+                        {m.code}. {isZh && METHOD_ZH[m.slug] ? METHOD_ZH[m.slug].name : isEn ? m.nameEn : m.nameVi}
                       </option>
                     ))}
                   </select>
@@ -977,21 +1012,21 @@ export default function ResearchMethodsHub() {
                       className="rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-5 space-y-4"
                     >
                       <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white">
-                        {isEn ? m.nameEn : m.nameVi}
+                        {isZh && METHOD_ZH[m.slug] ? METHOD_ZH[m.slug].name : isEn ? m.nameEn : m.nameVi}
                       </h3>
                       <div className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                        <strong className="block mb-0.5">{isEn ? "Sample & Data:" : "Cỡ mẫu & Dữ liệu:"}</strong>
+                        <strong className="block mb-0.5">{tx({ vi: "Cỡ mẫu & Dữ liệu:", en: "Sample & Data:", zh: "样本与数据要求：" })}</strong>
                         {isEn ? enr.sampleAndDataEn : enr.sampleAndDataVi}
                       </div>
                       <div className="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 text-xs">
                         <strong className="text-amber-800 dark:text-amber-300 block mb-0.5">
-                          {isEn ? "AI Breakthrough:" : "Đột phá khi có AI:"}
+                          {tx({ vi: "Đột phá khi có AI:", en: "AI Breakthrough:", zh: "AI 赋能突破：" })}
                         </strong>
                         {isEn ? m.aiBreakthroughEn : m.aiBreakthroughVi}
                       </div>
                       <div className="text-xs space-y-1">
                         <strong className="flex items-center gap-1">
-                          <Wrench size={12} /> {isEn ? "Tools:" : "Công cụ:"}
+                          <Wrench size={12} /> {tx({ vi: "Công cụ:", en: "Tools:", zh: "常用工具：" })}
                         </strong>
                         <div className="flex flex-wrap gap-1">
                           {[...m.traditionalTools, ...m.aiTools].map((t) => (
@@ -1005,10 +1040,10 @@ export default function ResearchMethodsHub() {
                         </div>
                       </div>
                       <Link
-                        href={`/phuong-phap-nghien-cuu/${m.slug}`}
+                        href={localizePath(`/phuong-phap-nghien-cuu/${m.slug}`)}
                         className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline"
                       >
-                        <span>{isEn ? "Open dedicated URL" : "Mở trang chi tiết"}</span>
+                        <span>{tx({ vi: "Mở trang chi tiết", en: "Open dedicated URL", zh: "查看完整方法页面" })}</span>
                         <ArrowRight size={13} />
                       </Link>
                     </div>

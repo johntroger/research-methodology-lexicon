@@ -136,3 +136,34 @@ export const METHOD_ZH: Record<string, { name: string; summary: string }> = {
     summary: "基于集合论视角识别引致结果的多重等效条件组态（Equifinality）与非对称因果关系。",
   },
 };
+
+export const AI_SHIFT_ZH: Record<"accelerate" | "augment" | "transform", string> = {
+  accelerate: "加速研究流程",
+  augment: "增强分析能力",
+  transform: "重塑研究范式",
+};
+
+export function getDeskRejectAlertsZh(
+  timeStructure: string,
+  canIntervene: boolean,
+  hasLatentConstructs: boolean,
+  sampleBracket: string,
+): string[] {
+  const alerts: string[] = [];
+  if (timeStructure === "cross-sectional" && hasLatentConstructs && !canIntervene) {
+    alerts.push(
+      "横截面共同方法偏差（CMB）风险：单时点潜变量问卷极易因 CMB 与反向因果被 Q1 期刊拒稿。建议采用分时点采集（time-lagged waves）或补充情景实验（vignette experiment）。",
+    );
+  }
+  if (timeStructure === "cross-sectional" && !canIntervene && sampleBracket === "small") {
+    alerts.push(
+      "小样本统计功效预警：样本量低于 100 时，定量回归与 SEM 检验功效偏低，建议优先考虑质性研究（Gioia/案例）、fsQCA 或扩大样本规模。",
+    );
+  }
+  if (timeStructure === "pre-post-shock" && !canIntervene) {
+    alerts.push(
+      "准实验平行趋势预警：政策冲击评估须提供事前事件研究（Event-study）图检验平行趋势，并在交错实施情境下避免直接套用传统 TWFE。",
+    );
+  }
+  return alerts;
+}
