@@ -1045,29 +1045,33 @@ export default function ResearchSimulationLab() {
                 <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
                   <h2 className="font-bold text-base flex items-center gap-2">
                     <BookOpen size={18} className="text-blue-500" />
-                    {tx({ vi: "2A. Chiến lược Tổng quan Tài liệu", en: "2A. Literature Review Strategy", zh: "2A. 文献综述检索策略" })}
+                    {tx({ vi: "2A. Chiến lược Tổng quan Tài liệu (8 Phương pháp chuẩn)", en: "2A. Literature Review Strategy (8 Standard Types)", zh: "2A. 文献综述策略（8 种标准类型）" })}
                   </h2>
-                  {LIT_STRATEGIES.map((st) => (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => setLitStrategy(st.id)}
-                      className={`w-full text-left p-3.5 rounded-xl border transition cursor-pointer ${
-                        litStrategy === st.id
-                          ? "bg-blue-50/70 dark:bg-blue-950/40 border-blue-500"
-                          : "bg-slate-50/50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:border-blue-300"
-                      }`}
-                    >
-                      <div className="text-xs font-bold">{pickTri(lang, st.title)}</div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">{pickTri(lang, st.desc)}</div>
-                    </button>
-                  ))}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {LIT_STRATEGIES.map((st) => (
+                      <button
+                        key={st.id}
+                        type="button"
+                        onClick={() => setLitStrategy(st.id)}
+                        className={`w-full text-left p-3 rounded-xl border transition cursor-pointer ${
+                          litStrategy === st.id
+                            ? st.id === "adhoc"
+                              ? "bg-rose-50/80 dark:bg-rose-950/40 border-rose-500"
+                              : "bg-blue-50/70 dark:bg-blue-950/40 border-blue-500"
+                            : "bg-slate-50/50 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:border-blue-300"
+                        }`}
+                      >
+                        <div className="text-xs font-bold">{pickTri(lang, st.title)}</div>
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">{pickTri(lang, st.desc)}</div>
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3">
                   <h2 className="font-bold text-base flex items-center gap-2">
                     <Sparkles size={18} className="text-amber-500" />
-                    {tx({ vi: "2B. Định vị Khoảng trống Nghiên cứu (Research Gap)", en: "2B. Positioning Your Research Gap", zh: "2B. 定位你的研究空白类型" })}
+                    {tx({ vi: "2B. Định vị Khoảng trống Nghiên cứu (8 Loại Gap chuẩn Miles)", en: "2B. Research Gap Taxonomy (8 Standard Gap Types)", zh: "2B. 研究空白定位（8 类标准 Gap 体系）" })}
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {GAP_TYPES.map((g) => (

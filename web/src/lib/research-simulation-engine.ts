@@ -4,8 +4,25 @@ import { pickTri, type TriText } from "@/lib/research-simulation-data";
 export type ResearchTrack = "qualitative" | "quantitative" | "mixed";
 export type DomainKey = "ecommerce" | "hr" | "fintech" | "education" | "general";
 
-export type LitSearchStrategy = "systematic" | "narrative" | "adhoc";
-export type ResearchGapType = "mechanism" | "context" | "methodological" | "paradox";
+export type LitSearchStrategy =
+  | "systematic"
+  | "scoping"
+  | "meta-analysis"
+  | "bibliometric"
+  | "integrative"
+  | "narrative"
+  | "critical"
+  | "adhoc";
+
+export type ResearchGapType =
+  | "mechanism"
+  | "paradox"
+  | "knowledge"
+  | "empirical"
+  | "methodological"
+  | "practical"
+  | "population"
+  | "context";
 
 export type QualDesignId = "grounded" | "phenomenology" | "case-study";
 export type QuanDesignId = "pls-mediation" | "moderation" | "experiment";
@@ -302,29 +319,74 @@ export const THEORY_LIBRARY: TheoryOption[] = [
 export const LIT_STRATEGIES: { id: LitSearchStrategy; title: TriText; desc: TriText }[] = [
   {
     id: "systematic",
-    title: { vi: "Tổng quan Hệ thống (PRISMA · Scopus/WoS)", en: "Systematic Review (PRISMA · Scopus/WoS)", zh: "系统文献综述（PRISMA · Scopus/WoS）" },
+    title: { vi: "1. Tổng quan Hệ thống (Systematic · PRISMA)", en: "1. Systematic Review (PRISMA)", zh: "1. 系统文献综述（PRISMA）" },
     desc: {
-      vi: "Dùng chuỗi Boolean minh bạch, lọc theo tiêu chuẩn loại trừ rõ ràng — độ tin cậy học thuật cao nhất.",
-      en: "Transparent Boolean search and inclusion/exclusion screening — highest scholarly credibility.",
-      zh: "使用透明布尔检索式与明确纳排标准，学术可信度最高。",
+      vi: "Chuẩn vàng Q1: chuỗi Boolean minh bạch trên Scopus/WoS, lọc 2 vòng & đánh giá chất lượng nghiêm ngặt.",
+      en: "Q1 gold standard: transparent Boolean search on Scopus/WoS, dual screening & quality appraisal.",
+      zh: "Q1 金标准：Scopus/WoS 透明布尔检索、双轮筛选与严格质量评价。",
+    },
+  },
+  {
+    id: "scoping",
+    title: { vi: "2. Tổng quan Phạm vi (Scoping · PRISMA-ScR / JBI)", en: "2. Scoping Review (PRISMA-ScR / JBI)", zh: "2. 范围综述（Scoping Review）" },
+    desc: {
+      vi: "Lập bản đồ khái niệm, ranh giới lĩnh vực và phát hiện khoảng trống cho các chủ đề mới hoặc đa ngành.",
+      en: "Maps key concepts, boundaries, and evidence gaps for emerging or broad interdisciplinary topics.",
+      zh: "绘制新兴或跨学科领域的核心概念图谱、边界与研究空白。",
+    },
+  },
+  {
+    id: "meta-analysis",
+    title: { vi: "3. Phân tích Tổng hợp (Meta-Analysis)", en: "3. Meta-Analysis", zh: "3. 元分析（Meta-Analysis）" },
+    desc: {
+      vi: "Tổng hợp định lượng kích thước hiệu ứng (effect size r, d, β) từ hàng chục nghiên cứu thực nghiệm độc lập.",
+      en: "Statistically pools effect sizes (r, d, β) across independent empirical studies to resolve disputes.",
+      zh: "定量合并多项独立实证研究的效应量（r、d、β）以得出稳健结论。",
+    },
+  },
+  {
+    id: "bibliometric",
+    title: { vi: "4. Trắc lượng Thư mục (Bibliometric · VOSviewer)", en: "4. Bibliometric Analysis (VOSviewer)", zh: "4. 文献计量分析（Bibliometric）" },
+    desc: {
+      vi: "Phân tích mạng đồng trích dẫn, cụm từ khóa và xu hướng phát triển trên quy mô hàng trăm–nghìn bài báo.",
+      en: "Maps co-citation networks, keyword clusters, and intellectual evolution across hundreds of papers.",
+      zh: "基于数百至数千篇文献绘制共被引网络、关键词聚类与演进趋势。",
+    },
+  },
+  {
+    id: "integrative",
+    title: { vi: "5. Tổng quan Tích hợp (Integrative Review)", en: "5. Integrative Review", zh: "5. 整合性综述（Integrative Review）" },
+    desc: {
+      vi: "Kết hợp cả nghiên cứu thực nghiệm (định tính + định lượng) và lý thuyết để đề xuất khung khái niệm mới.",
+      en: "Synthesizes diverse empirical and theoretical streams to generate a new conceptual framework.",
+      zh: "融合定性、定量与理论文献，提炼并构建全新的概念框架。",
     },
   },
   {
     id: "narrative",
-    title: { vi: "Tổng quan Tường thuật (Narrative Review)", en: "Targeted Narrative Review", zh: "叙事性文献综述（Narrative Review）" },
+    title: { vi: "6. Tổng quan Tường thuật (Narrative Review)", en: "6. Narrative / Traditional Review", zh: "6. 叙事性综述（Narrative Review）" },
     desc: {
-      vi: "Tổng hợp chọn lọc các bài báo nền tảng và gần đây (3–5 năm) để biện luận khoảng trống nghiên cứu.",
-      en: "Synthesizes seminal theories and recent 3–5 year empirical papers to justify the gap.",
-      zh: "精选奠基理论与近 3–5 年实证文献，论证研究空白。",
+      vi: "Tổng hợp chọn lọc các công trình kinh điển và 3–5 năm gần đây để biện luận bối cảnh & khoảng trống.",
+      en: "Synthesizes seminal theories and recent 3–5 year empirical papers to frame the study rationale.",
+      zh: "精选奠基理论与近 3–5 年核心文献，论述研究背景与逻辑。",
+    },
+  },
+  {
+    id: "critical",
+    title: { vi: "7. Tổng quan Phê bình / Nhanh (Critical / Rapid)", en: "7. Critical / Rapid Review", zh: "7. 批判性/快速综述（Critical/Rapid）" },
+    desc: {
+      vi: "Phản biện sâu các giả định lý thuyết mâu thuẫn hoặc tổng hợp nhanh phục vụ quyết định quản trị/chính sách.",
+      en: "Critically evaluates contested theoretical assumptions or delivers rapid evidence for policy.",
+      zh: "深入批判冲突的理论假设，或面向管理与政策提供快速证据综合。",
     },
   },
   {
     id: "adhoc",
-    title: { vi: "Tìm rời rạc (Google / vài bài tiếng Việt)", en: "Ad-hoc Search (Few unscreened sources)", zh: "零散检索（缺乏系统筛选）" },
+    title: { vi: "8. Tìm rời rạc (Ad-hoc / Google — Rủi ro cao)", en: "8. Ad-hoc Search (Unstructured — High Risk)", zh: "8. 零散检索（缺乏系统标准——高风险）" },
     desc: {
-      vi: "Nhanh nhưng dễ bỏ sót công trình quốc tế quan trọng và bị phản biện đánh giá yếu nền tảng lý thuyết.",
-      en: "Fast, yet prone to missing key international evidence and attracting reviewer criticism.",
-      zh: "耗时短但极易遗漏核心国际文献，易被审稿人质疑理论基础薄弱。",
+      vi: "Tìm nhanh vài bài rời rạc không theo chuẩn — dễ bỏ sót bài Q1 quan trọng và bị phản biện đánh yếu.",
+      en: "Unstructured lookup of a few papers — high risk of missing key Q1 evidence and reviewer rejection.",
+      zh: "随意检索少量文献，极易遗漏核心 Q1 证据并遭到审稿人质疑。",
     },
   },
 ];
@@ -332,38 +394,74 @@ export const LIT_STRATEGIES: { id: LitSearchStrategy; title: TriText; desc: TriT
 export const GAP_TYPES: { id: ResearchGapType; label: TriText; desc: TriText }[] = [
   {
     id: "mechanism",
-    label: { vi: "Khoảng trống Cơ chế (Black-box Gap)", en: "Mechanism / Mediator Gap", zh: "作用机制空白（黑箱）" },
+    label: { vi: "1. Khoảng trống Lý thuyết & Cơ chế", en: "1. Theoretical / Mechanism Gap", zh: "1. 理论与作用机制空白" },
     desc: {
-      vi: "Đã biết X ảnh hưởng Y nhưng chưa rõ cơ chế trung gian nào giải thích mối quan hệ đó.",
-      en: "X → Y is known, yet the mediating mechanisms explaining HOW remain untested.",
-      zh: "已知 X 影响 Y，但缺乏对中间心理/行为机制的同步检验。",
+      vi: "Đã biết X → Y nhưng chưa mở được hộp đen trung gian/điều tiết hoặc chưa áp dụng lý thuyết mới.",
+      en: "X → Y is known, yet mediating/moderating mechanisms or new theoretical lenses remain untested.",
+      zh: "已知 X → Y，但中介/调节黑箱或新理论视角尚未得到检验。",
     },
   },
   {
     id: "paradox",
-    label: { vi: "Khoảng trống Nghịch lý (Paradox Gap)", en: "Contradictory / Paradox Gap", zh: "理论悖论/冲突空白" },
+    label: { vi: "2. Khoảng trống Bằng chứng / Mâu thuẫn", en: "2. Evidence / Contradiction Gap", zh: "2. 证据冲突/悖论空白" },
     desc: {
-      vi: "Các nghiên cứu trước cho kết quả trái chiều (vd: cá nhân hóa tăng tiện ích nhưng gây lo ngại riêng tư).",
-      en: "Prior studies report conflicting findings (e.g., personalization boosts utility yet triggers privacy anxiety).",
-      zh: "既有研究结论相互矛盾（如个性化提升效用却引发隐私焦虑）。",
+      vi: "Các nghiên cứu trước cho kết quả trái chiều hoặc tồn tại nghịch lý (vd: cá nhân hóa vs. quyền riêng tư).",
+      en: "Prior empirical studies yield conflicting findings or unresolved paradoxes.",
+      zh: "既有实证研究结论相互矛盾，或存在尚未解决的理论悖论。",
     },
   },
   {
-    id: "context",
-    label: { vi: "Khoảng trống Bối cảnh (Contextual Gap)", en: "Emerging Context Gap", zh: "新兴情境空白" },
+    id: "knowledge",
+    label: { vi: "3. Khoảng trống Tri thức (Knowledge Gap)", en: "3. Knowledge Gap", zh: "3. 知识空白（Knowledge Gap）" },
     desc: {
-      vi: "Lý thuyết kiểm chứng ở phương Tây nhưng chưa rõ có đúng tại thị trường mới nổi / nhóm đối tượng mới.",
-      en: "Well-tested in Western markets, yet unverified in emerging economies or new generational cohorts.",
-      zh: "成熟理论多在西方检验，在新兴市场或新世代群体中尚缺乏实证。",
+      vi: "Hiện tượng/công nghệ mới nổi (vd: GenAI, Livestream) còn rất ít tri thức học thuật giải thích bản chất.",
+      en: "Emerging phenomenon or technology where foundational scholarly understanding is still scarce.",
+      zh: "新兴现象或技术领域尚缺乏系统的基础学术认知。",
+    },
+  },
+  {
+    id: "empirical",
+    label: { vi: "4. Khoảng trống Thực nghiệm (Empirical Gap)", en: "4. Empirical Gap", zh: "4. 实证检验空白（Empirical Gap）" },
+    desc: {
+      vi: "Đã có mô hình khái niệm/đề xuất lý thuyết nhưng chưa được kiểm chứng bằng dữ liệu thực tế.",
+      en: "Conceptual propositions exist in literature but lack empirical verification with real data.",
+      zh: "文献中已有概念框架或理论命题，但尚未经过真实数据实证检验。",
     },
   },
   {
     id: "methodological",
-    label: { vi: "Khoảng trống Phương pháp (Method Gap)", en: "Methodological Gap", zh: "方法论空白" },
+    label: { vi: "5. Khoảng trống Phương pháp (Method Gap)", en: "5. Methodological Gap", zh: "5. 方法论空白（Method Gap）" },
     desc: {
-      vi: "Các bài trước chỉ mô tả hoặc dùng 1 phương pháp đơn lẻ; cần kết hợp định tính + định lượng hoặc thực nghiệm.",
-      en: "Prior work relied on single-method cross-sectional designs; mixed or experimental rigor is needed.",
-      zh: "以往研究多采用单一横截面方法，需要混合方法或实验设计加以弥补。",
+      vi: "Các bài trước chỉ dùng 1 phương pháp đơn lẻ (cắt ngang/mô tả), cần Mixed Methods, Thực nghiệm hoặc Longitudinal.",
+      en: "Prior work relied on single-method cross-sectional surveys; mixed, experimental, or longitudinal rigor is needed.",
+      zh: "以往研究多依赖单一横截面问卷，需混合方法、实验或纵向设计加以突破。",
+    },
+  },
+  {
+    id: "practical",
+    label: { vi: "6. Khoảng trống Thực tiễn – Hành động", en: "6. Practical-Knowledge Conflict Gap", zh: "6. 实践—知识冲突空白" },
+    desc: {
+      vi: "Thực tế vận hành tại doanh nghiệp/thị trường diễn biến khác xa với những gì lý thuyết hàn lâm giả định.",
+      en: "Real-world professional practices diverge from what academic models predict.",
+      zh: "企业或市场的现实运作与学术理论假设之间存在显著落差。",
+    },
+  },
+  {
+    id: "population",
+    label: { vi: "7. Khoảng trống Đối tượng (Population Gap)", en: "7. Population Gap", zh: "7. 研究群体空白（Population Gap）" },
+    desc: {
+      vi: "Một nhóm đối tượng đặc thù (Gen Z, người cao tuổi, chủ doanh nghiệp SME...) chưa được khảo sát đầy đủ.",
+      en: "Specific demographic or organizational cohorts remain under-researched in prior studies.",
+      zh: "特定人群或组织群体（如 Z 世代、老年人、中小企业主）研究严重不足。",
+    },
+  },
+  {
+    id: "context",
+    label: { vi: "8. Khoảng trống Bối cảnh / Địa lý", en: "8. Contextual / Geographic Gap", zh: "8. 情境与地理空白" },
+    desc: {
+      vi: "Lý thuyết được kiểm chứng ở phương Tây nhưng chưa rõ có đúng tại thị trường mới nổi / văn hóa Á Đông.",
+      en: "Theories validated in Western markets remain untested in emerging economies or Asian cultural settings.",
+      zh: "成熟理论多在西方市场验证，在新兴经济体或东亚文化情境中尚未检验。",
     },
   },
 ];
