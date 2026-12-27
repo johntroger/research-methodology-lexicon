@@ -1171,46 +1171,106 @@ export default function ResearchSimulationLab() {
                 </h2>
               </div>
 
-              <div
-                className={`grid grid-cols-1 gap-3 ${
-                  track === "qualitative"
-                    ? "sm:grid-cols-2 xl:grid-cols-4"
-                    : "md:grid-cols-3"
-                }`}
-              >
-                {(track === "qualitative"
-                  ? QUAL_DESIGNS
-                  : track === "quantitative"
-                    ? QUAN_DESIGNS
-                    : MIXED_DESIGNS
-                ).map((d) => {
-                  const isSel =
-                    (track === "qualitative" && qualDesign === d.id) ||
-                    (track === "quantitative" && quanDesign === d.id) ||
-                    (track === "mixed" && mixedDesign === d.id);
+              {/* All 3 Method Families Displayed Together — Inactive Families Dimmed */}
+              <div className="space-y-4">
+                {(
+                  [
+                    {
+                      groupTrack: "qualitative" as ResearchTrack,
+                      label: tx({
+                        vi: "Nhóm 1 · Phương pháp Định tính (8 phương pháp)",
+                        en: "Group 1 · Qualitative Methods (8 designs)",
+                        zh: "第 1 组 · 定性研究方法（8 种）",
+                      }),
+                      items: QUAL_DESIGNS,
+                      gridClass: "sm:grid-cols-2 xl:grid-cols-4",
+                    },
+                    {
+                      groupTrack: "quantitative" as ResearchTrack,
+                      label: tx({
+                        vi: "Nhóm 2 · Phương pháp Định lượng (3 thiết kế cốt lõi)",
+                        en: "Group 2 · Quantitative Designs (3 core models)",
+                        zh: "第 2 组 · 定量研究设计（3 种核心模型）",
+                      }),
+                      items: QUAN_DESIGNS,
+                      gridClass: "md:grid-cols-3",
+                    },
+                    {
+                      groupTrack: "mixed" as ResearchTrack,
+                      label: tx({
+                        vi: "Nhóm 3 · Phương pháp Hỗn hợp (3 trình tự tích hợp)",
+                        en: "Group 3 · Mixed Methods Sequences (3 designs)",
+                        zh: "第 3 组 · 混合方法整合序列（3 种）",
+                      }),
+                      items: MIXED_DESIGNS,
+                      gridClass: "md:grid-cols-3",
+                    },
+                  ] as const
+                ).map((grp) => {
+                  const isGroupActive = track === grp.groupTrack;
                   return (
-                    <button
-                      key={d.id}
-                      type="button"
-                      onClick={() => {
-                        if (track === "qualitative") setQualDesign(d.id as QualDesignId);
-                        else if (track === "quantitative") setQuanDesign(d.id as QuanDesignId);
-                        else setMixedDesign(d.id as MixedDesignId);
-                      }}
-                      className={`text-left p-4 rounded-xl border transition cursor-pointer ${
-                        isSel
-                          ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-                          : "bg-slate-50 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800 hover:border-indigo-400"
+                    <div
+                      key={grp.groupTrack}
+                      className={`p-3.5 rounded-xl border transition ${
+                        isGroupActive
+                          ? "bg-white dark:bg-slate-900 border-indigo-300 dark:border-indigo-800/80"
+                          : "bg-slate-100/50 dark:bg-slate-950/30 border-dashed border-slate-300 dark:border-slate-800 opacity-50 hover:opacity-80"
                       }`}
                     >
-                      <div className={`text-[10px] font-mono font-bold ${isSel ? "text-indigo-200" : "text-indigo-600 dark:text-indigo-400"}`}>
-                        {d.methodTag}
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-700 dark:text-slate-200">
+                          {grp.label}
+                        </span>
+                        <span
+                          className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full ${
+                            isGroupActive
+                              ? "bg-indigo-600 text-white"
+                              : "bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                          }`}
+                        >
+                          {isGroupActive
+                            ? tx({ vi: "ĐANG SỬ DỤNG", en: "ACTIVE", zh: "当前使用" })
+                            : tx({ vi: "KHÔNG SỬ DỤNG · N/A", en: "NOT USED · N/A", zh: "未使用 · N/A" })}
+                        </span>
                       </div>
-                      <div className="font-bold text-sm mt-1">{pickTri(lang, d.title)}</div>
-                      <p className={`text-xs mt-1.5 leading-relaxed ${isSel ? "text-indigo-100" : "text-slate-500 dark:text-slate-400"}`}>
-                        {pickTri(lang, d.desc)}
-                      </p>
-                    </button>
+
+                      <div className={`grid grid-cols-1 gap-2.5 ${grp.gridClass}`}>
+                        {grp.items.map((d) => {
+                          const isSel =
+                            isGroupActive &&
+                            ((grp.groupTrack === "qualitative" && qualDesign === d.id) ||
+                              (grp.groupTrack === "quantitative" && quanDesign === d.id) ||
+                              (grp.groupTrack === "mixed" && mixedDesign === d.id));
+                          return (
+                            <button
+                              key={d.id}
+                              type="button"
+                              onClick={() => {
+                                if (track !== grp.groupTrack) setTrack(grp.groupTrack);
+                                if (grp.groupTrack === "qualitative") setQualDesign(d.id as QualDesignId);
+                                else if (grp.groupTrack === "quantitative") setQuanDesign(d.id as QuanDesignId);
+                                else setMixedDesign(d.id as MixedDesignId);
+                              }}
+                              className={`text-left p-3 rounded-xl border transition cursor-pointer ${
+                                isSel
+                                  ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                                  : isGroupActive
+                                    ? "bg-slate-50 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-indigo-400"
+                                    : "bg-white/60 dark:bg-slate-900/40 border-slate-200/70 dark:border-slate-800/70 hover:border-slate-400"
+                              }`}
+                            >
+                              <div className={`text-[10px] font-mono font-bold ${isSel ? "text-indigo-200" : "text-indigo-600 dark:text-indigo-400"}`}>
+                                {d.methodTag}
+                              </div>
+                              <div className="font-bold text-xs mt-1 leading-snug">{pickTri(lang, d.title)}</div>
+                              <p className={`text-[11px] mt-1 leading-snug ${isSel ? "text-indigo-100" : "text-slate-500 dark:text-slate-400"}`}>
+                                {pickTri(lang, d.desc)}
+                              </p>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   );
                 })}
               </div>
