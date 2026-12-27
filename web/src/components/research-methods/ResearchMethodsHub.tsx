@@ -25,6 +25,9 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import { useAiConfig } from "@/lib/ai-config";
+import { getProviderDisplayName } from "@/lib/ai-provider-client";
+import AiEngineSwitcher from "@/components/AiEngineSwitcher";
 import {
   METHOD_GROUP_ZH,
   METHOD_ZH,
@@ -293,7 +296,8 @@ interface RecommendApiResult {
     keyRisk: string;
   }[];
   designSuggestions: string[];
-  engine: "gemini" | "rule-engine";
+  engine: "byok" | "rule-engine";
+  providerUsed?: string;
   modelUsed?: string;
 }
 
@@ -329,8 +333,10 @@ export default function ResearchMethodsHub({
   const [aiPref, setAiPref] = useState<AiPreference>("balanced");
 
   // Live Advisor API
+  const aiConfig = useAiConfig();
   const [loadingAdvice, setLoadingAdvice] = useState(false);
   const [adviceResult, setAdviceResult] = useState<RecommendApiResult | null>(null);
+  const [adviceError, setAdviceError] = useState<string | null>(null);
   const [copiedAdvice, setCopiedAdvice] = useState(false);
 
   // Directory Filters
@@ -486,11 +492,26 @@ export default function ResearchMethodsHub({
   const handleAnalyzeTopic = async () => {
     const trimmed = topicText.trim();
     if (!trimmed) return;
+    if (aiConfig.config.mode === "byok" && !aiConfig.isByokReady) {
+      aiConfig.openSettings();
+      setAdviceError(
+        tx({
+          vi: "Vui lòng nhập API Key AI của bạn hoặc chuyển sang Thuật toán Website.",
+          en: "Please enter your AI API key or switch to Website Algorithm.",
+          zh: "请先输入您的 AI API Key 或切换为网站内置算法。",
+        })
+      );
+      return;
+    }
     setLoadingAdvice(true);
+    setAdviceError(null);
     try {
       const res = await fetch("/api/research-methods/advisor", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...aiConfig.buildAiHeaders(),
+        },
         body: JSON.stringify({
           mode: "recommend",
           topicText: trimmed,
@@ -503,9 +524,27 @@ export default function ResearchMethodsHub({
       const data = await res.json();
       if (data?.success && data?.result) {
         setAdviceResult(data.result);
+      } else {
+        if (data?.code === "MISSING_KEY" || data?.code === "AUTH_ERROR") {
+          aiConfig.openSettings();
+        }
+        setAdviceError(
+          data?.error ||
+            tx({
+              vi: "Không thể hoàn tất phân tích. Vui lòng kiểm tra lại cấu hình AI.",
+              en: "Could not complete analysis. Please check your AI settings.",
+              zh: "无法完成分析，请检查您的 AI 配置。",
+            })
+        );
       }
     } catch {
-      // ignore
+      setAdviceError(
+        tx({
+          vi: "Lỗi kết nối máy chủ.",
+          en: "Network error.",
+          zh: "网络连接错误。",
+        })
+      );
     } finally {
       setLoadingAdvice(false);
     }
@@ -723,6 +762,19 @@ export default function ResearchMethodsHub({
                 </div>
 
                 <div className="p-6 space-y-5">
+                  <AiEngineSwitcher languageMode={languageMode} />
+                  {adviceError && (
+                    <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
+                      <span>{adviceError}</span>
+                      <button
+                        type="button"
+                        onClick={aiConfig.openSettings}
+                        className="font-bold underline shrink-0 cursor-pointer"
+                      >
+                        {tx({ vi: "Mở cài đặt Key", en: "Open Key Settings", zh: "打开密钥设置" })}
+                      </button>
+                    </div>
+                  )}
                   <div className="flex flex-col md:flex-row gap-3">
                     <textarea
                       rows={2}
@@ -935,12 +987,12 @@ export default function ResearchMethodsHub({
                   <div className="border-t border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/20 p-6 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-600 text-white uppercase">
-                        {adviceResult.engine === "gemini"
-                          ? `Gemini AI · ${adviceResult.modelUsed || "live"}`
+                        {adviceResult.engine === "byok"
+                          ? `${getProviderDisplayName(adviceResult.providerUsed)} · ${adviceResult.modelUsed || "live"}`
                           : tx({
-                              vi: "Bộ máy Quy tắc Học thuật",
-                              en: "Smart Rule Engine",
-                              zh: "学术规则引擎",
+                              vi: "Thuật toán Website",
+                              en: "Website Algorithm",
+                              zh: "网站内置算法",
                             })}
                       </span>
                       <button

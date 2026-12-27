@@ -2,10 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, KeyRound, Cpu } from "lucide-react";
 import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import { useAiConfig } from "@/lib/ai-config";
+import { getProviderDisplayName } from "@/lib/ai-provider-client";
 
 interface SiteHeaderProps {
   languageMode?: SupportedLanguage;
@@ -21,6 +23,7 @@ export default function SiteHeader({
   onToggleTheme,
 }: SiteHeaderProps) {
   const ctx = useLanguage();
+  const aiConfig = useAiConfig();
   const activeLang: SupportedLanguage = languageMode ?? ctx.lang;
   const handleLangChange = (mode: SupportedLanguage) => {
     if (onToggleLanguage) {
@@ -77,8 +80,38 @@ export default function SiteHeader({
         {/* Center Unified Navigation Tabs */}
         <SiteNavTabs languageMode={activeLang} />
 
-        {/* Right Controls: Language, Coffee, Theme */}
+        {/* Right Controls: AI Key, Language, Coffee, Theme */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={aiConfig.openSettings}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition cursor-pointer shadow-2xs shrink-0 ${
+              aiConfig.isByokReady
+                ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50"
+                : aiConfig.config.mode === "byok"
+                  ? "border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50"
+                  : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-cyan-400 dark:hover:border-cyan-600 hover:text-cyan-700 dark:hover:text-cyan-300"
+            }`}
+            title={tBrand(
+              "Cài đặt API Key AI (Thuật toán Website / API Key cá nhân)",
+              "AI API Key Settings (Website Algorithm / My AI API Key)",
+              "AI API Key 设置（网站内置算法 / 我的 AI API Key）",
+            )}
+          >
+            {aiConfig.config.mode === "byok" ? (
+              <KeyRound size={13} />
+            ) : (
+              <Cpu size={13} />
+            )}
+            <span className="hidden xl:inline whitespace-nowrap">
+              {aiConfig.isByokReady
+                ? getProviderDisplayName(aiConfig.config.provider)
+                : aiConfig.config.mode === "byok"
+                  ? tBrand("Gắn Key AI", "Add AI Key", "配置 Key")
+                  : tBrand("API AI", "AI Key", "AI 密钥")}
+            </span>
+          </button>
+
           <div
             role="group"
             aria-label={tBrand("Chuyển đổi ngôn ngữ", "Language switcher", "语言切换")}

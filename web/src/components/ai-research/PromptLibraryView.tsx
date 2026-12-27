@@ -21,6 +21,9 @@ import {
 } from "@/lib/ai-research-data";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import { AI_PROMPT_ZH, PROMPT_CATEGORY_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
+import { useAiConfig } from "@/lib/ai-config";
+import { getProviderDisplayName } from "@/lib/ai-provider-client";
+import AiEngineSwitcher from "@/components/AiEngineSwitcher";
 
 interface PromptLibraryViewProps {
   languageMode: SupportedLanguage;
@@ -34,7 +37,8 @@ interface PromptLibraryViewProps {
 interface PromptRunResult {
   output: string;
   verificationReminders: string[];
-  engine: "gemini" | "rule-engine";
+  engine: "byok" | "rule-engine";
+  providerUsed?: string;
   modelUsed?: string;
 }
 
@@ -140,6 +144,7 @@ export default function PromptLibraryView({
   );
 
   // Live Run state
+  const aiConfig = useAiConfig();
   const [runningId, setRunningId] = useState<string | null>(null);
   const [runResults, setRunResults] = useState<Record<string, PromptRunResult>>(
     {}
@@ -277,11 +282,26 @@ export default function PromptLibraryView({
     title: string,
     text: string
   ) => {
+    if (aiConfig.config.mode === "byok" && !aiConfig.isByokReady) {
+      aiConfig.openSettings();
+      onToast(
+        t(
+          "Vui lòng nhập API Key AI của bạn hoặc chuyển sang Thuật toán Website",
+          "Please enter your AI API key or switch to Website Algorithm",
+          "请先输入您的 AI API Key 或切换为网站内置算法",
+        ),
+      );
+      return;
+    }
+
     setRunningId(promptId);
     try {
       const res = await fetch("/api/ai-research/advisor", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...aiConfig.buildAiHeaders(),
+        },
         body: JSON.stringify({
           mode: "run_prompt",
           promptText: text,
@@ -300,6 +320,9 @@ export default function PromptLibraryView({
           ),
         );
       } else {
+        if (data?.code === "MISSING_KEY" || data?.code === "AUTH_ERROR") {
+          aiConfig.openSettings();
+        }
         onToast(
           data?.error ||
             t("Không thể chạy prompt", "Failed to run prompt", "无法运行 Prompt"),
@@ -316,6 +339,7 @@ export default function PromptLibraryView({
     <div className="space-y-6">
       {/* GLOBAL CONTEXT BAR + REAL-TIME MODIFIERS */}
       <section className="rounded-2xl bg-white dark:bg-slate-900 border border-cyan-200/90 dark:border-cyan-900/60 p-5 shadow-sm space-y-4">
+        <AiEngineSwitcher languageMode={languageMode} />
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400 mb-0.5">
@@ -678,12 +702,12 @@ export default function PromptLibraryView({
                       <div className="flex items-center gap-2 text-xs font-bold text-teal-900 dark:text-teal-200">
                         <Sparkles size={14} className="text-teal-600" />
                         <span>
-                          {runOut.engine === "gemini"
-                            ? `Gemini AI · ${runOut.modelUsed || "live"}`
+                          {runOut.engine === "byok"
+                            ? `${getProviderDisplayName(runOut.providerUsed)} · ${runOut.modelUsed || "live"}`
                             : t(
-                                "Xem trước Tương tác (Bộ máy Nội bộ)",
-                                "Interactive Preview (Rule Engine)",
-                                "交互式预览（内置规则引擎）",
+                                "Kiểm định Tương tác (Thuật toán Website)",
+                                "Interactive Audit (Website Algorithm)",
+                                "交互式预检（网站内置算法）",
                               )}
                         </span>
                       </div>

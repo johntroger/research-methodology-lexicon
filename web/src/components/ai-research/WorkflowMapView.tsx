@@ -30,6 +30,9 @@ import {
   computeWorkflowRecommendation,
 } from "@/lib/ai-research-data";
 import { tx, useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import { useAiConfig } from "@/lib/ai-config";
+import { getProviderDisplayName } from "@/lib/ai-provider-client";
+import AiEngineSwitcher from "@/components/AiEngineSwitcher";
 import {
   AI_STAGE_ZH,
   AI_PROMPT_ZH,
@@ -53,7 +56,8 @@ interface AdvisorPlanResult {
   gapAngles: string[];
   riskWarnings: string[];
   recommendedPromptTips: string[];
-  engine: "gemini" | "rule-engine";
+  engine: "byok" | "rule-engine";
+  providerUsed?: string;
   modelUsed?: string;
 }
 
@@ -66,6 +70,7 @@ export default function WorkflowMapView({
   onToast,
 }: WorkflowMapViewProps) {
   const { localizePath } = useLanguage();
+  const { config, isByokReady, openSettings, buildAiHeaders } = useAiConfig();
   const isZh = languageMode === "zh";
   const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
   const [selectedStageId, setSelectedStageId] = useState<StageId>(
@@ -128,11 +133,26 @@ export default function WorkflowMapView({
       return;
     }
 
+    if (config.mode === "byok" && !isByokReady) {
+      openSettings();
+      onToast(
+        t(
+          "Vui lòng nhập API Key AI của bạn hoặc chuyển sang Thuật toán Website",
+          "Please enter your AI API key or switch to Website Algorithm",
+          "请先输入您的 AI API Key 或切换为网站内置算法",
+        ),
+      );
+      return;
+    }
+
     setLoadingPlan(true);
     try {
       const res = await fetch("/api/ai-research/advisor", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...buildAiHeaders(),
+        },
         body: JSON.stringify({
           mode: "plan",
           topic: topicToSend,
@@ -155,6 +175,9 @@ export default function WorkflowMapView({
           ),
         );
       } else {
+        if (data?.code === "MISSING_KEY" || data?.code === "AUTH_ERROR") {
+          openSettings();
+        }
         onToast(data?.error || t("Có lỗi xảy ra", "Request failed", "请求失败"));
       }
     } catch {
@@ -380,6 +403,8 @@ export default function WorkflowMapView({
               </div>
             </div>
 
+            <AiEngineSwitcher languageMode={languageMode} compact />
+
             <button
               type="button"
               onClick={handleRunDeepAdvisor}
@@ -504,9 +529,9 @@ export default function WorkflowMapView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-600 text-white uppercase">
-                  {planResult.engine === "gemini"
-                    ? `Gemini AI · ${planResult.modelUsed || "live"}`
-                    : t("Bộ máy Quy tắc Học thuật", "Smart Rule Engine", "学术规则引擎")}
+                  {planResult.engine === "byok"
+                    ? `${getProviderDisplayName(planResult.providerUsed)} · ${planResult.modelUsed || "live"}`
+                    : t("Thuật toán Website", "Website Algorithm", "网站内置算法")}
                 </span>
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
                   {t("Phân tích Cá nhân hóa cho Đề tài", "Tailored Research Analysis", "定制化研究主题分析")}

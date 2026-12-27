@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { LanguageProvider } from "@/lib/i18n";
+import { AiConfigProvider } from "@/lib/ai-config";
 import {
   getHtmlLang,
   getOgLocale,
@@ -138,7 +139,9 @@ export default async function RootLayout({
         {locale !== "zh" && <GoogleAnalytics />}
       </head>
       <body className="min-h-full flex flex-col font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <AiConfigProvider>{children}</AiConfigProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

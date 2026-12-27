@@ -23,6 +23,9 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import { useAiConfig } from "@/lib/ai-config";
+import { getProviderDisplayName } from "@/lib/ai-provider-client";
+import AiEngineSwitcher from "@/components/AiEngineSwitcher";
 import { METHOD_GROUP_ZH, METHOD_ZH, AI_SHIFT_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
@@ -46,7 +49,8 @@ interface ApplyMethodResult {
   aiIntegrationSteps: string[];
   starterCodeOrPrompt: string;
   likelyReviewerQuestions: string[];
-  engine: "gemini" | "rule-engine";
+  engine: "byok" | "rule-engine";
+  providerUsed?: string;
   modelUsed?: string;
 }
 
@@ -68,10 +72,12 @@ export default function ResearchMethodDetailView({
   const [copiedPlan, setCopiedPlan] = useState(false);
 
   // Interactive Workbench state
+  const aiConfig = useAiConfig();
   const [userTopic, setUserTopic] = useState("");
   const [userDataNote, setUserDataNote] = useState("");
   const [loadingApply, setLoadingApply] = useState(false);
   const [applyResult, setApplyResult] = useState<ApplyMethodResult | null>(null);
+  const [applyError, setApplyError] = useState<string | null>(null);
 
   // Interactive Reporting Checklist state (persisted in localStorage)
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
@@ -192,25 +198,58 @@ export default function ResearchMethodDetailView({
   const handleApplyMethod = async () => {
     const topicToSend = userTopic.trim();
     if (!topicToSend) return;
+    if (aiConfig.config.mode === "byok" && !aiConfig.isByokReady) {
+      aiConfig.openSettings();
+      setApplyError(
+        tx({
+          vi: "Vui lòng nhập API Key AI của bạn hoặc chuyển sang Thuật toán Website.",
+          en: "Please enter your AI API key or switch to Website Algorithm.",
+          zh: "请先输入您的 AI API Key 或切换为网站内置算法。",
+        })
+      );
+      return;
+    }
     setLoadingApply(true);
+    setApplyError(null);
     try {
       const res = await fetch("/api/research-methods/advisor", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...aiConfig.buildAiHeaders(),
+        },
         body: JSON.stringify({
           mode: "apply_method",
           methodSlug: method.slug,
           userTopic: topicToSend,
           userDataNote: userDataNote.trim(),
-          language: languageMode,
+          language: siteLang,
         }),
       });
       const data = await res.json();
       if (data?.success && data?.result) {
         setApplyResult(data.result);
+      } else {
+        if (data?.code === "MISSING_KEY" || data?.code === "AUTH_ERROR") {
+          aiConfig.openSettings();
+        }
+        setApplyError(
+          data?.error ||
+            tx({
+              vi: "Không thể tạo kế hoạch thiết kế. Vui lòng kiểm tra lại cấu hình AI.",
+              en: "Could not generate plan. Please check your AI settings.",
+              zh: "无法生成研究方案，请检查您的 AI 配置。",
+            })
+        );
       }
     } catch {
-      // ignore
+      setApplyError(
+        tx({
+          vi: "Lỗi kết nối máy chủ.",
+          en: "Network error.",
+          zh: "网络连接错误。",
+        })
+      );
     } finally {
       setLoadingApply(false);
     }
@@ -400,6 +439,19 @@ export default function ResearchMethodDetailView({
             <div className="p-6 sm:p-8 space-y-8">
               {/* INTERACTIVE WORKBENCH: APPLY THIS METHOD TO YOUR TOPIC */}
               <section className="no-print rounded-2xl bg-gradient-to-br from-cyan-50/80 via-white to-amber-50/60 dark:from-cyan-950/25 dark:via-slate-950 dark:to-amber-950/20 border border-cyan-200 dark:border-cyan-900/60 p-5 sm:p-6 space-y-4">
+                <AiEngineSwitcher languageMode={siteLang} />
+                {applyError && (
+                  <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
+                    <span>{applyError}</span>
+                    <button
+                      type="button"
+                      onClick={aiConfig.openSettings}
+                      className="font-bold underline shrink-0 cursor-pointer"
+                    >
+                      {tx({ vi: "Mở cài đặt Key", en: "Open Key Settings", zh: "打开密钥设置" })}
+                    </button>
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-cyan-700 dark:text-cyan-400">
@@ -518,9 +570,9 @@ export default function ResearchMethodDetailView({
                           {tx({ vi: "Độ phù hợp", en: "Fit Score", zh: "匹配度评分" })}: {applyResult.fitScore}/100
                         </span>
                         <span className="text-[10px] font-mono uppercase text-slate-500">
-                          {applyResult.engine === "gemini"
-                            ? `Gemini AI · ${applyResult.modelUsed || "live"}`
-                            : tx({ vi: "Bộ máy Học thuật", en: "Rule Engine", zh: "学术规则引擎" })}
+                          {applyResult.engine === "byok"
+                            ? `${getProviderDisplayName(applyResult.providerUsed)} · ${applyResult.modelUsed || "live"}`
+                            : tx({ vi: "Thuật toán Website", en: "Website Algorithm", zh: "网站内置算法" })}
                         </span>
                       </div>
                       <button
