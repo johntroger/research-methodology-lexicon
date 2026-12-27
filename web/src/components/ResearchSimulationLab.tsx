@@ -500,40 +500,203 @@ export default function ResearchSimulationLab() {
                   </button>
                 </div>
 
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <label className="text-[10px] font-mono uppercase text-indigo-600 dark:text-indigo-400 font-bold block mb-1">
-                      {tx({ vi: "Yếu tố trung tâm (X)", en: "Core Factor (X)", zh: "核心自变量 (X)" })}
-                    </label>
-                    <input
-                      type="text"
-                      value={parsed.factorX}
-                      onChange={(e) => setParsed({ ...parsed, factorX: e.target.value })}
-                      className="w-full bg-transparent text-sm font-semibold focus:outline-none"
-                    />
+                {/* Full Research Variable Taxonomy (Active vs Dimmed N/A) */}
+                <div className="mt-4 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
+                      {tx({
+                        vi: "Hệ thống các loại Biến trong Mô hình Nghiên cứu (Biến không dùng sẽ hiển thị mờ N/A)",
+                        en: "Standard Research Variable Taxonomy (Unused variable types appear dimmed as N/A)",
+                        zh: "科研模型全量变量图谱（当前课题未涉及的变量类型将置灰显示 N/A）",
+                      })}
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-400">
+                      {tx({ vi: "Đối tượng:", en: "Population:", zh: "对象：" })} {parsed.population}
+                    </span>
                   </div>
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <label className="text-[10px] font-mono uppercase text-emerald-600 dark:text-emerald-400 font-bold block mb-1">
-                      {tx({ vi: "Biến kết quả (Y)", en: "Target Outcome (Y)", zh: "结果因变量 (Y)" })}
-                    </label>
-                    <input
-                      type="text"
-                      value={parsed.outcomeY}
-                      onChange={(e) => setParsed({ ...parsed, outcomeY: e.target.value })}
-                      className="w-full bg-transparent text-sm font-semibold focus:outline-none"
-                    />
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                    <label className="text-[10px] font-mono uppercase text-amber-600 dark:text-amber-400 font-bold block mb-1">
-                      {tx({ vi: "Đối tượng / Bối cảnh", en: "Population / Context", zh: "研究对象与情境" })}
-                    </label>
-                    <input
-                      type="text"
-                      value={parsed.population}
-                      onChange={(e) => setParsed({ ...parsed, population: e.target.value })}
-                      className="w-full bg-transparent text-sm font-semibold focus:outline-none"
-                    />
-                  </div>
+
+                  {(() => {
+                    const hasMediators = track !== "qualitative" && quanDesign === "pls-mediation";
+                    const hasModerator = track !== "qualitative" && quanDesign === "moderation";
+                    const hasControls = track !== "qualitative";
+                    const hasConfounder = track !== "qualitative" && quanDesign === "experiment";
+                    return (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
+                        {/* 1. Independent Variable (X) */}
+                        <div className="p-3 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70">
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <span className="text-[10px] font-mono uppercase text-indigo-700 dark:text-indigo-300 font-bold">
+                              {tx({ vi: "1. Biến Độc lập (X / IV)", en: "1. Independent Var (X / IV)", zh: "1. 自变量 (X / IV)" })}
+                            </span>
+                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-600 text-white font-bold">ACTIVE</span>
+                          </div>
+                          <input
+                            type="text"
+                            value={parsed.factorX}
+                            onChange={(e) => setParsed({ ...parsed, factorX: e.target.value })}
+                            className="w-full bg-transparent text-xs font-bold text-slate-900 dark:text-white focus:outline-none"
+                          />
+                          <div className="text-[10px] text-slate-500 mt-0.5">
+                            {tx({ vi: "Biến nguyên nhân / tác nhân đầu vào", en: "Causal predictor / input stimulus", zh: "原因变量/外部输入刺激" })}
+                          </div>
+                        </div>
+
+                        {/* 2. Dependent Variable (Y) */}
+                        <div className="p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70">
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <span className="text-[10px] font-mono uppercase text-emerald-700 dark:text-emerald-300 font-bold">
+                              {tx({ vi: "2. Biến Phụ thuộc (Y / DV)", en: "2. Dependent Var (Y / DV)", zh: "2. 因变量 (Y / DV)" })}
+                            </span>
+                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-600 text-white font-bold">ACTIVE</span>
+                          </div>
+                          <input
+                            type="text"
+                            value={parsed.outcomeY}
+                            onChange={(e) => setParsed({ ...parsed, outcomeY: e.target.value })}
+                            className="w-full bg-transparent text-xs font-bold text-slate-900 dark:text-white focus:outline-none"
+                          />
+                          <div className="text-[10px] text-slate-500 mt-0.5">
+                            {tx({ vi: "Biến kết quả chính cần giải thích", en: "Primary outcome to explain", zh: "需要解释的核心结果变量" })}
+                          </div>
+                        </div>
+
+                        {/* 3. Mediating Variables (M) */}
+                        <div
+                          className={`p-3 rounded-xl border transition ${
+                            hasMediators
+                              ? "bg-purple-50/60 dark:bg-purple-950/30 border-purple-200 dark:border-purple-800/70"
+                              : "bg-slate-100/60 dark:bg-slate-950/30 border-dashed border-slate-300 dark:border-slate-800 opacity-50"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <span className="text-[10px] font-mono uppercase text-purple-700 dark:text-purple-300 font-bold">
+                              {tx({ vi: "3. Biến Trung gian (M)", en: "3. Mediator (M / MV)", zh: "3. 中介变量 (M)" })}
+                            </span>
+                            <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold ${hasMediators ? "bg-purple-600 text-white" : "bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`}>
+                              {hasMediators ? "ACTIVE" : "N/A"}
+                            </span>
+                          </div>
+                          <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            {hasMediators ? parsed.suggestedMediators.join(" · ") : "N/A"}
+                          </div>
+                          <div className="text-[10px] text-slate-500 mt-0.5">
+                            {tx({ vi: "Cơ chế truyền dẫn X → M → Y", en: "Transmission mechanism X → M → Y", zh: "传导机制 X → M → Y" })}
+                          </div>
+                        </div>
+
+                        {/* 4. Moderating Variable (W) */}
+                        <div
+                          className={`p-3 rounded-xl border transition ${
+                            hasModerator
+                              ? "bg-amber-50/60 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/70"
+                              : "bg-slate-100/60 dark:bg-slate-950/30 border-dashed border-slate-300 dark:border-slate-800 opacity-50"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <span className="text-[10px] font-mono uppercase text-amber-700 dark:text-amber-300 font-bold">
+                              {tx({ vi: "4. Biến Điều tiết (W)", en: "4. Moderator (W / MoV)", zh: "4. 调节变量 (W)" })}
+                            </span>
+                            <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold ${hasModerator ? "bg-amber-600 text-white" : "bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`}>
+                              {hasModerator ? "ACTIVE" : "N/A"}
+                            </span>
+                          </div>
+                          <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            {hasModerator ? parsed.suggestedModerator : "N/A"}
+                          </div>
+                          <div className="text-[10px] text-slate-500 mt-0.5">
+                            {tx({ vi: "Làm mạnh/yếu tác động X → Y", en: "Strengthens or weakens X → Y", zh: "增强或削弱 X → Y 的边界条件" })}
+                          </div>
+                        </div>
+
+                        {/* 5. Control Variables (CV) */}
+                        <div
+                          className={`p-3 rounded-xl border transition ${
+                            hasControls
+                              ? "bg-sky-50/50 dark:bg-sky-950/25 border-sky-200 dark:border-sky-800/60"
+                              : "bg-slate-100/60 dark:bg-slate-950/30 border-dashed border-slate-300 dark:border-slate-800 opacity-50"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <span className="text-[10px] font-mono uppercase text-sky-700 dark:text-sky-300 font-bold">
+                              {tx({ vi: "5. Biến Kiểm soát (CV)", en: "5. Control Var (CV)", zh: "5. 控制变量 (CV)" })}
+                            </span>
+                            <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold ${hasControls ? "bg-sky-600 text-white" : "bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`}>
+                              {hasControls ? "ACTIVE" : "N/A"}
+                            </span>
+                          </div>
+                          <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            {hasControls
+                              ? tx({ vi: "Tuổi, Giới tính, Thu nhập / Kinh nghiệm", en: "Age, Gender, Income / Tenure", zh: "年龄、性别、收入/经验" })
+                              : "N/A"}
+                          </div>
+                          <div className="text-[10px] text-slate-500 mt-0.5">
+                            {tx({ vi: "Giữ cố định để tách tác động thuần", en: "Held constant to isolate net effect", zh: "保持恒定以分离净效应" })}
+                          </div>
+                        </div>
+
+                        {/* 6. Confounding Variable (Conf.) */}
+                        <div
+                          className={`p-3 rounded-xl border transition ${
+                            hasConfounder
+                              ? "bg-rose-50/50 dark:bg-rose-950/25 border-rose-200 dark:border-rose-800/60"
+                              : "bg-slate-100/60 dark:bg-slate-950/30 border-dashed border-slate-300 dark:border-slate-800 opacity-50"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <span className="text-[10px] font-mono uppercase text-rose-700 dark:text-rose-300 font-bold">
+                              {tx({ vi: "6. Biến Nhiễu (Confounder)", en: "6. Confounder", zh: "6. 混杂变量" })}
+                            </span>
+                            <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-bold ${hasConfounder ? "bg-rose-600 text-white" : "bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400"}`}>
+                              {hasConfounder ? "CONTROLLED" : "N/A"}
+                            </span>
+                          </div>
+                          <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            {hasConfounder
+                              ? tx({ vi: "Loại nhiễu qua Phân nhóm A/B", en: "Eliminated via A/B Randomization", zh: "通过 A/B 随机分组消除" })
+                              : "N/A"}
+                          </div>
+                          <div className="text-[10px] text-slate-500 mt-0.5">
+                            {tx({ vi: "Gây sai lệch nhân quả nếu không kiểm soát", en: "Distorts causality if uncontrolled", zh: "若不控制会导致伪因果" })}
+                          </div>
+                        </div>
+
+                        {/* 7. Higher-Order / Instrumental Variable (HOC / IV-2SLS) */}
+                        <div className="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-950/30 opacity-50">
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <span className="text-[10px] font-mono uppercase text-slate-600 dark:text-slate-400 font-bold">
+                              {tx({ vi: "7. Biến Bậc hai / Công cụ", en: "7. Higher-Order / IV-2SLS", zh: "7. 高阶构念 / 工具变量" })}
+                            </span>
+                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold">
+                              N/A
+                            </span>
+                          </div>
+                          <div className="text-xs font-bold text-slate-500">N/A</div>
+                          <div className="text-[10px] text-slate-500 mt-0.5">
+                            {tx({ vi: "Dành cho mô hình Q1 bậc cao / nội sinh", en: "For Q1 multi-level / endogeneity models", zh: "用于高阶 Q1 / 内生性模型" })}
+                          </div>
+                        </div>
+
+                        {/* 8. Population / Empirical Context */}
+                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                          <div className="flex items-center justify-between gap-1 mb-1">
+                            <span className="text-[10px] font-mono uppercase text-slate-600 dark:text-slate-300 font-bold">
+                              {tx({ vi: "8. Đối tượng / Bối cảnh", en: "8. Population / Context", zh: "8. 研究对象与情境" })}
+                            </span>
+                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-700 text-white font-bold">SCOPE</span>
+                          </div>
+                          <input
+                            type="text"
+                            value={parsed.population}
+                            onChange={(e) => setParsed({ ...parsed, population: e.target.value })}
+                            className="w-full bg-transparent text-xs font-bold text-slate-900 dark:text-white focus:outline-none"
+                          />
+                          <div className="text-[10px] text-slate-500 mt-0.5">
+                            {tx({ vi: "Phạm vi tổng thể khảo sát / phỏng vấn", en: "Empirical sampling boundary", zh: "实证抽样总体边界" })}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
               </div>
 

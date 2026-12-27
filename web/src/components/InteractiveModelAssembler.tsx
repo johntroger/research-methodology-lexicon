@@ -770,59 +770,137 @@ export default function InteractiveModelAssembler({
         </div>
       </div>
 
-      {/* INTERACTIVE STRUCTURAL CANVAS WITH HYPOTHESIS ARROW SLOTS */}
-      {isMediationLayout ? (
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
-          {/* Left: Predictor X */}
-          <div className="md:col-span-3">{renderVarSlot(slots[0])}</div>
+      {/* INTERACTIVE LAYERED BLUEPRINT CANVAS (READY FOR COMPLEX Q1 MODELS) */}
+      <div
+        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#070B14] p-4 sm:p-5 space-y-4"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, rgba(148,163,184,0.22) 1px, transparent 1px)",
+          backgroundSize: "18px 18px",
+        }}
+      >
+        {/* Role Color Legend Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80 dark:border-slate-800/80 text-[10px] font-mono">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">
+              ● IV (X)
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold">
+              ● MV (M)
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-bold">
+              ● MoV (W)
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">
+              ● DV (Y)
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-bold">
+              ● CV
+            </span>
+          </div>
+          <span className="text-slate-400">
+            {tx({
+              vi: "Khung mô hình đa tầng (sẵn sàng mở rộng cho bài báo Q1)",
+              en: "Layered Structural Blueprint (Q1-extensible)",
+              zh: "多层结构模型画布（支持扩展复杂 Q1 模型）",
+            })}
+          </span>
+        </div>
 
-          {/* Center-Left Arrows (H1, H2, H3) + Mediators (M1, M2, M3) + Center-Right Arrows (H4, H5, H6) */}
-          <div className="md:col-span-6 space-y-2.5">
-            <div className="grid grid-cols-12 items-center gap-1.5">
-              <div className="col-span-3">{renderArrowSlot("arr-h1")}</div>
-              <div className="col-span-6">{renderVarSlot(slots[1])}</div>
-              <div className="col-span-3">{renderArrowSlot("arr-h4")}</div>
+        {/* Core Structural Flow */}
+        {isMediationLayout ? (
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+            <div className="md:col-span-3 space-y-1">
+              <div className="text-[9px] font-mono uppercase tracking-wider text-indigo-500 font-bold text-center">
+                {tx({ vi: "Tầng 1 · Biến Độc lập", en: "Layer 1 · Predictors", zh: "第 1 层 · 自变量" })}
+              </div>
+              {renderVarSlot(slots[0])}
             </div>
-            <div className="grid grid-cols-12 items-center gap-1.5">
-              <div className="col-span-3">{renderArrowSlot("arr-h2")}</div>
-              <div className="col-span-6">{renderVarSlot(slots[2])}</div>
-              <div className="col-span-3">{renderArrowSlot("arr-h5")}</div>
-            </div>
-            <div className="grid grid-cols-12 items-center gap-1.5">
-              <div className="col-span-3">{renderArrowSlot("arr-h3")}</div>
-              <div className="col-span-6">{renderVarSlot(slots[3])}</div>
-              <div className="col-span-3">{renderArrowSlot("arr-h6")}</div>
-            </div>
-          </div>
 
-          {/* Right: Outcome Y */}
-          <div className="md:col-span-3">{renderVarSlot(slots[4])}</div>
-        </div>
-      ) : isModerationLayout ? (
-        <div className="space-y-2">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
-            <div className="md:col-span-4" />
-            <div className="md:col-span-4">{renderVarSlot(slots[1])}</div>
-            <div className="md:col-span-4 flex items-center justify-center">
-              {renderArrowSlot("arr-h2")}
+            <div className="md:col-span-6 space-y-2.5">
+              <div className="text-[9px] font-mono uppercase tracking-wider text-purple-500 font-bold text-center">
+                {tx({ vi: "Tầng 2 · Cơ chế Trung gian & Mũi tên Giả thuyết", en: "Layer 2 · Mediators & Hypothesis Paths", zh: "第 2 层 · 中介机制与假设路径" })}
+              </div>
+              <div className="grid grid-cols-12 items-center gap-1.5">
+                <div className="col-span-3">{renderArrowSlot("arr-h1")}</div>
+                <div className="col-span-6">{renderVarSlot(slots[1])}</div>
+                <div className="col-span-3">{renderArrowSlot("arr-h4")}</div>
+              </div>
+              <div className="grid grid-cols-12 items-center gap-1.5">
+                <div className="col-span-3">{renderArrowSlot("arr-h2")}</div>
+                <div className="col-span-6">{renderVarSlot(slots[2])}</div>
+                <div className="col-span-3">{renderArrowSlot("arr-h5")}</div>
+              </div>
+              <div className="grid grid-cols-12 items-center gap-1.5">
+                <div className="col-span-3">{renderArrowSlot("arr-h3")}</div>
+                <div className="col-span-6">{renderVarSlot(slots[3])}</div>
+                <div className="col-span-3">{renderArrowSlot("arr-h6")}</div>
+              </div>
+            </div>
+
+            <div className="md:col-span-3 space-y-1">
+              <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-500 font-bold text-center">
+                {tx({ vi: "Tầng 3 · Biến Kết quả", en: "Layer 3 · Outcomes", zh: "第 3 层 · 结果变量" })}
+              </div>
+              {renderVarSlot(slots[4])}
             </div>
           </div>
-          <div className="flex justify-center">{renderArrowSlot("arr-h3", true)}</div>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
-            <div className="md:col-span-4">{renderVarSlot(slots[0])}</div>
-            <div className="md:col-span-4">{renderArrowSlot("arr-h1")}</div>
-            <div className="md:col-span-4">{renderVarSlot(slots[2])}</div>
+        ) : isModerationLayout ? (
+          <div className="space-y-2">
+            <div className="text-[9px] font-mono uppercase tracking-wider text-amber-500 font-bold text-center">
+              {tx({ vi: "Tầng Điều tiết (Boundary Condition Layer)", en: "Moderator / Boundary Condition Layer", zh: "调节变量层（边界条件）" })}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+              <div className="md:col-span-4" />
+              <div className="md:col-span-4">{renderVarSlot(slots[1])}</div>
+              <div className="md:col-span-4 flex items-center justify-center">
+                {renderArrowSlot("arr-h2")}
+              </div>
+            </div>
+            <div className="flex justify-center">{renderArrowSlot("arr-h3", true)}</div>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+              <div className="md:col-span-4">{renderVarSlot(slots[0])}</div>
+              <div className="md:col-span-4">{renderArrowSlot("arr-h1")}</div>
+              <div className="md:col-span-4">{renderVarSlot(slots[2])}</div>
+            </div>
           </div>
+        ) : (
+          <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2">
+            <div className="flex-1">{renderVarSlot(slots[0])}</div>
+            <div className="md:w-28 shrink-0">{renderArrowSlot(arrowSlots[0].id)}</div>
+            <div className="flex-1">{renderVarSlot(slots[1])}</div>
+            <div className="md:w-28 shrink-0">{renderArrowSlot(arrowSlots[1].id)}</div>
+            <div className="flex-1">{renderVarSlot(slots[2])}</div>
+          </div>
+        )}
+
+        {/* Bottom Control Variables Band (CV -> Y) */}
+        <div
+          className={`pt-3 border-t border-dashed border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] ${
+            track === "qualitative" ? "opacity-45" : ""
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">
+              {tx({ vi: "Biến Kiểm soát (CV)", en: "Control Variables (CV)", zh: "控制变量 (CV)" })}
+            </span>
+            <span className="text-slate-600 dark:text-slate-300 font-medium">
+              {track === "qualitative"
+                ? "N/A"
+                : tx({
+                    vi: "Tuổi · Giới tính · Thu nhập / Kinh nghiệm ┄┄▶ Biến Phụ thuộc (Y)",
+                    en: "Age · Gender · Income / Tenure ┄┄▶ Dependent Variable (Y)",
+                    zh: "年龄 · 性别 · 收入/经验 ┄┄▶ 因变量 (Y)",
+                  })}
+            </span>
+          </div>
+          <span className="text-[10px] font-mono text-slate-400">
+            {track === "qualitative"
+              ? "Qualitative Inductive"
+              : tx({ vi: "Đường nét đứt = Kiểm soát ngoại sinh", en: "Dashed = Covariate control", zh: "虚线 = 协变量控制" })}
+          </span>
         </div>
-      ) : (
-        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2">
-          <div className="flex-1">{renderVarSlot(slots[0])}</div>
-          <div className="md:w-28 shrink-0">{renderArrowSlot(arrowSlots[0].id)}</div>
-          <div className="flex-1">{renderVarSlot(slots[1])}</div>
-          <div className="md:w-28 shrink-0">{renderArrowSlot(arrowSlots[1].id)}</div>
-          <div className="flex-1">{renderVarSlot(slots[2])}</div>
-        </div>
-      )}
+      </div>
     </div>
   );
 }
