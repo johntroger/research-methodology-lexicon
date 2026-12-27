@@ -66,12 +66,14 @@ export default function ResearchSimulationLab() {
   );
   const [isFullscreenMode, setIsFullscreenMode] = useState<boolean>(false);
 
-  // Step 1: User's problem & Track
+  // Step 1: User's problem & Track + RQ/RO Alignment
   const [rawProblem, setRawProblem] = useState<string>(pickTri(lang, DOMAIN_PRESETS[0].problemText));
   const [parsed, setParsed] = useState<ParsedResearchProblem>(() =>
     parseUserProblem(pickTri(lang, DOMAIN_PRESETS[0].problemText), lang),
   );
   const [track, setTrack] = useState<ResearchTrack>("mixed");
+  const [activeObjectiveIds, setActiveObjectiveIds] = useState<string[]>(["ro1", "ro2", "ro3", "ro4"]);
+  const [rqQuizChoice, setRqQuizChoice] = useState<"weak" | "medium" | "strong" | null>(null);
 
   // Step 2: Literature Review, Gap & Theories
   const [litStrategy, setLitStrategy] = useState<LitSearchStrategy>("systematic");
@@ -251,42 +253,160 @@ export default function ResearchSimulationLab() {
     ],
   );
 
-  const tailoredRQ = useMemo(() => {
+  // Auto-generated General Objective + 4 aligned Specific Objectives (RO1-RO4) & Research Questions (RQ1-RQ4)
+  const rqRoBundle = useMemo(() => {
     const { factorX: X, outcomeY: Y, population: P, suggestedMediators: M, suggestedModerator: W } = parsed;
-    if (track === "qualitative") {
-      return tx({
-        vi: `Làm thế nào và vì sao "${X}" định hình nhận thức, cảm xúc và "${Y}" trong trải nghiệm thực tế của ${P}?`,
-        en: `How and why does "${X}" shape the lived experience, perceptions, and "${Y}" among ${P}?`,
-        zh: `在 ${P} 的真实体验中，“${X}”如何以及为何塑造其认知与“${Y}”？`,
-      });
-    }
-    if (track === "quantitative") {
-      if (quanDesign === "moderation") {
-        return tx({
-          vi: `"${X}" tác động như thế nào đến "${Y}" của ${P}, và "${W}" điều tiết mối quan hệ này ở mức độ nào?`,
-          en: `To what extent does "${X}" influence "${Y}" among ${P}, and how does "${W}" moderate this relationship?`,
-          zh: `在 ${P} 群体中，“${X}”对“${Y}”的影响程度如何？“${W}”在其中起怎样的调节作用？`,
-        });
-      }
-      if (quanDesign === "experiment") {
-        return tx({
-          vi: `Việc can thiệp nâng cao "${X}" (so với nhóm đối chứng) có tạo ra khác biệt nhân quả đối với "${Y}" của ${P} hay không?`,
-          en: `Does experimentally manipulating "${X}" (Treatment vs. Control) causally increase "${Y}" among ${P}?`,
-          zh: `相比对照组，实验干预提升“${X}”是否对 ${P} 的“${Y}”产生显著的因果效应？`,
-        });
-      }
-      return tx({
-        vi: `"${X}" tác động đến "${Y}" của ${P} thông qua vai trò trung gian song song của "${M[0]}", "${M[1]}" và "${M[2]}" ở mức độ nào?`,
-        en: `To what extent does "${X}" drive "${Y}" among ${P} through the parallel mediators "${M[0]}", "${M[1]}", and "${M[2]}"?`,
-        zh: `在 ${P} 群体中，“${X}”在多大程度上通过“${M[0]}”、“${M[1]}”与“${M[2]}”的并行中介影响“${Y}”？`,
-      });
-    }
-    return tx({
-      vi: `(1) ${P} cảm nhận "${X}" như thế nào (Định tính)? (2) "${X}" tác động đến "${Y}" qua các biến trung gian ở mức độ nào và dữ liệu phỏng vấn giải thích gì cho kết quả định lượng (Hỗn hợp)?`,
-      en: `(1) How do ${P} experience "${X}" (QUAL)? (2) To what extent does "${X}" drive "${Y}" via mediators, and how do interviews explain quantitative outcomes (MIXED)?`,
-      zh: `（1）${P} 如何体验“${X}”（定性）？（2）“${X}”通过中介机制影响“${Y}”的程度如何，访谈资料如何解释定量发现（混合方法）？`,
-    });
+    const isMod = track !== "qualitative" && quanDesign === "moderation";
+    const isExp = track !== "qualitative" && quanDesign === "experiment";
+
+    const generalObjective =
+      track === "qualitative"
+        ? tx({
+            vi: `Khám phá chiều sâu trải nghiệm và xây dựng khung giải thích cách thức "${X}" định hình "${Y}" trong bối cảnh ${P}, từ đó đề xuất hàm ý thực tiễn.`,
+            en: `Explore lived experiences and build an inductive framework explaining how "${X}" shapes "${Y}" among ${P}, and derive practical implications.`,
+            zh: `深入探索 ${P} 的亲身体验，构建解释“${X}”如何塑造“${Y}”的归纳理论框架，并提出实践启示。`,
+          })
+        : isMod
+          ? tx({
+              vi: `Xác định mức độ tác động của "${X}" đến "${Y}" và kiểm định vai trò điều tiết của "${W}" đối với ${P}, qua đó đề xuất hàm ý quản trị.`,
+              en: `Measure the effect of "${X}" on "${Y}" and test the moderating boundary role of "${W}" among ${P}, yielding actionable managerial recommendations.`,
+              zh: `测度“${X}”对“${Y}”的影响程度，检验“${W}”在 ${P} 群体中的调节边界作用，并提出管理启示。`,
+            })
+          : isExp
+            ? tx({
+                vi: `Kiểm chứng bằng chứng nhân quả thông qua thực nghiệm A/B về tác động của "${X}" lên "${Y}" đối với ${P}, từ đó đề xuất giải pháp ứng dụng.`,
+                en: `Establish causal evidence via an A/B experiment testing how manipulating "${X}" changes "${Y}" among ${P}, and derive applied recommendations.`,
+                zh: `通过 A/B 情景实验验证操纵“${X}”对 ${P} 群体“${Y}”的因果效应，并提出应用建议。`,
+              })
+            : tx({
+                vi: `Xác định và đo lường cơ chế tác động của "${X}" đến "${Y}" của ${P} thông qua vai trò trung gian song song của "${M[0]}", "${M[1]}" và "${M[2]}", từ đó đề xuất hàm ý quản trị.`,
+                en: `Identify and measure how "${X}" drives "${Y}" among ${P} through the parallel mediating roles of "${M[0]}", "${M[1]}", and "${M[2]}", and propose managerial implications.`,
+                zh: `识别并量化“${X}”通过“${M[0]}”、“${M[1]}”与“${M[2]}”的并行中介作用影响 ${P} “${Y}”的机制，并提出管理启示。`,
+              });
+
+    const pairs = [
+      {
+        id: "ro1",
+        roCode: "RO1",
+        rqCode: "RQ1",
+        ro: tx({
+          vi: `Hệ thống hóa cơ sở lý thuyết và xác định khoảng trống nghiên cứu liên quan đến "${X}" và "${Y}".`,
+          en: `Systematize foundational theories and establish the research gap linking "${X}" and "${Y}".`,
+          zh: `系统梳理关联“${X}”与“${Y}”的基础理论并明确研究空白。`,
+        }),
+        rq: tx({
+          vi: `Những nền tảng lý thuyết và khoảng trống nào giải thích mối quan hệ giữa "${X}" và "${Y}" trong bối cảnh ${P}?`,
+          en: `Which theoretical foundations and gaps explain the link between "${X}" and "${Y}" among ${P}?`,
+          zh: `哪些基础理论与研究空白能够解释 ${P} 情境中“${X}”与“${Y}”的关系？`,
+        }),
+      },
+      {
+        id: "ro2",
+        roCode: "RO2",
+        rqCode: "RQ2",
+        ro:
+          track === "qualitative"
+            ? tx({
+                vi: `Khám phá các chủ đề nhận thức và cảm xúc cốt lõi khi ${P} tiếp xúc với "${X}".`,
+                en: `Uncover core cognitive and emotional themes when ${P} experience "${X}".`,
+                zh: `挖掘 ${P} 接触“${X}”时涌现的核心认知与情感主题。`,
+              })
+            : isMod
+              ? tx({
+                  vi: `Đo lường tác động trực tiếp của "${X}" đến "${Y}" của ${P}.`,
+                  en: `Measure the direct impact of "${X}" on "${Y}" among ${P}.`,
+                  zh: `量化“${X}”对 ${P} “${Y}”的直接影响效应。`,
+                })
+              : tx({
+                  vi: `Đo lường tác động của "${X}" đến 3 nhận thức trung gian ("${M[0]}", "${M[1]}", "${M[2]}").`,
+                  en: `Measure the impact of "${X}" on the three mediators ("${M[0]}", "${M[1]}", "${M[2]}").`,
+                  zh: `量化“${X}”对三大中介变量（“${M[0]}”、“${M[1]}”、“${M[2]}”）的影响。`,
+                }),
+        rq:
+          track === "qualitative"
+            ? tx({
+                vi: `${P} cảm nhận, diễn giải và phản ứng như thế nào trước "${X}" trong thực tế?`,
+                en: `How do ${P} perceive, interpret, and react to "${X}" in practice?`,
+                zh: `${P} 在现实情境中如何感知、解读并回应“${X}”？`,
+              })
+            : isMod
+              ? tx({
+                  vi: `"${X}" tác động trực tiếp như thế nào và ở mức độ nào đến "${Y}" của ${P}?`,
+                  en: `To what extent does "${X}" directly influence "${Y}" among ${P}?`,
+                  zh: `“${X}”对 ${P} “${Y}”的直接影响方向与强度如何？`,
+                })
+              : tx({
+                  vi: `"${X}" tác động như thế nào đến "${M[0]}", "${M[1]}" và "${M[2]}" của ${P}?`,
+                  en: `How strongly does "${X}" influence "${M[0]}", "${M[1]}", and "${M[2]}" among ${P}?`,
+                  zh: `“${X}”如何影响 ${P} 的“${M[0]}”、“${M[1]}”与“${M[2]}”？`,
+                }),
+      },
+      {
+        id: "ro3",
+        roCode: "RO3",
+        rqCode: "RQ3",
+        ro:
+          track === "qualitative"
+            ? tx({
+                vi: `Xây dựng mô hình lý thuyết quy nạp lý giải cách các chủ đề chuyển hóa thành "${Y}".`,
+                en: `Construct an inductive conceptual model explaining how emergent themes shape "${Y}".`,
+                zh: `构建归纳概念模型，阐释涌现主题如何转化为“${Y}”。`,
+              })
+            : isMod
+              ? tx({
+                  vi: `Kiểm định vai trò điều tiết của "${W}" trong mối quan hệ giữa "${X}" và "${Y}".`,
+                  en: `Test the moderating effect of "${W}" on the relationship between "${X}" and "${Y}".`,
+                  zh: `检验“${W}”在“${X}”与“${Y}”关系中的调节效应。`,
+                })
+              : tx({
+                  vi: `Kiểm định vai trò trung gian của "${M[0]}", "${M[1]}", "${M[2]}" và xác định cơ chế chủ đạo dẫn tới "${Y}".`,
+                  en: `Test the mediating roles of "${M[0]}", "${M[1]}", and "${M[2]}" and identify which mechanism dominates "${Y}".`,
+                  zh: `检验“${M[0]}”、“${M[1]}”、“${M[2]}”的中介作用，并识别驱动“${Y}”的主导机制。`,
+                }),
+        rq:
+          track === "qualitative"
+            ? tx({
+                vi: `Cơ chế sâu xa nào kết nối trải nghiệm về "${X}" với sự hình thành "${Y}"?`,
+                en: `What underlying mechanisms connect lived experiences of "${X}" to "${Y}"?`,
+                zh: `哪些深层机制将关于“${X}”的体验与“${Y}”的形成联系起来？`,
+              })
+            : isMod
+              ? tx({
+                  vi: `"${W}" làm mạnh lên hay yếu đi tác động của "${X}" đến "${Y}" ở mức độ nào?`,
+                  en: `How does "${W}" strengthen or weaken the impact of "${X}" on "${Y}"?`,
+                  zh: `“${W}”在多大程度上增强或削弱“${X}”对“${Y}”的影响？`,
+                })
+              : tx({
+                  vi: `"${M[0]}", "${M[1]}" và "${M[2]}" có đóng vai trò trung gian giữa "${X}" và "${Y}" hay không? Cơ chế nào chủ đạo?`,
+                  en: `Do "${M[0]}", "${M[1]}", and "${M[2]}" mediate "${X}" → "${Y}", and which pathway dominates?`,
+                  zh: `“${M[0]}”、“${M[1]}”与“${M[2]}”是否在“${X}”与“${Y}”之间起中介作用？哪条路径占主导？`,
+                }),
+      },
+      {
+        id: "ro4",
+        roCode: "RO4",
+        rqCode: "RQ4",
+        ro: tx({
+          vi: `Đề xuất hàm ý quản trị và giải pháp thực tiễn nhằm tối ưu hóa "${X}" và nâng cao "${Y}".`,
+          en: `Formulate actionable managerial implications to optimize "${X}" and strengthen "${Y}".`,
+          zh: `提出可落地的管理启示与实践方案，以优化“${X}”并提升“${Y}”。`,
+        }),
+        rq: tx({
+          vi: `Tổ chức/doanh nghiệp cần triển khai những giải pháp quản trị nào dựa trên kết quả nghiên cứu để tối ưu "${Y}"?`,
+          en: `What managerial actions should organizations adopt based on the findings to improve "${Y}"?`,
+          zh: `企业或组织应依据研究发现采取哪些管理措施以优化“${Y}”？`,
+        }),
+      },
+    ];
+
+    return { generalObjective, pairs };
   }, [parsed, track, quanDesign, tx]);
+
+  const toggleObjectivePair = (id: string) => {
+    setActiveObjectiveIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+  };
 
   const stepLabels = [
     { id: 0, title: tx({ vi: "00. Ngân hàng", en: "00. Topic Bank", zh: "00. 课题库" }) },
@@ -331,7 +451,10 @@ export default function ResearchSimulationLab() {
       `# ${tx({ vi: "Đề cương Nghiên cứu Chuẩn 8 Bước (Mô phỏng)", en: "8-Step Standard Research Blueprint", zh: "8 步标准科研蓝图（模拟生成）" })}`,
       `1. **${tx({ vi: "Vấn đề & 3 Hướng", en: "Problem & Track", zh: "选题与路径" })}**: ${rawProblem} (${trackName})`,
       `   - X: ${parsed.factorX} | Y: ${parsed.outcomeY} | Population: ${parsed.population}`,
-      `   - RQ: ${tailoredRQ}`,
+      `   - ${tx({ vi: "Mục tiêu tổng quát", en: "General Objective", zh: "总体研究目标" })}: ${rqRoBundle.generalObjective}`,
+      ...rqRoBundle.pairs
+        .filter((p) => activeObjectiveIds.includes(p.id))
+        .map((p) => `   - ${p.roCode} / ${p.rqCode}: ${p.ro} | ${p.rq}`),
       `2. **${tx({ vi: "Tổng quan & Lý thuyết nền", en: "Lit Review & Theories", zh: "文献与理论" })}**: Strategy = ${litStrategy}, Gap = ${gapType}, Theories = ${selectedTheories.join(", ") || "None"}`,
       `3. **${tx({ vi: "Thiết kế & Giả thuyết", en: "Design & Pre-registration", zh: "设计与假设" })}**: ${activeDesignTitle} (Pre-registered: ${preRegistered ? "Yes" : "No"})`,
       `4. **${tx({ vi: "Công cụ & Đạo đức", en: "Instrument & Ethics", zh: "工具与伦理" })}**: Informed Consent=${ethicsConsent ? "Yes" : "No"}, Anonymity=${ethicsAnonymity ? "Yes" : "No"}, AI Disclosure=${aiDisclosure ? "Yes" : "No"}`,
@@ -745,11 +868,168 @@ export default function ResearchSimulationLab() {
                   })}
                 </div>
 
-                <div className="mt-4 p-4 rounded-xl bg-slate-900 dark:bg-slate-950 text-slate-100 border border-slate-800">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold mb-1">
-                    {tx({ vi: "Câu hỏi Nghiên cứu sinh tự động", en: "Auto-Generated Research Question", zh: "自动生成的研究问题（RQ）" })}
+                {/* 1C: Interactive Research Objectives (RO) & Research Questions (RQ) Simulator */}
+                <div className="mt-5 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
+                        <ClipboardCheck size={17} className="text-emerald-500" />
+                        {tx({
+                          vi: "Bước 1C. Mô phỏng Mục tiêu Nghiên cứu (RO) ↔ Câu hỏi Nghiên cứu (RQ)",
+                          en: "Step 1C. Interactive Research Objectives (RO) ↔ Research Questions (RQ) Alignment",
+                          zh: "第 1C 步：研究目标（RO）↔ 研究问题（RQ）交互式对齐模拟",
+                        })}
+                      </h3>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {tx({
+                          vi: "Mỗi mục tiêu cụ thể phải khớp 1-1 với một câu hỏi nghiên cứu. Bấm bật/tắt từng cặp để kiểm tra tính đầy đủ của đề cương:",
+                          en: "Every specific objective must align 1-to-1 with a research question. Toggle pairs on/off to test scope completeness:",
+                          zh: "每项具体研究目标都必须与一个研究问题一一对应。点击开关测试研究范围的完整性：",
+                        })}
+                      </p>
+                    </div>
+                    <span
+                      className={`text-[11px] font-mono font-bold px-2.5 py-1 rounded-full ${
+                        activeObjectiveIds.length === 4
+                          ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
+                          : "bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300"
+                      }`}
+                    >
+                      {activeObjectiveIds.length}/4 {tx({ vi: "cặp RO–RQ", en: "RO–RQ pairs", zh: "组 RO–RQ" })}
+                    </span>
                   </div>
-                  <p className="text-sm font-medium leading-relaxed">{tailoredRQ}</p>
+
+                  {/* General Objective Card */}
+                  <div className="p-3.5 rounded-xl bg-slate-900 dark:bg-slate-950 text-slate-100 border border-slate-800">
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold mb-1">
+                      {tx({ vi: "Mục tiêu Tổng quát (General Objective)", en: "General Research Objective", zh: "总体研究目标（General Objective）" })}
+                    </div>
+                    <p className="text-xs sm:text-sm font-medium leading-relaxed">{rqRoBundle.generalObjective}</p>
+                  </div>
+
+                  {/* 4 Toggleable RO <-> RQ Alignment Rows */}
+                  <div className="space-y-2">
+                    {rqRoBundle.pairs.map((pair) => {
+                      const active = activeObjectiveIds.includes(pair.id);
+                      return (
+                        <div
+                          key={pair.id}
+                          onClick={() => toggleObjectivePair(pair.id)}
+                          className={`p-3 rounded-xl border transition cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start ${
+                            active
+                              ? "bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-800/70"
+                              : "bg-slate-100/60 dark:bg-slate-950/30 border-dashed border-slate-300 dark:border-slate-800 opacity-50"
+                          }`}
+                        >
+                          <div className="md:col-span-6 text-xs">
+                            <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 mr-1.5">
+                              {pair.roCode}
+                            </span>
+                            <span className="font-semibold text-slate-800 dark:text-slate-100">{pair.ro}</span>
+                          </div>
+                          <div className="md:col-span-6 text-xs md:border-l md:border-slate-200 dark:md:border-slate-800 md:pl-3 flex items-start justify-between gap-2">
+                            <div>
+                              <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 mr-1.5">
+                                {pair.rqCode}
+                              </span>
+                              <span className="text-slate-700 dark:text-slate-200">{pair.rq}</span>
+                            </div>
+                            <span className={`text-xs font-bold shrink-0 ${active ? "text-emerald-600" : "text-slate-400"}`}>
+                              {active ? "✓" : "+"}
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {activeObjectiveIds.length < 4 && (
+                    <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2">
+                      <AlertTriangle size={14} className="shrink-0 text-amber-600" />
+                      <span>
+                        {tx({
+                          vi: "Bạn đang tắt bớt cặp Mục tiêu – Câu hỏi. Một đề tài chuẩn nên có đủ cả 4 lớp: (1) Cơ sở lý thuyết, (2) Đo lường/Khám phá tác động, (3) Kiểm định cơ chế trung gian/điều tiết, và (4) Hàm ý quản trị.",
+                          en: "Some RO–RQ pairs are disabled. A rigorous thesis/paper covers all 4 layers: (1) Theory, (2) Direct effects/Exploration, (3) Mechanism/Boundary test, and (4) Practical implications.",
+                          zh: "部分 RO–RQ 组合未启用。严谨的论文通常涵盖全部 4 层：（1）理论基础，（2）直接效应/探索，（3）中介/调节机制检验，（4）管理启示。",
+                        })}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Quick Interactive RQ Stress-Test Mini-Challenge */}
+                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+                    <div className="text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                      {tx({
+                        vi: "Thử thách nhanh: Đâu là Câu hỏi Nghiên cứu đạt chuẩn học thuật cho đề tài này?",
+                        en: "Quick Check: Which Research Question meets scholarly standards for this topic?",
+                        zh: "快速自测：以下哪个研究问题最符合本课题的学术标准？",
+                      })}
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+                      {(
+                        [
+                          {
+                            id: "weak",
+                            text: tx({
+                              vi: `Tình hình "${parsed.factorX}" hiện nay đang diễn ra như thế nào?`,
+                              en: `What is the current situation of "${parsed.factorX}" today?`,
+                              zh: `当前“${parsed.factorX}”的现状如何？`,
+                            }),
+                            fb: tx({
+                              vi: "Quá chung chung & chỉ mô tả — thiếu biến kết quả (Y) và cơ chế kiểm định.",
+                              en: "Too broad and purely descriptive — missing outcome (Y) and mechanism.",
+                              zh: "过于宽泛且仅停留在现状描述，缺少因变量（Y）与机制。",
+                            }),
+                          },
+                          {
+                            id: "medium",
+                            text: tx({
+                              vi: `"${parsed.factorX}" có ảnh hưởng đến "${parsed.outcomeY}" không?`,
+                              en: `Does "${parsed.factorX}" affect "${parsed.outcomeY}"?`,
+                              zh: `“${parsed.factorX}”是否会影响“${parsed.outcomeY}”？`,
+                            }),
+                            fb: tx({
+                              vi: "Câu hỏi Có/Không quá đơn giản — chưa mở hộp đen cơ chế (Tại sao / Thông qua biến nào).",
+                              en: "Simple Yes/No framing — fails to open the explanatory black box.",
+                              zh: "简单的是/否提问，未能打开“为何及如何影响”的机制黑箱。",
+                            }),
+                          },
+                          {
+                            id: "strong",
+                            text: rqRoBundle.pairs[2].rq,
+                            fb: tx({
+                              vi: "Chính xác! Câu hỏi đo lường rõ mức độ tác động, cơ chế trung gian/điều tiết và bám sát mục tiêu RO3.",
+                              en: "Spot on! Quantifies mechanism/boundary conditions and aligns 1-to-1 with RO3.",
+                              zh: "非常精准！清晰界定了机制或边界条件，并与研究目标 RO3 严格对齐。",
+                            }),
+                          },
+                        ] as const
+                      ).map((opt) => {
+                        const picked = rqQuizChoice === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setRqQuizChoice(opt.id)}
+                            className={`text-left p-2.5 rounded-xl border transition cursor-pointer ${
+                              picked
+                                ? opt.id === "strong"
+                                  ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500"
+                                  : "bg-rose-50 dark:bg-rose-950/40 border-rose-500"
+                                : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400"
+                            }`}
+                          >
+                            <div className="font-medium text-slate-800 dark:text-slate-100 leading-snug">{opt.text}</div>
+                            {picked && (
+                              <div className={`mt-1.5 pt-1.5 border-t border-slate-200/60 dark:border-slate-800 text-[11px] font-semibold ${opt.id === "strong" ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"}`}>
+                                {opt.fb}
+                              </div>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
