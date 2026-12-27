@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SimulationBankView from "@/components/SimulationBankView";
+import InteractiveModelAssembler from "@/components/InteractiveModelAssembler";
 import { useLanguage } from "@/lib/i18n";
 import { pickTri } from "@/lib/research-simulation-data";
 import {
@@ -82,6 +83,7 @@ export default function ResearchSimulationLab() {
   const [quanDesign, setQuanDesign] = useState<QuanDesignId>("pls-mediation");
   const [mixedDesign, setMixedDesign] = useState<MixedDesignId>("exploratory-seq");
   const [preRegistered, setPreRegistered] = useState<boolean>(true);
+  const [isModelAssembled, setIsModelAssembled] = useState<boolean>(false);
 
   // Step 4: Instrument & Research Ethics
   const [qualProbes, setQualProbes] = useState<number>(10);
@@ -782,109 +784,22 @@ export default function ResearchSimulationLab() {
                 </div>
               )}
 
-              {/* Dynamic SVG Diagram */}
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-x-auto">
-                <svg viewBox="0 0 700 215" className="w-full min-w-[540px] h-auto select-none">
-                  <defs>
-                    <marker id="sim-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
-                    </marker>
-                  </defs>
-
-                  {track === "qualitative" && (
-                    <>
-                      <rect x="20" y="72" width="170" height="70" rx="12" className="fill-white dark:fill-slate-900 stroke-indigo-500" strokeWidth="2" />
-                      <text x="105" y="100" textAnchor="middle" className="fill-indigo-600 text-[10px] font-mono font-bold">PHENOMENON</text>
-                      <text x="105" y="120" textAnchor="middle" className="fill-slate-900 dark:fill-white text-[11px] font-bold">{parsed.factorX.slice(0, 22)}</text>
-                      <line x1="190" y1="107" x2="255" y2="107" stroke="#4f46e5" strokeWidth="2" markerEnd="url(#sim-arr)" />
-                      <rect x="260" y="52" width="180" height="110" rx="12" className="fill-indigo-50 dark:fill-indigo-950/60 stroke-indigo-500" strokeWidth="2" strokeDasharray="5 3" />
-                      <text x="350" y="82" textAnchor="middle" className="fill-indigo-700 dark:fill-indigo-300 text-[10px] font-mono font-bold">INDUCTIVE CODING</text>
-                      <text x="350" y="104" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 text-[11px] font-semibold">Open → Axial → Selective</text>
-                      <text x="350" y="126" textAnchor="middle" className="fill-slate-500 text-[10px]">{selectedTheories.join(", ") || "Inductive Lens"}</text>
-                      <line x1="440" y1="107" x2="505" y2="107" stroke="#4f46e5" strokeWidth="2" markerEnd="url(#sim-arr)" />
-                      <rect x="510" y="72" width="170" height="70" rx="12" className="fill-white dark:fill-slate-900 stroke-emerald-500" strokeWidth="2" />
-                      <text x="595" y="100" textAnchor="middle" className="fill-emerald-600 text-[10px] font-mono font-bold">THEORY / OUTCOME</text>
-                      <text x="595" y="120" textAnchor="middle" className="fill-slate-900 dark:fill-white text-[11px] font-bold">{parsed.outcomeY.slice(0, 22)}</text>
-                    </>
-                  )}
-
-                  {track === "quantitative" && (
-                    <>
-                      <rect x="20" y="78" width="155" height="60" rx="12" className="fill-white dark:fill-slate-900 stroke-indigo-500" strokeWidth="2" />
-                      <text x="97" y="102" textAnchor="middle" className="fill-indigo-600 text-[10px] font-mono font-bold">X (PREDICTOR)</text>
-                      <text x="97" y="120" textAnchor="middle" className="fill-slate-900 dark:fill-white text-[11px] font-bold">{parsed.factorX.slice(0, 20)}</text>
-
-                      {quanDesign === "pls-mediation" ? (
-                        [0, 1, 2].map((i) => {
-                          const y = 18 + i * 68;
-                          return (
-                            <g key={i}>
-                              <line x1="175" y1="108" x2="265" y2={y + 25} stroke="#4f46e5" strokeWidth="1.8" markerEnd="url(#sim-arr)" />
-                              <rect x="270" y={y} width="160" height="50" rx="10" className="fill-white dark:fill-slate-900 stroke-slate-400" strokeWidth="1.5" />
-                              <text x="350" y={y + 20} textAnchor="middle" className="fill-indigo-500 text-[9px] font-mono">M{i + 1}</text>
-                              <text x="350" y={y + 36} textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 text-[11px] font-semibold">
-                                {parsed.suggestedMediators[i].slice(0, 20)}
-                              </text>
-                              <line x1="430" y1={y + 25} x2="520" y2="108" stroke="#4f46e5" strokeWidth="1.8" markerEnd="url(#sim-arr)" />
-                            </g>
-                          );
-                        })
-                      ) : quanDesign === "moderation" ? (
-                        <>
-                          <line x1="175" y1="108" x2="520" y2="108" stroke="#4f46e5" strokeWidth="2.2" markerEnd="url(#sim-arr)" />
-                          <rect x="270" y="18" width="160" height="50" rx="10" className="fill-amber-50 dark:fill-amber-950/50 stroke-amber-500" strokeWidth="1.8" />
-                          <text x="350" y="38" textAnchor="middle" className="fill-amber-600 text-[9px] font-mono font-bold">MODERATOR (W)</text>
-                          <text x="350" y="54" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 text-[11px] font-semibold">{parsed.suggestedModerator.slice(0, 20)}</text>
-                          <line x1="350" y1="68" x2="350" y2="104" stroke="#f59e0b" strokeWidth="2" markerEnd="url(#sim-arr)" />
-                        </>
-                      ) : (
-                        <>
-                          <line x1="175" y1="108" x2="265" y2="108" stroke="#4f46e5" strokeWidth="2" markerEnd="url(#sim-arr)" />
-                          <rect x="270" y="73" width="160" height="70" rx="10" className="fill-emerald-50 dark:fill-emerald-950/40 stroke-emerald-500" strokeWidth="1.8" />
-                          <text x="350" y="100" textAnchor="middle" className="fill-emerald-700 dark:fill-emerald-300 text-[10px] font-mono font-bold">RANDOMIZATION</text>
-                          <text x="350" y="120" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 text-[11px] font-semibold">Group A vs. Group B</text>
-                          <line x1="430" y1="108" x2="520" y2="108" stroke="#4f46e5" strokeWidth="2" markerEnd="url(#sim-arr)" />
-                        </>
-                      )}
-
-                      <rect x="525" y="78" width="155" height="60" rx="12" className="fill-white dark:fill-slate-900 stroke-emerald-500" strokeWidth="2" />
-                      <text x="602" y="102" textAnchor="middle" className="fill-emerald-600 text-[10px] font-mono font-bold">Y (OUTCOME)</text>
-                      <text x="602" y="120" textAnchor="middle" className="fill-slate-900 dark:fill-white text-[11px] font-bold">{parsed.outcomeY.slice(0, 20)}</text>
-                    </>
-                  )}
-
-                  {track === "mixed" && (
-                    <>
-                      <rect x="20" y="62" width="185" height="90" rx="12" className="fill-purple-50 dark:fill-purple-950/40 stroke-purple-500" strokeWidth="2" />
-                      <text x="112" y="90" textAnchor="middle" className="fill-purple-700 dark:fill-purple-300 text-[10px] font-mono font-bold">
-                        {mixedDesign === "explanatory-seq" ? "PHASE 1: QUAN" : "PHASE 1: QUAL"}
-                      </text>
-                      <text x="112" y="112" textAnchor="middle" className="fill-slate-900 dark:fill-white text-[11px] font-bold">
-                        {mixedDesign === "explanatory-seq" ? `PLS-SEM (N=${quanSampleN})` : `Interviews (n=${qualSampleN})`}
-                      </text>
-                      <text x="112" y="132" textAnchor="middle" className="fill-slate-500 text-[10px]">{parsed.factorX.slice(0, 22)}</text>
-                      <line x1="205" y1="107" x2="260" y2="107" stroke="#4f46e5" strokeWidth="2" markerEnd="url(#sim-arr)" />
-                      <rect x="265" y="72" width="170" height="70" rx="12" className="fill-amber-50 dark:fill-amber-950/40 stroke-amber-500" strokeWidth="2" strokeDasharray="5 3" />
-                      <text x="350" y="100" textAnchor="middle" className="fill-amber-700 dark:fill-amber-300 text-[10px] font-mono font-bold">INTEGRATION BRIDGE</text>
-                      <text x="350" y="120" textAnchor="middle" className="fill-slate-800 dark:fill-slate-100 text-[11px] font-semibold">
-                        {mixedDesign === "exploratory-seq" ? "Scale Adaptation" : mixedDesign === "explanatory-seq" ? "Explain Null Paths" : "Joint Display"}
-                      </text>
-                      <line x1="435" y1="107" x2="490" y2="107" stroke="#4f46e5" strokeWidth="2" markerEnd="url(#sim-arr)" />
-                      <rect x="495" y="62" width="185" height="90" rx="12" className="fill-emerald-50 dark:fill-emerald-950/40 stroke-emerald-500" strokeWidth="2" />
-                      <text x="587" y="90" textAnchor="middle" className="fill-emerald-700 dark:fill-emerald-300 text-[10px] font-mono font-bold">
-                        {mixedDesign === "explanatory-seq" ? "PHASE 2: QUAL" : "PHASE 2: QUAN"}
-                      </text>
-                      <text x="587" y="112" textAnchor="middle" className="fill-slate-900 dark:fill-white text-[11px] font-bold">
-                        {mixedDesign === "explanatory-seq" ? `Interviews (n=${qualSampleN})` : `PLS-SEM (N=${quanSampleN})`}
-                      </text>
-                      <text x="587" y="132" textAnchor="middle" className="fill-slate-500 text-[10px]">{parsed.outcomeY.slice(0, 22)}</text>
-                    </>
-                  )}
-                </svg>
-              </div>
+              {/* Interactive Drag-and-Drop Model Assembler (Red/Green Gatekeeper) */}
+              <InteractiveModelAssembler
+                problem={parsed}
+                track={track}
+                quanDesign={quanDesign}
+                onValidChange={setIsModelAssembled}
+              />
 
               {/* Explicit Hypotheses / Pre-Registration Anti-HARKing Box */}
-              <div className="p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/25 border border-indigo-200 dark:border-indigo-800/70 space-y-2.5">
+              <div
+                className={`p-4 rounded-xl border space-y-2.5 transition-all ${
+                  isModelAssembled
+                    ? "bg-emerald-50/50 dark:bg-emerald-950/25 border-emerald-300 dark:border-emerald-800/70"
+                    : "bg-slate-100/60 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 opacity-75"
+                }`}
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-xs font-bold text-indigo-800 dark:text-indigo-300">
                     {track === "qualitative"
@@ -1550,12 +1465,18 @@ export default function ResearchSimulationLab() {
 
         <button
           type="button"
-          disabled={step === 8}
+          disabled={step === 8 || (step === 3 && !isModelAssembled)}
           onClick={() => setStep((s) => Math.min(8, s + 1))}
-          className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold disabled:opacity-40 cursor-pointer shadow-xs"
+          className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-white text-xs font-bold disabled:opacity-45 cursor-pointer shadow-xs transition ${
+            step === 3 && isModelAssembled
+              ? "bg-emerald-600 hover:bg-emerald-700"
+              : "bg-rose-600 hover:bg-rose-700"
+          }`}
         >
           <Play size={13} className="fill-current" />
-          {tx({ vi: "Bước tiếp theo", en: "Next Step", zh: "下一步" })}
+          {step === 3 && !isModelAssembled
+            ? tx({ vi: "Lắp đúng mô hình để qua bước 04", en: "Assemble model to unlock Step 04", zh: "拼装正确模型以解锁第 04 步" })
+            : tx({ vi: "Bước tiếp theo", en: "Next Step", zh: "下一步" })}
           <ArrowRight size={14} />
         </button>
       </footer>
