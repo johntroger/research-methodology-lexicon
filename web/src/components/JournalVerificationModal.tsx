@@ -43,7 +43,7 @@ export default function JournalVerificationModal({
   const [isFullscreen, setIsFullscreen] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const isEn = languageMode === "en";
+  const isEn = languageMode !== "vi";
 
   // Tự động focus ô tìm kiếm khi mở Modal
   useEffect(() => {

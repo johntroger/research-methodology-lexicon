@@ -73,7 +73,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const { lang: siteLang, setLanguage: setSiteLanguage } = useLanguage();
+  const { lang: siteLang, setLanguage: setSiteLanguage, tx } = useLanguage();
   const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
 
   useEffect(() => {
@@ -293,26 +293,36 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
               </div>
               <div className="min-w-0">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-purple-600 dark:text-purple-400 font-bold leading-none mb-0.5">
-                  {isEn
-                    ? "Algorithm-Powered Marketing Research Workbench"
-                    : "Xưởng Nghiên cứu Marketing Tương tác Cao"}
+                  {tx({
+                    vi: "Xưởng Nghiên cứu Marketing Tương tác Cao",
+                    en: "Algorithm-Powered Marketing Research Workbench",
+                    zh: "交互式营销研究算法工作台",
+                  })}
                 </div>
                 <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
                   {activeLab === "pcc"
-                    ? isEn
-                      ? "01. PCC Lab · Auto-Extractor & Keyword Builder"
-                      : "01. PCC Lab · Tách PCC tự động & Câu hỏi nghiên cứu"
+                    ? tx({
+                        vi: "01. PCC Lab · Tách PCC tự động & Câu hỏi nghiên cứu",
+                        en: "01. PCC Lab · Auto-Extractor & Keyword Builder",
+                        zh: "01. PCC Lab · 自动提取与研究问题构建",
+                      })
                     : activeLab === "boolean"
-                      ? isEn
-                        ? "02. Boolean Lab · AST Linter & Live OpenAlex Search"
-                        : "02. Boolean Lab · Kiểm lỗi AST & Chạy thử 250M+ bài thật"
+                      ? tx({
+                          vi: "02. Boolean Lab · Kiểm lỗi AST & Chạy thử 250M+ bài thật",
+                          en: "02. Boolean Lab · AST Linter & Live OpenAlex Search",
+                          zh: "02. Boolean Lab · AST 语法检查与 OpenAlex 实时检索",
+                        })
                       : activeLab === "database"
-                        ? isEn
-                          ? "03. Database Lab · Deduplication, Thesaurus & PRISMA"
-                          : "03. Database Lab · Khử trùng Scopus/WoS & PRISMA 2020"
-                        : isEn
-                          ? "04. Screening Lab · Active Learning (TF-IDF + Cosine)"
-                          : "04. Screening Lab · Sàng lọc Học máy (TF-IDF + Cosine)"}
+                        ? tx({
+                            vi: "03. Database Lab · Khử trùng Scopus/WoS & PRISMA 2020",
+                            en: "03. Database Lab · Deduplication, Thesaurus & PRISMA",
+                            zh: "03. Database Lab · Scopus/WoS 去重与 PRISMA 2020",
+                          })
+                        : tx({
+                            vi: "04. Screening Lab · Sàng lọc Học máy (TF-IDF + Cosine)",
+                            en: "04. Screening Lab · Active Learning (TF-IDF + Cosine)",
+                            zh: "04. Screening Lab · 主动学习筛选（TF-IDF + Cosine）",
+                          })}
                 </h1>
               </div>
             </div>

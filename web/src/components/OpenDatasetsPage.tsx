@@ -207,7 +207,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsTopRef = useRef<HTMLDivElement>(null);
-  const isEn = languageMode === "en";
+  const isEn = languageMode !== "vi";
   const isZh = languageMode === "zh";
 
   // Đồng bộ Theme từ localStorage
@@ -621,36 +621,42 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
                 <Sparkles size={13} className="text-amber-400" />
                 <span>
-                  {isEn
-                    ? "Curated Q1 Empirical Data + Open Social Science Catalog"
-                    : "Thư viện Dữ liệu Thứ cấp Mở chuẩn Q1 — Quản trị, Marketing, Kinh tế & Xã hội"}
+                  {tx({
+                    vi: "Thư viện Dữ liệu Thứ cấp Mở chuẩn Q1 — Quản trị, Marketing, Kinh tế & Xã hội",
+                    en: "Curated Q1 Empirical Data + Open Social Science Catalog",
+                    zh: "Q1 精选二手开放数据库 — 管理、营销、经济与社会科学",
+                  })}
                 </span>
               </div>
 
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight">
-                {isEn
-                  ? `Explore ${catalog.total} Free Research Datasets Across 6 Domains`
-                  : `Tra cứu ${catalog.total} Bộ Dữ liệu Mở cho Nghiên cứu Khoa học & Luận án`}
+                {tx({
+                  vi: `Tra cứu ${catalog.total} Bộ Dữ liệu Mở cho Nghiên cứu Khoa học & Luận án`,
+                  en: `Explore ${catalog.total} Free Research Datasets Across 6 Domains`,
+                  zh: `检索 ${catalog.total} 个覆盖六大领域的免费科研开放数据集`,
+                })}
               </h2>
 
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                {isEn
-                  ? "Bilingual Vietnamese–English search across Business, Management, Marketing, Consumer Behavior, Economics, Public Policy, and Vietnam/ASEAN datasets."
-                  : "Kết hợp nguồn dữ liệu quốc tế (Todd Jones) cùng bộ tuyển chọn Q1 cho Quản trị, Marketing, Hành vi tiêu dùng, Tài chính định lượng (Fama-French, WBES, WMS, ResearchBox, Amazon Reviews) và dữ liệu Việt Nam – ASEAN (PCI, PAPI, UNU-WIDER SME, GSO)."}
+                {tx({
+                  vi: "Kết hợp nguồn dữ liệu quốc tế (Todd Jones) cùng bộ tuyển chọn Q1 cho Quản trị, Marketing, Hành vi tiêu dùng, Tài chính định lượng (Fama-French, WBES, WMS, ResearchBox, Amazon Reviews) và dữ liệu Việt Nam – ASEAN (PCI, PAPI, UNU-WIDER SME, GSO).",
+                  en: "Search across Business, Management, Marketing, Consumer Behavior, Economics, Public Policy, and Vietnam/ASEAN empirical datasets.",
+                  zh: "整合国际权威来源（Todd Jones）与 Q1 精选数据集，涵盖管理、营销、消费者行为、定量金融（Fama-French、WBES、WMS、ResearchBox、Amazon Reviews）及越南/东盟（PCI、PAPI、UNU-WIDER SME、GSO）数据。",
+                })}
               </p>
 
               <div className="pt-1 flex flex-wrap items-center gap-2 text-xs font-mono text-slate-200">
                 <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10">
-                  📊 <strong>{catalog.total}</strong> {isEn ? "Datasets" : "Bộ dữ liệu"}
+                  📊 <strong>{catalog.total}</strong> {tx({ vi: "Bộ dữ liệu", en: "Datasets", zh: "个数据集" })}
                 </span>
                 <span className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-200">
-                  ⭐ <strong>{featuredCount}</strong> {isEn ? "Q1 Curated" : "Tuyển chọn Q1"}
+                  ⭐ <strong>{featuredCount}</strong> {tx({ vi: "Tuyển chọn Q1", en: "Q1 Curated", zh: "Q1 精选" })}
                 </span>
                 <span className="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/30 text-rose-200">
-                  🇻🇳 <strong>{vietnamCount}</strong> {isEn ? "Vietnam Coverage" : "Có dữ liệu VN"}
+                  🇻🇳 <strong>{vietnamCount}</strong> {tx({ vi: "Có dữ liệu VN", en: "Vietnam Coverage", zh: "含越南数据" })}
                 </span>
                 <span className="px-2.5 py-1 rounded-lg bg-teal-500/20 border border-teal-400/30 text-teal-200">
-                  🏷️ <strong>{catalog.categories.length}</strong> {isEn ? "Topics" : "Chủ đề"}
+                  🏷️ <strong>{catalog.categories.length}</strong> {tx({ vi: "Chủ đề", en: "Topics", zh: "个主题" })}
                 </span>
               </div>
             </div>
@@ -812,7 +818,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                   onClick={() => toggleSection("domains")}
                   className="w-full flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider hover:text-slate-800 dark:hover:text-slate-200 transition cursor-pointer"
                 >
-                  <span>{isEn ? "Research Domains" : "Nhóm ngành nghiên cứu"}</span>
+                  <span>{tx({ vi: "Nhóm ngành nghiên cứu", en: "Research Domains", zh: "研究领域分组" })}</span>
                   {openSections.domains ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                 </button>
 
@@ -847,7 +853,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                               {DOMAIN_ICONS[dom.key]}
                             </span>
                             <span className="text-xs font-semibold truncate">
-                              {isEn ? dom.short_en : dom.short_vi}
+                              {isZh ? dom.short_zh : isEn ? dom.short_en : dom.short_vi}
                             </span>
                           </div>
                           <span

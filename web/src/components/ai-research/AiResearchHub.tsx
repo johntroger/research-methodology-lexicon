@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import { AI_HUB_TABS_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
 import WorkflowMapView from "@/components/ai-research/WorkflowMapView";
 import AiToolsDirectoryView from "@/components/ai-research/AiToolsDirectoryView";
 import PromptLibraryView from "@/components/ai-research/PromptLibraryView";
@@ -72,7 +73,7 @@ function AiResearchHubContent({
 }) {
   const router = useRouter();
 
-  const { lang: siteLang, setLanguage: setSiteLanguage } = useLanguage();
+  const { lang: siteLang, setLanguage: setSiteLanguage, tx, localizePath } = useLanguage();
   const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
 
   useEffect(() => {
@@ -193,7 +194,8 @@ function AiResearchHubContent({
     router.push(TAB_ROUTES.disclosure);
   };
 
-  const isEn = languageMode === "en";
+  const isEn = siteLang !== "vi";
+  const isZh = siteLang === "zh";
 
   return (
     <div
@@ -217,21 +219,25 @@ function AiResearchHubContent({
               </div>
               <div className="min-w-0">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-700 dark:text-cyan-400 font-bold leading-none mb-0.5">
-                  {isEn
-                    ? "Interactive AI Research Workbench"
-                    : "Không gian Tương tác · Gợi ý Trực tiếp"}
+                  {tx({
+                    vi: "Không gian Tương tác · Gợi ý Trực tiếp",
+                    en: "Interactive AI Research Workbench",
+                    zh: "交互式 AI 科研工作台 · 实时建议",
+                  })}
                 </div>
                 <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
-                  {isEn
-                    ? "AI in Scientific Research · Planner, Studio & Auditor"
-                    : "AI trong Nghiên cứu · Hoạch định, Xưởng Prompt & Kiểm tra"}
+                  {tx({
+                    vi: "AI trong Nghiên cứu · Hoạch định, Xưởng Prompt & Kiểm tra",
+                    en: "AI in Scientific Research · Planner, Studio & Auditor",
+                    zh: "AI 赋能科学研究 · 规划、Prompt 工坊与合规核查",
+                  })}
                 </h1>
               </div>
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto max-w-full">
               <div
-                aria-label={isEn ? "AI Hub sections" : "Các phân khu AI Hub"}
+                aria-label={tx({ vi: "Các phân khu AI Hub", en: "AI Hub sections", zh: "AI 科研中心模块" })}
                 className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold"
               >
                 {TAB_CONFIG.map((tab) => {
@@ -240,7 +246,7 @@ function AiResearchHubContent({
                   return (
                     <Link
                       key={tab.id}
-                      href={tab.href}
+                      href={localizePath(tab.href)}
                       aria-current={active ? "page" : undefined}
                       className={`px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5 whitespace-nowrap ${
                         active
@@ -249,7 +255,9 @@ function AiResearchHubContent({
                       }`}
                     >
                       <Icon size={13} className="shrink-0" />
-                      <span>{isEn ? tab.labelEn : tab.labelVi}</span>
+                      <span>
+                        {isZh ? AI_HUB_TABS_ZH[tab.id].label : isEn ? tab.labelEn : tab.labelVi}
+                      </span>
                     </Link>
                   );
                 })}
@@ -258,7 +266,7 @@ function AiResearchHubContent({
               <button
                 type="button"
                 onClick={() => window.print()}
-                title={isEn ? "Print / Save PDF" : "In / Lưu PDF"}
+                title={tx({ vi: "In / Lưu PDF", en: "Print / Save PDF", zh: "打印 / 保存 PDF" })}
                 className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer shrink-0"
               >
                 <Printer size={15} />

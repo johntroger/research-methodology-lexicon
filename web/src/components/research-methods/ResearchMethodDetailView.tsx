@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import { METHOD_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   ResearchMethodItem,
@@ -55,7 +56,7 @@ export default function ResearchMethodDetailView({
   nextMethod,
   relatedMethods,
 }: ResearchMethodDetailViewProps) {
-  const { lang: siteLang, setLanguage: setSiteLanguage } = useLanguage();
+  const { lang: siteLang, setLanguage: setSiteLanguage, tx, localizePath } = useLanguage();
   const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
 
   useEffect(() => {
@@ -262,19 +263,19 @@ export default function ResearchMethodDetailView({
           {/* Breadcrumb & Actions */}
           <div className="no-print flex flex-wrap items-center justify-between gap-3">
             <nav className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-              <Link href="/" className="hover:text-amber-700 dark:hover:text-amber-400">
-                {isEn ? "Home" : "Trang chủ"}
+              <Link href={localizePath("/")} className="hover:text-amber-700 dark:hover:text-amber-400">
+                {tx({ vi: "Trang chủ", en: "Home", zh: "首页" })}
               </Link>
               <span>/</span>
               <Link
-                href="/phuong-phap-nghien-cuu"
+                href={localizePath("/phuong-phap-nghien-cuu")}
                 className="hover:text-amber-700 dark:hover:text-amber-400"
               >
-                {isEn ? "Research Methods" : "Phương pháp nghiên cứu"}
+                {tx({ vi: "Phương pháp nghiên cứu", en: "Research Methods", zh: "研究方法" })}
               </Link>
               <span>/</span>
               <span className="font-semibold text-slate-800 dark:text-slate-200">
-                {method.shortName}
+                {siteLang === "zh" ? METHOD_ZH[method.slug]?.name || method.shortName : method.shortName}
               </span>
             </nav>
 

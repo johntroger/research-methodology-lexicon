@@ -42,7 +42,7 @@ export default function JournalMethodologyModal({
   languageMode = "vi",
   onClose
 }: JournalMethodologyModalProps) {
-  const isEn = languageMode === "en";
+  const isEn = languageMode !== "vi";
   const checklist = isEn ? CHECKLIST_EN : CHECKLIST_VI;
 
   return (

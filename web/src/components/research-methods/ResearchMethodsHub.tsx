@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import { METHOD_GROUP_ZH, METHOD_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
 import SampleSizeCalculatorView from "@/components/research-methods/SampleSizeCalculatorView";
 import CausalDagLabView from "@/components/research-methods/CausalDagLabView";
 import CsvDataProfilerView from "@/components/research-methods/CsvDataProfilerView";
@@ -118,7 +119,7 @@ interface RecommendApiResult {
 }
 
 export default function ResearchMethodsHub() {
-  const { lang: siteLang, setLanguage: setSiteLanguage } = useLanguage();
+  const { lang: siteLang, setLanguage: setSiteLanguage, tx, localizePath } = useLanguage();
   const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
 
   useEffect(() => {
@@ -338,14 +339,18 @@ export default function ResearchMethodsHub() {
               </div>
               <div className="min-w-0">
                 <div className="text-[10px] font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400 font-bold leading-none mb-0.5">
-                  {isEn
-                    ? "Algorithm-Powered Methodology Lab"
-                    : "Phòng Lab Phương pháp Nghiên cứu Tương tác Cao"}
+                  {tx({
+                    vi: "Phòng Lab Phương pháp Nghiên cứu Tương tác Cao",
+                    en: "Algorithm-Powered Methodology Lab",
+                    zh: "交互式科研方法实验室",
+                  })}
                 </div>
                 <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
-                  {isEn
-                    ? "26 Research Methods · Power, Causal DAG & CSV Profiler"
-                    : "26 Phương pháp NC · Cỡ mẫu, Causal DAG & Kiểm toán CSV"}
+                  {tx({
+                    vi: "26 Phương pháp NC · Cỡ mẫu, Causal DAG & Kiểm toán CSV",
+                    en: "26 Research Methods · Power, Causal DAG & CSV Profiler",
+                    zh: "26 种研究方法 · 样本量计算、Causal DAG 与 CSV 审计",
+                  })}
                 </h1>
               </div>
             </div>
@@ -353,11 +358,11 @@ export default function ResearchMethodsHub() {
             <div className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold overflow-x-auto max-w-full">
               {(
                 [
-                  { id: "directory", vi: "01. Chẩn đoán & 26 PP", en: "01. 26 Methods", icon: LayoutGrid },
-                  { id: "power", vi: "02. Tính Cỡ mẫu", en: "02. Sample Size", icon: Calculator },
-                  { id: "dag", vi: "03. Sơ đồ DAG", en: "03. Causal DAG", icon: GitBranch },
-                  { id: "csv", vi: "04. Kiểm toán CSV", en: "04. CSV Profiler", icon: FileSpreadsheet },
-                  { id: "compare", vi: "05. So sánh", en: "05. Compare", icon: Columns2 },
+                  { id: "directory", vi: "01. Chẩn đoán & 26 PP", en: "01. 26 Methods", zh: "01. 26 种方法", icon: LayoutGrid },
+                  { id: "power", vi: "02. Tính Cỡ mẫu", en: "02. Sample Size", zh: "02. 样本量计算", icon: Calculator },
+                  { id: "dag", vi: "03. Sơ đồ DAG", en: "03. Causal DAG", zh: "03. 因果 DAG", icon: GitBranch },
+                  { id: "csv", vi: "04. Kiểm toán CSV", en: "04. CSV Profiler", zh: "04. CSV 审计", icon: FileSpreadsheet },
+                  { id: "compare", vi: "05. So sánh", en: "05. Compare", zh: "05. 方法对比", icon: Columns2 },
                 ] as const
               ).map((tab) => {
                 const Icon = tab.icon;
@@ -373,7 +378,7 @@ export default function ResearchMethodsHub() {
                     }`}
                   >
                     <Icon size={13} />
-                    <span>{isEn ? tab.en : tab.vi}</span>
+                    <span>{tx({ vi: tab.vi, en: tab.en, zh: tab.zh })}</span>
                   </button>
                 );
               })}

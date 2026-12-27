@@ -44,7 +44,7 @@ export default function JournalCompareModal({
   onClose,
   languageMode = "vi"
 }: JournalCompareModalProps) {
-  const isEn = languageMode === "en";
+  const isEn = languageMode !== "vi";
   const [copiedLink, setCopiedLink] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
 

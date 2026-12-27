@@ -162,7 +162,44 @@ if (fs.existsSync(datasetsCatalogPath)) {
   }
 }
 
-// 5. Verify routing wiring
+// 5. Validate all zh-overlays files (zero Vietnamese, must contain CJK)
+const zhOverlaysDir = path.join(SRC_ROOT, "lib", "i18n", "zh-overlays");
+if (fs.existsSync(zhOverlaysDir)) {
+  for (const file of fs.readdirSync(zhOverlaysDir)) {
+    if (!file.endsWith(".ts")) continue;
+    const code = stripComments(fs.readFileSync(path.join(zhOverlaysDir, file), "utf8"));
+    const vn = code.match(VN_DIACRITIC_RE) || [];
+    if (vn.length > 0) {
+      fail(`[zh-overlays/${file}] Forbidden Vietnamese chars: ${[...new Set(vn)].join(", ")}`);
+    }
+    if (!CJK_RE.test(code)) {
+      fail(`[zh-overlays/${file}] Expected Simplified Chinese CJK characters.`);
+    }
+  }
+}
+
+// 6. Guard against unsafe 2-branch `const isEn = languageMode === "en"` in trilingual Journal/Dataset components
+const SAFE_IS_EN_FILES = [
+  "src/components/JournalSearchPage.tsx",
+  "src/components/JournalBatchModal.tsx",
+  "src/components/JournalCompareModal.tsx",
+  "src/components/JournalInsightsModal.tsx",
+  "src/components/JournalMatcherModal.tsx",
+  "src/components/JournalMethodologyModal.tsx",
+  "src/components/JournalTrackerModal.tsx",
+  "src/components/JournalVerificationModal.tsx",
+  "src/components/OpenDatasetsPage.tsx",
+];
+for (const rel of SAFE_IS_EN_FILES) {
+  const fp = path.join(WEB_ROOT, rel);
+  if (!fs.existsSync(fp)) continue;
+  const code = fs.readFileSync(fp, "utf8");
+  if (/const\s+isEn\s*=\s*languageMode\s*===\s*"en"/.test(code)) {
+    fail(`[${rel}] Unsafe isEn check found — use \`languageMode !== "vi"\` to prevent Vietnamese leaking into /zh.`);
+  }
+}
+
+// 7. Verify routing wiring
 const proxyPath = path.join(SRC_ROOT, "proxy.ts");
 const layoutPath = path.join(SRC_ROOT, "app", "layout.tsx");
 const gaPath = path.join(SRC_ROOT, "components", "GoogleAnalytics.tsx");

@@ -32,7 +32,7 @@ export default function JournalTrackerModal({
   onClose,
   languageMode = "vi"
 }: JournalTrackerModalProps) {
-  const isEn = languageMode === "en";
+  const isEn = languageMode !== "vi";
   const [status, setStatus] = useState<SubmissionStatus>(existing?.submissionStatus || "interested");
   const [submittedDate, setSubmittedDate] = useState(existing?.submittedDate || "");
   const [decisionDate, setDecisionDate] = useState(existing?.decisionDate || "");

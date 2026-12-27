@@ -122,7 +122,7 @@ function JournalSearchContent() {
   const [showBatchModal, setShowBatchModal] = useState(false);
   const [showMethodologyModal, setShowMethodologyModal] = useState(false);
 
-  const isEn = languageMode === "en";
+  const isEn = languageMode !== "vi";
   const s = useMemo(() => getJournalStrings(languageMode), [languageMode]);
 
   const compareKeys = useMemo(

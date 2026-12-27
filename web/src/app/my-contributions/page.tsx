@@ -33,6 +33,7 @@ import {
 import type { User as FirebaseUser } from "firebase/auth";
 import VisualDiffViewer from "@/components/VisualDiffViewer";
 import ScholarlyCertificateModal from "@/components/ScholarlyCertificateModal";
+import { useLanguage } from "@/lib/i18n";
 
 export default function MyContributionsPage() {
   const [currentUser, setCurrentUser] = useState<FirebaseUser | null>(null);
@@ -40,7 +41,12 @@ export default function MyContributionsPage() {
   const [proposals, setProposals] = useState<NewTermProposalItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<"revisions" | "proposals">("revisions");
-  const [languageMode, setLanguageMode] = useState<"vi" | "en">("vi");
+  const { lang: siteLang } = useLanguage();
+  const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
+
+  useEffect(() => {
+    setLanguageMode(siteLang === "vi" ? "vi" : "en");
+  }, [siteLang]);
   const [expandedDiffId, setExpandedDiffId] = useState<string | null>(null);
 
   // Certificate Modal state
@@ -54,13 +60,6 @@ export default function MyContributionsPage() {
   } | null>(null);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("rv_lexicon_mode");
-      if (savedLang === "en" || savedLang === "vi") {
-        setLanguageMode(savedLang);
-      }
-    }
-
     const unsub = subscribeToAuth((u) => {
       setCurrentUser(u);
       loadSubmissions(u?.uid, u?.email || undefined);

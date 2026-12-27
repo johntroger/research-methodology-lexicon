@@ -154,7 +154,7 @@ export default function JournalVerificationCard({
           )}
           {savedStatus && (
             <span className={`px-2 py-0.5 rounded-md font-semibold text-[11px] border ${SUBMISSION_STATUS_META[savedStatus].badgeClass}`}>
-              {languageMode === "en"
+              {languageMode !== "vi"
                 ? SUBMISSION_STATUS_META[savedStatus].labelEn
                 : SUBMISSION_STATUS_META[savedStatus].labelVi}
             </span>

@@ -33,7 +33,7 @@ export default function JournalBatchModal({
   languageMode = "vi",
   onClose
 }: JournalBatchModalProps) {
-  const isEn = languageMode === "en";
+  const isEn = languageMode !== "vi";
   const [rawText, setRawText] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

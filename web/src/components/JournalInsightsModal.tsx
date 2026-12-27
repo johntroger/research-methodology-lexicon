@@ -29,7 +29,7 @@ export default function JournalInsightsModal({
   onClose,
   languageMode = "vi"
 }: JournalInsightsModalProps) {
-  const isEn = languageMode === "en";
+  const isEn = languageMode !== "vi";
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<JournalInsightsResponse | null>(null);

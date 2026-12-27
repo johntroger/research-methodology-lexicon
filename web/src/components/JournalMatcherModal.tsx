@@ -63,7 +63,7 @@ export default function JournalMatcherModal({
   onClose,
   languageMode = "vi"
 }: JournalMatcherModalProps) {
-  const isEn = languageMode === "en";
+  const isEn = languageMode !== "vi";
   const [title, setTitle] = useState("");
   const [abstract, setAbstract] = useState("");
   const [hideFlagged, setHideFlagged] = useState(true);
