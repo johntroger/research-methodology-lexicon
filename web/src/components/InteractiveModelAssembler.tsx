@@ -129,7 +129,7 @@ export default function InteractiveModelAssembler({
       return { slots: s, varTiles: vt, arrowSlots: as, hypTiles: ht, puzzleKey: key };
     }
 
-    if (track === "quantitative" && quanDesign === "moderation") {
+    if (quanDesign === "moderation") {
       const s: ModelSlot[] = [
         {
           id: "slot-x",
@@ -180,7 +180,7 @@ export default function InteractiveModelAssembler({
       return { slots: s, varTiles: vt, arrowSlots: as, hypTiles: ht, puzzleKey: key };
     }
 
-    if (track === "quantitative" && quanDesign === "experiment") {
+    if (quanDesign === "experiment") {
       const s: ModelSlot[] = [
         {
           id: "slot-x",
@@ -610,7 +610,7 @@ export default function InteractiveModelAssembler({
   };
 
   const isMediationLayout = slots.length === 5;
-  const isModerationLayout = track === "quantitative" && quanDesign === "moderation";
+  const isModerationLayout = track !== "qualitative" && quanDesign === "moderation";
 
   return (
     <div

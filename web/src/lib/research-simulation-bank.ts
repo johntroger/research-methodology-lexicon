@@ -326,7 +326,7 @@ export const SIMULATION_BANK_TOPICS: SimulationBankTopic[] = [
     quanDesign: "pls-mediation",
     mixedDesign: "exploratory-seq",
     gapType: "context",
-    theories: ["SET", "TAM"],
+    theories: ["DC", "TAM"],
     defaultQuanN: 180,
     defaultQualN: 16,
     durationHint: { vi: "10–14 tuần", en: "10–14 wks", zh: "10–14 周" },

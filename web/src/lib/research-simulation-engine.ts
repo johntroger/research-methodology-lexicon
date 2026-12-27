@@ -285,6 +285,18 @@ export const THEORY_LIBRARY: TheoryOption[] = [
       zh: "权衡工作压力（调节变量）与支持资源对工作投入或职业倦怠的影响。",
     },
   },
+  {
+    id: "DC",
+    acronym: "DC / RBV",
+    citation: "Teece et al. (1997); Barney (1991)",
+    name: { vi: "Lý thuyết Năng lực Động", en: "Dynamic Capabilities View", zh: "动态能力理论" },
+    domains: ["hr", "general", "ecommerce"],
+    summary: {
+      vi: "Giải thích cách doanh nghiệp cảm nhận, nắm bắt và tái cấu trúc nguồn lực số để thích ứng và chống chịu khủng hoảng.",
+      en: "Explains how firms sense, seize, and reconfigure digital resources to build organizational resilience.",
+      zh: "解释企业如何通过感知、捕捉与重构数字资源来构建组织韧性与竞争优势。",
+    },
+  },
 ];
 
 export const LIT_STRATEGIES: { id: LitSearchStrategy; title: TriText; desc: TriText }[] = [
@@ -674,6 +686,8 @@ export interface SimulationConfig {
 export interface SimulatedPathResult {
   id: string;
   label: string;
+  expectedSign: "+" | "-";
+  pathType: "direct" | "indirect";
   beta: number;
   se: number;
   tStat: number;
@@ -732,6 +746,19 @@ function topicSeed(text: string): number {
     h = Math.imul(h, 16777619);
   }
   return ((h >>> 0) % 1000) / 1000;
+}
+
+// Accurate two-tailed p-value from |t| (normal approximation for large df, Abramowitz & Stegun 7.1.26)
+function twoTailedPValue(absT: number): number {
+  const z = Math.abs(absT);
+  const t = 1 / (1 + 0.2316419 * z);
+  const poly =
+    t *
+    (0.31938153 +
+      t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  const pdf = Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  const oneTail = pdf * poly;
+  return Number(Math.max(0.0001, Math.min(1, 2 * oneTail)).toFixed(4));
 }
 
 export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult {
@@ -917,39 +944,103 @@ export function runCascadingSimulation(cfg: SimulationConfig): SimulationResult 
     const Y = cfg.problem.outcomeY;
     const W = cfg.problem.suggestedModerator;
 
-    const makePath = (id: string, label: string, trueBeta: number, baseSe: number): SimulatedPathResult => {
-      const beta = Number((trueBeta + (trueBeta > 0.05 ? jitter : 0)).toFixed(3));
+    const makePath = (
+      id: string,
+      label: string,
+      trueBeta: number,
+      baseSe: number,
+      expectedSign: "+" | "-" = "+",
+      pathType: "direct" | "indirect" = "direct",
+    ): SimulatedPathResult => {
+      const signedJitter = Math.abs(trueBeta) > 0.05 ? jitter * (trueBeta >= 0 ? 1 : -1) : 0;
+      const beta = Number((trueBeta + signedJitter).toFixed(3));
       const se = Number((baseSe * seScale).toFixed(3));
       const tStat = Number((Math.abs(beta) / Math.max(0.01, se)).toFixed(3));
-      const pValue =
-        tStat >= 3.29 ? 0.001 : tStat >= 2.58 ? 0.01 : tStat >= 1.96 ? 0.042 : tStat >= 1.65 ? 0.098 : tStat >= 1.0 ? 0.317 : 0.764;
+      const pValue = twoTailedPValue(tStat);
       const ciLow = Number((beta - 1.96 * se).toFixed(3));
       const ciHigh = Number((beta + 1.96 * se).toFixed(3));
       const supported = pValue < 0.05 && !(ciLow <= 0 && ciHigh >= 0);
-      const isType2Warning = trueBeta >= 0.2 && !supported;
-      return { id, label, beta, se, tStat, pValue, ciLow, ciHigh, supported, isType2Warning };
+      const isType2Warning = Math.abs(trueBeta) >= 0.18 && !supported;
+      return { id, label, expectedSign, pathType, beta, se, tStat, pValue, ciLow, ciHigh, supported, isType2Warning };
     };
+
+    const isNegativeOutcome = /burnout|kiệt sức|nghỉ việc|turnover|倦怠|离职/i.test(Y);
 
     let paths: SimulatedPathResult[] = [];
     if (cfg.quanDesign === "pls-mediation") {
+      const p1 = makePath("H1", `${X} → ${m1}`, 0.4, 0.052, "+", "direct");
+      const p2 = makePath("H2", `${X} → ${m2}`, 0.338, 0.049, "+", "direct");
+      const p3 = makePath("H3", `${X} → ${m3}`, 0.49, 0.045, "+", "direct");
+      const b4 = isNegativeOutcome ? -0.298 : 0.298;
+      const p4 = makePath("H4", `${m1} → ${Y}`, b4, 0.065, isNegativeOutcome ? "-" : "+", "direct");
+      const p5 = makePath("H5", `${m2} → ${Y}`, -0.017, 0.056, "+", "direct");
+      const p6 = makePath("H6", `${m3} → ${Y}`, 0.248, 0.065, "+", "direct");
+
+      // Exact Sobel/Bootstrap Indirect Mediation Paths (H7a, H7b, H7c)
+      const ind1Beta = Number((p1.beta * p4.beta).toFixed(3));
+      const ind1Se = Number(Math.sqrt(p1.beta * p1.beta * p4.se * p4.se + p4.beta * p4.beta * p1.se * p1.se).toFixed(3));
+      const ind2Beta = Number((p2.beta * p5.beta).toFixed(3));
+      const ind2Se = Number(Math.sqrt(p2.beta * p2.beta * p5.se * p5.se + p5.beta * p5.beta * p2.se * p2.se).toFixed(3));
+      const ind3Beta = Number((p3.beta * p6.beta).toFixed(3));
+      const ind3Se = Number(Math.sqrt(p3.beta * p3.beta * p6.se * p6.se + p6.beta * p6.beta * p3.se * p3.se).toFixed(3));
+
+      const buildIndirect = (
+        id: string,
+        label: string,
+        beta: number,
+        se: number,
+        sign: "+" | "-",
+      ): SimulatedPathResult => {
+        const tStat = Number((Math.abs(beta) / Math.max(0.008, se)).toFixed(3));
+        const pValue = twoTailedPValue(tStat);
+        const ciLow = Number((beta - 1.96 * se).toFixed(3));
+        const ciHigh = Number((beta + 1.96 * se).toFixed(3));
+        const supported = pValue < 0.05 && !(ciLow <= 0 && ciHigh >= 0);
+        return {
+          id,
+          label,
+          expectedSign: sign,
+          pathType: "indirect",
+          beta,
+          se,
+          tStat,
+          pValue,
+          ciLow,
+          ciHigh,
+          supported,
+          isType2Warning: Math.abs(beta) >= 0.09 && !supported,
+        };
+      };
+
       paths = [
-        makePath("H1", `${X} → ${m1}`, 0.4, 0.052),
-        makePath("H2", `${X} → ${m2}`, 0.338, 0.049),
-        makePath("H3", `${X} → ${m3}`, 0.49, 0.045),
-        makePath("H4", `${m1} → ${Y}`, 0.298, 0.065),
-        makePath("H5", `${m2} → ${Y}`, -0.017, 0.056),
-        makePath("H6", `${m3} → ${Y}`, 0.248, 0.065),
+        p1,
+        p2,
+        p3,
+        p4,
+        p5,
+        p6,
+        buildIndirect("H7a", `${X} → ${m1} → ${Y}`, ind1Beta, ind1Se, isNegativeOutcome ? "-" : "+"),
+        buildIndirect("H7b", `${X} → ${m2} → ${Y}`, ind2Beta, ind2Se, "+"),
+        buildIndirect("H7c", `${X} → ${m3} → ${Y}`, ind3Beta, ind3Se, "+"),
       ];
     } else if (cfg.quanDesign === "moderation") {
-      paths = [
-        makePath("H1", `${X} → ${Y}`, 0.342, 0.058),
-        makePath("H2", `${W} → ${Y}`, -0.185, 0.062),
-        makePath("H3", `${X} × ${W} → ${Y}`, -0.214, 0.068),
-      ];
+      if (isNegativeOutcome) {
+        paths = [
+          makePath("H1", `${X} → ${Y}`, -0.265, 0.058, "-", "direct"),
+          makePath("H2", `${W} → ${Y}`, 0.312, 0.062, "+", "direct"),
+          makePath("H3", `${X} × ${W} → ${Y}`, 0.228, 0.068, "+", "direct"),
+        ];
+      } else {
+        paths = [
+          makePath("H1", `${X} → ${Y}`, 0.342, 0.058, "+", "direct"),
+          makePath("H2", `${W} → ${Y}`, -0.185, 0.062, "-", "direct"),
+          makePath("H3", `${X} × ${W} → ${Y}`, -0.214, 0.068, "-", "direct"),
+        ];
+      }
     } else {
       paths = [
-        makePath("H1", `Treatment (${X} High vs Low) → ${Y}`, 0.385, 0.064),
-        makePath("H2", `Manipulation Check (${X})`, 0.56, 0.048),
+        makePath("H1", `Treatment (${X} High vs Low) → ${Y}`, 0.385, 0.064, "+", "direct"),
+        makePath("H2", `Manipulation Check (${X})`, 0.56, 0.048, "+", "direct"),
       ];
     }
 

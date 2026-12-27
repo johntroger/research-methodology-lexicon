@@ -821,7 +821,12 @@ export default function ResearchSimulationLab() {
                     simResult.quan.paths.map((p) => (
                       <div key={p.id} className="px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
                         <span className="font-mono font-bold text-indigo-600 mr-1.5">{p.id}:</span>
-                        <span>{p.label} (+)</span>
+                        <span>{p.label} ({p.expectedSign})</span>
+                        {p.pathType === "indirect" && (
+                          <span className="ml-1.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
+                            Mediation
+                          </span>
+                        )}
                       </div>
                     ))
                   ) : (
@@ -1130,15 +1135,21 @@ export default function ResearchSimulationLab() {
                           <th className="py-2 text-right">SE</th>
                           <th className="py-2 text-right">t</th>
                           <th className="py-2 text-right">p</th>
+                          <th className="py-2 text-right hidden sm:table-cell">95% CI</th>
                           <th className="py-2 text-right">Result</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
                         {simResult.quan.paths.map((p) => (
-                          <tr key={p.id}>
+                          <tr key={p.id} className={p.pathType === "indirect" ? "bg-purple-50/30 dark:bg-purple-950/10" : ""}>
                             <td className="py-2.5 font-semibold">
                               <span className="font-mono text-indigo-600 mr-1.5">{p.id}</span>
                               {p.label}
+                              {p.pathType === "indirect" && (
+                                <span className="ml-1.5 text-[9px] px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-mono">
+                                  Indirect
+                                </span>
+                              )}
                               {p.isType2Warning && (
                                 <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-mono">
                                   Type II Error (N too small!)
@@ -1148,7 +1159,10 @@ export default function ResearchSimulationLab() {
                             <td className="py-2.5 text-right font-mono">{p.beta.toFixed(3)}</td>
                             <td className="py-2.5 text-right font-mono text-slate-500">{p.se.toFixed(3)}</td>
                             <td className="py-2.5 text-right font-mono">{p.tStat.toFixed(3)}</td>
-                            <td className="py-2.5 text-right font-mono">{p.pValue <= 0.001 ? "< 0.001" : p.pValue.toFixed(3)}</td>
+                            <td className="py-2.5 text-right font-mono">{p.pValue < 0.001 ? "< 0.001" : p.pValue.toFixed(3)}</td>
+                            <td className="py-2.5 text-right font-mono text-[11px] text-slate-500 hidden sm:table-cell">
+                              [{p.ciLow.toFixed(3)}, {p.ciHigh.toFixed(3)}]
+                            </td>
                             <td className="py-2.5 text-right">
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${p.supported ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"}`}>
                                 {p.supported ? tx({ vi: "Chấp nhận", en: "Supported", zh: "支持" }) : tx({ vi: "Bác bỏ", en: "Rejected", zh: "未支持" })}
