@@ -23,10 +23,12 @@ import {
 import { JournalItemResult, JournalSearchResponse } from "@/lib/journal-search";
 import JournalVerificationCard from "./JournalVerificationCard";
 
+import type { JournalLang } from "@/lib/journal-i18n";
+
 interface JournalVerificationModalProps {
   isOpen: boolean;
   onClose: () => void;
-  languageMode?: "vi" | "en";
+  languageMode?: JournalLang;
 }
 
 export default function JournalVerificationModal({

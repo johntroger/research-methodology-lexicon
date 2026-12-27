@@ -16,10 +16,12 @@ import {
 import { JournalItemResult } from "@/lib/journal-search";
 import type { JournalInsightsResponse } from "@/app/api/journals/insights/route";
 
+import type { JournalLang } from "@/lib/journal-i18n";
+
 interface JournalInsightsModalProps {
   item: JournalItemResult;
   onClose: () => void;
-  languageMode?: "vi" | "en";
+  languageMode?: JournalLang;
 }
 
 export default function JournalInsightsModal({

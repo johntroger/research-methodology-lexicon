@@ -12,6 +12,8 @@ export interface DatasetItem {
   cat: string;
   cat_vi: string;
   desc?: string;
+  desc_en?: string;
+  desc_zh?: string;
   years?: string;
   access?: string;
   featured?: boolean;
@@ -50,8 +52,10 @@ export interface DomainGroupConfig {
   key: DomainKey;
   label_vi: string;
   label_en: string;
+  label_zh: string;
   short_vi: string;
   short_en: string;
+  short_zh: string;
   categories: string[];
 }
 
@@ -109,21 +113,104 @@ export const CAT_VI: Record<string, string> = {
   misc: "Tổng hợp (OWID, Gapminder)",
 };
 
+export const CAT_ZH: Record<string, string> = {
+  management_and_esg: "管理、创业与 ESG",
+  marketing_and_consumer: "营销与消费者行为",
+  tourism_and_hospitality: "旅游与酒店管理",
+  vietnam_and_asean: "越南与东盟（ASEAN）",
+  trade_and_development: "全球贸易与发展",
+  agriculture_and_food: "农业与粮食",
+  academic_repositories: "学术论文与调查数据库",
+  ai_and_data_science: "AI、NLP 与开放数据",
+  finance: "金融",
+  personal_finance: "个人理财",
+  businesses: "企业数据",
+  macroeconomics: "宏观经济",
+  inflation_and_cost_of_living: "通胀与生活成本",
+  working: "劳动与就业",
+  shopping: "消费与零售",
+  real_estate: "房地产",
+  patents: "专利数据",
+  education: "教育",
+  academia: "学术与高等教育",
+  household_surveys: "家庭住户调查",
+  us_censuses_and_economic_history: "人口普查与经济史",
+  time_use: "时间利用调查",
+  family: "家庭",
+  mobility_and_migration: "迁移与人口流动",
+  demography: "人口统计学",
+  beliefs_and_values: "信念与价值观",
+  social_networks: "社交网络",
+  religion: "宗教",
+  health_public_health_and_epidemiology: "公共卫生与流行病学",
+  injury_and_death: "伤亡与健康统计",
+  environment_and_energy: "环境与能源",
+  weather: "气象与气候",
+  maps_and_geography: "地图与地理空间",
+  crashes_and_traffic: "交通与事故",
+  government: "政府公开数据",
+  politics_and_voting: "政治与选举",
+  law: "法律与司法",
+  crime: "犯罪统计",
+  states_conflict_and_regimes: "国家、冲突与政体",
+  sports: "体育数据",
+  names: "姓名与人口名录",
+  misc: "综合数据库（OWID、Gapminder）",
+};
+
+const VN_CHAR_RE =
+  /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
+
+export function getLocalizedDatasetDesc(
+  item: DatasetItem,
+  lang: "vi" | "en" | "zh",
+): string {
+  if (lang === "vi") {
+    return (
+      item.desc ||
+      `Nguồn dữ liệu học thuật mở thuộc chủ đề ${item.cat_vi || CAT_VI[item.cat_key] || item.cat}.`
+    );
+  }
+  if (lang === "en") {
+    if (item.desc_en) return item.desc_en;
+    if (item.desc && !VN_CHAR_RE.test(item.desc)) return item.desc;
+    const parts: string[] = [
+      `Open research dataset under ${item.cat || item.cat_key}`,
+    ];
+    if (item.years) parts.push(`covering ${item.years}`);
+    if (item.has_vietnam) parts.push("including Vietnam / ASEAN coverage");
+    if (item.access) parts.push(`Access: ${item.access}`);
+    return `${parts.join(", ")}.`;
+  }
+  // zh: Simplified Chinese, ZERO Vietnamese
+  if (item.desc_zh) return item.desc_zh;
+  const catZh = CAT_ZH[item.cat_key] || item.cat;
+  const parts: string[] = [`开放学术数据集，所属类别：${catZh}`];
+  if (item.years) parts.push(`时间范围：${item.years}`);
+  if (item.has_vietnam) parts.push("涵盖越南 / 东盟（ASEAN）数据");
+  if (item.access) parts.push(`访问方式：${item.access}`);
+  return `${parts.join("；")}。`;
+}
+
 export const DOMAIN_GROUPS: DomainGroupConfig[] = [
   {
     key: "all",
     label_vi: "Tất cả lĩnh vực",
     label_en: "All Domains",
+    label_zh: "全部领域",
     short_vi: "Tất cả",
     short_en: "All",
+    short_zh: "全部",
     categories: [],
   },
   {
     key: "biz_mkt",
     label_vi: "Quản trị – Marketing – Doanh nghiệp",
     label_en: "Business, Management & Marketing",
+    label_zh: "管理、营销与企业",
     short_vi: "Quản trị & Marketing",
     short_en: "Business & Mkt",
+    short_zh: "管理与营销",
     categories: [
       "management_and_esg",
       "marketing_and_consumer",
@@ -137,16 +224,20 @@ export const DOMAIN_GROUPS: DomainGroupConfig[] = [
     key: "vn_asean",
     label_vi: "Việt Nam & ASEAN",
     label_en: "Vietnam & ASEAN",
+    label_zh: "越南与东盟",
     short_vi: "Việt Nam & ASEAN",
     short_en: "Vietnam & ASEAN",
+    short_zh: "越南与东盟",
     categories: ["vietnam_and_asean"],
   },
   {
     key: "econ_fin",
     label_vi: "Kinh tế – Tài chính – Thương mại",
     label_en: "Economics, Finance & Trade",
+    label_zh: "经济、金融与贸易",
     short_vi: "Kinh tế & Tài chính",
     short_en: "Econ & Finance",
+    short_zh: "经济与金融",
     categories: [
       "finance",
       "personal_finance",
@@ -162,8 +253,10 @@ export const DOMAIN_GROUPS: DomainGroupConfig[] = [
     key: "edu_soc",
     label_vi: "Giáo dục – Xã hội – Nhân khẩu",
     label_en: "Education, Society & Demography",
+    label_zh: "教育、社会与人口",
     short_vi: "Giáo dục & Xã hội",
     short_en: "Edu & Society",
+    short_zh: "教育与社会",
     categories: [
       "education",
       "academia",
@@ -181,8 +274,10 @@ export const DOMAIN_GROUPS: DomainGroupConfig[] = [
     key: "health_env",
     label_vi: "Y tế – Môi trường – Khí hậu",
     label_en: "Health, Environment & Climate",
+    label_zh: "医疗、环境与气候",
     short_vi: "Y tế & Môi trường",
     short_en: "Health & Env",
+    short_zh: "医疗与环境",
     categories: [
       "health_public_health_and_epidemiology",
       "injury_and_death",
@@ -196,8 +291,10 @@ export const DOMAIN_GROUPS: DomainGroupConfig[] = [
     key: "gov_repo",
     label_vi: "Chính phủ – Pháp luật – Kho Học thuật",
     label_en: "Gov, Law & Academic Repos",
+    label_zh: "政府、法律与学术库",
     short_vi: "Chính phủ & Kho NCKH",
     short_en: "Gov & Repos",
+    short_zh: "政府与学术库",
     categories: [
       "academic_repositories",
       "ai_and_data_science",

@@ -129,7 +129,40 @@ for (const rel of TRILINGUAL_COMPONENTS) {
   }
 }
 
-// 4. Verify routing wiring
+// 4. Verify journal-i18n.ts EN/ZH blocks & datasets-catalog.ts CAT_ZH
+const journalI18nPath = path.join(SRC_ROOT, "lib", "journal-i18n.ts");
+if (fs.existsSync(journalI18nPath)) {
+  const jCode = stripComments(fs.readFileSync(journalI18nPath, "utf8"));
+  const enMatch = jCode.match(/const EN:\s*JournalStrings\s*=\s*\{([\s\S]*?)\};/);
+  const zhMatch = jCode.match(/const ZH:\s*JournalStrings\s*=\s*\{([\s\S]*?)\};/);
+  if (!enMatch) fail("[journal-i18n.ts] Missing EN block");
+  else {
+    const vn = enMatch[1].match(VN_DIACRITIC_RE) || [];
+    if (vn.length > 0 || CJK_RE.test(enMatch[1])) {
+      fail(`[journal-i18n.ts] EN block is impure: ${[...new Set(vn)].join(", ")}`);
+    }
+  }
+  if (!zhMatch) fail("[journal-i18n.ts] Missing ZH block");
+  else {
+    const vn = zhMatch[1].match(VN_DIACRITIC_RE) || [];
+    if (vn.length > 0) fail(`[journal-i18n.ts] ZH block has Vietnamese chars: ${[...new Set(vn)].join(", ")}`);
+    if (!CJK_RE.test(zhMatch[1])) fail("[journal-i18n.ts] ZH block missing CJK chars");
+  }
+}
+
+const datasetsCatalogPath = path.join(SRC_ROOT, "lib", "datasets-catalog.ts");
+if (fs.existsSync(datasetsCatalogPath)) {
+  const dCode = stripComments(fs.readFileSync(datasetsCatalogPath, "utf8"));
+  const catZhMatch = dCode.match(/export const CAT_ZH:\s*Record<string,\s*string>\s*=\s*\{([\s\S]*?)\};/);
+  if (!catZhMatch) fail("[datasets-catalog.ts] Missing CAT_ZH");
+  else {
+    const vn = catZhMatch[1].match(VN_DIACRITIC_RE) || [];
+    if (vn.length > 0) fail(`[datasets-catalog.ts] CAT_ZH has Vietnamese chars: ${[...new Set(vn)].join(", ")}`);
+    if (!CJK_RE.test(catZhMatch[1])) fail("[datasets-catalog.ts] CAT_ZH missing CJK chars");
+  }
+}
+
+// 5. Verify routing wiring
 const proxyPath = path.join(SRC_ROOT, "proxy.ts");
 const layoutPath = path.join(SRC_ROOT, "app", "layout.tsx");
 const gaPath = path.join(SRC_ROOT, "components", "GoogleAnalytics.tsx");

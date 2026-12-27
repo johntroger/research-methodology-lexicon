@@ -8,6 +8,7 @@ import {
   SUBMISSION_STATUS_META,
   SubmissionStatus
 } from "@/lib/journal-storage";
+import type { JournalLang } from "@/lib/journal-i18n";
 
 interface JournalTrackerModalProps {
   item: JournalItemResult;
@@ -20,7 +21,7 @@ interface JournalTrackerModalProps {
   }) => void;
   onDelete?: () => void;
   onClose: () => void;
-  languageMode?: "vi" | "en";
+  languageMode?: JournalLang;
 }
 
 export default function JournalTrackerModal({

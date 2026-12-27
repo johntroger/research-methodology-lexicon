@@ -23,6 +23,8 @@ import {
   normalizeIssnForLink
 } from "@/lib/journal-storage";
 
+import type { JournalLang } from "@/lib/journal-i18n";
+
 interface JournalCompareModalProps {
   items: JournalItemResult[];
   criteria: JournalCriteria;
@@ -30,7 +32,7 @@ interface JournalCompareModalProps {
   onRemoveItem: (key: string) => void;
   onClearAll: () => void;
   onClose: () => void;
-  languageMode?: "vi" | "en";
+  languageMode?: JournalLang;
 }
 
 export default function JournalCompareModal({

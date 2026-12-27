@@ -51,6 +51,8 @@ import {
   SortMode,
   DOMAIN_GROUPS,
   CAT_VI,
+  CAT_ZH,
+  getLocalizedDatasetDesc,
   filterAndScoreDatasets,
   getDomainForCategory,
   matchesAccessFilter,
@@ -196,12 +198,8 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState<number>(12);
 
-  const { lang: siteLang, setLanguage: setSiteLanguage } = useLanguage();
-  const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
-
-  useEffect(() => {
-    setLanguageMode(siteLang === "vi" ? "vi" : "en");
-  }, [siteLang]);
+  const { lang: siteLang, setLanguage: setSiteLanguage, tx } = useLanguage();
+  const languageMode: "vi" | "en" | "zh" = siteLang;
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
   const [copiedShareLink, setCopiedShareLink] = useState(false);
@@ -210,15 +208,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsTopRef = useRef<HTMLDivElement>(null);
   const isEn = languageMode === "en";
+  const isZh = languageMode === "zh";
 
-  // Đồng bộ Theme & Ngôn ngữ từ localStorage
+  // Đồng bộ Theme từ localStorage
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("rv_lexicon_mode");
-      if (savedLang === "en" || savedLang === "vi") {
-        setLanguageMode(savedLang);
-      }
-
       setIsDarkMode(initDocumentTheme());
     }
   }, []);
@@ -289,10 +283,8 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
 
   const handleToggleLanguage = (mode: SupportedLanguage) => {
     setSiteLanguage(mode);
-    const effective: "vi" | "en" = mode === "vi" ? "vi" : "en";
-    setLanguageMode(effective);
     if (typeof window !== "undefined") {
-      localStorage.setItem("rv_lexicon_mode", effective);
+      localStorage.setItem("rv_lexicon_mode", mode);
     }
   };
 
@@ -941,9 +933,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
 
                       {displayedCategories.map((cat) => {
                         const isSelected = activeCat === cat.key;
-                        const label = isEn
-                          ? cat.name
-                          : cat.name_vi || CAT_VI[cat.key] || cat.name;
+                        const label = isZh
+                          ? CAT_ZH[cat.key] || cat.name
+                          : isEn
+                            ? cat.name
+                            : cat.name_vi || CAT_VI[cat.key] || cat.name;
                         return (
                           <button
                             key={cat.key}
@@ -1078,9 +1072,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 hover:bg-emerald-100 transition cursor-pointer"
                     >
                       <span>
-                        {isEn
-                          ? DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_en
-                          : DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_vi}
+                        {isZh
+                          ? DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_zh
+                          : isEn
+                            ? DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_en
+                            : DOMAIN_GROUPS.find((d) => d.key === activeDomain)?.short_vi}
                       </span>
                       <X size={11} />
                     </button>
@@ -1092,9 +1088,11 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800 hover:bg-teal-100 transition cursor-pointer"
                     >
                       <span>
-                        {isEn
-                          ? catalog.categories.find((c) => c.key === activeCat)?.name || activeCat
-                          : CAT_VI[activeCat] || activeCat}
+                        {isZh
+                          ? CAT_ZH[activeCat] || activeCat
+                          : isEn
+                            ? catalog.categories.find((c) => c.key === activeCat)?.name || activeCat
+                            : CAT_VI[activeCat] || activeCat}
                       </span>
                       <X size={11} />
                     </button>
@@ -1218,6 +1216,8 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                   const hostname = getHostname(item.url);
                   const isCopied = copiedUrl === item.url;
                   const catLabelVi = item.cat_vi || CAT_VI[item.cat_key] || item.cat;
+                  const catLabelZh = CAT_ZH[item.cat_key] || item.cat;
+                  const catDisplay = isZh ? catLabelZh : isEn ? item.cat : catLabelVi;
 
                   const badgeColors = {
                     emerald:
@@ -1241,9 +1241,9 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
                             <button
                               onClick={() => handleCategorySelect(item.cat_key)}
                               className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 hover:text-emerald-800 dark:hover:text-emerald-300 transition cursor-pointer"
-                              title={isEn ? item.cat : `${catLabelVi} (${item.cat})`}
+                              title={isZh ? `${catLabelZh} (${item.cat})` : isEn ? item.cat : `${catLabelVi} (${item.cat})`}
                             >
-                              <span>{isEn ? item.cat : catLabelVi}</span>
+                              <span>{catDisplay}</span>
                             </button>
 
                             {item.featured && (
@@ -1294,10 +1294,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
 
                         {/* Mô tả */}
                         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4">
-                          {item.desc ||
-                            (isEn
-                              ? "Open research dataset curated for empirical social science analysis."
-                              : "Bộ dữ liệu mở phục vụ phân tích thực nghiệm và nghiên cứu khoa học.")}
+                          {getLocalizedDatasetDesc(item, languageMode)}
                         </p>
                       </div>
 

@@ -20,6 +20,8 @@ import { JournalItemResult } from "@/lib/journal-search";
 import { getJournalKey } from "@/lib/journal-storage";
 import type { JournalMatchCandidate, JournalMatchResponse } from "@/app/api/journals/match/route";
 
+import type { JournalLang } from "@/lib/journal-i18n";
+
 interface JournalMatcherModalProps {
   compareKeys: Set<string>;
   compareFull: boolean;
@@ -28,7 +30,7 @@ interface JournalMatcherModalProps {
   onToggleSave: (item: JournalItemResult) => void;
   onOpenInsights: (item: JournalItemResult) => void;
   onClose: () => void;
-  languageMode?: "vi" | "en";
+  languageMode?: JournalLang;
 }
 
 const SAMPLE_TITLE =

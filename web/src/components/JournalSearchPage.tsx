@@ -97,12 +97,8 @@ function JournalSearchContent() {
   const [loading, setLoading] = useState(false);
   const [searchResponse, setSearchResponse] = useState<JournalSearchResponse | null>(null);
   const [activeFilter, setActiveFilter] = useState<ActiveMode>("vn16");
-  const { lang: siteLang, setLanguage: setSiteLanguage } = useLanguage();
-  const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
-
-  useEffect(() => {
-    setLanguageMode(siteLang === "vi" ? "vi" : "en");
-  }, [siteLang]);
+  const { lang: siteLang, setLanguage: setSiteLanguage, tx, localizePath } = useLanguage();
+  const languageMode: "vi" | "en" | "zh" = siteLang;
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [viewMode, setViewMode] = useState<"table" | "cards">("cards");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -171,10 +167,6 @@ function JournalSearchContent() {
   // Init Theme, Language & localStorage
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("rv_lexicon_mode");
-      if (savedLang === "en" || savedLang === "vi") {
-        setLanguageMode(savedLang);
-      }
       setIsDarkMode(initDocumentTheme());
       setSavedEntries(loadSavedJournals());
       setCompareItems(loadCompareJournals());
@@ -215,10 +207,8 @@ function JournalSearchContent() {
 
   const handleToggleLanguage = (mode: SupportedLanguage) => {
     setSiteLanguage(mode);
-    const effective: "vi" | "en" = mode === "vi" ? "vi" : "en";
-    setLanguageMode(effective);
     if (typeof window !== "undefined") {
-      localStorage.setItem("rv_lexicon_mode", effective);
+      localStorage.setItem("rv_lexicon_mode", mode);
     }
   };
 
