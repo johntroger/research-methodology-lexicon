@@ -150,15 +150,17 @@ if (fs.existsSync(journalI18nPath)) {
   }
 }
 
-const datasetsCatalogPath = path.join(SRC_ROOT, "lib", "datasets-catalog.ts");
-if (fs.existsSync(datasetsCatalogPath)) {
-  const dCode = stripComments(fs.readFileSync(datasetsCatalogPath, "utf8"));
+const datasetsHelpersPath = fs.existsSync(path.join(SRC_ROOT, "lib", "datasets-helpers.ts"))
+  ? path.join(SRC_ROOT, "lib", "datasets-helpers.ts")
+  : path.join(SRC_ROOT, "lib", "datasets-catalog.ts");
+if (fs.existsSync(datasetsHelpersPath)) {
+  const dCode = stripComments(fs.readFileSync(datasetsHelpersPath, "utf8"));
   const catZhMatch = dCode.match(/export const CAT_ZH:\s*Record<string,\s*string>\s*=\s*\{([\s\S]*?)\};/);
-  if (!catZhMatch) fail("[datasets-catalog.ts] Missing CAT_ZH");
+  if (!catZhMatch) fail("[datasets-helpers.ts] Missing CAT_ZH");
   else {
     const vn = catZhMatch[1].match(VN_DIACRITIC_RE) || [];
-    if (vn.length > 0) fail(`[datasets-catalog.ts] CAT_ZH has Vietnamese chars: ${[...new Set(vn)].join(", ")}`);
-    if (!CJK_RE.test(catZhMatch[1])) fail("[datasets-catalog.ts] CAT_ZH missing CJK chars");
+    if (vn.length > 0) fail(`[datasets-helpers.ts] CAT_ZH has Vietnamese chars: ${[...new Set(vn)].join(", ")}`);
+    if (!CJK_RE.test(catZhMatch[1])) fail("[datasets-helpers.ts] CAT_ZH missing CJK chars");
   }
 }
 

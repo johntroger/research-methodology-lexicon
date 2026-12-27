@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef, useDeferredValue, useCallback } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
@@ -282,17 +282,13 @@ export default function DictionaryApp({
 
   // Map tra cứu nhanh mục từ theo ID phục vụ liên kết chéo (Cross-reference lookup)
   const termsMap = useMemo(() => new Map(terms.map((t) => [t.id, t])), [terms]);
+  const bookmarksSet = useMemo(() => new Set(bookmarks), [bookmarks]);
 
-  // Lắng nghe trạng thái đăng nhập và tải Bookmarks & Ngôn ngữ đã lưu
+  // Lắng nghe trạng thái đăng nhập và tải Bookmarks (ngôn ngữ luôn đồng bộ theo URL siteLang)
   useEffect(() => {
     fetchUserBookmarks().then((bks) => setBookmarks(bks));
 
     if (typeof window !== "undefined") {
-      const savedLang = localStorage.getItem("rv_lexicon_mode");
-      if (savedLang === "en" || savedLang === "vi") {
-        setLanguageMode(savedLang);
-      }
-
       setIsDarkMode(initDocumentTheme());
     }
 
@@ -397,7 +393,10 @@ export default function DictionaryApp({
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const contentScrollRef = useRef<HTMLDivElement>(null);
-  const [readingProgress, setReadingProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const scrollRafRef = useRef<number | null>(null);
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const [visibleListCount, setVisibleListCount] = useState(80);
 
   // Khởi tạo search engine
   const searchEngine = useMemo(() => {
@@ -466,13 +465,19 @@ export default function DictionaryApp({
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
-    setReadingProgress(0);
+    if (progressBarRef.current) {
+      progressBarRef.current.style.transform = "scaleX(0)";
+    }
     setTermSubTab("article");
   }, [selectedId]);
 
-  // Kết quả tìm kiếm
+  useEffect(() => {
+    setVisibleListCount(80);
+  }, [deferredSearchQuery, filterType]);
+
+  // Kết quả tìm kiếm (dùng deferredSearchQuery + bookmarksSet O(1) để tránh giật khi gõ)
   const searchResults: SearchOutputItem[] = useMemo(() => {
-    if (!searchQuery.trim()) {
+    if (!deferredSearchQuery.trim()) {
       const termItems: SearchOutputItem[] = terms.map((t) => ({
         id: t.id,
         doc_type: "term",
@@ -507,11 +512,11 @@ export default function DictionaryApp({
 
       if (filterType === "term") return all.filter((i) => i.doc_type === "term");
       if (filterType === "acronym") return all.filter((i) => i.doc_type === "acronym");
-      if (filterType === "saved") return all.filter((i) => bookmarks.includes(i.id));
+      if (filterType === "saved") return all.filter((i) => bookmarksSet.has(i.id));
       return all;
     }
 
-    const rawRes = searchEngine.search(searchQuery, 100);
+    const rawRes = searchEngine.search(deferredSearchQuery, 100);
     const res = rawRes.map((item) => {
       if (languageMode === "en") {
         if (item.doc_type === "term" && item.raw_term) {
@@ -536,14 +541,14 @@ export default function DictionaryApp({
 
     if (filterType === "term") return res.filter((i) => i.doc_type === "term");
     if (filterType === "acronym") return res.filter((i) => i.doc_type === "acronym");
-    if (filterType === "saved") return res.filter((i) => bookmarks.includes(i.id));
+    if (filterType === "saved") return res.filter((i) => bookmarksSet.has(i.id));
     return res;
-  }, [searchQuery, filterType, searchEngine, terms, acronyms, bookmarks, languageMode]);
+  }, [deferredSearchQuery, filterType, searchEngine, terms, acronyms, bookmarksSet, languageMode]);
 
-  // Lấy mục từ chi tiết đang được chọn
+  // Lấy mục từ chi tiết đang được chọn (O(1) qua termsMap)
   const activeTerm = useMemo(() => {
-    return terms.find((t) => t.id === selectedId);
-  }, [terms, selectedId]);
+    return termsMap.get(selectedId);
+  }, [termsMap, selectedId]);
 
   const activeAcronym = useMemo(() => {
     if (selectedId.startsWith("acronym-")) {
@@ -654,26 +659,54 @@ export default function DictionaryApp({
 
   // Nhảy tới chữ cái trong danh sách
   const scrollToLetter = (letter: string) => {
-    const target = searchResults.find((item) =>
+    const targetIdx = searchResults.findIndex((item) =>
       item.term.toUpperCase().startsWith(letter)
     );
-    if (target) {
-      setSelectedId(target.id);
-      const element = document.getElementById(`list-item-${target.id}`);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (targetIdx !== -1) {
+      const target = searchResults[targetIdx];
+      if (targetIdx + 20 > visibleListCount) {
+        setVisibleListCount(Math.min(searchResults.length, targetIdx + 60));
       }
+      setSelectedId(target.id);
+      requestAnimationFrame(() => {
+        const element = document.getElementById(`list-item-${target.id}`);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
     }
   };
 
-  // Điều khiển thanh tiến độ cuộn đọc
-  const handleScroll = () => {
-    if (contentScrollRef.current) {
-      const { scrollTop, scrollHeight, clientHeight } = contentScrollRef.current;
-      const progress = (scrollTop / (scrollHeight - clientHeight)) * 100;
-      setReadingProgress(Math.min(100, Math.max(0, progress)));
-    }
-  };
+  // Điều khiển thanh tiến độ cuộn đọc qua DOM ref + rAF (0 React re-render khi cuộn)
+  const handleScroll = useCallback(() => {
+    if (scrollRafRef.current !== null) return;
+    scrollRafRef.current = requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const el = contentScrollRef.current;
+      const bar = progressBarRef.current;
+      if (!el || !bar) return;
+      const maxScroll = el.scrollHeight - el.clientHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, el.scrollTop / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    });
+  }, []);
+
+  const handleSidebarScroll = useCallback(
+    (e: React.UIEvent<HTMLDivElement>) => {
+      const el = e.currentTarget;
+      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 240) {
+        setVisibleListCount((prev) =>
+          prev < searchResults.length ? Math.min(searchResults.length, prev + 80) : prev
+        );
+      }
+    },
+    [searchResults.length]
+  );
+
+  const visibleSearchResults = useMemo(
+    () => searchResults.slice(0, visibleListCount),
+    [searchResults, visibleListCount]
+  );
 
   // Nhảy liên kết siêu văn bản tới biến thể / thuật ngữ liên quan
   const handleJumpToVariant = (variantName: string) => {
@@ -1182,8 +1215,11 @@ export default function DictionaryApp({
             </div>
           )}
 
-          {/* Danh sách mục từ cuộn độc lập */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60">
+          {/* Danh sách mục từ cuộn độc lập (render theo lô để giữ DOM nhẹ & mượt) */}
+          <div
+            onScroll={handleSidebarScroll}
+            className="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60"
+          >
             {isDataLoading ? (
               <div className="p-8 text-center text-slate-400 space-y-2">
                 <Clock size={24} className="mx-auto text-blue-500 animate-spin" />
@@ -1211,9 +1247,10 @@ export default function DictionaryApp({
                 </p>
               </div>
             ) : (
-              searchResults.map((item, idx) => {
+              <>
+                {visibleSearchResults.map((item, idx) => {
                 const isSelected = item.id === selectedId;
-                const isBookmarked = bookmarks.includes(item.id);
+                const isBookmarked = bookmarksSet.has(item.id);
                 return (
                   <button
                     key={item.id}
@@ -1268,7 +1305,25 @@ export default function DictionaryApp({
                     </span>
                   </button>
                 );
-              })
+              })}
+                {visibleListCount < searchResults.length && (
+                  <div className="p-3 text-center">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setVisibleListCount((prev) =>
+                          Math.min(searchResults.length, prev + 120)
+                        )
+                      }
+                      className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-900/60 bg-blue-50/50 dark:bg-blue-950/30"
+                    >
+                      {languageMode === "en"
+                        ? `Load more (${searchResults.length - visibleListCount} remaining)`
+                        : `Tải thêm (còn ${searchResults.length - visibleListCount} mục)`}
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
           <div className="p-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/80 shrink-0">
@@ -1306,10 +1361,11 @@ export default function DictionaryApp({
             mobileTab === "list" ? "hidden sm:block" : "block"
           }`}
         >
-          {/* Thanh Tiến độ Cuộn đọc */}
+          {/* Thanh Tiến độ Cuộn đọc (cập nhật trực tiếp qua GPU transform scaleX) */}
           <div
-            className="no-print fixed top-14 left-0 h-0.5 bg-blue-600 z-50 transition-all duration-75"
-            style={{ width: `${readingProgress}%` }}
+            ref={progressBarRef}
+            className="no-print fixed top-14 left-0 w-full h-0.5 bg-blue-600 z-50 origin-left will-change-transform"
+            style={{ transform: "scaleX(0)" }}
           />
 
           {/* KHUNG NỘI DUNG FULL-SCREEN */}

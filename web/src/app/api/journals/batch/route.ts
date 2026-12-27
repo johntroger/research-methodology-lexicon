@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { batchVerifyJournals, JournalItemResult } from "@/lib/journal-search";
 import { hasLocalEvidence, searchOpenAlexJournals } from "@/lib/openalex-search";
+import { checkRateLimit } from "@/lib/api-security";
 
 export type BatchRowStatus = "safe" | "warning" | "danger" | "unverified" | "not_found";
 
@@ -33,6 +34,13 @@ function classifyBatchStatus(item: JournalItemResult | null): BatchRowStatus {
 }
 
 export async function POST(request: NextRequest) {
+  const limited = checkRateLimit(request, {
+    namespace: "api-journals-batch",
+    limit: 12,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   try {
     const body = await request.json().catch(() => ({}));
     const rawItems: unknown = body?.items;
@@ -46,7 +54,7 @@ export async function POST(request: NextRequest) {
     const seen = new Set<string>();
     const cleanItems: string[] = [];
     for (const entry of rawItems) {
-      const s = String(entry ?? "").trim();
+      const s = String(entry ?? "").trim().slice(0, 200);
       if (s.length < 2) continue;
       const key = s.toLowerCase();
       if (seen.has(key)) continue;
@@ -63,8 +71,40 @@ export async function POST(request: NextRequest) {
     }
 
     const localResults = batchVerifyJournals(cleanItems);
-    let openalexLookups = 0;
     const MAX_OA_LOOKUPS = 10;
+    const OA_CONCURRENCY = 3;
+    const DEADLINE_MS = Date.now() + 18_000;
+
+    // Select indices that need OpenAlex fallback (capped at MAX_OA_LOOKUPS)
+    const oaQueue: number[] = [];
+    for (let i = 0; i < localResults.length; i++) {
+      const item = localResults[i].item;
+      if ((!item || !hasLocalEvidence(item)) && oaQueue.length < MAX_OA_LOOKUPS) {
+        oaQueue.push(i);
+      }
+    }
+
+    const resolvedItems: Array<JournalItemResult | null> = localResults.map((e) => e.item);
+
+    // Bounded concurrent OpenAlex lookups within overall time budget
+    let cursor = 0;
+    const worker = async () => {
+      while (cursor < oaQueue.length && Date.now() < DEADLINE_MS) {
+        const idx = oaQueue[cursor++];
+        try {
+          const oa = await searchOpenAlexJournals(localResults[idx].input, 1);
+          resolvedItems[idx] = oa.length > 0 ? oa[0] : null;
+        } catch {
+          resolvedItems[idx] = null;
+        }
+      }
+    };
+
+    if (oaQueue.length > 0) {
+      await Promise.all(
+        Array.from({ length: Math.min(OA_CONCURRENCY, oaQueue.length) }, () => worker())
+      );
+    }
 
     const rows: BatchVerifyRow[] = [];
     let safeCount = 0;
@@ -73,14 +113,8 @@ export async function POST(request: NextRequest) {
     let unverifiedCount = 0;
     let notFoundCount = 0;
 
-    for (const entry of localResults) {
-      let item = entry.item;
-      if ((!item || !hasLocalEvidence(item)) && openalexLookups < MAX_OA_LOOKUPS) {
-        openalexLookups += 1;
-        const oa = await searchOpenAlexJournals(entry.input, 1);
-        item = oa.length > 0 ? oa[0] : null;
-      }
-
+    for (let i = 0; i < localResults.length; i++) {
+      const item = resolvedItems[i];
       const status = classifyBatchStatus(item);
       if (status === "safe") safeCount += 1;
       else if (status === "warning") warningCount += 1;
@@ -89,9 +123,9 @@ export async function POST(request: NextRequest) {
       else notFoundCount += 1;
 
       rows.push({
-        input: entry.input,
+        input: localResults[i].input,
         status,
-        item
+        item,
       });
     }
 
@@ -102,14 +136,14 @@ export async function POST(request: NextRequest) {
       dangerCount,
       unverifiedCount,
       notFoundCount,
-      rows
+      rows,
     };
 
     return NextResponse.json(payload);
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error in /api/journals/batch:", error);
     return NextResponse.json(
-      { error: error?.message || "Lỗi hệ thống khi thẩm định hàng loạt." },
+      { error: "Lỗi hệ thống khi thẩm định hàng loạt." },
       { status: 500 }
     );
   }

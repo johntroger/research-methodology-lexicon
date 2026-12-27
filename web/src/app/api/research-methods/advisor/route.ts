@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/api-security";
 import {
   getMethodBySlug,
   MethodGoalTag,
@@ -46,21 +47,25 @@ async function callGeminiJson(
     requested,
     "gemini-2.5-flash",
     "gemini-2.0-flash",
-    "gemini-1.5-flash",
   ].filter((m, i, a) => Boolean(m) && a.indexOf(m) === i);
 
   for (const model of models) {
     try {
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
+          },
+          signal: AbortSignal.timeout(15000),
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemInstruction }] },
             contents: [{ parts: [{ text: userPrompt }] }],
             generationConfig: {
               temperature: 0.3,
+              maxOutputTokens: 2048,
               responseMimeType: "application/json",
             },
           }),
@@ -82,6 +87,13 @@ async function callGeminiJson(
 }
 
 export async function POST(req: NextRequest) {
+  const limited = checkRateLimit(req, {
+    namespace: "api-research-methods-advisor",
+    limit: 15,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   try {
     const body = (await req.json()) as Partial<AdvisorBody>;
     const language: "vi" | "en" = body.language === "en" ? "en" : "vi";

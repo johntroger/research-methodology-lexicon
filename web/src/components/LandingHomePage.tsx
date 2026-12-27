@@ -392,22 +392,20 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
   useEffect(() => {
     if (!initialStats && typeof window !== "undefined") {
-      Promise.all([
-        fetch("/data/methodology_terms.json")
-          .then((res) => res.json())
-          .then((data) => data.terms?.length || 1872)
-          .catch(() => 1872),
-        fetch("/data/acronyms.json")
-          .then((res) => res.json())
-          .then((data) => Object.keys(data.acronyms || {}).length || 148)
-          .catch(() => 148),
-      ]).then(([termsLen, acronymsLen]) => {
-        setStats({
-          termsCount: termsLen,
-          acronymsCount: acronymsLen,
-          totalCount: termsLen + acronymsLen,
+      fetch("/data/metadata.json")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((meta) => {
+          const termsLen = Number(meta?.counts?.terms ?? meta?.total_terms) || 1872;
+          const acronymsLen = Number(meta?.counts?.acronyms ?? meta?.total_acronyms) || 148;
+          setStats({
+            termsCount: termsLen,
+            acronymsCount: acronymsLen,
+            totalCount: termsLen + acronymsLen,
+          });
+        })
+        .catch(() => {
+          setStats({ termsCount: 1872, acronymsCount: 148, totalCount: 2020 });
         });
-      });
     }
   }, [initialStats]);
 

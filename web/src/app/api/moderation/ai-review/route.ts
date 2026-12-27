@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkRateLimit, verifyFirebaseAdminRequest } from "@/lib/api-security";
 import { 
   AiReviewRequest, 
   AiReviewResponse, 
@@ -151,9 +152,32 @@ function generateHeuristicEvaluation(
 }
 
 export async function POST(req: NextRequest) {
+  const limited = checkRateLimit(req, {
+    namespace: "api-moderation-ai-review",
+    limit: 15,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
+  const adminAuth = await verifyFirebaseAdminRequest(req);
+  if (!adminAuth.ok) {
+    return NextResponse.json<AiReviewResponse>(
+      { success: false, error: adminAuth.error || "Unauthorized" },
+      { status: adminAuth.status || 401 }
+    );
+  }
+
   try {
-    const body: AiReviewRequest = await req.json();
-    const { type, termName, payload } = body;
+    const rawBody = await req.text();
+    if (rawBody.length > 25_000) {
+      return NextResponse.json<AiReviewResponse>(
+        { success: false, error: "Payload vượt quá giới hạn cho phép (25KB)." },
+        { status: 413 }
+      );
+    }
+    const body: AiReviewRequest = JSON.parse(rawBody);
+    const { type, payload } = body;
+    const termName = typeof body.termName === "string" ? body.termName.trim().slice(0, 200) : "";
 
     if (!type || !termName || !payload) {
       return NextResponse.json<AiReviewResponse>(
@@ -202,29 +226,27 @@ Vui lòng thẩm định đề xuất sau:
 ${JSON.stringify(payload, null, 2)}
 `;
 
-    const requestedModel = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+    const requestedModel = process.env.GEMINI_MODEL || "gemini-2.5-flash";
     const modelsToTry = [
       requestedModel,
-      "gemini-3.8-flash",
-      "gemini-3.6-flash",
-      "gemini-3-flash",
       "gemini-2.5-flash",
       "gemini-2.0-flash",
-      "gemini-1.5-flash"
-    ].filter((m, idx, arr) => arr.indexOf(m) === idx);
+    ].filter((m, idx, arr) => Boolean(m) && arr.indexOf(m) === idx);
 
     let apiResponse: Response | null = null;
     let usedModel = requestedModel;
 
     for (const model of modelsToTry) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
       try {
         const res = await fetch(endpoint, {
           method: "POST",
           headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey,
           },
+          signal: AbortSignal.timeout(15000),
           body: JSON.stringify({
             systemInstruction: {
               parts: [{ text: SYSTEM_PROMPT }]
@@ -236,6 +258,7 @@ ${JSON.stringify(payload, null, 2)}
             ],
             generationConfig: {
               temperature: 0.2,
+              maxOutputTokens: 2048,
               responseMimeType: "application/json"
             }
           })
@@ -307,10 +330,10 @@ ${JSON.stringify(payload, null, 2)}
       evaluation
     });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("[Gemini AI Review Route] Error:", error);
     return NextResponse.json<AiReviewResponse>(
-      { success: false, error: error?.message || "Lỗi hệ thống trong quá trình thẩm định AI." },
+      { success: false, error: "Lỗi hệ thống trong quá trình thẩm định AI." },
       { status: 500 }
     );
   }

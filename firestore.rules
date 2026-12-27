@@ -1,41 +1,713 @@
 rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: methodology_terms
+// Document ID: {termId} (slug, e.g. "construct-validity")
+// Access: Public read; Admin-only create/update/delete.
+// Fields:
+//   - id: string (optional, <= 150)
+//   - term: string (required, 1..200)
+//   - vietnamese: string (required, 1..300)
+//   - core_definition: string (required, 1..10000)
+//   - domain_tags: list (optional, <= 30)
+//   - ipa, part_of_speech, category, operational_mechanism, paradigm_debates,
+//     benchmarks, pitfalls, academic_example, syntactic_patterns,
+//     apa_reporting_rules, reporting_tips, vietnam_contextual_note,
+//     seminal_citation, apa_intext, apa_reference, tier, expert_status,
+//     expert_notes, core_definition_en, operational_mechanism_en,
+//     paradigm_debates_en, benchmarks_en, pitfalls_en: optional strings (bounded)
+//   - vietnamese_variants, related_terms, domain_tags_en: optional lists (<= 50)
+//   - corpus_variants: optional list (<= 50)
+//   - is_flagship: optional bool
+//   - stt: optional number
+//   - expert_checks: optional map
+//
+// Collection: acronyms
+// Document ID: {acronymId}
+// Access: Public read; Admin-only create/update/delete.
+// Fields:
+//   - full_name: string (required, 1..300)
+//   - vietnamese: string (required, 1..300)
+//   - purpose: string (required, 1..5000)
+//   - benchmark, domain, expert_status, expert_notes,
+//     purpose_en, benchmark_en, domain_en: optional strings (bounded)
+//
+// Collection: users/{userId}
+// Document ID: {userId} (Firebase Auth UID)
+// Access: Owner-only read/write (no privilege/role fields allowed).
+// Subcollection: users/{userId}/preferences/{prefId} (e.g. "bookmarks")
+// Fields:
+//   - termIds: list of strings (required, <= 500)
+//   - updatedAt: string (<= 64) or timestamp (required)
+//
+// Collection: feedbacks
+// Document ID: auto-generated
+// Access: Public/validated create (status == 'pending'); Admin-only read/update/delete.
+// Fields:
+//   - type: string (required, enum: 'correction' | 'missing_term' | 'suggestion' | 'bug')
+//   - message: string (required, 3..2000)
+//   - status: string (required, 'pending' on create; admin can update to 'reviewed'|'resolved'|'dismissed')
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//   - termId: string (optional, <= 150)
+//   - termName: string (optional, <= 200)
+//   - userEmail: string (optional, valid email, <= 254)
+//   - reviewerNote: string (admin-only on update, <= 2000)
+//   - reviewedAt: timestamp (admin-only on update)
+//
+// Collection: pending_revisions
+// Document ID: auto-generated
+// Access:
+//   - Read: Admin, OR status == 'approved' (for Hall of Fame & Revision History),
+//           OR owner (authorUid == request.auth.uid or verified authorEmail).
+//   - Create: Authenticated user (authorUid == request.auth.uid, status == 'pending').
+//   - Update / Delete: Admin-only.
+// Fields:
+//   - termId, termName, section, languageMode, authorUid, authorName,
+//     editSummary, supportingSources, originalContent, proposedContent,
+//     status, createdAt (required)
+//   - authorEmail, authorInstitution, aiEvaluation (optional)
+//   - reviewerNote, reviewedAt (admin-only on update)
+//
+// Collection: pending_terms
+// Document ID: auto-generated
+// Access:
+//   - Read: Admin, OR status == 'approved' (for Hall of Fame),
+//           OR owner (authorUid == request.auth.uid or verified authorEmail).
+//   - Create: Authenticated user (authorUid == request.auth.uid, status == 'pending').
+//   - Update / Delete: Admin-only.
+// Fields:
+//   - term, vietnamese, domainTags, coreDefinition, proposalReason,
+//     supportingSources, authorUid, authorName, status, createdAt (required)
+//   - ipa, partOfSpeech, vietnameseVariants, coreDefinitionEn, benchmarks,
+//     benchmarksEn, pitfalls, pitfallsEn, paradigmDebates, paradigmDebatesEn,
+//     seminalCitation, apaReference, authorEmail, authorInstitution,
+//     aiEvaluation (optional)
+//   - reviewerNote, reviewedAt (admin-only on update)
+//
+// Collection: discussions
+// Document ID: auto-generated
+// Access:
+//   - Read: Public read (Talk Page).
+//   - Create: Authenticated user (authorUid == request.auth.uid, upvotes == 0,
+//             upvotedBy == [], replies == []).
+//   - Update:
+//       * Authenticated user: append-only reply (replies only, +1 item, existing unchanged)
+//       * Authenticated user: self upvote toggle (upvotes & upvotedBy only, exact +/-1 for auth.uid)
+//       * Admin: validated moderation update
+//   - Delete: Admin-only.
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // 1. Cho phép đọc và đồng bộ danh mục thuật ngữ
-    match /methodology_terms/{document=**} {
-      allow read, write: if true;
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
     }
 
-    match /acronyms/{document=**} {
-      allow read, write: if true;
+    function isAdmin() {
+      return isAuthenticated() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true) ||
+        ('email_verified' in request.auth.token &&
+         request.auth.token.email_verified == true &&
+         'email' in request.auth.token &&
+         request.auth.token.email in ['tranthanhtung37@gmail.com'])
+      );
     }
 
-    // 2. Cho phép người dùng gửi góp ý / báo lỗi
-    match /feedbacks/{document=**} {
-      allow create: if true;
-      allow read, update, delete: if true;
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
     }
 
-    // 3. Cho phép người dùng lưu và đọc bookmarks cá nhân
-    match /users/{userId}/{document=**} {
-      allow read, write: if true;
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
     }
 
-    // 4. Cho phép người dùng gửi bản đề xuất chỉnh sửa mục từ (Wiki Revision)
-    match /pending_revisions/{document=**} {
-      allow create: if true;
-      allow read, update, delete: if true;
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        ('uid' in resource.data && request.resource.data.uid == resource.data.uid);
     }
 
-    // 5. Cho phép người dùng gửi đề xuất thuật ngữ mới
-    match /pending_terms/{document=**} {
-      allow create: if true;
-      allow read, update, delete: if true;
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
     }
 
-    // 6. Cho phép đọc và thảo luận học thuật trên từng mục từ (Talk Page)
-    match /discussions/{document=**} {
-      allow read, write: if true;
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() <= 254 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function validStr(data, field, minLen, maxLen) {
+      return field in data &&
+        data[field] is string &&
+        data[field].size() >= minLen &&
+        data[field].size() <= maxLen;
+    }
+
+    function validOptStr(data, field, minLen, maxLen) {
+      return !(field in data) ||
+        data[field] == null ||
+        (data[field] is string &&
+         data[field].size() >= minLen &&
+         data[field].size() <= maxLen);
+    }
+
+    function validOptList(data, field, maxSize) {
+      return !(field in data) ||
+        data[field] == null ||
+        (data[field] is list && data[field].size() <= maxSize);
+    }
+
+    function isValidSubmissionOwner(data) {
+      return isAuthenticated() && (
+        ('authorUid' in data && data.authorUid == request.auth.uid) ||
+        ('email_verified' in request.auth.token &&
+         request.auth.token.email_verified == true &&
+         'email' in request.auth.token &&
+         'authorEmail' in data &&
+         data.authorEmail == request.auth.token.email)
+      );
+    }
+
+    function isValidAuthorEmailOnCreate(data) {
+      return !('authorEmail' in data) ||
+        data.authorEmail == null ||
+        ('email' in request.auth.token &&
+         data.authorEmail == request.auth.token.email &&
+         isValidEmail(data.authorEmail));
+    }
+
+    function validOptScore(mapData, key) {
+      return !(key in mapData) ||
+        (mapData[key] is number && mapData[key] >= 0 && mapData[key] <= 100);
+    }
+
+    // ===============================================================
+    // Shared Nested Validators
+    // ===============================================================
+
+    function isValidAiEvaluation(evalData) {
+      return evalData is map &&
+        evalData.keys().hasOnly([
+          'verdict', 'academic_score', 'summary', 'criteria',
+          'red_flags', 'key_strengths', 'suggested_editorial_notes',
+          'evaluated_at', 'model'
+        ]) &&
+        'verdict' in evalData &&
+        evalData.verdict in ['approve', 'reject', 'needs_revision'] &&
+        'academic_score' in evalData &&
+        evalData.academic_score is number &&
+        evalData.academic_score >= 0 && evalData.academic_score <= 100 &&
+        validStr(evalData, 'summary', 0, 3000) &&
+        'criteria' in evalData && evalData.criteria is map &&
+        evalData.criteria.keys().hasOnly([
+          'definition_rigor', 'empirical_benchmarks', 'pitfalls_validity',
+          'citation_integrity', 'academic_tone'
+        ]) &&
+        validOptScore(evalData.criteria, 'definition_rigor') &&
+        validOptScore(evalData.criteria, 'empirical_benchmarks') &&
+        validOptScore(evalData.criteria, 'pitfalls_validity') &&
+        validOptScore(evalData.criteria, 'citation_integrity') &&
+        validOptScore(evalData.criteria, 'academic_tone') &&
+        'red_flags' in evalData && evalData.red_flags is list &&
+        evalData.red_flags.size() <= 30 &&
+        (evalData.red_flags.size() == 0 || (evalData.red_flags[0] is string && evalData.red_flags[0].size() <= 500)) &&
+        'key_strengths' in evalData && evalData.key_strengths is list &&
+        evalData.key_strengths.size() <= 30 &&
+        (evalData.key_strengths.size() == 0 || (evalData.key_strengths[0] is string && evalData.key_strengths[0].size() <= 500)) &&
+        validOptStr(evalData, 'suggested_editorial_notes', 0, 3000) &&
+        validOptStr(evalData, 'evaluated_at', 0, 64) &&
+        validOptStr(evalData, 'model', 0, 100);
+    }
+
+    function isValidRevisionContentMap(contentMap) {
+      return contentMap is map &&
+        contentMap.keys().hasOnly([
+          'vietnamese', 'vietnameseVariants', 'coreDefinition',
+          'benchmarks', 'pitfalls', 'debates',
+          'seminalCitation', 'apaReference'
+        ]) &&
+        validOptStr(contentMap, 'vietnamese', 0, 500) &&
+        validOptList(contentMap, 'vietnameseVariants', 20) &&
+        validOptStr(contentMap, 'coreDefinition', 0, 10000) &&
+        validOptStr(contentMap, 'benchmarks', 0, 5000) &&
+        validOptStr(contentMap, 'pitfalls', 0, 5000) &&
+        validOptStr(contentMap, 'debates', 0, 5000) &&
+        validOptStr(contentMap, 'seminalCitation', 0, 1000) &&
+        validOptStr(contentMap, 'apaReference', 0, 2000);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidMethodologyTerm(data) {
+      return hasOnlyAllowedFields([
+          'id', 'term', 'ipa', 'part_of_speech', 'vietnamese',
+          'vietnamese_variants', 'domain_tags', 'category',
+          'core_definition', 'operational_mechanism', 'paradigm_debates',
+          'benchmarks', 'pitfalls', 'academic_example', 'syntactic_patterns',
+          'apa_reporting_rules', 'reporting_tips', 'vietnam_contextual_note',
+          'seminal_citation', 'apa_intext', 'apa_reference',
+          'corpus_variants', 'related_terms', 'tier', 'is_flagship', 'stt',
+          'expert_status', 'expert_notes', 'expert_checks',
+          'core_definition_en', 'operational_mechanism_en',
+          'paradigm_debates_en', 'benchmarks_en', 'pitfalls_en',
+          'domain_tags_en'
+        ]) &&
+        hasRequiredFields(['term', 'vietnamese', 'core_definition']) &&
+        validOptStr(data, 'id', 1, 150) &&
+        validStr(data, 'term', 1, 200) &&
+        validStr(data, 'vietnamese', 1, 300) &&
+        validStr(data, 'core_definition', 1, 10000) &&
+        validOptStr(data, 'ipa', 0, 200) &&
+        validOptStr(data, 'part_of_speech', 0, 100) &&
+        validOptStr(data, 'category', 0, 200) &&
+        validOptStr(data, 'operational_mechanism', 0, 10000) &&
+        validOptStr(data, 'paradigm_debates', 0, 10000) &&
+        validOptStr(data, 'benchmarks', 0, 5000) &&
+        validOptStr(data, 'pitfalls', 0, 5000) &&
+        validOptStr(data, 'academic_example', 0, 5000) &&
+        validOptStr(data, 'syntactic_patterns', 0, 5000) &&
+        validOptStr(data, 'apa_reporting_rules', 0, 5000) &&
+        validOptStr(data, 'reporting_tips', 0, 5000) &&
+        validOptStr(data, 'vietnam_contextual_note', 0, 5000) &&
+        validOptStr(data, 'seminal_citation', 0, 1000) &&
+        validOptStr(data, 'apa_intext', 0, 500) &&
+        validOptStr(data, 'apa_reference', 0, 2000) &&
+        validOptStr(data, 'tier', 0, 50) &&
+        (!('expert_status' in data) || data.expert_status == null || data.expert_status in ['verified', 'needs_review']) &&
+        validOptStr(data, 'expert_notes', 0, 5000) &&
+        validOptStr(data, 'core_definition_en', 0, 10000) &&
+        validOptStr(data, 'operational_mechanism_en', 0, 10000) &&
+        validOptStr(data, 'paradigm_debates_en', 0, 10000) &&
+        validOptStr(data, 'benchmarks_en', 0, 5000) &&
+        validOptStr(data, 'pitfalls_en', 0, 5000) &&
+        validOptList(data, 'vietnamese_variants', 50) &&
+        validOptList(data, 'domain_tags', 30) &&
+        validOptList(data, 'domain_tags_en', 30) &&
+        validOptList(data, 'corpus_variants', 50) &&
+        validOptList(data, 'related_terms', 50) &&
+        (!('is_flagship' in data) || data.is_flagship is bool) &&
+        (!('stt' in data) || (data.stt is number && data.stt >= 0 && data.stt <= 1000000)) &&
+        (!('expert_checks' in data) || data.expert_checks == null || (
+          data.expert_checks is map &&
+          data.expert_checks.keys().hasOnly([
+            'vietnamese', 'definition', 'benchmark', 'pitfalls', 'needs_edit'
+          ]) &&
+          (!('vietnamese' in data.expert_checks) || data.expert_checks.vietnamese is bool) &&
+          (!('definition' in data.expert_checks) || data.expert_checks.definition is bool) &&
+          (!('benchmark' in data.expert_checks) || data.expert_checks.benchmark is bool) &&
+          (!('pitfalls' in data.expert_checks) || data.expert_checks.pitfalls is bool) &&
+          (!('needs_edit' in data.expert_checks) || data.expert_checks.needs_edit is bool)
+        ));
+    }
+
+    function isValidAcronym(data) {
+      return hasOnlyAllowedFields([
+          'full_name', 'vietnamese', 'purpose', 'benchmark', 'domain',
+          'expert_status', 'expert_notes',
+          'purpose_en', 'benchmark_en', 'domain_en'
+        ]) &&
+        hasRequiredFields(['full_name', 'vietnamese', 'purpose']) &&
+        validStr(data, 'full_name', 1, 300) &&
+        validStr(data, 'vietnamese', 1, 300) &&
+        validStr(data, 'purpose', 1, 5000) &&
+        validOptStr(data, 'benchmark', 0, 3000) &&
+        validOptStr(data, 'domain', 0, 200) &&
+        (!('expert_status' in data) || data.expert_status == null || data.expert_status in ['verified', 'needs_review']) &&
+        validOptStr(data, 'expert_notes', 0, 3000) &&
+        validOptStr(data, 'purpose_en', 0, 5000) &&
+        validOptStr(data, 'benchmark_en', 0, 3000) &&
+        validOptStr(data, 'domain_en', 0, 200);
+    }
+
+    function isValidUserProfile(data) {
+      return hasOnlyAllowedFields(['uid', 'displayName', 'institution', 'updatedAt']) &&
+        validOptStr(data, 'displayName', 0, 100) &&
+        validOptStr(data, 'institution', 0, 200) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp ||
+         (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    function isValidUserPreferences(data) {
+      return hasOnlyAllowedFields(['termIds', 'updatedAt']) &&
+        hasRequiredFields(['termIds', 'updatedAt']) &&
+        data.termIds is list &&
+        data.termIds.size() <= 500 &&
+        (data.termIds.size() == 0 || (data.termIds[0] is string && data.termIds[0].size() <= 150)) &&
+        (data.updatedAt is timestamp ||
+         (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    function isValidFeedbackCreate(data) {
+      return hasOnlyAllowedFields([
+          'termId', 'termName', 'type', 'message',
+          'userEmail', 'createdAt', 'status'
+        ]) &&
+        hasRequiredFields(['type', 'message', 'createdAt', 'status']) &&
+        data.type in ['correction', 'missing_term', 'suggestion', 'bug'] &&
+        validStr(data, 'message', 3, 2000) &&
+        data.status == 'pending' &&
+        data.createdAt == request.time &&
+        validOptStr(data, 'termId', 0, 150) &&
+        validOptStr(data, 'termName', 0, 200) &&
+        (!('userEmail' in data) || data.userEmail == null || isValidEmail(data.userEmail));
+    }
+
+    function isValidFeedbackUpdate(data) {
+      return hasOnlyAllowedFields([
+          'termId', 'termName', 'type', 'message',
+          'userEmail', 'createdAt', 'status',
+          'reviewerNote', 'reviewedAt'
+        ]) &&
+        hasRequiredFields(['type', 'message', 'createdAt', 'status']) &&
+        areImmutableFieldsUnchanged([
+          'termId', 'termName', 'type', 'message', 'userEmail', 'createdAt'
+        ]) &&
+        data.status in ['pending', 'reviewed', 'resolved', 'dismissed'] &&
+        validOptStr(data, 'reviewerNote', 0, 2000) &&
+        (!('reviewedAt' in data) || data.reviewedAt is timestamp);
+    }
+
+    function isValidRevisionCreate(data) {
+      return hasOnlyAllowedFields([
+          'termId', 'termName', 'section', 'languageMode',
+          'authorUid', 'authorName', 'authorEmail', 'authorInstitution',
+          'editSummary', 'supportingSources',
+          'originalContent', 'proposedContent',
+          'aiEvaluation', 'status', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'termId', 'termName', 'section', 'languageMode',
+          'authorUid', 'authorName', 'editSummary', 'supportingSources',
+          'originalContent', 'proposedContent', 'status', 'createdAt'
+        ]) &&
+        validStr(data, 'termId', 1, 150) &&
+        validStr(data, 'termName', 1, 200) &&
+        data.section in ['all', 'vietnamese', 'definition', 'benchmarks', 'pitfalls', 'debates', 'citations'] &&
+        data.languageMode in ['vi', 'en'] &&
+        data.authorUid == request.auth.uid &&
+        validStr(data, 'authorName', 1, 120) &&
+        isValidAuthorEmailOnCreate(data) &&
+        validOptStr(data, 'authorInstitution', 0, 200) &&
+        validStr(data, 'editSummary', 3, 2000) &&
+        validStr(data, 'supportingSources', 3, 2000) &&
+        isValidRevisionContentMap(data.originalContent) &&
+        isValidRevisionContentMap(data.proposedContent) &&
+        (!('aiEvaluation' in data) || data.aiEvaluation == null || isValidAiEvaluation(data.aiEvaluation)) &&
+        data.status == 'pending' &&
+        data.createdAt == request.time;
+    }
+
+    function isValidRevisionUpdate(data) {
+      return hasOnlyAllowedFields([
+          'termId', 'termName', 'section', 'languageMode',
+          'authorUid', 'authorName', 'authorEmail', 'authorInstitution',
+          'editSummary', 'supportingSources',
+          'originalContent', 'proposedContent',
+          'aiEvaluation', 'status', 'createdAt',
+          'reviewerNote', 'reviewedAt'
+        ]) &&
+        hasRequiredFields([
+          'termId', 'termName', 'section', 'languageMode',
+          'authorName', 'editSummary', 'supportingSources',
+          'originalContent', 'proposedContent', 'status', 'createdAt'
+        ]) &&
+        areImmutableFieldsUnchanged([
+          'termId', 'termName', 'section', 'languageMode',
+          'authorUid', 'authorName', 'authorEmail', 'authorInstitution',
+          'editSummary', 'supportingSources', 'createdAt',
+          'originalContent', 'proposedContent'
+        ]) &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        validOptStr(data, 'reviewerNote', 0, 2000) &&
+        (!('reviewedAt' in data) || data.reviewedAt is timestamp) &&
+        (!('aiEvaluation' in data) || data.aiEvaluation == null || isValidAiEvaluation(data.aiEvaluation));
+    }
+
+    function isValidNewTermCreate(data) {
+      return hasOnlyAllowedFields([
+          'term', 'ipa', 'partOfSpeech', 'vietnamese', 'vietnameseVariants',
+          'domainTags', 'coreDefinition', 'coreDefinitionEn',
+          'benchmarks', 'benchmarksEn', 'pitfalls', 'pitfallsEn',
+          'paradigmDebates', 'paradigmDebatesEn',
+          'seminalCitation', 'apaReference',
+          'proposalReason', 'supportingSources',
+          'authorUid', 'authorName', 'authorEmail', 'authorInstitution',
+          'aiEvaluation', 'status', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'term', 'vietnamese', 'domainTags', 'coreDefinition',
+          'proposalReason', 'supportingSources',
+          'authorUid', 'authorName', 'status', 'createdAt'
+        ]) &&
+        validStr(data, 'term', 1, 200) &&
+        validOptStr(data, 'ipa', 0, 200) &&
+        validOptStr(data, 'partOfSpeech', 0, 100) &&
+        validStr(data, 'vietnamese', 1, 300) &&
+        validOptList(data, 'vietnameseVariants', 20) &&
+        data.domainTags is list && data.domainTags.size() >= 1 && data.domainTags.size() <= 15 &&
+        validStr(data, 'coreDefinition', 10, 10000) &&
+        validOptStr(data, 'coreDefinitionEn', 0, 10000) &&
+        validOptStr(data, 'benchmarks', 0, 5000) &&
+        validOptStr(data, 'benchmarksEn', 0, 5000) &&
+        validOptStr(data, 'pitfalls', 0, 5000) &&
+        validOptStr(data, 'pitfallsEn', 0, 5000) &&
+        validOptStr(data, 'paradigmDebates', 0, 5000) &&
+        validOptStr(data, 'paradigmDebatesEn', 0, 5000) &&
+        validOptStr(data, 'seminalCitation', 0, 1000) &&
+        validOptStr(data, 'apaReference', 0, 2000) &&
+        validStr(data, 'proposalReason', 3, 2000) &&
+        validStr(data, 'supportingSources', 3, 2000) &&
+        data.authorUid == request.auth.uid &&
+        validStr(data, 'authorName', 1, 120) &&
+        isValidAuthorEmailOnCreate(data) &&
+        validOptStr(data, 'authorInstitution', 0, 200) &&
+        (!('aiEvaluation' in data) || data.aiEvaluation == null || isValidAiEvaluation(data.aiEvaluation)) &&
+        data.status == 'pending' &&
+        data.createdAt == request.time;
+    }
+
+    function isValidNewTermUpdate(data) {
+      return hasOnlyAllowedFields([
+          'term', 'ipa', 'partOfSpeech', 'vietnamese', 'vietnameseVariants',
+          'domainTags', 'coreDefinition', 'coreDefinitionEn',
+          'benchmarks', 'benchmarksEn', 'pitfalls', 'pitfallsEn',
+          'paradigmDebates', 'paradigmDebatesEn',
+          'seminalCitation', 'apaReference',
+          'proposalReason', 'supportingSources',
+          'authorUid', 'authorName', 'authorEmail', 'authorInstitution',
+          'aiEvaluation', 'status', 'createdAt',
+          'reviewerNote', 'reviewedAt'
+        ]) &&
+        hasRequiredFields([
+          'term', 'vietnamese', 'domainTags', 'coreDefinition',
+          'proposalReason', 'supportingSources',
+          'authorName', 'status', 'createdAt'
+        ]) &&
+        areImmutableFieldsUnchanged([
+          'term', 'authorUid', 'authorName', 'authorEmail', 'authorInstitution',
+          'proposalReason', 'supportingSources', 'createdAt'
+        ]) &&
+        validOptStr(data, 'ipa', 0, 200) &&
+        validOptStr(data, 'partOfSpeech', 0, 100) &&
+        validStr(data, 'vietnamese', 1, 300) &&
+        validOptList(data, 'vietnameseVariants', 20) &&
+        data.domainTags is list && data.domainTags.size() >= 1 && data.domainTags.size() <= 15 &&
+        validStr(data, 'coreDefinition', 10, 10000) &&
+        validOptStr(data, 'coreDefinitionEn', 0, 10000) &&
+        validOptStr(data, 'benchmarks', 0, 5000) &&
+        validOptStr(data, 'benchmarksEn', 0, 5000) &&
+        validOptStr(data, 'pitfalls', 0, 5000) &&
+        validOptStr(data, 'pitfallsEn', 0, 5000) &&
+        validOptStr(data, 'paradigmDebates', 0, 5000) &&
+        validOptStr(data, 'paradigmDebatesEn', 0, 5000) &&
+        validOptStr(data, 'seminalCitation', 0, 1000) &&
+        validOptStr(data, 'apaReference', 0, 2000) &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        validOptStr(data, 'reviewerNote', 0, 2000) &&
+        (!('reviewedAt' in data) || data.reviewedAt is timestamp) &&
+        (!('aiEvaluation' in data) || data.aiEvaluation == null || isValidAiEvaluation(data.aiEvaluation));
+    }
+
+    function isValidDiscussionCreate(data) {
+      return hasOnlyAllowedFields([
+          'id', 'termId', 'termName',
+          'authorUid', 'authorName', 'authorEmail', 'authorInstitution',
+          'category', 'title', 'content', 'doiRef',
+          'upvotes', 'upvotedBy', 'replies', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'termId', 'termName', 'authorUid', 'authorName',
+          'category', 'title', 'content',
+          'upvotes', 'upvotedBy', 'replies', 'createdAt'
+        ]) &&
+        validOptStr(data, 'id', 0, 100) &&
+        validStr(data, 'termId', 1, 150) &&
+        validStr(data, 'termName', 1, 200) &&
+        data.authorUid == request.auth.uid &&
+        validStr(data, 'authorName', 1, 120) &&
+        isValidAuthorEmailOnCreate(data) &&
+        validOptStr(data, 'authorInstitution', 0, 200) &&
+        data.category in ['methodology_debate', 'benchmark_dispute', 'translation_nuance', 'general'] &&
+        validStr(data, 'title', 3, 300) &&
+        validStr(data, 'content', 5, 5000) &&
+        validOptStr(data, 'doiRef', 0, 500) &&
+        data.upvotes == 0 &&
+        data.upvotedBy is list && data.upvotedBy.size() == 0 &&
+        data.replies is list && data.replies.size() == 0 &&
+        data.createdAt == request.time;
+    }
+
+    function isValidDiscussionReply(reply) {
+      return reply is map &&
+        reply.keys().hasOnly([
+          'id', 'authorUid', 'authorName', 'authorInstitution',
+          'content', 'createdAt'
+        ]) &&
+        reply.keys().hasAll(['id', 'authorUid', 'authorName', 'content', 'createdAt']) &&
+        validStr(reply, 'id', 1, 64) &&
+        reply.authorUid == request.auth.uid &&
+        validStr(reply, 'authorName', 1, 120) &&
+        validOptStr(reply, 'authorInstitution', 0, 200) &&
+        validStr(reply, 'content', 1, 3000) &&
+        validStr(reply, 'createdAt', 1, 64);
+    }
+
+    function isValidDiscussionReplyAppend() {
+      let oldReplies = ('replies' in resource.data && resource.data.replies is list)
+        ? resource.data.replies
+        : [];
+      let newReplies = request.resource.data.replies;
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replies']) &&
+        newReplies is list &&
+        newReplies.size() == oldReplies.size() + 1 &&
+        newReplies.size() <= 100 &&
+        (oldReplies.size() == 0 || newReplies[0:oldReplies.size()] == oldReplies) &&
+        isValidDiscussionReply(newReplies[oldReplies.size()]);
+    }
+
+    function isValidDiscussionUpvoteToggle() {
+      let oldUpvotedBy = ('upvotedBy' in resource.data && resource.data.upvotedBy is list)
+        ? resource.data.upvotedBy
+        : [];
+      let newUpvotedBy = request.resource.data.upvotedBy;
+      let newUpvotes = request.resource.data.upvotes;
+      let uid = request.auth.uid;
+      let isAdding = !(uid in oldUpvotedBy) &&
+        (uid in newUpvotedBy) &&
+        newUpvotedBy.size() == oldUpvotedBy.size() + 1 &&
+        newUpvotedBy.hasAll(oldUpvotedBy);
+      let isRemoving = (uid in oldUpvotedBy) &&
+        !(uid in newUpvotedBy) &&
+        newUpvotedBy.size() == oldUpvotedBy.size() - 1 &&
+        oldUpvotedBy.hasAll(newUpvotedBy);
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['upvotes', 'upvotedBy']) &&
+        newUpvotes is int &&
+        newUpvotes >= 0 &&
+        newUpvotedBy is list &&
+        newUpvotedBy.size() <= 1000 &&
+        newUpvotes == newUpvotedBy.size() &&
+        (isAdding || isRemoving);
+    }
+
+    function isValidDiscussionAdminUpdate(data) {
+      return hasOnlyAllowedFields([
+          'id', 'termId', 'termName',
+          'authorUid', 'authorName', 'authorEmail', 'authorInstitution',
+          'category', 'title', 'content', 'doiRef',
+          'upvotes', 'upvotedBy', 'replies', 'createdAt'
+        ]) &&
+        hasRequiredFields([
+          'termId', 'termName', 'authorName',
+          'category', 'title', 'content',
+          'upvotes', 'upvotedBy', 'replies', 'createdAt'
+        ]) &&
+        areImmutableFieldsUnchanged(['termId', 'authorUid', 'createdAt']) &&
+        validOptStr(data, 'id', 0, 100) &&
+        validStr(data, 'termName', 1, 200) &&
+        validStr(data, 'authorName', 1, 120) &&
+        (!('authorEmail' in data) || data.authorEmail == null || isValidEmail(data.authorEmail)) &&
+        validOptStr(data, 'authorInstitution', 0, 200) &&
+        validStr(data, 'title', 3, 300) &&
+        validStr(data, 'content', 5, 5000) &&
+        validOptStr(data, 'doiRef', 0, 500) &&
+        data.category in ['methodology_debate', 'benchmark_dispute', 'translation_nuance', 'general'] &&
+        data.upvotes is int && data.upvotes >= 0 &&
+        data.upvotedBy is list && data.upvotedBy.size() <= 1000 &&
+        data.replies is list && data.replies.size() <= 100;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. Dictionary Lexicon: Methodology Terms (Public Read, Admin Write)
+    match /methodology_terms/{termId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidMethodologyTerm(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 2. Academic Acronyms (Public Read, Admin Write)
+    match /acronyms/{acronymId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidAcronym(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 3. User Profiles & Personal Preferences/Bookmarks (Owner-Only)
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && uidUnchanged() && isValidUserProfile(request.resource.data);
+      allow update: if isOwner(userId) && uidNotModified() && isValidUserProfile(request.resource.data);
+      allow delete: if isOwner(userId);
+
+      match /preferences/{prefId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidUserPreferences(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // 4. User Feedback & Bug Reports (Validated Create, Admin-Only Read/Update/Delete)
+    match /feedbacks/{feedbackId} {
+      allow read: if isAdmin();
+      allow create: if isValidFeedbackCreate(request.resource.data);
+      allow update: if isAdmin() && isValidFeedbackUpdate(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 5. Wiki Term Revision Proposals
+    match /pending_revisions/{docId} {
+      allow read: if isAdmin() ||
+        ('status' in resource.data && resource.data.status == 'approved') ||
+        isValidSubmissionOwner(resource.data);
+      allow create: if isAuthenticated() && isValidRevisionCreate(request.resource.data);
+      allow update: if isAdmin() && isValidRevisionUpdate(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 6. New Methodology Term Proposals
+    match /pending_terms/{docId} {
+      allow read: if isAdmin() ||
+        ('status' in resource.data && resource.data.status == 'approved') ||
+        isValidSubmissionOwner(resource.data);
+      allow create: if isAuthenticated() && isValidNewTermCreate(request.resource.data);
+      allow update: if isAdmin() && isValidNewTermUpdate(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 7. Academic Talk Page Discussions
+    match /discussions/{docId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && isValidDiscussionCreate(request.resource.data);
+      allow update: if (isAuthenticated() && (isValidDiscussionReplyAppend() || isValidDiscussionUpvoteToggle())) ||
+        (isAdmin() && isValidDiscussionAdminUpdate(request.resource.data));
+      allow delete: if isAdmin();
+    }
+
+    // Default Deny: Block all other collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

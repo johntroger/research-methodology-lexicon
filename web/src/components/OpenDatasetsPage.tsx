@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef, Suspense } from "react";
+import React, { useState, useEffect, useMemo, useRef, useDeferredValue, Suspense } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
@@ -57,7 +57,7 @@ import {
   getDomainForCategory,
   matchesAccessFilter,
   normVn,
-} from "@/lib/datasets-catalog";
+} from "@/lib/datasets-helpers";
 
 interface OpenDatasetsPageProps {
   initialData: DatasetsPayload;
@@ -404,18 +404,20 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
     }
   };
 
+  const deferredSearchTerm = useDeferredValue(searchTerm);
+
   // Tập dữ liệu đã lọc theo từ khóa + Q1 + VN + Quyền truy cập (chưa áp dụng domain/cat) để tính faceted counts động
   const facetBaseItems = useMemo(() => {
     return filterAndScoreDatasets(catalog.items, {
       domain: "all",
       cat: "all",
-      query: searchTerm,
+      query: deferredSearchTerm,
       accessFilter,
       onlyFeatured,
       onlyVietnam,
       sortBy: "relevance",
     });
-  }, [catalog.items, searchTerm, accessFilter, onlyFeatured, onlyVietnam]);
+  }, [catalog.items, deferredSearchTerm, accessFilter, onlyFeatured, onlyVietnam]);
 
   // Số đếm động cho từng nhóm ngành
   const domainCounts = useMemo(() => {

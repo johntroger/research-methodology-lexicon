@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/api-security";
 
 const HEADERS = {
   "User-Agent":
@@ -62,11 +63,26 @@ function sanitizeForOpenAlex(raw: string): string {
 }
 
 export async function POST(req: NextRequest) {
+  const limited = checkRateLimit(req, {
+    namespace: "api-marketing-live-search",
+    limit: 30,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   try {
-    const body = await req.json();
-    const rawQuery = typeof body?.query === "string" ? body.query.trim() : "";
-    const yearFrom = Number(body?.yearFrom) || 2015;
-    const yearTo = Number(body?.yearTo) || 2026;
+    const body = await req.json().catch(() => ({}));
+    const rawQuery = typeof body?.query === "string" ? body.query.trim().slice(0, 1200) : "";
+    const maxAllowedYear = new Date().getFullYear() + 1;
+    const rawYearFrom = Number(body?.yearFrom);
+    const rawYearTo = Number(body?.yearTo);
+    const yearFrom = Number.isFinite(rawYearFrom)
+      ? Math.min(maxAllowedYear, Math.max(1900, Math.floor(rawYearFrom)))
+      : 2015;
+    const yearToRaw = Number.isFinite(rawYearTo)
+      ? Math.min(maxAllowedYear, Math.max(1900, Math.floor(rawYearTo)))
+      : maxAllowedYear;
+    const yearTo = Math.max(yearFrom, yearToRaw);
     const perPage = Math.min(25, Math.max(5, Number(body?.perPage) || 12));
 
     if (!rawQuery || rawQuery.length < 2) {

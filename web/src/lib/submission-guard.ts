@@ -1,4 +1,5 @@
 import { TermRevisionInput, NewTermProposalInput } from "./types";
+import { auth } from "./firebase";
 
 export interface ValidationResult {
   isValid: boolean;
@@ -131,9 +132,23 @@ export async function requestAiReview(
   payload: TermRevisionInput | NewTermProposalInput
 ): Promise<{ success: boolean; evaluation?: any; error?: string }> {
   try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (auth?.currentUser) {
+      try {
+        const idToken = await auth.currentUser.getIdToken();
+        if (idToken) {
+          headers["Authorization"] = `Bearer ${idToken}`;
+        }
+      } catch {
+        // Proceed without token; server will return 401
+      }
+    }
+
     const res = await fetch("/api/moderation/ai-review", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({ type, termName, payload })
     });
 

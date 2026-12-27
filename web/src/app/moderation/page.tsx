@@ -11,7 +11,6 @@ import {
   XCircle, 
   Clock, 
   Lock, 
-  Unlock, 
   RefreshCw, 
   Filter, 
   ExternalLink,
@@ -53,13 +52,9 @@ const SUPER_ADMIN_EMAILS = [
     .filter(Boolean)
 ];
 
-const ADMIN_PASSCODE = process.env.NEXT_PUBLIC_ADMIN_PASSCODE || "Tranthanhtung";
-
 export default function ModerationPage() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [passcode, setPasscode] = useState("");
   const [isUnlocked, setIsUnlocked] = useState(false);
-  const [passcodeError, setPasscodeError] = useState(false);
 
   // Data state
   const [activeTab, setActiveTab] = useState<"revisions" | "new_terms">("revisions");
@@ -144,17 +139,19 @@ export default function ModerationPage() {
 
   const isSuperAdmin = Boolean(currentUser?.email && SUPER_ADMIN_EMAILS.includes(currentUser.email.toLowerCase()));
 
-  // Lắng nghe auth & tải dữ liệu
+  // Lắng nghe auth & chỉ tải dữ liệu khi đã xác thực Super Admin
   useEffect(() => {
     const unsub = subscribeToAuth((u) => {
       setCurrentUser(u);
-      // Tự động nhận diện và mở khóa nếu là Super Admin
-      if (u && u.email && SUPER_ADMIN_EMAILS.includes(u.email.toLowerCase())) {
-        setIsUnlocked(true);
+      const allowed = Boolean(u?.email && SUPER_ADMIN_EMAILS.includes(u.email.toLowerCase()));
+      setIsUnlocked(allowed);
+      if (allowed) {
+        loadData();
+      } else {
+        setIsLoading(false);
       }
     });
 
-    loadData();
     return () => unsub();
   }, []);
 
@@ -163,6 +160,7 @@ export default function ModerationPage() {
       const user = await loginWithGoogle();
       if (user && user.email && SUPER_ADMIN_EMAILS.includes(user.email.toLowerCase())) {
         setIsUnlocked(true);
+        loadData();
       }
     } catch (err) {
       console.error("Login error:", err);
@@ -172,6 +170,8 @@ export default function ModerationPage() {
   const handleLogout = async () => {
     await logoutUser();
     setIsUnlocked(false);
+    setRevisions([]);
+    setNewTerms([]);
   };
 
   const loadData = async () => {
@@ -187,16 +187,6 @@ export default function ModerationPage() {
       console.error("Error loading moderation data:", err);
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const handleUnlockWithPasscode = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (passcode.trim() === ADMIN_PASSCODE) {
-      setIsUnlocked(true);
-      setPasscodeError(false);
-    } else {
-      setPasscodeError(true);
     }
   };
 
@@ -309,7 +299,7 @@ export default function ModerationPage() {
                 Khu vực Thẩm định & Phê duyệt
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Dành riêng cho Hội đồng Biên tập Từ điển. Đăng nhập Google bằng tài khoản Quản trị viên (<span className="font-mono text-blue-600 dark:text-blue-400">tranthanhtung37@gmail.com</span>) hoặc nhập mã PIN.
+                Dành riêng cho Hội đồng Biên tập Từ điển. Vui lòng đăng nhập bằng tài khoản Google Quản trị viên đã được cấp quyền.
               </p>
             </div>
 
@@ -318,10 +308,10 @@ export default function ModerationPage() {
               <button
                 type="button"
                 onClick={handleGoogleLogin}
-                className="w-full py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-xs transition shadow-xs flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition shadow-xs flex items-center justify-center gap-2"
               >
-                <Crown size={15} className="text-amber-500" />
-                <span>Đăng nhập với Google (tranthanhtung37@gmail.com)</span>
+                <Crown size={15} className="text-amber-300" />
+                <span>Đăng nhập Quản trị viên với Google</span>
               </button>
 
               {currentUser && !isSuperAdmin && (
@@ -336,34 +326,6 @@ export default function ModerationPage() {
                 </div>
               )}
             </div>
-
-            <div className="flex items-center gap-3 text-xs text-slate-400">
-              <div className="h-px bg-slate-200 dark:bg-slate-800 flex-1" />
-              <span>hoặc dùng mã PIN dự phòng</span>
-              <div className="h-px bg-slate-200 dark:bg-slate-800 flex-1" />
-            </div>
-
-            <form onSubmit={handleUnlockWithPasscode} className="space-y-3 pt-1">
-              <input
-                type="password"
-                value={passcode}
-                onChange={(e) => setPasscode(e.target.value)}
-                placeholder="Nhập mã PIN quản trị viên..."
-                className="w-full px-3.5 py-2 text-sm text-center tracking-widest rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              {passcodeError && (
-                <p className="text-xs text-red-500 font-medium">
-                  Mã PIN không chính xác. Hãy thử lại!
-                </p>
-              )}
-              <button
-                type="submit"
-                className="w-full py-2 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition shadow-xs flex items-center justify-center gap-1.5"
-              >
-                <Unlock size={14} />
-                <span>Mở khóa bằng mã PIN</span>
-              </button>
-            </form>
           </div>
         </div>
       ) : (

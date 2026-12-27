@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkRateLimit, sanitizeHttpUrl } from "@/lib/api-security";
 
 export interface JournalYearlyWork {
   year: number;
@@ -59,7 +60,23 @@ export interface JournalInsightsResponse {
 }
 
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 300;
 const insightsCache = new Map<string, { expiresAt: number; data: JournalInsightsResponse }>();
+
+function setInsightsCache(key: string, data: JournalInsightsResponse) {
+  const now = Date.now();
+  if (insightsCache.size >= MAX_CACHE_ENTRIES) {
+    for (const [k, v] of insightsCache.entries()) {
+      if (v.expiresAt <= now) insightsCache.delete(k);
+    }
+    while (insightsCache.size >= MAX_CACHE_ENTRIES) {
+      const oldest = insightsCache.keys().next().value;
+      if (!oldest) break;
+      insightsCache.delete(oldest);
+    }
+  }
+  insightsCache.set(key, { expiresAt: now + CACHE_TTL_MS, data });
+}
 
 const COUNTRY_NAMES: Record<string, string> = {
   US: "Hoa Kỳ",
@@ -192,9 +209,16 @@ async function fetchJsonSafe(url: string, timeoutMs = 8000): Promise<any | null>
 }
 
 export async function GET(request: NextRequest) {
+  const limited = checkRateLimit(request, {
+    namespace: "api-journals-insights",
+    limit: 30,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   const { searchParams } = new URL(request.url);
-  const rawIssn = searchParams.get("issn") || "";
-  const title = (searchParams.get("title") || "").trim();
+  const rawIssn = (searchParams.get("issn") || "").slice(0, 32);
+  const title = (searchParams.get("title") || "").trim().slice(0, 200);
   const issn = normalizeIssn(rawIssn);
 
   if (!issn && title.length < 3) {
@@ -360,7 +384,7 @@ export async function GET(request: NextRequest) {
       found: Boolean(source),
       id: openalexId,
       displayName: source?.display_name,
-      homepageUrl: source?.homepage_url || undefined,
+      homepageUrl: sanitizeHttpUrl(source?.homepage_url) || undefined,
       oaModel,
       oaModelLabel,
       isOa,
@@ -395,10 +419,11 @@ export async function GET(request: NextRequest) {
     fetchedAt: new Date().toISOString()
   };
 
-  insightsCache.set(cacheKey, {
-    expiresAt: Date.now() + CACHE_TTL_MS,
-    data: responseData
-  });
+  setInsightsCache(cacheKey, responseData);
 
-  return NextResponse.json(responseData);
+  return NextResponse.json(responseData, {
+    headers: {
+      "Cache-Control": "public, s-maxage=43200, stale-while-revalidate=86400",
+    },
+  });
 }

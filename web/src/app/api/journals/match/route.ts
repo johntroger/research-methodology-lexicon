@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/api-security";
 import { searchJournals, JournalItemResult } from "@/lib/journal-search";
 
 export interface MatchedPaperEvidence {
@@ -117,9 +118,16 @@ async function fetchJsonSafe(url: string, timeoutMs = 10000): Promise<any | null
 }
 
 export async function POST(request: NextRequest) {
+  const limited = checkRateLimit(request, {
+    namespace: "api-journals-match",
+    limit: 20,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   try {
     const body = await request.json().catch(() => ({}));
-    const title = String(body?.title || "").trim();
+    const title = String(body?.title || "").trim().slice(0, 500);
     const abstract = String(body?.abstract || "").trim().slice(0, 2500);
     const hideFlagged = Boolean(body?.hideFlagged);
 
@@ -285,10 +293,10 @@ export async function POST(request: NextRequest) {
       flaggedCount,
       matches: filteredMatches.slice(0, 12)
     } satisfies JournalMatchResponse);
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Error in /api/journals/match:", err);
     return NextResponse.json(
-      { error: err?.message || "Lỗi hệ thống khi gợi ý tạp chí từ bản thảo." },
+      { error: "Lỗi hệ thống khi gợi ý tạp chí từ bản thảo." },
       { status: 500 }
     );
   }

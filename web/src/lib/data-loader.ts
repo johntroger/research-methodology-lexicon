@@ -16,10 +16,18 @@ function getDataPath(fileName: string): string {
   return localPublicPath;
 }
 
+let cachedTerms: MethodologyTerm[] | null = null;
+let cachedTermsMap: Map<string, MethodologyTerm> | null = null;
+let cachedAcronyms: Record<string, AcademicAcronym> | null = null;
+let cachedSearchIndex: SearchItem[] | null = null;
+let cachedStats: { termsCount: number; acronymsCount: number; totalCount: number } | null = null;
+
 /**
  * Đọc toàn bộ danh sách thuật ngữ phương pháp (Flagship Methodology Terms)
+ * Có cache ở cấp module để tránh đọc & parse lại file 9.48 MB ở mỗi lần gọi.
  */
 export function getAllTerms(): MethodologyTerm[] {
+  if (cachedTerms) return cachedTerms;
   try {
     const filePath = getDataPath("methodology_terms.json");
     if (!fs.existsSync(filePath)) {
@@ -31,7 +39,7 @@ export function getAllTerms(): MethodologyTerm[] {
     const terms = json.terms || [];
 
     // Parse và gán an toàn qua Zod Schema
-    return terms.map((item: any) => {
+    const normalized: MethodologyTerm[] = terms.map((item: any) => {
       const parsed = MethodologyTermSchema.safeParse(item);
       if (parsed.success) {
         return parsed.data as MethodologyTerm;
@@ -84,6 +92,10 @@ export function getAllTerms(): MethodologyTerm[] {
         } as MethodologyTerm;
       }
     });
+
+    cachedTerms = normalized;
+    cachedTermsMap = new Map(normalized.map((t) => [t.id, t]));
+    return normalized;
   } catch (error) {
     console.error("[data-loader] Lỗi khi đọc methodology_terms.json:", error);
     return [];
@@ -91,17 +103,20 @@ export function getAllTerms(): MethodologyTerm[] {
 }
 
 /**
- * Lấy chi tiết một thuật ngữ theo Slug ID
+ * Lấy chi tiết một thuật ngữ theo Slug ID (O(1) qua Map)
  */
 export function getTermById(id: string): MethodologyTerm | undefined {
-  const terms = getAllTerms();
-  return terms.find((t) => t.id === id);
+  if (!cachedTermsMap) {
+    getAllTerms();
+  }
+  return cachedTermsMap?.get(id);
 }
 
 /**
  * Đọc toàn bộ danh sách thuật ngữ viết tắt (Acronyms)
  */
 export function getAllAcronyms(): Record<string, AcademicAcronym> {
+  if (cachedAcronyms) return cachedAcronyms;
   try {
     const filePath = getDataPath("acronyms.json");
     if (!fs.existsSync(filePath)) {
@@ -109,7 +124,8 @@ export function getAllAcronyms(): Record<string, AcademicAcronym> {
     }
     const rawData = fs.readFileSync(filePath, "utf-8");
     const json = JSON.parse(rawData);
-    return json.acronyms || {};
+    cachedAcronyms = json.acronyms || {};
+    return cachedAcronyms!;
   } catch (error) {
     console.error("[data-loader] Lỗi khi đọc acronyms.json:", error);
     return {};
@@ -120,6 +136,7 @@ export function getAllAcronyms(): Record<string, AcademicAcronym> {
  * Lấy danh sách tổng hợp siêu nhẹ để làm Search Index
  */
 export function getSearchIndex(): SearchItem[] {
+  if (cachedSearchIndex) return cachedSearchIndex;
   const terms = getAllTerms();
   const acronyms = getAllAcronyms();
 
@@ -143,18 +160,40 @@ export function getSearchIndex(): SearchItem[] {
     acronym_key: key
   }));
 
-  return [...termItems, ...acronymItems];
+  cachedSearchIndex = [...termItems, ...acronymItems];
+  return cachedSearchIndex;
 }
 
 /**
- * Lấy số lượng thống kê động (Terms count & Acronyms count)
+ * Lấy số lượng thống kê động (ưu tiên đọc metadata.json 0.6 KB thay vì parse 9.48 MB)
  */
 export function getLexiconStats() {
+  if (cachedStats) return cachedStats;
+  try {
+    const metaPath = getDataPath("metadata.json");
+    if (fs.existsSync(metaPath)) {
+      const meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
+      const termsCount = Number(meta?.counts?.terms ?? meta?.total_terms);
+      const acronymsCount = Number(meta?.counts?.acronyms ?? meta?.total_acronyms);
+      if (Number.isFinite(termsCount) && termsCount > 0 && Number.isFinite(acronymsCount)) {
+        cachedStats = {
+          termsCount,
+          acronymsCount,
+          totalCount: termsCount + acronymsCount,
+        };
+        return cachedStats;
+      }
+    }
+  } catch {
+    // fallback to full parse below
+  }
+
   const terms = getAllTerms();
   const acronyms = getAllAcronyms();
-  return {
+  cachedStats = {
     termsCount: terms.length,
     acronymsCount: Object.keys(acronyms).length,
     totalCount: terms.length + Object.keys(acronyms).length
   };
+  return cachedStats;
 }

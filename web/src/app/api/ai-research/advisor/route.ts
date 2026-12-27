@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/api-security";
 
 interface PlanRequest {
   mode: "plan";
@@ -55,20 +56,24 @@ async function callGemini(
     requestedModel,
     "gemini-2.5-flash",
     "gemini-2.0-flash",
-    "gemini-1.5-flash",
   ].filter((m, i, arr) => Boolean(m) && arr.indexOf(m) === i);
 
   for (const model of modelsToTry) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     try {
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemInstruction }] },
           contents: [{ parts: [{ text: userPrompt }] }],
           generationConfig: {
             temperature: 0.35,
+            maxOutputTokens: 2048,
             ...(jsonMode ? { responseMimeType: "application/json" } : {}),
           },
         }),
@@ -238,9 +243,24 @@ Hiện máy chủ chưa kích hoạt \`GEMINI_API_KEY\` để sinh văn bản AI
 }
 
 export async function POST(req: NextRequest) {
+  const limited = checkRateLimit(req, {
+    namespace: "api-ai-research-advisor",
+    limit: 12,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   try {
     const raw = (await req.json()) as Partial<AdvisorRequest>;
     const mode = raw.mode;
+    if (mode === "run_prompt") {
+      const promptLimited = checkRateLimit(req, {
+        namespace: "api-ai-research-run-prompt",
+        limit: 5,
+        windowMs: 60_000,
+      });
+      if (promptLimited) return promptLimited;
+    }
     const language: "vi" | "en" = raw.language === "en" ? "en" : "vi";
 
     if (mode === "plan") {
