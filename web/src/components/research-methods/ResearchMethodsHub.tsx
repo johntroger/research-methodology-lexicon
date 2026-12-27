@@ -265,7 +265,22 @@ const SAMPLE_TOPICS = [
   },
 ];
 
-type HubViewMode = "directory" | "power" | "dag" | "csv" | "compare";
+export type HubViewMode = "directory" | "power" | "dag" | "csv" | "compare";
+
+const METHOD_HUB_TABS: {
+  id: HubViewMode;
+  href: string;
+  vi: string;
+  en: string;
+  zh: string;
+  icon: typeof LayoutGrid;
+}[] = [
+  { id: "directory", href: "/phuong-phap-nghien-cuu", vi: "01. Chẩn đoán & 26 PP", en: "01. 26 Methods", zh: "01. 26 种方法", icon: LayoutGrid },
+  { id: "power", href: "/phuong-phap-nghien-cuu/tinh-co-mau", vi: "02. Tính Cỡ mẫu", en: "02. Sample Size", zh: "02. 样本量计算", icon: Calculator },
+  { id: "dag", href: "/phuong-phap-nghien-cuu/so-do-dag", vi: "03. Sơ đồ DAG", en: "03. Causal DAG", zh: "03. 因果 DAG", icon: GitBranch },
+  { id: "csv", href: "/phuong-phap-nghien-cuu/kiem-toan-csv", vi: "04. Kiểm toán CSV", en: "04. CSV Profiler", zh: "04. CSV 审计", icon: FileSpreadsheet },
+  { id: "compare", href: "/phuong-phap-nghien-cuu/so-sanh", vi: "05. So sánh", en: "05. Compare", zh: "05. 方法对比", icon: Columns2 },
+];
 
 interface RecommendApiResult {
   summary: string;
@@ -282,7 +297,11 @@ interface RecommendApiResult {
   modelUsed?: string;
 }
 
-export default function ResearchMethodsHub() {
+export default function ResearchMethodsHub({
+  initialTab = "directory",
+}: {
+  initialTab?: HubViewMode;
+}) {
   const { lang: siteLang, setLanguage: setSiteLanguage, tx, localizePath } = useLanguage();
   const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
 
@@ -290,7 +309,11 @@ export default function ResearchMethodsHub() {
     setLanguageMode(siteLang === "vi" ? "vi" : "en");
   }, [siteLang]);
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [viewMode, setViewMode] = useState<HubViewMode>("directory");
+  const [viewMode, setViewMode] = useState<HubViewMode>(initialTab);
+
+  useEffect(() => {
+    setViewMode(initialTab);
+  }, [initialTab]);
 
   // Persistent Workspace
   const [workspace, setWorkspace] =
@@ -318,6 +341,15 @@ export default function ResearchMethodsHub() {
   // Comparator
   const [compareA, setCompareA] = useState<string>("cb-sem-pls-sem");
   const [compareB, setCompareB] = useState<string>("fsqca-configurational");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const a = sp.get("a");
+    const b = sp.get("b");
+    if (a && RESEARCH_METHODS.some((m) => m.slug === a)) setCompareA(a);
+    if (b && RESEARCH_METHODS.some((m) => m.slug === b)) setCompareB(b);
+  }, []);
 
   useEffect(() => {
     const dark = initDocumentTheme();
@@ -551,34 +583,35 @@ export default function ResearchMethodsHub() {
               </div>
             </div>
 
-            <div className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold overflow-x-auto max-w-full">
-              {(
-                [
-                  { id: "directory", vi: "01. Chẩn đoán & 26 PP", en: "01. 26 Methods", zh: "01. 26 种方法", icon: LayoutGrid },
-                  { id: "power", vi: "02. Tính Cỡ mẫu", en: "02. Sample Size", zh: "02. 样本量计算", icon: Calculator },
-                  { id: "dag", vi: "03. Sơ đồ DAG", en: "03. Causal DAG", zh: "03. 因果 DAG", icon: GitBranch },
-                  { id: "csv", vi: "04. Kiểm toán CSV", en: "04. CSV Profiler", zh: "04. CSV 审计", icon: FileSpreadsheet },
-                  { id: "compare", vi: "05. So sánh", en: "05. Compare", zh: "05. 方法对比", icon: Columns2 },
-                ] as const
-              ).map((tab) => {
+            <nav
+              aria-label={tx({
+                vi: "Điều hướng các công cụ Phương pháp Nghiên cứu",
+                en: "Research Methods Lab Tabs",
+                zh: "研究方法实验室标签导航",
+              })}
+              className="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold overflow-x-auto max-w-full"
+            >
+              {METHOD_HUB_TABS.map((tab) => {
                 const Icon = tab.icon;
+                const active = viewMode === tab.id;
                 return (
-                  <button
+                  <Link
                     key={tab.id}
-                    type="button"
+                    href={localizePath(tab.href)}
                     onClick={() => setViewMode(tab.id)}
-                    className={`px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
-                      viewMode === tab.id
+                    aria-current={active ? "page" : undefined}
+                    className={`px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 transition whitespace-nowrap ${
+                      active
                         ? "bg-white dark:bg-amber-600 text-amber-700 dark:text-white shadow-xs"
-                        : "text-slate-600 dark:text-slate-400"
+                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
                     <Icon size={13} />
                     <span>{tx({ vi: tab.vi, en: tab.en, zh: tab.zh })}</span>
-                  </button>
+                  </Link>
                 );
               })}
-            </div>
+            </nav>
           </div>
 
           {/* Saved Methodology Workspace Strip */}
@@ -1129,17 +1162,12 @@ export default function ResearchMethodsHub() {
                                   : tx({ vi: "Lưu", en: "Save", zh: "收藏" })}
                               </span>
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setCompareA(m.slug);
-                                setViewMode("compare");
-                                window.scrollTo({ top: 0, behavior: "smooth" });
-                              }}
-                              className="text-[11px] font-semibold text-slate-500 hover:text-amber-700 cursor-pointer"
+                            <Link
+                              href={localizePath(`/phuong-phap-nghien-cuu/so-sanh?a=${m.slug}`)}
+                              className="text-[11px] font-semibold text-slate-500 hover:text-amber-700"
                             >
                               {tx({ vi: "So sánh", en: "Compare", zh: "对比" })}
-                            </button>
+                            </Link>
                           </div>
                           <Link
                             href={localizePath(`/phuong-phap-nghien-cuu/${m.slug}`)}
