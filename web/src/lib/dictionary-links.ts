@@ -168,37 +168,53 @@ export const METHOD_LAB_DICTIONARY_LINKS: Record<"power" | "dag" | "csv", Dictio
   ],
 };
 
-/** Dictionary concepts linked inside Marketing Research Lab (/marketing-lab) by active tab */
+/** Dictionary concepts linked inside Research Lab (/research-lab) by active tab */
 export const MARKETING_LAB_DICTIONARY_LINKS: Record<
-  "pcc" | "boolean" | "database" | "screening",
+  "pcc" | "boolean" | "database" | "screening" | "synthesis" | "protocol",
   DictionaryLinkItem[]
 > = {
   pcc: [
     { slug: "jbi-pcc-framework", labelVi: "JBI PCC Framework", labelEn: "JBI PCC Framework", labelZh: "JBI PCC 框架" },
     { slug: "pico", labelVi: "PICO Framework", labelEn: "PICO Framework", labelZh: "PICO 框架" },
+    { slug: "cimo-logic-context-intervention-mechanism-outcome", labelVi: "CIMO Framework", labelEn: "CIMO Framework", labelZh: "CIMO 框架" },
     { slug: "spider", labelVi: "SPIDER Framework", labelEn: "SPIDER Framework", labelZh: "SPIDER 框架" },
+    { slug: "tccm-framework", labelVi: "TCCM Framework", labelEn: "TCCM Framework", labelZh: "TCCM 框架" },
+    { slug: "finer-criteria", labelVi: "FINER Criteria", labelEn: "FINER Criteria", labelZh: "FINER 评估标准" },
     { slug: "spar-4-slr-protocol", labelVi: "SPAR-4-SLR Protocol", labelEn: "SPAR-4-SLR Protocol", labelZh: "SPAR-4-SLR 协议" },
-    { slug: "inclusion-exclusion-criteria", labelVi: "Inclusion / Exclusion Criteria", labelEn: "Inclusion & Exclusion Criteria", labelZh: "纳入与排除标准" },
   ],
   boolean: [
     { slug: "boolean-search-strategy", labelVi: "Boolean Search Strategy", labelEn: "Boolean Search Strategy", labelZh: "Boolean 布尔检索策略" },
+    { slug: "seed-paper-validation", labelVi: "Seed Paper Validation", labelEn: "Seed Paper Validation", labelZh: "种子文献召回验证" },
     { slug: "prisma-s-search-reporting", labelVi: "PRISMA-S Search Reporting", labelEn: "PRISMA-S", labelZh: "PRISMA-S 检索报告" },
     { slug: "snowballing-citation-chaining", labelVi: "Snowballing (Citation Chaining)", labelEn: "Snowballing", labelZh: "滚雪球引文追踪" },
     { slug: "grey-literature", labelVi: "Grey Literature", labelEn: "Grey Literature", labelZh: "灰色文献" },
-    { slug: "prisma-2020-statement", labelVi: "PRISMA 2020", labelEn: "PRISMA 2020", labelZh: "PRISMA 2020" },
   ],
   database: [
     { slug: "bibliographic-deduplication", labelVi: "Bibliographic Deduplication", labelEn: "Bibliographic Deduplication", labelZh: "文献去重 (Deduplication)" },
     { slug: "prisma-flow-diagram", labelVi: "PRISMA Flow Diagram", labelEn: "PRISMA Flow Diagram", labelZh: "PRISMA 流程图" },
     { slug: "bibliometric-analysis", labelVi: "Bibliometric Analysis", labelEn: "Bibliometric Analysis", labelZh: "文献计量分析" },
-    { slug: "bibliographic-coupling", labelVi: "Bibliographic Coupling", labelEn: "Bibliographic Coupling", labelZh: "文献耦合" },
-    { slug: "co-word-analysis", labelVi: "Co-Word Analysis", labelEn: "Co-Word Analysis", labelZh: "共词分析" },
     { slug: "vosviewer-software", labelVi: "VOSviewer", labelEn: "VOSviewer", labelZh: "VOSviewer" },
+    { slug: "spar-4-slr-protocol", labelVi: "SPAR-4-SLR Protocol", labelEn: "SPAR-4-SLR Protocol", labelZh: "SPAR-4-SLR 协议" },
   ],
   screening: [
     { slug: "active-learning-screening-tfidf", labelVi: "Active Learning Screening (TF-IDF)", labelEn: "Active Learning Screening", labelZh: "主动学习筛选 (TF-IDF)" },
+    { slug: "cohens-kappa-coefficient", labelVi: "Cohen's Kappa (κ)", labelEn: "Cohen's Kappa (κ)", labelZh: "Cohen's κ 一致性" },
+    { slug: "inclusion-exclusion-criteria", labelVi: "Inclusion / Exclusion Criteria", labelEn: "Inclusion & Exclusion Criteria", labelZh: "纳入与排除标准" },
     { slug: "prisma-2020-statement", labelVi: "PRISMA 2020", labelEn: "PRISMA 2020", labelZh: "PRISMA 2020" },
+  ],
+  synthesis: [
+    { slug: "tccm-framework", labelVi: "TCCM Framework", labelEn: "TCCM Framework", labelZh: "TCCM 框架" },
+    { slug: "ado-framework", labelVi: "ADO Framework", labelEn: "ADO Framework", labelZh: "ADO 框架" },
+    { slug: "bibliometric-analysis", labelVi: "Bibliometric Analysis", labelEn: "Bibliometric Analysis", labelZh: "文献计量分析" },
+    { slug: "co-word-analysis", labelVi: "Co-Word Analysis", labelEn: "Co-Word Analysis", labelZh: "共词分析" },
+    { slug: "bibliographic-coupling", labelVi: "Bibliographic Coupling", labelEn: "Bibliographic Coupling", labelZh: "文献耦合" },
+  ],
+  protocol: [
+    { slug: "prisma-2020-statement", labelVi: "PRISMA 2020", labelEn: "PRISMA 2020", labelZh: "PRISMA 2020" },
+    { slug: "prospero-registration", labelVi: "PROSPERO Registration", labelEn: "PROSPERO Registration", labelZh: "PROSPERO 方案注册" },
+    { slug: "osf", labelVi: "Open Science Framework (OSF)", labelEn: "Open Science Framework (OSF)", labelZh: "开放科学框架 (OSF)" },
     { slug: "reproducible-research-workflow", labelVi: "Reproducible Workflow", labelEn: "Reproducible Workflow", labelZh: "可复现科研工作流" },
+    { slug: "ai-disclosure-statement", labelVi: "AI Disclosure Statement", labelEn: "AI Disclosure Statement", labelZh: "AI 使用披露声明" },
   ],
 };
 

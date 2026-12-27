@@ -14,6 +14,18 @@ const nextConfig: NextConfig = {
       { source: "/tra-cuu-tap-chi", destination: "/tap-chi", permanent: true },
       { source: "/ai-research", destination: "/ai-nghien-cuu", permanent: true },
       { source: "/research-methods", destination: "/phuong-phap-nghien-cuu", permanent: true },
+      { source: "/marketing-lab", destination: "/research-lab", permanent: true },
+      { source: "/marketing-lab/pcc", destination: "/research-lab/frameworks", permanent: true },
+      { source: "/marketing-lab/:path*", destination: "/research-lab/:path*", permanent: true },
+      { source: "/database-lab", destination: "/research-lab/data-prisma", permanent: true },
+      { source: "/en/marketing-lab", destination: "/en/research-lab", permanent: true },
+      { source: "/en/marketing-lab/pcc", destination: "/en/research-lab/frameworks", permanent: true },
+      { source: "/en/marketing-lab/:path*", destination: "/en/research-lab/:path*", permanent: true },
+      { source: "/en/database-lab", destination: "/en/research-lab/data-prisma", permanent: true },
+      { source: "/zh/marketing-lab", destination: "/zh/research-lab", permanent: true },
+      { source: "/zh/marketing-lab/pcc", destination: "/zh/research-lab/frameworks", permanent: true },
+      { source: "/zh/marketing-lab/:path*", destination: "/zh/research-lab/:path*", permanent: true },
+      { source: "/zh/database-lab", destination: "/zh/research-lab/data-prisma", permanent: true },
     ];
   },
   async headers() {

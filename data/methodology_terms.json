@@ -70665,10 +70665,157 @@
         "ai-disclosure-statement",
         "reproducible-research-workflow"
       ]
+    },
+    {
+      "id": "tccm-framework",
+      "term": "TCCM Framework (Theory, Context, Characteristics, Methodology)",
+      "vietnamese": "Khung TCCM (Lý thuyết, Bối cảnh, Đặc điểm, Phương pháp)",
+      "vietnamese_variants": [
+        "Khung tổng quan TCCM",
+        "Mô hình TCCM của Paul và Rosado-Serrano"
+      ],
+      "domain_tags": [
+        "Tổng quan Hệ thống (SLR)",
+        "Quản trị Kinh doanh & Marketing"
+      ],
+      "domain_tags_en": [
+        "Systematic Literature Review",
+        "Business & Management"
+      ],
+      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
+      "core_definition": "Khung tổ chức tổng quan hệ thống có cấu trúc do Justin Paul và Alex Rosado-Serrano (2019) phát triển, giúp hệ thống hóa tri thức và xác định khoảng trống nghiên cứu tương lai theo bốn trục: Lý thuyết nền tảng (Theory - T), Bối cảnh nghiên cứu về quốc gia/ngành/giai đoạn (Context - C), Đặc điểm biến số và mối quan hệ nhân quả (Characteristics - C), và Phương pháp thiết kế/phân tích dữ liệu (Methodology - M).",
+      "core_definition_en": "A structured domain-based systematic literature review framework introduced by Justin Paul and Alex Rosado-Serrano (2019) that synthesizes prior knowledge and surfaces future research gaps across four pillars: Theory (T), Context (C), Characteristics of constructs and relationships (C), and Methodology (M).",
+      "operational_mechanism": "Trong giai đoạn trích xuất dữ liệu (Data Extraction) của một bài SLR, nhà nghiên cứu mã hóa từng bài báo đã chọn vào ma trận 4 cột T-C-C-M, thống kê tần suất xuất hiện của từng lý thuyết, quốc gia/ngành hàng và kỹ thuật ước lượng, từ đó chỉ ra chính xác các ô trống chưa được khai phá để đề xuất chương trình nghị sự nghiên cứu (Future Research Agenda).",
+      "operational_mechanism_en": "During data extraction, reviewers code each included study across the four T-C-C-M dimensions, tabulate frequency distributions of theories, empirical contexts, constructs, and methods, and pinpoint under-researched cells to formulate an evidence-backed future research agenda.",
+      "benchmarks": "• Kết hợp chặt chẽ với quy trình tìm kiếm minh bạch như PRISMA 2020 hoặc SPAR-4-SLR.\n• Mỗi trục T-C-C-M cần đi kèm ít nhất một bảng tổng hợp định lượng (tần suất/tỷ lệ %) và các đề xuất câu hỏi nghiên cứu cụ thể cho tương lai.",
+      "benchmarks_en": "• Pair TCCM synthesis with a transparent search protocol such as PRISMA 2020 or SPAR-4-SLR.\n• Support each T-C-C-M pillar with frequency tables and concrete future research questions.",
+      "pitfalls": "• Chỉ liệt kê mô tả rời rạc từng bài báo mà không tổng hợp tỷ lệ phân bố giữa các lý thuyết hoặc bối cảnh, làm mất đi giá trị phát hiện khoảng trống nghiên cứu cốt lõi của TCCM.",
+      "pitfalls_en": "• Treating TCCM as a descriptive study-by-study catalog without cross-tabulating distributions or articulating actionable theoretical and methodological gaps.",
+      "seminal_citation": "Paul, J., & Rosado-Serrano, A. (2019). Gradual internationalization vs born-global/international new venture models: A review and research agenda. International Marketing Review, 36(6), 830–858.",
+      "apa_reference": "Paul, J., & Rosado-Serrano, A. (2019). Gradual internationalization vs born-global/international new venture models: A review and research agenda. International Marketing Review, 36(6), 830–858. https://doi.org/10.1108/IMR-10-2018-0280",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "spar-4-slr-protocol",
+        "ado-framework",
+        "systematic-literature-review",
+        "prisma-2020-statement"
+      ]
+    },
+    {
+      "id": "ado-framework",
+      "term": "ADO Framework (Antecedents, Decisions, Outcomes)",
+      "vietnamese": "Khung ADO (Tiền tố, Quyết định, Kết quả)",
+      "vietnamese_variants": [
+        "Khung tổng hợp ADO",
+        "Mô hình Antecedents-Decisions-Outcomes"
+      ],
+      "domain_tags": [
+        "Tổng quan Hệ thống (SLR)",
+        "Hành vi Tổ chức & Marketing"
+      ],
+      "domain_tags_en": [
+        "Systematic Literature Review",
+        "Management & Marketing"
+      ],
+      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
+      "core_definition": "Khung tổng hợp bằng chứng trong tổng quan hệ thống do Justin Paul và Gabriel Benito (2018) đề xuất, cấu trúc hóa các phát hiện thực nghiệm theo chuỗi nhân quả ba mắt xích: Các yếu tố tiền đề thúc đẩy hoặc cản trở (Antecedents - A), Các quyết định hoặc hành vi trung tâm (Decisions - D), và Các kết quả đầu ra ở cấp độ cá nhân/tổ chức/thị trường (Outcomes - O).",
+      "core_definition_en": "An evidence-synthesis framework proposed by Justin Paul and Gabriel Benito (2018) for organizing systematic review findings along a causal chain of three components: Antecedents (drivers or barriers), Decisions (core strategic or behavioral choices), and Outcomes (individual, firm, or market consequences).",
+      "operational_mechanism": "Người thực hiện tổng quan phân loại toàn bộ các biến độc lập, trung gian và phụ thuộc từ tập bài báo đã sàng lọc vào sơ đồ liên kết A → D → O, giúp trực quan hóa mô hình khái niệm tích hợp (Integrated Conceptual Framework) và nhận diện các mối quan hệ còn thiếu kiểm chứng.",
+      "operational_mechanism_en": "Reviewers map empirical variables from included articles into an A -> D -> O nomological network, synthesizing an integrated conceptual model and revealing untested causal pathways.",
+      "benchmarks": "• Rất hiệu quả khi kết hợp song song với TCCM (mô hình tích hợp ADO-TCCM) để vừa bao quát cơ chế biến số vừa bao quát lý thuyết và phương pháp.",
+      "benchmarks_en": "• Frequently combined with TCCM (integrated ADO-TCCM framework) to cover both nomological variable linkages and broader theoretical/methodological patterns.",
+      "pitfalls": "• Xếp nhầm biến điều tiết (Moderators) hoặc biến bối cảnh (Context) vào nhóm Decisions, làm mờ ranh giới giữa hành động ra quyết định và điều kiện biên.",
+      "pitfalls_en": "• Misclassifying contextual moderators as Decisions, blurring the boundary between focal behavioral choices and boundary conditions.",
+      "seminal_citation": "Paul, J., & Benito, G. R. G. (2018). A review of research on outward foreign direct investment from emerging countries, including China: What do we know, how do we know and where should we be heading? Asia Pacific Business Review, 24(1), 90–115.",
+      "apa_reference": "Paul, J., & Benito, G. R. G. (2018). A review of research on outward foreign direct investment from emerging countries, including China: What do we know, how do we know and where should we be heading? Asia Pacific Business Review, 24(1), 90–115. https://doi.org/10.1080/13602381.2017.1357316",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "tccm-framework",
+        "spar-4-slr-protocol",
+        "systematic-literature-review"
+      ]
+    },
+    {
+      "id": "finer-criteria",
+      "term": "FINER Criteria for Research Questions",
+      "vietnamese": "Bộ tiêu chí FINER Đánh giá Câu hỏi Nghiên cứu",
+      "vietnamese_variants": [
+        "Tiêu chuẩn FINER",
+        "Khung thẩm định câu hỏi nghiên cứu FINER"
+      ],
+      "domain_tags": [
+        "Thiết kế Nghiên cứu",
+        "Xây dựng Câu hỏi Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Research Design",
+        "Research Question Formulation"
+      ],
+      "category": "Research Design & Causal Frameworks",
+      "core_definition": "Bộ năm tiêu chí chuẩn mực do Stephen Hulley và cộng sự (2007) xây dựng nhằm thẩm định chất lượng và tính khả thi của câu hỏi nghiên cứu trước khi triển khai thu thập dữ liệu hoặc tổng quan hệ thống: Khả thi (Feasible), Thú vị với cộng đồng học thuật (Interesting), Mới mẻ (Novel), Đạo đức (Ethical), và Có ý nghĩa thực tiễn/lý thuyết (Relevant).",
+      "core_definition_en": "A five-criterion rubric formulated by Stephen Hulley et al. (2007) to audit the rigor and viability of a research question prior to data collection or systematic review execution: Feasible, Interesting, Novel, Ethical, and Relevant.",
+      "operational_mechanism": "Sau khi cấu trúc hóa câu hỏi nghiên cứu bằng PICO, PCC, CIMO hoặc SPIDER, nhóm tác giả chấm điểm câu hỏi theo từng chữ cái trong FINER để loại bỏ các câu hỏi quá rộng, thiếu dữ liệu kiểm chứng, lặp lại hoàn toàn tổng quan trước đó hoặc tiềm ẩn rủi ro đạo đức.",
+      "operational_mechanism_en": "After structuring a question with PICO, PCC, CIMO, or SPIDER, authors audit it against each FINER dimension to eliminate overly broad scopes, unfeasible data requirements, redundant topics, or ethical risks.",
+      "benchmarks": "• Một câu hỏi đạt chuẩn xuất bản Q1 cần thỏa mãn cả 5 trụ cột FINER, đặc biệt là tính Mới (Novel) được chứng minh bằng việc rà soát không trùng lặp trên OSF/PROSPERO và Scopus.",
+      "benchmarks_en": "• Publication-ready questions satisfy all five FINER pillars, demonstrating Novelty via non-duplication checks on OSF, PROSPERO, and Scopus.",
+      "pitfalls": "• Quá tập trung vào tính mới lạ (Novel) nhưng bỏ qua tính khả thi (Feasible), dẫn đến chuỗi tìm kiếm không đủ bài thực nghiệm hoặc không thể tiếp cận dữ liệu.",
+      "pitfalls_en": "• Prioritizing Novelty at the expense of Feasibility, resulting in insufficient primary studies or inaccessible datasets.",
+      "seminal_citation": "Hulley, S. B., Cummings, S. R., Browner, W. S., Grady, D. G., & Newman, T. B. (2007). Designing clinical research (3rd ed.). Lippincott Williams & Wilkins.",
+      "apa_reference": "Hulley, S. B., Cummings, S. R., Browner, W. S., Grady, D. G., & Newman, T. B. (2007). Designing clinical research (3rd ed.). Lippincott Williams & Wilkins.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "jbi-pcc-framework",
+        "pico",
+        "spider",
+        "cimo"
+      ]
+    },
+    {
+      "id": "seed-paper-validation",
+      "term": "Gold-Standard Seed Paper Validation (Search Sensitivity Check)",
+      "vietnamese": "Kiểm định Độ nhạy Chuỗi Tìm kiếm bằng Bài báo Hạt giống (Seed Papers)",
+      "vietnamese_variants": [
+        "Kiểm định bài báo chuẩn vàng",
+        "Đánh giá độ bao phủ (Recall) chuỗi Boolean"
+      ],
+      "domain_tags": [
+        "Tìm kiếm Tài liệu",
+        "Tổng quan Hệ thống (SLR)"
+      ],
+      "domain_tags_en": [
+        "Literature Search",
+        "Systematic Literature Review"
+      ],
+      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
+      "core_definition": "Kỹ thuật kiểm định khách quan độ nhạy (Sensitivity / Recall) của chiến lược tìm kiếm Boolean trong tổng quan hệ thống bằng cách tập hợp trước một nhóm bài báo kinh điển/chuẩn vàng (Gold-standard seed papers, thường từ 5–10 bài chắc chắn thuộc phạm vi nghiên cứu) và kiểm tra xem chuỗi Boolean có truy xuất đầy đủ 100% các bài này trên cơ sở dữ liệu hay không.",
+      "core_definition_en": "An objective validation procedure for testing the sensitivity (recall) of a Boolean search strategy in systematic reviews by assembling a pre-identified set of 5–10 gold-standard seed papers known to meet eligibility criteria and verifying whether the search string retrieves 100% of them.",
+      "operational_mechanism": "Nếu bất kỳ bài báo hạt giống nào bị lọt (Missed), nhà nghiên cứu trích xuất tiêu đề, tóm tắt và từ khóa tác giả của bài bị lọt đó để phát hiện các từ đồng nghĩa còn thiếu, cập nhật vào nhóm toán tử OR của chuỗi Boolean và chạy lại vòng kiểm định cho đến khi đạt độ nhạy mục tiêu.",
+      "operational_mechanism_en": "Whenever a seed paper is missed, reviewers inspect its title, abstract, and author keywords to identify missing synonyms, expand the relevant OR synonym block, and re-run validation until target recall is achieved.",
+      "benchmarks": "• Ngưỡng khuyến nghị cho tổng quan hệ thống chuẩn Q1: Độ bao phủ bài hạt giống (Seed Recall) đạt 90%–100% trước khi khóa chiến lược tìm kiếm chính thức theo PRISMA-S.",
+      "benchmarks_en": "• Q1 systematic reviews typically target 90%–100% seed-paper recall before locking the formal PRISMA-S search strategy.",
+      "pitfalls": "• Chỉ chạy thử chuỗi Boolean rồi ước lượng cảm tính dựa trên tổng số kết quả (hits) mà không kiểm chứng bằng seed papers, dẫn đến bỏ sót các nghiên cứu nền tảng vì thiếu một từ đồng nghĩa quan trọng.",
+      "pitfalls_en": "• Judging a search string solely by total hit volume without testing against seed papers, risking omission of seminal studies due to a missing synonym.",
+      "seminal_citation": "Bramer, W. M., de Jonge, G. B., Rethlefsen, M. L., Mast, F., & Kleijnen, J. (2018). A systematic approach to searching: An efficient and complete method to develop literature searches. Journal of the Medical Library Association, 106(4), 531–541.",
+      "apa_reference": "Bramer, W. M., de Jonge, G. B., Rethlefsen, M. L., Mast, F., & Kleijnen, J. (2018). A systematic approach to searching: An efficient and complete method to develop literature searches. Journal of the Medical Library Association, 106(4), 531–541. https://doi.org/10.5195/jmla.2018.283",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "boolean-search-strategy",
+        "prisma-s-search-reporting",
+        "snowballing-citation-chaining",
+        "systematic-literature-review"
+      ]
     }
   ],
-  "last_updated": "2026-11-19T02:36:18.301Z",
-  "version": "11.0-peer-reviewed-bilingual-complete",
-  "count": 1725,
-  "total_terms": 1752
+  "last_updated": "2026-12-28T06:10:00.000Z",
+  "version": "11.1-research-lab-lexicon-enriched",
+  "count": 1729,
+  "total_terms": 1756
 }

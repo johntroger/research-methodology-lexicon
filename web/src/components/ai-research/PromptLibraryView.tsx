@@ -57,7 +57,7 @@ const PROMPT_NOTES_ZH: Record<
     antiHallucinationNote: "明确禁止生成引文，确保模型聚焦于研究问题结构与核心术语。",
     verificationSteps: [
       "对照所属领域 Q1 期刊标题与摘要中的常用表达，核查每个 Concept 关键词是否规范。",
-      "将精炼后的关键词带入营销实验室（/zh/marketing-lab?lab=pcc）构建 Boolean 检索式。",
+      "将精炼后的关键词带入科研实验室（/zh/research-lab/frameworks）构建 Boolean 检索式。",
     ],
   },
   "boolean-scopus-wos": {

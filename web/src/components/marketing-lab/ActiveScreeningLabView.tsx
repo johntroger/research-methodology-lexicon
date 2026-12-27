@@ -9,20 +9,35 @@ import {
   Sparkles,
   ExternalLink,
   TrendingUp,
+  HelpCircle,
+  Undo2,
+  ArrowRight,
+  Highlighter,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
+import DualKappaPanel from "@/components/marketing-lab/DualKappaPanel";
 import {
   ScreeningDoc,
   SAMPLE_SCOPUS_WOS_RECORDS,
   deduplicateAndAuditRecords,
   rankScreeningPool,
 } from "@/lib/marketing-lab-algorithms";
+import { ScreeningDecisionValue } from "@/lib/research-lab-algorithms";
+
+const EXCLUSION_REASONS = [
+  { id: "wrong-pop", vi: "Sai đối tượng (Wrong Population)", en: "Wrong Population", zh: "研究对象不符" },
+  { id: "wrong-concept", vi: "Sai khái niệm/can thiệp (Wrong Concept)", en: "Wrong Concept / Intervention", zh: "核心概念/干预不符" },
+  { id: "wrong-context", vi: "Sai bối cảnh (Wrong Context)", en: "Wrong Context", zh: "研究情境不符" },
+  { id: "wrong-design", vi: "Phi thực nghiệm / Editorial", en: "Non-empirical / Editorial", zh: "非实证/社论" },
+  { id: "non-english", vi: "Khác ngôn ngữ / Thiếu toàn văn", en: "Non-English / No Full-text", zh: "非英文/无全文" },
+];
 
 interface ActiveScreeningLabViewProps {
   languageMode: SupportedLanguage;
   incomingDocs: ScreeningDoc[] | null;
   onStatsUpdated?: (stats: { included: number; excluded: number }) => void;
+  onSendToSynthesis?: (includedDocs: ScreeningDoc[]) => void;
   onToast: (msg: string) => void;
 }
 
@@ -42,6 +57,7 @@ export default function ActiveScreeningLabView({
   languageMode,
   incomingDocs,
   onStatsUpdated,
+  onSendToSynthesis,
   onToast,
 }: ActiveScreeningLabViewProps) {
   const t = (vi: string, en: string, zh: string) =>
@@ -50,41 +66,102 @@ export default function ActiveScreeningLabView({
     incomingDocs && incomingDocs.length > 0 ? incomingDocs : DEFAULT_DOCS
   );
   const [decisions, setDecisions] = useState<
-    Record<string, "include" | "exclude">
+    Record<string, ScreeningDecisionValue>
   >({});
+  const [exclusionReasons, setExclusionReasons] = useState<Record<string, string>>({});
+  const [selectedReason, setSelectedReason] = useState(EXCLUSION_REASONS[0].id);
   const [decisionOrder, setDecisionOrder] = useState<string[]>([]);
+  const [includeHighlightText, setIncludeHighlightText] = useState("impulse, trust, greenwashing, livestream");
+  const [excludeHighlightText, setExcludeHighlightText] = useState("editorial, review, protocol");
 
   useEffect(() => {
     if (incomingDocs && incomingDocs.length > 0) {
       setDocs(incomingDocs);
       setDecisions({});
+      setExclusionReasons({});
       setDecisionOrder([]);
     }
   }, [incomingDocs]);
 
+  const binaryDecisions = useMemo(() => {
+    const out: Record<string, "include" | "exclude"> = {};
+    for (const [k, v] of Object.entries(decisions)) {
+      if (v === "include" || v === "exclude") out[k] = v;
+    }
+    return out;
+  }, [decisions]);
+
   const ranked = useMemo(
-    () => rankScreeningPool(docs, decisions, decisionOrder),
-    [docs, decisions, decisionOrder]
+    () => rankScreeningPool(docs, binaryDecisions, decisionOrder),
+    [docs, binaryDecisions, decisionOrder]
   );
 
-  const handleDecide = (id: string, verdict: "include" | "exclude") => {
+  const handleDecide = (id: string, verdict: ScreeningDecisionValue) => {
     const nextDecisions = { ...decisions, [id]: verdict };
     const nextOrder = decisionOrder.includes(id)
       ? decisionOrder
       : [...decisionOrder, id];
     setDecisions(nextDecisions);
     setDecisionOrder(nextOrder);
+    if (verdict === "exclude") {
+      setExclusionReasons((prev) => ({ ...prev, [id]: selectedReason }));
+    }
 
     const inc = Object.values(nextDecisions).filter((v) => v === "include").length;
     const exc = Object.values(nextDecisions).filter((v) => v === "exclude").length;
     onStatsUpdated?.({ included: inc, excluded: exc });
   };
 
+  const handleUndo = () => {
+    if (decisionOrder.length === 0) return;
+    const lastId = decisionOrder[decisionOrder.length - 1];
+    const nextOrder = decisionOrder.slice(0, -1);
+    const nextDecisions = { ...decisions };
+    delete nextDecisions[lastId];
+    setDecisions(nextDecisions);
+    setDecisionOrder(nextOrder);
+    onToast(t("Đã hoàn tác quyết định gần nhất", "Undid last screening decision", "已撤销上一条筛选决定"));
+  };
+
   const handleReset = () => {
     setDecisions({});
+    setExclusionReasons({});
     setDecisionOrder([]);
     onStatsUpdated?.({ included: 0, excluded: 0 });
     onToast(t("Đã đặt lại phiên sàng lọc", "Screening session reset", "已重置筛选会话"));
+  };
+
+  const renderHighlighted = (text: string) => {
+    const incTerms = includeHighlightText
+      .split(/[,;]+/)
+      .map((s) => s.trim().toLowerCase())
+      .filter((s) => s.length >= 2);
+    const excTerms = excludeHighlightText
+      .split(/[,;]+/)
+      .map((s) => s.trim().toLowerCase())
+      .filter((s) => s.length >= 2);
+    const allTerms = [...incTerms, ...excTerms];
+    if (allTerms.length === 0) return text;
+    const escaped = allTerms.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const regex = new RegExp(`(${escaped.join("|")})`, "gi");
+    return text.split(regex).map((part, idx) => {
+      const lower = part.toLowerCase();
+      if (incTerms.includes(lower)) {
+        return (
+          <mark key={idx} className="px-1 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 font-semibold">
+            {part}
+          </mark>
+        );
+      }
+      if (excTerms.includes(lower)) {
+        return (
+          <mark key={idx} className="px-1 rounded bg-rose-100 dark:bg-rose-900/60 text-rose-900 dark:text-rose-200 font-semibold">
+            {part}
+          </mark>
+        );
+      }
+      return <React.Fragment key={idx}>{part}</React.Fragment>;
+    });
   };
 
   const handleExportIncluded = () => {
@@ -169,7 +246,24 @@ export default function ActiveScreeningLabView({
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {onSendToSynthesis && (
+              <button
+                type="button"
+                onClick={() => {
+                  const included = docs.filter((d) => decisions[d.id] === "include");
+                  if (included.length === 0) {
+                    onToast(t("Hãy chọn ít nhất 1 bài Include trước", "Include at least 1 paper first", "请先至少纳入 1 篇文献"));
+                    return;
+                  }
+                  onSendToSynthesis(included);
+                }}
+                className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>{t("Chuyển sang Bước 05 (Synthesis)", "Send to Step 05 (Synthesis)", "送入步骤 05（合成分析）")}</span>
+                <ArrowRight size={13} />
+              </button>
+            )}
             <button
               type="button"
               onClick={handleExportIncluded}
@@ -177,6 +271,15 @@ export default function ActiveScreeningLabView({
             >
               <Download size={13} />
               <span>{t("Xuất CSV bài chọn", "Export Included CSV", "导出已纳入 CSV")}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleUndo}
+              disabled={decisionOrder.length === 0}
+              className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 disabled:opacity-40 text-slate-700 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+            >
+              <Undo2 size={13} />
+              <span>{t("Hoàn tác (Z)", "Undo (Z)", "撤销 (Z)")}</span>
             </button>
             <button
               type="button"
@@ -248,12 +351,12 @@ export default function ActiveScreeningLabView({
               </div>
 
               <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white leading-snug">
-                {topCandidate.title}
+                {renderHighlighted(topCandidate.title)}
               </h3>
 
               {topCandidate.abstract ? (
                 <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                  {topCandidate.abstract}
+                  {renderHighlighted(topCandidate.abstract)}
                 </p>
               ) : (
                 <p className="text-xs italic text-slate-400">
@@ -282,40 +385,67 @@ export default function ActiveScreeningLabView({
                 </div>
               )}
 
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleDecide(topCandidate.id, "include")}
-                    className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition"
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-semibold text-slate-500">
+                    {t("Lý do loại PRISMA:", "PRISMA Exclusion Reason:", "PRISMA 排除理由：")}
+                  </span>
+                  <select
+                    value={selectedReason}
+                    onChange={(e) => setSelectedReason(e.target.value)}
+                    className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-800 dark:text-slate-200"
                   >
-                    <CheckCircle2 size={16} />
-                    <span>{t("Chọn (Include)", "Include (Relevant)", "纳入（相关）")}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDecide(topCandidate.id, "exclude")}
-                    className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition"
-                  >
-                    <XCircle size={16} />
-                    <span>{t("Loại (Exclude)", "Exclude (Irrelevant)", "排除（不相关）")}</span>
-                  </button>
+                    {EXCLUSION_REASONS.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {t(r.vi, r.en, r.zh)}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
-                {topCandidate.doi && (
-                  <a
-                    href={
-                      topCandidate.doi.startsWith("http")
-                        ? topCandidate.doi
-                        : `https://doi.org/${topCandidate.doi}`
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1"
-                  >
-                    DOI <ExternalLink size={12} />
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleDecide(topCandidate.id, "include")}
+                      className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
+                    >
+                      <CheckCircle2 size={16} />
+                      <span>{t("Chọn (Include)", "Include", "纳入")}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDecide(topCandidate.id, "maybe")}
+                      className="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
+                    >
+                      <HelpCircle size={16} />
+                      <span>{t("Cân nhắc (Maybe)", "Maybe", "待定")}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDecide(topCandidate.id, "exclude")}
+                      className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
+                    >
+                      <XCircle size={16} />
+                      <span>{t("Loại (Exclude)", "Exclude", "排除")}</span>
+                    </button>
+                  </div>
+
+                  {topCandidate.doi && (
+                    <a
+                      href={
+                        topCandidate.doi.startsWith("http")
+                          ? topCandidate.doi
+                          : `https://doi.org/${topCandidate.doi}`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1"
+                    >
+                      DOI <ExternalLink size={12} />
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ) : (
@@ -428,8 +558,52 @@ export default function ActiveScreeningLabView({
               "在主动学习系统综述（如 ASReview）中，研究团队通常会预先设定停止阈值（例如连续排除 50–100 篇不相关文献），并在 PRISMA 报告中透明披露。"
             )}
           </div>
+
+          {/* Keyword Highlighter Controls */}
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+            <div className="font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5">
+              <Highlighter size={13} className="text-emerald-600" />
+              {t("Tô màu từ khóa sàng lọc nhanh", "Keyword Highlighter", "筛选关键词高亮")}
+            </div>
+            <div className="space-y-1.5">
+              <input
+                type="text"
+                value={includeHighlightText}
+                onChange={(e) => setIncludeHighlightText(e.target.value)}
+                placeholder="Include keywords (green)..."
+                className="w-full px-2.5 py-1.5 rounded-lg border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-slate-900 text-[11px]"
+              />
+              <input
+                type="text"
+                value={excludeHighlightText}
+                onChange={(e) => setExcludeHighlightText(e.target.value)}
+                placeholder="Exclude keywords (red)..."
+                className="w-full px-2.5 py-1.5 rounded-lg border border-rose-300 dark:border-rose-800 bg-white dark:bg-slate-900 text-[11px]"
+              />
+            </div>
+            {Object.keys(exclusionReasons).length > 0 && (
+              <div className="pt-1.5 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500">
+                {t("Thống kê lý do loại:", "Exclusion breakdown:", "排除理由统计：")}{" "}
+                {EXCLUSION_REASONS.map((r) => {
+                  const cnt = Object.values(exclusionReasons).filter((x) => x === r.id).length;
+                  return cnt > 0 ? `${t(r.vi, r.en, r.zh)}: ${cnt}` : null;
+                })
+                  .filter(Boolean)
+                  .join(" · ")}
+              </div>
+            )}
+          </div>
         </aside>
       </div>
+
+      {/* Dual-Reviewer Cohen's Kappa & Conflict Resolver */}
+      <DualKappaPanel
+        languageMode={languageMode}
+        docs={docs}
+        reviewerADecisions={decisions}
+        onResolveConflict={(docId, verdict) => handleDecide(docId, verdict)}
+        onToast={onToast}
+      />
     </div>
   );
 }

@@ -10,9 +10,12 @@ import {
   ArrowRight,
   FileSpreadsheet,
   Tags,
+  ShieldAlert,
+  Loader2,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
+import PrismaDiagramStudio from "@/components/marketing-lab/PrismaDiagramStudio";
 import {
   ParsedBibRecord,
   ScreeningDoc,
@@ -22,6 +25,11 @@ import {
   buildCleanCsv,
   buildVosviewerThesaurusTxt,
 } from "@/lib/marketing-lab-algorithms";
+import {
+  parseWosPlainText,
+  buildCleanBibtex,
+  buildCleanRis,
+} from "@/lib/research-lab-algorithms";
 
 interface DataCleaningPrismaViewProps {
   languageMode: SupportedLanguage;
@@ -49,18 +57,79 @@ export default function DataCleaningPrismaView({
   const t = (vi: string, en: string, zh: string) =>
     tx(languageMode, { vi, en, zh });
   const [records, setRecords] = useState<ParsedBibRecord[]>([]);
+  const [retractionLoading, setRetractionLoading] = useState(false);
+  const [retractedDois, setRetractedDois] = useState<Record<string, boolean>>({});
 
   const audit = useMemo(() => {
     if (records.length === 0) return null;
     return deduplicateAndAuditRecords(records);
   }, [records]);
 
+  const retractedCount = useMemo(() => {
+    if (!audit) return 0;
+    return audit.uniqueRecords.filter(
+      (r) => r.doi && retractedDois[r.doi.toLowerCase().trim()]
+    ).length;
+  }, [audit, retractedDois]);
+
+  const handleRetractionCheck = async () => {
+    if (!audit) return;
+    const dois = audit.uniqueRecords
+      .map((r) => r.doi?.trim())
+      .filter((d): d is string => Boolean(d && d.startsWith("10.")));
+    if (dois.length === 0) {
+      onToast(
+        t(
+          "Tập dữ liệu không có DOI hợp lệ để kiểm tra Retraction",
+          "No valid DOIs found for retraction audit",
+          "当前数据集中没有可供核查的有效 DOI"
+        )
+      );
+      return;
+    }
+    setRetractionLoading(true);
+    try {
+      const res = await fetch("/api/research-lab/retraction-check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ dois }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        onToast(json.error || "Retraction check failed");
+      } else {
+        const nextFlags: Record<string, boolean> = {};
+        for (const [doi, info] of Object.entries(json.flags || {})) {
+          if ((info as { isRetracted?: boolean })?.isRetracted) {
+            nextFlags[doi.toLowerCase()] = true;
+          }
+        }
+        setRetractedDois(nextFlags);
+        onToast(
+          t(
+            `Đã kiểm tra ${json.checkedCount} DOI trên OpenAlex · Phát hiện ${json.retractedCount} bài bị rút`,
+            `Audited ${json.checkedCount} DOIs on OpenAlex · ${json.retractedCount} retracted`,
+            `已核查 ${json.checkedCount} 个 DOI · 发现 ${json.retractedCount} 篇撤稿文献`
+          )
+        );
+      }
+    } catch {
+      onToast(t("Lỗi kết nối OpenAlex", "OpenAlex connection error", "连接 OpenAlex 失败"));
+    } finally {
+      setRetractionLoading(false);
+    }
+  };
+
   const handleFileUpload = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
     const loaded: ParsedBibRecord[] = [];
     for (const file of Array.from(files)) {
       const text = await file.text();
-      const parsed = parseBibOrCsvFile(file.name, text);
+      const lower = file.name.toLowerCase();
+      const parsed =
+        lower.endsWith(".txt") || lower.endsWith(".ciw")
+          ? parseWosPlainText(text)
+          : parseBibOrCsvFile(file.name, text);
       loaded.push(...parsed);
     }
     if (loaded.length === 0) {
@@ -402,6 +471,54 @@ export default function DataCleaningPrismaView({
                     <span>{t("Tải thesaurus.txt", "Download thesaurus.txt", "下载 thesaurus.txt")}</span>
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    downloadBlob(
+                      buildCleanBibtex(audit.uniqueRecords),
+                      "clean_deduplicated_records.bib",
+                      "text/plain;charset=utf-8;"
+                    );
+                    onToast(t("Đã tải file BibTeX (.bib)!", "Exported clean BibTeX (.bib)!", "已导出干净 BibTeX（.bib）！"));
+                  }}
+                  className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Download size={13} />
+                  BibTeX
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    downloadBlob(
+                      buildCleanRis(audit.uniqueRecords),
+                      "clean_deduplicated_records.ris",
+                      "text/plain;charset=utf-8;"
+                    );
+                    onToast(t("Đã tải file RIS (.ris)!", "Exported clean RIS (.ris)!", "已导出干净 RIS（.ris）！"));
+                  }}
+                  className="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Download size={13} />
+                  RIS
+                </button>
+
+                <button
+                  type="button"
+                  disabled={retractionLoading}
+                  onClick={handleRetractionCheck}
+                  className="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  {retractionLoading ? <Loader2 size={13} className="animate-spin" /> : <ShieldAlert size={13} />}
+                  <span>
+                    {t(
+                      `Kiểm tra Retraction (${retractedCount})`,
+                      `Retraction Audit (${retractedCount})`,
+                      `撤稿核查 (${retractedCount})`
+                    )}
+                  </span>
+                </button>
               </div>
 
               {onSendToScreening && (
@@ -435,6 +552,17 @@ export default function DataCleaningPrismaView({
             </div>
           </div>
         )}
+      </div>
+
+      {/* Publication-ready PRISMA 2020 & SPAR-4-SLR SVG/PNG/Mermaid/TikZ Studio */}
+      <div className="p-5 border-t border-slate-200 dark:border-slate-800">
+        <PrismaDiagramStudio
+          languageMode={languageMode}
+          initialIdentified={audit?.identifiedTotal || 0}
+          initialDuplicates={audit?.duplicatesRemoved || 0}
+          initialRetracted={retractedCount}
+          onToast={onToast}
+        />
       </div>
     </section>
   );

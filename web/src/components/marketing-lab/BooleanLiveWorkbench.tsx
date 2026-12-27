@@ -24,6 +24,7 @@ import {
 } from "@/lib/marketing-lab-algorithms";
 import { type SupportedLanguage, tx, useLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
+import SeedAndSnowballPanel from "@/components/marketing-lab/SeedAndSnowballPanel";
 
 interface LiveWorkItem {
   id: string;
@@ -680,6 +681,26 @@ export default function BooleanLiveWorkbench({
             </div>
           </div>
         )}
+
+        <SeedAndSnowballPanel
+          languageMode={activeLang}
+          queryText={queryText}
+          onAppendKeyword={(term) => {
+            const next = queryText.trim()
+              ? `${queryText.trim()} OR ${term}`
+              : term;
+            onChangeQueryText(next);
+            onToast(
+              t(
+                `Đã thêm từ khóa ${term} vào chuỗi Boolean`,
+                `Appended ${term} to Boolean query`,
+                `已将 ${term} 追加到布尔检索式`
+              )
+            );
+          }}
+          onSendToScreening={onSendToScreening}
+          onToast={onToast}
+        />
       </div>
     </section>
   );

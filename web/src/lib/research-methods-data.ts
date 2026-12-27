@@ -1236,7 +1236,7 @@ export const RESEARCH_METHODS: ResearchMethodItem[] = [
     ],
     relatedDictTerms: [{ id: "systematic-literature-review", label: "PRISMA 2020" }],
     relatedAiRoute: {
-      href: "/marketing-lab?lab=boolean",
+      href: "/research-lab/boolean",
       labelVi: "Thực hành chuỗi Boolean",
       labelEn: "Practice Boolean strings",
     },
@@ -1287,9 +1287,9 @@ export const RESEARCH_METHODS: ResearchMethodItem[] = [
     ],
     relatedDictTerms: [{ id: "systematic-literature-review", label: "Systematic Review" }],
     relatedAiRoute: {
-      href: "/marketing-lab?lab=pcc",
-      labelVi: "Thực hành PCC Lab",
-      labelEn: "Open PCC Lab",
+      href: "/research-lab/frameworks",
+      labelVi: "Thực hành Frameworks Lab",
+      labelEn: "Open Frameworks Lab",
     },
   },
   {
@@ -1389,9 +1389,9 @@ export const RESEARCH_METHODS: ResearchMethodItem[] = [
     ],
     relatedDictTerms: [{ id: "systematic-literature-review", label: "Systematic Review" }],
     relatedAiRoute: {
-      href: "/marketing-lab?lab=database",
-      labelVi: "Thực hành Database Lab",
-      labelEn: "Open Database Lab",
+      href: "/research-lab/data-prisma",
+      labelVi: "Thực hành Data & PRISMA Lab",
+      labelEn: "Open Data & PRISMA Lab",
     },
   },
 

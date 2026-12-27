@@ -218,9 +218,9 @@ export const WORKFLOW_STAGES: WorkflowStage[] = [
     recommendedToolIds: ["consensus", "elicit", "claude", "chatgpt"],
     ecosystemLinks: [
       {
-        labelVi: "Thực hành khung PCC (Marketing Lab)",
-        labelEn: "Practice PCC Framework (Marketing Lab)",
-        href: "/marketing-lab?lab=pcc",
+        labelVi: "Thực hành đa khung PCC/PICO/CIMO (Research Lab)",
+        labelEn: "Practice Frameworks (Research Lab)",
+        href: "/research-lab/frameworks",
       },
       {
         labelVi: "Tra cứu Research Gap trong Từ điển",
@@ -280,14 +280,14 @@ export const WORKFLOW_STAGES: WorkflowStage[] = [
     ],
     ecosystemLinks: [
       {
-        labelVi: "Thực hành chuỗi Boolean (Marketing Lab)",
-        labelEn: "Practice Boolean Queries (Marketing Lab)",
-        href: "/marketing-lab?lab=boolean",
+        labelVi: "Thực hành chuỗi Boolean & Seed Check (Research Lab)",
+        labelEn: "Practice Boolean & Seed Check (Research Lab)",
+        href: "/research-lab/boolean",
       },
       {
-        labelVi: "Hiểu 9 trường metadata (Database Lab)",
-        labelEn: "Learn 9 Metadata Fields (Database Lab)",
-        href: "/marketing-lab?lab=database",
+        labelVi: "Khử trùng & PRISMA 2020 SVG (Research Lab)",
+        labelEn: "Deduplication & PRISMA 2020 SVG (Research Lab)",
+        href: "/research-lab/data-prisma",
       },
     ],
   },
@@ -1023,11 +1023,11 @@ Please help me:
 Strict constraint: Do NOT invent author names, publication years, or DOIs. Focus solely on methodological framing and terminology.`,
     verificationStepsVi: [
       "Kiểm tra xem thuật ngữ Concept có đúng tên gọi phổ biến trên các bài báo Q1 trong ngành không.",
-      "Đưa bộ từ khóa sang Marketing Lab (/marketing-lab?lab=pcc) để rà soát và chuyển thành chuỗi Boolean.",
+      "Đưa bộ từ khóa sang Research Lab (/research-lab/frameworks) để rà soát và chuyển thành chuỗi Boolean.",
     ],
     verificationStepsEn: [
       "Verify each Concept keyword against terminology actually used in Q1 titles/abstracts.",
-      "Move the refined terms into Marketing Lab (/marketing-lab?lab=pcc) to build Boolean syntax.",
+      "Move the refined terms into Research Lab (/research-lab/frameworks) to build Boolean syntax.",
     ],
     antiHallucinationNoteVi: "Chặn hoàn toàn yêu cầu trích dẫn để AI tập trung vào tư duy cấu trúc.",
     antiHallucinationNoteEn: "Explicitly blocks citation generation so the model stays focused on structure.",

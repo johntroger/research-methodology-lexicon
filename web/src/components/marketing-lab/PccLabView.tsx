@@ -36,9 +36,12 @@ import {
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import { removeVietnameseTones } from "@/lib/vietnamese-normalizer";
 import PccAutoExtractorPanel from "@/components/marketing-lab/PccAutoExtractorPanel";
+import MultiFrameworkStudioPanel from "@/components/marketing-lab/MultiFrameworkStudioPanel";
+import { ResearchDomainId } from "@/lib/research-lab-domains";
 
 interface PccLabViewProps {
   languageMode: SupportedLanguage;
+  domainId?: ResearchDomainId;
   onToast: (msg: string) => void;
   onHandoffToBoolean: (payload: HandoffPayload) => void;
   savedTopicText?: string;
@@ -292,6 +295,7 @@ function TermCombobox({
 
 export default function PccLabView({
   languageMode,
+  domainId = "marketing",
   onToast,
   onHandoffToBoolean,
   savedTopicText = "",
@@ -709,6 +713,14 @@ export default function PccLabView({
 
   return (
     <div className="space-y-8">
+      {/* Multi-Framework Studio (PCC, PICO, CIMO, SPIDER, TCCM + FINER Auditor) */}
+      <MultiFrameworkStudioPanel
+        languageMode={languageMode}
+        domainId={domainId}
+        onHandoffToBoolean={onHandoffToBoolean}
+        onToast={onToast}
+      />
+
       {/* Algorithmic Bilingual PCC Auto-Extractor */}
       <PccAutoExtractorPanel
         languageMode={languageMode}
