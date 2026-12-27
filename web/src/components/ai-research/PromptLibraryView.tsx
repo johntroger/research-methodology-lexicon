@@ -12,6 +12,7 @@ import {
   Play,
   Loader2,
   Sliders,
+  Download,
 } from "lucide-react";
 import {
   ACADEMIC_PROMPTS,
@@ -24,6 +25,11 @@ import { AI_PROMPT_ZH, PROMPT_CATEGORY_ZH } from "@/lib/i18n/zh-overlays/ai-rese
 import { useAiConfig } from "@/lib/ai-config";
 import { getProviderDisplayName } from "@/lib/ai-provider-client";
 import AiEngineSwitcher from "@/components/AiEngineSwitcher";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 
 interface PromptLibraryViewProps {
   languageMode: SupportedLanguage;
@@ -711,7 +717,45 @@ export default function PromptLibraryView({
                               )}
                         </span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const md = [
+                              `# ${t(p.titleVi, p.titleEn, AI_PROMPT_ZH[p.id]?.title ?? p.titleEn)}`,
+                              "",
+                              `## ${t("Kết quả phân tích", "Analysis Output", "分析输出")}`,
+                              "",
+                              runOut.output,
+                              ...(runOut.verificationReminders?.length
+                                ? [
+                                    "",
+                                    `## ${t("Lưu ý kiểm chứng", "Verification Reminders", "核验提醒")}`,
+                                    ...runOut.verificationReminders.map((r) => `- ${r}`),
+                                  ]
+                                : []),
+                              buildLocalExportFooter(languageMode),
+                            ].join("\n");
+                            if (
+                              downloadTextFile(
+                                md,
+                                makeReportFilename("prompt-analysis", p.id, "md")
+                              )
+                            ) {
+                              onToast(
+                                t(
+                                  "Đã tải file kết quả (.md) về máy",
+                                  "Downloaded output (.md)",
+                                  "已下载结果文件 (.md)"
+                                )
+                              );
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer"
+                        >
+                          <Download size={12} />
+                          <span>{t("Tải (.md)", "Download (.md)", "下载 (.md)")}</span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => handleCopy(`${p.id}-out`, runOut.output)}

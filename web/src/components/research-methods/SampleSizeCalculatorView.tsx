@@ -5,6 +5,7 @@ import {
   Calculator,
   Copy,
   Check,
+  Download,
   Sparkles,
   TrendingUp,
   Code2,
@@ -13,6 +14,11 @@ import {
   BookOpen,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 import {
   SAMPLE_DESIGNS,
   DEFAULT_SAMPLE_PARAMS,
@@ -720,18 +726,57 @@ export default function SampleSizeCalculatorView({
                   )}
                 </span>
               </span>
-              <button
-                type="button"
-                onClick={() => copyItem("just", `${justificationText}\n\nReference:\n${result.seminalApa}`, true)}
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
-              >
-                {copiedKey === "just" ? <Check size={12} /> : <Copy size={12} />}
-                <span>
-                  {copiedKey === "just"
-                    ? t("Đã chép & Lưu", "Copied & Saved", "已复制并保存")
-                    : t("Chép & Lưu", "Copy & Save", "复制并保存")}
-                </span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const md = [
+                      `# ${t("Báo cáo Tính Cỡ mẫu & Power", "Sample Size & Power Analysis Report", "样本量与统计功效分析报告")}`,
+                      "",
+                      `- **${tx(languageMode, { vi: result.primaryLabelVi, en: result.primaryLabelEn, zh: result.primaryLabelZh })}**: ${result.primaryValue}`,
+                      `- **${t("Mục tiêu thu thập (đã bù hao hụt)", "Target Recruitment (Buffered)", "建议目标样本量（含缓冲）")}**: n = ${result.recommendedN.toLocaleString()}`,
+                      `- **Formula**: ${result.formulaNote}`,
+                      "",
+                      `## ${t("Giải trình chuẩn Q1 (Methods)", "Q1 Methods Justification", "Q1 Methods 论证段落")}`,
+                      justificationText,
+                      "",
+                      `## Reference`,
+                      result.seminalApa,
+                      "",
+                      `## G*Power 3.1`,
+                      "```",
+                      result.gpowerSpec.copyText,
+                      "```",
+                      "",
+                      `## Code (${codeTab.toUpperCase()})`,
+                      "```",
+                      activeCode,
+                      "```",
+                      buildLocalExportFooter(languageMode),
+                    ].join("\n");
+                    downloadTextFile(
+                      md,
+                      makeReportFilename("sample-size-report", params.design, "md")
+                    );
+                  }}
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer"
+                >
+                  <Download size={12} />
+                  <span>{t("Tải báo cáo (.md)", "Download (.md)", "下载报告 (.md)")}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => copyItem("just", `${justificationText}\n\nReference:\n${result.seminalApa}`, true)}
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
+                >
+                  {copiedKey === "just" ? <Check size={12} /> : <Copy size={12} />}
+                  <span>
+                    {copiedKey === "just"
+                      ? t("Đã chép & Lưu", "Copied & Saved", "已复制并保存")
+                      : t("Chép & Lưu", "Copy & Save", "复制并保存")}
+                  </span>
+                </button>
+              </div>
             </div>
             <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-serif">
               {justificationText}

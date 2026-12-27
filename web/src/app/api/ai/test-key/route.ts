@@ -48,11 +48,14 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  return NextResponse.json({
-    success: true,
-    provider: llm.provider,
-    providerLabel: getProviderDisplayName(llm.provider),
-    model: llm.model,
-    latencyMs: Date.now() - startedAt,
-  });
+  return NextResponse.json(
+    {
+      success: true,
+      provider: llm.provider,
+      providerLabel: getProviderDisplayName(llm.provider),
+      model: llm.model,
+      latencyMs: Date.now() - startedAt,
+    },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }

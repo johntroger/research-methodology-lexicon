@@ -361,10 +361,13 @@ export async function POST(req: NextRequest) {
 
       // Option 1: Website Algorithm (fast, deterministic, free)
       if (aiOverride.mode === "algorithm") {
-        return NextResponse.json({
-          success: true,
-          result: buildRuleEnginePlan(planReq),
-        });
+        return NextResponse.json(
+          {
+            success: true,
+            result: buildRuleEnginePlan(planReq),
+          },
+          { headers: { "Cache-Control": "no-store" } }
+        );
       }
 
       // Option 2: User's own AI API Key (BYOK)
@@ -441,7 +444,10 @@ NEVER fabricate author names, years, or DOIs.`,
           providerUsed: llm.provider,
           modelUsed: llm.model,
         };
-        return NextResponse.json({ success: true, result });
+        return NextResponse.json(
+          { success: true, result },
+          { headers: { "Cache-Control": "no-store" } }
+        );
       } catch {
         return NextResponse.json(
           {
@@ -485,10 +491,13 @@ NEVER fabricate author names, years, or DOIs.`,
 
       // Option 1: Website Algorithm
       if (aiOverride.mode === "algorithm") {
-        return NextResponse.json({
-          success: true,
-          result: buildRuleEnginePromptRun(runReq),
-        });
+        return NextResponse.json(
+          {
+            success: true,
+            result: buildRuleEnginePromptRun(runReq),
+          },
+          { headers: { "Cache-Control": "no-store" } }
+        );
       }
 
       // Option 2: User's own AI API Key (BYOK)
@@ -540,7 +549,10 @@ NEVER fabricate author names, years, or DOIs.`,
         providerUsed: llm.provider,
         modelUsed: llm.model,
       };
-      return NextResponse.json({ success: true, result });
+      return NextResponse.json(
+        { success: true, result },
+        { headers: { "Cache-Control": "no-store" } }
+      );
     }
 
     return NextResponse.json(

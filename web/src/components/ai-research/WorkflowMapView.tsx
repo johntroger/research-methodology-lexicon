@@ -16,6 +16,7 @@ import {
   Copy,
   Check,
   Zap,
+  Download,
 } from "lucide-react";
 import {
   WORKFLOW_STAGES,
@@ -33,6 +34,11 @@ import { tx, useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { useAiConfig } from "@/lib/ai-config";
 import { getProviderDisplayName } from "@/lib/ai-provider-client";
 import AiEngineSwitcher from "@/components/AiEngineSwitcher";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 import {
   AI_STAGE_ZH,
   AI_PROMPT_ZH,
@@ -187,9 +193,9 @@ export default function WorkflowMapView({
     }
   };
 
-  const handleCopyPlan = async () => {
-    if (!planResult) return;
-    const text = [
+  const buildPlanMarkdown = () => {
+    if (!planResult) return "";
+    return [
       `# ${t("Lộ trình AI trong Nghiên cứu", "AI Research Plan", "AI 科研规划")}: ${projectContext.topic}`,
       "",
       planResult.executiveSummary,
@@ -202,7 +208,20 @@ export default function WorkflowMapView({
       "",
       `## ${t("Cảnh báo rủi ro & đạo đức", "Risk & Ethics Warnings", "风险与伦理预警")}`,
       ...planResult.riskWarnings.map((s) => `- ${s}`),
+      ...(planResult.recommendedPromptTips.length > 0
+        ? [
+            "",
+            `## ${t("Mẹo tối ưu Prompt", "Recommended Prompt Tips", "Prompt 优化建议")}`,
+            ...planResult.recommendedPromptTips.map((s) => `- ${s}`),
+          ]
+        : []),
+      buildLocalExportFooter(languageMode),
     ].join("\n");
+  };
+
+  const handleCopyPlan = async () => {
+    if (!planResult) return;
+    const text = buildPlanMarkdown();
     try {
       await navigator.clipboard.writeText(text);
       setCopiedPlan(true);
@@ -210,6 +229,23 @@ export default function WorkflowMapView({
       setTimeout(() => setCopiedPlan(false), 2000);
     } catch {
       onToast(t("Không thể sao chép", "Copy failed", "复制失败"));
+    }
+  };
+
+  const handleDownloadPlan = () => {
+    if (!planResult) return;
+    const ok = downloadTextFile(
+      buildPlanMarkdown(),
+      makeReportFilename("ai-research-plan", projectContext.topic, "md")
+    );
+    if (ok) {
+      onToast(
+        t(
+          "Đã tải file báo cáo (.md) về máy — không lưu trên hosting",
+          "Report (.md) downloaded locally — not stored on hosting",
+          "已下载本地报告 (.md)——不保存在托管服务器"
+        )
+      );
     }
   };
 
@@ -537,18 +573,30 @@ export default function WorkflowMapView({
                   {t("Phân tích Cá nhân hóa cho Đề tài", "Tailored Research Analysis", "定制化研究主题分析")}
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={handleCopyPlan}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500 cursor-pointer"
-              >
-                {copiedPlan ? <Check size={13} /> : <Copy size={13} />}
-                <span>
-                  {copiedPlan
-                    ? t("Đã chép", "Copied", "已复制")
-                    : t("Chép lộ trình", "Copy Plan", "复制研究规划")}
-                </span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleDownloadPlan}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold cursor-pointer shadow-2xs"
+                >
+                  <Download size={13} />
+                  <span>
+                    {t("Tải file (.md)", "Download (.md)", "下载报告 (.md)")}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyPlan}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500 cursor-pointer"
+                >
+                  {copiedPlan ? <Check size={13} /> : <Copy size={13} />}
+                  <span>
+                    {copiedPlan
+                      ? t("Đã chép", "Copied", "已复制")
+                      : t("Chép lộ trình", "Copy Plan", "复制研究规划")}
+                  </span>
+                </button>
+              </div>
             </div>
 
             <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">

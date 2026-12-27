@@ -29,6 +29,11 @@ import { useAiConfig } from "@/lib/ai-config";
 import { getProviderDisplayName } from "@/lib/ai-provider-client";
 import AiEngineSwitcher from "@/components/AiEngineSwitcher";
 import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
+import {
   METHOD_GROUP_ZH,
   METHOD_ZH,
   AI_SHIFT_ZH,
@@ -550,23 +555,46 @@ export default function ResearchMethodsHub({
     }
   };
 
-  const handleCopyAdvice = async () => {
-    if (!adviceResult) return;
-    const text = [
+  const buildAdviceMarkdown = () => {
+    if (!adviceResult) return "";
+    return [
+      `# ${tx({ vi: "Báo cáo Tư vấn Phương pháp Nghiên cứu", en: "Research Methodology Recommendation Report", zh: "研究方法推荐报告" })}`,
+      "",
       adviceResult.summary,
       "",
+      `## ${tx({ vi: "Top phương pháp phù hợp", en: "Recommended Methods", zh: "推荐研究方法" })}`,
       ...adviceResult.recommended.map(
         (r, i) =>
-          `${i + 1}. ${r.name} (${r.matchScore}%)\n- ${r.whyFit}\n- AI: ${r.aiRoleForTopic}\n- Q1: ${r.keyRisk}`
+          `### ${i + 1}. ${r.name} (${r.matchScore}%)\n- ${tx({ vi: "Lý do phù hợp", en: "Why it fits", zh: "适配原因" })}: ${r.whyFit}\n- AI: ${r.aiRoleForTopic}\n- Q1: ${r.keyRisk}`
       ),
+      ...(adviceResult.designSuggestions.length > 0
+        ? [
+            "",
+            `## ${tx({ vi: "Gợi ý thiết kế", en: "Design Suggestions", zh: "研究设计建议" })}`,
+            ...adviceResult.designSuggestions.map((s) => `- ${s}`),
+          ]
+        : []),
+      buildLocalExportFooter(languageMode),
     ].join("\n");
+  };
+
+  const handleCopyAdvice = async () => {
+    if (!adviceResult) return;
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(buildAdviceMarkdown());
       setCopiedAdvice(true);
       setTimeout(() => setCopiedAdvice(false), 1800);
     } catch {
       // ignore
     }
+  };
+
+  const handleDownloadAdvice = () => {
+    if (!adviceResult) return;
+    downloadTextFile(
+      buildAdviceMarkdown(),
+      makeReportFilename("methodology-advice", topicText, "md")
+    );
   };
 
   const methodA =
@@ -995,18 +1023,30 @@ export default function ResearchMethodsHub({
                               zh: "网站内置算法",
                             })}
                       </span>
-                      <button
-                        type="button"
-                        onClick={handleCopyAdvice}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
-                      >
-                        {copiedAdvice ? <Check size={12} /> : <Copy size={12} />}
-                        <span>
-                          {copiedAdvice
-                            ? tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })
-                            : tx({ vi: "Chép báo cáo", en: "Copy Report", zh: "复制报告" })}
-                        </span>
-                      </button>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={handleDownloadAdvice}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer"
+                        >
+                          <Download size={12} />
+                          <span>
+                            {tx({ vi: "Tải báo cáo (.md)", en: "Download (.md)", zh: "下载报告 (.md)" })}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleCopyAdvice}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
+                        >
+                          {copiedAdvice ? <Check size={12} /> : <Copy size={12} />}
+                          <span>
+                            {copiedAdvice
+                              ? tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })
+                              : tx({ vi: "Chép báo cáo", en: "Copy Report", zh: "复制报告" })}
+                          </span>
+                        </button>
+                      </div>
                     </div>
                     <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                       {adviceResult.summary}

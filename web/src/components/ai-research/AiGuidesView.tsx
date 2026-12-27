@@ -12,6 +12,7 @@ import {
   ExternalLink,
   SearchCheck,
   Wand2,
+  Download,
 } from "lucide-react";
 import {
   AI_GUIDES,
@@ -19,6 +20,11 @@ import {
   auditCitationsText,
 } from "@/lib/ai-research-data";
 import { tx, useLanguage, type SupportedLanguage } from "@/lib/i18n";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 import { AI_GUIDE_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
 
 interface AiGuidesViewProps {
@@ -273,13 +279,81 @@ export default function AiGuidesView({ languageMode, onToast }: AiGuidesViewProp
                   {t("Dán đoạn mẫu", "Load sample", "加载示例文本")}
                 </button>
                 {auditInput && (
-                  <button
-                    type="button"
-                    onClick={() => setAuditInput("")}
-                    className="text-xs text-slate-500 hover:text-slate-700 cursor-pointer"
-                  >
-                    {t("Xóa", "Clear", "清空")}
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const md =
+                          auditorMode === "style"
+                            ? [
+                                `# ${t("Báo cáo Kiểm tra Văn phong AI & Hedging", "AI Style & Hedging Audit Report", "AI 学术文风与措辞审计报告")}`,
+                                "",
+                                `- ${t("Độ sạch văn phong", "Tone Score", "学术文风评分")}: **${styleAudit.cleanlinessScore}/100**`,
+                                `- ${t("Sáo ngữ AI", "AI Cliches", "AI 高频套话")}: **${styleAudit.clicheCount}**`,
+                                `- ${t("Khẳng định quá đà", "Overclaims", "过度断言")}: **${styleAudit.overclaimCount}**`,
+                                "",
+                                `## ${t("Chi tiết phát hiện", "Detected Phrases", "检测明细")}`,
+                                ...(styleAudit.hits.length === 0
+                                  ? [t("Không phát hiện cụm sáo ngữ AI phổ biến.", "No common AI cliches detected.", "未检测到常见 AI 套话。")]
+                                  : styleAudit.hits.map(
+                                      (h) => `- "${h.phrase}" (${h.count}x) -> ${h.suggestionEn}`
+                                    )),
+                                buildLocalExportFooter(languageMode),
+                              ].join("\n")
+                            : [
+                                `# ${t("Báo cáo Kiểm tra Trích dẫn & DOI", "Citations & DOI Audit Report", "引文与 DOI 核验报告")}`,
+                                "",
+                                `- DOIs: **${citationAudit.dois.length}**`,
+                                `- In-text citations: **${citationAudit.inTextCitations.length}**`,
+                                `- ${t("Cảnh báo", "Alerts", "风险提示")}: **${citationAudit.missingDoiLineCount + citationAudit.suspiciousLines.length}**`,
+                                ...(citationAudit.dois.length > 0
+                                  ? [
+                                      "",
+                                      `## DOIs`,
+                                      ...citationAudit.dois.map((d) => `- https://doi.org/${d}`),
+                                    ]
+                                  : []),
+                                ...(citationAudit.suspiciousLines.length > 0
+                                  ? [
+                                      "",
+                                      `## ${t("Dòng bất thường", "Suspicious Lines", "异常条目")}`,
+                                      ...citationAudit.suspiciousLines.map((l) => `- ${l}`),
+                                    ]
+                                  : []),
+                                buildLocalExportFooter(languageMode),
+                              ].join("\n");
+                        if (
+                          downloadTextFile(
+                            md,
+                            makeReportFilename(
+                              auditorMode === "style" ? "ai-style-audit" : "citation-doi-audit",
+                              undefined,
+                              "md"
+                            )
+                          )
+                        ) {
+                          onToast(
+                            t(
+                              "Đã tải báo cáo kiểm tra (.md) về máy",
+                              "Downloaded audit report (.md)",
+                              "已下载审计报告 (.md)"
+                            )
+                          );
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+                    >
+                      <Download size={12} />
+                      <span>{t("Tải báo cáo (.md)", "Download (.md)", "下载报告 (.md)")}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAuditInput("")}
+                      className="text-xs text-slate-500 hover:text-slate-700 cursor-pointer"
+                    >
+                      {t("Xóa", "Clear", "清空")}
+                    </button>
+                  </>
                 )}
               </div>
             </div>

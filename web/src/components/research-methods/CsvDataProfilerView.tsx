@@ -7,11 +7,17 @@ import {
   Sparkles,
   Copy,
   Check,
+  Download,
   ArrowRight,
   AlertTriangle,
   Code2,
 } from "lucide-react";
 import { tx, withLocalePrefix, type SupportedLanguage } from "@/lib/i18n";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 import { METHOD_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
 import {
   CsvProfileResult,
@@ -334,6 +340,39 @@ export default function CsvDataProfilerView({
                       {lang}
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!profile) return;
+                      const md = [
+                        `# ${tx(languageMode, { vi: "Báo cáo Kiểm toán Dữ liệu CSV", en: "CSV Data Quality Audit Report", zh: "CSV 数据质量审计报告" })}`,
+                        "",
+                        `- **File**: ${profile.filename || "dataset.csv"}`,
+                        `- **Rows**: ${profile.rowCount} | **Columns**: ${profile.colCount}`,
+                        `- **High-Correlation Pairs (|r| >= 0.78)**: ${profile.highCorrelations.length}`,
+                        "",
+                        `## ${tx(languageMode, { vi: "Tóm tắt các biến", en: "Column Summary", zh: "变量统计摘要" })}`,
+                        ...profile.columns.map(
+                          (c) =>
+                            `- **${c.name}** (${c.kind}): missing ${c.missingPct}%${c.mean != null ? `, mean ${c.mean}, SD ${c.sd ?? "-"}` : ""}`
+                        ),
+                        "",
+                        `## Starter Script (${codeLang.toUpperCase()})`,
+                        "```",
+                        activeCode,
+                        "```",
+                        buildLocalExportFooter(languageMode),
+                      ].join("\n");
+                      downloadTextFile(
+                        md,
+                        makeReportFilename("csv-audit", profile.filename || "dataset", "md")
+                      );
+                    }}
+                    className="px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer ml-1"
+                  >
+                    <Download size={11} />
+                    <span>{tx(languageMode, { vi: "Tải báo cáo (.md)", en: "Download (.md)", zh: "下载报告 (.md)" })}</span>
+                  </button>
                   <button
                     type="button"
                     onClick={handleCopyCode}

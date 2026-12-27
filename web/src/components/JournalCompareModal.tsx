@@ -11,7 +11,8 @@ import {
   XCircle,
   AlertTriangle,
   ExternalLink,
-  Save
+  Save,
+  Download
 } from "lucide-react";
 import { JournalItemResult } from "@/lib/journal-search";
 import {
@@ -25,6 +26,11 @@ import {
 
 import type { JournalLang } from "@/lib/journal-i18n";
 import { tx } from "@/lib/i18n";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 
 const PRESET_LABELS: Record<Exclude<CriteriaPreset, "custom">, { en: string; zh: string; descEn: string; descZh: string }> = {
   none: {
@@ -172,6 +178,32 @@ export default function JournalCompareModal({
           <div className="flex items-center gap-2">
             {items.length > 0 && (
               <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const md = [
+                      `# ${tx(languageMode, { vi: "Bảng So sánh Tạp chí Khoa học", en: "Journal Side-by-Side Comparison Report", zh: "学术期刊并排对比报告" })}`,
+                      "",
+                      "| Journal | ISSN | Status | Scopus | ABDC | Retractions |",
+                      "| --- | --- | --- | --- | --- | --- |",
+                      ...items.map(
+                        (it) =>
+                          `| ${it.title.replace(/\|/g, "/")} | ${it.issn || "N/A"} | ${it.status} | ${it.scopus?.quartile || "-"} | ${it.abdc?.rating || "-"} | ${it.retraction?.count ?? 0} |`
+                      ),
+                      buildLocalExportFooter(languageMode),
+                    ].join("\n");
+                    downloadTextFile(
+                      md,
+                      makeReportFilename("journal-comparison", undefined, "md")
+                    );
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <Download size={14} />
+                  <span>
+                    {tx(languageMode, { vi: "Tải báo cáo (.md)", en: "Download (.md)", zh: "下载报告 (.md)" })}
+                  </span>
+                </button>
                 <button
                   onClick={handleCopyCompareLink}
                   className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition cursor-pointer"

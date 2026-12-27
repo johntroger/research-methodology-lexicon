@@ -93,10 +93,11 @@ export async function POST(req: NextRequest) {
 
       // Option 1: Website Algorithm
       if (aiOverride.mode === "algorithm") {
-        return NextResponse.json({
-          success: true,
-          result: {
-            summary: pickLang(
+        return NextResponse.json(
+          {
+            success: true,
+            result: {
+              summary: pickLang(
               language,
               `Dựa trên mô tả đề tài ("${topicText.slice(0, 100)}"), dưới đây là 3 phương pháp phù hợp nhất cùng cách tích hợp AI an toàn chuẩn Q1. (Sinh tức thì từ Thuật toán Website.)`,
               `Based on your description ("${topicText.slice(0, 100)}"), here are the 3 best-matched methods and how AI elevates each design. (Generated via Website Algorithm.)`,
@@ -121,7 +122,7 @@ export async function POST(req: NextRequest) {
             }),
             engine: "rule-engine",
           },
-        });
+        }, { headers: { "Cache-Control": "no-store" } });
       }
 
       // Option 2: User's own AI API Key (BYOK)
@@ -219,7 +220,7 @@ NEVER fabricate author names, years, or DOIs.`,
             providerUsed: llm.provider,
             modelUsed: llm.model,
           },
-        });
+        }, { headers: { "Cache-Control": "no-store" } });
       } catch {
         return NextResponse.json(
           {
@@ -332,7 +333,7 @@ NEVER fabricate author names, years, or DOIs.`,
                 ],
             engine: "rule-engine",
           },
-        });
+        }, { headers: { "Cache-Control": "no-store" } });
       }
 
       // Option 2: User's own AI API Key (BYOK)
@@ -417,7 +418,7 @@ NEVER invent author names, years, or DOIs.`,
             providerUsed: llm.provider,
             modelUsed: llm.model,
           },
-        });
+        }, { headers: { "Cache-Control": "no-store" } });
       } catch {
         return NextResponse.json(
           {

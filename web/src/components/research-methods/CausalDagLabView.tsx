@@ -8,8 +8,14 @@ import {
   Ban,
   Copy,
   Check,
+  Download,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 import {
   DAG_PRESETS,
   analyzeCausalDag,
@@ -391,18 +397,46 @@ export default function CausalDagLabView({
               </span>
               <strong>{analysis.formula}</strong>
             </div>
-            <button
-              type="button"
-              onClick={handleCopyFormula}
-              className="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-sans font-bold inline-flex items-center gap-1 cursor-pointer"
-            >
-              {copied ? <Check size={12} /> : <Copy size={12} />}
-              <span>
-                {copied
-                  ? tx(languageMode, { vi: "Đã lưu", en: "Saved", zh: "已保存" })
-                  : tx(languageMode, { vi: "Chép & Lưu", en: "Copy & Save", zh: "复制并保存" })}
-              </span>
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  const md = [
+                    `# ${tx(languageMode, { vi: "Báo cáo Phân tích Sơ đồ Nhân quả (Causal DAG)", en: "Causal DAG & Adjustment Set Report", zh: "因果图 (Causal DAG) 与调整集分析报告" })}`,
+                    "",
+                    `- **Formula**: \`${analysis.formula}\``,
+                    `- **Minimal Adjustment Set**: ${analysis.minimalAdjustmentSet.join(", ") || "None"}`,
+                    "",
+                    `## ${tx(languageMode, { vi: "Phân loại biến phụ", en: "Covariate Classification", zh: "协变量角色诊断" })}`,
+                    ...analysis.nodeDiagnoses.map(
+                      (d) =>
+                        `- **${getNodeLabel(d.id, d.label)}** (${d.classification}): ${tx(languageMode, { vi: d.actionVi, en: d.actionEn, zh: getActionZh(d) })}`
+                    ),
+                    buildLocalExportFooter(languageMode),
+                  ].join("\n");
+                  downloadTextFile(
+                    md,
+                    makeReportFilename("causal-dag-report", presetId, "md")
+                  );
+                }}
+                className="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-sans font-bold inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Download size={12} />
+                <span>{tx(languageMode, { vi: "Tải (.md)", en: "Download (.md)", zh: "下载 (.md)" })}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyFormula}
+                className="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-sans font-bold inline-flex items-center gap-1 cursor-pointer"
+              >
+                {copied ? <Check size={12} /> : <Copy size={12} />}
+                <span>
+                  {copied
+                    ? tx(languageMode, { vi: "Đã lưu", en: "Saved", zh: "已保存" })
+                    : tx(languageMode, { vi: "Chép & Lưu", en: "Copy & Save", zh: "复制并保存" })}
+                </span>
+              </button>
+            </div>
           </div>
 
           {/* Covariate Role Cards */}

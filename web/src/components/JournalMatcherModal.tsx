@@ -14,7 +14,8 @@ import {
   BookmarkCheck,
   BarChart3,
   Trash2,
-  FileText
+  FileText,
+  Download
 } from "lucide-react";
 import { JournalItemResult } from "@/lib/journal-search";
 import { getJournalKey } from "@/lib/journal-storage";
@@ -22,6 +23,11 @@ import type { JournalMatchCandidate, JournalMatchResponse } from "@/app/api/jour
 
 import type { JournalLang } from "@/lib/journal-i18n";
 import { tx } from "@/lib/i18n";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 
 interface JournalMatcherModalProps {
   compareKeys: Set<string>;
@@ -274,15 +280,46 @@ export default function JournalMatcherModal({
                   <strong className="text-slate-900 dark:text-white">{result.matches.length}</strong>{" "}
                   {tx(languageMode, { vi: "tạp chí gợi ý", en: "recommended journals", zh: "本推荐期刊" })}
                 </span>
-                {result.flaggedCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900 font-semibold">
-                    {tx(languageMode, {
-                      vi: `Đã phát hiện ${result.flaggedCount} tạp chí có cảnh báo rủi ro`,
-                      en: `${result.flaggedCount} flagged journal(s) detected`,
-                      zh: `检测到 ${result.flaggedCount} 本存在风险预警的期刊`
-                    })}
-                  </span>
-                )}
+                <div className="flex items-center gap-2">
+                  {result.matches.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const md = [
+                          `# ${tx(languageMode, { vi: "Báo cáo Gợi ý Tạp chí từ Bản thảo", en: "Manuscript Journal Matcher Report", zh: "稿件智能匹配期刊报告" })}`,
+                          "",
+                          `- **Title**: ${title || "N/A"}`,
+                          `- **Keywords used**: ${result.queryUsed}`,
+                          `- **Works analyzed**: ${result.totalWorksAnalyzed}`,
+                          "",
+                          `## ${tx(languageMode, { vi: "Danh sách tạp chí đề xuất", en: "Recommended Journals", zh: "推荐期刊列表" })}`,
+                          ...result.matches.map(
+                            (m, idx) =>
+                              `${idx + 1}. **${m.title}** (ISSN: ${m.issn || "N/A"}) — Match ${m.matchScore}% | Risk: ${m.riskLevel.toUpperCase()} | APC: ${m.oa.apcUsd !== null ? `$${m.oa.apcUsd}` : "N/A"} | 2yr Citedness: ${m.twoYearMeanCitedness ?? "N/A"}`
+                          ),
+                          buildLocalExportFooter(languageMode),
+                        ].join("\n");
+                        downloadTextFile(
+                          md,
+                          makeReportFilename("journal-matcher", title, "md")
+                        );
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition cursor-pointer"
+                    >
+                      <Download size={12} />
+                      <span>{tx(languageMode, { vi: "Tải báo cáo (.md)", en: "Download (.md)", zh: "下载报告 (.md)" })}</span>
+                    </button>
+                  )}
+                  {result.flaggedCount > 0 && (
+                    <span className="px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900 font-semibold">
+                      {tx(languageMode, {
+                        vi: `Đã phát hiện ${result.flaggedCount} tạp chí có cảnh báo rủi ro`,
+                        en: `${result.flaggedCount} flagged journal(s) detected`,
+                        zh: `检测到 ${result.flaggedCount} 本存在风险预警的期刊`
+                      })}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {result.matches.length === 0 ? (

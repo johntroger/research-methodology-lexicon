@@ -286,13 +286,16 @@ export async function POST(request: NextRequest) {
       ? allCandidates.filter((c) => c.riskLevel !== "danger")
       : allCandidates;
 
-    return NextResponse.json({
-      queryUsed: searchQuery,
-      totalWorksAnalyzed: works.length,
-      totalCandidates: allCandidates.length,
-      flaggedCount,
-      matches: filteredMatches.slice(0, 12)
-    } satisfies JournalMatchResponse);
+    return NextResponse.json(
+      {
+        queryUsed: searchQuery,
+        totalWorksAnalyzed: works.length,
+        totalCandidates: allCandidates.length,
+        flaggedCount,
+        matches: filteredMatches.slice(0, 12)
+      } satisfies JournalMatchResponse,
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (err: unknown) {
     console.error("Error in /api/journals/match:", err);
     return NextResponse.json(

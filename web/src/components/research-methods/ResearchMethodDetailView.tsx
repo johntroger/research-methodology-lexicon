@@ -20,12 +20,18 @@ import {
   ShieldCheck,
   Lightbulb,
   Bookmark,
+  Download,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { useAiConfig } from "@/lib/ai-config";
 import { getProviderDisplayName } from "@/lib/ai-provider-client";
 import AiEngineSwitcher from "@/components/AiEngineSwitcher";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 import { METHOD_GROUP_ZH, METHOD_ZH, AI_SHIFT_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
@@ -575,18 +581,58 @@ export default function ResearchMethodDetailView({
                             : tx({ vi: "Thuật toán Website", en: "Website Algorithm", zh: "网站内置算法" })}
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={handleCopyPlan}
-                        className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
-                      >
-                        {copiedPlan ? <Check size={12} /> : <Copy size={12} />}
-                        <span>
-                          {copiedPlan
-                            ? tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })
-                            : tx({ vi: "Chép kế hoạch", en: "Copy Plan", zh: "复制方案" })}
-                        </span>
-                      </button>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!applyResult) return;
+                            const md = [
+                              `# ${methodName} — ${userTopic}`,
+                              "",
+                              `${tx({ vi: "Điểm phù hợp", en: "Fit Score", zh: "匹配度评分" })}: **${applyResult.fitScore}/100**`,
+                              "",
+                              applyResult.fitVerdict,
+                              "",
+                              `## ${tx({ vi: "Các bước thiết kế", en: "Design Steps", zh: "研究设计步骤" })}`,
+                              ...applyResult.tailoredDesignSteps.map((s, i) => `${i + 1}. ${s}`),
+                              "",
+                              `## ${tx({ vi: "Tích hợp AI an toàn", en: "Safe AI Integration", zh: "合规 AI 融合建议" })}`,
+                              ...applyResult.aiIntegrationSteps.map((s) => `- ${s}`),
+                              "",
+                              `## ${tx({ vi: "Câu hỏi phản biện Q1 dự kiến", en: "Likely Q1 Reviewer Questions", zh: "潜在 Q1 审稿人提问" })}`,
+                              ...applyResult.likelyReviewerQuestions.map((s) => `- ${s}`),
+                              "",
+                              `## Prompt`,
+                              "```",
+                              applyResult.starterCodeOrPrompt,
+                              "```",
+                              buildLocalExportFooter(siteLang),
+                            ].join("\n");
+                            downloadTextFile(
+                              md,
+                              makeReportFilename(`method-${method.slug}`, userTopic, "md")
+                            );
+                          }}
+                          className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold cursor-pointer"
+                        >
+                          <Download size={12} />
+                          <span>
+                            {tx({ vi: "Tải kế hoạch (.md)", en: "Download (.md)", zh: "下载方案 (.md)" })}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleCopyPlan}
+                          className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
+                        >
+                          {copiedPlan ? <Check size={12} /> : <Copy size={12} />}
+                          <span>
+                            {copiedPlan
+                              ? tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })
+                              : tx({ vi: "Chép kế hoạch", en: "Copy Plan", zh: "复制方案" })}
+                          </span>
+                        </button>
+                      </div>
                     </div>
 
                     <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">

@@ -4,6 +4,7 @@ import React, { useMemo, useState, useEffect } from "react";
 import {
   Copy,
   Check,
+  Download,
   ExternalLink,
   FileText,
   Scale,
@@ -23,6 +24,11 @@ import {
   evaluateCompliance,
 } from "@/lib/ai-research-data";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 import { PUBLISHER_POLICY_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
 
 interface DisclosureBuilderViewProps {
@@ -686,28 +692,70 @@ export default function DisclosureBuilderView({
                 <span className="text-xs font-mono font-bold text-cyan-700 dark:text-cyan-400">
                   ENGLISH DECLARATION ({activeTemplate.name})
                 </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleCopy(
-                      "decl-en",
-                      generatedEn,
-                      t(
-                        "Đã chép bản khai báo tiếng Anh",
-                        "Copied English disclosure",
-                        "已复制英文 AI 披露声明",
-                      ),
-                    )
-                  }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold cursor-pointer"
-                >
-                  {copiedKey === "decl-en" ? <Check size={13} /> : <Copy size={13} />}
-                  <span>
-                    {copiedKey === "decl-en"
-                      ? t("Đã chép", "Copied", "已复制")
-                      : t("Chép", "Copy", "复制")}
-                  </span>
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const md = [
+                        `# AI Disclosure Statement (${activeTemplate.name})`,
+                        "",
+                        `## English Declaration`,
+                        generatedEn,
+                        ...(languageMode === "vi"
+                          ? ["", `## Bản khai báo Tiếng Việt`, generatedVi]
+                          : []),
+                        ...(isZh ? ["", `## 中文 AI 披露声明`, generatedZh] : []),
+                        "",
+                        `## Placement`,
+                        activeTemplate.placement,
+                        "",
+                        `## APA 7th Software Reference`,
+                        apaReference,
+                        buildLocalExportFooter(languageMode),
+                      ].join("\n");
+                      if (
+                        downloadTextFile(
+                          md,
+                          makeReportFilename("ai-disclosure", activeTemplate.name, "md")
+                        )
+                      ) {
+                        onToast(
+                          t(
+                            "Đã tải file khai báo AI (.md) về máy",
+                            "Downloaded AI disclosure (.md)",
+                            "已下载 AI 披露声明 (.md)"
+                          )
+                        );
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-cyan-300 dark:border-cyan-700 bg-white dark:bg-slate-900 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/50 text-xs font-semibold cursor-pointer"
+                  >
+                    <Download size={13} />
+                    <span>{t("Tải (.md)", "Download (.md)", "下载 (.md)")}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopy(
+                        "decl-en",
+                        generatedEn,
+                        t(
+                          "Đã chép bản khai báo tiếng Anh",
+                          "Copied English disclosure",
+                          "已复制英文 AI 披露声明",
+                        ),
+                      )
+                    }
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-semibold cursor-pointer"
+                  >
+                    {copiedKey === "decl-en" ? <Check size={13} /> : <Copy size={13} />}
+                    <span>
+                      {copiedKey === "decl-en"
+                        ? t("Đã chép", "Copied", "已复制")
+                        : t("Chép", "Copy", "复制")}
+                    </span>
+                  </button>
+                </div>
               </div>
               <p className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed font-serif">
                 {generatedEn}

@@ -11,13 +11,19 @@ import {
   ExternalLink,
   RefreshCw,
   CheckCircle2,
-  Info
+  Info,
+  Download
 } from "lucide-react";
 import { JournalItemResult } from "@/lib/journal-search";
 import type { JournalInsightsResponse } from "@/app/api/journals/insights/route";
 
 import type { JournalLang } from "@/lib/journal-i18n";
 import { tx } from "@/lib/i18n";
+import {
+  buildLocalExportFooter,
+  downloadTextFile,
+  makeReportFilename,
+} from "@/lib/export-report";
 
 interface JournalInsightsModalProps {
   item: JournalItemResult;
@@ -124,13 +130,55 @@ export default function JournalInsightsModal({
             </div>
           </div>
 
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-500 transition cursor-pointer shrink-0"
-            aria-label={tx(languageMode, { vi: "Đóng cửa sổ phân tích sâu", en: "Close deep insights", zh: "关闭深度分析窗口" })}
-          >
-            <X size={18} />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {data && !loading && (
+              <button
+                type="button"
+                onClick={() => {
+                  const md = [
+                    `# ${tx(languageMode, { vi: "Báo cáo Phân tích sâu Tạp chí", en: "Deep Journal Insights Report", zh: "期刊深度分析报告" })}: ${item.title}`,
+                    "",
+                    `- **ISSN**: ${item.issn || "N/A"}`,
+                    `- **Open Access**: ${data.openalex.oaModelLabel} (APC: ${data.openalex.apcUsd !== null ? `$${data.openalex.apcUsd}` : "N/A"})`,
+                    `- **2-Year Mean Citedness**: ${data.openalex.twoYearMeanCitedness ?? "N/A"} | **h-index**: ${data.openalex.hIndex ?? "N/A"}`,
+                    `- **Review Speed (Median)**: ${data.reviewSpeed.medianDays !== null ? `${data.reviewSpeed.medianDays} days (n=${data.reviewSpeed.sampleCount})` : "N/A"}`,
+                    ...(data.volumeSpikeWarning ? [`- **Volume Warning**: ${data.volumeSpikeWarning}`] : []),
+                    ...(data.countryConcentrationWarning ? [`- **Geography Warning**: ${data.countryConcentrationWarning}`] : []),
+                    ...(data.yearlyWorks.length > 0
+                      ? [
+                          "",
+                          `## ${tx(languageMode, { vi: "Sản lượng bài theo năm", en: "Annual Publication Volume", zh: "年度发文量" })}`,
+                          ...data.yearlyWorks.map((y) => `- ${y.year}: ${y.worksCount} works (${y.citedByCount} citations)`),
+                        ]
+                      : []),
+                    ...(data.countries.length > 0
+                      ? [
+                          "",
+                          `## ${tx(languageMode, { vi: "Phân bố quốc gia tác giả", en: "Top Author Countries", zh: "作者国家分布" })}`,
+                          ...data.countries.map((c) => `- ${c.name} (${c.code}): ${c.pct}% (${c.count})`),
+                        ]
+                      : []),
+                    buildLocalExportFooter(languageMode),
+                  ].join("\n");
+                  downloadTextFile(
+                    md,
+                    makeReportFilename("journal-insights", item.title, "md")
+                  );
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition cursor-pointer"
+              >
+                <Download size={13} />
+                <span>{tx(languageMode, { vi: "Tải (.md)", en: "Download (.md)", zh: "下载 (.md)" })}</span>
+              </button>
+            )}
+            <button
+              onClick={onClose}
+              className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-500 transition cursor-pointer shrink-0"
+              aria-label={tx(languageMode, { vi: "Đóng cửa sổ phân tích sâu", en: "Close deep insights", zh: "关闭深度分析窗口" })}
+            >
+              <X size={18} />
+            </button>
+          </div>
         </div>
 
         {/* Body */}
