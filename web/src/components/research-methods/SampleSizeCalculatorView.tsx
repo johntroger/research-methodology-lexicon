@@ -32,7 +32,7 @@ export default function SampleSizeCalculatorView({
   onSaveSummary,
 }: SampleSizeCalculatorViewProps) {
   const [params, setParams] = useState<SampleCalcParams>(DEFAULT_SAMPLE_PARAMS);
-  const [codeTab, setCodeTab] = useState<"r" | "python" | "gpower">("r");
+  const [codeTab, setCodeTab] = useState<"gpower" | "r" | "python">("gpower");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const patch = (next: Partial<SampleCalcParams>) =>
@@ -85,7 +85,7 @@ export default function SampleSizeCalculatorView({
       ? result.codeR
       : codeTab === "python"
         ? result.codePython
-        : result.gpowerPath;
+        : result.gpowerSpec.copyText;
 
   return (
     <section className="rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/90 dark:border-amber-900/60 shadow-sm overflow-hidden">
@@ -105,9 +105,9 @@ export default function SampleSizeCalculatorView({
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-0.5">
               {t(
-                "Tính Cỡ mẫu, Độ nhạy MDE, Biểu đồ Power & Xuất Code R / Python",
-                "Calculate Sample Size, MDE Sensitivity, Live Power Curve & R / Python Code",
-                "计算最低样本量、最小可检测效应 (MDE)、功效曲线与 R / Python 代码"
+                "Tính Cỡ mẫu chuẩn G*Power 3.1, Độ nhạy MDE, Biểu đồ Power & Code R / Python",
+                "G*Power 3.1 Sample Size, MDE Sensitivity, Live Power Curve & R / Python Code",
+                "G*Power 3.1 标准样本量、MDE 敏感性、功效曲线与 R / Python 代码"
               )}
             </h2>
           </div>
@@ -742,19 +742,103 @@ export default function SampleSizeCalculatorView({
             </div>
           </div>
 
-          {/* Reproducible Verification Code (R / Python / G*Power) */}
+          {/* Dedicated G*Power 3.1 Blueprint Card (Always Visible) */}
+          <div className="rounded-xl bg-white dark:bg-slate-950 border border-indigo-200 dark:border-indigo-900/60 overflow-hidden shadow-2xs">
+            <div className="px-4 py-2.5 bg-indigo-50/80 dark:bg-indigo-950/40 border-b border-indigo-200/80 dark:border-indigo-900/60 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded bg-indigo-600 text-white font-mono text-[10px] font-bold uppercase tracking-wider">
+                  G*Power 3.1
+                </span>
+                <span className="text-xs font-bold text-indigo-950 dark:text-indigo-100">
+                  {t(
+                    "Cấu hình đối chiếu trực tiếp trên G*Power 3.1",
+                    "Direct G*Power 3.1 Parameter Mapping",
+                    "G*Power 3.1 参数对照配置"
+                  )}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => copyItem("gpower-card", result.gpowerSpec.copyText)}
+                className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+              >
+                {copiedKey === "gpower-card" ? <Check size={11} /> : <Copy size={11} />}
+                <span>
+                  {copiedKey === "gpower-card"
+                    ? t("Đã chép", "Copied", "已复制")
+                    : t("Chép cấu hình G*Power", "Copy G*Power Spec", "复制 G*Power 配置")}
+                </span>
+              </button>
+            </div>
+
+            <div className="p-4 space-y-3 text-xs">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div className="text-[10px] font-mono uppercase text-slate-500">Test family</div>
+                  <div className="font-bold text-slate-900 dark:text-white mt-0.5">{result.gpowerSpec.testFamily}</div>
+                </div>
+                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div className="text-[10px] font-mono uppercase text-slate-500">Statistical test</div>
+                  <div className="font-bold text-slate-900 dark:text-white mt-0.5">{result.gpowerSpec.statisticalTest}</div>
+                </div>
+                <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div className="text-[10px] font-mono uppercase text-slate-500">Type of power analysis</div>
+                  <div className="font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">{result.gpowerSpec.powerType}</div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="p-3 rounded-lg bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+                  <div className="text-[10px] font-mono uppercase font-bold text-slate-500 mb-2">
+                    Input Parameters
+                  </div>
+                  <div className="space-y-1.5">
+                    {result.gpowerSpec.inputs.map((item, idx) => (
+                      <div key={idx} className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="text-slate-600 dark:text-slate-300">{item.label}</span>
+                        <span className="font-mono font-bold text-slate-900 dark:text-white">{item.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="p-3 rounded-lg bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200/70 dark:border-indigo-900/50">
+                  <div className="text-[10px] font-mono uppercase font-bold text-indigo-700 dark:text-indigo-300 mb-2">
+                    Output Parameters
+                  </div>
+                  <div className="space-y-1.5">
+                    {result.gpowerSpec.outputs.map((item, idx) => (
+                      <div key={idx} className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="text-slate-600 dark:text-slate-300">{item.label}</span>
+                        <span className="font-mono font-bold text-indigo-900 dark:text-indigo-200">{item.value}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                {tx(languageMode, {
+                  vi: result.gpowerSpec.noteVi,
+                  en: result.gpowerSpec.noteEn,
+                  zh: result.gpowerSpec.noteZh,
+                })}
+              </p>
+            </div>
+          </div>
+
+          {/* Reproducible Verification Code (G*Power / R / Python) */}
           <div className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
             <div className="px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300">
                 <Code2 size={14} />
                 {t(
-                  "Mã lệnh tái lập & Đường dẫn G*Power",
-                  "Reproducible Code & G*Power Path",
-                  "可复现验证代码与 G*Power 路径"
+                  "Mã lệnh tái lập G*Power / R / Python",
+                  "Reproducible G*Power / R / Python Code",
+                  "可复现 G*Power / R / Python 代码"
                 )}
               </span>
               <div className="flex items-center gap-1.5">
-                {(["r", "python", "gpower"] as const).map((tab) => (
+                {(["gpower", "r", "python"] as const).map((tab) => (
                   <button
                     key={tab}
                     type="button"
@@ -765,7 +849,7 @@ export default function SampleSizeCalculatorView({
                         : "bg-slate-800 text-slate-300"
                     }`}
                   >
-                    {tab === "gpower" ? "G*Power" : tab}
+                    {tab === "gpower" ? "G*Power 3.1" : tab}
                   </button>
                 ))}
                 <button

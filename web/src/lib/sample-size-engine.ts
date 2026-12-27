@@ -334,6 +334,19 @@ export interface SensitivityRow {
   isCurrent?: boolean;
 }
 
+export interface GPowerSpec {
+  supported: boolean;
+  testFamily: string;
+  statisticalTest: string;
+  powerType: string;
+  inputs: { label: string; value: string }[];
+  outputs: { label: string; value: string }[];
+  noteVi: string;
+  noteEn: string;
+  noteZh: string;
+  copyText: string;
+}
+
 export interface SampleCalcResult {
   primaryLabelVi: string;
   primaryLabelEn: string;
@@ -357,6 +370,7 @@ export interface SampleCalcResult {
   codeR: string;
   codePython: string;
   gpowerPath: string;
+  gpowerSpec: GPowerSpec;
   pitfallVi: string;
   pitfallEn: string;
   pitfallZh: string;
@@ -949,6 +963,255 @@ export function computeSampleSizeSuite(p: SampleCalcParams): SampleCalcResult {
           : `针对 ${meta.labelZh} 的事前功效分析（α = ${p.alpha}，统计功效 ${(p.power * 100).toFixed(0)}%）表明，最低有效分析样本量为 n = ${minimumN}。计入 ${p.attritionPct}% 的无效问卷/流失缓冲后，建议目标样本量为 n = ${recommendedN}（按 ${p.responseRatePct}% 回收率计，预计需发出约 ${invitationsNeeded} 份邀请）。`,
   };
 
+function buildGPowerSpec(
+  p: SampleCalcParams,
+  direction: PowerCalcDirection,
+  minimumN: number,
+  recommendedN: number,
+  achievedPowerPct: number | null,
+  mdeText: string | null,
+  secondaryValue: string
+): GPowerSpec {
+  const powerType =
+    direction === "sensitivity"
+      ? "Sensitivity: Compute required effect size - given α, power, and sample size"
+      : direction === "posthoc"
+        ? "Post hoc: Compute achieved power - given α, sample size, and effect size"
+        : "A priori: Compute required sample size - given α, power, and effect size";
+
+  const tailText = p.tails === 2 ? "Two" : "One";
+  const powerOut =
+    direction === "posthoc" && achievedPowerPct !== null
+      ? `${achievedPowerPct}%`
+      : `${(p.power * 100).toFixed(0)}% (Target)`;
+  const nOut =
+    direction === "apriori"
+      ? `${minimumN.toLocaleString()} (Target w/ buffer: ${recommendedN.toLocaleString()})`
+      : `${p.availableN.toLocaleString()} (Fixed N)`;
+
+  let supported = true;
+  let testFamily = "F tests";
+  let statisticalTest = "Linear multiple regression: Fixed model, R² deviation from zero";
+  let inputs: { label: string; value: string }[] = [];
+  let outputs: { label: string; value: string }[] = [];
+  let noteVi = "";
+  let noteEn = "";
+  let noteZh = "";
+
+  if (p.design === "pls-sem") {
+    const f2Approx = (p.minBeta * p.minBeta) / Math.max(0.05, 1 - p.minBeta * p.minBeta);
+    testFamily = "F tests";
+    statisticalTest = "Linear multiple regression: Fixed model, R² deviation from zero";
+    inputs = [
+      { label: "Effect size f² (approx from β)", value: f2Approx.toFixed(3) },
+      { label: "α err prob", value: String(p.alpha) },
+      { label: "Power (1-β err prob)", value: String(p.power) },
+      { label: "Number of predictors", value: String(p.predictors) },
+    ];
+    outputs = [
+      { label: "Total sample size (Inverse Sqrt)", value: nOut },
+      { label: "Gamma-Exponential benchmark", value: secondaryValue },
+      { label: direction === "sensitivity" ? "Minimum Detectable |β|" : "Power", value: direction === "sensitivity" && mdeText ? mdeText : powerOut },
+    ];
+    noteVi = "G*Power dùng xấp xỉ hồi quy bội cho PLS-SEM; tạp chí Q1 (Hair et al., 2022) ưu tiên báo cáo song song phương pháp Căn bậc hai nghịch đảo (Kock & Hadaya, 2018).";
+    noteEn = "G*Power approximates PLS-SEM via multiple regression; Q1 journals (Hair et al., 2022) recommend reporting the Inverse Square Root method (Kock & Hadaya, 2018) alongside it.";
+    noteZh = "G*Power 通过多元回归近似估算 PLS-SEM；Q1 期刊（Hair et al., 2022）建议同步报告 Kock & Hadaya (2018) 逆平方根法结果。";
+  } else if (p.design === "cb-sem") {
+    supported = false;
+    const obs = p.latentVars * p.indPerLatent;
+    const freeQ = obs - p.latentVars + obs + (p.latentVars * (p.latentVars + 1)) / 2;
+    const df = Math.max(1, (obs * (obs + 1)) / 2 - freeQ);
+    testFamily = "χ² tests (or R semPower / WebPower)";
+    statisticalTest = "RMSEA close-fit power (MacCallum et al., 1996)";
+    inputs = [
+      { label: "Degrees of freedom (df)", value: String(df) },
+      { label: "Null RMSEA (ε₀) / Alt RMSEA (ε₁)", value: `0.05 / ${p.rmseaAlt.toFixed(2)}` },
+      { label: "α err prob / Power", value: `${p.alpha} / ${p.power}` },
+      { label: "Free parameters (q) & N:q", value: `q = ${freeQ} (${p.obsPerParam}:1)` },
+    ];
+    outputs = [
+      { label: "Recommended Minimum N", value: nOut },
+      { label: "RMSEA vs N:q Breakdown", value: secondaryValue },
+      { label: "Power", value: powerOut },
+    ];
+    noteVi = "G*Power 3.1 chưa có sẵn module RMSEA cho CB-SEM/CFA; hãy dùng kết quả chuẩn MacCallum (1996) ở trên hoặc đối chiếu lại bằng gói R semPower / WebPower.";
+    noteEn = "G*Power 3.1 lacks a native RMSEA module for CB-SEM/CFA; use the exact MacCallum (1996) non-central χ² engine above or cross-check in R semPower / WebPower.";
+    noteZh = "G*Power 3.1 未内置 CB-SEM/CFA 的 RMSEA 模块；请直接使用上方的 MacCallum (1996) 非中心卡方引擎，或在 R semPower / WebPower 中复核。";
+  } else if (p.design === "rct-means") {
+    testFamily = "t tests";
+    statisticalTest = "Means: Difference between two independent means (two groups)";
+    inputs = [
+      { label: "Tail(s)", value: tailText },
+      { label: "Effect size d", value: p.cohensD.toFixed(2) },
+      { label: "α err prob", value: String(p.alpha) },
+      { label: "Power (1-β err prob)", value: String(p.power) },
+      { label: "Allocation ratio N2/N1", value: String(p.allocRatio) },
+    ];
+    outputs = [
+      { label: "Total sample size", value: nOut },
+      { label: "Per-arm breakdown", value: secondaryValue },
+      { label: direction === "sensitivity" ? "Minimum Detectable d" : "Actual power", value: direction === "sensitivity" && mdeText ? mdeText : powerOut },
+    ];
+    noteVi = "Khớp trực tiếp menu G*Power 3.1 → t tests → Means: Difference between two independent means (two groups).";
+    noteEn = "Directly maps to G*Power 3.1 → t tests → Means: Difference between two independent means (two groups).";
+    noteZh = "直接对应 G*Power 3.1 → t tests → Means: Difference between two independent means (two groups)。";
+  } else if (p.design === "anova-factorial") {
+    testFamily = "F tests";
+    statisticalTest = "ANOVA: Fixed effects, special, main effects and interactions";
+    inputs = [
+      { label: "Effect size f", value: p.cohensF.toFixed(2) },
+      { label: "α err prob", value: String(p.alpha) },
+      { label: "Power (1-β err prob)", value: String(p.power) },
+      { label: "Numerator df / Number of groups", value: `${Math.max(1, p.anovaCells - 1)} / ${p.anovaCells}` },
+    ];
+    outputs = [
+      { label: "Total sample size", value: nOut },
+      { label: "Per-cell sample", value: secondaryValue },
+      { label: direction === "sensitivity" ? "Minimum Detectable f" : "Actual power", value: direction === "sensitivity" && mdeText ? mdeText : powerOut },
+    ];
+    noteVi = "Khớp trực tiếp menu G*Power 3.1 → F tests → ANOVA: Fixed effects, special, main effects and interactions.";
+    noteEn = "Directly maps to G*Power 3.1 → F tests → ANOVA: Fixed effects, special, main effects and interactions.";
+    noteZh = "直接对应 G*Power 3.1 → F tests → ANOVA: Fixed effects, special, main effects and interactions。";
+  } else if (p.design === "did-panel") {
+    testFamily = "t tests (Panel Serial-Correlation Adjusted)";
+    statisticalTest = "Difference-in-Differences (Burlig et al., 2020)";
+    inputs = [
+      { label: "MDE (SD units)", value: `${p.didMdeSd.toFixed(2)} SD` },
+      { label: "Pre / Post periods", value: `T_pre = ${p.didPrePeriods}, T_post = ${p.didPostPeriods}` },
+      { label: "Serial correlation ρ", value: p.didIcc.toFixed(2) },
+      { label: "α err prob / Power", value: `${p.alpha} / ${p.power}` },
+    ];
+    outputs = [
+      { label: "Total Panel Units (N)", value: nOut },
+      { label: "Total Observations (N × T)", value: secondaryValue },
+      { label: direction === "sensitivity" ? "MDE (SD)" : "Actual power", value: direction === "sensitivity" && mdeText ? mdeText : powerOut },
+    ];
+    noteVi = "G*Power cơ bản không xử lý tự tương quan chuỗi ρ trong dữ liệu bảng DID; công cụ trên đã áp dụng hiệu chỉnh Burlig et al. (2020).";
+    noteEn = "Standard G*Power does not model panel serial correlation ρ in DID; this calculator applies the Burlig et al. (2020) variance adjustment.";
+    noteZh = "基础 G*Power 未考虑面板 DID 中的序列相关 ρ；本工具已内置 Burlig et al. (2020) 面板方差修正。";
+  } else if (p.design === "regression-hlm") {
+    testFamily = "F tests";
+    statisticalTest = "Linear multiple regression: Fixed model, R² deviation from zero";
+    inputs = [
+      { label: "Effect size f²", value: p.cohensF2.toFixed(2) },
+      { label: "α err prob", value: String(p.alpha) },
+      { label: "Power (1-β err prob)", value: String(p.power) },
+      { label: "Number of predictors", value: String(p.predictors) },
+      { label: "HLM Cluster m / ICC", value: `m = ${p.clusterSize}, ICC = ${p.hlmIcc.toFixed(2)}` },
+    ];
+    outputs = [
+      { label: "Total sample size (DEFF adjusted)", value: nOut },
+      { label: "DEFF & Level-2 Clusters", value: secondaryValue },
+      { label: direction === "sensitivity" ? "Minimum Detectable f²" : "Actual power", value: direction === "sensitivity" && mdeText ? mdeText : powerOut },
+    ];
+    noteVi = "Chạy G*Power cho OLS trước, sau đó nhân với hệ số hiệu ứng thiết kế DEFF = 1 + (m − 1)×ICC cho mô hình đa tầng HLM.";
+    noteEn = "Run G*Power for OLS first, then multiply by Design Effect DEFF = 1 + (m − 1)×ICC for multilevel HLM.";
+    noteZh = "先在 G*Power 中计算 OLS 样本量，再乘以设计效应 DEFF = 1 + (m − 1)×ICC 得到多层次 HLM 所需样本量。";
+  } else if (p.design === "logistic") {
+    testFamily = "z tests";
+    statisticalTest = "Logistic regression";
+    inputs = [
+      { label: "Tail(s)", value: tailText },
+      { label: "Odds ratio", value: p.oddsRatio.toFixed(2) },
+      { label: "Pr(Y=1|X=1) H0", value: p.baseProb.toFixed(2) },
+      { label: "α err prob / Power", value: `${p.alpha} / ${p.power}` },
+      { label: "R² other X", value: p.r2Other.toFixed(2) },
+    ];
+    outputs = [
+      { label: "Total sample size", value: nOut },
+      { label: "Peduzzi EPV ≥ 10 check", value: secondaryValue },
+      { label: direction === "sensitivity" ? "Minimum Detectable OR" : "Actual power", value: direction === "sensitivity" && mdeText ? mdeText : powerOut },
+    ];
+    noteVi = "Khớp trực tiếp menu G*Power 3.1 → z tests → Logistic regression (kèm kiểm tra Peduzzi EPV ≥ 10).";
+    noteEn = "Directly maps to G*Power 3.1 → z tests → Logistic regression (paired with Peduzzi EPV ≥ 10 check).";
+    noteZh = "直接对应 G*Power 3.1 → z tests → Logistic regression（并同步校核 Peduzzi EPV ≥ 10）。";
+  } else if (p.design === "survey-proportion") {
+    supported = false;
+    testFamily = "Analytical Precision (Cochran, 1977)";
+    statisticalTest = "Confidence Interval Width for Population Proportion";
+    inputs = [
+      { label: "Margin of error (±e%)", value: `±${p.marginErrorPct}%` },
+      { label: "Expected proportion p", value: p.propP.toFixed(2) },
+      { label: "α (Confidence Level)", value: `${p.alpha} (${((1 - p.alpha) * 100).toFixed(0)}% CI)` },
+      { label: "Population N", value: p.populationSize > 0 ? p.populationSize.toLocaleString() : "Infinite (∞)" },
+    ];
+    outputs = [
+      { label: "Required Sample Size", value: nOut },
+      { label: "FPC Status", value: secondaryValue },
+    ];
+    noteVi = "Khảo sát ước lượng tỷ lệ theo độ chính xác (Cochran, 1977) không dùng kiểm định giả thuyết G*Power; dùng trực tiếp công thức giải tích trên.";
+    noteEn = "Precision-based proportion surveys (Cochran, 1977) do not use G*Power hypothesis tests; report the analytical formula above directly.";
+    noteZh = "基于抽样误差精度的比例抽样（Cochran, 1977）不适用 G*Power 假设检验模块，请直接报告上方解析公式。";
+  } else if (p.design === "correlation-mediation") {
+    testFamily = "Exact";
+    statisticalTest = "Correlation: Bivariate normal model";
+    inputs = [
+      { label: "Tail(s)", value: tailText },
+      { label: "Correlation ρ H1", value: p.corrR.toFixed(2) },
+      { label: "α err prob / Power", value: `${p.alpha} / ${p.power}` },
+      { label: "Mediation Path a / b", value: `${p.medPathA} / ${p.medPathB}` },
+    ];
+    outputs = [
+      { label: "Bivariate Correlation N", value: nOut },
+      { label: "Mediation Bootstrap N", value: secondaryValue },
+      { label: direction === "sensitivity" ? "Minimum Detectable |r|" : "Actual power", value: direction === "sensitivity" && mdeText ? mdeText : powerOut },
+    ];
+    noteVi = "Khớp G*Power 3.1 → Exact → Correlation: Bivariate normal model (đối với trung gian, đối chiếu thêm bảng Fritz & MacKinnon, 2007).";
+    noteEn = "Maps to G*Power 3.1 → Exact → Correlation: Bivariate normal model (for mediation, cross-check Fritz & MacKinnon, 2007).";
+    noteZh = "对应 G*Power 3.1 → Exact → Correlation: Bivariate normal model（中介效应请同步对照 Fritz & MacKinnon, 2007 基准表）。";
+  } else {
+    supported = false;
+    testFamily = "Qualitative Inquiry (Non-G*Power)";
+    statisticalTest = "Theoretical Saturation & Information Power";
+    inputs = [
+      { label: "Tradition", value: p.qualDesign },
+      { label: "Homogeneity / Scope", value: `${p.homogeneity} / ${p.scope}` },
+      { label: "Subgroup Strata", value: String(p.strata) },
+    ];
+    outputs = [
+      { label: "Saturation Window", value: secondaryValue },
+      { label: "Target Interviews", value: `${recommendedN}` },
+    ];
+    noteVi = "Nghiên cứu định tính không dùng G*Power mà giải trình theo Bão hòa lý thuyết (Guest et al., 2006) và Information Power (Malterud et al., 2016).";
+    noteEn = "Qualitative studies do not use G*Power; justify sample size via Theoretical Saturation (Guest et al., 2006) and Information Power (Malterud et al., 2016).";
+    noteZh = "质性研究不使用 G*Power，而是依据理论饱和度（Guest et al., 2006）与信息效能（Malterud et al., 2016）论证样本量。";
+  }
+
+  const copyText = [
+    `G*Power 3.1 Protocol`,
+    `Test family: ${testFamily}`,
+    `Statistical test: ${statisticalTest}`,
+    `Type of power analysis: ${powerType}`,
+    `--- Input Parameters ---`,
+    ...inputs.map((i) => `${i.label}: ${i.value}`),
+    `--- Output Parameters ---`,
+    ...outputs.map((o) => `${o.label}: ${o.value}`),
+  ].join("\n");
+
+  return {
+    supported,
+    testFamily,
+    statisticalTest,
+    powerType,
+    inputs,
+    outputs,
+    noteVi,
+    noteEn,
+    noteZh,
+    copyText,
+  };
+}
+
+  const gpowerSpec = buildGPowerSpec(
+    p,
+    effectiveDirection,
+    minimumN,
+    recommendedN,
+    achievedPowerPct,
+    mdeText,
+    secondaryValue
+  );
+
   return {
     primaryLabelVi,
     primaryLabelEn,
@@ -972,6 +1235,7 @@ export function computeSampleSizeSuite(p: SampleCalcParams): SampleCalcResult {
     codeR,
     codePython,
     gpowerPath,
+    gpowerSpec,
     pitfallVi,
     pitfallEn,
     pitfallZh,
