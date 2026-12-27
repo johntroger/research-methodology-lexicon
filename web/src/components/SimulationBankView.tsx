@@ -13,6 +13,7 @@ import {
   ChevronRight,
   PenLine,
   Star,
+  Info,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { pickTri } from "@/lib/research-simulation-data";
@@ -324,6 +325,25 @@ export default function SimulationBankView({
       {/* RIGHT E-COMMERCE 3x3 TOPIC GRID (MAX 9 PER PAGE) */}
       <section className="lg:col-span-9 xl:col-span-9 min-h-0 lg:overflow-y-auto px-4 sm:px-6 py-5 flex flex-col justify-between">
         <div className="space-y-4">
+          {/* Illustrative Example Notice Banner */}
+          <div className="p-3.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-950 dark:text-amber-200 flex items-start gap-2.5">
+            <Info size={15} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+            <div className="leading-relaxed">
+              <strong>
+                {tx({
+                  vi: "Lưu ý học thuật:",
+                  en: "Academic Notice:",
+                  zh: "学术说明：",
+                })}
+              </strong>{" "}
+              {tx({
+                vi: "Tất cả các chủ đề và số liệu kiểm định trong Ngân hàng hiện tại chỉ là ví dụ minh họa mô phỏng nhằm giúp người mới làm quen quy trình nghiên cứu khoa học (không phải số liệu thực nghiệm chính thức). Các bộ tình huống mô phỏng dựa trên bài báo quốc tế Q1 thực tế sẽ tiếp tục được cập nhật trong thời gian tới.",
+                en: "All topics and statistical outputs currently listed in this Bank are illustrative simulation examples designed to help beginners practice research methodology (not official empirical findings). Curated cases grounded in real Q1 journal articles will be added in upcoming updates.",
+                zh: "当前课题库中的所有主题与统计结果均为用于科研方法教学演练的模拟示例（非正式实证发表数据）。基于真实 Q1 国际期刊论文的案例库将在后续版本中持续更新。",
+              })}
+            </div>
+          </div>
+
           {/* Top Sort & Result Summary Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div>

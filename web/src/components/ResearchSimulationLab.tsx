@@ -1335,6 +1335,15 @@ export default function ResearchSimulationLab() {
 
         {/* RIGHT LIVE TELEMETRY SIDEBAR */}
         <aside className="lg:col-span-4 xl:col-span-3 min-h-0 lg:overflow-y-auto border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-[#080D19]/80 p-4 sm:p-5 space-y-4">
+          <div className="p-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
+            <strong>{tx({ vi: "Ví dụ mô phỏng:", en: "Illustrative Only:", zh: "模拟示例：" })}</strong>{" "}
+            {tx({
+              vi: "Số liệu dùng để minh họa quy trình học thuật; các bộ tình huống chuẩn bài báo Q1 sẽ được bổ sung dần.",
+              en: "Figures illustrate research mechanics; real Q1 journal cases will be added soon.",
+              zh: "数据仅作科研流程教学演示，真实 Q1 论文案例将陆续上线。",
+            })}
+          </div>
+
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider font-bold text-indigo-600 dark:text-indigo-400">
               <Activity size={14} />
