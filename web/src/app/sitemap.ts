@@ -1,185 +1,82 @@
 import { MetadataRoute } from "next";
 import { RESEARCH_METHODS } from "@/lib/research-methods-data";
+import { SITE_URL } from "@/lib/seo-metadata";
+
+const LAST_MODIFIED = new Date("2026-12-27T00:00:00.000Z");
+
+interface RouteDef {
+  path: string;
+  changeFrequency: "daily" | "weekly" | "monthly";
+  priority: number;
+  includeZh?: boolean;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://vnresearch-dictionary.vercel.app";
-  const now = new Date();
-
-  // 1. Các trang tĩnh cố định
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/tra-cuu-tu-dien`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.98,
-    },
-    {
-      url: `${baseUrl}/founder`,
-      lastModified: now,
+  const coreRoutes: RouteDef[] = [
+    { path: "", changeFrequency: "daily", priority: 1.0 },
+    { path: "/tra-cuu-tu-dien", changeFrequency: "daily", priority: 0.98, includeZh: false },
+    { path: "/tap-chi", changeFrequency: "daily", priority: 0.94 },
+    { path: "/data", changeFrequency: "daily", priority: 0.92 },
+    { path: "/phuong-phap-nghien-cuu", changeFrequency: "weekly", priority: 0.94 },
+    { path: "/ai-nghien-cuu", changeFrequency: "weekly", priority: 0.93 },
+    { path: "/ai-nghien-cuu/hoach-dinh", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/ai-nghien-cuu/cong-cu", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/ai-nghien-cuu/prompt", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/ai-nghien-cuu/khai-bao", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/ai-nghien-cuu/cam-nang", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/marketing-lab", changeFrequency: "weekly", priority: 0.92 },
+    { path: "/database-lab", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/founder", changeFrequency: "monthly", priority: 0.85 },
+    { path: "/hall-of-fame", changeFrequency: "weekly", priority: 0.8 },
+    ...RESEARCH_METHODS.map((m): RouteDef => ({
+      path: `/phuong-phap-nghien-cuu/${m.slug}`,
       changeFrequency: "monthly",
       priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/home`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/gioi-thieu`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/hall-of-fame`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/tap-chi`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/journals`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/data`,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/marketing-lab`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.92,
-    },
-    {
-      url: `${baseUrl}/database-lab`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ai-nghien-cuu`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.93,
-    },
-    {
-      url: `${baseUrl}/ai-nghien-cuu/hoach-dinh`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ai-nghien-cuu/cong-cu`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ai-nghien-cuu/prompt`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ai-nghien-cuu/khai-bao`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ai-nghien-cuu/cam-nang`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/ai-research`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.88,
-    },
-    {
-      url: `${baseUrl}/phuong-phap-nghien-cuu`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.94,
-    },
-    {
-      url: `${baseUrl}/research-methods`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.89,
-    },
-    ...RESEARCH_METHODS.map((m) => ({
-      url: `${baseUrl}/phuong-phap-nghien-cuu/${m.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.85,
-    })),
-    {
-      url: `${baseUrl}/my-contributions`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    },
-  ];
-
-  // 1b. Phiên bản Tiếng Anh (/en/...) và Tiếng Trung (/zh/...) cho các trang tĩnh chính
-  // Ghi chú: Không đưa /zh/tra-cuu-tu-dien vào sitemap vì kho từ điển ZH sẽ triển khai ở giai đoạn sau.
-  const enPaths = [
-    "",
-    "/tra-cuu-tu-dien",
-    "/founder",
-    "/tap-chi",
-    "/data",
-    "/marketing-lab",
-    "/ai-nghien-cuu",
-    "/ai-nghien-cuu/hoach-dinh",
-    "/ai-nghien-cuu/cong-cu",
-    "/ai-nghien-cuu/prompt",
-    "/ai-nghien-cuu/khai-bao",
-    "/ai-nghien-cuu/cam-nang",
-    "/phuong-phap-nghien-cuu",
-  ];
-  const zhPaths = enPaths.filter((p) => p !== "/tra-cuu-tu-dien");
-
-  const localeRoutes: MetadataRoute.Sitemap = [
-    ...enPaths.map((p) => ({
-      url: `${baseUrl}/en${p}`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: p === "" ? 0.95 : 0.85,
-    })),
-    ...zhPaths.map((p) => ({
-      url: `${baseUrl}/zh${p}`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: p === "" ? 0.95 : 0.85,
     })),
   ];
 
-  return [...staticRoutes, ...localeRoutes];
+  const entries: MetadataRoute.Sitemap = [];
+
+  for (const r of coreRoutes) {
+    const includeZh = r.includeZh !== false;
+    const viUrl = `${SITE_URL}${r.path}`;
+    const enUrl = `${SITE_URL}/en${r.path}`;
+    const zhUrl = `${SITE_URL}/zh${r.path}`;
+
+    const languages: Record<string, string> = {
+      vi: viUrl,
+      en: enUrl,
+    };
+    if (includeZh) {
+      languages["zh-Hans"] = zhUrl;
+    }
+
+    entries.push({
+      url: viUrl,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: r.changeFrequency,
+      priority: r.priority,
+      alternates: { languages },
+    });
+
+    entries.push({
+      url: enUrl,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: r.changeFrequency,
+      priority: Math.max(0.7, Number((r.priority - 0.03).toFixed(2))),
+      alternates: { languages },
+    });
+
+    if (includeZh) {
+      entries.push({
+        url: zhUrl,
+        lastModified: LAST_MODIFIED,
+        changeFrequency: r.changeFrequency,
+        priority: Math.max(0.7, Number((r.priority - 0.03).toFixed(2))),
+        alternates: { languages },
+      });
+    }
+  }
+
+  return entries;
 }

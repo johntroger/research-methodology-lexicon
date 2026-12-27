@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useMemo, useState, useEffect, useCallback } from "react";
+import React, { useMemo, useState, useEffect, useCallback, useDeferredValue } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   Search,
   Sparkles,
@@ -30,10 +31,20 @@ import {
   AI_SHIFT_ZH,
   getDeskRejectAlertsZh,
 } from "@/lib/i18n/zh-overlays/research-methods-zh";
-import SampleSizeCalculatorView from "@/components/research-methods/SampleSizeCalculatorView";
-import CausalDagLabView from "@/components/research-methods/CausalDagLabView";
-import CsvDataProfilerView from "@/components/research-methods/CsvDataProfilerView";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
+
+const SampleSizeCalculatorView = dynamic(
+  () => import("@/components/research-methods/SampleSizeCalculatorView"),
+  { ssr: false }
+);
+const CausalDagLabView = dynamic(
+  () => import("@/components/research-methods/CausalDagLabView"),
+  { ssr: false }
+);
+const CsvDataProfilerView = dynamic(
+  () => import("@/components/research-methods/CsvDataProfilerView"),
+  { ssr: false }
+);
 import {
   METHOD_GROUPS,
   RESEARCH_METHODS,
@@ -403,22 +414,24 @@ export default function ResearchMethodsHub() {
   };
 
   const isZh = siteLang === "zh";
+  const deferredTopicText = useDeferredValue(topicText);
+  const deferredQuery = useDeferredValue(query);
 
   const mcda = useMemo(
     () =>
       runMcdaMethodDiagnostic({
-        topicText,
+        topicText: deferredTopicText,
         timeStructure,
         canIntervene,
         hasLatentConstructs,
         sampleBracket,
         aiPref,
       }),
-    [topicText, timeStructure, canIntervene, hasLatentConstructs, sampleBracket, aiPref]
+    [deferredTopicText, timeStructure, canIntervene, hasLatentConstructs, sampleBracket, aiPref]
   );
 
   const filteredMethods = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     return RESEARCH_METHODS.filter((m) => {
       if (groupFilter !== "all" && m.group !== groupFilter) return false;
       if (shiftFilter !== "all" && m.aiShiftLevel !== shiftFilter) return false;

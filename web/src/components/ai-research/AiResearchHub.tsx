@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, Suspense } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import {
   Printer,
@@ -17,11 +18,12 @@ import {
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { AI_HUB_TABS_ZH } from "@/lib/i18n/zh-overlays/ai-research-zh";
-import WorkflowMapView from "@/components/ai-research/WorkflowMapView";
-import AiToolsDirectoryView from "@/components/ai-research/AiToolsDirectoryView";
-import PromptLibraryView from "@/components/ai-research/PromptLibraryView";
-import DisclosureBuilderView from "@/components/ai-research/DisclosureBuilderView";
-import AiGuidesView from "@/components/ai-research/AiGuidesView";
+
+const WorkflowMapView = dynamic(() => import("@/components/ai-research/WorkflowMapView"), { ssr: false });
+const AiToolsDirectoryView = dynamic(() => import("@/components/ai-research/AiToolsDirectoryView"), { ssr: false });
+const PromptLibraryView = dynamic(() => import("@/components/ai-research/PromptLibraryView"), { ssr: false });
+const DisclosureBuilderView = dynamic(() => import("@/components/ai-research/DisclosureBuilderView"), { ssr: false });
+const AiGuidesView = dynamic(() => import("@/components/ai-research/AiGuidesView"), { ssr: false });
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   AiHubTab,

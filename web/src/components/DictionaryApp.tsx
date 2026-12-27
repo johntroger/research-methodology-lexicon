@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef, useDeferredValue, useCallback } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import SiteHeader from "@/components/SiteHeader";
@@ -55,20 +56,22 @@ import {
 import { MethodologyTerm, AcademicAcronym, SearchItem } from "@/lib/types";
 import { getSearchEngine, SearchOutputItem } from "@/lib/search-engine";
 import { speakAcademicTerm } from "@/lib/speech-helper";
-import CitationModal from "./CitationModal";
-import { FeedbackModal } from "./FeedbackModal";
-import EditTermModal from "./EditTermModal";
-import NewTermModal from "./NewTermModal";
-import TermHistoryView from "./TermHistoryView";
-import TermDiscussionView from "./TermDiscussionView";
-import LoginModal from "./LoginModal";
-import JournalVerificationModal from "./JournalVerificationModal";
 import FormattedAcademicText, {
   formatAcademicPlainText,
   renderAcademicInline
 } from "./FormattedAcademicText";
-import CommandPalette, { RecentSearchItem } from "./CommandPalette";
+import type { RecentSearchItem } from "./CommandPalette";
 import StickyTableOfContents, { TocSectionItem } from "./StickyTableOfContents";
+
+const CitationModal = dynamic(() => import("./CitationModal"), { ssr: false });
+const FeedbackModal = dynamic(() => import("./FeedbackModal").then((m) => m.FeedbackModal), { ssr: false });
+const EditTermModal = dynamic(() => import("./EditTermModal"), { ssr: false });
+const NewTermModal = dynamic(() => import("./NewTermModal"), { ssr: false });
+const TermHistoryView = dynamic(() => import("./TermHistoryView"), { ssr: false });
+const TermDiscussionView = dynamic(() => import("./TermDiscussionView"), { ssr: false });
+const LoginModal = dynamic(() => import("./LoginModal"), { ssr: false });
+const JournalVerificationModal = dynamic(() => import("./JournalVerificationModal"), { ssr: false });
+const CommandPalette = dynamic(() => import("./CommandPalette"), { ssr: false });
 import {
   UI_I18N,
   getTermDefinition,

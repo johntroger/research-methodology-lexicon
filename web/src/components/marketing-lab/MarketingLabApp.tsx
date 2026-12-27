@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, Suspense } from "react";
+import dynamic from "next/dynamic";
 import { useSearchParams, useRouter } from "next/navigation";
 import {
   Printer,
@@ -18,10 +19,11 @@ import {
   withLocalePrefix,
   type SupportedLanguage,
 } from "@/lib/i18n";
-import PccLabView from "@/components/marketing-lab/PccLabView";
-import BooleanLabView from "@/components/marketing-lab/BooleanLabView";
-import DatabaseLabView from "@/components/marketing-lab/DatabaseLabView";
-import ActiveScreeningLabView from "@/components/marketing-lab/ActiveScreeningLabView";
+
+const PccLabView = dynamic(() => import("@/components/marketing-lab/PccLabView"), { ssr: false });
+const BooleanLabView = dynamic(() => import("@/components/marketing-lab/BooleanLabView"), { ssr: false });
+const DatabaseLabView = dynamic(() => import("@/components/marketing-lab/DatabaseLabView"), { ssr: false });
+const ActiveScreeningLabView = dynamic(() => import("@/components/marketing-lab/ActiveScreeningLabView"), { ssr: false });
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import { LabTab, HandoffPayload } from "@/lib/marketing-lab-data";
 import {

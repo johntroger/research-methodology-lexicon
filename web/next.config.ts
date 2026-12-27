@@ -5,6 +5,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/gioi-thieu", destination: "/", permanent: true },
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/journals", destination: "/tap-chi", permanent: true },
+      { source: "/tra-cuu-tap-chi", destination: "/tap-chi", permanent: true },
+      { source: "/ai-research", destination: "/ai-nghien-cuu", permanent: true },
+      { source: "/research-methods", destination: "/phuong-phap-nghien-cuu", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

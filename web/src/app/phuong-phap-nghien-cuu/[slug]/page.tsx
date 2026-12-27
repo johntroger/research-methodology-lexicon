@@ -7,6 +7,8 @@ import {
   getAdjacentMethods,
   getRelatedMethods,
 } from "@/lib/research-methods-data";
+import { METHOD_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
+import { buildLocalizedMetadata } from "@/lib/seo-metadata";
 
 export function generateStaticParams() {
   return RESEARCH_METHODS.map((m) => ({ slug: m.slug }));
@@ -22,18 +24,21 @@ export async function generateMetadata({
   if (!method) {
     return { title: "Method Not Found" };
   }
-  return {
-    title: `${method.nameVi} (${method.shortName}) | Phương pháp Nghiên cứu & AI`,
-    description: `${method.summaryVi} Điểm đột phá khi ứng dụng AI: ${method.aiBreakthroughVi}`,
-    alternates: {
-      canonical: `/phuong-phap-nghien-cuu/${method.slug}`,
+  const zh = METHOD_ZH[method.slug];
+  return buildLocalizedMetadata(`/phuong-phap-nghien-cuu/${method.slug}`, {
+    vi: {
+      title: `${method.nameVi} (${method.shortName}) | Phương pháp Nghiên cứu & AI`,
+      description: `${method.summaryVi} Điểm đột phá khi ứng dụng AI: ${method.aiBreakthroughVi}`,
     },
-    openGraph: {
-      title: `${method.nameVi} — ${method.nameEn}`,
-      description: method.aiBreakthroughVi,
-      url: `https://vnresearch-dictionary.vercel.app/phuong-phap-nghien-cuu/${method.slug}`,
+    en: {
+      title: `${method.nameEn} (${method.shortName}) | Research Methods & AI`,
+      description: `${method.summaryEn} AI breakthrough: ${method.aiBreakthroughEn}`,
     },
-  };
+    zh: {
+      title: `${zh?.name || method.nameEn}（${method.shortName}） | 科学研究方法与 AI`,
+      description: zh?.summary || `${method.nameEn} 科研方法指南与 AI 辅助流程。`,
+    },
+  });
 }
 
 export default async function ResearchMethodDetailPage({

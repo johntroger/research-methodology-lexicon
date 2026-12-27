@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo, useDeferredValue } from "react";
 import {
   Search,
   BookOpen,
@@ -178,9 +178,11 @@ export default function CommandPalette({
     ];
   }, [languageMode]);
 
+  const deferredQuery = useDeferredValue(query);
+
   // Lọc kết quả tìm kiếm tức thì
   const filteredResults = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) return [];
 
     // Tìm trong Actions

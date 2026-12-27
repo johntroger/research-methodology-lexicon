@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo, Suspense } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import SiteHeader from "@/components/SiteHeader";
@@ -55,12 +56,13 @@ import {
 import { getJournalStrings } from "@/lib/journal-i18n";
 import JournalVerificationCard from "./JournalVerificationCard";
 import JournalTableView from "./JournalTableView";
-import JournalCompareModal from "./JournalCompareModal";
-import JournalTrackerModal from "./JournalTrackerModal";
-import JournalInsightsModal from "./JournalInsightsModal";
-import JournalMatcherModal from "./JournalMatcherModal";
-import JournalBatchModal from "./JournalBatchModal";
-import JournalMethodologyModal from "./JournalMethodologyModal";
+
+const JournalCompareModal = dynamic(() => import("./JournalCompareModal"), { ssr: false });
+const JournalTrackerModal = dynamic(() => import("./JournalTrackerModal"), { ssr: false });
+const JournalInsightsModal = dynamic(() => import("./JournalInsightsModal"), { ssr: false });
+const JournalMatcherModal = dynamic(() => import("./JournalMatcherModal"), { ssr: false });
+const JournalBatchModal = dynamic(() => import("./JournalBatchModal"), { ssr: false });
+const JournalMethodologyModal = dynamic(() => import("./JournalMethodologyModal"), { ssr: false });
 
 type ActiveMode =
   | "all"
@@ -137,6 +139,13 @@ function JournalSearchContent() {
   const [showMatcherModal, setShowMatcherModal] = useState(false);
   const [showBatchModal, setShowBatchModal] = useState(false);
   const [showMethodologyModal, setShowMethodologyModal] = useState(false);
+  const searchAbortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      searchAbortRef.current?.abort();
+    };
+  }, []);
 
   const isEn = languageMode !== "vi";
   const s = useMemo(() => getJournalStrings(languageMode), [languageMode]);
@@ -393,14 +402,22 @@ function JournalSearchContent() {
     }
 
     setLoading(true);
+    if (searchAbortRef.current) {
+      searchAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    searchAbortRef.current = controller;
+
     try {
       if (updateUrl && typeof window !== "undefined") {
         const qs = urlParams.toString();
         window.history.replaceState(null, "", qs ? `/tap-chi?${qs}` : "/tap-chi");
       }
 
-      const res = await fetch(`/api/journals/search?${apiParams.toString()}`);
-      if (res.ok) {
+      const res = await fetch(`/api/journals/search?${apiParams.toString()}`, {
+        signal: controller.signal,
+      });
+      if (res.ok && !controller.signal.aborted) {
         const data: JournalSearchResponse = await res.json();
         setSearchResponse(data);
         // Smart view: show dossier cards for 1-2 targeted results, otherwise keep user preference
@@ -408,10 +425,15 @@ function JournalSearchContent() {
           setViewMode("cards");
         }
       }
-    } catch (err) {
+    } catch (err: unknown) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        return;
+      }
       console.error("Error searching journals:", err);
     } finally {
-      setLoading(false);
+      if (searchAbortRef.current === controller) {
+        setLoading(false);
+      }
     }
   };
 
