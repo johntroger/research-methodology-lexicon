@@ -28,6 +28,12 @@ import {
   BookMarked,
   Sparkles,
   FileCode2,
+  ExternalLink,
+  GraduationCap,
+  Wrench,
+  ClipboardCheck,
+  Sprout,
+  Languages,
 } from "lucide-react";
 
 interface SpecimenTerm {
@@ -1372,6 +1378,206 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   VI · EN · 中文
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4.5. VNECONOMICS ECOSYSTEM SHOWCASE */}
+        <section
+          id="vneconomics-ecosystem"
+          className="px-4 sm:px-8 xl:px-12 py-16 border-b border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0A0F1D]"
+        >
+          <div className="w-full">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="max-w-3xl">
+                <span className="text-xs font-mono text-blue-600 dark:text-blue-400 uppercase tracking-widest block mb-2 font-semibold">
+                  VNEconomics Digital Network
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white">
+                  {tx({
+                    vi: "Hệ sinh thái Website VNEconomics",
+                    en: "The VNEconomics Website Ecosystem",
+                    zh: "VNEconomics 开放平台生态矩阵",
+                  })}
+                </h2>
+                <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {tx({
+                    vi: "Các nền tảng mở thuộc hệ sinh thái VNEconomics — kết nối tri thức Kinh tế số, Marketing thực chiến, thư viện công cụ AI, khảo thí trực tuyến, luyện thi IELTS và cẩm nang thực tiễn.",
+                    en: "Interconnected open platforms within the VNEconomics ecosystem spanning digital economics, practical marketing education, curated AI tools, online assessment, IELTS practice, and urban agriculture.",
+                    zh: "VNEconomics 生态旗下的开放平台矩阵，涵盖数字经济、实战营销学习、精选 AI 工具库、在线测评、IELTS 练习与都市园艺指南。",
+                  })}
+                </p>
+              </div>
+              <a
+                href="https://vneconomics.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 shrink-0"
+              >
+                <span>
+                  {tx({
+                    vi: "Ghé cổng chính vneconomics.com",
+                    en: "Visit vneconomics.com Hub",
+                    zh: "访问 vneconomics.com 主站",
+                  })}
+                </span>
+                <ExternalLink size={15} />
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[
+                {
+                  href: "https://vneconomics.com/",
+                  domain: "vneconomics.com",
+                  icon: Globe,
+                  accent:
+                    "bg-blue-50 dark:bg-blue-950/70 border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400",
+                  badgeClass:
+                    "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200/80 dark:border-blue-800",
+                  hoverBorder: "hover:border-blue-400 dark:hover:border-blue-600",
+                  badge: { vi: "Cổng chính", en: "Flagship Hub", zh: "核心主站" },
+                  title: { vi: "VNEconomics", en: "VNEconomics", zh: "VNEconomics" },
+                  desc: {
+                    vi: "Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing & Nghiên cứu khoa học tại Việt Nam với AI BYOK và Web3 Testnet.",
+                    en: "Portal for Digital Economy, Digital Assets, AI, Digital Marketing, and academic research in Vietnam featuring AI BYOK and Web3 Testnet.",
+                    zh: "聚焦数字经济、数字资产、AI、数字营销与学术研究的综合平台，支持 AI BYOK 与 Web3 测试网体验。",
+                  },
+                },
+                {
+                  href: "https://marketing2student.com/",
+                  domain: "marketing2student.com",
+                  icon: GraduationCap,
+                  accent:
+                    "bg-indigo-50 dark:bg-indigo-950/70 border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400",
+                  badgeClass:
+                    "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200/80 dark:border-indigo-800",
+                  hoverBorder: "hover:border-indigo-400 dark:hover:border-indigo-600",
+                  badge: { vi: "Giáo dục & Marketing", en: "Marketing Lab", zh: "营销教育" },
+                  title: { vi: "Marketing2Student", en: "Marketing2Student", zh: "Marketing2Student" },
+                  desc: {
+                    vi: "Thư viện kiến thức Digital Marketing, AI Marketing, đo lường dữ liệu chuẩn EEAT và Phòng Lab dự án sinh viên thực chiến.",
+                    en: "Practical Digital Marketing, AI Marketing, and data analytics knowledge library paired with a hands-on student project lab.",
+                    zh: "面向高校学生的数字营销、AI 营销与数据分析实战知识库及项目实训实验室。",
+                  },
+                },
+                {
+                  href: "https://store.vneconomics.com/",
+                  domain: "store.vneconomics.com",
+                  icon: Wrench,
+                  accent:
+                    "bg-cyan-50 dark:bg-cyan-950/70 border-cyan-200 dark:border-cyan-800 text-cyan-600 dark:text-cyan-400",
+                  badgeClass:
+                    "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border-cyan-200/80 dark:border-cyan-800",
+                  hoverBorder: "hover:border-cyan-400 dark:hover:border-cyan-600",
+                  badge: { vi: "1.127+ Công cụ AI", en: "1,127+ AI Tools", zh: "1,127+ AI 工具" },
+                  title: { vi: "VibeLab Việt", en: "VibeLab Viet", zh: "VibeLab 工具库" },
+                  desc: {
+                    vi: "Thư viện 1.127+ công cụ số, AI và phần mềm mã nguồn mở có biên tập cho văn phòng, marketing, dữ liệu và nghiên cứu, ghi rõ giấy phép & kho gốc.",
+                    en: "Curated directory of 1,127+ AI, open-source, and digital productivity tools for office, marketing, data, and research with verified licenses.",
+                    zh: "精选编审 1,127+ 款 AI、开源软件与数字效率工具，覆盖办公、营销、数据与科研场景，标明开源协议与原仓。",
+                  },
+                },
+                {
+                  href: "https://staging-store.vneconomics.com/",
+                  domain: "staging-store.vneconomics.com",
+                  icon: ClipboardCheck,
+                  accent:
+                    "bg-amber-50 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400",
+                  badgeClass:
+                    "bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800",
+                  hoverBorder: "hover:border-amber-400 dark:hover:border-amber-600",
+                  badge: { vi: "Khảo thí Trực tuyến", en: "Online Testing", zh: "在线测评" },
+                  title: { vi: "VNEconomics Testing", en: "VNEconomics Testing", zh: "VNEconomics 在线测评" },
+                  desc: {
+                    vi: "Hệ thống kiểm tra và đánh giá học phần trực tuyến thiết kế Mobile-First với 8 lớp bảo vệ chống gian lận cho giảng dạy đại học.",
+                    en: "Mobile-first online course examination and assessment platform equipped with 8 layers of anti-cheating protection for higher education.",
+                    zh: "面向高校课程考核的移动优先在线测评系统，内置 8 层防作弊安全机制。",
+                  },
+                },
+                {
+                  href: "https://ielts-practice-vietnamese.vercel.app",
+                  domain: "ielts-practice-vietnamese.vercel.app",
+                  icon: Languages,
+                  accent:
+                    "bg-purple-50 dark:bg-purple-950/70 border-purple-200 dark:border-purple-800 text-purple-600 dark:text-purple-400",
+                  badgeClass:
+                    "bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200/80 dark:border-purple-800",
+                  hoverBorder: "hover:border-purple-400 dark:hover:border-purple-600",
+                  badge: { vi: "Ngoại ngữ & AI", en: "IELTS & AI", zh: "IELTS 备考" },
+                  title: {
+                    vi: "IELTS Practice Vietnamese",
+                    en: "IELTS Practice Vietnamese",
+                    zh: "IELTS Practice Vietnamese",
+                  },
+                  desc: {
+                    vi: "Nền tảng luyện thi IELTS thực hành cục bộ kết hợp động cơ AI đa mô hình hỗ trợ người học Việt Nam rèn kỹ năng học thuật.",
+                    en: "Local-first IELTS practice platform powered by a multi-model AI engine tailored for Vietnamese academic English learners.",
+                    zh: "面向学术英语学习者的本地化 IELTS 练习平台，集成多模型 AI 引擎辅助备考。",
+                  },
+                },
+                {
+                  href: "https://yeutrongcay.com/",
+                  domain: "yeutrongcay.com",
+                  icon: Sprout,
+                  accent:
+                    "bg-emerald-50 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400",
+                  badgeClass:
+                    "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800",
+                  hoverBorder: "hover:border-emerald-400 dark:hover:border-emerald-600",
+                  badge: { vi: "Nông nghiệp Đô thị", en: "Urban Gardening", zh: "都市园艺" },
+                  title: { vi: "Yêu Trồng Cây", en: "Yeu Trong Cay", zh: "爱种树指南" },
+                  desc: {
+                    vi: "Cẩm nang 470+ hồ sơ cây thuốc nam, cây ăn trái, cây cảnh bản địa kèm lịch gieo trồng, giá nông sản và công cụ tính lãi lỗ vụ mùa.",
+                    en: "Handbook of 470+ native medicinal, fruit, and ornamental plant profiles with planting calendars, produce prices, and crop profit calculators.",
+                    zh: "收录 470+ 种本土药用、果树与观赏植物档案，提供种植日历、农产品行情及免费收支测算工具。",
+                  },
+                },
+              ].map((site) => {
+                const SiteIcon = site.icon;
+                return (
+                  <a
+                    key={site.href}
+                    href={site.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 ${site.hoverBorder} transition shadow-2xs hover:shadow-md flex flex-col justify-between`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-4">
+                        <div
+                          className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${site.accent}`}
+                        >
+                          <SiteIcon size={19} />
+                        </div>
+                        <span
+                          className={`text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full border ${site.badgeClass}`}
+                        >
+                          {tx(site.badge)}
+                        </span>
+                      </div>
+
+                      <h3 className="font-serif font-bold text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                        {tx(site.title)}
+                      </h3>
+                      <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {tx(site.desc)}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                      <span className="truncate">{site.domain}</span>
+                      <span className="inline-flex items-center gap-1 font-sans font-semibold text-blue-600 dark:text-blue-400 shrink-0">
+                        <span>{tx({ vi: "Truy cập", en: "Visit", zh: "访问" })}</span>
+                        <ExternalLink
+                          size={12}
+                          className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                        />
+                      </span>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>
