@@ -57,6 +57,7 @@ import { getMethodEnrichment } from "@/lib/research-methods-enrichment";
 import { getMethodCodePack } from "@/lib/research-methods-code-templates";
 import SurveyAiStudio from "@/components/research-methods/SurveyAiStudio";
 import SemAiStudio from "@/components/research-methods/SemAiStudio";
+import RegressionHlmAiStudio from "@/components/research-methods/RegressionHlmAiStudio";
 
 interface ResearchMethodDetailViewProps {
   method: ResearchMethodItem;
@@ -722,6 +723,9 @@ export default function ResearchMethodDetailView({
               )}
               {method.slug === "cb-sem-pls-sem" && (
                 <SemAiStudio languageMode={siteLang} topic={userTopic} />
+              )}
+              {method.slug === "multivariate-multilevel-regression" && (
+                <RegressionHlmAiStudio languageMode={siteLang} topic={userTopic} />
               )}
 
               {/* DEEP Q1 DETAILS: Sample/Data + Empirical Benchmarks */}

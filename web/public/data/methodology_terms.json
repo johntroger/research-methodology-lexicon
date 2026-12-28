@@ -86088,10 +86088,91 @@
       "tier": "flagship",
       "is_flagship": true,
       "expert_status": "verified"
+    },
+    {
+      "id": "average-marginal-effects-ame",
+      "term": "Average Marginal Effects (AME)",
+      "vietnamese": "Hiệu ứng Biên Trung bình (AME)",
+      "vietnamese_variants": [
+        "Hiệu ứng biên trung bình",
+        "Marginal Effects in Logit/Probit",
+        "Average Partial Effects (APE)"
+      ],
+      "domain_tags": [
+        "Phương pháp Định lượng",
+        "Kinh tế lượng",
+        "Hồi quy Phi tuyến"
+      ],
+      "domain_tags_en": [
+        "Quantitative Methodology",
+        "Econometrics",
+        "Nonlinear Regression"
+      ],
+      "category": "Quantitative Methodology",
+      "core_definition": "Thước đo tác động thực chất trong các mô hình phi tuyến (Logit, Probit, Ordinal Logit, Poisson/Negative Binomial) bằng cách tính đạo hàm riêng (hoặc sai phân rời rạc) của xác suất dự báo tại từng quan sát rồi lấy trung bình trên toàn bộ mẫu (Williams, 2012; Mood, 2010), giúp so sánh trực tiếp cường độ tác động giữa các mô hình và tránh sai lệch diễn giải từ hệ số log-odds hay Odds Ratio.",
+      "core_definition_en": "A substantive effect metric in nonlinear models (Logit, Probit, Ordinal Logit, Count models) computed by evaluating each observation's marginal change in predicted probability or expected count and averaging across the sample (Williams, 2012; Mood, 2010), enabling valid cross-model comparisons without log-odds scaling distortion.",
+      "operational_mechanism": "1. Ước lượng mô hình phi tuyến (vd: glm family=binomial hoặc Stata logit).\n2. Với mỗi quan sát i, tính hiệu ứng biên dP(Y=1)/dX_i (biến liên tục) hoặc P(Y=1|X=1) - P(Y=1|X=0) (biến giả).\n3. Lấy trung bình trên toàn mẫu để thu được AME và tính sai số chuẩn bằng Delta Method (`marginaleffects::avg_slopes` trong R hoặc `margins, dydx(*)` trong Stata).",
+      "operational_mechanism_en": "1. Estimate the nonlinear model (e.g., Logit/Probit/Poisson).\n2. Evaluate the partial derivative or discrete probability difference for every observation i.\n3. Average across all N observations to obtain AME with Delta-method standard errors (`marginaleffects::avg_slopes` in R or `margins, dydx(*)` in Stata).",
+      "benchmarks": "Các tạp chí Q1 hàng đầu (ASR, AJS, AMJ, SMJ) yêu cầu báo cáo AME (tính theo điểm phần trăm xác suất) kèm 95% CI song song với hệ số log-odds/OR, đặc biệt khi phân tích hiệu ứng tương tác (interaction terms) trong Logit/Probit (Ai & Norton, 2003; Mize, 2019).",
+      "benchmarks_en": "Leading Q1 journals require reporting AMEs (in percentage points) with 95% CIs alongside log-odds or ORs, especially when evaluating interaction terms in nonlinear Logit/Probit specifications (Ai & Norton, 2003; Mize, 2019).",
+      "pitfalls": "So sánh trực tiếp hệ số log-odds giữa hai mô hình lồng nhau hoặc hai nhóm con khác nhau (bị chệch do phương sai không quan sát được khác nhau; Mood, 2010), hoặc chỉ nhìn dấu/p-value của tích tương tác X*Z trong Logit mà không tính Second Difference trên xác suất dự báo.",
+      "pitfalls_en": "Comparing raw log-odds coefficients across nested models or subgroups (confounded by unobserved heterogeneity; Mood, 2010), or interpreting nonlinear interaction terms solely from product-term p-values instead of second differences in predicted probabilities.",
+      "seminal_citation": "Williams, R. (2012). Using the margins command to estimate and interpret adjusted predictions and marginal effects. The Stata Journal, 12(2), 308–331.",
+      "apa_reference": "Williams, R. (2012). Using the margins command to estimate and interpret adjusted predictions and marginal effects. The Stata Journal, 12(2), 308–331. / Mood, C. (2010). Logistic regression: Why we cannot do what we think we can do, and what we can do about it. European Sociological Review, 26(1), 67–82.",
+      "related_terms": [
+        "events-per-variable-epv",
+        "ordinal-logistic-regression-proportional-odds",
+        "negative-binomial-regression"
+      ],
+      "stt": 99,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
+    },
+    {
+      "id": "bad-controls-causal-inference",
+      "term": "Bad Controls (Overcontrol & Collider Bias)",
+      "vietnamese": "Biến Kiểm soát Xấu (Bad Controls)",
+      "vietnamese_variants": [
+        "Lỗi kiểm soát nhầm biến",
+        "Bad Controls trong Hồi quy",
+        "Cinelli-Forney-Pearl Bad Controls"
+      ],
+      "domain_tags": [
+        "Suy luận Nhân quả & Thực nghiệm",
+        "Kinh tế lượng",
+        "Hồi quy Đa biến"
+      ],
+      "domain_tags_en": [
+        "Causal Inference & Experiments",
+        "Econometrics",
+        "Multivariate Regression"
+      ],
+      "category": "Causal Inference & Experiments",
+      "core_definition": "Các biến đồng biến (covariates) mà khi đưa vào phương trình hồi quy lại làm tăng thiên lệch ước lượng tác động nhân quả thay vì giảm thiên lệch (Angrist & Pischke, 2009; Cinelli, Forney, & Pearl, 2024), điển hình là biến trung gian hậu can thiệp (post-treatment mediators), biến hội tụ (colliders), và biến gây bẫy M-Bias.",
+      "core_definition_en": "Covariates whose inclusion in a regression increases rather than decreases bias in estimating the causal effect of X on Y (Angrist & Pischke, 2009; Cinelli, Forney, & Pearl, 2024), notably post-treatment mediators, colliders, and M-bias pre-treatment colliders.",
+      "operational_mechanism": "Phân loại mỗi biến kiểm soát ứng viên bằng Sơ đồ Nhân quả (Causal DAG) trước khi chạy hồi quy: (1) Giữ biến nhiễu tiền xử lý (pre-treatment confounders); (2) Loại biến hậu can thiệp nằm trên chuỗi nhân quả X → M → Y (gây Overcontrol Bias); (3) Loại biến chịu tác động chung của X và Y (gây Collider/Selection Bias).",
+      "operational_mechanism_en": "Audit every candidate control via a Causal DAG prior to regression: (1) include pre-treatment confounders; (2) exclude post-treatment mediators on X → M → Y (preventing overcontrol bias); (3) exclude common effects of X and Y (preventing collider/selection bias).",
+      "benchmarks": "Không bao giờ dùng chiến lược 'kitchen-sink regression' (nhồi toàn bộ biến có sẵn) hoặc stepwise selection tự động; mọi biến kiểm soát phải được biện minh bằng DAG và kiểm tra độ ổn định hệ số (báo cáo song song mô hình không biến kiểm soát, chỉ biến tiền xử lý, và đầy đủ kiểm soát).",
+      "benchmarks_en": "Avoid kitchen-sink regressions and automated stepwise selection; justify every covariate theoretically via a DAG and report progressive control specifications (baseline, pre-treatment only, full controls).",
+      "pitfalls": "Tin rằng 'càng nhiều biến kiểm soát thì R² càng cao và ước lượng càng chính xác' — thực tế việc thêm 1 biến Collider hoặc Mediator có thể đảo ngược hoàn toàn dấu của hệ số hồi quy chính.",
+      "pitfalls_en": "Assuming that adding more controls and maximizing R² always improves causal accuracy—including a single collider or mediator can flip the sign of the true treatment effect.",
+      "seminal_citation": "Cinelli, C., Forney, A., & Pearl, J. (2024). A crash course in good and bad controls. Sociological Methods & Research, 53(3), 1071–1104.",
+      "apa_reference": "Cinelli, C., Forney, A., & Pearl, J. (2024). A crash course in good and bad controls. Sociological Methods & Research, 53(3), 1071–1104. https://doi.org/10.1177/00491241221099552",
+      "related_terms": [
+        "directed-acyclic-graphs-dags",
+        "collider-bias",
+        "overcontrol-bias",
+        "m-bias"
+      ],
+      "stt": 100,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
-  "count": 1769,
-  "total_terms": 1769
+  "count": 1771,
+  "total_terms": 1771
 }

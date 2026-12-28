@@ -38,9 +38,14 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
     { slug: "fimix-pls", labelVi: "FIMIX-PLS", labelEn: "FIMIX-PLS", labelZh: "FIMIX-PLS 异质性" },
   ],
   "multivariate-multilevel-regression": [
-    { slug: "design-effect-deff", labelVi: "Design Effect (DEFF)", labelEn: "Design Effect (DEFF)", labelZh: "设计效应 (DEFF)" },
+    { slug: "hierarchical-linear-modeling-hlm", labelVi: "Multilevel HLM", labelEn: "Hierarchical Linear Modeling (HLM)", labelZh: "多层次线性模型 (HLM)" },
     { slug: "intraclass-correlation-coefficient-iccrel", labelVi: "ICC", labelEn: "Intraclass Correlation (ICC)", labelZh: "组内相关系数 (ICC)" },
+    { slug: "design-effect-deff", labelVi: "Design Effect (DEFF)", labelEn: "Design Effect (DEFF)", labelZh: "设计效应 (DEFF)" },
+    { slug: "grand-mean-centering-vs-group-mean-centering", labelVi: "Group vs. Grand Centering", labelEn: "Group vs. Grand Centering", labelZh: "组均值与总均值中心化" },
     { slug: "cross-level-interaction", labelVi: "Cross-Level Interaction", labelEn: "Cross-Level Interaction", labelZh: "跨层交互效应" },
+    { slug: "cluster-robust-standard-errors", labelVi: "Cluster-Robust SE", labelEn: "Cluster-Robust SEs", labelZh: "聚类稳健标准误" },
+    { slug: "average-marginal-effects-ame", labelVi: "Average Marginal Effects (AME)", labelEn: "Average Marginal Effects (AME)", labelZh: "平均边际效应 (AME)" },
+    { slug: "bad-controls-causal-inference", labelVi: "Bad Controls", labelEn: "Bad Controls (DAG)", labelZh: "坏控制变量 (Bad Controls)" },
   ],
   "scale-development-psychometrics": [
     { slug: "quy-trinh-8-buoc-phat-trien-thang-do-cua-devellis", labelVi: "Quy trình DeVellis 8 bước", labelEn: "DeVellis 8-Step Scale Process", labelZh: "DeVellis 8 步量表开发" },
