@@ -86678,10 +86678,59 @@
         "量化营销",
         "计量经济学"
       ]
+    },
+    {
+      "id": "ai-governance-research",
+      "term": "AI Governance & Delegation Plan in Scientific Research",
+      "term_zh": "科学研究中的 AI 治理与任务分工方案",
+      "vietnamese": "Kế hoạch Quản trị & Phân quyền AI trong Nghiên cứu Khoa học",
+      "vietnamese_variants": [
+        "Quản trị AI nghiên cứu",
+        "Phân quyền AI và Con người trong dự án khoa học"
+      ],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu",
+        "Trí tuệ Nhân tạo & NLP",
+        "Tái lập Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Research Ethics",
+        "AI in Research",
+        "Research Reproducibility"
+      ],
+      "domain_tags_zh": [
+        "科研伦理",
+        "人工智能与 NLP",
+        "研究可复现性"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Tài liệu hoạch định trước (a priori) xác định rõ trong từng giai đoạn của một dự án nghiên cứu (hình thành ý tưởng, tổng quan tài liệu, thu thập & phân tích dữ liệu, viết bản thảo, phản biện), tác vụ nào hoàn toàn do con người thực hiện, tác vụ nào có AI hỗ trợ dưới kiểm soát con người (HITL), cổng kiểm chứng bắt buộc tương ứng và ranh giới bảo mật dữ liệu IRB.",
+      "core_definition_en": "An a priori governance plan specifying, for each stage of a research project (ideation, literature review, data collection/analysis, drafting, peer review), which tasks remain strictly human-led, which are AI-assisted under Human-in-the-Loop (HITL) oversight, mandatory verification gates, and IRB data privacy boundaries.",
+      "core_definition_zh": "在研究启动前制定的事前治理方案，明确规定科研全流程各阶段（选题构思、文献综述、数据采集与分析、论文撰写、同行评审）中哪些任务必须完全由人工完成、哪些任务可在人在回路（HITL）监督下引入 AI 辅助，以及相应的强制核验关口与 IRB 隐私边界。",
+      "operational_mechanism": "Gồm 4 trụ cột: (1) Ma trận phân quyền theo 6 giai đoạn, (2) Ngưỡng kiểm định chất lượng (100% DOI Crossref, Cohen's κ ≥ 0.70, Statcheck APA), (3) Chính sách dữ liệu (ẩn danh cục bộ PII / Zero Data Retention), và (4) Nhật ký tái lập Prompt & AI Disclosure lưu trên OSF.",
+      "operational_mechanism_en": "Built on four pillars: (1) a 6-stage delegation matrix, (2) quantitative verification gates (100% Crossref DOI check, Cohen's κ ≥ 0.70, APA Statcheck), (3) data protection (local PII redaction / ZDR), and (4) reproducible prompt logs and AI disclosures archived on OSF.",
+      "operational_mechanism_zh": "由四大支柱构成：(1) 六阶段人机分工矩阵，(2) 定量核验关口（100% Crossref DOI 核验、Cohen's κ ≥ 0.70、Statcheck），(3) 数据保护（本地 PII 脱敏 / ZDR），(4) 存档于 OSF 的可复现 Prompt 日志与 AI 披露声明。",
+      "benchmarks": "• Nên đính kèm bản tóm tắt AI Governance vào đề cương luận án / đăng ký tiền nghiên cứu OSF (Preregistration) ngay từ đầu dự án.",
+      "benchmarks_en": "• Attach a concise AI Governance summary to thesis proposals or OSF preregistrations at project launch.",
+      "benchmarks_zh": "• 建议在项目启动阶段即将 AI 治理摘要纳入开题报告或 OSF 预注册方案。",
+      "pitfalls": "• Chỉ nghĩ đến việc khai báo AI khi đã viết xong bài báo dẫn đến quên ghi lại phiên bản mô hình, prompt đã dùng hoặc vô tình tải dữ liệu mật lên AI công cộng.",
+      "pitfalls_en": "• Treating AI governance as an afterthought at submission time leads to missing model/prompt logs or accidental IRB confidentiality breaches.",
+      "pitfalls_zh": "• 仅在投稿前才临时补写 AI 披露，往往导致模型版本与 Prompt 记录缺失，或在前期误将涉密数据上传至公开 AI。",
+      "seminal_citation": "Blau, W., Cerf, V. G., Enriquez, J., Francisco, J. S., Gasser, U., Gray, M. L., Greaves, M., Grosz, B. J., Jamieson, K. H., Hassy, G. H., & McNutt, M. (2024). Protecting scientific integrity in an age of generative AI. Proceedings of the National Academy of Sciences (PNAS), 121(22), e2407886121.",
+      "apa_reference": "Blau, W., Cerf, V. G., Enriquez, J., Francisco, J. S., Gasser, U., Gray, M. L., ... & McNutt, M. (2024). Protecting scientific integrity in an age of generative AI. Proceedings of the National Academy of Sciences, 121(22), e2407886121.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "human-in-the-loop-ai",
+        "ai-disclosure-statement",
+        "zero-data-retention-zdr",
+        "preregistration"
+      ]
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
   "count": 1784,
-  "total_terms": 1784
+  "total_terms": 1785
 }

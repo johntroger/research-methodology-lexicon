@@ -32,6 +32,7 @@ import {
 } from "@/lib/ai-research-data";
 import { tx, useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
+import AiGovernancePlannerPanel from "@/components/ai-research/AiGovernancePlannerPanel";
 import { useAiConfig } from "@/lib/ai-config";
 import { getProviderDisplayName } from "@/lib/ai-provider-client";
 import AiEngineSwitcher from "@/components/AiEngineSwitcher";
@@ -643,6 +644,14 @@ export default function WorkflowMapView({
           </div>
         )}
       </section>
+
+      {/* INTERACTIVE AI GOVERNANCE, DELEGATION MATRIX & SPRINT GANTT */}
+      <AiGovernancePlannerPanel
+        languageMode={languageMode}
+        projectContext={projectContext}
+        onSelectStage={(stageId) => setSelectedStageId(stageId)}
+        onToast={onToast}
+      />
 
       {/* Stage Selector Grid */}
       <div className="space-y-4">

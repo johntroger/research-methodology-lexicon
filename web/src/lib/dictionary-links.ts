@@ -371,6 +371,7 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
   DictionaryLinkItem[]
 > = {
   workflow: [
+    { slug: "ai-governance-research", labelVi: "Quản trị AI Nghiên cứu", labelEn: "AI Governance Plan", labelZh: "科研 AI 治理方案" },
     { slug: "large-language-models-in-research", labelVi: "LLMs & Generative AI", labelEn: "LLMs in Research", labelZh: "科研大语言模型 (LLM)" },
     { slug: "llm-as-a-judge", labelVi: "LLM-as-a-Coder / Judge", labelEn: "LLM-as-a-Judge / Coder", labelZh: "LLM 辅助编码与评审" },
     { slug: "cohens-kappa-coefficient", labelVi: "Cohen's κ", labelEn: "Cohen's Kappa (κ)", labelZh: "Cohen's κ 一致性" },
