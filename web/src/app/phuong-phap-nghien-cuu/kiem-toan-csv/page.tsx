@@ -5,19 +5,19 @@ import { buildLocalizedMetadata } from "@/lib/seo-metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildLocalizedMetadata("/phuong-phap-nghien-cuu/kiem-toan-csv", {
     vi: {
-      title: "Kiểm toán Dữ liệu CSV cục bộ & Đề xuất Kiểm định Thống kê | Phương pháp NC",
+      title: "Kiểm toán Dữ liệu CSV Cục bộ: VIF Thực, Harman CMB & Làm sạch 1 Chạm | Phương pháp NC",
       description:
-        "Tải tệp CSV kiểm tra trực tiếp trên trình duyệt (100% bảo mật, không gửi lên máy chủ): phát hiện dữ liệu khuyết, độ lệch skewness/kurtosis, biến định tính/định lượng và gợi ý kiểm định phù hợp.",
+        "Phòng Lab Kiểm toán CSV 100% trình duyệt (không gửi file lên máy chủ): chấm điểm sẵn sàng Q1, tính VIF thực, Harman Single-Factor CMB, làm sạch straightliners/trùng lặp, sparkline phân phối & xuất APA 7.",
     },
     en: {
-      title: "Local CSV Data Profiler & Statistical Test Recommender | Research Methods",
+      title: "Local CSV Forensic Auditor: Exact VIF, Harman CMB & 1-Click Cleaner | Research Methods",
       description:
-        "Browser-local CSV auditing tool (zero server upload) that checks missingness, skewness, kurtosis, outliers, and recommends appropriate statistical tests.",
+        "100% browser-local CSV pre-analysis studio (zero server upload): Q1 readiness score, exact VIF matrix inversion, Harman CMB check, 1-click cleaning, distribution sparklines & APA 7 Table 1 export.",
     },
     zh: {
-      title: "本地 CSV 数据审计与统计检验推荐器 | 研究方法中心",
+      title: "本地 CSV 数据法医级审计：精确 VIF、Harman CMB 与一键清洗 | 研究方法中心",
       description:
-        "纯浏览器本地运行的 CSV 数据体检工具（数据不上传服务器），自动检测缺失值、偏度与峰度并推荐匹配的统计检验方法。",
+        "100% 浏览器本地运行的 CSV 预分析审计台（零上传）：Q1 数据就绪评分、精确 VIF、Harman 单因子检验、一键清洗敷衍与重复样本、迷你分布直方图与 APA 7 表格导出。",
     },
   });
 }

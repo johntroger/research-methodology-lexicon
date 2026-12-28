@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Upload,
@@ -13,6 +13,13 @@ import {
   Code2,
   Table2,
   Search,
+  ShieldCheck,
+  ClipboardPaste,
+  Wand2,
+  CheckCircle2,
+  Ban,
+  FileText,
+  Terminal,
 } from "lucide-react";
 import { tx, withLocalePrefix, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
@@ -28,6 +35,14 @@ import {
   profileCsvDataset,
 } from "@/lib/research-methods-algorithms";
 import { getMethodBySlug } from "@/lib/research-methods-data";
+import {
+  EXTRA_SAMPLE_CSVS,
+  normalizeToCsv,
+  runForensicCsvAudit,
+  cleanCsvLocally,
+  buildCsvProseAndPrompt,
+  type CleaningOptions,
+} from "@/lib/csv-forensic-helpers";
 
 interface CsvDataProfilerViewProps {
   languageMode: SupportedLanguage;
@@ -68,16 +83,29 @@ export default function CsvDataProfilerView({
   languageMode,
   onSaveCsvSummary,
 }: CsvDataProfilerViewProps) {
+  const [rawCsvText, setRawCsvText] = useState<string>("");
   const [profile, setProfile] = useState<CsvProfileResult | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [showPasteBox, setShowPasteBox] = useState(false);
+  const [pasteBuffer, setPasteBuffer] = useState("");
   const [codeLang, setCodeLang] = useState<"r" | "stata" | "python">("r");
-  const [copiedCode, setCopiedCode] = useState(false);
   const [colFilter, setColFilter] = useState("");
   const [apaTab, setApaTab] = useState<"markdown" | "latex">("markdown");
-  const [copiedApa, setCopiedApa] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [cleanOpts, setCleanOpts] = useState<CleaningOptions>({
+    dropDuplicates: true,
+    dropStraightliners: true,
+    winsorizeOutliers: false,
+    dropConstantCols: true,
+  });
 
-  const runProfile = (filename: string, text: string) => {
-    const res = profileCsvDataset(filename, text);
+  const t = (vi: string, en: string, zh: string) => tx(languageMode, { vi, en, zh });
+
+  const runProfile = (filename: string, rawText: string) => {
+    const normalized = normalizeToCsv(rawText);
+    const res = profileCsvDataset(filename, normalized);
     if (!res) return;
+    setRawCsvText(normalized);
     setProfile(res);
     const summary = `${res.filename}: n=${res.rowCount}, ${res.colCount} cols${
       res.isPanel ? " (Panel)" : res.likertCount >= 4 ? ` (${res.likertCount} Likert)` : ""
@@ -92,6 +120,21 @@ export default function CsvDataProfilerView({
     runProfile(f.name, text);
   };
 
+  const forensic = useMemo(() => {
+    if (!profile || !rawCsvText) return null;
+    return runForensicCsvAudit(rawCsvText, profile);
+  }, [rawCsvText, profile]);
+
+  const cleaningPreview = useMemo(() => {
+    if (!profile || !forensic || !rawCsvText) return null;
+    return cleanCsvLocally(rawCsvText, profile, forensic, cleanOpts);
+  }, [rawCsvText, profile, forensic, cleanOpts]);
+
+  const proseAndPrompt = useMemo(() => {
+    if (!profile || !forensic) return null;
+    return buildCsvProseAndPrompt(languageMode, profile, forensic);
+  }, [languageMode, profile, forensic]);
+
   const activeCode = !profile
     ? ""
     : codeLang === "r"
@@ -100,136 +143,339 @@ export default function CsvDataProfilerView({
         ? profile.codeStata
         : profile.codePython;
 
-  const handleCopyCode = async () => {
-    if (!activeCode) return;
+  const copyItem = async (key: string, val: string) => {
+    if (!val) return;
     try {
-      await navigator.clipboard.writeText(activeCode);
-      setCopiedCode(true);
-      setTimeout(() => setCopiedCode(false), 1800);
+      await navigator.clipboard.writeText(val);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey((prev) => (prev === key ? null : prev)), 1800);
     } catch {
       // ignore
     }
   };
 
+  const handleDownloadCleanedCsv = () => {
+    if (!cleaningPreview || !profile) return;
+    const base = profile.filename.replace(/\.csv$/i, "");
+    downloadTextFile(cleaningPreview.cleanedCsv, `cleaned_${base}.csv`, "text/csv;charset=utf-8");
+  };
+
+  const handleReauditCleaned = () => {
+    if (!cleaningPreview || !profile) return;
+    const base = profile.filename.replace(/\.csv$/i, "");
+    runProfile(`cleaned_${base}.csv`, cleaningPreview.cleanedCsv);
+  };
+
+  const allSamples = [
+    ...SAMPLE_CSV_DATASETS.map((s) => ({
+      id: s.id,
+      filename: s.filename,
+      labelVi: s.labelVi,
+      labelEn: s.labelEn,
+      labelZh: SAMPLE_CSV_ZH[s.id] ?? s.labelEn,
+      csv: s.csv,
+    })),
+    ...EXTRA_SAMPLE_CSVS,
+  ];
+
   return (
     <section className="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/90 dark:border-emerald-900/60 shadow-sm overflow-hidden">
-      <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-emerald-50/90 via-white to-teal-50/70 dark:from-emerald-950/30 dark:via-slate-900 dark:to-teal-950/20 space-y-3">
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-emerald-700 dark:text-emerald-400">
-          <Sparkles size={13} />
-          <span>
-            {tx(languageMode, {
-              vi: "Kiểm toán Dữ liệu CSV 100% trên Trình duyệt · Không gửi file lên máy chủ",
-              en: "100% Browser-Local CSV Profiler · Zero Data Upload",
-              zh: "100% 浏览器本地 CSV 数据审计 · 零文件上传服务器",
-            })}
-          </span>
+      {/* HEADER */}
+      <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-emerald-50/90 via-white to-teal-50/70 dark:from-emerald-950/35 dark:via-slate-900 dark:to-teal-950/20 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest font-bold text-emerald-700 dark:text-emerald-400">
+            <ShieldCheck size={14} />
+            <span>
+              {t(
+                "Phòng Lab Kiểm toán Dữ liệu CSV Cục bộ · 100% Trình duyệt · Zero Upload & Zero PII",
+                "Browser-Local Forensic CSV Studio · 100% Offline Privacy · Exact VIF, CMB & 1-Click Cleaner",
+                "100% 浏览器本地 CSV 法医级审计台 · 零上传隐私保护 · 精确 VIF、CMB 与一键清洗"
+              )}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <GlossaryLink slug="multicollinearity-vif" label="VIF ↗" compact />
+            <GlossaryLink slug="common-method-bias" label="CMB ↗" compact />
+            <GlossaryLink slug="skewness-and-kurtosis" label="Skew/Kurt ↗" compact />
+            <GlossaryLink slug="acquiescence-bias-straightlining" label="Straightlining ↗" compact />
+          </div>
         </div>
-        <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-          {tx(languageMode, {
-            vi: "Kéo–thả file CSV thật để kiểm toán dữ liệu & tự sinh code R / Stata / Python",
-            en: "Drop your CSV to audit normality/panel/collinearity & generate matching code",
-            zh: "拖放真实 CSV 数据集，自动审计正态性 / 面板结构 / 共线性并生成 R / Stata / Python 代码",
-          })}
+
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          {t(
+            "Kiểm toán Dữ liệu Chuẩn Q1: Chấm điểm Sẵn sàng, VIF Thực, Harman CMB, Làm sạch 1 Chạm & Xuất APA 7",
+            "Q1 Pre-Analysis Audit: Readiness Score, Exact VIF, Harman CMB, 1-Click Cleaner & APA 7 Table",
+            "Q1 预分析数据体检：就绪评分、精确 VIF、Harman CMB、一键清洗与 APA 7 表格"
+          )}
         </h2>
 
+        {/* 5 Sample Datasets */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
           <span className="text-[11px] font-semibold text-slate-500 mr-1">
-            {tx(languageMode, {
-              vi: "Thử bộ dữ liệu mẫu:",
-              en: "Try sample CSV:",
-              zh: "试用示例数据集：",
-            })}
+            {t("5 Bộ dữ liệu mẫu thử nghiệm:", "5 Sample Datasets:", "5 组实测示例数据：")}
           </span>
-          {SAMPLE_CSV_DATASETS.map((s) => (
+          {allSamples.map((s) => (
             <button
               key={s.id}
               type="button"
               onClick={() => runProfile(s.filename, s.csv)}
-              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 cursor-pointer transition"
             >
-              {tx(languageMode, {
-                vi: s.labelVi,
-                en: s.labelEn,
-                zh: SAMPLE_CSV_ZH[s.id] ?? s.labelEn,
-              })}
+              {t(s.labelVi, s.labelEn, s.labelZh)}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="p-6 space-y-5">
-        <label className="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-50/60 dark:bg-slate-950/50">
-          <input
-            type="file"
-            accept=".csv"
-            onChange={(e) => handleFile(e.target.files)}
-            className="hidden"
-          />
-          <Upload size={22} className="mx-auto text-emerald-600 mb-2" />
-          <div className="text-sm font-bold text-slate-800 dark:text-slate-100">
-            {tx(languageMode, {
-              vi: "Bấm chọn hoặc thả file .csv dữ liệu nghiên cứu của bạn",
-              en: "Click or drop any .csv dataset (survey, panel, or experiment)",
-              zh: "点击选择或拖放任意 .csv 研究数据集（问卷、面板或实验数据）",
-            })}
-          </div>
-          <div className="text-xs text-slate-500 mt-1 flex flex-wrap items-center justify-center gap-1.5">
-            <span>
-              {tx(languageMode, {
-                vi: "Tự động tính Mean, SD, Skewness, Kurtosis, nhận diện Panel và cảnh báo đa cộng tuyến.",
-                en: "Computes Mean, SD, Skewness, Kurtosis, Panel Detection & Collinearity locally.",
-                zh: "本地即时计算均值、标准差、偏度、峰度，自动识别面板结构并预警多重共线性。",
-              })}
-            </span>
-            <GlossaryLink slug="skewness-and-kurtosis" label="Skewness/Kurtosis ↗" compact />
-            <GlossaryLink slug="multicollinearity-vif" label="VIF ↗" compact />
-            <GlossaryLink slug="missing-data" label="Missing Data ↗" compact />
-          </div>
-        </label>
+      <div className="p-6 space-y-6">
+        {/* DROPZONE + PASTE FROM EXCEL TOGGLE */}
+        <div className="space-y-3">
+          <label
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragging(true);
+            }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setIsDragging(false);
+              handleFile(e.dataTransfer.files);
+            }}
+            className={`block border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition ${
+              isDragging
+                ? "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30"
+                : "border-slate-300 dark:border-slate-700 hover:border-emerald-500 bg-slate-50/60 dark:bg-slate-950/50"
+            }`}
+          >
+            <input
+              type="file"
+              accept=".csv,.tsv,.txt"
+              onChange={(e) => handleFile(e.target.files)}
+              className="hidden"
+            />
+            <Upload size={22} className="mx-auto text-emerald-600 mb-2" />
+            <div className="text-sm font-bold text-slate-800 dark:text-slate-100">
+              {t(
+                "Kéo–thả hoặc bấm chọn file .csv / .tsv dữ liệu nghiên cứu của bạn",
+                "Drag & drop or click to select any .csv / .tsv dataset (survey, panel, DID, or experiment)",
+                "拖放或点击选择任意 .csv / .tsv 研究数据集（问卷、面板、DID 或实验数据）"
+              )}
+            </div>
+            <div className="text-xs text-slate-500 mt-1">
+              {t(
+                "Hỗ trợ dấu phẩy (,), chấm phẩy (;) và tab (Excel). Dữ liệu xử lý 100% trong RAM trình duyệt.",
+                "Auto-detects comma, semicolon, and Excel tab-delimited formats. Processed 100% in browser RAM.",
+                "自动兼容逗号、分号与 Excel 制表符格式，数据 100% 在本地浏览器内存处理。"
+              )}
+            </div>
+          </label>
 
-        {profile && (
-          <div className="space-y-5">
-            {/* Summary Metrics */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-                  {profile.rowCount}
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => setShowPasteBox((v) => !v)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+            >
+              <ClipboardPaste size={13} />
+              <span>
+                {showPasteBox
+                  ? t("Ẩn ô dán dữ liệu Excel / CSV", "Hide Paste Box", "收起粘贴框")
+                  : t("Hoặc dán trực tiếp bảng từ Excel / Google Sheets", "Or paste directly from Excel / Google Sheets", "或直接粘贴 Excel / Google Sheets 表格数据")}
+              </span>
+            </button>
+          </div>
+
+          {showPasteBox && (
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <textarea
+                rows={5}
+                value={pasteBuffer}
+                onChange={(e) => setPasteBuffer(e.target.value)}
+                placeholder={t(
+                  "Dán trực tiếp các dòng có tiêu đề cột từ Excel hoặc CSV vào đây...",
+                  "Paste tabular rows with column headers from Excel or CSV here...",
+                  "在此直接粘贴含列标题的 Excel 或 CSV 表格内容..."
+                )}
+                className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  if (!pasteBuffer.trim()) return;
+                  runProfile("pasted_dataset.csv", pasteBuffer);
+                  setShowPasteBox(false);
+                }}
+                className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+              >
+                {t("Kiểm toán dữ liệu vừa dán", "Audit Pasted Data", "立即审计粘贴数据")}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* RESULTS */}
+        {profile && forensic && cleaningPreview && proseAndPrompt && (
+          <div className="space-y-6">
+            {/* TOP: Q1 DATA READINESS SCORECARD */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="lg:col-span-3 flex flex-col items-center justify-center p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-1.5">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                  {t("Điểm Sẵn sàng Q1", "Q1 Data Readiness", "Q1 数据就绪评分")}
                 </div>
-                <div className="text-[11px] text-slate-500">
-                  {tx(languageMode, { vi: "Số dòng (N)", en: "Rows (N)", zh: "样本行数 (N)" })}
+                <div
+                  className={`font-serif text-4xl font-bold ${
+                    forensic.grade === "A"
+                      ? "text-emerald-600"
+                      : forensic.grade === "B"
+                        ? "text-sky-600"
+                        : forensic.grade === "C"
+                          ? "text-amber-600"
+                          : "text-rose-600"
+                  }`}
+                >
+                  {forensic.readinessScore}
+                  <span className="text-base text-slate-400 font-mono">/100</span>
                 </div>
-              </div>
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="font-serif text-2xl font-bold text-slate-900 dark:text-white">
-                  {profile.colCount}
-                </div>
-                <div className="text-[11px] text-slate-500">
-                  {tx(languageMode, { vi: "Số cột", en: "Columns", zh: "变量列数" })}
-                </div>
-              </div>
-              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
-                <div className="font-serif text-xl font-bold text-emerald-700 dark:text-emerald-300">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900">
+                  Grade {forensic.grade}
+                </span>
+                <div className="text-[11px] text-slate-500 pt-1">
+                  N = <strong>{profile.rowCount}</strong> · {profile.colCount}{" "}
+                  {t("cột", "cols", "列")} ·{" "}
                   {profile.isPanel
-                    ? tx(languageMode, { vi: "Dữ liệu bảng", en: "Panel Data", zh: "面板数据" })
+                    ? t("Bảng (Panel)", "Panel", "面板")
                     : profile.likertCount >= 4
                       ? `${profile.likertCount} Likert`
-                      : tx(languageMode, { vi: "Cắt ngang", en: "Cross-Sec", zh: "横截面" })}
-                </div>
-                <div className="text-[11px] text-emerald-700 dark:text-emerald-300">
-                  {tx(languageMode, { vi: "Cấu trúc phát hiện", en: "Structure", zh: "识别数据结构" })}
+                      : t("Cắt ngang", "Cross-Sec", "截面")}
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
-                <div className="font-serif text-2xl font-bold text-amber-700 dark:text-amber-300">
-                  {profile.highCorrelations.length}
-                </div>
-                <div className="text-[11px] text-amber-700 dark:text-amber-300">
-                  {tx(languageMode, { vi: "Cặp |r| ≥ 0.78", en: "|r| ≥ 0.78 Pairs", zh: "|r| ≥ 0.78 高相关对" })}
-                </div>
+
+              <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {forensic.checks.map((chk) => (
+                  <div
+                    key={chk.id}
+                    className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                        {t(chk.labelVi, chk.labelEn, chk.labelZh)}
+                      </span>
+                      {chk.status === "pass" ? (
+                        <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                      ) : chk.status === "warn" ? (
+                        <AlertTriangle size={14} className="text-amber-500 shrink-0" />
+                      ) : (
+                        <Ban size={14} className="text-rose-600 shrink-0" />
+                      )}
+                    </div>
+                    <div className="font-mono text-xs font-bold text-slate-900 dark:text-white">
+                      {chk.value}
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                      {t(chk.noteVi, chk.noteEn, chk.noteZh)}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Auto-Recommended Methods */}
+            {/* 1-CLICK BROWSER-LOCAL DATA CLEANER */}
+            <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/60 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-950 dark:text-emerald-100">
+                  <Wand2 size={15} className="text-emerald-600" />
+                  <span>
+                    {t(
+                      "Bộ Làm sạch Dữ liệu 1 Chạm (Browser-Local Cleaner & Xuất CSV Sạch)",
+                      "1-Click Browser-Local Data Cleaner & Cleaned CSV Export",
+                      "一键本地数据清洗器（支持直接导出清洗后 CSV）"
+                    )}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleReauditCleaned}
+                    disabled={
+                      cleaningPreview.removedRows === 0 &&
+                      cleaningPreview.removedCols === 0 &&
+                      cleaningPreview.winsorizedCells === 0
+                    }
+                    className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 disabled:opacity-40 cursor-pointer"
+                  >
+                    {t("Tái kiểm toán bản sạch", "Re-Audit Cleaned Data", "重新审计清洗后数据")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadCleanedCsv}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+                  >
+                    <Download size={13} />
+                    <span>
+                      {t("Tải CSV đã Làm sạch", "Download Cleaned CSV", "下载清洗后 CSV")}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 text-xs">
+                {(
+                  [
+                    {
+                      key: "dropDuplicates" as const,
+                      vi: `Xóa dòng trùng lặp (${forensic.duplicateRowCount})`,
+                      en: `Drop exact duplicates (${forensic.duplicateRowCount})`,
+                      zh: `删除重复行 (${forensic.duplicateRowCount})`,
+                    },
+                    {
+                      key: "dropStraightliners" as const,
+                      vi: `Xóa Straightliners (${profile.straightLiningCount})`,
+                      en: `Drop straightliners (${profile.straightLiningCount})`,
+                      zh: `剔除敷衍样本 (${profile.straightLiningCount})`,
+                    },
+                    {
+                      key: "dropConstantCols" as const,
+                      vi: `Xóa cột hằng số (${forensic.constantColumns.length})`,
+                      en: `Drop constant columns (${forensic.constantColumns.length})`,
+                      zh: `剔除零方差列 (${forensic.constantColumns.length})`,
+                    },
+                    {
+                      key: "winsorizeOutliers" as const,
+                      vi: "Winsorize ngoại lai (|Z| > 3.29)",
+                      en: "Winsorize outliers (|Z| > 3.29)",
+                      zh: "缩尾极端离群值 (|Z| > 3.29)",
+                    },
+                  ] as const
+                ).map((opt) => (
+                  <label
+                    key={opt.key}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/70 cursor-pointer font-medium text-slate-700 dark:text-slate-200"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={cleanOpts[opt.key]}
+                      onChange={(e) =>
+                        setCleanOpts((prev) => ({
+                          ...prev,
+                          [opt.key]: e.target.checked,
+                        }))
+                      }
+                    />
+                    <span>{t(opt.vi, opt.en, opt.zh)}</span>
+                  </label>
+                ))}
+              </div>
+
+              <div className="text-[11px] font-mono text-emerald-900 dark:text-emerald-200">
+                {t(
+                  `Tác động làm sạch: loại ${cleaningPreview.removedRows} dòng · loại ${cleaningPreview.removedCols} cột hằng số · winsorize ${cleaningPreview.winsorizedCells} ô cực đoan → Còn lại N = ${profile.rowCount - cleaningPreview.removedRows}.`,
+                  `Cleaning preview: -${cleaningPreview.removedRows} rows · -${cleaningPreview.removedCols} constant cols · ${cleaningPreview.winsorizedCells} winsorized cells → Final N = ${profile.rowCount - cleaningPreview.removedRows}.`,
+                  `清洗预览：剔除 ${cleaningPreview.removedRows} 行 · 剔除 ${cleaningPreview.removedCols} 个常数列 · 缩尾 ${cleaningPreview.winsorizedCells} 单元格 → 留存 N = ${profile.rowCount - cleaningPreview.removedRows}。`
+                )}
+              </div>
+            </div>
+
+            {/* AUTO-RECOMMENDED METHODS */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {profile.recommendedMethodSlugs.map((rec) => {
                 const m = getMethodBySlug(rec.slug);
@@ -237,33 +483,21 @@ export default function CsvDataProfilerView({
                   <Link
                     key={rec.slug}
                     href={withLocalePrefix(`/phuong-phap-nghien-cuu/${rec.slug}`, languageMode)}
-                    className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800 hover:border-emerald-500 transition flex flex-col justify-between gap-2"
+                    className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition flex flex-col justify-between gap-2"
                   >
                     <div>
                       <div className="font-serif font-bold text-base text-slate-900 dark:text-white">
                         {m
-                          ? tx(languageMode, {
-                              vi: m.nameVi,
-                              en: m.nameEn,
-                              zh: METHOD_ZH[m.slug]?.name ?? m.nameEn,
-                            })
+                          ? t(m.nameVi, m.nameEn, METHOD_ZH[m.slug]?.name ?? m.nameEn)
                           : rec.slug}
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-                        {tx(languageMode, {
-                          vi: rec.reasonVi,
-                          en: rec.reasonEn,
-                          zh: getRecommendedReasonZh(rec.slug, profile),
-                        })}
+                        {t(rec.reasonVi, rec.reasonEn, getRecommendedReasonZh(rec.slug, profile))}
                       </p>
                     </div>
                     <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
                       <span>
-                        {tx(languageMode, {
-                          vi: "Mở trang phương pháp",
-                          en: "Open method profile",
-                          zh: "查看方法档案",
-                        })}
+                        {t("Mở Trạm AI & Code phương pháp này", "Open AI Studio & Code", "进入该方法 AI 实验室")}
                       </span>
                       <ArrowRight size={12} />
                     </span>
@@ -272,93 +506,162 @@ export default function CsvDataProfilerView({
               })}
             </div>
 
-            {/* High Correlation Alerts */}
-            {profile.highCorrelations.length > 0 && (
-              <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800 text-xs text-amber-950 dark:text-amber-100 flex items-start gap-2">
-                <AlertTriangle size={15} className="text-amber-600 shrink-0 mt-0.5" />
-                <div>
-                  <strong>
-                    {tx(languageMode, {
-                      vi: "Cảnh báo tương quan cao (nguy cơ VIF): ",
-                      en: "Collinearity alert: ",
-                      zh: "多重共线性预警（VIF 风险）：",
-                    })}
-                  </strong>
-                  {profile.highCorrelations
-                    .map((p) => `${p.colA} ↔ ${p.colB} (r = ${p.r})`)
-                    .join("; ")}
+            {/* Q1 DATA SCREENING PROSE + ZERO-PII AI PROMPT */}
+            <div className="p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-900/60 space-y-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bold text-indigo-950 dark:text-indigo-200 inline-flex items-center gap-1.5">
+                  <FileText size={14} className="text-indigo-600" />
+                  <span>
+                    {t(
+                      "Đoạn Báo cáo Sàng lọc Dữ liệu Chuẩn Q1 & Prompt Tư vấn AI (Zero-PII)",
+                      "Copy-Ready Q1 Data-Screening Paragraph & Zero-PII AI Audit Prompt",
+                      "可复制 Q1 数据清洗报告段落与零隐私 AI 审稿提示词"
+                    )}
+                  </span>
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => copyItem("prose", proseAndPrompt.screeningProse)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 font-semibold text-indigo-800 dark:text-indigo-200 cursor-pointer"
+                  >
+                    {copiedKey === "prose" ? <Check size={11} className="text-emerald-600" /> : <Copy size={11} />}
+                    <span>{copiedKey === "prose" ? t("Đã chép", "Copied", "已复制") : t("Chép Đoạn văn", "Copy Prose", "复制段落")}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => copyItem("ai-prompt", proseAndPrompt.aiAuditPrompt)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold cursor-pointer"
+                  >
+                    {copiedKey === "ai-prompt" ? <Check size={11} /> : <Terminal size={11} />}
+                    <span>{copiedKey === "ai-prompt" ? t("Đã chép", "Copied", "已复制") : t("Chép Prompt AI", "Copy Zero-PII Prompt", "复制脱敏提示词")}</span>
+                  </button>
                 </div>
               </div>
-            )}
+              <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300 italic bg-white/90 dark:bg-slate-900/90 p-3 rounded-lg border border-indigo-100 dark:border-indigo-900/60">
+                {proseAndPrompt.screeningProse}
+              </p>
+            </div>
 
-            {/* Psychometrics & Data Quality Audit Strip */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[10px] font-mono uppercase text-slate-500 flex items-center justify-between">
-                  <span>Cronbach&apos;s α (Likert)</span>
-                  <GlossaryLink slug="cronbachs-alpha" compact />
+            {/* FULL COLUMN DIAGNOSTICS WITH EXACT VIF & DISTRIBUTION SPARKLINES */}
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  {t(
+                    `Thống kê chi tiết toàn bộ ${profile.columns.length} cột (Kèm VIF Thực & Biểu đồ Phân phối)`,
+                    `Full Column Diagnostics (${profile.columns.length} cols · Exact VIF & Distribution Sparklines)`,
+                    `全部 ${profile.columns.length} 列变量体检（含精确 VIF 与迷你分布直方图）`
+                  )}
                 </div>
-                <div className="text-lg font-mono font-bold text-slate-900 dark:text-white mt-1">
-                  {profile.cronbachAlpha !== null ? profile.cronbachAlpha.toFixed(3) : "—"}
-                </div>
-                <div className="text-[10px] text-slate-500">
-                  {profile.cronbachAlpha !== null
-                    ? profile.cronbachAlpha >= 0.7
-                      ? tx(languageMode, { vi: "Đạt chuẩn (≥ 0.70)", en: "Acceptable (≥ 0.70)", zh: "达标（≥ 0.70）" })
-                      : tx(languageMode, { vi: "Thấp (< 0.70)", en: "Low (< 0.70)", zh: "偏低（< 0.70）" })
-                    : tx(languageMode, { vi: "Cần ≥ 3 cột Likert", en: "Needs ≥ 3 Likert cols", zh: "需至少 3 列 Likert" })}
+                <div className="relative">
+                  <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={colFilter}
+                    onChange={(e) => setColFilter(e.target.value)}
+                    placeholder={t("Lọc tên cột...", "Filter columns...", "筛选列名...")}
+                    className="pl-7 pr-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                  />
                 </div>
               </div>
-
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[10px] font-mono uppercase text-slate-500 flex items-center justify-between">
-                  <span>KMO Proxy</span>
-                  <GlossaryLink slug="kaiser-meyer-olkin-kmo" compact />
-                </div>
-                <div className="text-lg font-mono font-bold text-slate-900 dark:text-white mt-1">
-                  {profile.kmoScore !== null ? profile.kmoScore.toFixed(2) : "—"}
-                </div>
-                <div className="text-[10px] text-slate-500">
-                  {tx(languageMode, { vi: "Ngưỡng EFA ≥ 0.70", en: "EFA benchmark ≥ 0.70", zh: "EFA 建议 ≥ 0.70" })}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[10px] font-mono uppercase text-slate-500 flex items-center justify-between">
-                  <span>Straight-lining</span>
-                  <GlossaryLink slug="acquiescence-bias-straightlining" compact />
-                </div>
-                <div className="text-lg font-mono font-bold text-slate-900 dark:text-white mt-1">
-                  {profile.straightLiningCount} ({profile.straightLiningPct}%)
-                </div>
-                <div className="text-[10px] text-slate-500">
-                  {tx(languageMode, { vi: "Phiếu chọn 1 đáp án lặp", en: "Zero-variance rows", zh: "完全重复选项样本" })}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[10px] font-mono uppercase text-slate-500 flex items-center justify-between">
-                  <span>Outliers (|Z| &gt; 3.29)</span>
-                  <GlossaryLink slug="mahalanobis-distance" compact />
-                </div>
-                <div className="text-lg font-mono font-bold text-slate-900 dark:text-white mt-1">
-                  {profile.outlierCount}
-                </div>
-                <div className="text-[10px] text-slate-500">
-                  {tx(languageMode, { vi: "Dòng có giá trị cực đoan", en: "Flagged extreme rows", zh: "含极端值行样本" })}
-                </div>
+              <div className="overflow-x-auto max-h-96 rounded-xl border border-slate-200 dark:border-slate-800">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 font-mono text-[11px] sticky top-0">
+                    <tr>
+                      <th className="px-3 py-2">{t("Cột", "Column", "列名")}</th>
+                      <th className="px-3 py-2">{t("Loại", "Type", "类型")}</th>
+                      <th className="px-3 py-2">{t("Phân phối", "Dist.", "分布")}</th>
+                      <th className="px-3 py-2">{t("Thiếu", "Miss", "缺失")}</th>
+                      <th className="px-3 py-2">Mean</th>
+                      <th className="px-3 py-2">SD</th>
+                      <th className="px-3 py-2">Skew</th>
+                      <th className="px-3 py-2">Kurt</th>
+                      <th className="px-3 py-2">VIF</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                    {profile.columns
+                      .filter(
+                        (c) =>
+                          !colFilter.trim() ||
+                          c.name.toLowerCase().includes(colFilter.trim().toLowerCase())
+                      )
+                      .map((col) => {
+                        const vif = forensic.vifByColumn[col.name];
+                        const bins = forensic.histogramsByColumn[col.name];
+                        const maxBin = bins ? Math.max(1, ...bins) : 1;
+                        return (
+                          <tr key={col.name} className="bg-white dark:bg-slate-900">
+                            <td className="px-3 py-2 font-mono font-bold text-slate-900 dark:text-white">
+                              {col.name}
+                              {forensic.constantColumns.includes(col.name) && (
+                                <span className="ml-1.5 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[9px] font-sans">
+                                  CONST
+                                </span>
+                              )}
+                            </td>
+                            <td className="px-3 py-2 font-mono text-[11px]">{col.kind}</td>
+                            <td className="px-3 py-2">
+                              {bins ? (
+                                <svg viewBox="0 0 64 20" className="w-16 h-5">
+                                  {bins.map((b, bi) => {
+                                    const h = Math.max(1.5, (b / maxBin) * 18);
+                                    return (
+                                      <rect
+                                        key={bi}
+                                        x={bi * 8}
+                                        y={20 - h}
+                                        width={6.5}
+                                        height={h}
+                                        rx={1}
+                                        className="fill-emerald-500/80 dark:fill-emerald-400/80"
+                                      />
+                                    );
+                                  })}
+                                </svg>
+                              ) : (
+                                <span className="text-slate-400">—</span>
+                              )}
+                            </td>
+                            <td className="px-3 py-2">{col.missingPct}%</td>
+                            <td className="px-3 py-2">{col.mean ?? "—"}</td>
+                            <td className="px-3 py-2">{col.sd ?? "—"}</td>
+                            <td className="px-3 py-2">{col.skewness ?? "—"}</td>
+                            <td className="px-3 py-2">{col.kurtosis ?? "—"}</td>
+                            <td className="px-3 py-2 font-mono font-bold">
+                              {vif !== undefined ? (
+                                <span
+                                  className={
+                                    vif >= 5
+                                      ? "text-rose-600"
+                                      : vif >= 3.3
+                                        ? "text-amber-600"
+                                        : "text-emerald-600"
+                                  }
+                                >
+                                  {vif.toFixed(2)}
+                                </span>
+                              ) : (
+                                "—"
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                  </tbody>
+                </table>
               </div>
             </div>
 
-            {/* Correlation Matrix Heatmap */}
+            {/* CORRELATION MATRIX HEATMAP */}
             {profile.correlationMatrix.labels.length >= 2 && (
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
                 <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                  {tx(languageMode, {
-                    vi: "Ma trận Tương quan trực quan (Correlation Heatmap)",
-                    en: "Interactive Correlation Matrix Heatmap",
-                    zh: "相关系数矩阵热力图 (Correlation Heatmap)",
-                  })}
+                  {t(
+                    "Ma trận Tương quan trực quan (Correlation Heatmap)",
+                    "Interactive Correlation Matrix Heatmap",
+                    "相关系数矩阵热力图 (Correlation Heatmap)"
+                  )}
                 </div>
                 <div className="overflow-x-auto">
                   <table className="text-[10px] font-mono border-collapse">
@@ -407,72 +710,17 @@ export default function CsvDataProfilerView({
               </div>
             )}
 
-            {/* Column Statistics Table (All Columns + Search Filter) */}
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                  {tx(languageMode, {
-                    vi: `Thống kê chi tiết toàn bộ ${profile.columns.length} cột`,
-                    en: `Full Column Diagnostics (${profile.columns.length} columns)`,
-                    zh: `全部 ${profile.columns.length} 列变量详细统计`,
-                  })}
-                </div>
-                <div className="relative">
-                  <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type="text"
-                    value={colFilter}
-                    onChange={(e) => setColFilter(e.target.value)}
-                    placeholder={tx(languageMode, { vi: "Lọc tên cột...", en: "Filter columns...", zh: "筛选列名..." })}
-                    className="pl-7 pr-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
-                  />
-                </div>
-              </div>
-              <div className="overflow-x-auto max-h-80 rounded-xl border border-slate-200 dark:border-slate-800">
-                <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 font-mono text-[11px] sticky top-0">
-                    <tr>
-                      <th className="px-3 py-2">{tx(languageMode, { vi: "Cột", en: "Column", zh: "列名" })}</th>
-                      <th className="px-3 py-2">{tx(languageMode, { vi: "Loại", en: "Type", zh: "类型" })}</th>
-                      <th className="px-3 py-2">{tx(languageMode, { vi: "Thiếu", en: "Missing", zh: "缺失率" })}</th>
-                      <th className="px-3 py-2">{tx(languageMode, { vi: "Mean", en: "Mean", zh: "均值" })}</th>
-                      <th className="px-3 py-2">{tx(languageMode, { vi: "SD", en: "SD", zh: "标准差" })}</th>
-                      <th className="px-3 py-2">{tx(languageMode, { vi: "Skewness", en: "Skewness", zh: "偏度" })}</th>
-                      <th className="px-3 py-2">{tx(languageMode, { vi: "Kurtosis", en: "Kurtosis", zh: "峰度" })}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                    {profile.columns
-                      .filter((c) => !colFilter.trim() || c.name.toLowerCase().includes(colFilter.trim().toLowerCase()))
-                      .map((col) => (
-                        <tr key={col.name} className="bg-white dark:bg-slate-900">
-                          <td className="px-3 py-2 font-mono font-bold text-slate-900 dark:text-white">
-                            {col.name}
-                          </td>
-                          <td className="px-3 py-2 font-mono text-[11px]">{col.kind}</td>
-                          <td className="px-3 py-2">{col.missingPct}%</td>
-                          <td className="px-3 py-2">{col.mean ?? "—"}</td>
-                          <td className="px-3 py-2">{col.sd ?? "—"}</td>
-                          <td className="px-3 py-2">{col.skewness ?? "—"}</td>
-                          <td className="px-3 py-2">{col.kurtosis ?? "—"}</td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            {/* Export APA 7 Table 1 (Markdown / LaTeX) */}
+            {/* EXPORT APA 7 TABLE 1 */}
             <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden">
               <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5">
                   <Table2 size={14} className="text-emerald-600" />
                   <span>
-                    {tx(languageMode, {
-                      vi: "Xuất Bảng Thống kê Mô tả chuẩn APA 7 (Table 1)",
-                      en: "Export Publication-Ready APA 7 Table 1",
-                      zh: "导出 APA 7 标准表 1（描述统计与相关矩阵）",
-                    })}
+                    {t(
+                      "Xuất Bảng Thống kê Mô tả chuẩn APA 7 (Table 1)",
+                      "Export Publication-Ready APA 7 Table 1",
+                      "导出 APA 7 标准表 1（描述统计与相关矩阵）"
+                    )}
                   </span>
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -500,20 +748,16 @@ export default function CsvDataProfilerView({
                   </button>
                   <button
                     type="button"
-                    onClick={async () => {
-                      const txt = apaTab === "markdown" ? profile.apaTableMarkdown : profile.apaTableLatex;
-                      try {
-                        await navigator.clipboard.writeText(txt);
-                        setCopiedApa(true);
-                        setTimeout(() => setCopiedApa(false), 1600);
-                      } catch {
-                        // ignore
-                      }
-                    }}
+                    onClick={() =>
+                      copyItem(
+                        "apa",
+                        apaTab === "markdown" ? profile.apaTableMarkdown : profile.apaTableLatex
+                      )
+                    }
                     className="px-2.5 py-0.5 rounded bg-slate-900 dark:bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                   >
-                    {copiedApa ? <Check size={11} /> : <Copy size={11} />}
-                    <span>{copiedApa ? tx(languageMode, { vi: "Đã chép", en: "Copied", zh: "已复制" }) : "Copy"}</span>
+                    {copiedKey === "apa" ? <Check size={11} /> : <Copy size={11} />}
+                    <span>{copiedKey === "apa" ? t("Đã chép", "Copied", "已复制") : "Copy"}</span>
                   </button>
                 </div>
               </div>
@@ -522,20 +766,20 @@ export default function CsvDataProfilerView({
               </pre>
             </div>
 
-            {/* Auto-Generated Code Matched to Exact Columns */}
+            {/* AUTO-GENERATED STARTER CODE + FULL AUDIT REPORT DOWNLOAD */}
             <div className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
               <div className="px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
                   <Code2 size={14} />
                   <span>
-                    {tx(languageMode, {
-                      vi: `Mã lệnh khởi đầu khớp đúng tên cột "${profile.filename}"`,
-                      en: `Starter Code Matched to "${profile.filename}"`,
-                      zh: `匹配 "${profile.filename}" 精确列名的启动脚本`,
-                    })}
+                    {t(
+                      `Mã lệnh khởi đầu khớp đúng tên cột "${profile.filename}"`,
+                      `Starter Code Matched to "${profile.filename}"`,
+                      `匹配 "${profile.filename}" 精确列名的启动脚本`
+                    )}
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {(["r", "stata", "python"] as const).map((lang) => (
                     <button
                       key={lang}
@@ -553,21 +797,22 @@ export default function CsvDataProfilerView({
                   <button
                     type="button"
                     onClick={() => {
-                      if (!profile) return;
                       const md = [
-                        `# ${tx(languageMode, { vi: "Báo cáo Kiểm toán Dữ liệu CSV", en: "CSV Data Quality Audit Report", zh: "CSV 数据质量审计报告" })}`,
+                        `# ${t("Báo cáo Kiểm toán Dữ liệu CSV Chuẩn Q1", "Q1 Forensic CSV Audit Report", "Q1 CSV 数据法医级审计报告")}`,
                         "",
-                        `- **File**: ${profile.filename || "dataset.csv"}`,
-                        `- **Rows**: ${profile.rowCount} | **Columns**: ${profile.colCount}`,
-                        `- **High-Correlation Pairs (|r| >= 0.78)**: ${profile.highCorrelations.length}`,
+                        `- **File:** ${profile.filename}`,
+                        `- **Readiness Score:** ${forensic.readinessScore}/100 (Grade ${forensic.grade})`,
+                        `- **Rows:** ${profile.rowCount} | **Columns:** ${profile.colCount}`,
+                        `- **Max VIF:** ${forensic.maxVif ?? "N/A"} | **Harman 1st Factor:** ${forensic.harmanFirstFactorPct !== null ? `${forensic.harmanFirstFactorPct}%` : "N/A"}`,
+                        `- **Duplicates:** ${forensic.duplicateRowCount} | **Straightliners:** ${profile.straightLiningCount} (${profile.straightLiningPct}%)`,
                         "",
-                        `## ${tx(languageMode, { vi: "Tóm tắt các biến", en: "Column Summary", zh: "变量统计摘要" })}`,
-                        ...profile.columns.map(
-                          (c) =>
-                            `- **${c.name}** (${c.kind}): missing ${c.missingPct}%${c.mean != null ? `, mean ${c.mean}, SD ${c.sd ?? "-"}` : ""}`
-                        ),
+                        `## 1. ${t("Đoạn Báo cáo Chuẩn Q1", "Q1 Data Screening Paragraph", "Q1 数据清洗段落")}`,
+                        `> ${proseAndPrompt.screeningProse}`,
                         "",
-                        `## Starter Script (${codeLang.toUpperCase()})`,
+                        `## 2. ${t("Bảng APA 7 Table 1", "APA 7 Table 1", "APA 7 描述统计表")}`,
+                        profile.apaTableMarkdown,
+                        "",
+                        `## 3. Starter Script (${codeLang.toUpperCase()})`,
                         "```",
                         activeCode,
                         "```",
@@ -575,25 +820,21 @@ export default function CsvDataProfilerView({
                       ].join("\n");
                       downloadTextFile(
                         md,
-                        makeReportFilename("csv-audit", profile.filename || "dataset", "md")
+                        makeReportFilename("csv-forensic-audit", profile.filename || "dataset", "md")
                       );
                     }}
                     className="px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer ml-1"
                   >
                     <Download size={11} />
-                    <span>{tx(languageMode, { vi: "Tải báo cáo (.md)", en: "Download (.md)", zh: "下载报告 (.md)" })}</span>
+                    <span>{t("Tải Dossier (.md)", "Export (.md)", "导出报告 (.md)")}</span>
                   </button>
                   <button
                     type="button"
-                    onClick={handleCopyCode}
+                    onClick={() => copyItem("code", activeCode)}
                     className="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer ml-1"
                   >
-                    {copiedCode ? <Check size={11} /> : <Copy size={11} />}
-                    <span>
-                      {copiedCode
-                        ? tx(languageMode, { vi: "Đã chép", en: "Copied", zh: "已复制" })
-                        : tx(languageMode, { vi: "Chép", en: "Copy", zh: "复制" })}
-                    </span>
+                    {copiedKey === "code" ? <Check size={11} /> : <Copy size={11} />}
+                    <span>{copiedKey === "code" ? t("Đã chép", "Copied", "已复制") : t("Chép", "Copy", "复制")}</span>
                   </button>
                 </div>
               </div>
