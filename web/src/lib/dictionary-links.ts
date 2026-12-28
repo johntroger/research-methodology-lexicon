@@ -388,6 +388,7 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
   ],
   prompts: [
     { slug: "prompt-engineering-research", labelVi: "Prompt Engineering", labelEn: "Prompt Engineering", labelZh: "提示工程 (Prompt Engineering)" },
+    { slug: "structured-output-json-schema", labelVi: "Structured Output (JSON Schema)", labelEn: "Structured Output (JSON Schema)", labelZh: "结构化输出 (JSON Schema)" },
     { slug: "few-shot-zero-shot-prompting", labelVi: "Zero-Shot & Few-Shot", labelEn: "Zero-Shot & Few-Shot Prompting", labelZh: "零样本与少样本提示" },
     { slug: "ai-hallucination", labelVi: "AI Hallucination", labelEn: "AI Hallucination", labelZh: "AI 幻觉与虚假引文" },
     { slug: "osf", labelVi: "OSF Reproducibility", labelEn: "Open Science Framework (OSF)", labelZh: "开放科学框架 (OSF)" },

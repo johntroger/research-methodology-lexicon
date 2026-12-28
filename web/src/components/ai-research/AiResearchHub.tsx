@@ -43,6 +43,7 @@ const StatcheckAuditorPanel = dynamic(() => import("@/components/ai-research/Sta
 const ClaimFaithfulnessPanel = dynamic(() => import("@/components/ai-research/ClaimFaithfulnessPanel"), { ssr: false });
 const StylometryHeatmapPanel = dynamic(() => import("@/components/ai-research/StylometryHeatmapPanel"), { ssr: false });
 const LlmBatchCostSimulatorPanel = dynamic(() => import("@/components/ai-research/LlmBatchCostSimulatorPanel"), { ssr: false });
+const PromptStudioArchitectPanel = dynamic(() => import("@/components/ai-research/PromptStudioArchitectPanel"), { ssr: false });
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   AiHubTab,
@@ -415,6 +416,12 @@ function AiResearchHubContent({
           )}
           {activeTab === "prompts" && (
             <>
+              <PromptStudioArchitectPanel
+                languageMode={siteLang}
+                projectTopic={projectContext.topic}
+                onScoreLogged={(s) => updatePassport({ promptScore: s })}
+                onToast={showToast}
+              />
               <PromptQualityLinterPanel
                 languageMode={siteLang}
                 onScoreLogged={(s) => updatePassport({ promptScore: s })}

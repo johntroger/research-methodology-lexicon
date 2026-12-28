@@ -86774,10 +86774,59 @@
         "ai-governance-research",
         "zero-data-retention-zdr"
       ]
+    },
+    {
+      "id": "structured-output-json-schema",
+      "term": "Structured Output & JSON Schema Constraints in LLM Research",
+      "term_zh": "LLM 研究中的结构化输出与 JSON Schema 约束",
+      "vietnamese": "Đầu ra Có cấu trúc & Ràng buộc JSON Schema trong Nghiên cứu dùng LLM",
+      "vietnamese_variants": [
+        "Ràng buộc JSON Schema cho LLM",
+        "Đầu ra XML/JSON có cấu trúc"
+      ],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tính toán",
+        "Tái lập Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "AI in Research",
+        "Computational Methods",
+        "Research Reproducibility"
+      ],
+      "domain_tags_zh": [
+        "人工智能与 NLP",
+        "计算研究方法",
+        "研究可复现性"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Kỹ thuật ép Mô hình Ngôn ngữ Lớn (LLM) trả về dữ liệu tuân thủ tuyệt đối một lược đồ định sẵn (JSON Schema, thẻ XML hoặc bảng Markdown cố định cột) kèm các trường bắt buộc (như label, verbatim_quote, confidence, rationale) thay vì văn xuôi tự do. Cách làm này giúp tự động hóa việc trích xuất dữ liệu, kiểm toán nguồn trích dẫn và tính toán các chỉ số độ tin cậy (Cohen's κ, Krippendorff's α) mà không bị lỗi định dạng.",
+      "core_definition_en": "A technical constraint method that enforces Large Language Models (LLMs) to return responses conforming strictly to a predefined schema (JSON Schema, XML tags, or fixed-column Markdown tables) with mandatory fields (e.g., label, verbatim_quote, confidence, rationale) rather than free-form prose—enabling automated parsing, citation auditing, and reproducible inter-coder reliability computation.",
+      "core_definition_zh": "强制大语言模型（LLM）严格按照预定义模式（JSON Schema、XML 标签或固定列 Markdown 表格）返回包含必填字段（如 label、verbatim_quote、confidence、rationale）的结构化数据，而非自由散文，从而实现自动化解析、引文审计与可复现的一致性统计计算。",
+      "operational_mechanism": "Kết hợp `temperature = 0.0` (giảm ngẫu nhiên), lược đồ JSON Schema (hoặc định dạng XML chuẩn cho Claude) và trường trích dẫn nguyên văn (`verbatim_quote`) để mọi nhãn do AI gán đều có thể kiểm chứng ngược lại văn bản gốc.",
+      "operational_mechanism_en": "Pairs `temperature = 0.0` (deterministic decoding), strict JSON Schema / XML delimiters, and a mandatory `verbatim_quote` field so every AI-assigned code can be programmatically verified against the raw text.",
+      "operational_mechanism_zh": "结合 `temperature = 0.0`、严格 JSON Schema / XML 分隔符以及必填原话摘录字段（`verbatim_quote`），使每条 AI 编码结果均可程序化回溯核验。",
+      "benchmarks": "• Khi chạy phân loại/mã hóa hàng loạt qua API, tỷ lệ parse JSON thành công phải đạt ≥ 99% và mọi trường 'Insufficient evidence' / 'NA' phải được khai báo tường minh trong enum của schema.",
+      "benchmarks_en": "• In batch API coding pipelines, JSON parse validity should exceed 99%, with explicit 'NA' / 'Insufficient evidence' enum options to prevent forced hallucination.",
+      "benchmarks_zh": "• 在批量 API 编码流水线中，JSON 解析成功率应达 ≥ 99%，并在枚举值中明确包含 'NA' / 'Insufficient evidence' 以避免强行胡编。",
+      "pitfalls": "• Không khai báo tùy chọn 'Uncertain / NA' trong JSON Schema sẽ ép mô hình phải chọn bừa một nhãn ngay cả khi văn bản không chứa thông tin liên quan.",
+      "pitfalls_en": "• Omitting an 'Uncertain / NA' enum value forces the model to hallucinate a class label even when the source passage lacks relevant evidence.",
+      "pitfalls_zh": "• 若在 JSON Schema 中遗漏 'Uncertain / NA' 枚举项，将迫使模型在原文缺乏依据时胡乱归类。",
+      "seminal_citation": "Törnberg, P. (2024). Best practices for text annotation with large language models. Sociologica, 18(2), 67–85.",
+      "apa_reference": "Törnberg, P. (2024). Best practices for text annotation with large language models. Sociologica, 18(2), 67–85.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "prompt-engineering-research",
+        "few-shot-zero-shot-prompting",
+        "llm-as-a-judge",
+        "reproducible-research-workflow"
+      ]
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
   "count": 1784,
-  "total_terms": 1786
+  "total_terms": 1787
 }
