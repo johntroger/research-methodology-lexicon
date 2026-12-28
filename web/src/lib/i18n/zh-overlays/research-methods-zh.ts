@@ -305,9 +305,12 @@ export const METHOD_DETAIL_ZH: Record<string, MethodDetailZh> = {
       "未检验个体是否围绕阈值进行策略性操纵（Sorting）。",
     ],
     reportingChecklist: [
-      "报告 McCrary / rddensity 密度连续性检验与协变量平衡检验。",
-      "采用局部线性/二次多项式（rdrobust）及 MSE 最优带宽。",
-      "提供多种带宽比例、Donut-hole 检验与安慰剂断点结果。",
+      "明确界定断点处局部平均处理效应 (LATE) 并区分精确/模糊断点。",
+      "报告 CJM / rddensity 密度连续性检验 (p >= 0.10) 与基线协变量平滑检验。",
+      "采用局部线性 (p = 1)、MSE 最优带宽与稳健偏误校正置信区间 (rdrobust)。",
+      "提供多带宽网格 (0.5h-1.5h)、Donut-hole 检验与安慰剂断点结果。",
+      "对比二次多项式 (p = 2) 与核函数敏感性，离散变量时补充局部随机化检验。",
+      "透明披露 AI 仅辅助脚本与图表排版，所有估计均由 R/Stata 独立复现。",
     ],
   },
   "instrumental-variables-2sls": {
@@ -319,9 +322,12 @@ export const METHOD_DETAIL_ZH: Record<string, MethodDetailZh> = {
       "排他性约束（Exclusion Restriction）仅靠口头宣称，缺乏证伪检验或 Conley 边界分析。",
     ],
     reportingChecklist: [
-      "报告第一阶段回归结果、Kleibergen-Paap F 值及 Anderson-Rubin 稳健区间。",
-      "从理论与实证证伪两方面论证排他性约束。",
-      "多工具变量时报告 Hansen J 过度识别检验。",
+      "完整呈现 OLS、简化式、第一阶段与 2SLS 结果及 Olea-Pflueger 有效 F 值。",
+      "必报弱工具稳健的 Anderson-Rubin (AR) 或 tF 校正置信区间 (Lee 等, 2022)。",
+      "通过理论、零一阶段安慰剂或 Conley 近似外生边界论证排他性约束。",
+      "份额移动工具报告 Rotemberg 权重与 AKM 标准误；评审宽松度采用 UJIVE。",
+      "刻画依从者特征并合理解释 2SLS (LATE) 与 OLS 系数差异。",
+      "透明声明 AI 仅用于诊断脚本脚手架，未进行自动化工具变量数据挖掘。",
     ],
   },
   "synthetic-control-matching": {
@@ -333,9 +339,12 @@ export const METHOD_DETAIL_ZH: Record<string, MethodDetailZh> = {
       "SCM 缺乏充分的事前拟合周期或遗漏空间安慰剂比值检验。",
     ],
     reportingChecklist: [
-      "PSM 须附匹配前后协变量平衡表与 Love Plot（全部 SMD < 0.10）。",
-      "SCM 须呈现对照池权重表、事前拟合曲线与空间/时间安慰剂检验。",
-      "必要时补充 Rosenbaum 敏感性边界检验。",
+      "公开对照池筛选标准、最优权重表及空间溢出 (SUTVA) 剔除理由。",
+      "呈现真实与合成轨迹图、事前 RMSPE 及空间/时间安慰剂排列检验 p 值。",
+      "补充留一对照单元敏感性检验，并与增强合成控制 (ASCM) 或 SDID 交叉验证。",
+      "微观匹配 (CEM/熵平衡/PSM) 须附 Love Plot，确保全部 |SMD| < 0.10。",
+      "严格仅按事前变量匹配，并报告 Rosenbaum 或 Sensemakr 不可观测混杂边界。",
+      "透明披露 AI 仅辅助代码与绘图，所有权重优化均在 R/Stata 中独立完成。",
     ],
   },
   "case-study-research": {

@@ -93,16 +93,27 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
   ],
   "regression-discontinuity-design": [
     { slug: "regression-discontinuity-design-rdd", labelVi: "Regression Discontinuity (RDD)", labelEn: "Regression Discontinuity (RDD)", labelZh: "断点回归设计 (RDD)" },
+    { slug: "sharp-rdd", labelVi: "Sharp RDD", labelEn: "Sharp RDD", labelZh: "精确断点回归" },
     { slug: "fuzzy-rdd", labelVi: "Fuzzy RDD", labelEn: "Fuzzy RDD", labelZh: "模糊断点回归" },
-    { slug: "mccrary-density-test", labelVi: "McCrary Density Test", labelEn: "McCrary Density Test", labelZh: "McCrary 密度检验" },
+    { slug: "mccrary-density-test", labelVi: "McCrary / CJM Density Test", labelEn: "McCrary / CJM Density Test", labelZh: "McCrary / CJM 密度检验" },
+    { slug: "bandwidth-selection-in-rdd", labelVi: "MSE-Optimal Bandwidth", labelEn: "MSE-Optimal Bandwidth", labelZh: "MSE 最优带宽选择" },
+    { slug: "weak-instruments-problem", labelVi: "Weak IV (Fuzzy RDD)", labelEn: "Weak IV (Fuzzy RDD)", labelZh: "弱工具变量 (模糊断点)" },
   ],
   "instrumental-variables-2sls": [
     { slug: "two-stage-least-squares", labelVi: "2SLS (Two-Stage Least Squares)", labelEn: "Two-Stage Least Squares (2SLS)", labelZh: "两阶段最小二乘法 (2SLS)" },
     { slug: "instrumental-variable-relevance", labelVi: "Instrumental Variable Relevance", labelEn: "Instrumental Variable Relevance", labelZh: "工具变量相关性" },
+    { slug: "exclusion-restriction", labelVi: "Exclusion Restriction", labelEn: "Exclusion Restriction", labelZh: "排他性约束" },
+    { slug: "weak-instruments-problem", labelVi: "Weak Instruments (Olea-Pflueger)", labelEn: "Weak Instruments Problem", labelZh: "弱工具变量问题" },
+    { slug: "shift-share-bartik-instrument", labelVi: "Shift-Share (Bartik) IV", labelEn: "Shift-Share (Bartik) IV", labelZh: "份额移动工具变量 (Bartik)" },
+    { slug: "endogeneity", labelVi: "Endogeneity", labelEn: "Endogeneity", labelZh: "内生性 (Endogeneity)" },
   ],
   "synthetic-control-matching": [
     { slug: "synthetic-control-method", labelVi: "Synthetic Control Method (SCM)", labelEn: "Synthetic Control Method (SCM)", labelZh: "合成控制法 (SCM)" },
+    { slug: "synthetic-difference-in-differences-sdid", labelVi: "Synthetic DID (SDID)", labelEn: "Synthetic DID (SDID)", labelZh: "合成双重差分 (SDID)" },
+    { slug: "coarsened-exact-matching-cem", labelVi: "Coarsened Exact Matching (CEM)", labelEn: "Coarsened Exact Matching (CEM)", labelZh: "粗化精确匹配 (CEM)" },
+    { slug: "entropy-balancing", labelVi: "Entropy Balancing", labelEn: "Entropy Balancing", labelZh: "熵平衡匹配" },
     { slug: "propensity-score-matching-2033", labelVi: "Propensity Score Matching (PSM)", labelEn: "Propensity Score Matching (PSM)", labelZh: "倾向得分匹配 (PSM)" },
+    { slug: "balance-diagnostics-love-plot", labelVi: "Love Plot (|SMD|)", labelEn: "Balance Diagnostics (Love Plot)", labelZh: "协变量平衡图 (Love Plot)" },
   ],
   "case-study-research": [
     { slug: "case-study", labelVi: "Case Study Research", labelEn: "Case Study Research", labelZh: "案例研究法" },

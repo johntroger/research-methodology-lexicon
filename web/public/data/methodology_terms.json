@@ -86450,10 +86450,238 @@
       "tier": "flagship",
       "is_flagship": true,
       "expert_status": "verified"
+    },
+    {
+      "id": "shift-share-bartik-instrument",
+      "term_vi": "Biến công cụ Dịch chuyển-Tỷ trọng (Shift-Share / Bartik IV)",
+      "term_en": "Shift-Share (Bartik) Instrumental Variable",
+      "term_zh": "份额移动工具变量 (Shift-Share / Bartik IV)",
+      "category": "Causal Inference & Econometrics",
+      "tier": "flagship",
+      "is_flagship": true,
+      "core_definition": "Biến công cụ cấu tạo từ tích có trọng số giữa tỷ trọng cấu trúc ngành/khu vực ban đầu (initial shares) và cú sốc tăng trưởng cấp quốc gia hoặc toàn cầu (aggregate shifts) nhằm tách biệt biến thiên ngoại sinh trong ước lượng 2SLS.",
+      "core_definition_en": "An instrumental variable constructed as the inner product of pre-existing local exposure shares and aggregate national or global industry shocks, used to isolate exogenous variation in 2SLS estimation.",
+      "core_definition_zh": "将基期地区行业暴露份额（shares）与全国或全球宏观行业冲击（shifts）加权相乘构造的工具变量，用于在 2SLS 估计中分离外生变异。",
+      "operational_mechanism": "Theo Goldsmith-Pinkham et al. (2020) và Borusyak et al. (2022), nhận diện nhân quả có thể dựa vào tính ngoại sinh của tỷ trọng (Rotemberg weights) hoặc tính ngoại sinh của các cú sốc (shift-level orthogonality với số cú sốc đủ lớn và sai số chuẩn AKM).",
+      "operational_mechanism_en": "Per Goldsmith-Pinkham et al. (2020) and Borusyak et al. (2022), identification relies either on exogenous initial shares (diagnosed via Rotemberg weights) or on quasi-random aggregate shocks (requiring many independent shocks and Adao-Kolesar-Morales standard errors).",
+      "operational_mechanism_zh": "依据 Goldsmith-Pinkham 等（2020）和 Borusyak 等（2022），其因果识别可建立在基期份额外生性（通过 Rotemberg 权重诊断）或宏观冲击准随机性（需大量独立冲击及 AKM 标准误）之上。",
+      "benchmarks": "Báo cáo Top-5 Rotemberg weights, kiểm định tiền xu hướng theo share, Effective F >= 23.1 (Olea-Pflueger), và sai số chuẩn AKM (Adao et al., 2019).",
+      "benchmarks_en": "Report top-5 Rotemberg weights, pre-trend balance tests on key shares, Olea-Pflueger effective F >= 23.1, and exposure-robust AKM standard errors.",
+      "benchmarks_zh": "需报告前五大 Rotemberg 权重、关键份额的前期趋势平衡检验、Olea-Pflueger 有效 F 值 >= 23.1 以及暴露稳健的 AKM 标准误。",
+      "pitfalls": "Dùng sai số chuẩn cluster địa lý thông thường gây đánh giá thấp nghiêm trọng sai số chuẩn khi các vùng có cơ cấu ngành tương tự cùng chịu chung cú sốc.",
+      "pitfalls_en": "Using conventional geographic clustered standard errors severely understates uncertainty because regions with similar industry shares co-move under common shocks.",
+      "pitfalls_zh": "仅使用常规地理聚类标准误会严重低估标准误，因为具有相似产业结构的地区会受到共同宏观冲击的同步影响。",
+      "seminal_citation": "Goldsmith-Pinkham, Sorkin, & Swift (2020); Borusyak, Hull, & Jaravel (2022)",
+      "apa_reference": "Borusyak, K., Hull, P., & Jaravel, X. (2022). Quasi-experimental shift-share research designs. Review of Economic Studies, 89(1), 181-213. https://doi.org/10.1093/restud/rdab030",
+      "domain_tags": [
+        "Kinh tế lượng",
+        "Nhân quả",
+        "Biến công cụ"
+      ],
+      "domain_tags_en": [
+        "Econometrics",
+        "Causal Inference",
+        "Instrumental Variables"
+      ],
+      "domain_tags_zh": [
+        "计量经济学",
+        "因果推断",
+        "工具变量"
+      ]
+    },
+    {
+      "id": "design-based-supervised-learning-dsl",
+      "term_vi": "Học có giám sát Dựa trên Thiết kế (Design-Based Supervised Learning — DSL)",
+      "term_en": "Design-Based Supervised Learning (DSL)",
+      "term_zh": "基于设计的监督学习 (Design-Based Supervised Learning, DSL)",
+      "category": "Computational Social Science & AI",
+      "tier": "flagship",
+      "is_flagship": true,
+      "core_definition": "Khung suy luận thống kê khử thiên lệch của Egami et al. (2024) cho phép sử dụng nhãn dự đoán bằng LLM/ML trên tập dữ liệu lớn kết hợp với mẫu con được chuyên gia gán nhãn ngẫu nhiên (gold-standard) để đảm bảo ước lượng hồi quy không chệch và khoảng tin cậy đúng chuẩn.",
+      "core_definition_en": "A debiased statistical inference framework by Egami et al. (2024) that combines large-scale LLM/ML text predictions with a probability sample of expert human annotations to guarantee asymptotically unbiased regression estimates and valid confidence intervals.",
+      "core_definition_zh": "由 Egami 等（2024）提出的去偏统计推断框架，将大规模 LLM/ML 文本预测标签与概率抽样的人工专家标注（金标准）相结合，确保下游回归估计渐近无偏且置信区间有效。",
+      "operational_mechanism": "Dùng xác suất chọn mẫu chuyên gia biết trước (design-based sampling) để hiệu chỉnh sai số dự đoán của LLM tương tự ước lượng AIPW/double-robust, triệt tiêu thiên lệch suy giảm (attenuation bias) khi đưa biến phân loại từ AI vào hồi quy.",
+      "operational_mechanism_en": "Uses known human-annotation sampling probabilities to construct a doubly robust correction for LLM prediction errors, eliminating attenuation and differential misclassification bias in downstream regressions.",
+      "operational_mechanism_zh": "利用已知的人工标注抽样概率构造双重稳健校正项，消除直接将 AI 预测分类变量放入下游回归所引发的衰减偏误与差异性错分偏误。",
+      "benchmarks": "Mẫu gold-standard tối thiểu 200-500 quan sát lấy mẫu xác suất, gói R `dsl`, báo cáo cả điểm F1 theo lớp và sai số chuẩn hiệu chỉnh DSL.",
+      "benchmarks_en": "Probability-sampled human gold-standard subset (typically 200-500+ units), R package `dsl`, reporting class-specific F1 alongside DSL-corrected standard errors.",
+      "benchmarks_zh": "采用概率抽样的人工金标准子集（通常 200-500 条以上），使用 R 包 `dsl`，同时报告各类别 F1 分数与 DSL 校正标准误。",
+      "pitfalls": "Đưa trực tiếp nhãn LLM vào hồi quy OLS/Logit như dữ liệu thật không hiệu chỉnh dẫn đến hệ số chệch và p-value quá lạc quan dù F1 tổng thể đạt 85-90%.",
+      "pitfalls_en": "Plugging raw LLM labels directly into OLS or Logit regressions as ground truth yields biased coefficients and anti-conservative p-values even when aggregate F1 reaches 85-90%.",
+      "pitfalls_zh": "直接将未经校正的 LLM 预测标签当作真实数据放入 OLS 或 Logit 回归，即便整体 F1 达 85-90%，仍会导致系数偏误和虚假显著。",
+      "seminal_citation": "Egami, Hinck, Stewart, & Wei (2024)",
+      "apa_reference": "Egami, N., Hinck, M., Stewart, B. M., & Wei, H. (2024). Using imperfect surrogates for downstream inference: Design-based supervised learning for social science applications of large language models. Advances in Neural Information Processing Systems (NeurIPS) / Political Analysis.",
+      "domain_tags": [
+        "Khoa học xã hội tính toán",
+        "NLP & LLM",
+        "Suy luận thống kê"
+      ],
+      "domain_tags_en": [
+        "Computational Social Science",
+        "NLP & LLMs",
+        "Statistical Inference"
+      ],
+      "domain_tags_zh": [
+        "计算社会科学",
+        "自然语言处理与 LLM",
+        "统计推断"
+      ]
+    },
+    {
+      "id": "odd-protocol-abm",
+      "term_vi": "Giao thức ODD / ODD+D cho Mô hình hóa Dựa trên Tác nhân",
+      "term_en": "ODD & ODD+D Protocol for Agent-Based Modeling",
+      "term_zh": "基于主体建模的 ODD / ODD+D 标准化协议",
+      "category": "Computational & Simulation Methods",
+      "tier": "flagship",
+      "is_flagship": true,
+      "core_definition": "Chuẩn quốc tế (Overview, Design concepts, Details + Human Decision) của Grimm et al. (2020) dùng để tài liệu hóa minh bạch, có thể tái lập hoàn toàn kiến trúc, quy tắc ra quyết định và lịch trình vận hành của mô hình ABM.",
+      "core_definition_en": "The international standard (Overview, Design concepts, Details, plus Human Decision extension) by Grimm et al. (2020) for transparent, reproducible documentation of agent-based model structure, decision rules, and scheduling.",
+      "core_definition_zh": "由 Grimm 等（2020）制定的国际标准协议（概览、设计概念、细节及人类决策扩展 ODD+D），用于透明且可复现地记录 ABM 的主体结构、决策规则与调度顺序。",
+      "operational_mechanism": "Cấu trúc hóa mô tả thành 3 khối (Tổng quan mục đích-thực thể-lịch trình; 11 khái niệm thiết kế như emergence, learning, stochasticity; Chi tiết khởi tạo-dữ liệu đầu vào-tiểu mô hình) kèm khai báo prompt/nhiệt độ nếu tác nhân dùng LLM.",
+      "operational_mechanism_en": "Organizes documentation into Overview (purpose, entities, scheduling), Design Concepts (emergence, adaptation, stochasticity), and Details (initialization, inputs, submodels), plus LLM prompt/temperature logging for generative agents.",
+      "operational_mechanism_zh": "将模型文档结构化为概览（目的、实体、调度）、设计概念（涌现、适应、随机性）与细节（初始化、输入、子模型）三部分，若采用 LLM 生成式主体则须记录提示词与温度参数。",
+      "benchmarks": "Tuân thủ ODD 2020 (Grimm et al., JASSS), công bố mã nguồn NetLogo/Mesa trên CoMSES Net cùng phân tích độ nhạy toàn cục (Sobol/OAT).",
+      "benchmarks_en": "Adhere to ODD 2020 (Grimm et al., JASSS), archive NetLogo/Mesa code on CoMSES Net, and pair with global sensitivity analysis (Sobol or Morris).",
+      "benchmarks_zh": "遵循 ODD 2020（Grimm 等，JASSS），在 CoMSES Net 归档 NetLogo/Mesa 代码，并配合全局敏感性分析（Sobol 或 Morris）。",
+      "pitfalls": "Trình bày ABM như hộp đen không nêu rõ thứ tự cập nhật tác nhân (synchronous vs asynchronous) hoặc không cố định random seed, khiến kết quả không thể tái lập.",
+      "pitfalls_en": "Presenting an ABM as a black box without specifying agent activation order (synchronous vs. asynchronous) or random seeds, making emergent results irreproducible.",
+      "pitfalls_zh": "将 ABM 作为黑箱报告而未说明主体更新顺序（同步或异步）与随机种子，导致涌现结果无法复现。",
+      "seminal_citation": "Grimm et al. (2020); Muller et al. (2013)",
+      "apa_reference": "Grimm, V., Railsback, S. F., Vincenot, C. E., Berger, U., Gallagher, C., DeAngelis, D. L., ... & Ayllon, D. (2020). The ODD protocol for describing agent-based and other simulation models: A second update to improve clarity, replication, and structural realism. Journal of Artificial Societies and Social Simulation, 23(2), 7.",
+      "domain_tags": [
+        "Mô phỏng",
+        "ABM",
+        "Tái lập khoa học"
+      ],
+      "domain_tags_en": [
+        "Simulation",
+        "Agent-Based Modeling",
+        "Reproducibility"
+      ],
+      "domain_tags_zh": [
+        "仿真建模",
+        "基于主体的建模",
+        "可复现性"
+      ]
+    },
+    {
+      "id": "robust-variance-estimation-rve",
+      "term_vi": "Ước lượng Phương sai Vững (Robust Variance Estimation — RVE) trong Phân tích Tổng hợp",
+      "term_en": "Robust Variance Estimation (RVE) in Meta-Analysis",
+      "term_zh": "元分析中的稳健方差估计 (Robust Variance Estimation, RVE)",
+      "category": "Evidence Synthesis & Meta-Analysis",
+      "tier": "flagship",
+      "is_flagship": true,
+      "core_definition": "Phương pháp hiệu chỉnh sai số chuẩn theo cụm (Hedges, Tipton, & Johnson, 2010; Pustejovsky & Tipton, 2022) cho phép tổng hợp nhiều kích thước hiệu ứng phụ thuộc nhau từ cùng một nghiên cứu mà không cần biết chính xác ma trận tương quan nội bộ.",
+      "core_definition_en": "A cluster-robust standard error method (Hedges, Tipton, & Johnson, 2010; Pustejovsky & Tipton, 2022) that synthesizes multiple correlated effect sizes from the same primary studies without requiring exact within-study correlation matrices.",
+      "core_definition_zh": "一种聚类稳健标准误方法（Hedges, Tipton & Johnson, 2010；Pustejovsky & Tipton, 2022），允许在不确知研究内部效应量相关矩阵的情况下，合法合并来自同一原始研究的多个相依效应量。",
+      "operational_mechanism": "Kết hợp mô hình đa tầng tương quan-phân cấp (CHE working model trong `metafor`) với hiệu chỉnh mẫu nhỏ CR2 (`clubSandwich`), dùng bậc tự do Satterthwaite để tránh sai lầm loại I khi số nghiên cứu độc lập nhỏ.",
+      "operational_mechanism_en": "Pairs a Correlated-and-Hierarchical Effects (CHE) working model in `metafor` with CR2 small-sample bias-reduced linearization (`clubSandwich`) and Satterthwaite degrees of freedom.",
+      "operational_mechanism_zh": "在 `metafor` 中将相关层级效应（CHE）工作模型与 `clubSandwich` 的 CR2 小样本校正及 Satterthwaite 自由度结合，防止独立研究数较少时第一类错误膨胀。",
+      "benchmarks": "Bậc tự do Satterthwaite df >= 4 (nếu df < 4, p-value không đáng tin cậy); kiểm định độ nhạy với giả định rho = 0.4, 0.6, 0.8.",
+      "benchmarks_en": "Satterthwaite degrees of freedom df >= 4 (results with df < 4 are unreliable); sensitivity checks across assumed within-study correlations rho = 0.4, 0.6, 0.8.",
+      "benchmarks_zh": "要求 Satterthwaite 自由度 df >= 4（低于 4 时 p 值不可靠），并对研究内相关系数 rho = 0.4、0.6、0.8 进行敏感性检验。",
+      "pitfalls": "Coi nhiều hiệu ứng từ cùng một bài báo là độc lập trong meta-analysis truyền thống làm thổi phồng giả tạo cỡ mẫu và tạo ý nghĩa thống kê sai lệch.",
+      "pitfalls_en": "Treating multiple effect sizes from the same paper as independent observations artificially inflates precision and produces spurious statistical significance.",
+      "pitfalls_zh": "将同一篇论文中的多个效应量当作独立观测纳入传统元分析，会人为放大精度并产生虚假统计显著性。",
+      "seminal_citation": "Hedges, Tipton, & Johnson (2010); Pustejovsky & Tipton (2022)",
+      "apa_reference": "Pustejovsky, J. E., & Tipton, E. (2022). Meta-analysis with robust variance estimation: Expanding the range of working models. Prevention Science, 23(3), 425-438. https://doi.org/10.1007/s11121-021-01246-3",
+      "domain_tags": [
+        "Phân tích tổng hợp",
+        "Thống kê Q1",
+        "Tổng hợp bằng chứng"
+      ],
+      "domain_tags_en": [
+        "Meta-Analysis",
+        "Q1 Statistics",
+        "Evidence Synthesis"
+      ],
+      "domain_tags_zh": [
+        "元分析",
+        "Q1 统计方法",
+        "证据综合"
+      ]
+    },
+    {
+      "id": "neyman-orthogonality-cross-fitting",
+      "term_vi": "Tính Trực giao Neyman & Khớp chéo (Neyman Orthogonality & Cross-Fitting)",
+      "term_en": "Neyman Orthogonality & Cross-Fitting",
+      "term_zh": "Neyman 正交性与交叉拟合 (Neyman Orthogonality & Cross-Fitting)",
+      "category": "Causal Machine Learning",
+      "tier": "flagship",
+      "is_flagship": true,
+      "core_definition": "Hai trụ cột toán học cốt lõi của Double/Debiased Machine Learning (Chernozhukov et al., 2018) giúp khử hoàn toàn thiên lệch điều chuẩn (regularization bias) và thiên lệch khớp quá mức (overfitting bias) khi dùng thuật toán ML ước lượng tham số nhân quả.",
+      "core_definition_en": "The two foundational mathematical pillars of Double/Debiased Machine Learning (Chernozhukov et al., 2018) that eliminate regularization bias and overfitting bias when machine learning models estimate nuisance functions in causal inference.",
+      "core_definition_zh": "双重去偏机器学习（Chernozhukov 等，2018）的两大核心数学支柱，用于在使用机器学习估计干扰函数时彻底消除正则化偏误与过拟合偏误。",
+      "operational_mechanism": "Neyman orthogonality xây dựng hàm điểm (score function) không nhạy cảm bậc nhất với sai số dự đoán của hàm nhiễu (như phần dư hóa Robinson/AIPW), còn K-fold cross-fitting tách mẫu huấn luyện hàm nhiễu khỏi mẫu ước lượng tác động nhân quả.",
+      "operational_mechanism_en": "Neyman orthogonality constructs moment conditions with zero first-order sensitivity to nuisance estimation errors (e.g., Robinson partialling-out or AIPW), while K-fold cross-fitting separates nuisance training folds from causal estimation folds.",
+      "operational_mechanism_zh": "Neyman 正交性构造对干扰函数估计误差一阶不敏感的矩条件（如 Robinson 残差化或 AIPW），而 K 折交叉拟合将干扰模型训练折与因果参数估计折严格分离。",
+      "benchmarks": "Dùng tối thiểu K = 5 folds (hoặc K = 10), lặp lại nhiều phân chia ngẫu nhiên (repeated cross-fitting) lấy trung vị hệ số, so sánh ít nhất 3 thuật toán ML (Lasso, Random Forest, XGBoost).",
+      "benchmarks_en": "Use at least K = 5 folds (or K = 10), run repeated cross-fitting with median aggregation, and benchmark across at least 3 nuisance learners (Lasso, Random Forest, Gradient Boosting).",
+      "benchmarks_zh": "至少采用 K = 5 折（或 10 折）并执行重复交叉拟合取中位数汇总，同时对比至少 3 类干扰学习器（Lasso、随机森林、梯度提升树）。",
+      "pitfalls": "Huấn luyện mô hình ML dự đoán X và Y trên cùng tập dữ liệu dùng để chạy hồi quy nhân quả sẽ phá hủy tính tiệm cận chuẩn và gây sai lệch khoảng tin cậy nghiêm trọng.",
+      "pitfalls_en": "Training ML nuisance learners on the exact same observations used to estimate the causal target destroys asymptotic normality and invalidates confidence intervals.",
+      "pitfalls_zh": "在估计因果目标参数的同一批样本上训练机器学习干扰模型会破坏渐近正态性，导致置信区间完全失效。",
+      "seminal_citation": "Chernozhukov et al. (2018)",
+      "apa_reference": "Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. The Econometrics Journal, 21(1), C1-C68. https://doi.org/10.1111/ectj.12097",
+      "domain_tags": [
+        "Causal ML",
+        "Kinh tế lượng hiện đại",
+        "Học máy"
+      ],
+      "domain_tags_en": [
+        "Causal ML",
+        "Modern Econometrics",
+        "Machine Learning"
+      ],
+      "domain_tags_zh": [
+        "因果机器学习",
+        "现代计量经济学",
+        "机器学习"
+      ]
+    },
+    {
+      "id": "mixed-logit-willingness-to-pay",
+      "term_vi": "Mô hình Mixed Logit & Sẵn lòng chi trả (WTP Space)",
+      "term_en": "Mixed Logit Model & Willingness-to-Pay (WTP) Space",
+      "term_zh": "混合 Logit 模型与支付意愿空间 (Mixed Logit & WTP Space)",
+      "category": "Choice Modeling & Marketing Science",
+      "tier": "flagship",
+      "is_flagship": true,
+      "core_definition": "Mô hình lựa chọn rời rạc cho phép tham số sở thích biến thiên ngẫu nhiên giữa các cá nhân (unobserved preference heterogeneity), loại bỏ giả định cứng nhắc IIA của Multinomial Logit và cho phép ước lượng trực tiếp mức sẵn lòng chi trả trong không gian WTP.",
+      "core_definition_en": "A discrete choice model that allows preference parameters to vary randomly across individuals (unobserved preference heterogeneity), relaxing the restrictive IIA property of Multinomial Logit and enabling direct estimation in Willingness-to-Pay (WTP) space.",
+      "core_definition_zh": "允许偏好参数在个体间随机变异（未观测偏好异质性）的离散选择模型，突破多元 Logit 的严格 IIA 假设，并支持在支付意愿（WTP）空间中直接估计稳健的 WTP 分布。",
+      "operational_mechanism": "Ước lượng bằng Maximum Simulated Likelihood sử dụng chuỗi Halton hoặc Sobol (tối thiểu 500-1000 draws trong gói R `apollo`), có tính đến cấu trúc dữ liệu bảng khi mỗi đáp viên trả lời nhiều bộ lựa chọn liên tiếp.",
+      "operational_mechanism_en": "Estimated via Maximum Simulated Likelihood using Halton or Sobol quasi-random draws (500-1,000+ draws in R `apollo`), explicitly accounting for panel correlation across repeated choice tasks per respondent.",
+      "operational_mechanism_zh": "使用 Halton 或 Sobol 拟随机抽样（R 包 `apollo` 中建议 500-1000 次以上抽样）进行最大模拟似然估计，并显式考虑同一受访者多次选择任务间的面板相关性。",
+      "benchmarks": "Tối thiểu 500-1,000 Sobol/Halton draws, kiểm tra độ hội tụ ổn định, báo cáo cả Mean và SD của tham số ngẫu nhiên, ưu tiên ước lượng trực tiếp trong WTP space thay vì chia tỷ số hệ số thông thường.",
+      "benchmarks_en": "Use >= 500-1,000 Sobol/Halton draws, verify parameter stability, report both means and standard deviations of random parameters, and prefer direct WTP-space estimation over naive ratio-of-coefficients.",
+      "benchmarks_zh": "采用不少于 500-1000 次 Sobol/Halton 抽样，验证参数收敛稳定性，同时报告随机参数的均值与标准差，优先在 WTP 空间直接估计而非简单系数相除。",
+      "pitfalls": "Chia trực tiếp hai hệ số phân phối chuẩn trong preference space tạo phân phối Cauchy có phương sai vô hạn, dẫn đến ước lượng WTP cực đoan và thiếu tin cậy.",
+      "pitfalls_en": "Taking the ratio of two normally distributed preference-space coefficients yields a Cauchy-like distribution with undefined moments and implausibly extreme WTP estimates.",
+      "pitfalls_zh": "在偏好空间直接将两个服从正态分布的系数相除会产生近似柯西分布（方差无穷），导致 WTP 估计出现极端失真。",
+      "seminal_citation": "Train (2009); Train & Weeks (2005); Hess & Palma (2019)",
+      "apa_reference": "Train, K. E. (2009). Discrete choice methods with simulation (2nd ed.). Cambridge University Press. https://doi.org/10.1017/CBO9780511805271",
+      "domain_tags": [
+        "Thí nghiệm lựa chọn",
+        "Marketing định lượng",
+        "Kinh tế lượng"
+      ],
+      "domain_tags_en": [
+        "Choice Modeling",
+        "Quantitative Marketing",
+        "Econometrics"
+      ],
+      "domain_tags_zh": [
+        "离散选择建模",
+        "量化营销",
+        "计量经济学"
+      ]
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
-  "count": 1778,
-  "total_terms": 1778
+  "count": 1784,
+  "total_terms": 1784
 }

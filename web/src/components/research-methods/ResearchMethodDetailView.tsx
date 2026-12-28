@@ -62,6 +62,8 @@ import ScalePsychometricsAiStudio from "@/components/research-methods/ScalePsych
 import PanelTimeSeriesAiStudio from "@/components/research-methods/PanelTimeSeriesAiStudio";
 import RctAiStudio from "@/components/research-methods/RctAiStudio";
 import DidAiStudio from "@/components/research-methods/DidAiStudio";
+import MethodAiStudioShell from "@/components/research-methods/MethodAiStudioShell";
+import { getMethodAiStudio } from "@/lib/ai-studios";
 
 interface ResearchMethodDetailViewProps {
   method: ResearchMethodItem;
@@ -743,6 +745,16 @@ export default function ResearchMethodDetailView({
               {method.slug === "difference-in-differences" && (
                 <DidAiStudio languageMode={siteLang} topic={userTopic} />
               )}
+              {(() => {
+                const studioCfg = getMethodAiStudio(method.slug);
+                return studioCfg ? (
+                  <MethodAiStudioShell
+                    config={studioCfg}
+                    languageMode={siteLang}
+                    topic={userTopic}
+                  />
+                ) : null;
+              })()}
 
               {/* DEEP Q1 DETAILS: Sample/Data + Empirical Benchmarks */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
