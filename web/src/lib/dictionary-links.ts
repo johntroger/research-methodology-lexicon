@@ -394,6 +394,7 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
     { slug: "osf", labelVi: "OSF Reproducibility", labelEn: "Open Science Framework (OSF)", labelZh: "开放科学框架 (OSF)" },
   ],
   disclosure: [
+    { slug: "credit-contributor-roles-taxonomy", labelVi: "14 Vai trò CRediT", labelEn: "CRediT Taxonomy (14 Roles)", labelZh: "CRediT 14 项作者角色" },
     { slug: "ai-disclosure-statement", labelVi: "AI Disclosure Statement", labelEn: "AI Disclosure Statement", labelZh: "AI 使用披露声明" },
     { slug: "de-identification-anonymization", labelVi: "Ẩn danh dữ liệu (Anonymization)", labelEn: "De-identification & Anonymization", labelZh: "数据去标识化与匿名化" },
     { slug: "zero-data-retention-zdr", labelVi: "Zero Data Retention (ZDR)", labelEn: "Zero Data Retention (ZDR)", labelZh: "零数据留存 (ZDR)" },

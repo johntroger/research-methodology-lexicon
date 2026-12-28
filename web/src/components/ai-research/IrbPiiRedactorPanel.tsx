@@ -1,14 +1,16 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ShieldAlert, Lock, Copy, Check, Download, Sparkles } from "lucide-react";
+import { ShieldAlert, Lock, Unlock, Copy, Check, Download, Sparkles } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
 import {
   redactPiiLocally,
   SAMPLE_IRB_TRANSCRIPT_VI,
   SAMPLE_IRB_TRANSCRIPT_EN,
+  type PiiMappingEntry,
 } from "@/lib/ai-research-algorithms";
+import { restorePseudonymizedText } from "@/lib/ai-compliance-credit-engine";
 import { downloadTextFile, makeReportFilename } from "@/lib/export-report";
 
 interface IrbPiiRedactorPanelProps {
@@ -22,8 +24,11 @@ export default function IrbPiiRedactorPanel({
   onRedactionComplete,
   onToast,
 }: IrbPiiRedactorPanelProps) {
+  const [mode, setMode] = useState<"redact" | "restore">("redact");
   const [rawText, setRawText] = useState("");
   const [customTerms, setCustomTerms] = useState("");
+  const [aiReturnText, setAiReturnText] = useState("");
+  const [customKeyJson, setCustomKeyJson] = useState("");
   const [copied, setCopied] = useState(false);
 
   const t = (vi: string, en: string, zh: string) =>
@@ -32,6 +37,24 @@ export default function IrbPiiRedactorPanel({
   const result = useMemo(
     () => redactPiiLocally(rawText, customTerms),
     [rawText, customTerms]
+  );
+
+  const activeRestoreMappings = useMemo<PiiMappingEntry[]>(() => {
+    if (customKeyJson.trim()) {
+      try {
+        const parsed = JSON.parse(customKeyJson);
+        const list = Array.isArray(parsed) ? parsed : parsed?.mappings;
+        if (Array.isArray(list)) return list;
+      } catch {
+        return result.mappings;
+      }
+    }
+    return result.mappings;
+  }, [customKeyJson, result.mappings]);
+
+  const restoreResult = useMemo(
+    () => restorePseudonymizedText(aiReturnText, activeRestoreMappings),
+    [aiReturnText, activeRestoreMappings]
   );
 
   const handleCopySafe = async () => {
@@ -95,19 +118,90 @@ export default function IrbPiiRedactorPanel({
           </h2>
         </div>
 
-        <button
-          type="button"
-          onClick={() =>
-            setRawText(languageMode === "vi" ? SAMPLE_IRB_TRANSCRIPT_VI : SAMPLE_IRB_TRANSCRIPT_EN)
-          }
-          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 cursor-pointer shrink-0 inline-flex items-center gap-1"
-        >
-          <Sparkles size={12} />
-          <span>{t("Nạp biên bản mẫu", "Load Sample Transcript", "载入示例访谈记录")}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex items-center p-1 rounded-xl bg-white dark:bg-slate-950 border border-emerald-200 dark:border-slate-700 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => setMode("redact")}
+              className={`px-2.5 py-1 rounded-lg cursor-pointer inline-flex items-center gap-1 ${
+                mode === "redact" ? "bg-emerald-600 text-white" : "text-slate-600 dark:text-slate-300"
+              }`}
+            >
+              <Lock size={11} />
+              <span>{t("1. Ẩn danh PII", "1. Redact PII", "1. 本地脱敏")}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode("restore");
+                if (!aiReturnText && result.redactedText) setAiReturnText(result.redactedText);
+              }}
+              className={`px-2.5 py-1 rounded-lg cursor-pointer inline-flex items-center gap-1 ${
+                mode === "restore" ? "bg-emerald-600 text-white" : "text-slate-600 dark:text-slate-300"
+              }`}
+            >
+              <Unlock size={11} />
+              <span>{t("2. Giải mã khôi phục", "2. Restore Key", "2. 本地还原")}</span>
+            </button>
+          </div>
+          {mode === "redact" && (
+            <button
+              type="button"
+              onClick={() =>
+                setRawText(languageMode === "vi" ? SAMPLE_IRB_TRANSCRIPT_VI : SAMPLE_IRB_TRANSCRIPT_EN)
+              }
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 cursor-pointer shrink-0 inline-flex items-center gap-1"
+            >
+              <Sparkles size={12} />
+              <span>{t("Biên bản mẫu", "Sample", "示例")}</span>
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="p-5 sm:p-6 space-y-4">
+        {mode === "restore" ? (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                {t("1. Dán kết quả AI trả về (chứa [PARTICIPANT_01], [ORG_01]...)", "1. Paste AI Output Containing Pseudonym Tokens", "1. 粘贴含脱敏占位符的 AI 返回结果")}
+              </label>
+              <textarea
+                rows={5}
+                value={aiReturnText}
+                onChange={(e) => setAiReturnText(e.target.value)}
+                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-mono"
+              />
+              <textarea
+                rows={2}
+                value={customKeyJson}
+                onChange={(e) => setCustomKeyJson(e.target.value)}
+                placeholder={t(
+                  "Tùy chọn: Dán nội dung file khóa .json đã tải trước đó (nếu để trống sẽ dùng khóa phiên hiện tại)...",
+                  "Optional: Paste previously downloaded .json key (leave blank to use current session key)...",
+                  "可选：粘贴之前下载的 .json 密钥文件内容（留空则自动使用当前会话密钥）..."
+                )}
+                className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-[11px] font-mono"
+              />
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold text-emerald-700 dark:text-emerald-400">
+                  {t("2. Bản khôi phục cục bộ trên máy bạn", "2. Restored Original Output (Local Only)", "2. 本地还原后的原始文本")}
+                </span>
+                <span className="font-mono text-[11px] text-slate-500">
+                  {t(`Đã khôi phục ${restoreResult.restoredCount} vị trí`, `${restoreResult.restoredCount} restored`, `已还原 ${restoreResult.restoredCount} 处`)}
+                </span>
+              </div>
+              <textarea
+                rows={7}
+                readOnly
+                value={restoreResult.restoredText}
+                className="w-full p-3 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20 text-xs font-mono"
+              />
+            </div>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="space-y-2">
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -183,8 +277,9 @@ export default function IrbPiiRedactorPanel({
             </div>
           </div>
         </div>
+        )}
 
-        {result.mappings.length > 0 && (
+        {mode === "redact" && result.mappings.length > 0 && (
           <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-2 text-[11px]">
             <ShieldAlert size={14} className="text-amber-600 shrink-0" />
             <span className="font-bold text-slate-700 dark:text-slate-200">

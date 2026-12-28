@@ -44,6 +44,7 @@ const ClaimFaithfulnessPanel = dynamic(() => import("@/components/ai-research/Cl
 const StylometryHeatmapPanel = dynamic(() => import("@/components/ai-research/StylometryHeatmapPanel"), { ssr: false });
 const LlmBatchCostSimulatorPanel = dynamic(() => import("@/components/ai-research/LlmBatchCostSimulatorPanel"), { ssr: false });
 const PromptStudioArchitectPanel = dynamic(() => import("@/components/ai-research/PromptStudioArchitectPanel"), { ssr: false });
+const CreditAuthorshipAuditorPanel = dynamic(() => import("@/components/ai-research/CreditAuthorshipAuditorPanel"), { ssr: false });
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   AiHubTab,
@@ -439,6 +440,11 @@ function AiResearchHubContent({
           )}
           {activeTab === "disclosure" && (
             <>
+              <CreditAuthorshipAuditorPanel
+                languageMode={siteLang}
+                onSaveStatement={(text) => updatePassport({ disclosureText: text })}
+                onToast={showToast}
+              />
               <IrbPiiRedactorPanel
                 languageMode={siteLang}
                 onRedactionComplete={(count) => updatePassport({ irbRedactedCount: count })}

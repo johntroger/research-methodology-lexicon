@@ -86823,10 +86823,58 @@
         "llm-as-a-judge",
         "reproducible-research-workflow"
       ]
+    },
+    {
+      "id": "credit-contributor-roles-taxonomy",
+      "term": "CRediT (Contributor Roles Taxonomy) & AI Authorship Boundaries",
+      "term_zh": "CRediT 作者贡献角色分类法与 AI 署名边界",
+      "vietnamese": "Hệ thống Phân loại 14 Vai trò Tác giả CRediT & Ranh giới AI",
+      "vietnamese_variants": [
+        "Chuẩn CRediT Author Statement",
+        "Phân định vai trò đóng góp CRediT"
+      ],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu",
+        "Xuất bản Học thuật",
+        "Trí tuệ Nhân tạo & NLP"
+      ],
+      "domain_tags_en": [
+        "Research Ethics",
+        "Scholarly Publishing",
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "科研伦理",
+        "学术出版",
+        "人工智能与 NLP"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Chuẩn quốc tế NISO (ANSI/NISO Z39.104) gồm 14 vai trò đóng góp khoa học cụ thể (Conceptualization, Methodology, Software, Validation, Formal Analysis, Investigation, Resources, Data Curation, Writing – Original Draft, Writing – Review & Editing, Visualization, Supervision, Project Administration, Funding Acquisition) được Elsevier, Springer Nature, Wiley, Cell Press và PLOS áp dụng để minh bạch hóa đóng góp của từng đồng tác giả và phân tách rõ phạm vi hỗ trợ của công cụ AI.",
+      "core_definition_en": "The international NISO standard (ANSI/NISO Z39.104) defining 14 distinct scholarly contribution roles (Conceptualization, Methodology, Software, Validation, Formal Analysis, Investigation, Resources, Data Curation, Writing – Original Draft, Writing – Review & Editing, Visualization, Supervision, Project Administration, Funding Acquisition) adopted by Elsevier, Springer Nature, Wiley, and PLOS to ensure transparent authorship attribution and clearly demarcate AI-assisted tasks.",
+      "core_definition_zh": "国际 NISO 标准（ANSI/NISO Z39.104）定义的 14 项学术贡献角色（构思、方法论、软件、验证、形式分析、调查、资源、数据整理、初稿撰写、审阅修订、可视化、监督、项目管理与资金获取），广泛用于 Elsevier、Springer Nature、Wiley 等期刊以透明披露作者分工并界定 AI 辅助边界。",
+      "operational_mechanism": "Mỗi vai trò CRediT phải được gắn trực tiếp với tác giả con người cụ thể (không gán AI làm tác giả); mọi hỗ trợ của AI ở các vai trò được phép (như Software debugging hoặc Writing – Review & Editing) phải được khai báo song song trong AI Disclosure Statement.",
+      "operational_mechanism_en": "Every CRediT role is assigned exclusively to accountable human authors; any permitted AI assistance (e.g., Software debugging or Writing – Review & Editing) is transparently documented in the accompanying AI Disclosure Statement.",
+      "operational_mechanism_zh": "每项 CRediT 角色仅可归属承担责任的人类作者；在允许环节（如软件调试或语言润色）引入的 AI 辅助须同步写入 AI 披露声明。",
+      "benchmarks": "• Theo chuẩn ICMJE & COPE, mọi tác giả đứng tên đều phải chịu trách nhiệm giải trình (accountability) — công cụ AI không thể giữ bất kỳ vai trò tác giả CRediT nào.\n• Các tạp chí Nature & Elsevier hạn chế/cấm dùng AI tạo sinh cho vai trò Visualization (tạo ảnh/biểu đồ nghiên cứu).",
+      "benchmarks_en": "• Under ICMJE & COPE rules, AI tools cannot hold any CRediT authorship role because they cannot assume accountability.\n• Nature and Elsevier strictly restrict generative AI in Visualization (research figures and images).",
+      "benchmarks_zh": "• 依据 ICMJE 与 COPE 准则，AI 不可承担任何 CRediT 作者角色。\n• Nature 与 Elsevier 严格限制在 Visualization（科研图表与图像）中使用生成式 AI。",
+      "pitfalls": "• Khai báo CRediT mâu thuẫn với AI Disclosure (ví dụ CRediT ghi tác giả tự viết toàn bộ mã và biểu đồ, nhưng thực tế dùng AI sinh hình minh họa mà không khai báo).",
+      "pitfalls_en": "• Contradictions between the CRediT author statement and the AI Disclosure section trigger editorial integrity queries.",
+      "pitfalls_zh": "• CRediT 贡献声明与 AI 披露内容前后矛盾极易触发期刊编辑部的诚信问询。",
+      "seminal_citation": "Brand, A., Allen, L., Altman, M., Hlava, M., & Scott, J. (2015). Beyond authorship: Attribution, contribution, collaboration, and credit. Learned Publishing, 28(2), 151–155.",
+      "apa_reference": "Brand, A., Allen, L., Altman, M., Hlava, M., & Scott, J. (2015). Beyond authorship: Attribution, contribution, collaboration, and credit. Learned Publishing, 28(2), 151–155.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "ai-disclosure-statement",
+        "ai-governance-research",
+        "human-in-the-loop-ai"
+      ]
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
   "count": 1784,
-  "total_terms": 1787
+  "total_terms": 1788
 }
