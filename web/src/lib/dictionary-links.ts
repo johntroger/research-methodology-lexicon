@@ -49,8 +49,14 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
   ],
   "scale-development-psychometrics": [
     { slug: "quy-trinh-8-buoc-phat-trien-thang-do-cua-devellis", labelVi: "Quy trình DeVellis 8 bước", labelEn: "DeVellis 8-Step Scale Process", labelZh: "DeVellis 8 步量表开发" },
-    { slug: "reliability", labelVi: "Reliability (Độ tin cậy)", labelEn: "Reliability", labelZh: "信度 (Reliability)" },
+    { slug: "jingle-jangle-fallacies", labelVi: "Jingle-Jangle Fallacies", labelEn: "Jingle-Jangle Fallacies", labelZh: "构念混淆谬误 (Jingle-Jangle)" },
+    { slug: "q-sorting-content-validity", labelVi: "Substantive Validity (p_sa / c_sv)", labelEn: "Content Validation (p_sa / c_sv)", labelZh: "内容效度定量检验 (p_sa/c_sv)" },
+    { slug: "content-validity-index-cvi", labelVi: "I-CVI / S-CVI", labelEn: "Content Validity Index (CVI)", labelZh: "内容效度指数 (CVI)" },
+    { slug: "parallel-analysis-benchmark-horn", labelVi: "Parallel Analysis (Horn)", labelEn: "Horn's Parallel Analysis", labelZh: "平行分析 (Parallel Analysis)" },
+    { slug: "mcdonalds-omega-vs-alpha", labelVi: "McDonald's ω vs. α", labelEn: "McDonald's ω vs. α", labelZh: "McDonald's ω 与 α" },
+    { slug: "measurement-invariance", labelVi: "Measurement Invariance", labelEn: "Measurement Invariance", labelZh: "跨群组测量不变性" },
     { slug: "item-response-theory-irt", labelVi: "Item Response Theory (IRT)", labelEn: "Item Response Theory (IRT)", labelZh: "项目反应理论 (IRT)" },
+    { slug: "graded-response-model-grm", labelVi: "Graded Response Model (GRM)", labelEn: "Graded Response Model (GRM)", labelZh: "等级反应模型 (GRM)" },
   ],
   "panel-time-series": [
     { slug: "dynamic-panel-data", labelVi: "Dynamic Panel Data", labelEn: "Dynamic Panel Data", labelZh: "动态面板数据" },

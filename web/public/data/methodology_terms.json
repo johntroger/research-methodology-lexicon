@@ -86169,10 +86169,91 @@
       "tier": "flagship",
       "is_flagship": true,
       "expert_status": "verified"
+    },
+    {
+      "id": "jingle-jangle-fallacies",
+      "term": "Jingle-Jangle Fallacies",
+      "vietnamese": "Ngụy biện Trùng tên & Trùng nghĩa (Jingle-Jangle Fallacies)",
+      "vietnamese_variants": [
+        "Jingle Fallacy",
+        "Jangle Fallacy",
+        "Trùng lặp khái niệm thang đo",
+        "Construct Proliferation"
+      ],
+      "domain_tags": [
+        "Đo lường & Thang đo",
+        "Phát triển Thang đo",
+        "AI trong Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Measurement & Psychometrics",
+        "Scale Development",
+        "AI in Research"
+      ],
+      "category": "Measurement & Psychometrics",
+      "core_definition": "Hai sai lầm phổ biến về tính giá trị khái niệm trong khoa học hành vi (Thorndike, 1904; Kelley, 1927): Ngụy biện Jingle giả định hai thang đo cùng tên gọi là đo cùng một khái niệm dù thực chất khác nhau; còn Ngụy biện Jangle giả định hai thang đo có tên gọi mới khác nhau là hai khái niệm riêng biệt dù thực chất trùng lặp (bình mới rượu cũ). Trong kỷ nguyên AI, mô hình Sentence Embeddings giúp phát hiện Jangle Fallacy ngay từ giai đoạn soạn câu hỏi (Wulff & Mata, 2025).",
+      "core_definition_en": "Two classic construct-validity pitfalls in behavioral science (Thorndike, 1904; Kelley, 1927): the Jingle fallacy wrongly assumes two scales sharing a name measure the same construct, whereas the Jangle fallacy wrongly assumes differently named scales measure distinct constructs despite semantic/empirical redundancy. Modern NLP embeddings detect Jangle overlap before data collection (Wulff & Mata, 2025).",
+      "operational_mechanism": "1. Trước thu thập dữ liệu: nhúng (embed) bộ mục hỏi dự thảo cùng các thang đo lân cận bằng Sentence Transformers và kiểm tra độ tương đồng cosine.\n2. Giai đoạn thực nghiệm: thẩm định nội dung định lượng (Colquitt et al., 2019 orbiting constructs) và kiểm định giá trị phân biệt (HTMT < 0.85, CFA Δχ²) cùng giá trị gia tăng (Incremental Validity) vượt lên thang đo cũ.",
+      "operational_mechanism_en": "1. Pre-fielding: embed draft items alongside neighboring scales using Sentence Transformers to flag high cosine similarity.\n2. Empirical stage: run quantitative content validation against orbiting constructs (Colquitt et al., 2019), HTMT < 0.85 discriminant validity, and incremental validity beyond established scales.",
+      "benchmarks": "Độ tương đồng ngữ nghĩa liên khái niệm (cross-construct embedding cosine) thấp rõ rệt so với nội khái niệm; HTMT < 0.85 với khái niệm lân cận; và thang đo mới phải chứng minh giá trị gia tăng (ΔR² có ý nghĩa) khi kiểm soát thang đo cũ.",
+      "benchmarks_en": "Cross-construct semantic cosine similarity substantially lower than within-construct similarity; empirical HTMT < 0.85 against orbiting scales; and statistically significant incremental validity (ΔR²) controlling for existing measures.",
+      "pitfalls": "Tạo ra một 'thang đo mới' chỉ bằng cách đổi nhãn (vd: 'AI Trust' vs. 'Algorithmic Confidence') mà không chứng minh được tính phân biệt lý thuyết, ngữ nghĩa và thực nghiệm so với các thang đo đã có.",
+      "pitfalls_en": "Proposing a 'new' scale by relabeling an existing construct (e.g., 'AI Trust' vs. 'Algorithmic Confidence') without demonstrating theoretical, semantic, and empirical distinctiveness.",
+      "seminal_citation": "Kelley, T. L. (1927). Interpretation of educational measurements. World Book Company.",
+      "apa_reference": "Kelley, T. L. (1927). Interpretation of educational measurements. World Book Company. / Wulff, D. U., & Mata, R. (2025). Semantic embeddings reveal and address taxonomic incommensurability in psychological measurement. Nature Human Behaviour, 9, 944–954.",
+      "related_terms": [
+        "construct-validity",
+        "discriminant-validity-htmt",
+        "quy-trinh-8-buoc-phat-trien-thang-do-cua-devellis"
+      ],
+      "stt": 101,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
+    },
+    {
+      "id": "q-sorting-content-validity",
+      "term": "Substantive Content Validation (p_sa, c_sv & Q-Sorting)",
+      "vietnamese": "Thẩm định Nội dung Định lượng (p_sa, c_sv & Q-Sorting)",
+      "vietnamese_variants": [
+        "Chỉ số p_sa và c_sv của Colquitt (2019)",
+        "Anderson-Gerbing Substantive Validity",
+        "Phân loại Q-Sort thẩm định thang đo"
+      ],
+      "domain_tags": [
+        "Đo lường & Thang đo",
+        "Phát triển Thang đo",
+        "Phương pháp Định lượng"
+      ],
+      "domain_tags_en": [
+        "Measurement & Psychometrics",
+        "Scale Development",
+        "Quantitative Methodology"
+      ],
+      "category": "Measurement & Psychometrics",
+      "core_definition": "Quy trình định lượng hóa độ giá trị nội dung (content validity) trước khi chạy EFA/CFA thông qua kỹ thuật Q-Sorting hoặc chấm điểm độ phù hợp định nghĩa (Anderson & Gerbing, 1991; Colquitt et al., 2019), sử dụng hai chỉ số chuẩn hóa: Tỷ lệ gán đúng (p_sa) và Hệ số giá trị thực chất (c_sv) đối chiếu với các khái niệm vệ tinh (orbiting constructs).",
+      "core_definition_en": "A rigorous quantitative content-validation protocol executed prior to EFA/CFA using item-sorting (Q-sort) or definitional correspondence ratings (Anderson & Gerbing, 1991; Colquitt et al., 2019), quantified via Proportion of Substantive Agreement (p_sa) and the Substantive-Validity Coefficient (c_sv) against orbiting constructs.",
+      "operational_mechanism": "1. Trình bày định nghĩa khái niệm mục tiêu cùng 2–3 khái niệm lân cận (orbiting constructs) cho hội đồng chuyên gia hoặc mẫu sinh viên/người dùng (n = 20–50).\n2. Yêu cầu gán từng mục hỏi vào đúng khái niệm hoặc chấm mức độ tương ứng (1–7).\n3. Tính p_sa = n_c / N (tỷ lệ gán đúng) và c_sv = (n_c − n_o) / N (n_o là số lần gán nhầm cao nhất sang khái niệm khác).",
+      "operational_mechanism_en": "1. Present target and 2–3 orbiting construct definitions to SMEs or naïve judges (n = 20–50).\n2. Have judges sort items into definitions or rate definitional correspondence.\n3. Compute p_sa = n_c / N and c_sv = (n_c − n_o) / N, where n_o is the highest count assigned to any non-target construct.",
+      "benchmarks": "Theo bảng chuẩn Colquitt et al. (2019, JAP): p_sa ≥ 0.82 (Mạnh) / ≥ 0.91 (Rất mạnh); c_sv ≥ 0.61 (Mạnh) / ≥ 0.81 (Rất mạnh); song song với I-CVI ≥ 0.78 và S-CVI/Ave ≥ 0.90 từ hội đồng 5–10 chuyên gia.",
+      "benchmarks_en": "Per Colquitt et al. (2019, JAP): p_sa ≥ 0.82 (Strong) / ≥ 0.91 (Very Strong); c_sv ≥ 0.61 (Strong) / ≥ 0.81 (Very Strong), paired with expert I-CVI ≥ 0.78 and S-CVI/Ave ≥ 0.90.",
+      "pitfalls": "Chỉ hỏi chuyên gia 'câu này có liên quan không' mà không đưa khái niệm lân cận (orbiting constructs) để kiểm tra độ phân biệt nội dung (content distinctiveness), hoặc thay thế hoàn toàn chuyên gia người bằng LLM.",
+      "pitfalls_en": "Evaluating item relevance in isolation without orbiting constructs to test definitional distinctiveness, or substituting LLMs entirely for human subject-matter experts.",
+      "seminal_citation": "Colquitt, J. A., Sabey, T. B., Rodell, J. B., & Hill, E. T. (2019). Content validation guidelines: Evaluation criteria for definitional correspondence and definitional distinctiveness. Journal of Applied Psychology, 104(10), 1243–1265.",
+      "apa_reference": "Anderson, J. C., & Gerbing, D. W. (1991). Predicting the performance of measures in a confirmatory factor analysis with a pretest assessment of their substantive validities. Journal of Applied Psychology, 76(5), 732–740. / Colquitt, J. A., Sabey, T. B., Rodell, J. B., & Hill, E. T. (2019). Journal of Applied Psychology, 104(10), 1243–1265.",
+      "related_terms": [
+        "content-validity-index-cvi",
+        "jingle-jangle-fallacies",
+        "construct-validity"
+      ],
+      "stt": 102,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
-  "count": 1771,
-  "total_terms": 1771
+  "count": 1773,
+  "total_terms": 1773
 }

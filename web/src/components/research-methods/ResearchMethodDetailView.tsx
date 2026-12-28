@@ -58,6 +58,7 @@ import { getMethodCodePack } from "@/lib/research-methods-code-templates";
 import SurveyAiStudio from "@/components/research-methods/SurveyAiStudio";
 import SemAiStudio from "@/components/research-methods/SemAiStudio";
 import RegressionHlmAiStudio from "@/components/research-methods/RegressionHlmAiStudio";
+import ScalePsychometricsAiStudio from "@/components/research-methods/ScalePsychometricsAiStudio";
 
 interface ResearchMethodDetailViewProps {
   method: ResearchMethodItem;
@@ -726,6 +727,9 @@ export default function ResearchMethodDetailView({
               )}
               {method.slug === "multivariate-multilevel-regression" && (
                 <RegressionHlmAiStudio languageMode={siteLang} topic={userTopic} />
+              )}
+              {method.slug === "scale-development-psychometrics" && (
+                <ScalePsychometricsAiStudio languageMode={siteLang} topic={userTopic} />
               )}
 
               {/* DEEP Q1 DETAILS: Sample/Data + Empirical Benchmarks */}
