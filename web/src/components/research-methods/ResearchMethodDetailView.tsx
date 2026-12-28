@@ -61,6 +61,7 @@ import RegressionHlmAiStudio from "@/components/research-methods/RegressionHlmAi
 import ScalePsychometricsAiStudio from "@/components/research-methods/ScalePsychometricsAiStudio";
 import PanelTimeSeriesAiStudio from "@/components/research-methods/PanelTimeSeriesAiStudio";
 import RctAiStudio from "@/components/research-methods/RctAiStudio";
+import DidAiStudio from "@/components/research-methods/DidAiStudio";
 
 interface ResearchMethodDetailViewProps {
   method: ResearchMethodItem;
@@ -738,6 +739,9 @@ export default function ResearchMethodDetailView({
               )}
               {method.slug === "randomized-controlled-trials" && (
                 <RctAiStudio languageMode={siteLang} topic={userTopic} />
+              )}
+              {method.slug === "difference-in-differences" && (
+                <DidAiStudio languageMode={siteLang} topic={userTopic} />
               )}
 
               {/* DEEP Q1 DETAILS: Sample/Data + Empirical Benchmarks */}

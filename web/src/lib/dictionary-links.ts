@@ -83,8 +83,12 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
   ],
   "difference-in-differences": [
     { slug: "difference-in-differences", labelVi: "Difference-in-Differences (DID)", labelEn: "Difference-in-Differences (DID)", labelZh: "双重差分法 (DID)" },
-    { slug: "callaway-santanna-staggered-did", labelVi: "Staggered DID (Callaway & Sant'Anna)", labelEn: "Callaway & Sant'Anna DID", labelZh: "交错 DID" },
-    { slug: "goodman-bacon-decomposition", labelVi: "Goodman-Bacon Decomposition", labelEn: "Goodman-Bacon Decomposition", labelZh: "Bacon 分解" },
+    { slug: "callaway-santanna-staggered-did", labelVi: "Staggered DID (Callaway & Sant'Anna)", labelEn: "Callaway & Sant'Anna DID", labelZh: "交错 DID (Callaway-Sant'Anna)" },
+    { slug: "goodman-bacon-decomposition", labelVi: "Goodman-Bacon Decomposition", labelEn: "Goodman-Bacon Decomposition", labelZh: "Goodman-Bacon 分解" },
+    { slug: "parallel-trends-assumption-verification", labelVi: "Parallel Trends", labelEn: "Parallel Trends Assumption", labelZh: "平行趋势假设" },
+    { slug: "honestdid-parallel-trends-sensitivity", labelVi: "HonestDiD Sensitivity (M̄)", labelEn: "HonestDiD Sensitivity (M-bar)", labelZh: "HonestDiD 敏感性边界" },
+    { slug: "synthetic-difference-in-differences-sdid", labelVi: "Synthetic DID (SDID)", labelEn: "Synthetic DID (SDID)", labelZh: "合成双重差分 (SDID)" },
+    { slug: "double-machine-learning", labelVi: "DoubleML DID", labelEn: "DoubleML DID", labelZh: "双重机器学习 DID" },
     { slug: "minimum-detectable-effect-mde", labelVi: "Minimum Detectable Effect (MDE)", labelEn: "Minimum Detectable Effect (MDE)", labelZh: "最小可检测效应 (MDE)" },
   ],
   "regression-discontinuity-design": [

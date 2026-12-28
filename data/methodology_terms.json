@@ -86410,10 +86410,50 @@
       "tier": "flagship",
       "is_flagship": true,
       "expert_status": "verified"
+    },
+    {
+      "id": "honestdid-parallel-trends-sensitivity",
+      "term": "HonestDiD (Parallel Trends Sensitivity Analysis)",
+      "vietnamese": "Kiểm định Độ nhạy Xu hướng Song song (HonestDiD)",
+      "vietnamese_variants": [
+        "Rambachan & Roth (2023) HonestDiD",
+        "Breakdown Value M-bar",
+        "Sensitivity Bounds cho Parallel Trends"
+      ],
+      "domain_tags": [
+        "Suy luận Nhân quả & Thực nghiệm",
+        "Sai phân kép (DID)",
+        "Kinh tế lượng"
+      ],
+      "domain_tags_en": [
+        "Causal Inference & Experiments",
+        "Difference-in-Differences",
+        "Econometrics"
+      ],
+      "category": "Causal Inference & Experiments",
+      "core_definition": "Khung phân tích độ nhạy do Rambachan & Roth (2023) phát triển nhằm khắc phục nhược điểm lực thống kê thấp (low power) của các kiểm định tiền xu hướng (pre-trend tests) truyền thống trong DID. Thay vì hỏi 'xu hướng song song có đúng tuyệt đối không?', HonestDiD xây dựng khoảng tin cậy vững cho hiệu ứng sau can thiệp dưới các mức độ vi phạm có thể xảy ra (Relative Magnitudes M̄ hoặc Smoothness M) và báo cáo giá trị ngưỡng vỡ (breakdown value).",
+      "core_definition_en": "A sensitivity-analysis framework introduced by Rambachan and Roth (2023) that remedies the low statistical power of binary pre-trend tests in DID. Rather than assuming exact parallel trends, HonestDiD constructs robust confidence sets under bounded post-treatment trend deviations (Relative Magnitudes M-bar or Smoothness M) and reports the breakdown value at which significance vanishes.",
+      "operational_mechanism": "1. Ước lượng đầy đủ vector hệ số event-study (tất cả pre-periods và post-periods) cùng ma trận phương sai-hiệp phương sai (từ `fixest::sunab` hoặc `did::att_gt`).\n2. Chạy `HonestDiD::createSensitivityResults_relativeMagnitudes` với lưới M̄ = 0, 0.5, 1.0, 1.5, 2.0 (trong đó M̄ = 1 nghĩa là vi phạm hậu can thiệp có thể lớn bằng mức vi phạm tối đa trước can thiệp).\n3. Báo cáo giá trị ngưỡng vỡ M̄* (breakdown value) mà tại đó khoảng tin cậy 95% bắt đầu chứa số 0.",
+      "operational_mechanism_en": "1. Estimate full dynamic event-study coefficients and their variance-covariance matrix (e.g., via `fixest::sunab` or `did::att_gt`).\n2. Run `HonestDiD::createSensitivityResults_relativeMagnitudes` across M-bar values (0, 0.5, 1.0, 1.5, 2.0), where M-bar = 1 permits post-treatment violations up to the largest pre-treatment deviation.\n3. Report the breakdown value M-bar* where the 95% robust CI first includes zero.",
+      "benchmarks": "M̄* ≥ 1.0 cho thấy kết quả chính vẫn có ý nghĩa ngay cả khi xu hướng song song sau can thiệp bị vi phạm mạnh ngang bằng mức dao động lớn nhất trước can thiệp; kết hợp với trình bày biểu đồ sensitivity plot ngay cạnh biểu đồ event-study.",
+      "benchmarks_en": "A breakdown value M-bar* >= 1.0 demonstrates that the treatment effect remains statistically significant even if post-treatment violations match the largest pre-treatment trend deviation; display the sensitivity plot alongside the event-study figure.",
+      "pitfalls": "Chỉ dựa vào 'pre-trends không có ý nghĩa thống kê (p > 0.05)' để khẳng định xu hướng song song đúng tuyệt đối — Roth (2022) chứng minh cách làm này gây thiên lệch tiền kiểm định (pre-test bias) và bỏ sót các xu hướng dốc đáng kể khi cỡ mẫu vừa.",
+      "pitfalls_en": "Treating statistically insignificant pre-trends (p > 0.05) as proof of exact parallel trends—Roth (2022) shows binary pre-testing suffers from low power and induces pre-test distortion.",
+      "seminal_citation": "Rambachan, A., & Roth, J. (2023). A more credible approach to parallel trends. Review of Economic Studies, 90(5), 2555–2591.",
+      "apa_reference": "Rambachan, A., & Roth, J. (2023). A more credible approach to parallel trends. Review of Economic Studies, 90(5), 2555–2591. https://doi.org/10.1093/restud/rdad018",
+      "related_terms": [
+        "difference-in-differences",
+        "parallel-trends-assumption-verification",
+        "callaway-santanna-staggered-did"
+      ],
+      "stt": 107,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
-  "count": 1777,
-  "total_terms": 1777
+  "count": 1778,
+  "total_terms": 1778
 }
