@@ -5,19 +5,19 @@ import { buildLocalizedMetadata } from "@/lib/seo-metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildLocalizedMetadata("/phuong-phap-nghien-cuu/soan-phuong-phap", {
     vi: {
-      title: "Studio Soạn Mục 3. Methodology & Phản biện Reviewer-2 | Phương pháp NC",
+      title: "Studio Soạn Mục 3. Methodology (MD/LaTeX) & Trung tâm Phản biện R2 | Phương pháp NC",
       description:
-        "Tự động lắp ráp khung nháp Mục 3. Phương pháp Nghiên cứu chuẩn Q1 từ Workspace đã lưu (không bịa trích dẫn) kèm kho kịch bản đối đáp Phản biện số 2 (Reviewer-2 Defense Playbook).",
+        "Lắp ráp Mục 3. Methodology chuẩn Q1 (Markdown & LaTeX) với tuyên bố AI COPE, Checklist tiền-nộp bài, 12 kịch bản đối đáp Reviewer-2 và Trình soạn Thư Phản hồi R&R Point-by-Point.",
     },
     en: {
-      title: "Section 3 Methodology Assembler & Reviewer-2 Defense Studio | Research Methods",
+      title: "Section 3 Methodology Assembler (MD/LaTeX) & Reviewer-2 R&R Studio | Research Methods",
       description:
-        "Assemble a Q1-structured Section 3 Methodology draft directly from your saved Workspace alongside diplomatic Reviewer-2 R&R rebuttal templates for endogeneity, CMB, power, and AI disclosure.",
+        "Assemble Q1 Section 3 drafts (Markdown & LaTeX) with method-specific AI disclosures, pre-submission checklists, 12 Reviewer-2 rebuttal playbooks, and a Point-by-Point R&R Response Letter builder.",
     },
     zh: {
-      title: "第 3 节研究方法撰稿工作台与审稿人 2 号答辩库 | 研究方法中心",
+      title: "第 3 节研究方法撰稿台 (MD/LaTeX) 与审稿人 2 号 R&R 指挥中心 | 研究方法中心",
       description:
-        "基于工作区自动组装 Q1 标准第 3 节研究方法草稿（零虚构引文），并配套内生性、CMB、样本量与 AI 披露等审稿人高频质疑答辩模板。",
+        "一键组装 Q1 第 3 节研究方法草稿（Markdown 与 LaTeX），附专项 AI 透明声明、投稿前核查清单、12 项审稿人 2 号答辩模板与逐条 R&R 回复信生成器。",
     },
   });
 }
