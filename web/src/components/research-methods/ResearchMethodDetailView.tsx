@@ -56,6 +56,7 @@ import {
 import { getMethodEnrichment } from "@/lib/research-methods-enrichment";
 import { getMethodCodePack } from "@/lib/research-methods-code-templates";
 import SurveyAiStudio from "@/components/research-methods/SurveyAiStudio";
+import SemAiStudio from "@/components/research-methods/SemAiStudio";
 
 interface ResearchMethodDetailViewProps {
   method: ResearchMethodItem;
@@ -715,9 +716,12 @@ export default function ResearchMethodDetailView({
                 )}
               </section>
 
-              {/* Flagship Survey × AI Deep Studio (Exclusive to survey-research) */}
+              {/* Flagship Method × AI Deep Studios */}
               {method.slug === "survey-research" && (
                 <SurveyAiStudio languageMode={siteLang} topic={userTopic} />
+              )}
+              {method.slug === "cb-sem-pls-sem" && (
+                <SemAiStudio languageMode={siteLang} topic={userTopic} />
               )}
 
               {/* DEEP Q1 DETAILS: Sample/Data + Empirical Benchmarks */}

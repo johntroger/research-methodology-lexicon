@@ -86009,10 +86009,89 @@
       "tier": "flagship",
       "is_flagship": true,
       "expert_status": "verified"
+    },
+    {
+      "id": "micom-measurement-invariance-composite-models",
+      "term": "MICOM (Measurement Invariance of Composite Models)",
+      "vietnamese": "Kiểm định Bất biến Đo lường Mô hình Tổng hợp (MICOM)",
+      "vietnamese_variants": [
+        "Quy trình MICOM 3 bước",
+        "Measurement Invariance in PLS-SEM",
+        "Bất biến đo lường đa nhóm PLS-SEM"
+      ],
+      "domain_tags": [
+        "Phương pháp Định lượng",
+        "Mô hình Cấu trúc SEM",
+        "Đo lường & Thang đo"
+      ],
+      "domain_tags_en": [
+        "Quantitative Methodology",
+        "Structural Equation Modeling",
+        "Measurement & Psychometrics"
+      ],
+      "category": "Structural Equation Modeling",
+      "core_definition": "Quy trình 3 bước tuần tự do Henseler, Ringle & Sarstedt (2016) phát triển dành riêng cho PLS-SEM nhằm kiểm chứng tính bất biến đo lường (measurement invariance) trước khi so sánh hệ số đường dẫn giữa các nhóm (Multigroup Analysis — MGA), đảm bảo sự khác biệt giữa các nhóm phản ánh khác biệt cấu trúc thực sự chứ không phải do hiểu sai thang đo.",
+      "core_definition_en": "A three-step hierarchical procedure introduced by Henseler, Ringle, and Sarstedt (2016) specifically for composite-based PLS-SEM to establish measurement invariance prior to Multigroup Analysis (MGA), ensuring group differences reflect true structural variation rather than measurement artifacts.",
+      "operational_mechanism": "Bước 1 — Bất biến cấu hình (Configural Invariance): đồng nhất biến quan sát, xử lý dữ liệu và cài đặt thuật toán giữa các nhóm.\nBước 2 — Bất biến hợp phần (Compositional Invariance): dùng kiểm định hoán vị (permutation test, 5.000 mẫu) xác minh tương quan c không khác biệt có ý nghĩa so với 1 (p > 0.05).\nBước 3 — Bình đẳng trung bình và phương sai (Equality of Composite Mean Values and Variances): kiểm tra xem sự khác biệt trung bình (3a) và phương sai (3b) có nằm trong khoảng tin cậy 95% hay không.",
+      "operational_mechanism_en": "Step 1 — Configural Invariance: identical indicators, data treatment, and algorithm settings across groups.\nStep 2 — Compositional Invariance: permutation testing (5,000 resamples) confirming composite correlation c does not significantly fall below 1 (p > 0.05).\nStep 3 — Equality of Composite Mean Values (3a) and Variances (3b): verifying permutation differences fall within 95% confidence intervals.",
+      "benchmarks": "Để được phép chạy PLS-MGA chuẩn Q1, BẮT BUỘC đạt tối thiểu Bất biến từng phần (Partial Measurement Invariance = đạt Bước 1 + Bước 2 với permutation p > 0.05 ở tất cả các biến tiềm ẩn). Nếu đạt thêm Bước 3a và 3b thì đạt Bất biến toàn phần (Full Invariance), cho phép gộp mẫu (pooling).",
+      "benchmarks_en": "At minimum, Partial Measurement Invariance (passing Step 1 and Step 2 with permutation p > 0.05 across all constructs) is mandatory before interpreting PLS-MGA path comparisons. Passing Steps 3a and 3b establishes Full Invariance, justifying pooled analysis.",
+      "pitfalls": "Chạy thẳng PLS-MGA để so sánh nam/nữ hoặc hai quốc gia mà bỏ qua kiểm định MICOM — lỗi kinh điển dẫn đến bị từ chối hoặc yêu cầu chạy lại toàn bộ ở vòng phản biện Q1.",
+      "pitfalls_en": "Running PLS-MGA across gender, age, or national groups without first establishing MICOM Step 2 compositional invariance—a frequent cause of R&R rejection in Q1 journals.",
+      "seminal_citation": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2016). Testing measurement invariance of composites using partial least squares. International Marketing Review, 33(3), 405–431.",
+      "apa_reference": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2016). Testing measurement invariance of composites using partial least squares. International Marketing Review, 33(3), 405–431. https://doi.org/10.1108/IMR-09-2014-0304",
+      "related_terms": [
+        "partial-least-squares-sem-pls-sem",
+        "discriminant-validity-htmt",
+        "fimix-pls"
+      ],
+      "stt": 97,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
+    },
+    {
+      "id": "confirmatory-tetrad-analysis-cta-pls",
+      "term": "Confirmatory Tetrad Analysis (CTA-PLS)",
+      "vietnamese": "Phân tích Bộ tứ Khẳng định (CTA-PLS)",
+      "vietnamese_variants": [
+        "Kiểm định CTA-PLS",
+        "Thẩm định thực nghiệm Reflective vs. Formative"
+      ],
+      "domain_tags": [
+        "Phương pháp Định lượng",
+        "Mô hình Cấu trúc SEM",
+        "Đo lường & Thang đo"
+      ],
+      "domain_tags_en": [
+        "Quantitative Methodology",
+        "Structural Equation Modeling",
+        "Measurement & Psychometrics"
+      ],
+      "category": "Structural Equation Modeling",
+      "core_definition": "Kỹ thuật kiểm định thực nghiệm trong PLS-SEM (Gudergan et al., 2008) dựa trên các bộ tứ hiệp phương sai triệt tiêu (vanishing tetrads) nhằm xác minh liệu một biến tiềm ẩn có tối thiểu 4 biến quan sát nên được đặc tả theo mô hình đo lường phản ánh (Reflective — Mode A) hay cấu thành (Formative — Mode B).",
+      "core_definition_en": "An empirical diagnostic test in PLS-SEM (Gudergan et al., 2008) based on vanishing covariance tetrads that tests whether a construct with at least four indicators is better specified as reflective (Mode A) or formative (Mode B).",
+      "operational_mechanism": "Tính các bộ tứ không dư thừa (non-redundant tetrads) từ ma trận hiệp phương sai của 4+ biến quan sát thuộc cùng một khái niệm, sau đó dùng Bootstrapping hiệu chỉnh Bonferroni để kiểm định giả thuyết không H0: tetrad = 0 (đặc trưng của mô hình Reflective).",
+      "operational_mechanism_en": "Computes non-redundant covariance tetrads for constructs with at least four indicators and applies Bonferroni-adjusted bootstrapping to test the null hypothesis H0: tetrad = 0 (consistent with a reflective measurement model).",
+      "benchmarks": "Nếu khoảng tin cậy Bootstrap đã hiệu chỉnh Bonferroni của TẤT CẢ các bộ tứ đều chứa 0 (p > 0.05) → ủng hộ mô hình Reflective. Nếu có ít nhất 1 bộ tứ khác 0 có ý nghĩa thống kê (CI không chứa 0) → bác bỏ Reflective và ủng hộ mô hình Formative. Yêu cầu tối thiểu 4 biến quan sát mỗi biến tiềm ẩn.",
+      "benchmarks_en": "If Bonferroni-adjusted bootstrap CIs of all non-redundant tetrads include zero, reflective specification is supported; if at least one tetrad differs significantly from zero, formative specification is supported. Requires ≥ 4 indicators per construct.",
+      "pitfalls": "Dùng CTA-PLS thay thế hoàn toàn lập luận lý thuyết (CTA-PLS chỉ bổ trợ thực nghiệm cho nền tảng lý thuyết đo lường theo Jarvis et al., 2003) hoặc chạy trên biến tiềm ẩn chỉ có 2–3 biến quan sát.",
+      "pitfalls_en": "Treating CTA-PLS as a substitute for theoretical measurement specification (Jarvis et al., 2003), or attempting to run it on constructs with fewer than four indicators.",
+      "seminal_citation": "Gudergan, S. P., Ringle, C. M., Wende, S., & Will, A. (2008). Confirmatory tetrad analysis in PLS path modeling. Journal of Business Research, 61(12), 1238–1249.",
+      "apa_reference": "Gudergan, S. P., Ringle, C. M., Wende, S., & Will, A. (2008). Confirmatory tetrad analysis in PLS path modeling. Journal of Business Research, 61(12), 1238–1249.",
+      "related_terms": [
+        "reflective-vs-formative",
+        "partial-least-squares-sem-pls-sem",
+        "bootstrapping"
+      ],
+      "stt": 98,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
-  "count": 1767,
-  "total_terms": 1767
+  "count": 1769,
+  "total_terms": 1769
 }

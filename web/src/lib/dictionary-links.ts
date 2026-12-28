@@ -29,9 +29,13 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
   "cb-sem-pls-sem": [
     { slug: "partial-least-squares-sem-pls-sem", labelVi: "PLS-SEM", labelEn: "PLS-SEM", labelZh: "PLS-SEM" },
     { slug: "covariance-based-sem-cb-sem", labelVi: "CB-SEM", labelEn: "CB-SEM", labelZh: "CB-SEM" },
-    { slug: "inverse-square-root-method-pls-sem", labelVi: "Inverse Square Root", labelEn: "Inverse Square Root", labelZh: "逆平方根法" },
-    { slug: "root-mean-square-error-of-approximation", labelVi: "RMSEA", labelEn: "RMSEA", labelZh: "RMSEA" },
-    { slug: "gaussian-copula", labelVi: "Gaussian Copula", labelEn: "Gaussian Copula", labelZh: "高斯 Copula 内生性检验" },
+    { slug: "discriminant-validity-htmt", labelVi: "HTMT", labelEn: "HTMT Ratio", labelZh: "HTMT 判别效度" },
+    { slug: "pls-predict", labelVi: "PLSpredict", labelEn: "PLSpredict", labelZh: "PLSpredict 预测检验" },
+    { slug: "cvpat", labelVi: "CVPAT", labelEn: "CVPAT", labelZh: "CVPAT 模型预测比较" },
+    { slug: "gaussian-copula", labelVi: "Gaussian Copula", labelEn: "Gaussian Copula", labelZh: "高斯 Copula 内生性" },
+    { slug: "micom-measurement-invariance-composite-models", labelVi: "MICOM", labelEn: "MICOM Invariance", labelZh: "MICOM 测量不变性" },
+    { slug: "confirmatory-tetrad-analysis-cta-pls", labelVi: "CTA-PLS", labelEn: "CTA-PLS", labelZh: "CTA-PLS 确认性四元组" },
+    { slug: "fimix-pls", labelVi: "FIMIX-PLS", labelEn: "FIMIX-PLS", labelZh: "FIMIX-PLS 异质性" },
   ],
   "multivariate-multilevel-regression": [
     { slug: "design-effect-deff", labelVi: "Design Effect (DEFF)", labelEn: "Design Effect (DEFF)", labelZh: "设计效应 (DEFF)" },
