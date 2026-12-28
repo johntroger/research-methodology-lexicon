@@ -5,19 +5,19 @@ import { buildLocalizedMetadata } from "@/lib/seo-metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildLocalizedMetadata("/phuong-phap-nghien-cuu/so-do-dag", {
     vi: {
-      title: "Sơ đồ Nhân quả Causal DAG & Phát hiện Bad Controls | Phương pháp NC",
+      title: "Sơ đồ Nhân quả Causal DAG, Mô phỏng Monte Carlo & Bad Controls | Phương pháp NC",
       description:
-        "Công cụ vẽ và kiểm định sơ đồ nhân quả DAG (Directed Acyclic Graph) trực tuyến: phát hiện biến nhiễu (Confounder), biến va chạm (Collider), biến trung gian và xuất công thức hồi quy chuẩn Q1.",
+        "Phòng Lab Causal DAG 12 kịch bản chuẩn Q1: kéo-thả nút, kiểm định Pearl Backdoor & d-Separation, chứng minh Bias bằng Monte Carlo trực tiếp, và xuất mã R (dagitty), Python (DoWhy), Stata & LaTeX TikZ.",
     },
     en: {
-      title: "Causal DAG Builder & Bad Control Detector | Research Methods",
+      title: "Causal DAG Workbench, Live Monte Carlo Bias Proof & Bad Controls | Research Methods",
       description:
-        "Interactive Directed Acyclic Graph (DAG) workbench to detect confounders, colliders, and mediators via backdoor paths and export clean regression adjustment sets.",
+        "Interactive 12-scenario Q1 Causal DAG lab: drag-and-drop canvas, Pearl backdoor & testable d-separation, live Monte Carlo bias proof, and R (dagitty), Python (DoWhy), Stata & LaTeX TikZ export.",
     },
     zh: {
-      title: "因果图 (Causal DAG) 与不良控制变量检测器 | 研究方法中心",
+      title: "因果图 (Causal DAG) 实验室、蒙特卡洛偏误仿真与 Bad Controls | 研究方法中心",
       description:
-        "在线构建并检验因果有向无环图（DAG），自动识别混杂变量、对撞变量与中介变量，并导出符合 Q1 标准的回归控制集。",
+        "12 大 Q1 因果场景交互式 DAG 实验室：拖拽节点、Pearl 后门与 d-分离可检验独立性、实时蒙特卡洛偏误证明，支持一键导出 R、Python、Stata 与 LaTeX TikZ 代码。",
     },
   });
 }
