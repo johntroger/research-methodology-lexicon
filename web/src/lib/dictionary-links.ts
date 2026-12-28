@@ -61,6 +61,14 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
   "panel-time-series": [
     { slug: "dynamic-panel-data", labelVi: "Dynamic Panel Data", labelEn: "Dynamic Panel Data", labelZh: "动态面板数据" },
     { slug: "fixed-effects-estimator-within-estimator", labelVi: "Fixed Effects (FE)", labelEn: "Fixed Effects Estimator", labelZh: "固定效应估计量 (FE)" },
+    { slug: "hausman-specification-test", labelVi: "Hausman Test", labelEn: "Hausman Test (FE vs. RE)", labelZh: "Hausman 检验 (FE vs RE)" },
+    { slug: "nickell-bias-dynamic-panel", labelVi: "Nickell Bias", labelEn: "Nickell Bias (Dynamic FE)", labelZh: "Nickell 动态面板偏误" },
+    { slug: "blundell-bond-system-gmm", labelVi: "System GMM", labelEn: "Blundell-Bond System GMM", labelZh: "系统 GMM (System GMM)" },
+    { slug: "hansen-j-test", labelVi: "Hansen J Test", labelEn: "Hansen J Overidentification", labelZh: "Hansen J 过度识别检验" },
+    { slug: "pesaran-cross-sectional-dependence-test-cd-test", labelVi: "Pesaran CD Test", labelEn: "Pesaran CD Test", labelZh: "Pesaran 截面相关检验" },
+    { slug: "driscoll-kraay-standard-errors", labelVi: "Driscoll-Kraay SE", labelEn: "Driscoll-Kraay SEs", labelZh: "Driscoll-Kraay 稳健标准误" },
+    { slug: "autoregressive-distributed-lag-ardl", labelVi: "ARDL Bounds Test", labelEn: "ARDL Bounds Testing", labelZh: "ARDL 边限协整检验" },
+    { slug: "rolling-expanding-window-validation", labelVi: "Rolling / Expanding Window", labelEn: "Rolling/Expanding Window CV", labelZh: "滚动/扩展窗口时序验证" },
   ],
   "randomized-controlled-trials": [
     { slug: "randomized-controlled-trial", labelVi: "Randomized Controlled Trial (RCT)", labelEn: "Randomized Controlled Trial (RCT)", labelZh: "随机对照实验 (RCT)" },

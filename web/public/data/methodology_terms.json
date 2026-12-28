@@ -86250,10 +86250,90 @@
       "tier": "flagship",
       "is_flagship": true,
       "expert_status": "verified"
+    },
+    {
+      "id": "nickell-bias-dynamic-panel",
+      "term": "Nickell Bias (Dynamic Panel Bias)",
+      "vietnamese": "Thiên lệch Nickell trong Bảng Động (Nickell Bias)",
+      "vietnamese_variants": [
+        "Dynamic Panel Bias",
+        "Thiên lệch biến trễ trong Fixed Effects",
+        "Nickell (1981) Bias"
+      ],
+      "domain_tags": [
+        "Kinh tế lượng",
+        "Dữ liệu Bảng",
+        "Phương pháp Định lượng"
+      ],
+      "domain_tags_en": [
+        "Econometrics",
+        "Panel Data",
+        "Quantitative Methodology"
+      ],
+      "category": "Econometrics",
+      "core_definition": "Thiên lệch nội sinh mang tính cấu trúc phát sinh khi đưa biến trễ của biến phụ thuộc (Y_{i,t-1}) vào mô hình Hiệu ứng Cố định (Fixed Effects / Within Estimator) trên dữ liệu bảng có số kỳ thời gian T ngắn (Nickell, 1981). Do phép khử trung bình theo thời gian tạo ra tương quan âm giữa biến trễ đã trừ trung bình và sai số ngẫu nhiên, hệ số hồi quy bị chệch xuống với độ lớn xấp xỉ O(1/T) ngay cả khi số cá thể N tiến ra vô cùng.",
+      "core_definition_en": "A structural downward endogeneity bias arising when a lagged dependent variable (Y_{i,t-1}) is included in a Fixed Effects (within) panel regression with short time dimension T (Nickell, 1981). Demeaning induces correlation between the demeaned lag and demeaned error of order O(1/T), which does not vanish as N grows large.",
+      "operational_mechanism": "Trong mô hình động Y_{it} = rho * Y_{i,t-1} + beta * X_{it} + u_i + e_{it}, khi T nhỏ (thường T < 15–20), ước lượng OLS cho cận trên (upward biased) còn FE cho cận dưới (downward biased). Giải pháp chuẩn: dùng Difference GMM (Arellano & Bond, 1991), System GMM (Blundell & Bond, 1998) với ma trận công cụ thu gọn (`collapse`), hoặc Bias-Corrected LSDV (LSDVC) khi N nhỏ.",
+      "operational_mechanism_en": "In dynamic panels Y_{it} = rho * Y_{i,t-1} + beta * X_{it} + u_i + e_{it} with small T (< 15–20), pooled OLS is upward-biased while FE is downward-biased. Standard remedies include Difference GMM (Arellano & Bond, 1991), collapsed System GMM (Blundell & Bond, 1998), or Bias-Corrected LSDV (LSDVC) for small N.",
+      "benchmarks": "Hệ số biến trễ ước lượng bởi System GMM hợp lệ nên nằm trong khoảng kẹp [FE (cận dưới), Pooled OLS (cận trên)] theo quy tắc Bond (2002), đồng thời đạt AR(1) p < 0.05, AR(2) p > 0.05, Hansen J p ∈ [0.10, 0.90] và số công cụ ≤ số nhóm N (Roodman, 2009).",
+      "benchmarks_en": "Valid System GMM lagged-DV estimates should lie within the Bond (2002) bracket [FE lower bound, OLS upper bound], paired with AR(1) p < 0.05, AR(2) p > 0.05, Hansen J p in [0.10, 0.90], and instrument count <= N groups (Roodman, 2009).",
+      "pitfalls": "Đưa trực tiếp L.ROA hoặc L.Leverage vào lệnh `xtreg, fe` trên bảng doanh nghiệp 5–10 năm rồi tin vào kết quả; hoặc dùng System GMM với hàng trăm biến công cụ không `collapse` khiến Hansen J trả về p = 1.000 giả tạo.",
+      "pitfalls_en": "Plugging lagged outcomes directly into short-T Fixed Effects regressions, or running uncollapsed System GMM with instrument proliferation that produces spurious Hansen J p = 1.000.",
+      "seminal_citation": "Nickell, S. (1981). Biases in dynamic models with fixed effects. Econometrica, 49(6), 1417–1426.",
+      "apa_reference": "Nickell, S. (1981). Biases in dynamic models with fixed effects. Econometrica, 49(6), 1417–1426. / Roodman, D. (2009). A note on the theme of too many instruments. Oxford Bulletin of Economics and Statistics, 71(1), 135–158.",
+      "related_terms": [
+        "blundell-bond-system-gmm",
+        "hansen-j-test",
+        "arellano-bond-test-for-autocorrelation"
+      ],
+      "stt": 103,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
+    },
+    {
+      "id": "rolling-expanding-window-validation",
+      "term": "Rolling & Expanding Window Cross-Validation",
+      "vietnamese": "Kiểm định Cửa sổ Cuốn & Mở rộng (Rolling / Expanding Window)",
+      "vietnamese_variants": [
+        "Time-Series Cross-Validation",
+        "Walk-Forward Validation",
+        "Chống rò rỉ dữ liệu tương lai (Look-Ahead Bias)"
+      ],
+      "domain_tags": [
+        "Chuỗi thời gian",
+        "AI trong Nghiên cứu",
+        "Kinh tế lượng"
+      ],
+      "domain_tags_en": [
+        "Time-Series Analysis",
+        "AI in Research",
+        "Econometrics"
+      ],
+      "category": "Time-Series Analysis",
+      "core_definition": "Phương pháp đánh giá hiệu năng dự báo ngoài mẫu (out-of-sample) bắt buộc cho chuỗi thời gian và dữ liệu bảng khi ứng dụng Machine Learning/AI (Tashman, 2000; Bergmeir & Benítez, 2012), trong đó tập huấn luyện luôn đi trước tập kiểm thử theo đúng trật tự thời gian (mở rộng dần từ t_0..t_k hoặc trượt cửa sổ cố định W kỳ) nhằm ngăn chặn tuyệt đối lỗi rò rỉ thông tin tương lai (look-ahead bias).",
+      "core_definition_en": "A chronological out-of-sample evaluation protocol mandatory for time-series and panel ML/AI forecasting (Tashman, 2000; Bergmeir & Benítez, 2012), in which training windows strictly precede test horizons via expanding or fixed-width rolling origins to prevent look-ahead data leakage.",
+      "operational_mechanism": "1. Expanding Window: Huấn luyện trên [t_1..t_k] → dự báo t_{k+1}, sau đó mở rộng sang [t_1..t_{k+1}] → dự báo t_{k+2}.\n2. Rolling Window: Giữ độ dài cố định W kỳ gần nhất [t_{k-W+1}..t_k] → dự báo t_{k+1} (phù hợp khi có đứt gãy cấu trúc / structural breaks).\n3. Mọi bước tiền xử lý (chuẩn hóa, winsorize, chọn biến) chỉ được fit trên tập train của từng cửa sổ.",
+      "operational_mechanism_en": "1. Expanding Window: Train on [t_1..t_k] -> forecast t_{k+1}, then expand to [t_1..t_{k+1}].\n2. Rolling Window: Maintain fixed window width W [t_{k-W+1}..t_k] -> forecast t_{k+1} (robust to regime shifts).\n3. Fit all scalers, winsorizers, and feature selectors strictly inside each training fold.",
+      "benchmarks": "Báo cáo song song RMSE, MAE, Out-of-Sample R² (R²_OOS theo Campbell & Thompson, 2008) và kiểm định Diebold-Mariano (DM test) để chứng minh mô hình AI/ML thực sự vượt trội mô hình kinh tế lượng chuẩn (AR/VAR/Random Walk).",
+      "benchmarks_en": "Report RMSE, MAE, Out-of-Sample R² (Campbell & Thompson, 2008), and Diebold-Mariano (DM) tests confirming statistically superior forecast accuracy over econometric benchmarks (AR/VAR/Random Walk).",
+      "pitfalls": "Dùng `KFold(shuffle=True)` hoặc `train_test_split` ngẫu nhiên trên dữ liệu chuỗi thời gian/bảng — khiến mô hình học thông tin từ tương lai để dự báo quá khứ (look-ahead leakage), tạo ra R² ảo 0.95+ và bị từ chối ngay tại vòng phản biện Q1.",
+      "pitfalls_en": "Applying random K-fold or shuffled train/test splits to temporal data—leaking future observations into training folds and producing artificially inflated R² that triggers immediate Q1 desk-rejection.",
+      "seminal_citation": "Tashman, L. J. (2000). Out-of-sample tests of forecasting accuracy: An analysis and review. International Journal of Forecasting, 16(4), 437–450.",
+      "apa_reference": "Tashman, L. J. (2000). Out-of-sample tests of forecasting accuracy: An analysis and review. International Journal of Forecasting, 16(4), 437–450. / Bergmeir, C., & Benítez, J. M. (2012). On the use of cross-validation for time series predictor evaluation. Information Sciences, 191, 192–213.",
+      "related_terms": [
+        "stationarity",
+        "autoregressive-distributed-lag-ardl",
+        "unit-root-test"
+      ],
+      "stt": 104,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
-  "count": 1773,
-  "total_terms": 1773
+  "count": 1775,
+  "total_terms": 1775
 }
