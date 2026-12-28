@@ -152,6 +152,13 @@ function normalizeClientTerm(item: Record<string, unknown>): MethodologyTerm {
     is_flagship: typeof item.is_flagship === "boolean" ? item.is_flagship : Boolean(apaRef.trim().length > 0),
     benchmarks_en: normalizeClientText(item.benchmarks_en) || undefined,
     pitfalls_en: normalizeClientText(item.pitfalls_en) || undefined,
+    term_zh: typeof item.term_zh === "string" ? item.term_zh : undefined,
+    core_definition_zh: typeof item.core_definition_zh === "string" ? item.core_definition_zh : undefined,
+    operational_mechanism_zh: typeof item.operational_mechanism_zh === "string" ? item.operational_mechanism_zh : undefined,
+    paradigm_debates_zh: typeof item.paradigm_debates_zh === "string" ? item.paradigm_debates_zh : undefined,
+    benchmarks_zh: normalizeClientText(item.benchmarks_zh) || undefined,
+    pitfalls_zh: normalizeClientText(item.pitfalls_zh) || undefined,
+    domain_tags_zh: Array.isArray(item.domain_tags_zh) ? (item.domain_tags_zh as string[]) : undefined,
   };
 }
 
@@ -276,10 +283,11 @@ export default function DictionaryApp({
     setIsEditModalOpen(true);
   };
   
-  // Phiên bản ngôn ngữ: toàn site hỗ trợ VI / EN / ZH; riêng Từ điển chỉ có VI / EN (ZH hiển thị bản EN thuần túy)
+  // Phiên bản ngôn ngữ: toàn site hỗ trợ VI / EN / ZH; Từ điển dùng dictLang ("vi" | "en" | "zh", fallback EN cho mục từ chưa dịch ZH)
   const { lang: siteLang, setLanguage: setSiteLanguage, t: ti18n } = useLanguage();
   const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
-  const t = UI_I18N[languageMode];
+  const dictLang: "vi" | "en" | "zh" = siteLang === "zh" ? "zh" : languageMode;
+  const t = UI_I18N[dictLang];
 
   useEffect(() => {
     setLanguageMode(siteLang === "vi" ? "vi" : "en");
@@ -492,11 +500,9 @@ export default function DictionaryApp({
         id: t.id,
         doc_type: "term",
         term: t.term,
-        vietnamese: languageMode === "en" ? "" : t.vietnamese,
-        domain: languageMode === "en" ? (getTermDomainTags(t, "en")[0] || "Methodology") : (t.category || t.domain_tags[0] || "Phương pháp"),
-        snippet: languageMode === "en" 
-          ? getTermDefinition(t, "en").slice(0, 110) + "..." 
-          : t.core_definition.slice(0, 110) + "...",
+        vietnamese: dictLang === "vi" ? t.vietnamese : dictLang === "zh" ? (t.term_zh || "") : "",
+        domain: dictLang === "vi" ? (t.category || t.domain_tags[0] || "Phương pháp") : (getTermDomainTags(t, dictLang)[0] || "Methodology"),
+        snippet: getTermDefinition(t, dictLang).slice(0, 110) + "...",
         score: 1,
         raw_term: t
       }));
@@ -506,11 +512,9 @@ export default function DictionaryApp({
           id: `acronym-${key.toLowerCase().replace(/[^a-z0-9]/g, "-")}`,
           doc_type: "acronym",
           term: `${key} - ${val.full_name}`,
-          vietnamese: languageMode === "en" ? "" : val.vietnamese,
-          domain: languageMode === "en" ? getAcronymDomain(val, "en") : "Từ viết tắt",
-          snippet: languageMode === "en"
-            ? getAcronymPurpose(val, "en").slice(0, 110) + "..."
-            : val.purpose.slice(0, 110) + "...",
+          vietnamese: dictLang === "vi" ? val.vietnamese : dictLang === "zh" ? (val.zh || "") : "",
+          domain: dictLang === "vi" ? "Từ viết tắt" : getAcronymDomain(val, dictLang),
+          snippet: getAcronymPurpose(val, dictLang).slice(0, 110) + "...",
           score: 1,
           raw_acronym: val
         })
@@ -528,21 +532,21 @@ export default function DictionaryApp({
 
     const rawRes = searchEngine.search(deferredSearchQuery, 100);
     const res = rawRes.map((item) => {
-      if (languageMode === "en") {
+      if (dictLang !== "vi") {
         if (item.doc_type === "term" && item.raw_term) {
           return {
             ...item,
-            vietnamese: "",
-            domain: getTermDomainTags(item.raw_term, "en")[0] || "Methodology",
-            snippet: getTermDefinition(item.raw_term, "en").slice(0, 110) + "..."
+            vietnamese: dictLang === "zh" ? (item.raw_term.term_zh || "") : "",
+            domain: getTermDomainTags(item.raw_term, dictLang)[0] || "Methodology",
+            snippet: getTermDefinition(item.raw_term, dictLang).slice(0, 110) + "..."
           };
         }
         if (item.doc_type === "acronym" && item.raw_acronym) {
           return {
             ...item,
-            vietnamese: "",
-            domain: getAcronymDomain(item.raw_acronym, "en"),
-            snippet: getAcronymPurpose(item.raw_acronym, "en").slice(0, 110) + "..."
+            vietnamese: dictLang === "zh" ? (item.raw_acronym.zh || "") : "",
+            domain: getAcronymDomain(item.raw_acronym, dictLang),
+            snippet: getAcronymPurpose(item.raw_acronym, dictLang).slice(0, 110) + "..."
           };
         }
       }
@@ -553,7 +557,7 @@ export default function DictionaryApp({
     if (filterType === "acronym") return res.filter((i) => i.doc_type === "acronym");
     if (filterType === "saved") return res.filter((i) => bookmarksSet.has(i.id));
     return res;
-  }, [deferredSearchQuery, filterType, searchEngine, terms, acronyms, bookmarksSet, languageMode]);
+  }, [deferredSearchQuery, filterType, searchEngine, terms, acronyms, bookmarksSet, dictLang]);
 
   // Tải chi tiết đầy đủ theo nhu cầu (~4 KB qua CDN /api/terms/[id]) khi người dùng chọn mục từ từ bản chỉ mục nhẹ
   useEffect(() => {
@@ -1558,8 +1562,8 @@ export default function DictionaryApp({
                     </div>
                   </div>
 
-                  {/* Bản dịch tiếng Việt chuẩn hóa & Dị bản: CHỈ HIỂN THỊ KHI Ở CHẾ ĐỘ 'vi' */}
-                  {languageMode === "vi" && activeTerm.vietnamese && (
+                  {/* Bản dịch tiếng Việt chuẩn hóa & Dị bản (VI) hoặc Tên thuật ngữ tiếng Trung (ZH) */}
+                  {dictLang === "vi" && activeTerm.vietnamese && (
                     <div className="space-y-1 group/vn relative">
                       <div className="flex items-center gap-2">
                         <p className="text-lg font-bold text-blue-800 dark:text-blue-400">
@@ -1581,10 +1585,17 @@ export default function DictionaryApp({
                       )}
                     </div>
                   )}
+                  {dictLang === "zh" && activeTerm.term_zh && (
+                    <div className="space-y-1">
+                      <p className="text-lg font-bold text-blue-800 dark:text-blue-400">
+                        {activeTerm.term_zh}
+                      </p>
+                    </div>
+                  )}
 
-                  {/* Nhãn phân loại chuyên ngành (100% tiếng Anh khi ở chế độ EN) */}
+                  {/* Nhãn phân loại chuyên ngành */}
                   <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                    {getTermDomainTags(activeTerm, languageMode).map((tag) => (
+                    {getTermDomainTags(activeTerm, dictLang).map((tag) => (
                       <span
                         key={tag}
                         className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400"
@@ -1658,7 +1669,7 @@ export default function DictionaryApp({
                         <Edit3 size={13} />
                       </button>
                       <button
-                        onClick={() => handleCopy(getTermDefinition(activeTerm, languageMode), "def")}
+                        onClick={() => handleCopy(getTermDefinition(activeTerm, dictLang), "def")}
                         className="text-slate-400 hover:text-blue-600 transition p-0.5 rounded"
                         title={t.copy_tooltip}
                       >
@@ -1667,14 +1678,14 @@ export default function DictionaryApp({
                     </div>
                   </div>
                   <FormattedAcademicText
-                    content={getTermDefinition(activeTerm, languageMode)}
+                    content={getTermDefinition(activeTerm, dictLang)}
                     className="text-slate-800 dark:text-slate-200 font-serif text-base sm:text-lg"
                     variant="definition"
                   />
                 </section>
 
                 {/* 2.5 KHỐI CƠ CHẾ VẬN HÀNH & MÔ HÌNH PHƯƠNG PHÁP LUẬN */}
-                {getTermOperationalMechanism(activeTerm, languageMode) && (
+                {getTermOperationalMechanism(activeTerm, dictLang) && (
                   <section id="section-mechanism" className="p-4 rounded-xl border-l-4 border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 space-y-2">
                     <div className="flex items-center justify-between text-xs font-bold text-indigo-900 dark:text-indigo-300 uppercase tracking-wider">
                       <span className="flex items-center gap-1.5">
@@ -1682,7 +1693,7 @@ export default function DictionaryApp({
                       </span>
                       <div className="flex items-center gap-1.5 no-print">
                         <button
-                          onClick={() => handleCopy(getTermOperationalMechanism(activeTerm, languageMode) || "", "op_mech")}
+                          onClick={() => handleCopy(getTermOperationalMechanism(activeTerm, dictLang) || "", "op_mech")}
                           className="text-slate-400 hover:text-indigo-600 transition p-0.5 rounded"
                           title={t.copy_tooltip}
                         >
@@ -1691,7 +1702,7 @@ export default function DictionaryApp({
                       </div>
                     </div>
                     <FormattedAcademicText
-                      content={getTermOperationalMechanism(activeTerm, languageMode)}
+                      content={getTermOperationalMechanism(activeTerm, dictLang)}
                       className="text-slate-700 dark:text-slate-300 text-sm sm:text-base"
                       variant="mechanism"
                     />
@@ -1699,7 +1710,7 @@ export default function DictionaryApp({
                 )}
 
                 {/* 3. KHỐI BẪY DÙNG TỪ & LỖI THƯỜNG GẶP */}
-                {getTermPitfalls(activeTerm, languageMode) && (
+                {getTermPitfalls(activeTerm, dictLang) && (
                   <section id="section-pitfalls" className="p-4 rounded-xl border-l-4 border-amber-500 bg-amber-50/40 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/40 space-y-2">
                     <div className="flex items-center justify-between text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider">
                       <span className="flex items-center gap-1.5">
@@ -1714,7 +1725,7 @@ export default function DictionaryApp({
                           <Edit3 size={13} />
                         </button>
                         <button
-                          onClick={() => handleCopy(getTermPitfalls(activeTerm, languageMode) || "", "pitfalls")}
+                          onClick={() => handleCopy(getTermPitfalls(activeTerm, dictLang) || "", "pitfalls")}
                           className="text-slate-400 hover:text-amber-600 transition p-0.5 rounded"
                           title={t.copy_tooltip}
                         >
@@ -1727,7 +1738,7 @@ export default function DictionaryApp({
                       </div>
                     </div>
                     <FormattedAcademicText
-                      content={getTermPitfalls(activeTerm, languageMode)}
+                      content={getTermPitfalls(activeTerm, dictLang)}
                       className="text-slate-700 dark:text-slate-300 text-sm sm:text-base"
                       variant="pitfalls"
                     />
@@ -1735,9 +1746,9 @@ export default function DictionaryApp({
                 )}
 
                 {/* 4. KHỐI CHỈ SỐ NGƯỠNG HOẶC ĐỐI ĐẦU HỌC THUẬT */}
-                {(getTermBenchmarks(activeTerm, languageMode) || getTermDebates(activeTerm, languageMode)) && (
+                {(getTermBenchmarks(activeTerm, dictLang) || getTermDebates(activeTerm, dictLang)) && (
                   <section id="section-benchmarks" className="p-4 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 space-y-3">
-                    {getTermBenchmarks(activeTerm, languageMode) && (
+                    {getTermBenchmarks(activeTerm, dictLang) && (
                       <div className="space-y-1">
                         <div className="flex items-center justify-between text-xs font-bold text-emerald-900 dark:text-emerald-300 uppercase tracking-wider">
                           <span className="flex items-center gap-1.5">
@@ -1752,7 +1763,7 @@ export default function DictionaryApp({
                               <Edit3 size={13} />
                             </button>
                             <button
-                              onClick={() => handleCopy(getTermBenchmarks(activeTerm, languageMode) || "", "benchmarks")}
+                              onClick={() => handleCopy(getTermBenchmarks(activeTerm, dictLang) || "", "benchmarks")}
                               className="text-slate-400 hover:text-emerald-600 transition p-0.5 rounded"
                               title={t.copy_tooltip}
                             >
@@ -1765,20 +1776,20 @@ export default function DictionaryApp({
                           </div>
                         </div>
                         <FormattedAcademicText
-                          content={getTermBenchmarks(activeTerm, languageMode)}
+                          content={getTermBenchmarks(activeTerm, dictLang)}
                           className="text-slate-700 dark:text-slate-300 text-sm sm:text-base font-mono"
                           variant="benchmarks"
                         />
                       </div>
                     )}
 
-                    {getTermDebates(activeTerm, languageMode) && (
+                    {getTermDebates(activeTerm, dictLang) && (
                       <div className="space-y-1 pt-2 border-t border-emerald-200/60 dark:border-emerald-900/40">
                         <span className="text-xs font-bold text-emerald-900 dark:text-emerald-300 uppercase tracking-wider">
                           {t.sec_debates}
                         </span>
                         <FormattedAcademicText
-                          content={getTermDebates(activeTerm, languageMode)}
+                          content={getTermDebates(activeTerm, dictLang)}
                           className="text-slate-700 dark:text-slate-300 text-sm sm:text-base"
                           variant="default"
                         />
@@ -1810,16 +1821,21 @@ export default function DictionaryApp({
                               <span className="font-semibold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
                                 {v.v}
                               </span>{" "}
-                              {languageMode === "vi" && v.vn && (
+                              {dictLang === "vi" && v.vn && (
                                 <span className="text-xs text-blue-700 dark:text-blue-300 font-medium">
                                   ({v.vn})
+                                </span>
+                              )}
+                              {dictLang === "zh" && v.zh && (
+                                <span className="text-xs text-blue-700 dark:text-blue-300 font-medium">
+                                  （{v.zh}）
                                 </span>
                               )}
                               <ArrowRight size={13} className="text-blue-500 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition shrink-0" />
                             </div>
                             {v.rel && (
                               <p className="text-xs text-slate-500 mt-0.5">
-                                {languageMode === "vi" ? v.rel : (v.rel_en || v.rel)}
+                                {dictLang === "vi" ? v.rel : dictLang === "zh" ? (v.rel_zh || v.rel_en || v.rel) : (v.rel_en || v.rel)}
                               </p>
                             )}
                           </div>
@@ -1897,9 +1913,14 @@ export default function DictionaryApp({
                               </span>
                               <ArrowRight size={13} className="shrink-0 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:translate-x-0.5 transition" />
                             </div>
-                            {languageMode === "vi" && relTerm.vietnamese && (
+                            {dictLang === "vi" && relTerm.vietnamese && (
                               <p className="text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1">
                                 {relTerm.vietnamese}
+                              </p>
+                            )}
+                            {dictLang === "zh" && relTerm.term_zh && (
+                              <p className="text-[11px] text-slate-600 dark:text-slate-400 line-clamp-1">
+                                {relTerm.term_zh}
                               </p>
                             )}
                             <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
@@ -2116,10 +2137,15 @@ export default function DictionaryApp({
                     {activeAcronym.full_name}
                   </h2>
 
-                  {/* Bản dịch tiếng Việt chỉ hiển thị khi ở chế độ 'vi' */}
-                  {languageMode === "vi" && activeAcronym.vietnamese && (
+                  {/* Bản dịch tiếng Việt (VI) hoặc tiếng Trung (ZH) */}
+                  {dictLang === "vi" && activeAcronym.vietnamese && (
                     <p className="text-lg font-bold text-blue-800 dark:text-blue-400">
                       {activeAcronym.vietnamese}
+                    </p>
+                  )}
+                  {dictLang === "zh" && activeAcronym.zh && (
+                    <p className="text-lg font-bold text-blue-800 dark:text-blue-400">
+                      {activeAcronym.zh}
                     </p>
                   )}
                 </header>
@@ -2131,7 +2157,7 @@ export default function DictionaryApp({
                       <BookOpen size={14} /> {t.sec_acronym_purpose}
                     </span>
                     <button
-                      onClick={() => handleCopy(getAcronymPurpose(activeAcronym, languageMode), "acronym_def")}
+                      onClick={() => handleCopy(getAcronymPurpose(activeAcronym, dictLang), "acronym_def")}
                       className="no-print text-slate-400 hover:text-blue-600 transition"
                       title={t.copy_tooltip}
                     >
@@ -2143,20 +2169,20 @@ export default function DictionaryApp({
                     </button>
                   </div>
                   <FormattedAcademicText
-                    content={getAcronymPurpose(activeAcronym, languageMode)}
+                    content={getAcronymPurpose(activeAcronym, dictLang)}
                     className="text-slate-800 dark:text-slate-200 font-serif text-base sm:text-lg"
                     variant="definition"
                   />
                 </section>
 
                 {/* Ngưỡng tham chiếu */}
-                {getAcronymBenchmark(activeAcronym, languageMode) && (
+                {getAcronymBenchmark(activeAcronym, dictLang) && (
                   <section className="p-4 rounded-xl border-l-4 border-emerald-600 bg-emerald-50/40 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 space-y-2">
                     <div className="text-xs font-bold text-emerald-900 dark:text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
                       <Sparkles size={14} /> {t.sec_acronym_benchmark}
                     </div>
                     <FormattedAcademicText
-                      content={getAcronymBenchmark(activeAcronym, languageMode)}
+                      content={getAcronymBenchmark(activeAcronym, dictLang)}
                       className="text-slate-700 dark:text-slate-300 text-sm sm:text-base font-mono"
                       variant="benchmarks"
                     />

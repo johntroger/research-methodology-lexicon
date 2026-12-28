@@ -30,84 +30,108 @@
           "vn": "Độ giá trị hội tụ",
           "rel": "Thành tố con bắt buộc (AVE > 0.50, Loadings > 0.708)",
           "src": "Hair et al. (2018), DeVellis (2016)",
-          "rel_en": "Mandatory sub-component (AVE > 0.50, outer loadings > 0.708)"
+          "rel_en": "Mandatory sub-component (AVE > 0.50, outer loadings > 0.708)",
+          "zh": "收敛效度",
+          "rel_zh": "必要子维度（AVE > 0.50，外部因子载荷 > 0.708）"
         },
         {
           "v": "Discriminant Validity",
           "vn": "Độ giá trị phân biệt",
           "rel": "Thành tố con bắt buộc (HTMT < 0.85/0.90, Fornell-Larcker)",
           "src": "Henseler et al. (2015), Hair et al. (2018)",
-          "rel_en": "Mandatory sub-component (HTMT < 0.85/0.90, Fornell-Larcker criterion)"
+          "rel_en": "Mandatory sub-component (HTMT < 0.85/0.90, Fornell-Larcker criterion)",
+          "zh": "区分效度",
+          "rel_zh": "必要子维度（HTMT < 0.85/0.90，Fornell-Larcker准则）"
         },
         {
           "v": "Nomological Validity",
           "vn": "Độ giá trị pháp quy / quy luật",
           "rel": "Đánh giá mức độ thang đo liên hệ đúng lý thuyết với các biến khác",
           "src": "Cronbach & Meehl (1955), MacKenzie et al. (2011)",
-          "rel_en": "Assesses whether the construct correlates with other constructs in accordance with theory"
+          "rel_en": "Assesses whether the construct correlates with other constructs in accordance with theory",
+          "zh": "法则效度",
+          "rel_zh": "评估构念与其他构念之间的相关关系是否符合理论预期"
         },
         {
           "v": "Face Validity",
           "vn": "Độ giá trị bề mặt",
           "rel": "Đánh giá chủ quan xem thang đo thoạt nhìn có vẻ đo đúng khái niệm",
           "src": "Nunnally & Bernstein (1994), Schindler (2022)",
-          "rel_en": "Subjective preliminary judgment of whether scale items appear to measure the target construct"
+          "rel_en": "Subjective preliminary judgment of whether scale items appear to measure the target construct",
+          "zh": "表面效度",
+          "rel_zh": "对量表题项在表面上是否看似测量目标构念的主观初步判断"
         },
         {
           "v": "Content Validity",
           "vn": "Độ giá trị nội dung",
           "rel": "Đánh giá của hội đồng chuyên gia về độ bao quát miền khái niệm",
           "src": "Lawshe (1975), MacKenzie et al. (2011)",
-          "rel_en": "Expert panel evaluation of how comprehensively items represent the construct domain"
+          "rel_en": "Expert panel evaluation of how comprehensively items represent the construct domain",
+          "zh": "内容效度",
+          "rel_zh": "专家小组对题项是否全面代表构念域的评估"
         },
         {
           "v": "Criterion-Related Validity",
           "vn": "Độ giá trị tiêu chí",
           "rel": "Tương quan với một tiêu chuẩn chuẩn mực bên ngoài",
           "src": "American Psychological Association (2014)",
-          "rel_en": "Empirical association with an established external criterion variable"
+          "rel_en": "Empirical association with an established external criterion variable",
+          "zh": "效标关联效度",
+          "rel_zh": "测量得分与既定外部效标变量之间的实证关联程度"
         },
         {
           "v": "Concurrent Validity",
           "vn": "Độ giá trị đồng thời",
           "rel": "Đo lường cùng lúc với thang đo tiêu chuẩn hiện hành",
           "src": "DeVellis (2016)",
-          "rel_en": "Assessed simultaneously against a validated criterion measure at the same point in time"
+          "rel_en": "Assessed simultaneously against a validated criterion measure at the same point in time",
+          "zh": "同时效度",
+          "rel_zh": "在同一时间点与已验证的效标测量工具同步进行的效度检验"
         },
         {
           "v": "Predictive Validity",
           "vn": "Độ giá trị dự báo",
           "rel": "Năng lực dự báo hành vi hoặc kết cục trong tương lai",
           "src": "DeVellis (2016)",
-          "rel_en": "Extent to which scores accurately forecast a future behavioral or clinical criterion"
+          "rel_en": "Extent to which scores accurately forecast a future behavioral or clinical criterion",
+          "zh": "预测效度",
+          "rel_zh": "测量得分准确预测未来行为结果或临床效标的程度"
         },
         {
           "v": "Multitrait-Multimethod Matrix (MTMM)",
           "vn": "Ma trận Đa đặc tính - Đa phương pháp",
           "rel": "Kỹ thuật thực nghiệm thẩm định hội tụ và phân biệt đồng thời",
           "src": "Campbell & Fiske (1959)",
-          "rel_en": "Classic multi-method matrix approach for assessing convergent and discriminant validity simultaneously"
+          "rel_en": "Classic multi-method matrix approach for assessing convergent and discriminant validity simultaneously",
+          "zh": "多特质-多方法矩阵（MTMM）",
+          "rel_zh": "同时评估收敛效度与区分效度的经典多方法矩阵技术"
         },
         {
           "v": "Known-Groups Validity",
           "vn": "Độ giá trị nhóm đã biết",
           "rel": "Khả năng phân biệt chính xác giữa các nhóm có đặc tính đối lập",
           "src": "DeVellis (2016)",
-          "rel_en": "Ability of a scale to differentiate between groups theoretically known to differ on the construct"
+          "rel_en": "Ability of a scale to differentiate between groups theoretically known to differ on the construct",
+          "zh": "已知群体效度",
+          "rel_zh": "量表区分理论上已知在目标构念上存在差异的不同群体的能力"
         },
         {
           "v": "Incremental Validity",
           "vn": "Độ giá trị gia tăng",
           "rel": "Mức độ thang đo giải thích thêm phương sai vượt trên thang đo cũ",
           "src": "Hunsley & Meyer (2003)",
-          "rel_en": "Additional predictive variance explained beyond existing or competing measures"
+          "rel_en": "Additional predictive variance explained beyond existing or competing measures",
+          "zh": "增量效度",
+          "rel_zh": "在现有或竞争性测量工具之外额外解释的预测方差"
         },
         {
           "v": "Credibility / Trustworthiness",
           "vn": "Tính đáng tin cậy / Đáng tin cậy định tính",
           "rel": "Khái niệm tương đương trong nghiên cứu định tính",
           "src": "Lincoln & Guba (1985)",
-          "rel_en": "Parallel trustworthiness criterion in qualitative inquiry"
+          "rel_en": "Parallel trustworthiness criterion in qualitative inquiry",
+          "zh": "确信度 / 可信度",
+          "rel_zh": "质性研究中的平行可信度评价标准"
         }
       ],
       "stt": 1,
@@ -142,7 +166,18 @@
         "Psychology"
       ],
       "operational_mechanism_en": "The SCC construct validity evaluation requires assessing explicit operational threats:\n1. Inadequate Explication of Constructs: Formulating vague theoretical definitions, leading to operationalizations that fail to capture essential construct properties.\n2. Construct Confounding: An operational manipulation or measure simultaneously embodies two distinct theoretical constructs (e.g., an intervention designed to test 'peer mentoring' inadvertently introduces 'authoritarian supervision').\n3. Mono-Operation Bias: Using only a single operationalization of the independent or dependent variable, which under-represents construct complexity and confounds the construct with specific method artifacts.\n4. Mono-Method Bias: Presenting all operationalizations through a single measurement modality (e.g., self-report questionnaires), inflating observed covariances.\n5. Reactivity Threats to Construct Validity:\n - Hypothesis Guessing: Participants inferring the study purpose and altering behavior.\n - Evaluation Apprehension: Anxiety about being judged causing unnatural performance.\n - Experimenter Expectancies: Subtle cues from investigators biasing subject responses.",
-      "category": "Measurement & Psychometrics"
+      "category": "Measurement & Psychometrics",
+      "term_zh": "构念效度",
+      "core_definition_zh": "操作化工具、测验或多题项量表在多大程度上准确表征并测量其旨在评估的不可观测理论构念（Cronbach & Meehl, 1955）；在Messick（1995）的统一效度框架下，涵盖了内容效度、收敛效度、区分效度、法则效度以及后果效度等多个维度。",
+      "operational_mechanism_zh": "SCC（Shadish, Cook, & Campbell）构念效度评估体系要求对以下明确的操作性威胁进行检验：\n1. 构念界定不充分（Inadequate Explication of Constructs）：理论定义含糊不清，导致操作化指标未能捕捉构念的核心属性。\n2. 构念混淆（Construct Confounding）：某一操作化干预或测量工具同时混杂了两个不同的理论构念（例如，旨在检验“同伴指导”的干预措施无意中引入了“权威式监督”）。\n3. 单一操作偏差（Mono-Operation Bias）：对自变量或因变量仅采用单一操作化形式，导致构念复杂性表征不足，并将构念本身与特定方法的人为效应混淆。\n4. 单一方法偏差（Mono-Method Bias）：所有操作化指标均通过同一种测量方式呈现（例如全部采用自陈式问卷），从而人为放大观测到的协方差。\n5. 构念效度的反应性威胁（Reactivity Threats）：\n - 假设猜测（Hypothesis Guessing）：被试推测研究意图并据此改变自身行为。\n - 评价焦虑（Evaluation Apprehension）：因担心受到评判而产生焦虑，导致非自然的行为表现。\n - 实验者期望效应（Experimenter Expectancies）：研究者无意间流露的细微线索对被试作答产生系统性偏差。",
+      "benchmarks_zh": "收敛效度：平均方差抽取量（AVE）>= 0.50，组合信度（CR）介于0.70与0.95之间（依据Hair et al., 2022，CR > 0.95提示题项存在语义冗余）；在PLS-SEM中外部因子载荷 >= 0.708（在CB-SEM中 >= 0.50，理想值 >= 0.70）。区分效度：异质-单质比率（HTMT）< 0.85（概念明显区分的构念）或 < 0.90（概念相近的构念），且单侧95% Bootstrap置信区间上限低于相应阈值（Henseler et al., 2015; Franke & Sarstedt, 2019）。",
+      "pitfalls_zh": "常见误区是将信度（Reliability）与效度（Validity）混为一谈。一个测量工具即使具有近乎完美的信度（Cronbach's α > 0.90），如果其实际测量的并非目标潜在现象，也完全不具备构念效度。",
+      "paradigm_debates_zh": "定量研究通过心理测量矩阵将构念效度解构为收敛效度、区分效度与法则效度等维度；而质性研究范式则以Lincoln & Guba（1985）提出的可信度（trustworthiness）、真实性（authenticity）与确信度（credibility）标准来替代统计效度。",
+      "domain_tags_zh": [
+        "定量方法论",
+        "测量与心理测量学",
+        "心理学"
+      ]
     },
     {
       "id": "internal-validity",
@@ -174,91 +209,117 @@
           "vn": "Các mối đe dọa giá trị nội tại",
           "rel": "Hệ thống các yếu tố ngoại lai làm sai lệch suy luận nhân quả",
           "src": "Campbell & Stanley (1963), Shadish et al. (2002)",
-          "rel_en": "Systematic extraneous factors that confound causal inference"
+          "rel_en": "Systematic extraneous factors that confound causal inference",
+          "zh": "内部效度威胁",
+          "rel_zh": "混杂因果推断的系统性外部干扰因素"
         },
         {
           "v": "History Threat",
           "vn": "Nguy cơ lịch sử",
           "rel": "Biến cố ngoại cảnh xảy ra giữa pretest và posttest",
           "src": "Shadish, Cook & Campbell (2002)",
-          "rel_en": "External historical events occurring between pretest and posttest measurements"
+          "rel_en": "External historical events occurring between pretest and posttest measurements",
+          "zh": "历史效应威胁",
+          "rel_zh": "前测与后测之间发生的外部历史事件对结果的干扰"
         },
         {
           "v": "Maturation Threat",
           "vn": "Nguy cơ trưởng thành",
           "rel": "Sự thay đổi tự nhiên về thể chất hoặc tâm lý theo thời gian",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Natural biological, psychological, or developmental changes over time"
+          "rel_en": "Natural biological, psychological, or developmental changes over time",
+          "zh": "成熟效应威胁",
+          "rel_zh": "被试随时间推移发生的自然生理、心理或发展性变化"
         },
         {
           "v": "Testing Threat / Practice Effects",
           "vn": "Nguy cơ kiểm tra lặp",
           "rel": "Người tham gia làm bài kiểm tra lần 2 tốt hơn do đã quen bài lần 1",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Practice or sensitization effects on posttest scores due to prior pretest exposure"
+          "rel_en": "Practice or sensitization effects on posttest scores due to prior pretest exposure",
+          "zh": "测验效应 / 练习效应",
+          "rel_zh": "先前接触前测对后测得分产生的练习或敏感化影响"
         },
         {
           "v": "Instrumentation Threat",
           "vn": "Nguy cơ dụng cụ đo",
           "rel": "Sự thay đổi về thước đo hoặc độ mệt mỏi của người chấm điểm",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Shifts in calibration, scoring criteria, or rater fatigue across measurement waves"
+          "rel_en": "Shifts in calibration, scoring criteria, or rater fatigue across measurement waves",
+          "zh": "工具变化威胁",
+          "rel_zh": "跨期测量中仪器校准、评分标准或评分者疲劳度发生的变化"
         },
         {
           "v": "Statistical Regression to the Mean",
           "vn": "Hiện tượng hồi quy về giá trị trung bình",
           "rel": "Điểm số cực đoan ở lần 1 tự động dịch về trung bình ở lần 2",
           "src": "Campbell & Stanley (1963)",
-          "rel_en": "Tendency of extreme pretest scores to gravitate toward the population mean upon retesting"
+          "rel_en": "Tendency of extreme pretest scores to gravitate toward the population mean upon retesting",
+          "zh": "统计均值回归",
+          "rel_zh": "前测中的极端得分在重测时向总体均值靠拢的趋势"
         },
         {
           "v": "Selection Threat",
           "vn": "Nguy cơ chọn mẫu",
           "rel": "Sự khác biệt nền tảng giữa các nhóm từ trước khi can thiệp bắt đầu",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Pre-existing baseline differences between treatment and comparison groups prior to intervention"
+          "rel_en": "Pre-existing baseline differences between treatment and comparison groups prior to intervention",
+          "zh": "选择偏差威胁",
+          "rel_zh": "干预前处理组与对照组之间业已存在的基线差异"
         },
         {
           "v": "Attrition Threat / Experimental Mortality",
           "vn": "Nguy cơ mất mẫu / Suy giảm mẫu",
           "rel": "Tỷ lệ bỏ dở nghiên cứu giữa các nhóm so sánh khác biệt nhau",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Differential dropout or loss of participants across experimental conditions"
+          "rel_en": "Differential dropout or loss of participants across experimental conditions",
+          "zh": "样本流失威胁 / 实验折损",
+          "rel_zh": "不同实验条件之间被试退出或失访的差异性流失"
         },
         {
           "v": "Diffusion of Treatments",
           "vn": "Sự lan tỏa can thiệp",
           "rel": "Nhóm can thiệp chia sẻ tài liệu/thông tin cho nhóm đối chứng",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Spillover or sharing of intervention protocols from the treatment group to the control group"
+          "rel_en": "Spillover or sharing of intervention protocols from the treatment group to the control group",
+          "zh": "处理扩散",
+          "rel_zh": "干预方案从处理组溢出或传播至对照组"
         },
         {
           "v": "Compensatory Equalization",
           "vn": "Sự bù trừ tương đương",
           "rel": "Nhà quản lý hỗ trợ thêm nguồn lực cho nhóm đối chứng vì thấy thiệt",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Administrators providing extra compensatory resources to the control group"
+          "rel_en": "Administrators providing extra compensatory resources to the control group",
+          "zh": "补偿性均衡",
+          "rel_zh": "管理者向对照组额外提供补偿性资源以弥补未受干预的差距"
         },
         {
           "v": "Compensatory Rivalry (John Henry Effect)",
           "vn": "Sự ganh đua bù trừ",
           "rel": "Nhóm đối chứng nỗ lực thi đấu phi thường để không bị coi là thua",
           "src": "Saretsky (1972)",
-          "rel_en": "Control group participants exerting extraordinary effort to outperform the treatment group"
+          "rel_en": "Control group participants exerting extraordinary effort to outperform the treatment group",
+          "zh": "补偿性竞争（约翰·亨利效应）",
+          "rel_zh": "对照组被试为超越处理组而付出超常努力"
         },
         {
           "v": "Resentful Demoralization",
           "vn": "Sự thoái chí bất mãn",
           "rel": "Nhóm đối chứng cảm thấy bất công và buông xuôi nỗ lực",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Control group participants becoming discouraged and underperforming due to perceived deprivation"
+          "rel_en": "Control group participants becoming discouraged and underperforming due to perceived deprivation",
+          "zh": "怨恨性士气低落",
+          "rel_zh": "对照组被试因感到被剥夺待遇而产生挫败感并导致绩效下降"
         },
         {
           "v": "Ambiguity About Causal Direction",
           "vn": "Mơ hồ về chiều hướng nhân quả",
           "rel": "Không xác định rõ X sinh ra Y hay Y sinh ra X",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Temporal or causal ordering ambiguity regarding whether X causes Y or Y causes X"
+          "rel_en": "Temporal or causal ordering ambiguity regarding whether X causes Y or Y causes X",
+          "zh": "因果方向模糊",
+          "rel_zh": "无法明确判断究竟是X导致Y还是Y导致X的时间或因果次序不清"
         }
       ],
       "stt": 2,
@@ -293,7 +354,18 @@
         "Causal Inference"
       ],
       "operational_mechanism_en": "Establishing internal validity requires satisfying John Stuart Mill's three classical criteria for causal demonstration, operationalized through rigorous experimental and quasi-experimental design: (1) Temporal Precedence: The cause X must precede the effect Y in time (established via longitudinal or experimental sequencing); (2) Covariation of Cause and Effect: Changes in X must correspond systematically to changes in Y (established via statistical significance and effect sizes); (3) Elimination of Plausible Alternative Explanations (Non-Spuriousness): Ruling out all rival threats through random assignment, statistical control, matching, fixed effects, or instrumental variables.",
-      "category": "Measurement & Psychometrics"
+      "category": "Measurement & Psychometrics",
+      "term_zh": "内部效度",
+      "core_definition_zh": "观测到的实证关系在多大程度上能够支持自变量（IV）直接导致因变量（DV）变化的因果结论，且不受混杂的外部竞争性解释的干扰。",
+      "operational_mechanism_zh": "确立内部效度必须满足约翰·斯图尔特·密尔（John Stuart Mill）提出的三项经典因果论证标准，并通过严谨的实验与准实验设计加以操作化：（1）时间先后性（Temporal Precedence）：原因X必须在时间上先于结果Y发生（通过纵向追踪或实验序列加以确立）；（2）因果共变性（Covariation of Cause and Effect）：X的变化必须与Y的变化呈现系统性对应关系（通过统计显著性与效应量加以确立）；（3）排除合理的替代性解释（非伪相关性，Non-Spuriousness）：通过随机分组、统计控制、匹配、固定效应或工具变量等手段排除所有竞争性威胁。",
+      "benchmarks_zh": "需严格控制由Campbell & Stanley（1963）及Shadish, Cook, & Campbell（2002）系统总结的九大经典内部效度威胁：时间先后关系模糊、选择偏差、历史效应、成熟效应、统计均值回归、样本流失（实验折损）、测验效应、测量工具变化以及累加/交互威胁。",
+      "pitfalls_zh": "仅依据单期横截面问卷调查数据，在缺乏实验操控、纵向面板数据或计量经济学工具变量控制的情况下，便贸然断言因果关系。",
+      "paradigm_debates_zh": "实验室随机对照试验通过高度隔离的纯净环境使内部效度最大化，但往往以牺牲外部效度（向复杂现实情境的生态可推广性）为代价。",
+      "domain_tags_zh": [
+        "实验设计",
+        "计量经济学",
+        "因果推断"
+      ]
     },
     {
       "id": "external-validity",
@@ -328,49 +400,63 @@
           "vn": "Độ giá trị quần thể",
           "rel": "Khả năng khái quát hóa kết quả từ mẫu nghiên cứu sang toàn bộ quần thể mục tiêu",
           "src": "Bracht & Glass (1968), Schindler (2022)",
-          "rel_en": "Generalizability of sample findings to the broader target population"
+          "rel_en": "Generalizability of sample findings to the broader target population",
+          "zh": "总体效度",
+          "rel_zh": "样本研究结论推广至更广泛目标总体的能力"
         },
         {
           "v": "Ecological Validity",
           "vn": "Độ giá trị sinh thái",
           "rel": "Khả năng áp dụng kết quả từ phòng thí nghiệm ra bối cảnh thế giới thực tế",
           "src": "Brunswik (1955), Shadish et al. (2002)",
-          "rel_en": "Degree to which experimental findings approximate real-world naturalistic settings"
+          "rel_en": "Degree to which experimental findings approximate real-world naturalistic settings",
+          "zh": "生态效度",
+          "rel_zh": "实验研究结论贴近真实自然情境的程度"
         },
         {
           "v": "Temporal Validity",
           "vn": "Độ giá trị thời gian",
           "rel": "Khả năng kết luận nghiên cứu vẫn đúng ở các thời kỳ lịch sử khác nhau",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Stability and robustness of research findings across different historical eras"
+          "rel_en": "Stability and robustness of research findings across different historical eras",
+          "zh": "时间效度",
+          "rel_zh": "研究结论跨越不同历史时期的稳定性与稳健性"
         },
         {
           "v": "Interaction of Selection and Treatment",
           "vn": "Tương tác giữa chọn mẫu và can thiệp",
           "rel": "Hiệu quả can thiệp chỉ đúng trên nhóm đối tượng đặc biệt đã chọn",
           "src": "Campbell & Stanley (1963)",
-          "rel_en": "Treatment effect holds only for the specific subpopulation sampled"
+          "rel_en": "Treatment effect holds only for the specific subpopulation sampled",
+          "zh": "选择与处理的交互效应",
+          "rel_zh": "处理效应仅适用于所抽取的特定亚群体"
         },
         {
           "v": "Interaction of Setting and Treatment",
           "vn": "Tương tác giữa bối cảnh và can thiệp",
           "rel": "Kết quả chỉ đúng ở địa điểm thực nghiệm mà không đúng ở nơi khác",
           "src": "Shadish et al. (2002)",
-          "rel_en": "Treatment effect is bound to the specific institutional or geographic study site"
+          "rel_en": "Treatment effect is bound to the specific institutional or geographic study site",
+          "zh": "情境与处理的交互效应",
+          "rel_zh": "处理效应局限于特定的制度环境或地理研究场所"
         },
         {
           "v": "Analytical Generalization",
           "vn": "Khái quát hóa phân tích lý thuyết",
           "rel": "Khái quát hóa từ case study lên khung lý thuyết (đối lập khái quát thống kê)",
           "src": "Yin (2014/2018)",
-          "rel_en": "Generalizing case study findings to theoretical propositions (contrasted with statistical generalization)"
+          "rel_en": "Generalizing case study findings to theoretical propositions (contrasted with statistical generalization)",
+          "zh": "分析性推广",
+          "rel_zh": "将案例研究发现推广至理论命题（与统计推广相对）"
         },
         {
           "v": "Transferability",
           "vn": "Tính chuyển giao",
           "rel": "Khái niệm tương đương trong nghiên cứu định tính nhờ mô tả đậm đặc",
           "src": "Lincoln & Guba (1985)",
-          "rel_en": "Qualitative parallel achieved through thick description of contextual boundaries"
+          "rel_en": "Qualitative parallel achieved through thick description of contextual boundaries",
+          "zh": "可迁移性",
+          "rel_zh": "质性研究中的平行标准，通过对情境边界的“深描”加以实现"
         }
       ],
       "stt": 3,
@@ -403,7 +489,18 @@
         "Methodological Foundations"
       ],
       "operational_mechanism": "Hệ thống 5 mối đe dọa chính đối với độ giá trị ngoại tại (Threats to External Validity): (1) Tương tác giữa Can thiệp và Chọn mẫu (Treat × Units); (2) Tương tác giữa Can thiệp và Bối cảnh (Treat × Settings); (3) Tương tác giữa Can thiệp và Lịch sử/Thời gian (Treat × History); (4) Tác động của Thước đo kết quả (Treat × Outcomes); (5) Sự rò rỉ can thiệp và hiệu ứng tương tác đa can thiệp. Nhà nghiên cứu sử dụng 5 nguyên tắc logic (Purposive sampling of typical instances, Heterogeneity of irrelevancies, Impressionistic testing) để tăng cường năng lực khái quát hóa.",
-      "category": "Measurement & Psychometrics"
+      "category": "Measurement & Psychometrics",
+      "term_zh": "外部效度",
+      "core_definition_zh": "实证研究结论能够超越当前实验样本，推广至不同总体、情境、时期及操作化测量方式的程度（依据Shadish, Cook, & Campbell, 2002的UTOS框架，从单位Units、处理Treatments、观测Observations和情境Settings四个维度进行评估）。",
+      "operational_mechanism_zh": "外部效度的五大主要威胁（Threats to External Validity）：（1）干预与抽样的交互效应（Treat × Units）；（2）干预与情境的交互效应（Treat × Settings）；（3）干预与历史/时间的交互效应（Treat × History）；（4）干预与结果测量的交互效应（Treat × Outcomes）；（5）干预溢出与多重干预交互效应。研究者可运用五项逻辑原则（如典型案例的目的性抽样、无关因素的异质性检验、多情境印象式检验等）来增强研究结论的推广能力。",
+      "benchmarks_zh": "通过多站点重复验证、具有总体代表性的概率抽样，以及跨异质性UTOS分层的边界条件稳健性检验加以确立。",
+      "pitfalls_zh": "将基于便利学生样本（WEIRD群体）得出的结论过度推广至企业高管群体或国际新兴市场情境。",
+      "paradigm_debates_zh": "统计推广（定量调查中从样本推断总体参数）与分析性推广（Yin, 2018所提出的从质性案例研究提炼普适理论模型）在逻辑本质上存在根本区别。",
+      "domain_tags_zh": [
+        "研究设计",
+        "抽样理论",
+        "方法论基础"
+      ]
     },
     {
       "id": "endogeneity",
@@ -432,70 +529,90 @@
           "vn": "Thiên lệch do bỏ sót biến quan trọng",
           "rel": "Biến độc lập tương quan với sai số vì mô hình thiếu biến then chốt",
           "src": "Wooldridge (2010), Greene (2018)",
-          "rel_en": "Regressor-error correlation induced by omitting a relevant confounding variable"
+          "rel_en": "Regressor-error correlation induced by omitting a relevant confounding variable",
+          "zh": "遗漏变量偏差（OVB）",
+          "rel_zh": "因遗漏相关混杂变量而引起的解释变量与误差项相关"
         },
         {
           "v": "Simultaneity Bias / Reverse Causality",
           "vn": "Thiên lệch đồng thời / Quan hệ nhân quả đảo ngược",
           "rel": "X tác động lên Y đồng thời Y cũng tác động ngược lại lên X",
           "src": "Wooldridge (2010)",
-          "rel_en": "Reciprocal causation where X influences Y and Y simultaneously influences X"
+          "rel_en": "Reciprocal causation where X influences Y and Y simultaneously influences X",
+          "zh": "联立性偏差 / 反向因果",
+          "rel_zh": "X影响Y的同时Y亦反过来影响X的双向因果关系"
         },
         {
           "v": "Measurement Error in Regressors",
           "vn": "Sai số đo lường trong biến giải thích",
           "rel": "Làm hệ số hồi quy bị ép về 0 (Attenuation bias)",
           "src": "Greene (2018)",
-          "rel_en": "Random measurement error in the regressor biasing slope estimates toward zero (attenuation bias)"
+          "rel_en": "Random measurement error in the regressor biasing slope estimates toward zero (attenuation bias)",
+          "zh": "解释变量测量误差",
+          "rel_zh": "解释变量中的随机测量误差导致斜率估计值向零偏误（衰减偏误）"
         },
         {
           "v": "Two-Stage Least Squares (2SLS)",
           "vn": "Bình phương tối thiểu hai giai đoạn",
           "rel": "Phương pháp ước lượng biến công cụ IV cổ điển",
           "src": "Angrist & Imbens (1995)",
-          "rel_en": "Classic two-stage instrumental variable estimation procedure"
+          "rel_en": "Classic two-stage instrumental variable estimation procedure",
+          "zh": "两阶段最小二乘法（2SLS）",
+          "rel_zh": "经典的两阶段工具变量估计程序"
         },
         {
           "v": "Three-Stage Least Squares (3SLS)",
           "vn": "Bình phương tối thiểu ba giai đoạn",
           "rel": "Kết hợp 2SLS và SUR ước lượng hệ phương trình đồng thời",
           "src": "Zellner & Theil (1962)",
-          "rel_en": "System estimator combining 2SLS with Seemingly Unrelated Regressions (SUR)"
+          "rel_en": "System estimator combining 2SLS with Seemingly Unrelated Regressions (SUR)",
+          "zh": "三阶段最小二乘法（3SLS）",
+          "rel_zh": "将2SLS与似不相关回归（SUR）相结合的系统估计方法"
         },
         {
           "v": "Generalized Method of Moments (GMM)",
           "vn": "Phương pháp moment tổng quát",
           "rel": "Ước lượng vững với phương sai sai số thay đổi và bảng động",
           "src": "Hansen (1982), Arellano & Bond (1991)",
-          "rel_en": "Moment-based estimator robust to heteroskedasticity and dynamic panel endogeneity"
+          "rel_en": "Moment-based estimator robust to heteroskedasticity and dynamic panel endogeneity",
+          "zh": "广义矩估计（GMM）",
+          "rel_zh": "对异方差与动态面板内生性具有稳健性的矩估计方法"
         },
         {
           "v": "Instrument Relevance Condition",
           "vn": "Điều kiện liên quan của biến công cụ",
           "rel": "Biến công cụ Z phải tương quan mạnh với biến nội sinh X (F > 10)",
           "src": "Stock & Yogo (2005)",
-          "rel_en": "Instrument Z must exhibit a strong first-stage correlation with endogenous regressor X (F > 10)"
+          "rel_en": "Instrument Z must exhibit a strong first-stage correlation with endogenous regressor X (F > 10)",
+          "zh": "工具变量相关性条件",
+          "rel_zh": "工具变量Z必须在第一阶段与内生解释变量X存在强相关性（F > 10）"
         },
         {
           "v": "Exclusion Restriction",
           "vn": "Ràng buộc loại trừ của biến công cụ",
           "rel": "Z chỉ tác động lên Y gián tiếp duy nhất qua X, không tác động trực tiếp",
           "src": "Angrist, Imbens & Rubin (1996)",
-          "rel_en": "Instrument Z affects outcome Y exclusively through X and is orthogonal to the structural error"
+          "rel_en": "Instrument Z affects outcome Y exclusively through X and is orthogonal to the structural error",
+          "zh": "排他性约束",
+          "rel_zh": "工具变量Z仅通过X影响结果变量Y，且与结构误差项正交"
         },
         {
           "v": "Durbin-Wu-Hausman Test (DWH)",
           "vn": "Kiểm định nội sinh Durbin-Wu-Hausman",
           "rel": "So sánh ước lượng OLS và IV để xác nhận biến có thực sự nội sinh không",
           "src": "Hausman (1978)",
-          "rel_en": "Tests whether OLS and IV estimates differ systematically to confirm regressor endogeneity"
+          "rel_en": "Tests whether OLS and IV estimates differ systematically to confirm regressor endogeneity",
+          "zh": "Durbin-Wu-Hausman检验（DWH）",
+          "rel_zh": "检验OLS与IV估计结果是否存在系统性差异以确认解释变量的内生性"
         },
         {
           "v": "Sargan-Hansen Test",
           "vn": "Kiểm định ràng buộc nhận dạng quá mức",
           "rel": "Kiểm tra tính hợp lệ ngoại sinh của các biến công cụ bổ sung",
           "src": "Sargan (1958), Hansen (1982)",
-          "rel_en": "Overidentifying restrictions test evaluating the joint exogeneity of surplus instruments"
+          "rel_en": "Overidentifying restrictions test evaluating the joint exogeneity of surplus instruments",
+          "zh": "Sargan-Hansen检验",
+          "rel_zh": "评估多余工具变量联合外生性的过度识别约束检验"
         }
       ],
       "stt": 4,
@@ -526,7 +643,17 @@
         "Causal Inference",
         "Quantitative Modeling"
       ],
-      "category": "Econometrics & Causal Inference"
+      "category": "Econometrics & Causal Inference",
+      "term_zh": "内生性",
+      "core_definition_zh": "回归模型中解释变量与结构误差项存在相关性时所引发的严重计量经济学违背，它会导致系数估计有偏并破坏因果推断的有效性。",
+      "benchmarks_zh": "通过Durbin-Wu-Hausman内生性检验进行诊断（p < 0.05表明存在内生性，需进行纠偏）。工具变量法（2SLS——Theil, 1953; Basmann, 1957；局部平均处理效应LATE参见Imbens & Angrist, 1994）必须同时满足相关性条件（依据Stock & Yogo, 2005，第一阶段F > 10；或依据Lee et al., 2022的tF临界值标准，F > 104.7）与排他性约束（Hansen J / Sargan过度识别检验 p > 0.05）。",
+      "pitfalls_zh": "使用弱工具变量会放大标准误，甚至导致比普通最小二乘法（OLS）更严重的估计偏差；另一常见误区是误以为面板固定效应能够消除随时间变化的遗漏变量偏差及联立性问题。",
+      "paradigm_debates_zh": "经济学、金融学与管理学顶级期刊（如SMJ、JAP、JMR）目前已系统性地拒稿缺乏严谨因果识别策略（如IV、2SLS、GMM或准实验设计）的横截面实证论文。",
+      "domain_tags_zh": [
+        "计量经济学",
+        "因果推断",
+        "定量建模"
+      ]
     },
     {
       "id": "common-method-bias",
@@ -557,63 +684,81 @@
           "vn": "Phương sai phương pháp chung",
           "rel": "Biến thiên nhân tạo sinh ra do dùng cùng một phương pháp đo lường",
           "src": "Podsakoff et al. (2003)",
-          "rel_en": "Systematic artifactual variance attributable to the measurement method rather than the constructs"
+          "rel_en": "Systematic artifactual variance attributable to the measurement method rather than the constructs",
+          "zh": "共同方法方差（CMV）",
+          "rel_zh": "归因于测量方法而非构念本身的系统性人为方差"
         },
         {
           "v": "Same-Source Bias / Monomethod Bias",
           "vn": "Thiên lệch cùng nguồn đánh giá",
           "rel": "Dữ liệu cả biến độc lập và phụ thuộc đều lấy từ một người trả lời",
           "src": "Podsakoff et al. (2012)",
-          "rel_en": "Collecting both predictor and criterion measures from the same self-report respondent at one time"
+          "rel_en": "Collecting both predictor and criterion measures from the same self-report respondent at one time",
+          "zh": "同源偏差 / 单一方法偏差",
+          "rel_zh": "在同一时间点由同一受访者以自陈方式同时报告预测变量与效标变量所引发的偏差"
         },
         {
           "v": "Social Desirability Bias",
           "vn": "Thiên lệch mong muốn xã hội",
           "rel": "Xu hướng chọn đáp án đẹp lòng xã hội thay vì sự thật",
           "src": "Crowne & Marlowe (1960)",
-          "rel_en": "Tendency of respondents to endorse socially acceptable answers rather than truthful responses"
+          "rel_en": "Tendency of respondents to endorse socially acceptable answers rather than truthful responses",
+          "zh": "社会期许偏差",
+          "rel_zh": "受访者倾向于选择符合社会规范而非真实想法的作答倾向"
         },
         {
           "v": "Acquiescence Bias (Yeah-Saying)",
           "vn": "Thiên lệch đồng thuận",
           "rel": "Xu hướng luôn đồng ý với mọi nhận định bất kể nội dung",
           "src": "Podsakoff et al. (2003)",
-          "rel_en": "Tendency to agree (yea-saying) or disagree (nay-saying) with items regardless of content"
+          "rel_en": "Tendency to agree (yea-saying) or disagree (nay-saying) with items regardless of content",
+          "zh": "默许偏差（顺从作答偏差）",
+          "rel_zh": "不顾题项具体内容而一味倾向于赞同或反对的作答习惯"
         },
         {
           "v": "Straightlining",
           "vn": "Hành vi đánh dấu thẳng hàng",
           "rel": "Chọn cùng một cột đáp án từ trên xuống dưới trong khảo sát trực tuyến",
           "src": "Kim et al. (2019)",
-          "rel_en": "Selecting identical response options consecutively down a survey grid without cognitive effort"
+          "rel_en": "Selecting identical response options consecutively down a survey grid without cognitive effort",
+          "zh": "直线作答",
+          "rel_zh": "在矩阵量表中不经认知思考而连续勾选相同选项的敷衍作答行为"
         },
         {
           "v": "Harman's Single-Factor Test",
           "vn": "Kiểm định đơn nhân tố Harman",
           "rel": "Kiểm tra xem nhân tố đầu tiên trong EFA có giải thích > 50% phương sai không",
           "src": "Harman (1976), Podsakoff et al. (2003)",
-          "rel_en": "Diagnostic check testing whether a single unrotated EFA factor accounts for > 50% of total variance"
+          "rel_en": "Diagnostic check testing whether a single unrotated EFA factor accounts for > 50% of total variance",
+          "zh": "Harman单因子检验",
+          "rel_zh": "检验探索性因子分析（EFA）中单一未旋转因子是否解释超过50%总方差的诊断方法"
         },
         {
           "v": "Marker Variable Technique",
           "vn": "Kỹ thuật biến đánh dấu",
           "rel": "Sử dụng biến lý thuyết không liên quan để hiệu chỉnh tương quan ảo",
           "src": "Lindell & Whitney (2001)",
-          "rel_en": "Using a theoretically unrelated marker construct to partial out common method variance"
+          "rel_en": "Using a theoretically unrelated marker construct to partial out common method variance",
+          "zh": "标记变量技术",
+          "rel_zh": "引入理论上与研究变量无关的标记构念以剥离共同方法方差的技术"
         },
         {
           "v": "Unmeasured Latent Method Construct (ULMC)",
           "vn": "Biến tiềm ẩn phương pháp không đo lường",
           "rel": "Mô hình hóa một nhân tố chung kết nối tất cả các biến quan sát trong CFA",
           "src": "Podsakoff et al. (2003)",
-          "rel_en": "Modeling an unmeasured latent method factor loading on all manifest indicators in CFA"
+          "rel_en": "Modeling an unmeasured latent method factor loading on all manifest indicators in CFA",
+          "zh": "未测量潜在方法构念（ULMC）",
+          "rel_zh": "在验证性因子分析（CFA）中构建指向所有显变量的未测量潜在方法因子模型"
         },
         {
           "v": "Full Collinearity Test (Kock)",
           "vn": "Kiểm định toàn đa cộng tuyến trong PLS-SEM",
           "rel": "Đánh giá VIF toàn diện cho tất cả các biến tiềm ẩn (chuẩn VIF ≤ 3.3)",
           "src": "Kock (2015)",
-          "rel_en": "Full collinearity test across all latent constructs in PLS-SEM (threshold VIF <= 3.3)"
+          "rel_en": "Full collinearity test across all latent constructs in PLS-SEM (threshold VIF <= 3.3)",
+          "zh": "完全共线性检验（Kock）",
+          "rel_zh": "在PLS-SEM中对所有潜变量进行的完全共线性检验（阈值VIF <= 3.3）"
         }
       ],
       "stt": 5,
@@ -647,6 +792,17 @@
         "Survey Methodology",
         "Psychometrics",
         "Multivariate Analysis"
+      ],
+      "term_zh": "共同方法偏差",
+      "core_definition_zh": "归因于测量方法本身而非测量工具所表征的理论构念的虚假方差，通常发生在同一单期横截面调查中由同一批受访者同时填答自变量与因变量时。",
+      "operational_mechanism_zh": "依据Podsakoff et al.（2003, 2012）提出的两大类控制策略：（1）程序控制措施（Procedural remedies）：采用多来源数据收集（例如由上级评价绩效、由员工评价组织文化）、在时间上分离测量（时间滞后设计/纵向追踪）、保障受访者匿名性、随机调换题项顺序以及设置反向计分题项；（2）事后统计控制措施（Statistical remedies）：Harman单因子检验、标记变量技术（Marker Variable Technique）、未测量潜在方法因子模型（Unmeasured Latent Method Construct, ULMC）以及完全共线性VIF检验。",
+      "benchmarks_zh": "程序控制：在时间或心理上分离预测变量与效标变量。统计检验：Harman单因子检验（未旋转第一个因子解释的总方差须 < 50%），且更推荐采用标记变量技术或在SEM中构建ULMC（未测量潜在方法构念）模型进行检验。",
+      "pitfalls_zh": "仅依赖Harman单因子检验；国际一流Q1方法学家普遍认为该检验已经过时，且灵敏度不足，难以识别严重的共同方法方差。",
+      "paradigm_debates_zh": "尽管Podsakoff等人认为共同方法偏差会严重高估或低估结构路径系数，但Spector主张方法方差的危害常被夸大，很少真正推翻实质上稳健的理论关系。",
+      "domain_tags_zh": [
+        "调查方法论",
+        "心理测量学",
+        "多变量分析"
       ]
     },
     {
@@ -699,7 +855,17 @@
         "Qualitative Methodology",
         "Epistemology"
       ],
-      "category": "Qualitative Methodology"
+      "category": "Qualitative Methodology",
+      "term_zh": "三角互证",
+      "core_definition_zh": "策略性地结合多种理论视角、数据来源、研究者或方法论技术来考察同一实证现象，从而抵消单一方法所固有的系统性偏差。",
+      "benchmarks_zh": "Denzin（1978）提出的四种基本类型：（1）数据三角互证（跨时间、空间与人群）；（2）研究者三角互证；（3）理论三角互证；以及（4）方法论三角互证（方法间或方法内）。",
+      "pitfalls_zh": "误以为三角互证能够自动消除所有偏差；将两种存在严重缺陷的方法简单叠加只会产生累积误差，而非收敛效度。",
+      "paradigm_debates_zh": "实证主义者运用三角互证旨在收敛于单一客观真理；而建构主义者则借助三角互证揭示主观现实中相互补充的多维层次。",
+      "domain_tags_zh": [
+        "混合方法研究",
+        "质性方法论",
+        "认识论"
+      ]
     },
     {
       "id": "moderating-variable",
@@ -732,56 +898,72 @@
           "vn": "Hiệu ứng tương tác",
           "rel": "Tác động tích số X × W lên biến phụ thuộc Y",
           "src": "Aiken & West (1991), Cohen et al. (2003)",
-          "rel_en": "Multiplicative interaction effect (X * W) on the dependent variable Y"
+          "rel_en": "Multiplicative interaction effect (X * W) on the dependent variable Y",
+          "zh": "交互效应",
+          "rel_zh": "乘积交互项（X * W）对因变量Y产生的影响效应"
         },
         {
           "v": "Simple Slopes Analysis",
           "vn": "Phân tích độ dốc đơn giản",
           "rel": "Kiểm tra độ dốc của X lên Y tại các mức độ của biến điều tiết (-1SD, Mean, +1SD)",
           "src": "Aiken & West (1991)",
-          "rel_en": "Probing the conditional slope of X on Y at representative moderator values (-1 SD, Mean, +1 SD)"
+          "rel_en": "Probing the conditional slope of X on Y at representative moderator values (-1 SD, Mean, +1 SD)",
+          "zh": "简单斜率分析",
+          "rel_zh": "在调节变量的代表性取值（-1 SD、均值、+1 SD）处探测X对Y的条件斜率"
         },
         {
           "v": "Spotlight Analysis (Pick-a-Point)",
           "vn": "Phương pháp soi rọi chọn điểm",
           "rel": "Đánh giá ý nghĩa tác động tại các giá trị cụ thể được định trước",
           "src": "Spiller et al. (2013)",
-          "rel_en": "Testing conditional effects at focal point values of a continuous moderator"
+          "rel_en": "Testing conditional effects at focal point values of a continuous moderator",
+          "zh": "聚光灯分析（选点法）",
+          "rel_zh": "在连续调节变量的特定焦点取值处检验条件效应"
         },
         {
           "v": "Floodlight Analysis (Johnson-Neyman)",
           "vn": "Phương pháp đèn pha Johnson-Neyman",
           "rel": "Xác định vùng giá trị liên tục mà tại đó tác động chuyển sang có ý nghĩa",
           "src": "Johnson & Neyman (1936), Spiller et al. (2013)",
-          "rel_en": "Deriving the exact continuous regions of significance across the full range of the moderator"
+          "rel_en": "Deriving the exact continuous regions of significance across the full range of the moderator",
+          "zh": "泛光灯分析（Johnson-Neyman法）",
+          "rel_zh": "在调节变量的整个取值范围内推导出精确的连续显著性区间"
         },
         {
           "v": "Moderated Mediation",
           "vn": "Trung gian bị điều tiết",
           "rel": "Tác động gián tiếp của X lên Y qua M thay đổi theo biến điều tiết W",
           "src": "Preacher, Rucker & Hayes (2007)",
-          "rel_en": "Conditional process where the indirect effect of X on Y through M varies across levels of moderator W"
+          "rel_en": "Conditional process where the indirect effect of X on Y through M varies across levels of moderator W",
+          "zh": "有调节的中介",
+          "rel_zh": "X通过M影响Y的间接效应随调节变量W的不同水平而变化的条件过程"
         },
         {
           "v": "Conditional Indirect Effect",
           "vn": "Tác động gián tiếp có điều kiện",
           "rel": "Độ lớn của tác động gián tiếp phụ thuộc vào giá trị của biến điều tiết",
           "src": "Hayes (2018/2022)",
-          "rel_en": "Magnitude of the mediated pathway quantified as a function of the moderator value"
+          "rel_en": "Magnitude of the mediated pathway quantified as a function of the moderator value",
+          "zh": "条件间接效应",
+          "rel_zh": "作为调节变量取值函数而量化的中介路径效应大小"
         },
         {
           "v": "Index of Moderated Mediation",
           "vn": "Chỉ số trung gian bị điều tiết",
           "rel": "Kiểm định thống kê trực tiếp xem trung gian có bị điều tiết hay không",
           "src": "Hayes (2015)",
-          "rel_en": "Direct formal statistical test quantifying the rate of change of the indirect effect across the moderator"
+          "rel_en": "Direct formal statistical test quantifying the rate of change of the indirect effect across the moderator",
+          "zh": "有调节的中介指数",
+          "rel_zh": "直接量化间接效应随调节变量变化速率的正式统计检验指标"
         },
         {
           "v": "Mediated Moderation",
           "vn": "Điều tiết bị trung gian",
           "rel": "Hiệu ứng tương tác X × W được giải thích gián tiếp qua biến M",
           "src": "Muller, Judd & Yzerbyt (2005)",
-          "rel_en": "Interaction effect (X * W) on Y transmitted through an intervening mediator M"
+          "rel_en": "Interaction effect (X * W) on Y transmitted through an intervening mediator M",
+          "zh": "有中介的调节",
+          "rel_zh": "交互效应（X * W）通过介入的中介变量M传递至因变量Y的过程"
         }
       ],
       "stt": 7,
@@ -815,7 +997,18 @@
         "Causal Modeling"
       ],
       "operational_mechanism_en": "1. Typology of Moderating Variables (Sharma, Durand, & Gur-Arie, 1981):\n   - Pure Moderator: Interacts significantly with predictor (X * W -> Y is significant) but has no direct relationship with predictor X or criterion Y.\n   - Quasi Moderator: Interacts significantly with predictor (X * W -> Y) while simultaneously exerting a direct main effect on criterion Y.\n   - Homologizer Moderator: Does not interact directly in regression, but influences the error variance or strength of the relationship across subgroups.\n2. Operational Regression Equation: Y = beta_0 + beta_1 X + beta_2 W + beta_3 (X * W) + epsilon.\n3. Probing the Interaction: Evaluated through simple slopes analysis (Aiken & West, 1991) at low (-1 SD), medium (Mean), and high (+1 SD) levels, and the Johnson-Neyman technique determining exact continuous thresholds of significance.",
-      "category": "Econometrics & Causal Inference"
+      "category": "Econometrics & Causal Inference",
+      "term_zh": "调节变量",
+      "core_definition_zh": "能够改变自变量与因变量之间关系的方向、强度或函数形式的定性或定量变量（旨在回答“在何种条件下？”或“对哪些群体有效？”）。",
+      "operational_mechanism_zh": "1. 调节变量的类型学（Sharma, Durand, & Gur-Arie, 1981）：\n   - 纯调节变量（Pure Moderator）：与预测变量存在显著交互作用（X * W -> Y显著），但本身与预测变量X及效标变量Y均无直接相关。\n   - 准调节变量（Quasi Moderator）：在与预测变量产生显著交互作用（X * W -> Y）的同时，亦对效标变量Y存在直接主效应。\n   - 同源调节变量（Homologizer Moderator）：在回归方程中不直接产生交互项，而是通过影响误差方差或不同亚组中的关系强度发挥作用。\n2. 操作化回归方程：Y = β_0 + β_1 X + β_2 W + β_3 (X * W) + ε。\n3. 交互效应探测：通过简单斜率分析（Aiken & West, 1991）在低值（-1 SD）、均值（Mean）与高值（+1 SD）水平上进行检验，并结合Johnson-Neyman技术确定连续显著性区间的精确阈值。",
+      "benchmarks_zh": "在线性回归中，交互项（X * M）必须带来统计显著的增量解释方差（ΔR²显著，p < 0.05）。在结构方程模型（SEM）中，采用多群组分析（路径差异检验的p值 < 0.05）。连续型变量的交互项需要进行均值中心化处理，以降低非本质多重共线性。",
+      "pitfalls_zh": "当交互项具有统计显著性时，仍脱离调节变量的取值条件去孤立解读自变量的主效应。",
+      "paradigm_debates_zh": "Baron & Kenny（1986）的方差分析（ANOVA）框架与现代连续条件过程模型（Hayes PROCESS宏程序Model 1）及Johnson-Neyman聚光灯/泛光灯（spotlight/floodlight）分析技术之间的方法演进。",
+      "domain_tags_zh": [
+        "多变量统计",
+        "假设检验",
+        "因果建模"
+      ]
     },
     {
       "id": "mediating-variable",
@@ -844,70 +1037,90 @@
           "vn": "Tác động gián tiếp",
           "rel": "Tác động của X lên Y truyền qua biến trung gian M (a · b)",
           "src": "Baron & Kenny (1986), Hayes (2018)",
-          "rel_en": "Causal effect of X on Y transmitted through intervening variable M (product of paths a * b)"
+          "rel_en": "Causal effect of X on Y transmitted through intervening variable M (product of paths a * b)",
+          "zh": "间接效应",
+          "rel_zh": "X通过中介变量M传递至Y的因果效应（路径乘积 a * b）"
         },
         {
           "v": "Direct Effect",
           "vn": "Tác động trực tiếp",
           "rel": "Tác động của X lên Y sau khi đã kiểm soát biến trung gian M (c')",
           "src": "Baron & Kenny (1986)",
-          "rel_en": "Residual effect of X on Y holding the mediator M constant (path c')"
+          "rel_en": "Residual effect of X on Y holding the mediator M constant (path c')",
+          "zh": "直接效应",
+          "rel_zh": "控制中介变量M后X对Y的剩余直接影响（路径 c'）"
         },
         {
           "v": "Total Effect",
           "vn": "Tác động toàn phần",
           "rel": "Tổng tác động trực tiếp và gián tiếp: c = c' + a · b",
           "src": "Hayes (2018)",
-          "rel_en": "Sum of the direct and indirect pathways linking X to Y (c = c' + a * b)"
+          "rel_en": "Sum of the direct and indirect pathways linking X to Y (c = c' + a * b)",
+          "zh": "总效应",
+          "rel_zh": "连接X与Y的直接路径与间接路径之和（c = c' + a * b）"
         },
         {
           "v": "Baron and Kenny Approach",
           "vn": "Quy trình trung gian 4 bước Baron & Kenny",
           "rel": "Phương pháp cổ điển kiểm tra trung gian qua 4 phương trình OLS",
           "src": "Baron & Kenny (1986)",
-          "rel_en": "Classic four-step sequential regression procedure for testing mediation"
+          "rel_en": "Classic four-step sequential regression procedure for testing mediation",
+          "zh": "Baron与Kenny检验法",
+          "rel_zh": "经典的分步回归四步中介效应检验程序"
         },
         {
           "v": "Sobel Test",
           "vn": "Kiểm định Sobel",
           "rel": "Kiểm định ý nghĩa thống kê của tích số a · b dựa trên giả định chuẩn",
           "src": "Sobel (1982)",
-          "rel_en": "Asymptotic normal-theory z-test for the indirect effect product (a * b)"
+          "rel_en": "Asymptotic normal-theory z-test for the indirect effect product (a * b)",
+          "zh": "Sobel检验",
+          "rel_zh": "基于渐近正态理论对间接效应乘积项（a * b）进行的z检验"
         },
         {
           "v": "Bootstrapped Indirect Effect",
           "vn": "Tác động gián tiếp tái lấy mẫu Bootstrap",
           "rel": "Chuẩn mực vàng hiện đại không dựa vào giả định phân phối chuẩn",
           "src": "Preacher & Hayes (2004/2008)",
-          "rel_en": "Modern non-parametric resampling standard that accounts for the asymmetric distribution of (a * b)"
+          "rel_en": "Modern non-parametric resampling standard that accounts for the asymmetric distribution of (a * b)",
+          "zh": "Bootstrap间接效应检验",
+          "rel_zh": "能够处理（a * b）非对称分布的现代非参数重抽样检验标准"
         },
         {
           "v": "Parallel Multiple Mediation",
           "vn": "Mô hình trung gian song song",
           "rel": "X tác động đồng thời lên nhiều biến trung gian M1, M2 độc lập",
           "src": "Hayes (2018)",
-          "rel_en": "Model in which X influences Y simultaneously through multiple non-sequential mediators (M1, M2)"
+          "rel_en": "Model in which X influences Y simultaneously through multiple non-sequential mediators (M1, M2)",
+          "zh": "并行多重中介",
+          "rel_zh": "X同时通过多个非序贯中介变量（M1、M2）影响Y的模型"
         },
         {
           "v": "Serial Multiple Mediation",
           "vn": "Mô hình trung gian nối tiếp",
           "rel": "Chuỗi nhân quả nối tiếp: X → M1 → M2 → Y",
           "src": "Hayes (2018)",
-          "rel_en": "Sequential causal chain in which mediators operate in a linked order (X -> M1 -> M2 -> Y)"
+          "rel_en": "Sequential causal chain in which mediators operate in a linked order (X -> M1 -> M2 -> Y)",
+          "zh": "链式多重中介",
+          "rel_zh": "多个中介变量按先后因果链条依次发挥作用的模型（X -> M1 -> M2 -> Y）"
         },
         {
           "v": "Natural Direct Effect (NDE)",
           "vn": "Tác động trực tiếp tự nhiên",
           "rel": "Khái niệm trung gian nhân quả theo khung potential outcomes",
           "src": "Pearl (2001), Imai et al. (2010)",
-          "rel_en": "Counterfactual mediation estimand defined within the potential outcomes framework"
+          "rel_en": "Counterfactual mediation estimand defined within the potential outcomes framework",
+          "zh": "自然直接效应（NDE）",
+          "rel_zh": "潜在结果框架下定义的反事实中介估计量"
         },
         {
           "v": "Natural Indirect Effect (NIE)",
           "vn": "Tác động gián tiếp tự nhiên",
           "rel": "Khái niệm trung gian nhân quả phân tách trong Pearl causal mediation",
           "src": "Pearl (2001), Imai et al. (2010)",
-          "rel_en": "Counterfactual path-specific direct and indirect estimands in Pearl's causal mediation framework"
+          "rel_en": "Counterfactual path-specific direct and indirect estimands in Pearl's causal mediation framework",
+          "zh": "自然间接效应（NIE）",
+          "rel_zh": "Pearl因果中介框架下特定路径的反事实直接与间接估计量"
         }
       ],
       "stt": 8,
@@ -938,7 +1151,17 @@
         "Psychometrics",
         "Causal Modeling"
       ],
-      "category": "SEM & Multivariate Analysis"
+      "category": "SEM & Multivariate Analysis",
+      "term_zh": "中介变量",
+      "core_definition_zh": "前因核心变量借以将其因果影响传递至结果变量的介入机制（旨在回答效应“如何”或“为何”发生）。",
+      "benchmarks_zh": "间接效应（a * b）必须采用非参数Bootstrap法（至少5,000次重抽样）进行评估；95%偏差校正置信区间（bias-corrected CI）不得包含零。",
+      "pitfalls_zh": "依赖已过时的Sobel检验，该检验错误地假定间接效应乘积项（a * b）服从正态分布。",
+      "paradigm_debates_zh": "历史上经典的Baron & Kenny四步因果检验法（要求总效应显著）已被Preacher & Hayes（2004, 2008）的现代Bootstrap分析框架全面取代。",
+      "domain_tags_zh": [
+        "结构方程模型",
+        "心理测量学",
+        "因果建模"
+      ]
     },
     {
       "id": "postpositivism",
@@ -990,7 +1213,17 @@
         "Research Paradigms",
         "Epistemology"
       ],
-      "category": "Philosophy of Science & Theory Building"
+      "category": "Philosophy of Science & Theory Building",
+      "term_zh": "后实证主义",
+      "core_definition_zh": "一种认识论立场，主张独立于人类认知的客观现实确实存在，但由于人类感知的局限性与测量误差，人类只能以概率性和不完美的方式认识该现实。",
+      "benchmarks_zh": "强调实证假设检验、严格的证伪主义原则（Karl Popper）、定量测量误差估计，以及对教条式绝对确定性的拒斥。",
+      "pitfalls_zh": "误以为后实证主义宣称能够获得绝对无误的确定性；真正的后实证主义者明确承认人类认识的可错性与随机不确定性。",
+      "paradigm_debates_zh": "处于素朴经典实证主义（主张能够无中介地直接获取感官真理）与激进建构主义（否认独立于心智的客观现实存在）之间。",
+      "domain_tags_zh": [
+        "科学哲学",
+        "研究范式",
+        "认识论"
+      ]
     },
     {
       "id": "social-constructivism",
@@ -1042,7 +1275,17 @@
         "Epistemology",
         "Interpretive Research"
       ],
-      "category": "Measurement & Psychometrics"
+      "category": "Measurement & Psychometrics",
+      "term_zh": "社会建构主义",
+      "core_definition_zh": "一种诠释主义研究范式，主张个体通过社会互动以及特定的历史文化情境，建构出关于自身经验的主观、多维意义。",
+      "benchmarks_zh": "依据Lincoln & Guba（1985）确立的质性研究可信度标准进行评估，包括确信度（credibility）、可迁移性（transferability）、可靠性（dependability）与可确认性（confirmability）。",
+      "pitfalls_zh": "试图将定量信度指标（如评分者间Kappa系数）生搬硬套地施加于高度涌现性、诠释性的质性现象学数据之上。",
+      "paradigm_debates_zh": "实证主义者批评建构主义可能滑向唯我论且缺乏可重复性；建构主义者则反驳实证主义忽视了情境细微差别与人的能动性。",
+      "domain_tags_zh": [
+        "质性方法论",
+        "认识论",
+        "诠释研究"
+      ]
     },
     {
       "id": "pragmatism",
@@ -1101,6 +1344,17 @@
         "Philosophy of Science",
         "Mixed Methods Research",
         "Pragmatism"
+      ],
+      "term_zh": "实用主义",
+      "core_definition_zh": "一种聚焦于“在实践中行之有效”以解决实际研究问题的哲学范式，将真理视为暂定性与情境性的产物，强调探究活动的实践后果而非形而上学的先验承诺。",
+      "operational_mechanism_zh": "实用主义在研究方法论中的核心运作原则包括：（1）研究问题至上（Research Question Primacy），以研究问题而非对单一方法的教条式崇拜作为研究设计的核心导向；（2）溯因推理（Abductive Reasoning），将归纳与演绎有机结合，在实证观察与理论模型之间灵活往返；（3）承认主体间性（Intersubjectivity），将量化数据的客观性与人类体验的深度主观性加以整合；（4）基于实践情境相似性的可迁移性（Transferability），而非单纯追求脱离语境的普遍律则。",
+      "benchmarks_zh": "作为混合方法研究的基础性哲学支柱（Teddlie & Tashakkori, 2009; Creswell, 2023），支持研究者以迭代方式整合量化与质性研究脉络。",
+      "pitfalls_zh": "将实用主义当作方法论草率的借口，在缺乏哲学一致性与整合逻辑的情况下，随意拼凑互不兼容的数据收集技术。",
+      "paradigm_debates_zh": "实用主义通过赋予辩证多元主义（dialectical pluralism）以合法性，在后实证主义者与建构主义者之间的“范式之争”中架起了沟通桥梁。",
+      "domain_tags_zh": [
+        "科学哲学",
+        "混合方法研究",
+        "实用主义"
       ]
     },
     {
@@ -1151,7 +1405,17 @@
         "Research Design",
         "Methodological Convergence"
       ],
-      "category": "Mixed Methods Research"
+      "category": "Mixed Methods Research",
+      "term_zh": "聚合式混合方法设计",
+      "core_definition_zh": "一种核心的混合方法研究设计，研究者同步收集量化与质性数据，分别独立分析两组数据集，随后将分析结果加以合并，以进行交叉比较、三角互证或相互验证。",
+      "benchmarks_zh": "采用并排式联合展示矩阵（side-by-side joint display matrices），在对应的概念主题下将量化统计模式与质性文本引述进行系统对照（Creswell & Creswell, 2023）。",
+      "pitfalls_zh": "将质性数据仅仅视作点缀性的事后补充，而未赋予其与量化数据同等的认识论权重并进行严谨的主题分析。",
+      "paradigm_debates_zh": "分歧消解难题：当量化统计发现与质性叙事证据直接相悖时，研究者应如何应对（聚合与分歧悖论）。",
+      "domain_tags_zh": [
+        "混合方法研究",
+        "研究设计",
+        "方法论聚合"
+      ]
     },
     {
       "id": "explanatory-sequential-design",
@@ -1210,6 +1474,17 @@
         "Mixed Methods Research",
         "Sequential Design",
         "Research Strategy"
+      ],
+      "term_zh": "解释性序列混合方法设计",
+      "core_definition_zh": "一种两阶段的混合方法研究设计：首先开展量化数据的收集与分析，随后进行质性数据的收集与分析，以深入解释或阐明关键统计机制、反常结果或极端案例。",
+      "operational_mechanism_zh": "两阶段连接机制（Connecting mechanism）的运作流程包括：（1）第一阶段：收集量化数据并运行统计模型（如SEM、多元回归）；（2）识别亟待解释的关键发现（例如与假设相悖的非显著路径、复杂的调节变量效应或极端客户细分群体）；（3）直接基于量化发现构建质性访谈提纲与抽样标准；（4）第二阶段：收集深度质性数据；（5）实现两阶段整合，运用质性证据清晰阐释统计结果“为何”呈现如此模式。",
+      "benchmarks_zh": "第一阶段：量化问卷调查或实验 -> 筛选特定参与者或案例 -> 第二阶段：开展深度质性访谈以剖析量化变量间的内在关系。",
+      "pitfalls_zh": "未能将质性抽样策略直接锚定于量化统计发现（例如未针对极端异常值或非线性残差案例进行有针对性的抽样）。",
+      "paradigm_debates_zh": "在保障量化推断严谨性的同时，能够为出人意料的回归系数提供丰富而深入的现象学解释。",
+      "domain_tags_zh": [
+        "混合方法研究",
+        "序列设计",
+        "研究策略"
       ]
     },
     {
@@ -1269,6 +1544,17 @@
         "Mixed Methods Research",
         "Scale Development",
         "Exploratory Strategy"
+      ],
+      "term_zh": "探索性序列混合方法设计",
+      "core_definition_zh": "一种两阶段的混合方法研究设计：首先通过初始质性数据收集探索新兴或尚不明确的现象，随后基于质性发现开发量化测量工具，并在更大规模样本中进行统计检验。",
+      "operational_mechanism_zh": "三步式工具构建机制（Building mechanism）的运作流程包括：（1）第一阶段（QUAL）：通过深度访谈、主题分析或扎根理论识别构念的核心维度；（2）过渡构建阶段（Building Phase）：将质性编码与本土实地引述（In-vivo codes）转化为Likert量表的观测题项（items），并邀请领域专家评估内容效度（content validity）；（3）第二阶段（QUAN）：开展大样本问卷调查，依次执行EFA、CFA与信度检验以完成量表标准化。",
+      "benchmarks_zh": "第一阶段：质性访谈或焦点小组 -> 第二阶段：量表与题项生成 -> 第三阶段：心理测量学问卷检验（EFA、CFA、收敛效度与区分效度）。",
+      "pitfalls_zh": "在缺乏扎实质性主题编码依据的情况下凭空编制量化量表题项，或未按规范开展心理测量学量表净化程序。",
+      "paradigm_debates_zh": "在新兴市场或理论建构尚不充分的研究领域中，该设计是开发具有高度文化情境适应性测量量表的关键路径。",
+      "domain_tags_zh": [
+        "混合方法研究",
+        "量表开发",
+        "探索性策略"
       ]
     },
     {
@@ -1335,6 +1621,17 @@
         "Qualitative Methodology",
         "Sampling Strategy",
         "Fieldwork"
+      ],
+      "term_zh": "目的抽样",
+      "core_definition_zh": "一种非概率抽样技术，研究者依据与解答研究问题高度相关的特定操作特征、专业知识或理论标准，有意识地遴选研究参与者。",
+      "operational_mechanism_zh": "Patton策略的实施流程包括：（1）明确核心研究目的与研究问题；（2）基于理论框架制定严谨的纳入与排除标准（inclusion/exclusion criteria）；（3）从Patton提出的16种以上目的抽样策略中遴选最契合的子策略（如最大差异抽样、关键案例抽样、极端案例抽样、标准抽样等）；（4）将资料收集与持续性评估并行推进，直至达到数据饱和（data saturation）。",
+      "benchmarks_zh": "涵盖最大差异抽样（maximum variation sampling）、极端/偏差案例抽样（extreme/deviant case sampling）、关键案例抽样（critical case sampling）以及同质抽样（homogenous sampling）等核心策略（Patton, 2015）。",
+      "pitfalls_zh": "将目的抽样与缺乏方法论标准的随意方便抽样相混淆（例如仅凭便利性访谈身边的熟人，而无明确的遴选准则）。",
+      "paradigm_debates_zh": "目的抽样旨在优化分析性信息力（information power，Malterud et al., 2016），而非追求面向总体代表性的统计可推广性。",
+      "domain_tags_zh": [
+        "质性研究方法论",
+        "抽样策略",
+        "田野调查"
       ]
     },
     {
@@ -1386,7 +1683,17 @@
         "Data Collection",
         "Trustworthiness"
       ],
-      "category": "Qualitative Methodology"
+      "category": "Qualitative Methodology",
+      "term_zh": "数据饱和",
+      "core_definition_zh": "质性数据收集与迭代分析过程中的一个方法论临界点，达到该节点后，后续访谈或观察不再涌现出任何新的概念属性、维度或主题。",
+      "benchmarks_zh": "通过编码饱和（code saturation，即不再产生新编码，在同质群体中通常出现在12—16次访谈之后）与意义饱和（meaning saturation，即对深层细微涵义达成充分理解）加以记录与论证（Guest et al., 2020; Hennink & Kaiser, 2022）。",
+      "pitfalls_zh": "在预设轮次的访谈结束后武断宣称已达到数据饱和，却未提供清晰的主题涌现审计轨迹（audit trail）。",
+      "paradigm_debates_zh": "扎根理论中的归纳式编码饱和与结构化框架分析中的先验主题饱和之间存在显著的范式分歧。",
+      "domain_tags_zh": [
+        "质性研究",
+        "数据收集",
+        "可信度"
+      ]
     },
     {
       "id": "member-checking",
@@ -1438,7 +1745,17 @@
         "Validity & Rigor",
         "Field Research"
       ],
-      "category": "Measurement & Psychometrics"
+      "category": "Measurement & Psychometrics",
+      "term_zh": "成员检验",
+      "core_definition_zh": "一种质性研究效度检验技术，研究者将原始数据、分析范畴、阐释结果及研究结论反馈给研究参与者，以核实其真实性与准确性。",
+      "benchmarks_zh": "系统开展受访者事后反馈会谈（respondent debriefing sessions），或向参与者提供访谈逐字稿与概念摘要以获取正式核验意见（Lincoln & Guba, 1985）。",
+      "pitfalls_zh": "仅仅因为参与者事后出于组织政治顾虑或职业发展担忧，便任由其删改揭示组织功能失调的关键引述。",
+      "paradigm_debates_zh": "实证主义者因担忧潜在偏差而对参与者核验持审慎怀疑态度；阐释主义者则将其视为检验可信性（credibility）的首要标准。",
+      "domain_tags_zh": [
+        "质性研究方法论",
+        "效度与严谨性",
+        "田野研究"
+      ]
     },
     {
       "id": "reflexivity",
@@ -1499,7 +1816,18 @@
         "Researcher Positionality"
       ],
       "operational_mechanism": "Được thao tác hóa thông qua hai phương thức chủ yếu: (1) Viết nhật ký phản tư (Reflexive journaling) ghi lại các cảm xúc, sự phân vân đạo đức và biến đổi góc nhìn trong suốt quá trình đi thực địa; (2) Trình bày bản tuyên ngôn vị trí nghiên cứu (Positionality statement) trong bài báo khoa học, phân tích rõ mối quan hệ giữa người nghiên cứu và đối tượng được nghiên cứu (insider vs. outsider status).",
-      "category": "Qualitative Methodology"
+      "category": "Qualitative Methodology",
+      "term_zh": "反思性",
+      "core_definition_zh": "研究者在整个研究生命周期中，对自身背景、价值立场、理论预设以及人际位置性所开展的持续性自我批判反思过程。",
+      "operational_mechanism_zh": "主要通过两种途径加以操作化：（1）撰写反思日志（Reflexive journaling），持续记录田野调查全程中的情感体验、伦理权衡与视角演变；（2）在学术论文中呈现研究者立场声明（Positionality statement），清晰剖析研究者与被研究对象之间的关系定位（局内人视角与局外人视角，即insider vs. outsider status）。",
+      "benchmarks_zh": "通过专门的立场声明（positionality statements）和反思性研究日志正式呈现，系统记录阐释假设的演变过程。",
+      "pitfalls_zh": "将反思性流于形式地处理为浅层个人履历披露，而非将其作为对研究者偏见开展主动方法论审计的实质性机制。",
+      "paradigm_debates_zh": "反思性明确驳斥了实证主义关于研究者可以完全抽离、绝对客观且价值中立的幻想。",
+      "domain_tags_zh": [
+        "质性研究方法论",
+        "认识论",
+        "研究者位置性"
+      ]
     },
     {
       "id": "grounded-theory",
@@ -1530,77 +1858,99 @@
           "vn": "Lý thuyết nền tảng cổ điển Glaser",
           "rel": "Nhấn mạnh sự nảy sinh thuần túy từ dữ liệu, phản đối ép khung lý thuyết ban đầu",
           "src": "Glaser & Strauss (1967)",
-          "rel_en": "Emphasizes pure emergence from data and opposes forcing predetermined coding paradigms"
+          "rel_en": "Emphasizes pure emergence from data and opposes forcing predetermined coding paradigms",
+          "zh": "经典格拉泽扎根理论",
+          "rel_zh": "强调理论应纯粹从数据中自然涌现，反对强行套用预设的编码范式"
         },
         {
           "v": "Straussian Grounded Theory",
           "vn": "Lý thuyết nền tảng Straussian",
           "rel": "Quy trình mã hóa bán cấu trúc 3 bước: Open, Axial, và Selective Coding",
           "src": "Strauss & Corbin (1990/1998)",
-          "rel_en": "Structured three-stage coding paradigm: Open, Axial, and Selective Coding"
+          "rel_en": "Structured three-stage coding paradigm: Open, Axial, and Selective Coding",
+          "zh": "施特劳斯式扎根理论",
+          "rel_zh": "采用结构化的三阶段编码范式：开放式编码、主轴编码与选择性编码"
         },
         {
           "v": "Constructivist Grounded Theory (Charmaz)",
           "vn": "Lý thuyết nền tảng kiến tạo Charmaz",
           "rel": "Coi lý thuyết là sản phẩm đồng kiến tạo giữa tác giả và người tham gia",
           "src": "Charmaz (2006/2014)",
-          "rel_en": "Views grounded theory as an interpretive co-construction between researcher and participants"
+          "rel_en": "Views grounded theory as an interpretive co-construction between researcher and participants",
+          "zh": "建构主义扎根理论（Charmaz）",
+          "rel_zh": "将扎根理论视为研究者与参与者之间通过阐释互动共同建构的产物"
         },
         {
           "v": "Constant Comparative Method",
           "vn": "Phương pháp so sánh liên tục",
           "rel": "So sánh liên tục sự kiện với sự kiện, sự kiện với mã, và mã với mã",
           "src": "Glaser (1965)",
-          "rel_en": "Iterative comparison of incident-to-incident, incident-to-category, and category-to-category"
+          "rel_en": "Iterative comparison of incident-to-incident, incident-to-category, and category-to-category",
+          "zh": "持续比较法",
+          "rel_zh": "在事件与事件、事件与范畴、范畴与范畴之间开展迭代式持续比较"
         },
         {
           "v": "Theoretical Sampling",
           "vn": "Chọn mẫu lý thuyết",
           "rel": "Việc thu thập dữ liệu tiếp theo được dẫn dắt bởi sự phát triển của lý thuyết đang nổi lên",
           "src": "Glaser & Strauss (1967)",
-          "rel_en": "Iterative data collection guided by the evolving theoretical properties of emerging categories"
+          "rel_en": "Iterative data collection guided by the evolving theoretical properties of emerging categories",
+          "zh": "理论抽样",
+          "rel_zh": "由新兴范畴不断演进的理论属性引导的迭代式数据收集过程"
         },
         {
           "v": "Theoretical Saturation",
           "vn": "Bão hòa lý thuyết",
           "rel": "Thời điểm không còn thuộc tính hoặc quan hệ mới nào xuất hiện trong dữ liệu",
           "src": "Saunders et al. (2018)",
-          "rel_en": "Point at which additional data collection yields no new theoretical properties or dimensions"
+          "rel_en": "Point at which additional data collection yields no new theoretical properties or dimensions",
+          "zh": "理论饱和",
+          "rel_zh": "继续收集数据不再产生新的理论属性或维度的临界状态"
         },
         {
           "v": "Open Coding",
           "vn": "Mã hóa mở",
           "rel": "Bóc tách dữ liệu văn bản thô thành các mã khái niệm ban đầu",
           "src": "Strauss & Corbin (1998)",
-          "rel_en": "Analytical breakdown of raw textual data into initial conceptual codes and labels"
+          "rel_en": "Analytical breakdown of raw textual data into initial conceptual codes and labels",
+          "zh": "开放式编码",
+          "rel_zh": "将原始文本资料分析拆解为初始概念编码与标签的过程"
         },
         {
           "v": "Axial Coding",
           "vn": "Mã hóa trục",
           "rel": "Liên kết các tiểu mục xoay quanh một mục chính theo mô hình nhân quả - bối cảnh",
           "src": "Strauss & Corbin (1998)",
-          "rel_en": "Reassembling fractured data by linking subcategories around an axis of conditions, actions, and consequences"
+          "rel_en": "Reassembling fractured data by linking subcategories around an axis of conditions, actions, and consequences",
+          "zh": "主轴编码",
+          "rel_zh": "围绕条件、行动与结果构成的主轴重新整合离散数据并建立子范畴间关联"
         },
         {
           "v": "Selective Coding",
           "vn": "Mã hóa chọn lọc",
           "rel": "Tích hợp và tinh chỉnh toàn bộ hệ thống xoay quanh một Danh mục cốt lõi (Core Category)",
           "src": "Strauss & Corbin (1998)",
-          "rel_en": "Integrating and refining all categories around a single overarching Core Category"
+          "rel_en": "Integrating and refining all categories around a single overarching Core Category",
+          "zh": "选择性编码",
+          "rel_zh": "围绕单一统领性的核心范畴对所有范畴进行整合与精炼"
         },
         {
           "v": "Theoretical Memos",
           "vn": "Ghi chú lý thuyết (Memos)",
           "rel": "Văn bản ghi chép tức thời dòng suy nghĩ và giả định lý thuyết của tác giả trong khi mã hóa",
           "src": "Glaser (1978)",
-          "rel_en": "Reflective analytic notes capturing emerging theoretical insights and hypotheses during coding"
+          "rel_en": "Reflective analytic notes capturing emerging theoretical insights and hypotheses during coding",
+          "zh": "理论备忘录",
+          "rel_zh": "在编码过程中用于记录涌现的理论洞见与假设的反思性分析笔记"
         },
         {
           "v": "Substantive Theory vs. Formal Theory",
           "vn": "Lý thuyết thực chất vs. Lý thuyết hình thức",
           "rel": "Lý thuyết cho một bối cảnh thực nghiệm cụ thể vs. Khái quát hóa cho nhiều lĩnh vực",
           "src": "Glaser & Strauss (1967)",
-          "rel_en": "Theory grounded in a specific empirical domain vs. abstract theory applicable across substantive areas"
+          "rel_en": "Theory grounded in a specific empirical domain vs. abstract theory applicable across substantive areas",
+          "zh": "实质理论与形式理论",
+          "rel_zh": "根植于特定经验领域的实质理论与跨实质领域通用的抽象形式理论之分"
         }
       ],
       "stt": 19,
@@ -1636,6 +1986,17 @@
         "Qualitative Methodology",
         "Epistemology",
         "Inductive Research"
+      ],
+      "term_zh": "扎根理论",
+      "core_definition_zh": "一种归纳性、迭代式的质性研究方法论，旨在从参与者处收集的实证数据中系统地建构抽象的概念理论，使理论扎实根植于经验资料之中。",
+      "operational_mechanism_zh": "扎根理论方法论（GTM）的核心流程包括：（1）在不强加既有概念框架的前提下启动初步数据收集；（2）即时开展数据编码（开放式/初始编码）；（3）运用持续比较法（将数据与数据、数据与编码、编码与编码、编码与范畴进行持续比对）；（4）持续撰写理论备忘录（Memos）以捕捉涌现的理论洞见；（5）开展理论抽样以填补新兴范畴的理论空白；（6）围绕单一核心范畴（Core Category）整合所有子范畴；（7）达到理论饱和，并最终提炼完善实质理论或形式理论模型（substantive or formal theory）。",
+      "benchmarks_zh": "综合运用持续比较分析、理论抽样以及严谨的三级编码程序（开放式编码、主轴编码与选择性编码），直至实现理论饱和。",
+      "pitfalls_zh": "仅开展描述性的质性访谈便将论文贴上“扎根理论”标签，却未发展出统领全局的核心理论模型，也未体现理论抽样的递进过程。",
+      "paradigm_debates_zh": "三大流派之间的认识论分歧：Glaser的经典自然涌现客观主义、Strauss与Corbin的规范化系统程序主义，以及Charmaz的建构主义扎根理论。",
+      "domain_tags_zh": [
+        "质性研究方法论",
+        "认识论",
+        "归纳研究"
       ]
     },
     {
@@ -1667,14 +2028,18 @@
           "vn": "Hiện tượng học siêu nghiệm Husserl",
           "rel": "Khám phá cấu trúc bản chất phổ quát của trải nghiệm thuần khiết",
           "src": "Husserl (1913/1931), Moustakas (1994)",
-          "rel_en": "Uncovering the universal invariant essence of lived conscious experience"
+          "rel_en": "Uncovering the universal invariant essence of lived conscious experience",
+          "zh": "先验现象学（胡塞尔）",
+          "rel_zh": "旨在揭示亲历意识体验中普遍恒常的不变本质"
         },
         {
           "v": "Hermeneutic Phenomenology (Heidegger)",
           "vn": "Hiện tượng học thông diễn Heidegger",
           "rel": "Khám phá ý nghĩa hiện sinh của Dasein gắn liền trong thế giới văn hóa lịch sử",
           "src": "Heidegger (1927), van Manen (2014)",
-          "rel_en": "Interpreting the existential meaning of Being-in-the-world (Dasein) within historical and cultural context"
+          "rel_en": "Interpreting the existential meaning of Being-in-the-world (Dasein) within historical and cultural context",
+          "zh": "诠释学现象学（海德格尔）",
+          "rel_zh": "在历史与文化语境中阐释“在世存在”（此在，Dasein）的生存论意义"
         },
         {
           "v": "Epoché / Phenomenological Bracketing",
@@ -1688,28 +2053,36 @@
           "vn": "Thủ pháp bình đẳng hóa nhận định",
           "rel": "Coi mọi câu phát biểu của đối tượng có giá trị ngang nhau ở bước mã hóa ban đầu",
           "src": "Moustakas (1994)",
-          "rel_en": "Treating every experiential statement as having equal value during initial phenomenological analysis"
+          "rel_en": "Treating every experiential statement as having equal value during initial phenomenological analysis",
+          "zh": "水平化",
+          "rel_zh": "在现象学初始分析阶段将每一条经验陈述均视为具有同等价值"
         },
         {
           "v": "Imaginative Variation",
           "vn": "Biến thiên tưởng tượng",
           "rel": "Thay đổi các khía cạnh của hiện tượng trong tư duy để tìm ra thuộc tính bản chất bất biến",
           "src": "Moustakas (1994)",
-          "rel_en": "Mentally varying features of a phenomenon to isolate its invariant essential structure"
+          "rel_en": "Mentally varying features of a phenomenon to isolate its invariant essential structure",
+          "zh": "想象变更",
+          "rel_zh": "在思维中不断变换现象的各项特征，以分离出其恒常不变的本质结构"
         },
         {
           "v": "Noema and Noesis",
           "vn": "Noema và Noesis",
           "rel": "Vật được trải nghiệm là gì (Noema) và Cách thức vật được ý thức như thế nào (Noesis)",
           "src": "Husserl (1913)",
-          "rel_en": "What is experienced (Noema) and the intentional act/mode through which it is experienced (Noesis)"
+          "rel_en": "What is experienced (Noema) and the intentional act/mode through which it is experienced (Noesis)",
+          "zh": "意向相关项与意向活动",
+          "rel_zh": "所被体验之物（意向相关项，Noema）与体验该物的意向性行为或方式（意向活动，Noesis）"
         },
         {
           "v": "Lebenswelt (Life-World)",
           "vn": "Thế giới đời sống",
           "rel": "Không gian trải nghiệm sống thường ngày cụ thể trước lý thuyết của con người",
           "src": "Husserl (1936/1970)",
-          "rel_en": "The pre-reflective, taken-for-granted world of immediate everyday lived experience"
+          "rel_en": "The pre-reflective, taken-for-granted world of immediate everyday lived experience",
+          "zh": "生活世界",
+          "rel_zh": "前反思的、习以为常的直接日常亲历经验世界"
         }
       ],
       "stt": 20,
@@ -1745,6 +2118,17 @@
         "Qualitative Research",
         "Phenomenology",
         "Philosophy"
+      ],
+      "term_zh": "现象学研究方法",
+      "core_definition_zh": "一种质性研究方法论，致力于描绘多位个体围绕某一特定现象或概念所亲历体验（lived experiences）的共同意义与普遍本质。",
+      "operational_mechanism_zh": "现象学研究的标准操作框架包括：（1）界定具有深刻人文意义且适合现象学探究的研究现象；（2）明确底层哲学假设（描述性现象学与阐释性现象学）；（3）从直接亲历该现象的个体处收集资料（主要依托多轮深度访谈）；（4）开展现象学数据分析（包括水平化处理Horizonalization、提炼意义单元meaning units与聚类形成主题）；（5）构建质地描述（Textural description）与结构描述（Structural description）；（6）凝练体验的普遍本质，并通过参与者反馈检验其真实性。",
+      "benchmarks_zh": "要求践行胡塞尔式“悬置”（epoche，即暂时搁置个人先见），识别重要陈述，将其聚类为结构性主题，并综合形成质地描述。",
+      "pitfalls_zh": "在缺乏理论一致性的情况下，将胡塞尔的描述性现象学与海德格尔的阐释性诠释学现象学混为一谈。",
+      "paradigm_debates_zh": "纯粹“悬置”（加括号）在实践中的可行性，与伽达默尔所强调的诠释学前理解（pre-understandings）的不可避免性之间的张力。",
+      "domain_tags_zh": [
+        "质性研究",
+        "现象学",
+        "哲学"
       ]
     },
     {
@@ -1804,6 +2188,17 @@
         "Qualitative Methodology",
         "Organizational Research",
         "Case Study"
+      ],
+      "term_zh": "案例研究法（Yin / Stake / Eisenhardt 框架）",
+      "core_definition_zh": "一种在真实生活情境中深入考察当代现象的实证探究方法，尤其适用于研究现象与背景情境之间界限尚不明确的情形。",
+      "operational_mechanism_zh": "规范的案例研究流程包括：（1）界定研究问题（“如何/为什么”类问题）并提出初步理论命题；（2）明确分析单元（Unit of Analysis，即案例的边界）；（3）依据 Yin 的 2 × 2 矩阵选择案例设计类型：单案例与多案例、整体型（Holistic）与嵌入型（Embedded）；（4）制定案例研究方案（Case Study Protocol）并建立案例研究数据库（Case Study Database）；（5）收集多源证据；（6）遵循证据链（Chain of Evidence）原则开展数据分析，并实现分析性概括（Analytic Generalization）。",
+      "benchmarks_zh": "Yin（2018）提出的三角互证规范：整合多源证据（访谈、文档、档案记录、实物证据等）、构建系统化的案例研究数据库，并维护清晰可追溯的证据链。",
+      "pitfalls_zh": "未能清晰界定案例边界（空间、时间及组织范围），导致研究陷入失控的描述性漂移。",
+      "paradigm_debates_zh": "实证主义案例研究方法论（Yin、Eisenhardt）旨在追求分析性概括，而诠释主义案例研究方法论（Stake）则侧重于获取情境化的特殊洞见。",
+      "domain_tags_zh": [
+        "质性研究方法",
+        "组织研究",
+        "案例研究"
       ]
     },
     {
@@ -1871,7 +2266,18 @@
         "Psychometrics & Scales"
       ],
       "operational_mechanism": "Vận hành theo tiêu chuẩn Fornell & Larcker (1981): Với hai cấu trúc bất kỳ i và j, điều kiện cần là AVE_i > r_ij² và AVE_j > r_ij² (trong đó r_ij là hệ số tương quan giữa hai cấu trúc). Trong CB-SEM (Amos, LISREL, Mplus), kiểm định giá trị phân biệt khắt khe hơn bằng kiểm định sai số tỷ số hợp lý (χ² difference test) giữa mô hình không hạn chế và mô hình gán tương quan bằng 1 (H₀: ρ = 1); nếu Δχ² (df = 1) > 3.84 (p < 0.05), giá trị phân biệt được xác lập.",
-      "category": "SEM & Multivariate Analysis"
+      "category": "SEM & Multivariate Analysis",
+      "term_zh": "区分效度（HTMT 准则）",
+      "core_definition_zh": "指潜在构念在实证上具备独特性、能够捕捉结构模型中其他测量指标未能涵盖的现象的程度，通常采用异质-单质相关比率（HTMT）进行严格检验（Henseler, Ringle, & Sarstedt, 2015）。",
+      "operational_mechanism_zh": "在传统的 Fornell & Larcker（1981）准则下，对于任意两个构念 i 和 j，其必要条件为 AVE_i > r_ij² 且 AVE_j > r_ij²（其中 r_ij 为两构念间的相关系数）。在 CB-SEM（Amos、LISREL、Mplus）中，更严格的区分效度检验采用似然比卡方差异检验（χ² difference test），对比无约束模型与将两构念相关系数固定为 1 的约束模型（H₀: ρ = 1）；若 Δχ²（df = 1）> 3.84（p < 0.05），则表明区分效度成立。",
+      "benchmarks_zh": "概念上明显区分的构念要求 HTMT < 0.85；概念维度较为相近的构念要求 HTMT < 0.90。在统计推断检验中，单侧 95% 百分位 Bootstrap 置信区间的上限应低于 0.85 或 0.90（Franke & Sarstedt, 2019; Hair et al., 2022）。HTMT2（Roemer et al., 2021）进一步放宽了 τ-等价假设。",
+      "pitfalls_zh": "仅依赖传统的 Fornell-Larcker 准则或交叉载荷法进行判断；蒙特卡洛模拟研究（Henseler et al., 2015）已证实，当指标载荷较为同质时，上述传统方法在识别区分效度违背方面的灵敏度偏低。",
+      "paradigm_debates_zh": "采用 HTMT 准则现已成为商科与社会科学顶级期刊发表 PLS-SEM 及复合模型实证研究的通行标准。",
+      "domain_tags_zh": [
+        "PLS-SEM",
+        "CB-SEM",
+        "心理测量与量表"
+      ]
     },
     {
       "id": "convergent-validity-ave",
@@ -1923,7 +2329,17 @@
         "Structural Equation Modeling",
         "Scale Validation"
       ],
-      "category": "SEM & Multivariate Analysis"
+      "category": "SEM & Multivariate Analysis",
+      "term_zh": "收敛效度（AVE 准则）",
+      "core_definition_zh": "指同一构念的多个测量指标共享较高比例共同方差的程度，在实证研究中通常通过平均方差萃取量（AVE）与标准化外部载荷加以评估。",
+      "benchmarks_zh": "AVE >= 0.50（表明该构念能够解释其所属测量指标至少 50% 的方差）；标准化外部载荷 >= 0.708；组合信度（CR）介于 0.70 至 0.95 之间（Hair et al., 2022）。",
+      "pitfalls_zh": "保留载荷极低（< 0.40）的测量指标，或机械地删除载荷处于 0.40–0.70 区间的题项，而未检验 AVE 与 CR 是否已经达标，也未评估删项是否会损害内容效度。",
+      "paradigm_debates_zh": "Fornell & Larcker（1981）确立了 AVE >= 0.50 的经典阈值。Hair et al.（2022）建议，仅当删除载荷在 0.40 至 0.708 之间的题项能够使 AVE 或 CR 提升至规定阈值以上且不损害内容效度时，方可考虑删项。",
+      "domain_tags_zh": [
+        "多元统计分析",
+        "结构方程模型",
+        "量表验证"
+      ]
     },
     {
       "id": "reflective-vs-formative",
@@ -1975,7 +2391,17 @@
         "Measurement Theory",
         "Psychometrics"
       ],
-      "category": "SEM & Multivariate Analysis"
+      "category": "SEM & Multivariate Analysis",
+      "term_zh": "反映型与构成型测量模型",
+      "core_definition_zh": "反映型测量模型将观测指标视为潜在构念所引发的外在表现（题项具有可互换性，预期题项间高度相关）；构成型测量模型则将观测指标视为共同构成或引起该构念的复合成分或因果要素（题项不可互换，且指标间多重共线性必须处于较低水平）。",
+      "benchmarks_zh": "反映型模型：外部载荷 >= 0.708，CR 介于 0.70–0.95，AVE >= 0.50，且 HTMT < 0.85/0.90。构成型模型（Hair et al., 2022）：通过冗余分析检验收敛效度（路径系数 beta >= 0.70，参见 Cheah et al., 2018），指标 VIF < 3.0（最高不超过 5.0），且外部权重具有统计显著性（p < 0.05；若权重不显著，但外部载荷 >= 0.50 或具有统计显著性，仍可保留该指标）。",
+      "pitfalls_zh": "将适用于反映型构念的内部一致性指标（如 Cronbach's α）误用于构成型构念，或未能区分复合构成型模型与因果构成型模型（Henseler, 2017; Rhemtulla et al., 2020）。",
+      "paradigm_debates_zh": "结构方程模型领域关于因果构成型指标与复合模型之间的范式争论由来已久（Bollen & Lennox, 1991; Jarvis et al., 2003; Henseler, 2017）。",
+      "domain_tags_zh": [
+        "结构方程模型",
+        "测量理论",
+        "心理测量学"
+      ]
     },
     {
       "id": "multicollinearity-vif",
@@ -2026,7 +2452,17 @@
         "Multivariate Statistics",
         "Regression Diagnostics"
       ],
-      "category": "SEM & Multivariate Analysis"
+      "category": "SEM & Multivariate Analysis",
+      "term_zh": "多重共线性与方差膨胀因子（VIF）",
+      "core_definition_zh": "多元统计模型中两个或多个自变量之间存在高度线性相关的统计现象，会导致参数估计的标准误膨胀、估计结果不稳定以及统计推断失真。",
+      "benchmarks_zh": "在 PLS-SEM 中（Hair et al., 2019, 2022）：VIF < 3.0 为理想阈值，VIF 处于 3.0–5.0 之间提示存在潜在共线性问题，VIF >= 5.0 则表明存在严重共线性。在完全共线性共同方法偏差检验中（Kock, 2015）：VIF <= 3.3。在经典 OLS 回归中：通常以 VIF < 10 为临界标准（O'Brien, 2007）。",
+      "pitfalls_zh": "在解释回归系数时忽视多重共线性问题；变量间的高度相关可能导致回归系数出现与理论预期相反的代数符号，并显著放大标准误。",
+      "paradigm_debates_zh": "学界强调需区分本质多重共线性（总体构念间真实存在的重叠）与非本质多重共线性（由未中心化的交互乘积项所引发，参见 Aiken & West, 1991）。",
+      "domain_tags_zh": [
+        "计量经济学",
+        "多元统计学",
+        "回归诊断"
+      ]
     },
     {
       "id": "conditional-process-analysis",
@@ -2086,7 +2522,18 @@
         "Advanced Statistics"
       ],
       "operational_mechanism": "1. Xây dựng hệ phương trình hồi quy tuyến tính: (1) M = a_0 + a_1 · X + a_2 · W + a_3 · X × W + e_1; (2) Y = c'_0 + c'_1 · X + b_1 · M + b_2 · W + b_3 · M × W + e_2. 2. Tác động gián tiếp có điều kiện (Conditional Indirect Effect): ω = (a_1 + a_3 · W) · b_1 (hoặc dạng phức tạp hơn tùy thuộc vị trí biến điều tiết). 3. Ước lượng khoảng tin cậy BCa Bootstrap (5.000 đến 10.000 mẫu lặp) cho tác động gián tiếp tại các giá trị cụ thể của W (trung bình - 1 SD, trung bình, trung bình + 1 SD). 4. Kiểm định Chỉ số trung gian có điều tiết (Index of Moderated Mediation).",
-      "category": "SEM & Multivariate Analysis"
+      "category": "SEM & Multivariate Analysis",
+      "term_zh": "条件过程分析（有调节的中介）",
+      "core_definition_zh": "一种将中介效应与调节效应整合于同一框架的分析方法，用于检验前因变量通过中介机制对结果变量产生的间接影响如何在调节变量的不同取值水平下发生变化。",
+      "operational_mechanism_zh": "1. 构建线性回归方程组：（1）M = a_0 + a_1 · X + a_2 · W + a_3 · X × W + e_1；（2）Y = c'_0 + c'_1 · X + b_1 · M + b_2 · W + b_3 · M × W + e_2。2. 计算条件间接效应（Conditional Indirect Effect）：ω = (a_1 + a_3 · W) · b_1（或依据调节变量所在路径呈现更复杂的函数形式）。3. 采用偏差校正加速自助法（BCa Bootstrap，重复抽样 5,000 至 10,000 次）估计调节变量 W 在特定取值（均值 - 1 SD、均值、均值 + 1 SD）下间接效应的置信区间。4. 检验有调节的中介指数（Index of Moderated Mediation）。",
+      "benchmarks_zh": "依据有调节的中介指数（Hayes, 2015, 2018）进行评估；其 95% Bootstrap 置信区间必须不包含 0，方可确立有调节的中介效应。",
+      "pitfalls_zh": "人为地将连续调节变量按中位数切分进行分组回归，而非采用保留完整统计检验力的连续型条件过程模型。",
+      "paradigm_debates_zh": "统一的结构方程模型与自助法框架（如 PROCESS 宏程序的 Model 7、8、14、58）已逐步取代了传统碎片化的分段回归检验方法。",
+      "domain_tags_zh": [
+        "因果建模",
+        "中介与调节效应",
+        "高级统计学"
+      ]
     },
     {
       "id": "johnson-neyman-technique",
@@ -2146,7 +2593,18 @@
         "Consumer Research"
       ],
       "operational_mechanism_en": "Given the moderation equation Y = beta_0 + beta_1 X + beta_2 W + beta_3 (X * W) + epsilon, the conditional effect (simple slope) of X on Y is theta_{X->Y} = beta_1 + beta_3 * W, with conditional standard error s.e.(theta) = sqrt( Var(hat{beta}_1) + W^2 * Var(hat{beta}_3) + 2 * W * Cov(hat{beta}_1, hat{beta}_3) ). The Johnson-Neyman technique sets the t-ratio t = theta / s.e.(theta) equal to the critical two-tailed t-value (t_{crit} = 1.96 for alpha = 0.05) and solves the quadratic equation for W, deriving the exact numerical roots W_{lower} and W_{upper} that define the thresholds of significance.",
-      "category": "SEM & Multivariate Analysis"
+      "category": "SEM & Multivariate Analysis",
+      "term_zh": "Johnson-Neyman 技术（泛光灯分析）",
+      "core_definition_zh": "一种泛光灯（Floodlight）统计分析技术，用于精确识别连续型调节变量的临界边界值，界定自变量对因变量的效应在统计显著与不显著之间发生转换的精确区间。",
+      "operational_mechanism_zh": "给定调节效应方程 Y = beta_0 + beta_1 X + beta_2 W + beta_3 (X * W) + epsilon，X 对 Y 的条件效应（简单斜率）为 theta_{X->Y} = beta_1 + beta_3 * W，其条件标准误为 s.e.(theta) = sqrt( Var(hat{beta}_1) + W^2 * Var(hat{beta}_3) + 2 * W * Cov(hat{beta}_1, hat{beta}_3) )。Johnson-Neyman 技术令 t 统计量比率 t = theta / s.e.(theta) 等于双尾临界 t 值（alpha = 0.05 时 t_{crit} = 1.96），并通过求解关于 W 的二次方程，得出精确的数值根 W_{lower} 与 W_{upper}，从而界定显著性区域的边界阈值。",
+      "benchmarks_zh": "通过图形化方式呈现调节变量全取值连续谱上 X 对 Y 的条件斜率及其 95% 置信带（Spiller et al., 2013）。",
+      "pitfalls_zh": "仅依赖武断的聚光灯取值（如均值 ± 1 SD）进行简单斜率检验，从而掩盖了标准取值区间内发生的关键显著性转折点。",
+      "paradigm_debates_zh": "市场营销与消费者研究领域的顶级期刊（如 JCR、JMR）普遍推崇该方法，视其为报告连续变量交互效应的更优规范。",
+      "domain_tags_zh": [
+        "高级统计学",
+        "调节效应分析",
+        "消费者研究"
+      ]
     },
     {
       "id": "directed-acyclic-graphs-dags",
@@ -2212,7 +2670,18 @@
         "Econometrics"
       ],
       "operational_mechanism": "DAG sử dụng tiêu chuẩn phân tách d (d-separation) để mã hóa các giả định độc lập có điều kiện giữa các biến số. Đồ thị nhận diện chính xác 3 cấu trúc nhân quả nền tảng: (1) Chuỗi nhân quả (Chains: X → M → Y); (2) Ngã rẽ chung (Forks / Confounders: X ← Z → Y); (3) Va chạm (Colliders: X → C ← Y). Dựa trên quy tắc ngõ sau (backdoor criterion), DAG chỉ dẫn chính xác tập hợp các biến số cần kiểm soát (covariates) để triệt tiêu nhiễu và cảnh báo nghiêm cấm kiểm soát các biến va chạm (collider stratification bias).",
-      "category": "SEM & Multivariate Analysis"
+      "category": "SEM & Multivariate Analysis",
+      "term_zh": "有向无环图（DAGs）",
+      "core_definition_zh": "一种以节点代表变量、以无闭合回路的有向箭头代表因果路径的可视化数学框架，用于在因果推断中严谨地识别混杂偏误、选择偏误及最小调整变量集。",
+      "operational_mechanism_zh": "DAG 运用 d-分离（d-separation）准则对变量间的条件独立性假设进行编码，并精确识别三种基础因果结构：（1）链式结构（Chains: X → M → Y）；（2）分叉结构/混杂变量（Forks / Confounders: X ← Z → Y）；（3）碰撞结构（Colliders: X → C ← Y）。基于后门准则（backdoor criterion），DAG 能够准确指明为消除混杂偏误所需控制的协变量集合，同时严格警示不得对碰撞变量进行条件控制，以免引发碰撞分层偏误（collider stratification bias）。",
+      "benchmarks_zh": "采用后门准则与前门调整算法（Pearl, 2009），通过识别 d-分离关系与碰撞变量，防止不当条件控制所引发的伪相关。",
+      "pitfalls_zh": "对碰撞变量（即同时受两个其他节点因果影响的变量）进行条件控制，从而无意中引入虚假相关并破坏研究的内部效度。",
+      "paradigm_debates_zh": "Pearl 的结构因果模型（DAGs）与 Rubin 的潜在结果框架（反事实框架）被视为相互竞争又彼此互补的两大因果推断语言体系。",
+      "domain_tags_zh": [
+        "因果推断",
+        "流行病学",
+        "计量经济学"
+      ]
     },
     {
       "id": "classical-test-theory-vs-irt",
@@ -2271,6 +2740,17 @@
         "Psychometrics",
         "Scale Development",
         "Measurement Theory"
+      ],
+      "term_zh": "经典测量理论（CTT）与项目反应理论（IRT）",
+      "core_definition_zh": "经典测量理论（CTT）假定观测分数等于真分数与随机误差之和（X = T + E），且项目参数依赖于特定施测样本；项目反应理论（IRT）则将个体在单个题项上的作答反应建模为潜在特质能力与项目参数的概率函数。",
+      "operational_mechanism_zh": "多维对比矩阵：（1）分析层级：CTT 关注测验总分，而 IRT 通过项目特征曲线（ICC）考察每个具体题项；（2）项目参数：CTT 的难度（p）与区分度（r）依赖于施测样本，而 IRT 的参数（b、a、c）具有样本不变性；（3）测量误差：CTT 对所有被试采用统一的测量标准误（SEM），而 IRT 通过测验信息函数（TIF）揭示测量误差随潜在能力水平 Theta 动态变化；（4）自适应测验：CTT 要求所有被试作答同一套试卷，而 IRT 支持计算机自适应测验（CAT），能够为不同能力水平的被试匹配差异化的专属试题。",
+      "benchmarks_zh": "CTT：Cronbach's α > 0.70，题项-总分相关 > 0.30。IRT：重点评估项目难度（b 参数）、项目区分度（a 参数）以及项目信息曲线（IIC）。",
+      "pitfalls_zh": "在 CTT 框架下假定测验信度在所有分数段上保持一致；而 IRT 表明，测量信度在潜在特质连续谱的不同区间上存在显著差异。",
+      "paradigm_debates_zh": "CTT 具有计算简便且普及度高的优势，而 IRT 则提供了不依赖样本的项目校准能力与自适应测验支持。",
+      "domain_tags_zh": [
+        "心理测量学",
+        "量表开发",
+        "测量理论"
       ]
     },
     {
@@ -2325,7 +2805,17 @@
         "Reliability Theory",
         "Scale Validation"
       ],
-      "category": "SEM & Multivariate Analysis"
+      "category": "SEM & Multivariate Analysis",
+      "term_zh": "McDonald's Omega 系数与 Cronbach's α",
+      "core_definition_zh": "一项关于信度指标的心理测量学对比：Cronbach's α 严格假定所有题项满足 τ-等价（即各题项因子载荷相等），而 McDonald's Omega 系数则适用于允许因子载荷不等的同源测量模型（congeneric models）。",
+      "benchmarks_zh": "总 Omega 系数（Omega Total）与分层 Omega 系数（Omega Hierarchical）在探索性研究中应 > 0.70，在验证性研究中应 > 0.80。当各题项载荷存在差异时，Cronbach's α 会严重低估真实信度。",
+      "pitfalls_zh": "当因子载荷具有异质性、违背基本 τ-等价数学假设时，仍单一报告 Cronbach's α 系数。",
+      "paradigm_debates_zh": "权威心理测量学者（Dunn et al., 2014; Hayes & Coutts, 2020）主张在顶级实证期刊中全面以 McDonald's Omega 系数取代 Cronbach's α。",
+      "domain_tags_zh": [
+        "心理测量学",
+        "信度理论",
+        "量表验证"
+      ]
     },
     {
       "id": "scientific-realism-hunt",

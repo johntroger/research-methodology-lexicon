@@ -185,6 +185,97 @@ export const UI_I18N = {
     btn_new_term: "+ Propose Term",
     tooltip_edit_term: "Propose scholarly revisions for this entry (Wiki peer-review)",
     tooltip_new_term: "Propose a new research methodology term to the lexicon",
+  },
+  zh: {
+    app_title: "科研方法学术语词典",
+    edition_badge: "中英对照版",
+    edition_btn_vi: "🇻🇳 越英双语",
+    edition_btn_en: "🌐 English",
+    tagline: "面向博士研究生与社科学者的权威科研方法论中英学术词典",
+    search_placeholder: "搜索中英文方法术语或缩写（按 '/' 聚焦）...",
+    tab_all: "全部",
+    tab_terms: "术语",
+    tab_acronyms: "缩写",
+    tab_saved: "已收藏",
+    terms_count: "词条",
+    empty_search_title: "未找到匹配的术语",
+    empty_search_desc: "请尝试中英文关键词、经典作者或常见学术缩写。",
+    empty_saved_desc: "您尚未收藏任何术语。点击词条上的书签图标即可保存到此处。",
+    mobile_tab_list: "目录",
+    mobile_tab_detail: "词条详情",
+    exit_zen: "退出专注模式 (Esc)",
+    collapse_sidebar: "收起侧边栏 (Ctrl + B)",
+    expand_sidebar: "展开侧边栏 (Ctrl + B)",
+    font_decrease: "缩小字号",
+    font_increase: "增大字号",
+    mode_light: "切换至浅色模式",
+    mode_dark: "切换至深色模式",
+    zen_tooltip: "专注阅读模式 (按 F)",
+    print_tooltip: "打印 A4 版式 (Ctrl + P)",
+    feedback_button: "反馈",
+    feedback_tooltip: "提交学术纠错或补充建议",
+    login_button: "登录",
+    login_tooltip: "登录 Google 账号以跨设备同步收藏词条",
+    logout_tooltip: "退出 Google 账号",
+    pronounce_button: "发音",
+    pronounce_tooltip: "收听标准英文学术发音 (Web Speech API)",
+    share_button: "分享",
+    share_copied: "已复制链接",
+    cite_button: "引用",
+    cite_tooltip: "导出 APA 7th、BibTeX 与 RIS 引文格式",
+    save_button: "收藏",
+    saved_button: "已收藏",
+    save_tooltip_add: "将词条保存到个人笔记",
+    save_tooltip_remove: "取消收藏此词条",
+    sec_definition: "核心概念定义",
+    sec_operational_mechanism: "运作机制与方法论框架",
+    sec_benchmarks: "实证检验阈值与判定标准",
+    sec_pitfalls: "方法论陷阱与审稿红线",
+    sec_debates: "范式争鸣与认识论立场",
+    sec_literature: "经典奠基文献与 APA 7th 参考文献",
+    sec_variants: "下属子维度与测量变体",
+    sec_related_terms: "相关方法论术语与延伸阅读",
+    related_terms_hint: "探索同源方法论框架、估计量与统计诊断概念",
+    jump_tooltip: "点击直接跳转至该词条",
+    sec_acronym_purpose: "核心研究用途与应用场景",
+    sec_acronym_benchmark: "实证标准与诊断阈值",
+    copy_tooltip: "复制此部分内容",
+    copied_label: "已复制",
+    seminal_paper_label: "经典奠基文献：",
+    textbook_apa_label: "权威教材引文 (APA 7th)：",
+    concept_level_badge: "方法论概念",
+    acronym_badge: "学术缩写",
+    switch_lang_tooltip: "切换词典语言版本",
+    citation_modal_title: "导出学术引文",
+    citation_tab_apa: "APA 7th 标准 (Word / PDF)",
+    citation_tab_bibtex: "BibTeX (LaTeX / Overleaf)",
+    citation_in_text: "文中引用 (In-Text Citation)",
+    citation_references: "参考文献条目 (APA 7th)",
+    citation_bibtex_src: "BibTeX 源码",
+    citation_footer_tools: "兼容 Zotero、Mendeley、EndNote 与 Overleaf",
+    citation_download_ris: "下载 .RIS 文件 (Zotero)",
+    citation_done: "完成",
+    feedback_modal_title: "学术反馈与修订建议",
+    feedback_active_term: "当前反馈词条：",
+    feedback_general_desc: "共同完善科研方法论学术词典",
+    feedback_type_label: "反馈类型",
+    feedback_type_correction: "修订定义",
+    feedback_type_missing: "补充词条",
+    feedback_type_other: "其他建议",
+    feedback_detail_label: "详细说明",
+    feedback_detail_placeholder: "请描述术语偏差、待补充的经典文献或更准确的学术表述...",
+    feedback_email_label: "您的邮箱（选填）",
+    feedback_email_hint: "便于编委会在审核通过后与您联系致谢。",
+    feedback_cancel: "取消",
+    feedback_submit: "提交反馈",
+    feedback_submitting: "提交中...",
+    feedback_success_title: "感谢您的学术贡献！",
+    feedback_success_desc: "您的反馈已记录，编委会将在后续版本中审校更新。",
+    btn_edit_term: "修订词条",
+    btn_edit_section: "修订本节",
+    btn_new_term: "+ 提议新词条",
+    tooltip_edit_term: "为此词条提交学术修订建议 (Wiki 同行评议)",
+    tooltip_new_term: "向词典提议新增科研方法论术语",
   }
 };
 
@@ -2289,10 +2380,22 @@ const isGenericPlaceholderEn = (s?: string): boolean =>
       )
   );
 
+export type LexiconLang = "vi" | "en" | "zh";
+
 /**
  * Lấy định nghĩa mục từ chuẩn hóa theo ngôn ngữ
  */
-export function getTermDefinition(term: MethodologyTerm, lang: "vi" | "en"): string {
+export function getTermDefinition(term: MethodologyTerm, lang: LexiconLang): string {
+  if (lang === "zh") {
+    if (
+      term.core_definition_zh &&
+      term.core_definition_zh.trim() &&
+      !containsVietnameseChars(term.core_definition_zh)
+    ) {
+      return term.core_definition_zh.trim();
+    }
+    return getTermDefinition(term, "en");
+  }
   if (lang === "en") {
     const mono = MONOLINGUAL_TERMS_EN[term.id];
     if (mono?.core_definition) {
@@ -2324,7 +2427,17 @@ export function getTermDefinition(term: MethodologyTerm, lang: "vi" | "en"): str
 /**
  * Lấy cơ chế vận hành theo ngôn ngữ (Không bao giờ rò rỉ tiếng Việt khi ở chế độ EN)
  */
-export function getTermOperationalMechanism(term: MethodologyTerm, lang: "vi" | "en"): string | undefined {
+export function getTermOperationalMechanism(term: MethodologyTerm, lang: LexiconLang): string | undefined {
+  if (lang === "zh") {
+    if (
+      term.operational_mechanism_zh &&
+      term.operational_mechanism_zh.trim() &&
+      !containsVietnameseChars(term.operational_mechanism_zh)
+    ) {
+      return term.operational_mechanism_zh.trim();
+    }
+    return getTermOperationalMechanism(term, "en");
+  }
   if (lang === "en") {
     if (
       term.operational_mechanism_en &&
@@ -2348,7 +2461,17 @@ export function getTermOperationalMechanism(term: MethodologyTerm, lang: "vi" | 
 /**
  * Lấy ngưỡng tham chiếu theo ngôn ngữ
  */
-export function getTermBenchmarks(term: MethodologyTerm, lang: "vi" | "en"): string | undefined {
+export function getTermBenchmarks(term: MethodologyTerm, lang: LexiconLang): string | undefined {
+  if (lang === "zh") {
+    if (
+      term.benchmarks_zh &&
+      term.benchmarks_zh.trim() &&
+      !containsVietnameseChars(term.benchmarks_zh)
+    ) {
+      return term.benchmarks_zh.trim();
+    }
+    return getTermBenchmarks(term, "en");
+  }
   if (lang === "en") {
     const mono = MONOLINGUAL_TERMS_EN[term.id];
     if (mono?.benchmarks) return mono.benchmarks;
@@ -2374,7 +2497,17 @@ export function getTermBenchmarks(term: MethodologyTerm, lang: "vi" | "en"): str
 /**
  * Lấy cạm bẫy phương pháp theo ngôn ngữ
  */
-export function getTermPitfalls(term: MethodologyTerm, lang: "vi" | "en"): string | undefined {
+export function getTermPitfalls(term: MethodologyTerm, lang: LexiconLang): string | undefined {
+  if (lang === "zh") {
+    if (
+      term.pitfalls_zh &&
+      term.pitfalls_zh.trim() &&
+      !containsVietnameseChars(term.pitfalls_zh)
+    ) {
+      return term.pitfalls_zh.trim();
+    }
+    return getTermPitfalls(term, "en");
+  }
   if (lang === "en") {
     const mono = MONOLINGUAL_TERMS_EN[term.id];
     if (mono?.pitfalls) return mono.pitfalls;
@@ -2400,7 +2533,17 @@ export function getTermPitfalls(term: MethodologyTerm, lang: "vi" | "en"): strin
 /**
  * Lấy tranh luận học thuật theo ngôn ngữ
  */
-export function getTermDebates(term: MethodologyTerm, lang: "vi" | "en"): string | undefined {
+export function getTermDebates(term: MethodologyTerm, lang: LexiconLang): string | undefined {
+  if (lang === "zh") {
+    if (
+      term.paradigm_debates_zh &&
+      term.paradigm_debates_zh.trim() &&
+      !containsVietnameseChars(term.paradigm_debates_zh)
+    ) {
+      return term.paradigm_debates_zh.trim();
+    }
+    return getTermDebates(term, "en");
+  }
   if (lang === "en") {
     const mono = MONOLINGUAL_TERMS_EN[term.id];
     if (mono?.paradigm_debates) return mono.paradigm_debates;
@@ -2426,7 +2569,17 @@ export function getTermDebates(term: MethodologyTerm, lang: "vi" | "en"): string
 /**
  * Lấy domain tags theo ngôn ngữ (Đảm bảo 100% tiếng Anh khi ở chế độ EN)
  */
-export function getTermDomainTags(term: MethodologyTerm, lang: "vi" | "en"): string[] {
+export function getTermDomainTags(term: MethodologyTerm, lang: LexiconLang): string[] {
+  if (lang === "zh") {
+    if (
+      term.domain_tags_zh &&
+      term.domain_tags_zh.length > 0 &&
+      !term.domain_tags_zh.some((t) => containsVietnameseChars(t))
+    ) {
+      return term.domain_tags_zh;
+    }
+    return getTermDomainTags(term, "en");
+  }
   const baseTags = term.category
     ? [term.category, ...term.domain_tags.filter((t) => t !== term.category && t !== "Acronym NCKH")]
     : term.domain_tags;
@@ -2453,9 +2606,19 @@ export function getTermDomainTags(term: MethodologyTerm, lang: "vi" | "en"): str
  */
 export function getAcronymPurpose(
   acronym: AcademicAcronym & { key?: string },
-  lang: "vi" | "en",
+  lang: LexiconLang,
   acronymKey?: string
 ): string {
+  if (lang === "zh") {
+    if (
+      acronym.purpose_zh &&
+      acronym.purpose_zh.trim() &&
+      !containsVietnameseChars(acronym.purpose_zh)
+    ) {
+      return acronym.purpose_zh.trim();
+    }
+    return getAcronymPurpose(acronym, "en", acronymKey);
+  }
   if (lang === "en") {
     const resolvedKey =
       acronymKey ||
@@ -2491,9 +2654,19 @@ export function getAcronymPurpose(
  */
 export function getAcronymBenchmark(
   acronym: AcademicAcronym & { key?: string },
-  lang: "vi" | "en",
+  lang: LexiconLang,
   acronymKey?: string
 ): string | undefined {
+  if (lang === "zh") {
+    if (
+      acronym.benchmark_zh &&
+      acronym.benchmark_zh.trim() &&
+      !containsVietnameseChars(acronym.benchmark_zh)
+    ) {
+      return acronym.benchmark_zh.trim();
+    }
+    return getAcronymBenchmark(acronym, "en", acronymKey);
+  }
   if (lang === "en") {
     const resolvedKey =
       acronymKey ||
@@ -2525,9 +2698,15 @@ export function getAcronymBenchmark(
  */
 export function getAcronymDomain(
   acronym: AcademicAcronym & { key?: string },
-  lang: "vi" | "en",
+  lang: LexiconLang,
   acronymKey?: string
 ): string {
+  if (lang === "zh") {
+    if (acronym.domain_zh && acronym.domain_zh.trim() && !containsVietnameseChars(acronym.domain_zh)) {
+      return acronym.domain_zh.trim();
+    }
+    return getAcronymDomain(acronym, "en", acronymKey);
+  }
   if (lang === "en") {
     const resolvedKey =
       acronymKey ||

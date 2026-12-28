@@ -6,6 +6,7 @@ export interface SearchIndexDocument {
   id: string;                               // Khóa định danh
   doc_type: "term" | "acronym";             // Loại mục từ
   term: string;                             // Tiếng Anh gốc
+  term_zh: string;                          // Tiếng Trung Giản thể
   vietnamese: string;                       // Tiếng Việt chính
   vietnamese_variants: string;              // Dị bản (nối thành chuỗi)
   acronym_key: string;                      // Từ viết tắt
@@ -40,6 +41,7 @@ export class LexiconSearchEngine {
       fields: [
         "acronym_key",
         "term",
+        "term_zh",
         "vietnamese",
         "vietnamese_variants",
         "domain",
@@ -60,6 +62,7 @@ export class LexiconSearchEngine {
         boost: {
           acronym_key: 6,
           term: 5,
+          term_zh: 5,
           vietnamese: 4,
           vietnamese_variants: 3,
           citation: 2.5,
@@ -82,9 +85,10 @@ export class LexiconSearchEngine {
 
     // 1. Chỉ mục hóa Flagship Terms
     for (const t of terms) {
-      const allDomains = [t.category, ...(t.domain_tags || [])].filter(Boolean);
+      const allDomains = [t.category, ...(t.domain_tags || []), ...(t.domain_tags_zh || [])].filter(Boolean);
       const fullDefinition = [
         t.core_definition,
+        t.core_definition_zh,
         t.operational_mechanism,
         t.benchmarks,
         t.pitfalls
@@ -94,6 +98,7 @@ export class LexiconSearchEngine {
         id: t.id,
         doc_type: "term",
         term: t.term,
+        term_zh: t.term_zh || "",
         vietnamese: t.vietnamese,
         vietnamese_variants: (t.vietnamese_variants || []).join(" "),
         acronym_key: "",
@@ -113,11 +118,12 @@ export class LexiconSearchEngine {
         id,
         doc_type: "acronym",
         term: val.full_name,
+        term_zh: val.zh || "",
         vietnamese: val.vietnamese,
         vietnamese_variants: "",
         acronym_key: key,
-        domain: "Từ viết tắt",
-        definition: val.purpose,
+        domain: val.domain_zh ? `Từ viết tắt, ${val.domain_zh}` : "Từ viết tắt",
+        definition: [val.purpose, val.purpose_zh].filter(Boolean).join(" "),
         citation: val.benchmark || "",
         raw_acronym: val
       };

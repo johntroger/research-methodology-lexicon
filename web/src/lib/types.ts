@@ -9,6 +9,8 @@ export interface CorpusVariant {
   rel?: string;           // Mối quan hệ logic hoặc điều kiện ngưỡng
   src?: string;           // Nguồn trích dẫn (ví dụ: Hair et al. 2018)
   rel_en?: string;        // Mối quan hệ bằng tiếng Anh
+  zh?: string;            // Bản dịch tiếng Trung Giản thể
+  rel_zh?: string;        // Mối quan hệ bằng tiếng Trung Giản thể
 }
 
 /**
@@ -57,6 +59,14 @@ export interface MethodologyTerm {
   benchmarks_en?: string;
   pitfalls_en?: string;
   domain_tags_en?: string[];
+  // Các trường tiếng Trung Giản thể (Simplified Chinese zh-CN)
+  term_zh?: string;
+  core_definition_zh?: string;
+  operational_mechanism_zh?: string;
+  paradigm_debates_zh?: string;
+  benchmarks_zh?: string;
+  pitfalls_zh?: string;
+  domain_tags_zh?: string[];
 }
 
 /**
@@ -74,6 +84,11 @@ export interface AcademicAcronym {
   purpose_en?: string;
   benchmark_en?: string;
   domain_en?: string;
+  // Các trường tiếng Trung Giản thể (Simplified Chinese zh-CN)
+  zh?: string;
+  purpose_zh?: string;
+  benchmark_zh?: string;
+  domain_zh?: string;
 }
 
 /**
