@@ -85656,10 +85656,243 @@
         "应用统计学",
         "数据清洗"
       ]
+    },
+    {
+      "id": "statcheck-statistical-consistency",
+      "term": "Statcheck (Automated Statistical Reporting Consistency)",
+      "term_zh": "统计报告一致性自动核验 (Statcheck)",
+      "vietnamese": "Kiểm toán Tính nhất quán Báo cáo Thống kê (Statcheck)",
+      "vietnamese_variants": [
+        "Kiểm tra nhất quán trị số p APA",
+        "Phát hiện lỗi báo cáo thống kê"
+      ],
+      "domain_tags": [
+        "Thống kê & Công suất",
+        "Tái lập Nghiên cứu",
+        "Xuất bản Học thuật"
+      ],
+      "domain_tags_en": [
+        "Statistical Power",
+        "Research Reproducibility",
+        "Scholarly Publishing"
+      ],
+      "domain_tags_zh": [
+        "统计功效",
+        "研究可复现性",
+        "学术出版"
+      ],
+      "category": "Quantitative & Econometric Methods",
+      "core_definition": "Phương pháp kiểm toán tự động do Nuijten et al. (2016) phát triển nhằm bóc tách các kết quả kiểm định giả thuyết báo cáo theo chuẩn APA (t, F, χ², r, z cùng bậc tự do) từ văn bản bài báo, sau đó tính lại trị số p chính xác từ phân phối xác suất lý thuyết để phát hiện sai lệch làm tròn hoặc lỗi đảo ngược kết luận ý nghĩa thống kê (Decision Error).",
+      "core_definition_en": "An automated auditing method introduced by Nuijten et al. (2016) that extracts APA-formatted null-hypothesis significance tests (t, F, χ², r, z with degrees of freedom) from manuscript text and recomputes exact p-values from theoretical distributions to flag rounding discrepancies or gross decision errors.",
+      "core_definition_zh": "由 Nuijten 等人（2016）提出的自动化审计方法：从论文正文提取符合 APA 格式的假设检验统计量（t、F、χ²、r、z 及自由度），依据理论概率分布重新计算精确 p 值，以识别舍入偏差或改变显著性结论的重大决策错误（Decision Error）。",
+      "operational_mechanism": "Dùng hàm phân phối tích lũy chính xác (Student's t, Fisher's F, Chi-square, Normal) đối chiếu p tính lại với p báo cáo; phân biệt rõ lỗi làm tròn nhỏ với lỗi đảo ngược kết luận ở ngưỡng α = 0.05.",
+      "operational_mechanism_en": "Evaluates exact cumulative distribution functions (Student's t, Fisher's F, chi-square, normal) against reported p-values, distinguishing minor rounding mismatches from decision-reversing errors at α = 0.05.",
+      "operational_mechanism_zh": "利用精确累积分布函数（t 分布、F 分布、卡方分布与正态分布）复算 p 值，并将轻微舍入误差与 α = 0.05 阈值处的显著性结论反转区分开来。",
+      "benchmarks": "• Đặc biệt cần thiết khi dùng LLM tóm tắt bảng SPSS/R/Stata sang văn xuôi vì AI thường ghép nhầm bậc tự do hoặc làm tròn sai trị số p.\n• Theo APA 7th, không viết p = 0.000 mà viết p < .001.",
+      "benchmarks_en": "• Essential whenever LLMs summarize SPSS/R/Stata tables into prose, as models frequently misread degrees of freedom or misround p-values.\n• Per APA 7th, report p < .001 instead of p = 0.000.",
+      "benchmarks_zh": "• 当使用 LLM 将 SPSS/R/Stata 表格改写为正文时尤为关键，可防止自由度错配或 p 值舍入错误。\n• 按 APA 7th 规范，应报告 p < .001 而非 p = 0.000。",
+      "pitfalls": "• BẪY KỸ THUẬT: Cần lưu ý kiểm định 1 phía (one-tailed) hoặc p đã hiệu chỉnh Bonferroni/Holm có thể khác p hai phía mặc định.",
+      "pitfalls_en": "• TECHNICAL CAVEAT: One-tailed tests or Bonferroni/Holm-adjusted p-values legitimately differ from default two-tailed recomputations.",
+      "pitfalls_zh": "• 技术提示：单侧检验或经 Bonferroni/Holm 校正的 p 值与默认双侧复算值存在合理差异，需人工复核。",
+      "seminal_citation": "Nuijten, M. B., Hartgerink, C. H. J., van Assen, M. A. L. M., Epskamp, S., & Wicherts, J. M. (2016). The prevalence of statistical reporting errors in psychology (1985–2013). Behavior Research Methods, 48(4), 1205–1226.",
+      "apa_reference": "Nuijten, M. B., Hartgerink, C. H. J., van Assen, M. A. L. M., Epskamp, S., & Wicherts, J. M. (2016). The prevalence of statistical reporting errors in psychology (1985–2013). Behavior Research Methods, 48(4), 1205–1226.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "p-value",
+        "reproducible-research-workflow",
+        "ai-hallucination"
+      ]
+    },
+    {
+      "id": "citation-misattribution-faithfulness",
+      "term": "Citation Misattribution & Claim Faithfulness",
+      "term_zh": "引文归属错误与论点忠实度",
+      "vietnamese": "Trích dẫn Sai lệch Luận điểm & Độ Trung thực Nguồn (Citation Faithfulness)",
+      "vietnamese_variants": [
+        "Trích dẫn râu ông nọ cắm cằm bà kia",
+        "Kiểm chứng trung thực trích dẫn"
+      ],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu",
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Tài liệu"
+      ],
+      "domain_tags_en": [
+        "Research Ethics",
+        "AI in Research",
+        "Literature Review Methods"
+      ],
+      "domain_tags_zh": [
+        "科研伦理",
+        "人工智能与 NLP",
+        "文献综述方法"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Lỗi học thuật xảy ra khi một tài liệu tham khảo là có thật (DOI và tác giả chính xác), nhưng nội dung, chiều tác động hoặc kết luận được gán cho nó trong bài viết lại không có trong bài báo gốc — thậm chí trái ngược hoàn toàn với phát hiện của tác giả gốc. Đây là dạng ảo giác tinh vi và khó phát hiện hơn nhiều so với bịa đặt DOI giả khi sử dụng AI tổng hợp tài liệu.",
+      "core_definition_en": "A scholarly integrity error in which a cited paper genuinely exists (valid DOI and authors), yet the claim, causal direction, or empirical finding attributed to it is unsupported or directly contradicted by the original source. In AI-assisted literature synthesis, unfaithful attribution is subtler and harder to catch than phantom DOIs.",
+      "core_definition_zh": "指所引文献本身真实存在（DOI 与作者无误），但正文中归属于该文献的论点、方向或实证结论在原文中并不存在甚至与原文相反的学术错误。在 AI 辅助文献综述中，这类隐蔽偏差比虚构 DOI 更难察觉。",
+      "operational_mechanism": "Đối chiếu câu khẳng định với tóm tắt/toàn văn gốc qua 3 tầng: độ phủ khái niệm (BM25/N-gram), kiểm tra đảo chiều khẳng định–phủ định (polarity flip) và đối chiếu nguyên vẹn các con số/ngưỡng thống kê.",
+      "operational_mechanism_en": "Audits each cited claim against the source abstract or full text across three layers: lexical/conceptual coverage, negation/polarity-flip detection, and numeric/statistical anchor verification.",
+      "operational_mechanism_zh": "通过概念覆盖度、肯定/否定极性反转检测与数字/统计阈值核对三层机制，将正文引述与原文摘要或全文逐一比对。",
+      "benchmarks": "• Mọi trích dẫn then chốt hỗ trợ giả thuyết chính phải được tác giả đọc trực tiếp toàn văn (không chỉ dựa vào tóm tắt do LLM viết lại).",
+      "benchmarks_en": "• Every core citation supporting a primary hypothesis must be verified directly against the original full text rather than an LLM-generated summary.",
+      "benchmarks_zh": "• 支撑核心假设的关键引文必须由作者直接核对原文全文，切勿仅依赖 LLM 改写的摘要。",
+      "pitfalls": "• Trích dẫn thứ cấp dây chuyền (citation chain) từ bản tóm tắt AI khiến một phát hiện bị bác bỏ lại bị viết ngược thành bằng chứng ủng hộ.",
+      "pitfalls_en": "• Relying on AI-condensed secondary summaries frequently flips a source paper's critique or null result into apparent support.",
+      "pitfalls_zh": "• 依赖 AI 二次浓缩摘要极易将原文的否定性或无显著性结论误写为支持性证据。",
+      "seminal_citation": "Jergas, H., & Baethge, C. (2015). Quotation accuracy in medical journal articles—A systematic review and meta-analysis. PeerJ, 3, e1364.",
+      "apa_reference": "Jergas, H., & Baethge, C. (2015). Quotation accuracy in medical journal articles—A systematic review and meta-analysis. PeerJ, 3, e1364.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "ai-hallucination",
+        "retrieval-augmented-generation-rag",
+        "human-in-the-loop-ai"
+      ]
+    },
+    {
+      "id": "stylometric-burstiness-ai-prose",
+      "term": "Stylometric Burstiness & Lexical Diversity (MATTR)",
+      "term_zh": "文体突发度 (Burstiness) 与词汇多样性 (MATTR)",
+      "vietnamese": "Chỉ số Nhịp điệu Câu (Burstiness) & Đa dạng Từ vựng Học thuật (MATTR)",
+      "vietnamese_variants": [
+        "Phân tích văn phong định lượng",
+        "Độ biến thiên độ dài câu Burstiness"
+      ],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Xuất bản Học thuật"
+      ],
+      "domain_tags_en": [
+        "AI in Research",
+        "Scholarly Publishing"
+      ],
+      "domain_tags_zh": [
+        "人工智能与 NLP",
+        "学术出版"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Các thước đo ngôn ngữ học định lượng (Computational Stylometry) dùng để đánh giá tính tự nhiên và độ sắc nét của văn phong học thuật: Burstiness đo mức độ biến thiên nhịp điệu giữa câu ngắn và câu dài (văn AI thường có độ dài câu đều tăm tắp, Burstiness thấp), còn MATTR (Moving-Average Type-Token Ratio) đo độ phong phú từ vựng độc lập với độ dài đoạn văn.",
+      "core_definition_en": "Computational stylometry metrics assessing academic prose naturalness and precision: Burstiness quantifies sentence-length rhythmic variation (LLM-generated prose typically exhibits uniform, low-burstiness cadence), while MATTR (Moving-Average Type-Token Ratio) measures lexical richness independent of passage length.",
+      "core_definition_zh": "用于评估学术写作自然度与精炼度的计算文体学指标：突发度（Burstiness）衡量长短句交替的节奏变化（LLM 生成文本往往句长过于均匀、突发度偏低），而移动平均类符/形符比（MATTR）在不随篇幅偏移的前提下衡量词汇丰富度。",
+      "operational_mechanism": "Tính hệ số biến thiên độ dài câu CV = σ / μ, chỉ số Burstiness B = (σ − μ)/(σ + μ), MATTR trên cửa sổ trượt 25 từ, kết hợp tỷ lệ từ rào đón học thuật (hedging) so với khẳng định quá đà (overclaiming).",
+      "operational_mechanism_en": "Computes sentence-length coefficient of variation CV = σ/μ, burstiness index B = (σ − μ)/(σ + μ), 25-token sliding-window MATTR, and the calibration ratio of academic hedging to overclaiming.",
+      "operational_mechanism_zh": "计算句长变异系数 CV = σ/μ、突发度指数 B = (σ − μ)/(σ + μ)、25 词滑动窗口 MATTR，并结合学术缓和语（hedging）与过度断言比例进行综合诊断。",
+      "benchmarks": "• Văn phong học thuật tự nhiên thường có CV độ dài câu ≥ 0.35–0.55 và MATTR ≥ 0.65.\n• Lưu ý: Các chỉ số này dùng để tự biên tập văn phong sắc nét hơn, KHÔNG dùng làm bằng chứng kết tội gian lận AI.",
+      "benchmarks_en": "• Natural scholarly prose typically exhibits sentence-length CV ≥ 0.35–0.55 and MATTR ≥ 0.65.\n• Important: Use stylometry for self-editing clarity—never as forensic proof of AI misconduct.",
+      "benchmarks_zh": "• 自然学术写作通常具备句长 CV ≥ 0.35–0.55 且 MATTR ≥ 0.65。\n• 重要提示：文体指标仅用于自我润色与去套话，绝不可作为判定学术不端的单一证据。",
+      "pitfalls": "• Tin tuyệt đối vào các công cụ 'AI Detector' thương mại vốn có tỷ lệ báo động giả cao đối với tác giả viết tiếng Anh không phải bản ngữ (Liang et al., 2023).",
+      "pitfalls_en": "• Relying on commercial AI detectors, which systematically exhibit high false-positive rates against non-native English scholars (Liang et al., 2023).",
+      "pitfalls_zh": "• 盲信商业 AI 检测工具，研究已证实此类工具对非英语母语学者的误报率显著偏高（Liang et al., 2023）。",
+      "seminal_citation": "Covington, M. A., & McFall, J. D. (2010). Cutting the Gordian knot: The moving-average type-token ratio (MATTR). Journal of Quantitative Linguistics, 17(2), 94–100.",
+      "apa_reference": "Covington, M. A., & McFall, J. D. (2010). Cutting the Gordian knot: The moving-average type-token ratio (MATTR). Journal of Quantitative Linguistics, 17(2), 94–100.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "large-language-models-in-research",
+        "ai-disclosure-statement"
+      ]
+    },
+    {
+      "id": "fleiss-kappa-multi-rater",
+      "term": "Fleiss' Kappa (Multi-Rater Inter-Coder Reliability)",
+      "term_zh": "Fleiss' Kappa（多编码员一致性系数）",
+      "vietnamese": "Hệ số Đồng thuận Đa người đánh giá Fleiss' Kappa",
+      "vietnamese_variants": [
+        "Độ tin cậy liên mã hóa nhiều người/mô hình",
+        "Fleiss' κ"
+      ],
+      "domain_tags": [
+        "Phương pháp Định tính",
+        "Thống kê & Công suất",
+        "Trí tuệ Nhân tạo & NLP"
+      ],
+      "domain_tags_en": [
+        "Qualitative Methods",
+        "Statistical Power",
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "定性研究方法",
+        "统计功效",
+        "人工智能与 NLP"
+      ],
+      "category": "Qualitative & Configurational Methods",
+      "core_definition": "Hệ số thống kê mở rộng của Cohen's κ (Fleiss, 1971) dùng để đo mức độ đồng thuận vượt trên mức ngẫu nhiên giữa ba người mã hóa trở lên (hoặc kết hợp nhiều chuyên gia con người cùng nhiều LLM khác nhau như Claude + Gemini) khi phân loại dữ liệu định danh.",
+      "core_definition_en": "A statistical generalization of Cohen's κ (Fleiss, 1971) quantifying inter-rater agreement beyond chance across three or more coders—or triangulated human–multi-LLM coding panels—on nominal categories.",
+      "core_definition_zh": "Cohen's κ 的多评定者推广形式（Fleiss, 1971），用于衡量三位及以上编码员（或“多位人工专家 + 多个不同模型 LLM”三角验证编码组）在名义分类任务上超越随机水平的一致性。",
+      "operational_mechanism": "Tính tỷ lệ cặp đồng thuận trung bình P̄ trên mọi mục và tỷ lệ đồng thuận kỳ vọng ngẫu nhiên P̄_e từ phân phối biên của các nhãn: κ = (P̄ − P̄_e) / (1 − P̄_e). Nếu có dữ liệu khuyết (một số người không chấm đủ mọi dòng), nên dùng song song Krippendorff's α.",
+      "operational_mechanism_en": "Computes mean pairwise agreement P̄ across items and chance-expected agreement P̄_e from marginal category proportions: κ = (P̄ − P̄_e) / (1 − P̄_e). Pair with Krippendorff's α when ratings contain missing cells.",
+      "operational_mechanism_zh": "基于所有条目的平均两两一致率 P̄ 与类别边际比例的随机期望一致率 P̄_e 计算 κ = (P̄ − P̄_e) / (1 − P̄_e)；若存在缺失值，应同步报告 Krippendorff's α。",
+      "benchmarks": "• Theo Landis & Koch (1977): 0.61–0.80 là Substantial (Đáng tin cậy cao), ≥ 0.81 là Almost Perfect (Gần như tuyệt đối).",
+      "benchmarks_en": "• Landis & Koch (1977) benchmarks: 0.61–0.80 Substantial; ≥ 0.81 Almost Perfect.",
+      "benchmarks_zh": "• 依据 Landis & Koch (1977) 基准：0.61–0.80 为高度一致（Substantial），≥ 0.81 为近乎完全一致（Almost Perfect）。",
+      "pitfalls": "• Fleiss' κ yêu cầu dữ liệu đủ (không khuyết ô) và nhạy với phân bố nhãn lệch nặng (prevalence paradox) — luôn báo cáo kèm Percent Agreement và Krippendorff's α.",
+      "pitfalls_en": "• Requires complete rating matrices and is sensitive to skewed category prevalence—report alongside raw agreement and Krippendorff's α.",
+      "pitfalls_zh": "• 要求编码矩阵无缺失且对类别极度不平衡敏感，建议与原始一致率及 Krippendorff's α 一同报告。",
+      "seminal_citation": "Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters. Psychological Bulletin, 76(5), 378–382.",
+      "apa_reference": "Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters. Psychological Bulletin, 76(5), 378–382.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "cohens-kappa-coefficient",
+        "krippendorffs-alpha",
+        "llm-as-a-judge"
+      ]
+    },
+    {
+      "id": "lost-in-the-middle-llm-context",
+      "term": "Lost-in-the-Middle Context Degradation (LLM Batching)",
+      "term_zh": "大语言模型上下文“中间遗忘”效应 (Lost in the Middle)",
+      "vietnamese": "Hiệu ứng Suy giảm Chú ý Giữa Ngữ cảnh (Lost in the Middle trong LLM)",
+      "vietnamese_variants": [
+        "Suy giảm độ chính xác khi gộp batch lớn",
+        "Hiệu ứng hình chữ U của cửa sổ ngữ cảnh"
+      ],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tính toán"
+      ],
+      "domain_tags_en": [
+        "AI in Research",
+        "Computational Methods"
+      ],
+      "domain_tags_zh": [
+        "人工智能与 NLP",
+        "计算研究方法"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Hiện tượng thực nghiệm do Liu et al. (2024) chứng minh trên các Mô hình Ngôn ngữ Lớn: độ chính xác truy xuất và phân loại của LLM cao nhất khi thông tin nằm ở phần đầu (primacy) hoặc phần cuối (recency) của cửa sổ ngữ cảnh, nhưng sụt giảm rõ rệt khi thông tin nằm ở phần giữa của các prompt quá dài hoặc lô gộp (batch) quá lớn.",
+      "core_definition_en": "An empirical phenomenon demonstrated by Liu et al. (2024) showing that LLM retrieval and classification accuracy follows a U-shaped curve—highest when key evidence appears at the beginning or end of the prompt, and significantly degraded when buried in the middle of long contexts or oversized batches.",
+      "core_definition_zh": "由 Liu 等人（2024）实证揭示的 LLM 特性：模型对提示词开头与结尾信息的检索与分类准确率最高，而当关键内容埋藏在过长上下文或过大批次（Batch）的中间位置时，准确率呈 U 型显著下降。",
+      "operational_mechanism": "Trong nghiên cứu mã hóa hàng nghìn văn bản/tóm tắt qua API, thay vì nhồi 50–100 mục vào 1 request để tiết kiệm tiền System Prompt, cần tối ưu kích thước lô ở mức 5–15 mục/request (hoặc dùng Prompt Caching) để giữ độ chính xác ổn định.",
+      "operational_mechanism_en": "When classifying thousands of abstracts or comments via LLM APIs, cap batch sizes at roughly 5–15 items per request (or leverage prompt caching) instead of packing 50–100 items into one prompt.",
+      "operational_mechanism_zh": "通过 API 批量编码数千条摘要或评论时，应将单次批次控制在 5–15 条（或启用 Prompt Caching），避免为节省系统提示词费用而过度堆叠导致准确率崩塌。",
+      "benchmarks": "• Thử nghiệm so sánh độ chính xác (Cohen's κ / F1) giữa batch = 1, 5, 10 trên 100 mẫu trước khi chạy toàn bộ kho dữ liệu.",
+      "benchmarks_en": "• Pilot-test accuracy (Cohen's κ / F1) across batch sizes of 1, 5, and 10 on 100 gold items before scaling to the full corpus.",
+      "benchmarks_zh": "• 在全量运行前，于 100 条黄金验证样本上对比 batch = 1、5、10 的 κ 与 F1 指标。",
+      "pitfalls": "• Lầm tưởng cửa sổ ngữ cảnh 128K–1M token đồng nghĩa với khả năng phân loại chính xác đồng đều cho hàng trăm bản ghi trong cùng một lượt gọi.",
+      "pitfalls_en": "• Assuming a 128K–1M token context window guarantees uniform classification fidelity across hundreds of batched records in a single call.",
+      "pitfalls_zh": "• 误认为 128K–1M 长上下文窗口等同于单次批量处理数百条记录时仍具备一致的高精度。",
+      "seminal_citation": "Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. Transactions of the Association for Computational Linguistics, 12, 157–173.",
+      "apa_reference": "Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. Transactions of the Association for Computational Linguistics, 12, 157–173.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "large-language-models-in-research",
+        "llm-as-a-judge",
+        "prompt-engineering-research"
+      ]
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
   "count": 1759,
-  "total_terms": 1759
+  "total_terms": 1764
 }

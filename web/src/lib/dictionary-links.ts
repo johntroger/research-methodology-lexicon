@@ -279,14 +279,15 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
     { slug: "large-language-models-in-research", labelVi: "LLMs & Generative AI", labelEn: "LLMs in Research", labelZh: "科研大语言模型 (LLM)" },
     { slug: "llm-as-a-judge", labelVi: "LLM-as-a-Coder / Judge", labelEn: "LLM-as-a-Judge / Coder", labelZh: "LLM 辅助编码与评审" },
     { slug: "cohens-kappa-coefficient", labelVi: "Cohen's κ", labelEn: "Cohen's Kappa (κ)", labelZh: "Cohen's κ 一致性" },
+    { slug: "krippendorffs-alpha", labelVi: "Krippendorff's α", labelEn: "Krippendorff's Alpha", labelZh: "Krippendorff's α" },
+    { slug: "fleiss-kappa-multi-rater", labelVi: "Fleiss' κ", labelEn: "Fleiss' Kappa", labelZh: "Fleiss' κ 多评定者" },
     { slug: "human-in-the-loop-ai", labelVi: "Human-in-the-Loop", labelEn: "Human-in-the-Loop (HITL)", labelZh: "人在回路 (HITL)" },
-    { slug: "reproducible-research-workflow", labelVi: "Reproducible Workflow", labelEn: "Reproducible Workflow", labelZh: "可复现科研工作流" },
   ],
   tools: [
     { slug: "retrieval-augmented-generation-rag", labelVi: "RAG", labelEn: "RAG", labelZh: "RAG" },
+    { slug: "lost-in-the-middle-llm-context", labelVi: "Lost-in-the-Middle", labelEn: "Lost-in-the-Middle", labelZh: "上下文中间遗忘" },
     { slug: "zero-data-retention-zdr", labelVi: "Zero Data Retention (ZDR)", labelEn: "Zero Data Retention (ZDR)", labelZh: "零数据留存 (ZDR)" },
     { slug: "active-learning-screening-tfidf", labelVi: "Active Learning Screening", labelEn: "Active Learning Screening", labelZh: "主动学习筛选" },
-    { slug: "bibliometric-analysis", labelVi: "Bibliometric Analysis", labelEn: "Bibliometric Analysis", labelZh: "文献计量分析" },
   ],
   prompts: [
     { slug: "prompt-engineering-research", labelVi: "Prompt Engineering", labelEn: "Prompt Engineering", labelZh: "提示工程 (Prompt Engineering)" },
@@ -301,9 +302,10 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
     { slug: "institutional-review-board-irb", labelVi: "IRB (Đạo đức nghiên cứu)", labelEn: "Institutional Review Board (IRB)", labelZh: "伦理审查委员会 (IRB)" },
   ],
   guides: [
-    { slug: "ai-hallucination", labelVi: "AI Hallucination & Citation Fabrication", labelEn: "AI Hallucination", labelZh: "AI 幻觉与虚假引文" },
+    { slug: "statcheck-statistical-consistency", labelVi: "Statcheck (APA)", labelEn: "Statcheck Consistency", labelZh: "Statcheck 统计核验" },
+    { slug: "citation-misattribution-faithfulness", labelVi: "Citation Faithfulness", labelEn: "Claim Faithfulness", labelZh: "引文论点忠实度" },
+    { slug: "stylometric-burstiness-ai-prose", labelVi: "Burstiness & MATTR", labelEn: "Stylometric Burstiness", labelZh: "文体突发度与 MATTR" },
+    { slug: "ai-hallucination", labelVi: "AI Hallucination", labelEn: "AI Hallucination", labelZh: "AI 幻觉与虚假引文" },
     { slug: "rebuttal-response-to-reviewers", labelVi: "Rebuttal Matrix (R&R)", labelEn: "Response to Reviewers", labelZh: "审稿意见回复矩阵" },
-    { slug: "human-in-the-loop-ai", labelVi: "Human-in-the-Loop", labelEn: "Human-in-the-Loop (HITL)", labelZh: "人在回路 (HITL)" },
-    { slug: "p-hacking", labelVi: "P-Hacking", labelEn: "P-Hacking", labelZh: "P 值操纵 (P-Hacking)" },
   ],
 };

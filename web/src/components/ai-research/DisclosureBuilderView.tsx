@@ -36,6 +36,7 @@ interface DisclosureBuilderViewProps {
   languageMode: SupportedLanguage;
   handoffToolIds?: string[] | null;
   onClearHandoff?: () => void;
+  onSaveDisclosure?: (text: string) => void;
   onToast: (msg: string) => void;
 }
 
@@ -203,6 +204,7 @@ export default function DisclosureBuilderView({
   languageMode,
   handoffToolIds,
   onClearHandoff,
+  onSaveDisclosure,
   onToast,
 }: DisclosureBuilderViewProps) {
   const isZh = languageMode === "zh";
@@ -402,6 +404,7 @@ export default function DisclosureBuilderView({
     try {
       await navigator.clipboard.writeText(text);
       setCopiedKey(key);
+      if (key.startsWith("decl-")) onSaveDisclosure?.(text);
       onToast(msg);
       setTimeout(() => {
         setCopiedKey((prev) => (prev === key ? null : prev));

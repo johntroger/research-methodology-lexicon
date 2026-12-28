@@ -39,6 +39,10 @@ const IrbPiiRedactorPanel = dynamic(() => import("@/components/ai-research/IrbPi
 const HumanAiCoderLabPanel = dynamic(() => import("@/components/ai-research/HumanAiCoderLabPanel"), { ssr: false });
 const PromptQualityLinterPanel = dynamic(() => import("@/components/ai-research/PromptQualityLinterPanel"), { ssr: false });
 const RebuttalWorkbenchPanel = dynamic(() => import("@/components/ai-research/RebuttalWorkbenchPanel"), { ssr: false });
+const StatcheckAuditorPanel = dynamic(() => import("@/components/ai-research/StatcheckAuditorPanel"), { ssr: false });
+const ClaimFaithfulnessPanel = dynamic(() => import("@/components/ai-research/ClaimFaithfulnessPanel"), { ssr: false });
+const StylometryHeatmapPanel = dynamic(() => import("@/components/ai-research/StylometryHeatmapPanel"), { ssr: false });
+const LlmBatchCostSimulatorPanel = dynamic(() => import("@/components/ai-research/LlmBatchCostSimulatorPanel"), { ssr: false });
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   AiHubTab,
@@ -337,6 +341,9 @@ function AiResearchHubContent({
                 <span>
                   DOI Audit: <strong>{passport.citationsVerifiedSummary ? "✓" : "—"}</strong>
                 </span>
+                <span>
+                  Disclosure: <strong>{passport.disclosureText ? "✓" : "—"}</strong>
+                </span>
               </div>
               <button
                 type="button"
@@ -394,14 +401,17 @@ function AiResearchHubContent({
             </>
           )}
           {activeTab === "tools" && (
-            <AiToolsDirectoryView
-              languageMode={siteLang}
-              initialStageFilter={toolStageFilter}
-              onHandoffToDisclosure={(ids) => {
-                updatePassport({ selectedTools: ids });
-                handleHandoffToolsToDisclosure(ids);
-              }}
-            />
+            <>
+              <AiToolsDirectoryView
+                languageMode={siteLang}
+                initialStageFilter={toolStageFilter}
+                onHandoffToDisclosure={(ids) => {
+                  updatePassport({ selectedTools: ids });
+                  handleHandoffToolsToDisclosure(ids);
+                }}
+              />
+              <LlmBatchCostSimulatorPanel languageMode={siteLang} onToast={showToast} />
+            </>
           )}
           {activeTab === "prompts" && (
             <>
@@ -431,12 +441,16 @@ function AiResearchHubContent({
                 languageMode={siteLang}
                 handoffToolIds={handoffToolIds}
                 onClearHandoff={() => setHandoffToolIds(null)}
+                onSaveDisclosure={(text) => updatePassport({ disclosureText: text })}
                 onToast={showToast}
               />
             </>
           )}
           {activeTab === "guides" && (
             <>
+              <StatcheckAuditorPanel languageMode={siteLang} />
+              <ClaimFaithfulnessPanel languageMode={siteLang} onToast={showToast} />
+              <StylometryHeatmapPanel languageMode={siteLang} />
               <LiveCitationVerifierPanel
                 languageMode={siteLang}
                 onAuditComplete={(summary) =>
