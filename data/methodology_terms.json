@@ -86871,10 +86871,59 @@
         "ai-governance-research",
         "human-in-the-loop-ai"
       ]
+    },
+    {
+      "id": "manuscript-pre-submission-audit",
+      "term": "Pre-Submission Manuscript Audit & Reference Cross-Checking",
+      "term_zh": "投稿前手稿综合审计与引文交叉核对",
+      "vietnamese": "Tổng Kiểm toán Bản thảo Trước Nộp & Đối chiếu Chéo Trích dẫn",
+      "vietnamese_variants": [
+        "Kiểm toán bản thảo trước nộp Q1",
+        "Đối chiếu trích dẫn trong bài và danh mục tài liệu tham khảo"
+      ],
+      "domain_tags": [
+        "Xuất bản Học thuật",
+        "Tái lập Nghiên cứu",
+        "Đạo đức Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Scholarly Publishing",
+        "Research Reproducibility",
+        "Research Ethics"
+      ],
+      "domain_tags_zh": [
+        "学术出版",
+        "研究可复现性",
+        "科研伦理"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Quy trình kiểm tra chất lượng tổng hợp trước khi nộp bản thảo tới tạp chí bình duyệt Q1, bao gồm 4 lớp kiểm toán bắt buộc: (1) Đối chiếu chéo 100% trích dẫn trong thân bài (in-text citations) với danh mục Tài liệu tham khảo để loại bỏ trích dẫn mồ côi (orphan citations) và tài liệu thừa (uncited references); (2) Kiểm chứng DOI tồn tại thật và độ trung thực luận điểm; (3) Kiểm toán tính nhất quán toán học của các chỉ số thống kê APA (Statcheck); và (4) Rà soát văn phong học thuật, sáo ngữ AI và tuyên bố AI Disclosure.",
+      "core_definition_en": "A comprehensive quality-assurance protocol executed prior to Q1 journal submission across four mandatory layers: (1) cross-checking 100% of in-text citations against the Reference list to eliminate orphan citations and uncited entries; (2) verifying real DOIs and claim-to-source faithfulness; (3) auditing mathematical consistency of APA statistics (Statcheck); and (4) reviewing scholarly tone, AI cliches, and AI disclosure compliance.",
+      "core_definition_zh": "向 Q1 同行评审期刊投稿前执行的四层综合质检流程：(1) 100% 交叉核对正文引文与文末参考文献表，消除孤立引文（Orphan Citations）与未引条目（Uncited References）；(2) 核验真实 DOI 与论点忠实度；(3) 使用 Statcheck 复核 APA 统计报告一致性；(4) 审查学术文风、AI 套话与 AI 披露合规性。",
+      "operational_mechanism": "Tách tự động mọi trích dẫn dạng (Họ, Năm) hoặc Họ et al. (Năm) trong phần thân bài, so khớp khóa (Họ + Năm) với từng dòng trong mục References, đồng thời chạy song song Statcheck và phân tích Burstiness/MATTR để chấm điểm sẵn sàng nộp bài.",
+      "operational_mechanism_en": "Extracts in-text (Author, Year) and Author et al. (Year) keys from the manuscript body, cross-matches them against Reference list entries, and runs Statcheck alongside stylometric Burstiness/MATTR scoring to produce a submission-readiness score.",
+      "operational_mechanism_zh": "自动提取正文中的（作者，年份）引文键并与文末参考文献逐条比对，同步运行 Statcheck 与文体突发度/MATTR 评分以输出投稿就绪度得分。",
+      "benchmarks": "• 0 lỗi Orphan Citation (trích trong bài nhưng thiếu ở References) và 0 Uncited Reference.\n• 0 lỗi Decision Error trong Statcheck và 100% DOI xác thực trên Crossref/OpenAlex.",
+      "benchmarks_en": "• Zero orphan citations and zero uncited reference entries.\n• Zero Statcheck decision errors and 100% Crossref/OpenAlex DOI verification.",
+      "benchmarks_zh": "• 零孤立引文、零未引用参考文献。\n• Statcheck 零显著性反转错误且 100% 通过 Crossref/OpenAlex DOI 核验。",
+      "pitfalls": "• Nộp bản thảo có nhiều trích dẫn mồ côi hoặc sai số p-value dễ khiến tổng biên tập đánh giá nhóm tác giả cẩu thả (hoặc lạm dụng AI không kiểm duyệt) và từ chối ngay ở vòng Desk Reject.",
+      "pitfalls_en": "• Submitting manuscripts with orphan citations or statistical inconsistencies signals careless scholarship—or unreviewed AI drafting—and frequently triggers desk rejection.",
+      "pitfalls_zh": "• 手稿中出现大量孤立引文或统计报告矛盾会被编辑视为治学不严或盲目使用 AI，极易直接遭遇桌面拒稿（Desk Reject）。",
+      "seminal_citation": "American Psychological Association (APA). (2020). Publication manual of the American Psychological Association (7th ed.). American Psychological Association.",
+      "apa_reference": "American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.). American Psychological Association.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "statcheck-statistical-consistency",
+        "citation-misattribution-faithfulness",
+        "stylometric-burstiness-ai-prose",
+        "ai-hallucination"
+      ]
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
   "count": 1784,
-  "total_terms": 1788
+  "total_terms": 1789
 }

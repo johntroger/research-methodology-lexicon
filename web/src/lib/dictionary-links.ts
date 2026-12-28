@@ -401,6 +401,7 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
     { slug: "institutional-review-board-irb", labelVi: "IRB (Đạo đức nghiên cứu)", labelEn: "Institutional Review Board (IRB)", labelZh: "伦理审查委员会 (IRB)" },
   ],
   guides: [
+    { slug: "manuscript-pre-submission-audit", labelVi: "Tổng Kiểm toán Trước Nộp", labelEn: "Pre-Submission Audit", labelZh: "投稿前综合审计" },
     { slug: "statcheck-statistical-consistency", labelVi: "Statcheck (APA)", labelEn: "Statcheck Consistency", labelZh: "Statcheck 统计核验" },
     { slug: "citation-misattribution-faithfulness", labelVi: "Citation Faithfulness", labelEn: "Claim Faithfulness", labelZh: "引文论点忠实度" },
     { slug: "stylometric-burstiness-ai-prose", labelVi: "Burstiness & MATTR", labelEn: "Stylometric Burstiness", labelZh: "文体突发度与 MATTR" },

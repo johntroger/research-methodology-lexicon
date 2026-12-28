@@ -33,18 +33,13 @@ const WorkflowMapView = dynamic(() => import("@/components/ai-research/WorkflowM
 const AiToolsDirectoryView = dynamic(() => import("@/components/ai-research/AiToolsDirectoryView"), { ssr: false });
 const PromptLibraryView = dynamic(() => import("@/components/ai-research/PromptLibraryView"), { ssr: false });
 const DisclosureBuilderView = dynamic(() => import("@/components/ai-research/DisclosureBuilderView"), { ssr: false });
-const AiGuidesView = dynamic(() => import("@/components/ai-research/AiGuidesView"), { ssr: false });
-const LiveCitationVerifierPanel = dynamic(() => import("@/components/ai-research/LiveCitationVerifierPanel"), { ssr: false });
 const IrbPiiRedactorPanel = dynamic(() => import("@/components/ai-research/IrbPiiRedactorPanel"), { ssr: false });
 const HumanAiCoderLabPanel = dynamic(() => import("@/components/ai-research/HumanAiCoderLabPanel"), { ssr: false });
 const PromptQualityLinterPanel = dynamic(() => import("@/components/ai-research/PromptQualityLinterPanel"), { ssr: false });
-const RebuttalWorkbenchPanel = dynamic(() => import("@/components/ai-research/RebuttalWorkbenchPanel"), { ssr: false });
-const StatcheckAuditorPanel = dynamic(() => import("@/components/ai-research/StatcheckAuditorPanel"), { ssr: false });
-const ClaimFaithfulnessPanel = dynamic(() => import("@/components/ai-research/ClaimFaithfulnessPanel"), { ssr: false });
-const StylometryHeatmapPanel = dynamic(() => import("@/components/ai-research/StylometryHeatmapPanel"), { ssr: false });
 const LlmBatchCostSimulatorPanel = dynamic(() => import("@/components/ai-research/LlmBatchCostSimulatorPanel"), { ssr: false });
 const PromptStudioArchitectPanel = dynamic(() => import("@/components/ai-research/PromptStudioArchitectPanel"), { ssr: false });
 const CreditAuthorshipAuditorPanel = dynamic(() => import("@/components/ai-research/CreditAuthorshipAuditorPanel"), { ssr: false });
+const PreSubmissionAuditSuiteView = dynamic(() => import("@/components/ai-research/PreSubmissionAuditSuiteView"), { ssr: false });
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import {
   AiHubTab,
@@ -460,20 +455,13 @@ function AiResearchHubContent({
             </>
           )}
           {activeTab === "guides" && (
-            <>
-              <StatcheckAuditorPanel languageMode={siteLang} />
-              <ClaimFaithfulnessPanel languageMode={siteLang} onToast={showToast} />
-              <StylometryHeatmapPanel languageMode={siteLang} />
-              <LiveCitationVerifierPanel
-                languageMode={siteLang}
-                onAuditComplete={(summary) =>
-                  updatePassport({ citationsVerifiedSummary: summary })
-                }
-                onToast={showToast}
-              />
-              <RebuttalWorkbenchPanel languageMode={siteLang} onToast={showToast} />
-              <AiGuidesView languageMode={siteLang} onToast={showToast} />
-            </>
+            <PreSubmissionAuditSuiteView
+              languageMode={siteLang}
+              onAuditComplete={(summary) =>
+                updatePassport({ citationsVerifiedSummary: summary })
+              }
+              onToast={showToast}
+            />
           )}
         </main>
 
