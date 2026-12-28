@@ -380,6 +380,7 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
     { slug: "human-in-the-loop-ai", labelVi: "Human-in-the-Loop", labelEn: "Human-in-the-Loop (HITL)", labelZh: "人在回路 (HITL)" },
   ],
   tools: [
+    { slug: "multi-criteria-decision-analysis-mcda", labelVi: "Đánh giá đa tiêu chí (MCDA)", labelEn: "MCDA Decision Analysis", labelZh: "多准则决策分析 (MCDA)" },
     { slug: "retrieval-augmented-generation-rag", labelVi: "RAG", labelEn: "RAG", labelZh: "RAG" },
     { slug: "lost-in-the-middle-llm-context", labelVi: "Lost-in-the-Middle", labelEn: "Lost-in-the-Middle", labelZh: "上下文中间遗忘" },
     { slug: "zero-data-retention-zdr", labelVi: "Zero Data Retention (ZDR)", labelEn: "Zero Data Retention (ZDR)", labelZh: "零数据留存 (ZDR)" },

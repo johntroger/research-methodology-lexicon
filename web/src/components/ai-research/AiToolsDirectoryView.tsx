@@ -27,6 +27,7 @@ import {
 } from "@/lib/ai-research-data";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
+import AiToolStackWorkbenchPanel from "@/components/ai-research/AiToolStackWorkbenchPanel";
 import {
   AI_TOOL_CAT_ZH,
   AI_TOOL_ZH,
@@ -169,6 +170,12 @@ export default function AiToolsDirectoryView({
 
   return (
     <div className="space-y-8">
+      {/* MCDA WEIGHTED TOOL RANKER & PERSONAL AI STACK ARCHITECT */}
+      <AiToolStackWorkbenchPanel
+        languageMode={languageMode}
+        onHandoffToDisclosure={onHandoffToDisclosure}
+      />
+
       {/* INTERACTIVE STACK RECOMMENDER */}
       <section className="rounded-2xl bg-white dark:bg-slate-900 border border-cyan-200/90 dark:border-cyan-900/60 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-cyan-50/90 via-white to-teal-50/60 dark:from-cyan-950/35 dark:via-slate-900 dark:to-teal-950/20">

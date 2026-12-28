@@ -86727,10 +86727,57 @@
         "zero-data-retention-zdr",
         "preregistration"
       ]
+    },
+    {
+      "id": "multi-criteria-decision-analysis-mcda",
+      "term": "Multi-Criteria Decision Analysis (MCDA)",
+      "term_zh": "多准则决策分析 (MCDA)",
+      "vietnamese": "Phân tích Quyết định Đa tiêu chí (MCDA)",
+      "vietnamese_variants": [
+        "Đánh giá đa tiêu chí có trọng số",
+        "Weighted Scoring MCDA"
+      ],
+      "domain_tags": [
+        "Phương pháp Định lượng",
+        "Thiết kế Nghiên cứu",
+        "Khoa học Quản lý"
+      ],
+      "domain_tags_en": [
+        "Quantitative Methods",
+        "Research Design",
+        "Management Science"
+      ],
+      "domain_tags_zh": [
+        "定量研究方法",
+        "研究设计",
+        "管理科学"
+      ],
+      "category": "Quantitative & Econometric Methods",
+      "core_definition": "Khung phương pháp luận định lượng giúp đánh giá và xếp hạng minh bạch các phương án lựa chọn (phương pháp nghiên cứu, công cụ AI, chính sách hoặc mô hình) khi phải cân bằng đồng thời nhiều tiêu chí mâu thuẫn nhau (như độ chính xác, chi phí, bảo mật dữ liệu và thời gian) thông qua chuẩn hóa điểm số và trọng số ưu tiên.",
+      "core_definition_en": "A structured quantitative methodology for transparently scoring and ranking competing alternatives (research methods, AI tools, policies, or designs) across multiple conflicting criteria—such as accuracy, cost, privacy, and coverage—using normalized sub-scores and explicit preference weights.",
+      "core_definition_zh": "一种结构化定量决策方法，通过对冲突准则（如准确度、成本、数据隐私与覆盖范围）赋予显式权重并标准化评分，实现对候选研究方法、AI 工具或政策方案的透明排序。",
+      "operational_mechanism": "Chuẩn hóa điểm từng phương án i trên tiêu chí j về thang [0, 100], nhân với trọng số chuẩn hóa w_j (Σ w_j = 1) để tính điểm tổng hợp S_i = Σ w_j × s_{ij}, kết hợp phân tích độ nhạy khi thay đổi trọng số.",
+      "operational_mechanism_en": "Normalizes each alternative i on criterion j to [0, 100], aggregates weighted scores S_i = Σ w_j × s_{ij} (with Σ w_j = 1), and tests ranking stability via weight sensitivity analysis.",
+      "operational_mechanism_zh": "将各方案在每项准则上的表现标准化至 [0, 100]，按归一化权重 w_j（Σ w_j = 1）加权求和 S_i = Σ w_j × s_{ij}，并通过权重敏感性分析验证排序稳健性。",
+      "benchmarks": "• Khi áp dụng MCDA để chọn công cụ hoặc phương pháp nghiên cứu, cần công bố rõ bộ trọng số và ràng buộc cứng (hard constraints như chuẩn bảo mật IRB/ZDR).",
+      "benchmarks_en": "• When using MCDA for method or tool selection, explicitly report criterion weights and non-negotiable hard constraints (e.g., IRB/ZDR compliance).",
+      "benchmarks_zh": "• 运用 MCDA 遴选科研工具或方法时，应明确披露各项权重与不可妥协的硬性约束（如 IRB/ZDR 隐私底线）。",
+      "pitfalls": "• Áp đặt trọng số tùy tiện không kiểm tra độ nhạy hoặc để điểm cao ở tiêu chí 'giá rẻ' bù trừ cho vi phạm nghiêm trọng ở tiêu chí 'bảo mật IRB'.",
+      "pitfalls_en": "• Allowing high scores on cost to compensate for hard ethical/IRB failures (compensatory bias) without imposing non-compensatory constraints.",
+      "pitfalls_zh": "• 未设置非补偿性底线约束，导致“低成本”高分掩盖“IRB 隐私违规”致命缺陷。",
+      "seminal_citation": "Belton, V., & Stewart, T. J. (2002). Multiple criteria decision analysis: An integrated approach. Kluwer Academic Publishers.",
+      "apa_reference": "Belton, V., & Stewart, T. J. (2002). Multiple criteria decision analysis: An integrated approach. Kluwer Academic Publishers.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "ai-governance-research",
+        "zero-data-retention-zdr"
+      ]
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
   "count": 1784,
-  "total_terms": 1785
+  "total_terms": 1786
 }
