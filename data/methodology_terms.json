@@ -85889,10 +85889,130 @@
         "llm-as-a-judge",
         "prompt-engineering-research"
       ]
+    },
+    {
+      "id": "silicon-sampling-synthetic-respondents",
+      "term": "Silicon Sampling (Synthetic Respondents)",
+      "vietnamese": "Mẫu Giả lập LLM (Silicon Sampling)",
+      "vietnamese_variants": [
+        "Mẫu nhân tạo LLM",
+        "Synthetic Survey Respondents",
+        "Pre-test khảo sát bằng LLM"
+      ],
+      "domain_tags": [
+        "Phương pháp Định lượng",
+        "Nghiên cứu Khảo sát",
+        "AI trong Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Quantitative Methodology",
+        "Survey Research",
+        "AI in Research"
+      ],
+      "category": "Survey Research",
+      "core_definition": "Kỹ thuật sử dụng Mô hình Ngôn ngữ Lớn (LLM) được gán hồ sơ nhân khẩu học và bối cảnh (persona conditioning) để mô phỏng phản hồi khảo sát trước khi thu thập dữ liệu trên người thật (Argyle et al., 2023; Sarstedt et al., 2024). Trong nghiên cứu chuẩn Q1, Silicon Sampling chỉ được khuyến nghị làm công cụ tiền kiểm định (pre-testing) câu chữ và khám phá giả thuyết sơ bộ, tuyệt đối không thay thế dữ liệu người thật trong kiểm định thực nghiệm.",
+      "core_definition_en": "A technique that prompts Large Language Models (LLMs) conditioned on demographic and contextual personas to simulate survey responses prior to human fielding (Argyle et al., 2023; Sarstedt et al., 2024). Under Q1 standards, silicon sampling is appropriate for wording pre-tests and exploratory piloting, but must never replace human participants in empirical hypothesis testing.",
+      "operational_mechanism": "1. Xây dựng tập hồ sơ đa dạng phản ánh phân bố tổng thể mục tiêu.\n2. Cho LLM đóng vai từng hồ sơ trả lời bảng hỏi dự thảo kèm giải thích cách hiểu từng câu (simulated cognitive interviewing).\n3. Phát hiện các câu hỏi đa nghĩa, dẫn dắt hoặc dễ hiểu lầm giữa các phân khúc.\n4. Hiệu chỉnh bảng hỏi rồi tiến hành khảo sát chính thức trên người thật.",
+      "operational_mechanism_en": "1. Construct diverse persona profiles mirroring the target population.\n2. Prompt the LLM to complete the draft instrument while explaining item interpretations (simulated cognitive interviewing).\n3. Flag ambiguous, double-barreled, or culturally misaligned wording.\n4. Revise items and field the final survey exclusively on real human respondents.",
+      "benchmarks": "Chỉ sử dụng ở pha Pre-test / Pilot; không bao giờ gộp chung dữ liệu giả lập với dữ liệu người thật (synthetic data contamination); nếu dùng mô phỏng trong nghiên cứu phương pháp luận phải báo cáo độ lệch phân phối (variance collapse / WEIRD bias) so với mẫu người thật.",
+      "benchmarks_en": "Restrict to pre-testing and instrument piloting; never pool synthetic responses with human data; when evaluated methodologically, report variance collapse and demographic bias relative to human benchmarks.",
+      "pitfalls": "Dùng phản hồi sinh bởi LLM để thay thế hoặc 'độn' thêm vào mẫu khảo sát thực nghiệm — đây là hành vi bịa đặt dữ liệu (data fabrication) dẫn đến từ chối ngay hoặc rút bài (retraction). Ngoài ra, LLM thường có phương sai câu trả lời hẹp hơn người thật (homogenization bias).",
+      "pitfalls_en": "Substituting or padding empirical survey samples with LLM-generated responses constitutes data fabrication and triggers desk-rejection or retraction. LLM personas also exhibit artificially narrow variance (homogenization bias).",
+      "seminal_citation": "Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., & Wingate, D. (2023). Out of one, many: Using language models to simulate human samples. Political Analysis, 31(3), 337–351.",
+      "apa_reference": "Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., & Wingate, D. (2023). Out of one, many: Using language models to simulate human samples. Political Analysis, 31(3), 337–351. / Sarstedt, M., Adler, S. J., Ringle, C. M., Cho, G., Diamantopoulos, A., Hwang, H., & Liengaard, B. D. (2024). Same same but different: Using generative AI to simulate human respondents. Journal of the Academy of Marketing Science.",
+      "related_terms": [
+        "total-survey-error-tse",
+        "cognitive-interviewing-tourangeau",
+        "ai-disclosure-statement"
+      ],
+      "stt": 94,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
+    },
+    {
+      "id": "attention-check-instructed-response-item",
+      "term": "Attention Check (Instructed Response Item)",
+      "vietnamese": "Câu hỏi Kiểm tra Chú ý",
+      "vietnamese_variants": [
+        "Câu hỏi bẫy chú ý",
+        "Instructed Response Item (IRI)",
+        "Instructional Manipulation Check (IMC)"
+      ],
+      "domain_tags": [
+        "Nghiên cứu Khảo sát",
+        "Làm sạch Dữ liệu",
+        "Phương pháp Định lượng"
+      ],
+      "domain_tags_en": [
+        "Survey Research",
+        "Data Cleaning",
+        "Quantitative Methodology"
+      ],
+      "category": "Survey Research",
+      "core_definition": "Các câu hỏi kiểm soát chất lượng được chèn xen kẽ vào bảng hỏi khảo sát nhằm phát hiện người trả lời cẩu thả (careless/insufficient-effort responding) hoặc bot tự động (Meade & Craig, 2012), phổ biến nhất là dạng Instructed Response Item (ví dụ: 'Để đảm bảo chất lượng dữ liệu, vui lòng chọn mức Hoàn toàn đồng ý cho dòng này').",
+      "core_definition_en": "Quality-control items embedded within questionnaires to detect careless/insufficient-effort responding and automated bots (Meade & Craig, 2012), most commonly Instructed Response Items (e.g., 'To verify data quality, please select Strongly Agree for this item').",
+      "operational_mechanism": "Đặt 1–2 câu Instructed Response Item (IRI) hòa lẫn tự nhiên vào ma trận Likert (1 câu mỗi ~25–30 mục hỏi). Kết hợp với kiểm tra thời gian hoàn thành (speeding < 2 giây/mục), chỉ số LongString (straight-lining) và câu hỏi mở chống bot AI trước khi quyết định loại phiếu.",
+      "operational_mechanism_en": "Embed 1–2 Instructed Response Items naturally inside Likert matrices (roughly 1 per 25–30 items). Pair with completion-time checks (speeding < 2s/item), LongString straight-lining indices, and open-ended bot screening before excluding respondents.",
+      "benchmarks": "Tỷ lệ không đạt thường dao động 5%–15% trên các nền tảng trực tuyến (Prolific, MTurk, panel thương mại); chỉ loại những phiếu sai ≥ 1 IRI rõ ràng hoặc kết hợp đa chỉ báo (Meade & Craig, 2012; Kung et al., 2018); bắt buộc báo cáo rõ tỷ lệ loại và kiểm tra độ nhạy có/không có phiếu bị loại.",
+      "benchmarks_en": "Typical failure rates range from 5%–15% on online panels; exclude respondents failing clear IRIs or multiple quality flags (Meade & Craig, 2012; Kung et al., 2018); transparently report exclusion counts and sensitivity checks.",
+      "pitfalls": "Dùng câu hỏi bẫy quá lắt léo (trick questions) làm loại nhầm người trả lời thật sự cẩn thận, hoặc chỉ dùng mỗi IRI đơn giản mà bỏ qua việc bot LLM hiện đại đã có thể đọc hiểu và vượt qua IRI cơ bản.",
+      "pitfalls_en": "Using overly tricky wording that screens out attentive human respondents, or relying solely on basic IRIs that modern LLM-powered survey bots can now easily pass.",
+      "seminal_citation": "Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455.",
+      "apa_reference": "Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455. / Kung, F. Y. H., Kwok, N., & Brown, D. J. (2018). Are attention check questions a threat to scale validity? Applied Psychology, 67(2), 264–283.",
+      "related_terms": [
+        "acquiescence-bias-straightlining",
+        "total-survey-error-tse",
+        "mahalanobis-distance"
+      ],
+      "stt": 95,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
+    },
+    {
+      "id": "back-translation-cross-cultural-adaptation",
+      "term": "Back-Translation & Cross-Cultural Adaptation",
+      "vietnamese": "Dịch ngược & Thích nghi Văn hóa Thang đo",
+      "vietnamese_variants": [
+        "Dịch xuôi – dịch ngược",
+        "Brislin Back-Translation",
+        "Thích nghi thang đo đa văn hóa"
+      ],
+      "domain_tags": [
+        "Đo lường & Thang đo",
+        "Nghiên cứu Khảo sát",
+        "Phương pháp Định lượng"
+      ],
+      "domain_tags_en": [
+        "Measurement & Psychometrics",
+        "Survey Research",
+        "Quantitative Methodology"
+      ],
+      "category": "Measurement & Psychometrics",
+      "core_definition": "Quy trình chuẩn hóa chuyển ngữ bảng hỏi từ ngôn ngữ gốc (thường là tiếng Anh) sang ngôn ngữ mục tiêu (ví dụ tiếng Việt) thông qua các bước dịch xuôi độc lập, dịch ngược mù (blind back-translation), đối chiếu tương đương ngữ nghĩa–khái niệm bởi hội đồng chuyên gia và phỏng vấn nhận thức thử nghiệm (Brislin, 1970; Beaton et al., 2000).",
+      "core_definition_en": "A rigorous protocol for adapting survey instruments from a source language into a target language via independent forward translations, blind back-translation, expert-committee semantic reconciliation, and cognitive debriefing (Brislin, 1970; Beaton et al., 2000).",
+      "operational_mechanism": "1. Hai dịch giả song ngữ độc lập dịch xuôi (Forward Translation).\n2. Tổng hợp thành bản dịch chung.\n3. Dịch giả độc lập khác (không thấy bản gốc) dịch ngược lại tiếng Anh (Blind Back-Translation).\n4. Hội đồng chuyên gia (có thể dùng AI hỗ trợ đối chiếu sắc thái) xử lý sai lệch ngữ nghĩa.\n5. Phỏng vấn nhận thức (Cognitive Interviewing) với 10–15 người thuộc tổng thể mục tiêu.",
+      "operational_mechanism_en": "1. Two independent bilingual forward translations.\n2. Synthesis into a reconciled draft.\n3. Blind back-translation into the source language by an independent translator.\n4. Expert committee review (optionally aided by AI semantic-drift audits) to reconcile discrepancies.\n5. Cognitive debriefing with 10–15 target respondents.",
+      "benchmarks": "Đạt tương đương trên 4 chiều của Beaton et al. (2000): Ngữ nghĩa (Semantic), Thành ngữ (Idiomatic), Trải nghiệm (Experiential) và Khái niệm (Conceptual); báo cáo rõ số mục hỏi phải điều chỉnh ngôn từ sau phỏng vấn thử.",
+      "benchmarks_en": "Establish equivalence across Beaton et al.'s (2000) four dimensions: Semantic, Idiomatic, Experiential, and Conceptual; document any item phrasing adjustments made after cognitive debriefing.",
+      "pitfalls": "Dịch từng từ (word-for-word) bằng máy dịch mà không thẩm định sắc thái văn hóa bản địa, dẫn đến câu hỏi gượng gạo hoặc đo lệch khái niệm gốc.",
+      "pitfalls_en": "Relying on literal machine translation without cultural reconciliation, producing awkward phrasing or construct drift in the target population.",
+      "seminal_citation": "Brislin, R. W. (1970). Back-translation for cross-cultural research. Journal of Cross-Cultural Psychology, 1(3), 185–216.",
+      "apa_reference": "Brislin, R. W. (1970). Back-translation for cross-cultural research. Journal of Cross-Cultural Psychology, 1(3), 185–216. / Beaton, D. E., Bombardier, C., Guillemin, F., & Ferraz, M. B. (2000). Guidelines for the process of cross-cultural adaptation of self-report measures. Spine, 25(24), 3186–3191.",
+      "related_terms": [
+        "cognitive-interviewing-tourangeau",
+        "construct-validity",
+        "likert-scale"
+      ],
+      "stt": 96,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
-  "count": 1759,
-  "total_terms": 1764
+  "count": 1767,
+  "total_terms": 1767
 }

@@ -55,6 +55,7 @@ import {
 } from "@/lib/research-methods-data";
 import { getMethodEnrichment } from "@/lib/research-methods-enrichment";
 import { getMethodCodePack } from "@/lib/research-methods-code-templates";
+import SurveyAiStudio from "@/components/research-methods/SurveyAiStudio";
 
 interface ResearchMethodDetailViewProps {
   method: ResearchMethodItem;
@@ -713,6 +714,11 @@ export default function ResearchMethodDetailView({
                   </div>
                 )}
               </section>
+
+              {/* Flagship Survey × AI Deep Studio (Exclusive to survey-research) */}
+              {method.slug === "survey-research" && (
+                <SurveyAiStudio languageMode={siteLang} topic={userTopic} />
+              )}
 
               {/* DEEP Q1 DETAILS: Sample/Data + Empirical Benchmarks */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

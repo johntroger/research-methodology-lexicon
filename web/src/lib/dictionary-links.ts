@@ -19,8 +19,12 @@ export interface DictionaryLinkItem {
 export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
   "survey-research": [
     { slug: "total-survey-error-tse", labelVi: "Total Survey Error (TSE)", labelEn: "Total Survey Error (TSE)", labelZh: "总调查误差 (TSE)" },
+    { slug: "silicon-sampling-synthetic-respondents", labelVi: "Silicon Sampling (LLM Pre-test)", labelEn: "Silicon Sampling (LLM Pre-test)", labelZh: "硅基抽样 (Silicon Sampling)" },
+    { slug: "attention-check-instructed-response-item", labelVi: "Attention Check (IRI)", labelEn: "Attention Check (IRI)", labelZh: "注意力检验题 (IRI)" },
+    { slug: "back-translation-cross-cultural-adaptation", labelVi: "Back-Translation", labelEn: "Back-Translation", labelZh: "回译与跨文化调适" },
     { slug: "common-method-bias", labelVi: "Common Method Bias (CMB)", labelEn: "Common Method Bias (CMB)", labelZh: "共同方法偏差 (CMB)" },
     { slug: "acquiescence-bias-straightlining", labelVi: "Straightlining", labelEn: "Straightlining", labelZh: "直线敷衍作答" },
+    { slug: "non-response-bias", labelVi: "Non-Response Bias", labelEn: "Non-Response Bias", labelZh: "无回应偏差" },
   ],
   "cb-sem-pls-sem": [
     { slug: "partial-least-squares-sem-pls-sem", labelVi: "PLS-SEM", labelEn: "PLS-SEM", labelZh: "PLS-SEM" },
