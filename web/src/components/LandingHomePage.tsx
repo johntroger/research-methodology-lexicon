@@ -505,9 +505,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   </h1>
                   <p className="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     {tx({
-                      vi: "Thiết kế chuyên biệt cho Nghiên cứu sinh Tiến sĩ, Học viên Cao học, Giảng viên và Phản biện quốc tế. Tích hợp 6 trụ cột học thuật: Từ điển Thuật ngữ Q1, Thẩm định Tạp chí Scopus/WoS/HĐGSNN, Kho Dữ liệu Mở, Research Lab 6 bước, AI trong Nghiên cứu và 26 Phương pháp Nghiên cứu.",
-                      en: "Engineered for doctoral candidates, lecturers, and empirical researchers. Unifying 6 academic pillars: Q1 Methodology Lexicon, Scopus/WoS/ABDC/HDGSNN Journal Verifier, Open Research Datasets, 6-Step Research Lab, AI in Research Hub, and 26 Research Methods.",
-                      zh: "专为博士研究生、硕士生、高校教师与国际审稿人打造。一站式整合六大学术支柱：Q1 方法术语词典、Scopus/WoS/ABDC 期刊核验、开放研究数据集、6 步科研实验室、AI 科研中心与 26 种主流研究方法。",
+                      vi: "Thiết kế chuyên biệt cho Nghiên cứu sinh Tiến sĩ, Học viên Cao học, Giảng viên và Phản biện quốc tế. Tích hợp 6 trụ cột học thuật: Từ điển Thuật ngữ Q1, Thẩm định Tạp chí Scopus/WoS/HĐGSNN, Kho Dữ liệu Mở, Research Lab 6 bước, AI trong Nghiên cứu và 32 Phương pháp Nghiên cứu.",
+                      en: "Engineered for doctoral candidates, lecturers, and empirical researchers. Unifying 6 academic pillars: Q1 Methodology Lexicon, Scopus/WoS/ABDC/HDGSNN Journal Verifier, Open Research Datasets, 6-Step Research Lab, AI in Research Hub, and 32 Research Methods.",
+                      zh: "专为博士研究生、硕士生、高校教师与国际审稿人打造。一站式整合六大学术支柱：Q1 方法术语词典、Scopus/WoS/ABDC 期刊核验、开放研究数据集、6 步科研实验室、AI 科研中心与 32 种主流研究方法。",
                     })}
                   </p>
                 </div>
@@ -631,9 +631,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                     </div>
                     <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">
                       {tx({
-                        vi: "26 PP · 1.000+ Dữ liệu",
-                        en: "26 Methods · 1,000+ Data",
-                        zh: "26 方法 · 1,000+ 数据",
+                        vi: "32 PP · 1.000+ Dữ liệu",
+                        en: "32 Methods · 1,000+ Data",
+                        zh: "32 方法 · 1,000+ 数据",
                       })}
                     </div>
                   </div>
@@ -958,9 +958,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">
                 {tx({
-                  vi: "Liên thông trọn vẹn từ từ điển thuật ngữ, thẩm định tạp chí, dữ liệu mở, xưởng tổng quan SLR, AI có trách nhiệm đến phòng lab 26 phương pháp Q1.",
-                  en: "Move seamlessly across the methodology lexicon, journal verification, open datasets, 6-step SLR workbench, responsible AI hub, and 26 Q1 methods.",
-                  zh: "无缝衔接术语词典、期刊核验、开放数据集、6 步 SLR 实验室、负责任 AI 中心与 26 种 Q1 研究方法。",
+                  vi: "Liên thông trọn vẹn từ từ điển thuật ngữ, thẩm định tạp chí, dữ liệu mở, xưởng tổng quan SLR, AI có trách nhiệm đến phòng lab 32 phương pháp Q1.",
+                  en: "Move seamlessly across the methodology lexicon, journal verification, open datasets, 6-step SLR workbench, responsible AI hub, and 32 Q1 methods.",
+                  zh: "无缝衔接术语词典、期刊核验、开放数据集、6 步 SLR 实验室、负责任 AI 中心与 32 种 Q1 研究方法。",
                 })}
               </p>
             </div>
@@ -1181,9 +1181,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   </div>
                   <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition mb-2">
                     {tx({
-                      vi: "Phòng Lab 26 Phương pháp Q1",
-                      en: "26 Q1 Research Methods Lab",
-                      zh: "26 种 Q1 研究方法实验室",
+                      vi: "Phòng Lab 32 Phương pháp Q1",
+                      en: "32 Q1 Research Methods Lab",
+                      zh: "32 种 Q1 研究方法实验室",
                     })}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -1635,9 +1635,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
                 {tx({
-                  vi: `Từ điển ${stats.termsCount.toLocaleString("vi-VN")}+ thuật ngữ, 31.700+ tạp chí Scopus/WoS, 1.000+ bộ dữ liệu mở, Research Lab và 26 phương pháp Q1.`,
-                  en: `${stats.termsCount.toLocaleString("en-US")}+ lexicon terms, 31,700+ Scopus/WoS journals, 1,000+ open datasets, Research Lab, and 26 Q1 methods.`,
-                  zh: `一站集成 ${stats.termsCount.toLocaleString("zh-CN")}+ 术语、31,700+ Scopus/WoS 期刊、1,000+ 开放数据集、科研实验室与 26 种 Q1 研究方法。`,
+                  vi: `Từ điển ${stats.termsCount.toLocaleString("vi-VN")}+ thuật ngữ, 31.700+ tạp chí Scopus/WoS, 1.000+ bộ dữ liệu mở, Research Lab và 32 phương pháp Q1.`,
+                  en: `${stats.termsCount.toLocaleString("en-US")}+ lexicon terms, 31,700+ Scopus/WoS journals, 1,000+ open datasets, Research Lab, and 32 Q1 methods.`,
+                  zh: `一站集成 ${stats.termsCount.toLocaleString("zh-CN")}+ 术语、31,700+ Scopus/WoS 期刊、1,000+ 开放数据集、科研实验室与 32 种 Q1 研究方法。`,
                 })}
               </p>
             </div>
@@ -1664,9 +1664,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                 <Compass size={16} className="text-amber-600 dark:text-amber-400" />
                 <span>
                   {tx({
-                    vi: "26 Phương pháp Q1",
-                    en: "26 Q1 Methods",
-                    zh: "26 种研究方法",
+                    vi: "32 Phương pháp Q1",
+                    en: "32 Q1 Methods",
+                    zh: "32 种研究方法",
                   })}
                 </span>
               </Link>

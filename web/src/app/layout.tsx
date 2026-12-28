@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
     zh: {
       title: "科研方法生态系统 | 开放学术研究平台",
       description:
-        "开放式科学研究方法平台：涵盖 Scopus/WoS/ABDC 期刊核验、1,000+ 开放科研数据集、26 种主流研究方法、AI 科研工具与合规声明，以及 APA 7th / BibTeX 引用规范。",
+        "开放式科学研究方法平台：涵盖 Scopus/WoS/ABDC 期刊核验、1,000+ 开放科研数据集、32 种主流研究方法、AI 科研工具与合规声明，以及 APA 7th / BibTeX 引用规范。",
       siteName: "科研方法生态系统",
     },
   }[locale];
