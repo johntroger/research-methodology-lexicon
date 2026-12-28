@@ -60,6 +60,7 @@ import SemAiStudio from "@/components/research-methods/SemAiStudio";
 import RegressionHlmAiStudio from "@/components/research-methods/RegressionHlmAiStudio";
 import ScalePsychometricsAiStudio from "@/components/research-methods/ScalePsychometricsAiStudio";
 import PanelTimeSeriesAiStudio from "@/components/research-methods/PanelTimeSeriesAiStudio";
+import RctAiStudio from "@/components/research-methods/RctAiStudio";
 
 interface ResearchMethodDetailViewProps {
   method: ResearchMethodItem;
@@ -734,6 +735,9 @@ export default function ResearchMethodDetailView({
               )}
               {method.slug === "panel-time-series" && (
                 <PanelTimeSeriesAiStudio languageMode={siteLang} topic={userTopic} />
+              )}
+              {method.slug === "randomized-controlled-trials" && (
+                <RctAiStudio languageMode={siteLang} topic={userTopic} />
               )}
 
               {/* DEEP Q1 DETAILS: Sample/Data + Empirical Benchmarks */}

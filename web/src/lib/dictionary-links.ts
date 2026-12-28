@@ -72,10 +72,14 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
   ],
   "randomized-controlled-trials": [
     { slug: "randomized-controlled-trial", labelVi: "Randomized Controlled Trial (RCT)", labelEn: "Randomized Controlled Trial (RCT)", labelZh: "随机对照实验 (RCT)" },
-    { slug: "cohens-d", labelVi: "Cohen's d", labelEn: "Cohen's d", labelZh: "Cohen's d 效应量" },
-    { slug: "preregistration", labelVi: "Preregistration", labelEn: "Preregistration", labelZh: "研究预注册" },
-    { slug: "causal-forest", labelVi: "Causal Forest", labelEn: "Causal Forest", labelZh: "因果森林 (Causal Forest)" },
-    { slug: "double-machine-learning", labelVi: "Double Machine Learning", labelEn: "Double Machine Learning", labelZh: "双重机器学习 (Double ML)" },
+    { slug: "cuped-variance-reduction-lin-estimator", labelVi: "CUPED & Lin (2013) ATE", labelEn: "CUPED & Lin (2013) ATE", labelZh: "CUPED 与 Lin (2013) 方差缩减" },
+    { slug: "experimenter-demand-effects", labelVi: "Experimenter Demand (EDE)", labelEn: "Experimenter Demand Effects", labelZh: "实验者需求效应 (EDE)" },
+    { slug: "manipulation-check-measure", labelVi: "Manipulation Check", labelEn: "Manipulation Check", labelZh: "操纵检验" },
+    { slug: "intention-to-treat-analysis", labelVi: "ITT vs. LATE", labelEn: "Intention-to-Treat (ITT)", labelZh: "意向性治疗分析 (ITT)" },
+    { slug: "stable-unit-treatment-value-sutva", labelVi: "SUTVA", labelEn: "SUTVA Assumption", labelZh: "SUTVA 稳定性假设" },
+    { slug: "attrition-bias", labelVi: "Differential Attrition", labelEn: "Attrition Bias", labelZh: "差异化样本流失" },
+    { slug: "preregistration", labelVi: "Preregistration (OSF)", labelEn: "Preregistration", labelZh: "研究预注册" },
+    { slug: "causal-forest", labelVi: "Causal Forest (CATE)", labelEn: "Causal Forest (CATE)", labelZh: "因果森林 (Causal Forest)" },
   ],
   "difference-in-differences": [
     { slug: "difference-in-differences", labelVi: "Difference-in-Differences (DID)", labelEn: "Difference-in-Differences (DID)", labelZh: "双重差分法 (DID)" },

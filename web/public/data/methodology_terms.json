@@ -86330,10 +86330,90 @@
       "tier": "flagship",
       "is_flagship": true,
       "expert_status": "verified"
+    },
+    {
+      "id": "cuped-variance-reduction-lin-estimator",
+      "term": "CUPED & Lin (2013) Covariate-Adjusted ATE",
+      "vietnamese": "Giảm Phương sai CUPED & Ước lượng Lin (2013)",
+      "vietnamese_variants": [
+        "CUPED (Controlled-Experiment Using Pre-Experiment Data)",
+        "Lin (2013) Covariate Adjustment",
+        "Hiệu chỉnh hiệp biến trong RCT"
+      ],
+      "domain_tags": [
+        "Suy luận Nhân quả & Thực nghiệm",
+        "Thử nghiệm RCT",
+        "Kinh tế lượng"
+      ],
+      "domain_tags_en": [
+        "Causal Inference & Experiments",
+        "Randomized Controlled Trials",
+        "Econometrics"
+      ],
+      "category": "Causal Inference & Experiments",
+      "core_definition": "Kỹ thuật kinh tế lượng hiện đại giúp tăng mạnh công suất thống kê (statistical power) và giảm sai số chuẩn trong thử nghiệm RCT/A/B Testing bằng cách tận dụng các biến tiền thí nghiệm (pre-treatment covariates, đặc biệt là biến kết quả trước can thiệp Y_pre) mà không gây thiên lệch ước lượng ATE (Lin, 2013; Deng et al., 2013). Lin (2013) chứng minh rằng hồi quy Y theo D, biến tiền xử lý đã trừ trung bình (X - X̄) và tích tương tác D*(X - X̄) với sai số chuẩn HC2 luôn có phương sai nhỏ hơn hoặc bằng hiệu trung bình thuần túy.",
+      "core_definition_en": "A modern variance-reduction estimator for RCTs and A/B tests that leverages pre-treatment covariates (especially pre-experiment outcome Y_pre) to shrink standard errors and boost power without biasing the ATE (Lin, 2013; Deng et al., 2013). Lin's (2013) interacted regression Y ~ D + (X - X̄) + D*(X - X̄) with HC2 SEs is asymptotically guaranteed to improve or preserve precision.",
+      "operational_mechanism": "1. Thu thập các biến tiền xử lý (pre-treatment covariates / baseline Y_pre) trước khi phân nhóm ngẫu nhiên.\n2. Khử trung bình các biến X (mean-centering) rồi ước lượng mô hình `estimatr::lm_lin(Y ~ D, covariates = ~ Y_pre + X1)` hoặc CUPED Y_adj = Y - theta * (Y_pre - mean(Y_pre)).\n3. Mức giảm phương sai tỷ lệ thuận với (1 - R²_pre): nếu tương quan tiền–hậu thí nghiệm r = 0.70, cỡ mẫu cần thiết giảm gần 50%.",
+      "operational_mechanism_en": "1. Measure baseline covariates (especially pre-treatment Y_pre) prior to randomization.\n2. Estimate Lin's (2013) interacted model `estimatr::lm_lin(Y ~ D, covariates = ~ Y_pre + X1)` or CUPED Y_adj = Y - theta*(Y_pre - mean(Y_pre)).\n3. Variance drops by factor (1 - R^2_pre): a pre-post correlation of r = 0.70 cuts required sample size nearly in half.",
+      "benchmarks": "Chỉ được đưa biến đo TRƯỚC khi phân nhóm ngẫu nhiên (strictly pre-treatment); sử dụng sai số chuẩn HC2/HC3; đăng ký trước tập hiệp biến trong Pre-Analysis Plan (PAP) để tránh cherry-picking.",
+      "benchmarks_en": "Include strictly pre-treatment covariates only; pair with HC2/HC3 robust SEs; pre-specify covariate adjustment in the Pre-Analysis Plan (PAP) to prevent specification searching.",
+      "pitfalls": "Đưa biến đo SAU khi can thiệp (post-treatment variables) vào hiệu chỉnh — gây Post-Treatment Bias phá vỡ suy luận nhân quả; hoặc dùng biến kết quả tiền thí nghiệm bị ảnh hưởng bởi thông báo trước can thiệp (anticipation).",
+      "pitfalls_en": "Adjusting for post-treatment covariates (inducing post-treatment bias) or selecting covariates after peeking at treatment-effect p-values.",
+      "seminal_citation": "Lin, W. (2013). Agnostic notes on regression adjustments to experimental data: Reexamining Freedman's critique. Annals of Applied Statistics, 7(1), 295–318.",
+      "apa_reference": "Lin, W. (2013). Agnostic notes on regression adjustments to experimental data: Reexamining Freedman's critique. Annals of Applied Statistics, 7(1), 295–318. / Deng, A., Xu, Y., Kohavi, R., & Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. WSDM 2013.",
+      "related_terms": [
+        "randomized-controlled-trial",
+        "sample-size-determination-via-power-analysis",
+        "bad-controls-causal-inference"
+      ],
+      "stt": 105,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
+    },
+    {
+      "id": "experimenter-demand-effects",
+      "term": "Experimenter Demand Effects (EDE)",
+      "vietnamese": "Hiệu ứng Kỳ vọng của Nhà Thực nghiệm (EDE)",
+      "vietnamese_variants": [
+        "Demand Effects trong Thí nghiệm",
+        "Thiên lệch đoán ý nhà nghiên cứu",
+        "de Quidt et al. (2018) Demand Bounds"
+      ],
+      "domain_tags": [
+        "Suy luận Nhân quả & Thực nghiệm",
+        "Kinh tế học Hành vi",
+        "Tâm lý học"
+      ],
+      "domain_tags_en": [
+        "Causal Inference & Experiments",
+        "Behavioral Economics",
+        "Psychology"
+      ],
+      "category": "Causal Inference & Experiments",
+      "core_definition": "Thiên lệch hành vi xảy ra khi người tham gia thí nghiệm suy đoán được giả thuyết hoặc mục đích của nhà nghiên cứu từ các tín hiệu trong kịch bản kích thích (stimuli) rồi tự thay đổi câu trả lời để 'làm hài lòng' hoặc 'chống lại' kỳ vọng đó (Zizzo, 2010; de Quidt, Haushofer, & Roth, 2018).",
+      "core_definition_en": "Behavioral bias occurring when experimental participants infer the researcher's hypothesis from cues in the instructions or stimuli and alter their responses to confirm or resist perceived expectations (Zizzo, 2010; de Quidt, Haushofer, & Roth, 2018).",
+      "operational_mechanism": "Phòng ngừa và đo lường EDE bằng: (1) Thiết kế Between-Subjects thay vì Within-Subjects cho các can thiệp nhạy cảm; (2) Dùng thước đo hành vi có khuyến khích thực (incentivized choices / real effort) thay vì chỉ hỏi ý định tự báo cáo; (3) Che giấu mục đích bằng câu hỏi đệm (filler tasks) và đánh giá cận biên bằng phương pháp de Quidt et al. (2018) Demand Treatments.",
+      "operational_mechanism_en": "Mitigate and bound EDE via: (1) between-subjects rather than within-subjects designs for transparent manipulations; (2) incentivized behavioral outcomes over purely hypothetical intentions; (3) neutral cover framing and de Quidt et al. (2018) demand-bound treatments.",
+      "benchmarks": "Trong các thí nghiệm kịch bản (vignette) tạo bởi AI, bắt buộc kiểm tra tính trung lập, độ dài tương đương giữa các nhóm (word-count & readability parity) và bổ sung câu hỏi mở cuối bài kiểm tra đoán giả thuyết (suspicion probe).",
+      "benchmarks_en": "For AI-crafted vignette experiments, enforce word-count, tone, and visual-complexity parity across arms and include an end-of-study hypothesis-guessing suspicion probe.",
+      "pitfalls": "Tạo kịch bản nhóm xử lý dài gấp đôi, nhiều hình ảnh bóng bẩy hơn nhóm đối chứng (confounded stimuli), hoặc hỏi Manipulation Check ngay TRƯỚC biến kết quả Y làm lộ mục đích thí nghiệm.",
+      "pitfalls_en": "Confusing treatment content with length/polish asymmetries across arms, or placing the manipulation check BEFORE the primary outcome Y (priming demand effects).",
+      "seminal_citation": "de Quidt, J., Haushofer, J., & Roth, C. (2018). Measuring and bounding experimenter demand. American Economic Review, 108(11), 3266–3302.",
+      "apa_reference": "de Quidt, J., Haushofer, J., & Roth, C. (2018). Measuring and bounding experimenter demand. American Economic Review, 108(11), 3266–3302. / Zizzo, D. J. (2010). Experimenter demand effects in economic experiments. Experimental Economics, 13(1), 75–98.",
+      "related_terms": [
+        "randomized-controlled-trial",
+        "manipulation-check-measure",
+        "vignette-technique-in-survey-interviews"
+      ],
+      "stt": 106,
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified"
     }
   ],
   "last_updated": "2026-12-28",
   "version": "11.1-research-lab-lexicon-enriched",
-  "count": 1775,
-  "total_terms": 1775
+  "count": 1777,
+  "total_terms": 1777
 }
