@@ -23,6 +23,8 @@ import {
   Eye,
   Scale,
   Award,
+  Maximize2,
+  Minimize2,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import GlossaryLink from "@/components/GlossaryLink";
@@ -73,7 +75,34 @@ export default function SocialExperimentStudio({
   const [disciplineId, setDisciplineId] =
     useState<SocialDisciplineId>("marketing");
   const [isSandboxOpen, setIsSandboxOpen] = useState<boolean>(false);
+  const [isFullscreenMode, setIsFullscreenMode] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      if (!document.fullscreenElement) setIsFullscreenMode(false);
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!isFullscreenMode) {
+        setIsFullscreenMode(true);
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+      } else {
+        setIsFullscreenMode(false);
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      }
+    } catch {
+      // Fallback: CSS fixed inset-0 fullscreen still works even if browser blocks Fullscreen API
+    }
+  };
 
   const preset = useMemo(
     () =>
@@ -343,120 +372,127 @@ export default function SocialExperimentStudio({
   }, [analysisRes.floodlightPoints]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#060A12] text-slate-900 dark:text-slate-100 flex flex-col">
-      <SiteHeader />
+    <div
+      className={`w-full flex flex-col bg-slate-50 dark:bg-[#050811] text-slate-900 dark:text-slate-100 ${
+        isFullscreenMode
+          ? "fixed inset-0 z-50 h-screen overflow-hidden"
+          : "min-h-screen lg:h-screen lg:overflow-hidden"
+      }`}
+    >
+      {!isFullscreenMode && <SiteHeader />}
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6">
-        {/* Hero Banner & Dual-Perspective Sandbox Trigger */}
-        <section className="rounded-3xl border border-teal-200/90 dark:border-teal-900/70 bg-gradient-to-br from-white via-teal-50/50 to-emerald-50/60 dark:from-slate-900 dark:via-teal-950/30 dark:to-slate-900 p-5 sm:p-7 shadow-xs space-y-5">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-2 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-teal-600/10 dark:bg-teal-400/10 border border-teal-300/60 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-[11px] font-bold tracking-wide uppercase">
-                <FlaskConical size={13} />
-                <span>
-                  {tx({
-                    vi: "Phòng Thí nghiệm Khoa học Xã hội Thực chiến (Chuẩn Tạp chí Q1 / FT50)",
-                    en: "Social Science Experimentation Studio (Q1 / FT50 Journal Standard)",
-                    zh: "社会科学实验研究实战工作台（Q1 / FT50 顶刊标准）",
-                  })}
-                </span>
-              </div>
-              <h1 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900 dark:text-white leading-snug">
+      {/* Compact Full-Width Studio Top Toolbar, 9-Discipline Switcher & 6-Station Stepper */}
+      <div className="shrink-0 w-full border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#080D19]/95 backdrop-blur px-4 sm:px-6 xl:px-8 py-2.5 space-y-2.5">
+        {/* Row 1: Studio Title + Rigor Score + Role-Play + Fullscreen Toggle */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-xl bg-teal-600/10 dark:bg-teal-400/15 border border-teal-300/60 dark:border-teal-800 text-teal-700 dark:text-teal-300 flex items-center justify-center shrink-0">
+              <FlaskConical size={16} />
+            </div>
+            <div className="min-w-0">
+              <h1 className="font-serif text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate leading-tight">
                 {tx({
-                  vi: "Thiết kế, Trải nghiệm & Kiểm định Thí nghiệm Nhân quả trong Khoa học Xã hội",
-                  en: "Design, Role-Play & Validate Causal Experiments in the Social Sciences",
-                  zh: "社会科学因果实验设计、盲测角色体验与统计检验全流程平台",
+                  vi: "Phòng Thí nghiệm Khoa học Xã hội Thực chiến (Q1 / FT50)",
+                  en: "Social Science Experimentation Studio (Q1 / FT50)",
+                  zh: "社会科学实验研究实战台（Q1 / FT50 全流程）",
                 })}
               </h1>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                {tx({
-                  vi: "Hiểu bản chất thí nghiệm bằng cách trực tiếp đóng vai Người tham gia nhận kích thích ngẫu nhiên mù, sau đó chuyển sang góc nhìn Nhà nghiên cứu để kiểm toán Libby Boxes, cỡ mẫu tương tác 16×, Ceteris Paribus, hao hụt chọn lọc CONSORT-SPI và đồ thị 2×2 / Floodlight.",
-                  en: "Master experimental research by first experiencing blind random assignment as a Participant, then switching to the Researcher X-Ray workbench for Libby Boxes, 16x interaction power, Ceteris Paribus diffs, CONSORT-SPI attrition, and 2x2 / Floodlight plots.",
-                  zh: "先以“受试者”身份亲历盲法随机分组，再切换至“研究者 X-Ray”视角完成 Libby 效度框图、16 倍交互样本量、刺激控制比对、CONSORT-SPI 流失审计与 2×2 / 泛光灯分析。",
-                })}
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                {pickExpTri(lang, preset.disciplineName)} — {pickExpTri(lang, preset.title)}
               </p>
             </div>
+          </div>
 
-            {/* Dual Action & Q1 Rigor Gauge */}
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
-              <div className="rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-2.5 text-center shadow-2xs">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  {tx({
-                    vi: "Điểm Chuẩn Q1",
-                    en: "Q1 Rigor Index",
-                    zh: "Q1 严密性指数",
-                  })}
-                </div>
-                <div
-                  className={`text-xl font-black font-mono ${
-                    overallQ1Score >= 85
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : overallQ1Score >= 65
-                        ? "text-amber-600 dark:text-amber-400"
-                        : "text-rose-600 dark:text-rose-400"
-                  }`}
-                >
-                  {overallQ1Score}/100
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setIsSandboxOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-teal-600/20 transition cursor-pointer"
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1.5 text-xs">
+              <span className="text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400">
+                {tx({ vi: "Chuẩn Q1", en: "Q1 Rigor", zh: "Q1 严密性" })}
+              </span>
+              <span
+                className={`font-black font-mono ${
+                  overallQ1Score >= 85
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : overallQ1Score >= 65
+                      ? "text-amber-600 dark:text-amber-400"
+                      : "text-rose-600 dark:text-rose-400"
+                }`}
               >
-                <Shuffle size={16} />
-                <span>
-                  {tx({
-                    vi: "Thử vai Người tham gia (Phân nhóm mù!)",
-                    en: "Role-Play as Participant (Randomize Me!)",
-                    zh: "扮演受试者体验（盲法随机分组！）",
-                  })}
-                </span>
+                {overallQ1Score}/100
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsSandboxOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+            >
+              <Shuffle size={14} />
+              <span>
+                {tx({
+                  vi: "Thử vai Người tham gia",
+                  en: "Role-Play Participant",
+                  zh: "扮演受试者体验",
+                })}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition ${
+                isFullscreenMode
+                  ? "bg-rose-600 text-white border-rose-600 hover:bg-rose-700"
+                  : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-teal-400"
+              }`}
+              title={
+                isFullscreenMode
+                  ? tx({ vi: "Thoát chế độ toàn màn hình", en: "Exit Fullscreen Mode", zh: "退出全屏模式" })
+                  : tx({ vi: "Mở rộng toàn màn hình", en: "Expand to Fullscreen", zh: "切换至全屏模式" })
+              }
+            >
+              {isFullscreenMode ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+              <span className="hidden md:inline">
+                {isFullscreenMode
+                  ? tx({ vi: "Thoát toàn màn hình", en: "Exit Fullscreen", zh: "退出全屏" })
+                  : tx({ vi: "Toàn màn hình", en: "Fullscreen", zh: "全屏模式" })}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* Row 2: 9 Social Science Discipline Quick Strip */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold shrink-0 mr-1">
+            {tx({ vi: "9 Ngành:", en: "9 Fields:", zh: "9 学科：" })}
+          </span>
+          {SOCIAL_EXPERIMENT_PRESETS.map((item, idx) => {
+            const active = item.id === disciplineId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setDisciplineId(item.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border whitespace-nowrap shrink-0 transition cursor-pointer ${
+                  active
+                    ? "bg-teal-600 text-white border-teal-600 shadow-2xs"
+                    : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-teal-400"
+                }`}
+              >
+                <span className="font-mono opacity-75 mr-1">{idx + 1}.</span>
+                {pickExpTri(lang, item.badge)}
               </button>
-            </div>
-          </div>
+            );
+          })}
+        </div>
 
-          {/* 9 Social Science Discipline Selector */}
-          <div className="space-y-2 pt-1">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {tx({
-                vi: "Chọn 1 trong 9 kịch bản thí nghiệm chuyên ngành Khoa học Xã hội:",
-                en: "Select 1 of 9 Social Science Experimental Paradigms:",
-                zh: "选择 9 大社会科学学科标准实验范式：",
-              })}
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {SOCIAL_EXPERIMENT_PRESETS.map((item, idx) => {
-                const active = item.id === disciplineId;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setDisciplineId(item.id)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-                      active
-                        ? "bg-teal-600 text-white border-teal-600 shadow-xs"
-                        : "bg-white/90 dark:bg-slate-900/90 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-teal-400"
-                    }`}
-                  >
-                    <span className="font-mono opacity-75 mr-1">{idx + 1}.</span>
-                    {pickExpTri(lang, item.badge)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 6-Station Interactive Navigation Bar (Syncs deep-link routes & in-app switching) */}
+        {/* Row 3: 6-Station Full-Width Interactive Stepper */}
         <nav
           aria-label={tx({
             vi: "6 Trạm Thiết kế Thí nghiệm",
             en: "6 Experimental Workstations",
             zh: "6 大实验研究工作站",
           })}
-          className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5"
         >
           {EXPERIMENT_STATIONS.map((st) => {
             const isAct = st.id === activeStation;
@@ -465,34 +501,28 @@ export default function SocialExperimentStudio({
                 key={st.id}
                 type="button"
                 onClick={() => setActiveStation(st.id)}
-                className={`text-left rounded-2xl p-3 border transition cursor-pointer flex flex-col justify-between gap-1 ${
+                className={`text-left rounded-xl px-2.5 py-1.5 border transition cursor-pointer flex items-center justify-between gap-1.5 ${
                   isAct
-                    ? "bg-teal-600 text-white border-teal-600 shadow-sm"
-                    : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400"
+                    ? "bg-teal-600 text-white border-teal-600 shadow-xs"
+                    : "bg-slate-50/80 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400"
                 }`}
               >
-                <span className="text-xs font-bold leading-snug">
+                <span className="text-[11px] font-bold truncate">
                   {pickExpTri(lang, st.shortTitle)}
-                </span>
-                <span
-                  className={`text-[10px] leading-tight ${
-                    isAct
-                      ? "text-teal-100"
-                      : "text-slate-500 dark:text-slate-400"
-                  }`}
-                >
-                  {pickExpTri(lang, st.deliverable)}
                 </span>
               </button>
             );
           })}
         </nav>
+      </div>
 
+      {/* Full-Width Edge-to-Edge Scrollable Main Canvas */}
+      <main className="flex-1 min-h-0 overflow-y-auto w-full px-4 sm:px-6 xl:px-8 py-4 space-y-4">
         {/* Active Station Header & Dictionary Concept Strip */}
-        <div className="space-y-3">
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-teal-600 dark:text-teal-400 font-bold">
+        <div className="space-y-2.5">
+          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div className="min-w-0">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-teal-600 dark:text-teal-400 font-bold truncate">
                 {pickExpTri(lang, preset.disciplineName)} —{" "}
                 {tx({
                   vi: "Lý thuyết nền:",
@@ -501,10 +531,10 @@ export default function SocialExperimentStudio({
                 })}{" "}
                 {preset.theoryBasis.join(" · ")}
               </div>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">
                 {pickExpTri(lang, stationMeta.title)}
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 {pickExpTri(lang, stationMeta.subtitle)}
               </p>
             </div>
@@ -512,7 +542,7 @@ export default function SocialExperimentStudio({
               href={localizePath(stationMeta.href)}
               className="inline-flex items-center gap-1.5 text-[11px] font-mono text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 px-3 py-1.5 rounded-xl shrink-0 hover:bg-teal-100 dark:hover:bg-teal-900/50 transition"
             >
-              <span>Deep-link: {stationMeta.href}</span>
+              <span>{stationMeta.href}</span>
               <ExternalLink size={12} />
             </Link>
           </div>
@@ -2290,59 +2320,65 @@ export default function SocialExperimentStudio({
           </div>
         )}
 
-        {/* Bottom Prev / Next Station Stepper */}
-        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            disabled={currentStationIdx <= 0}
-            onClick={() =>
-              setActiveStation(EXPERIMENT_STATIONS[currentStationIdx - 1].id)
-            }
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40 hover:border-teal-400 transition cursor-pointer"
-          >
-            <ArrowLeft size={14} />
-            <span>
-              {tx({ vi: "Trạm trước", en: "Previous Station", zh: "上一工作站" })}
-            </span>
-          </button>
-
-          <span className="text-xs font-mono text-slate-500">
-            {currentStationIdx + 1} / {EXPERIMENT_STATIONS.length}
-          </span>
-
-          {currentStationIdx < EXPERIMENT_STATIONS.length - 1 ? (
-            <button
-              type="button"
-              onClick={() =>
-                setActiveStation(EXPERIMENT_STATIONS[currentStationIdx + 1].id)
-              }
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition cursor-pointer"
-            >
-              <span>
-                {tx({ vi: "Sang trạm tiếp theo", en: "Next Station", zh: "前往下一站" })}
-              </span>
-              <ArrowRight size={14} />
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setIsSandboxOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
-            >
-              <Shuffle size={14} />
-              <span>
-                {tx({
-                  vi: "Chạy lại Phiên Đóng vai Người tham gia",
-                  en: "Test Participant Sandbox Again",
-                  zh: "再次体验受试者盲测沙盒",
-                })}
-              </span>
-            </button>
-          )}
-        </div>
-
         <CcByLicenseNotice />
       </main>
+
+      {/* Sticky Full-Width Bottom Action Bar */}
+      <footer className="shrink-0 w-full border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#080D19]/95 backdrop-blur px-4 sm:px-6 xl:px-8 py-2.5 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          disabled={currentStationIdx <= 0}
+          onClick={() =>
+            setActiveStation(EXPERIMENT_STATIONS[currentStationIdx - 1].id)
+          }
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40 hover:border-teal-400 transition cursor-pointer"
+        >
+          <ArrowLeft size={14} />
+          <span>
+            {tx({ vi: "Trạm trước", en: "Previous Station", zh: "上一工作站" })}
+          </span>
+        </button>
+
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
+          <span>
+            {currentStationIdx + 1} / {EXPERIMENT_STATIONS.length}
+          </span>
+          <span className="hidden md:inline text-slate-400">·</span>
+          <span className="hidden md:inline text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-md">
+            {pickExpTri(lang, stationMeta.deliverable)}
+          </span>
+        </div>
+
+        {currentStationIdx < EXPERIMENT_STATIONS.length - 1 ? (
+          <button
+            type="button"
+            onClick={() =>
+              setActiveStation(EXPERIMENT_STATIONS[currentStationIdx + 1].id)
+            }
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition cursor-pointer"
+          >
+            <span>
+              {tx({ vi: "Sang trạm tiếp theo", en: "Next Station", zh: "前往下一站" })}
+            </span>
+            <ArrowRight size={14} />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setIsSandboxOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
+          >
+            <Shuffle size={14} />
+            <span>
+              {tx({
+                vi: "Chạy lại Phiên Đóng vai Người tham gia",
+                en: "Test Participant Sandbox Again",
+                zh: "再次体验受试者盲测沙盒",
+              })}
+            </span>
+          </button>
+        )}
+      </footer>
 
       <ParticipantRoleplayModal
         isOpen={isSandboxOpen}

@@ -84,7 +84,7 @@ export default function ParticipantRoleplayModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-3xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div className="w-full max-w-5xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
         {/* Top bar */}
         <div className="px-5 py-3.5 bg-gradient-to-r from-teal-700 to-emerald-700 text-white flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
