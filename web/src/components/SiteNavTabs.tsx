@@ -30,6 +30,7 @@ import {
   FileText,
   TestTubeDiagonal,
   Shuffle,
+  Trophy,
 } from "lucide-react";
 import {
   stripLocalePrefix,
@@ -262,7 +263,54 @@ export const RESEARCH_METHODS_SUBITEMS: SubMenuItem[] = [
   },
 ];
 
+export const RESOURCES_SUBITEMS: SubMenuItem[] = [
+  {
+    id: "journals",
+    href: "/tap-chi",
+    labelVi: "Thẩm định Tạp chí",
+    labelEn: "Journal Verifier",
+    labelZh: "期刊完整性核验",
+    descVi: "31.700+ Scopus SJR, WoS, ABDC, HĐGSNN & cảnh báo loại bỏ",
+    descEn: "31,700+ Scopus SJR, WoS, ABDC, HDGSNN & delisted alerts",
+    descZh: "31,700+ Scopus SJR、WoS、ABDC 排名与剔除预警",
+    icon: BookOpen,
+  },
+  {
+    id: "datasets",
+    href: "/data",
+    labelVi: "Kho Dữ liệu Mở",
+    labelEn: "Open Datasets",
+    labelZh: "开放研究数据集",
+    descVi: "1.000+ bộ dữ liệu thực nghiệm Kinh tế, Quản trị & VN/ASEAN",
+    descEn: "1,000+ empirical datasets for Economics, Business & ASEAN",
+    descZh: "1,000+ 经济、管理、社科与东盟公开实证数据集",
+    icon: Database,
+  },
+  {
+    id: "hall-of-fame",
+    href: "/hall-of-fame",
+    labelVi: "Bảng Vinh danh Học giả",
+    labelEn: "Scholarly Hall of Fame",
+    labelZh: "学者荣誉榜",
+    descVi: "Ghi nhận giảng viên, chuyên gia & cộng đồng đóng góp học thuật",
+    descEn: "Recognizing peer reviewers and academic contributors",
+    descZh: "表彰参与词库与方法论建设的审稿专家与学者",
+    icon: Trophy,
+  },
+];
+
 export const EXPERIMENT_LAB_SUBITEMS: SubMenuItem[] = [
+  {
+    id: "simulator",
+    href: "/mo-phong",
+    labelVi: "00. Phòng Mô phỏng Tương tác",
+    labelEn: "00. Interactive Simulator",
+    labelZh: "00. 交互式科研模拟",
+    descVi: "Chạy thử nghiệm trực quan p-value, nội sinh, DID, SEM & Power",
+    descEn: "Hands-on visual labs for p-value, IV, DID, SEM & Power",
+    descZh: "交互式直观演练 p 值、内生性、DID、SEM 与统计功效",
+    icon: PlayCircle,
+  },
   {
     id: "causal-arc",
     href: "/thi-nghiem/khung-nhan-qua",
@@ -332,6 +380,7 @@ export const EXPERIMENT_LAB_SUBITEMS: SubMenuItem[] = [
 ];
 
 type DropdownMenuId =
+  | "resources"
   | "marketing-lab"
   | "ai-research"
   | "research-methods"
@@ -353,6 +402,19 @@ interface DropdownConfig {
 }
 
 const DROPDOWN_CONFIGS: Record<DropdownMenuId, DropdownConfig> = {
+  resources: {
+    parentHref: "/tap-chi",
+    headerVi: "Tài nguyên & Thẩm định Học thuật",
+    headerEn: "Scholarly Resources & Verification",
+    headerZh: "学术资源与期刊核验",
+    items: RESOURCES_SUBITEMS,
+    headerColor: "text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50",
+    subActiveClass: "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 ring-1 ring-indigo-200 dark:ring-indigo-800",
+    subIconActive: "bg-indigo-600 text-white",
+    subIconIdle: "bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400",
+    mobileActiveBtn: "bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800",
+    mobileSubActive: "bg-indigo-600 text-white",
+  },
   "marketing-lab": {
     parentHref: "/research-lab",
     headerVi: "Research Lab — Xưởng Nghiên cứu 6 Bước",
@@ -371,6 +433,7 @@ const DROPDOWN_CONFIGS: Record<DropdownMenuId, DropdownConfig> = {
     headerVi: "AI trong Nghiên cứu Khoa học",
     headerEn: "AI in Scientific Research",
     headerZh: "AI 赋能科学研究",
+    alignRight: true,
     items: AI_RESEARCH_SUBITEMS,
     headerColor: "text-cyan-700 dark:text-cyan-400 hover:bg-cyan-50 dark:hover:bg-cyan-950/50",
     subActiveClass: "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-200 ring-1 ring-cyan-200 dark:ring-cyan-800",
@@ -395,9 +458,9 @@ const DROPDOWN_CONFIGS: Record<DropdownMenuId, DropdownConfig> = {
   },
   "experiment-lab": {
     parentHref: "/thi-nghiem",
-    headerVi: "Phòng Thí nghiệm KHXH (6 Trạm & Đóng vai)",
-    headerEn: "Social Science Experiments (6-Station Studio)",
-    headerZh: "社会科学实验研究实战台（6 站全流程）",
+    headerVi: "Thí nghiệm KHXH & Phòng Mô phỏng",
+    headerEn: "Experiments & Interactive Simulator",
+    headerZh: "社会实验与交互式模拟",
     alignRight: true,
     items: EXPERIMENT_LAB_SUBITEMS,
     headerColor: "text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/50",
@@ -411,6 +474,7 @@ const DROPDOWN_CONFIGS: Record<DropdownMenuId, DropdownConfig> = {
 
 function isDropdownId(id: string): id is DropdownMenuId {
   return (
+    id === "resources" ||
     id === "marketing-lab" ||
     id === "ai-research" ||
     id === "research-methods" ||
@@ -419,19 +483,6 @@ function isDropdownId(id: string): id is DropdownMenuId {
 }
 
 const NAV_ITEMS = [
-  {
-    id: "home",
-    href: "/",
-    labelVi: "Trang chủ",
-    labelEn: "Home",
-    labelZh: "首页",
-    icon: Home,
-    match: (p: string) =>
-      p === "/" || p === "/home" || p === "/gioi-thieu" || p === "/about",
-    activeColor:
-      "bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
-    iconColor: "text-blue-600 dark:text-blue-400",
-  },
   {
     id: "dictionary",
     href: "/tra-cuu-tu-dien",
@@ -445,31 +496,35 @@ const NAV_ITEMS = [
     iconColor: "text-blue-600 dark:text-blue-400",
   },
   {
-    id: "journals",
+    id: "resources",
     href: "/tap-chi",
-    labelVi: "Tạp chí",
-    labelEn: "Journals",
-    labelZh: "期刊",
+    labelVi: "Tài nguyên",
+    labelEn: "Resources",
+    labelZh: "学术资源",
     icon: BookOpen,
     match: (p: string) =>
       p.startsWith("/tap-chi") ||
       p.startsWith("/journals") ||
-      p.startsWith("/tra-cuu-tap-chi"),
+      p.startsWith("/tra-cuu-tap-chi") ||
+      p.startsWith("/data") ||
+      p.startsWith("/hall-of-fame"),
     activeColor:
       "bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
     iconColor: "text-indigo-600 dark:text-indigo-400",
   },
   {
-    id: "data",
-    href: "/data",
-    labelVi: "Dữ liệu",
-    labelEn: "Datasets",
-    labelZh: "数据",
-    icon: Database,
-    match: (p: string) => p.startsWith("/data"),
+    id: "research-methods",
+    href: "/phuong-phap-nghien-cuu",
+    labelVi: "Phương pháp",
+    labelEn: "Methods",
+    labelZh: "研究方法",
+    icon: Compass,
+    match: (p: string) =>
+      p.startsWith("/phuong-phap-nghien-cuu") ||
+      p.startsWith("/research-methods"),
     activeColor:
-      "bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
-    iconColor: "text-emerald-600 dark:text-emerald-400",
+      "bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
+    iconColor: "text-amber-600 dark:text-amber-400",
   },
   {
     id: "marketing-lab",
@@ -487,6 +542,19 @@ const NAV_ITEMS = [
     iconColor: "text-purple-600 dark:text-purple-400",
   },
   {
+    id: "experiment-lab",
+    href: "/thi-nghiem",
+    labelVi: "Thí nghiệm",
+    labelEn: "Experiments",
+    labelZh: "实验模拟",
+    icon: TestTubeDiagonal,
+    match: (p: string) =>
+      p.startsWith("/thi-nghiem") || p.startsWith("/mo-phong"),
+    activeColor:
+      "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
+    iconColor: "text-teal-600 dark:text-teal-400",
+  },
+  {
     id: "ai-research",
     href: "/ai-nghien-cuu",
     labelVi: "AI Nghiên cứu",
@@ -498,44 +566,6 @@ const NAV_ITEMS = [
     activeColor:
       "bg-white dark:bg-slate-800 text-cyan-700 dark:text-cyan-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
     iconColor: "text-cyan-600 dark:text-cyan-400",
-  },
-  {
-    id: "research-methods",
-    href: "/phuong-phap-nghien-cuu",
-    labelVi: "Phương pháp",
-    labelEn: "Methods",
-    labelZh: "研究方法",
-    icon: Compass,
-    match: (p: string) =>
-      p.startsWith("/phuong-phap-nghien-cuu") ||
-      p.startsWith("/research-methods"),
-    activeColor:
-      "bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
-    iconColor: "text-amber-600 dark:text-amber-400",
-  },
-  {
-    id: "experiment-lab",
-    href: "/thi-nghiem",
-    labelVi: "Thí nghiệm",
-    labelEn: "Experiments",
-    labelZh: "社会实验",
-    icon: TestTubeDiagonal,
-    match: (p: string) => p.startsWith("/thi-nghiem"),
-    activeColor:
-      "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
-    iconColor: "text-teal-600 dark:text-teal-400",
-  },
-  {
-    id: "simulation",
-    href: "/mo-phong",
-    labelVi: "Mô phỏng",
-    labelEn: "Simulator",
-    labelZh: "科研模拟",
-    icon: PlayCircle,
-    match: (p: string) => p.startsWith("/mo-phong"),
-    activeColor:
-      "bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
-    iconColor: "text-rose-600 dark:text-rose-400",
   },
 ];
 
