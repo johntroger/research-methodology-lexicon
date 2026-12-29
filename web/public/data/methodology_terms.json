@@ -86920,10 +86920,56 @@
         "stylometric-burstiness-ai-prose",
         "ai-hallucination"
       ]
+    },
+    {
+      "id": "peco-framework",
+      "term": "PECO Framework (Population, Exposure, Comparator, Outcome)",
+      "term_zh": "PECO 框架（研究对象、暴露因素、对照组、结果）",
+      "vietnamese": "Khung PECO (Đối tượng, Phơi nhiễm/Tác nhân, Đối chứng, Kết quả)",
+      "vietnamese_variants": [
+        "Khung câu hỏi PECO",
+        "Mô hình Population-Exposure-Comparator-Outcome"
+      ],
+      "domain_tags": [
+        "Tổng quan Hệ thống (SLR)",
+        "Nghiên cứu Quan sát & Kinh tế lượng"
+      ],
+      "domain_tags_en": [
+        "Systematic Literature Review",
+        "Observational & Econometric Studies"
+      ],
+      "domain_tags_zh": [
+        "系统综述 (SLR)",
+        "观察性研究与计量经济学"
+      ],
+      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
+      "core_definition": "Biến thể chuẩn mực của khung PICO do Morgan và cộng sự (2018) hệ thống hóa cho các nghiên cứu quan sát (observational studies), kinh tế lượng và chính sách công — nơi nhà nghiên cứu không thể can thiệp thực nghiệm ngẫu nhiên (RCT) mà đánh giá tác động của một yếu tố phơi nhiễm tự nhiên hoặc cú sốc chính sách (Exposure - E) đối với đối tượng (Population - P) so với nhóm đối chứng (Comparator - C) trên một kết quả đo lường (Outcome - O).",
+      "core_definition_en": "An adaptation of PICO formalized by Morgan et al. (2018) for systematic reviews of observational, econometric, and policy-evaluation studies where randomized intervention is infeasible or unethical. It structures questions around Population (P), natural Exposure or shock (E), Comparator (C), and Outcome (O).",
+      "core_definition_zh": "由 Morgan 等人（2018）系统化的 PICO 变体框架，专用于无法开展随机对照干预的观察性研究、计量经济学与公共政策评估系统综述，围绕研究对象（P）、自然暴露或政策冲击（E）、对照组（C）与结果指标（O）构建问题。",
+      "operational_mechanism": "Thay vì tìm kiếm các can thiệp chủ động như PICO, PECO định nghĩa rõ biến phơi nhiễm tự nhiên (ví dụ: cú sốc thuế carbon, biến động tỷ giá, tiếp xúc tin giả) cùng ngưỡng đo lường phơi nhiễm và nhóm không chịu phơi nhiễm để xây dựng chuỗi Boolean và tiêu chí Inclusion/Exclusion chuẩn xác.",
+      "operational_mechanism_en": "Replaces active experimental interventions with naturally occurring exposures (e.g., carbon tax shocks, ESG regulations, misinformation exposure), explicitly specifying exposure intensity and unexposed comparators to guide Boolean search and eligibility criteria.",
+      "operational_mechanism_zh": "以自然发生的暴露因素或外生冲击（如碳税冲击、ESG 监管、虚假信息暴露）替代主动实验干预，明确定义暴露强度与未暴露对照组，以指导布尔检索与纳入排除标准。",
+      "benchmarks": "• Phù hợp hàng đầu cho tổng quan nghiên cứu dùng dữ liệu bảng (DID, RDD, IV, PSM) trong Kinh tế học, Tài chính, Môi trường và Dịch tễ học.",
+      "benchmarks_en": "• Gold standard for systematic reviews synthesizing quasi-experimental and panel-data evidence (DID, RDD, IV, PSM) in economics, finance, environmental studies, and epidemiology.",
+      "benchmarks_zh": "• 适用于整合经济学、金融学、环境科学与流行病学中准自然实验及面板数据证据（DID、RDD、IV、PSM）的系统综述。",
+      "pitfalls": "• Áp dụng PICO cho câu hỏi thuần quan sát khiến việc chọn từ khóa can thiệp (intervention) bị lệch, bỏ sót các nghiên cứu dữ liệu thứ cấp.",
+      "pitfalls_en": "• Forcing experimental PICO terminology onto observational questions often distorts search keywords and omits quasi-experimental archival studies.",
+      "pitfalls_zh": "• 将实验性的 PICO 术语生搬硬套于观察性问题，往往会导致检索词偏差并遗漏大量档案与准实验文献。",
+      "seminal_citation": "Morgan, R. L., Whaley, P., Thayer, K. A., & Schünemann, H. J. (2018). Identifying the PECO: A framework for formulating good questions to explore the association of environmental and other exposures with health outcomes. Environment International, 121, 1027–1031.",
+      "apa_reference": "Morgan, R. L., Whaley, P., Thayer, K. A., & Schünemann, H. J. (2018). Identifying the PECO: A framework for formulating good questions to explore the association of environmental and other exposures with health outcomes. Environment International, 121, 1027–1031. https://doi.org/10.1016/j.envint.2018.07.015",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "pico",
+        "jbi-pcc-framework",
+        "cimo-logic-context-intervention-mechanism-outcome",
+        "systematic-literature-review"
+      ]
     }
   ],
-  "last_updated": "2026-12-28",
-  "version": "11.1-research-lab-lexicon-enriched",
-  "count": 1784,
-  "total_terms": 1789
+  "last_updated": "2026-12-29",
+  "version": "11.2-frameworks-studio-enriched",
+  "count": 1785,
+  "total_terms": 1790
 }

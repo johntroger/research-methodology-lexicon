@@ -35,7 +35,6 @@ import {
 } from "@/lib/marketing-lab-data";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import { removeVietnameseTones } from "@/lib/vietnamese-normalizer";
-import PccAutoExtractorPanel from "@/components/marketing-lab/PccAutoExtractorPanel";
 import MultiFrameworkStudioPanel from "@/components/marketing-lab/MultiFrameworkStudioPanel";
 import { ResearchDomainId } from "@/lib/research-lab-domains";
 
@@ -308,6 +307,7 @@ export default function PccLabView({
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [mode, setMode] = useState<ResearchMode>("bibliometric");
   const [showPccTheory, setShowPccTheory] = useState(false);
+  const [showDeepPccDrawer, setShowDeepPccDrawer] = useState(false);
 
   // Example Library filters
   const [exQuery, setExQuery] = useState("");
@@ -712,35 +712,57 @@ export default function PccLabView({
   };
 
   return (
-    <div className="space-y-8">
-      {/* Multi-Framework Studio (PCC, PICO, CIMO, SPIDER, TCCM + FINER Auditor) */}
+    <div className="space-y-6">
+      {/* Unified Multi-Framework Studio (7 Frameworks × 7 Domains + Wizard + Synonym Matrix + Sub-RQs + PRISMA Eligibility) */}
       <MultiFrameworkStudioPanel
         languageMode={languageMode}
         domainId={domainId}
+        savedTopicText={savedTopicText}
+        onSaveTopicText={onSaveTopicText}
         onHandoffToBoolean={onHandoffToBoolean}
         onToast={onToast}
       />
 
-      {/* Algorithmic Bilingual PCC Auto-Extractor */}
-      <PccAutoExtractorPanel
-        languageMode={languageMode}
-        topicText={savedTopicText}
-        onChangeTopicText={(txt) => onSaveTopicText?.(txt)}
-        onApplyExtracted={({ population, concept, context }) => {
-          if (concept) applyEntryDefaults("concept", concept);
-          if (population) applyEntryDefaults("population", population);
-          if (context) applyEntryDefaults("context", context);
-          setStep(1);
-          onToast(
-            t(
-              "Đã tự động điền P–C–C vào PCC Builder!",
-              "Auto-filled extracted P–C–C into Builder!",
-              "已自动将提取的 P–C–C 填充到构建器！"
-            )
-          );
-        }}
-      />
+      {/* Collapsible Deep PCC Marketing Dictionary & 3-Step Guided Practice */}
+      <section className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowDeepPccDrawer((v) => !v)}
+          className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer"
+        >
+          <div className="space-y-0.5">
+            <div className="text-[11px] font-mono uppercase tracking-wider font-bold text-purple-600 dark:text-purple-400">
+              {t(
+                "Chế độ Thực hành Chuyên sâu · JBI PCC Marketing",
+                "Deep Guided Practice · JBI PCC Marketing Dictionary",
+                "深度实训模式 · JBI PCC 营销专业词库"
+              )}
+            </div>
+            <div className="font-serif font-bold text-base text-slate-900 dark:text-white">
+              {t(
+                "Mở Kho Từ điển PCC Marketing (25+ Khái niệm, 16+ Ví dụ mẫu & Quy trình 3 bước có dẫn dắt)",
+                "Open Deep PCC Marketing Dictionary (25+ Concepts, 16+ Examples & Guided 3-Step Builder)",
+                "展开 PCC 营销专业词库（25+ 构念、16+ 范例与 3 步引导式构建器）"
+              )}
+            </div>
+          </div>
+          <span className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1 shrink-0">
+            {showDeepPccDrawer ? (
+              <>
+                <ChevronUp size={14} />
+                {t("Thu gọn", "Collapse", "收起")}
+              </>
+            ) : (
+              <>
+                <ChevronDown size={14} />
+                {t("Mở rộng", "Expand", "展开")}
+              </>
+            )}
+          </span>
+        </button>
 
+        {showDeepPccDrawer && (
+          <div className="p-5 border-t border-slate-200 dark:border-slate-800 space-y-8">
       {/* Step Progress Bar */}
       <div className="no-print flex flex-wrap items-center justify-center gap-2 sm:gap-4 p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
         {[
@@ -1650,6 +1672,9 @@ export default function PccLabView({
           </div>
         )}
       </div>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

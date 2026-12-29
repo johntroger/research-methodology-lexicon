@@ -323,11 +323,13 @@ export const MARKETING_LAB_DICTIONARY_LINKS: Record<
   pcc: [
     { slug: "jbi-pcc-framework", labelVi: "JBI PCC Framework", labelEn: "JBI PCC Framework", labelZh: "JBI PCC 框架" },
     { slug: "pico", labelVi: "PICO Framework", labelEn: "PICO Framework", labelZh: "PICO 框架" },
+    { slug: "peco-framework", labelVi: "PECO Framework", labelEn: "PECO Framework", labelZh: "PECO 框架" },
     { slug: "cimo-logic-context-intervention-mechanism-outcome", labelVi: "CIMO Framework", labelEn: "CIMO Framework", labelZh: "CIMO 框架" },
     { slug: "spider", labelVi: "SPIDER Framework", labelEn: "SPIDER Framework", labelZh: "SPIDER 框架" },
     { slug: "tccm-framework", labelVi: "TCCM Framework", labelEn: "TCCM Framework", labelZh: "TCCM 框架" },
+    { slug: "ado-framework", labelVi: "ADO Framework", labelEn: "ADO Framework", labelZh: "ADO 框架" },
     { slug: "finer-criteria", labelVi: "FINER Criteria", labelEn: "FINER Criteria", labelZh: "FINER 评估标准" },
-    { slug: "spar-4-slr-protocol", labelVi: "SPAR-4-SLR Protocol", labelEn: "SPAR-4-SLR Protocol", labelZh: "SPAR-4-SLR 协议" },
+    { slug: "inclusion-exclusion-criteria", labelVi: "Inclusion / Exclusion", labelEn: "Inclusion & Exclusion", labelZh: "纳入与排除标准" },
   ],
   boolean: [
     { slug: "boolean-search-strategy", labelVi: "Boolean Search Strategy", labelEn: "Boolean Search Strategy", labelZh: "Boolean 布尔检索策略" },

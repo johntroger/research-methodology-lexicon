@@ -11,7 +11,7 @@ export type ResearchDomainId =
   | "mis-ai"
   | "social-edu";
 
-export type QuestionFrameworkId = "pcc" | "pico" | "cimo" | "spider" | "tccm";
+export type QuestionFrameworkId = "pcc" | "pico" | "peco" | "cimo" | "spider" | "tccm" | "ado";
 
 export interface DomainSamplePrompt {
   id: string;
@@ -193,6 +193,73 @@ export const QUESTION_FRAMEWORKS: QuestionFrameworkSpec[] = [
       `Among ${s.p || "[Population]"}, how does ${s.i || "[Intervention]"}${s.c ? ` compared to ${s.c}` : ""} affect ${s.o || "[Outcome]"}?`,
     buildQuestionZh: (s) =>
       `针对 ${s.p || "[对象]"}，实施 ${s.i || "[干预]"}${s.c ? `（相较于 ${s.c}）` : ""} 对 ${s.o || "[结果]"} 产生何种影响？`,
+  },
+  {
+    id: "peco",
+    code: "PECO",
+    nameVi: "PECO (Population – Exposure – Comparator – Outcome)",
+    nameEn: "PECO (Population – Exposure – Comparator – Outcome)",
+    nameZh: "PECO（对象 – 暴露/冲击 – 对照 – 结果）",
+    bestForVi: "Nghiên cứu Quan sát, Kinh tế lượng (DID/RDD/IV) & Chính sách công",
+    bestForEn: "Observational, Quasi-Experimental & Policy Reviews (Morgan et al.)",
+    bestForZh: "观察性研究、准自然实验与公共政策综述（Morgan et al.）",
+    citation: "Morgan et al. (2018), Environment Int.",
+    glossarySlug: "peco-framework",
+    slots: [
+      {
+        key: "p",
+        badge: "P",
+        required: true,
+        labelVi: "Population (Quần thể / Doanh nghiệp)",
+        labelEn: "Population / Units",
+        labelZh: "Population（研究对象）",
+        placeholderVi: "VD: doanh nghiệp sản xuất, ngân hàng thương mại, hộ gia đình...",
+        placeholderEn: "e.g., manufacturing firms, commercial banks, households...",
+        placeholderZh: "例：制造企业、商业银行、居民家庭...",
+        accent: "blue",
+      },
+      {
+        key: "e",
+        badge: "E",
+        required: true,
+        labelVi: "Exposure (Phơi nhiễm / Cú sốc chính sách)",
+        labelEn: "Exposure / Exogenous Shock",
+        labelZh: "Exposure（暴露因素/外生冲击）",
+        placeholderVi: "VD: thuế carbon, biến động tỷ giá, quy định công bố ESG...",
+        placeholderEn: "e.g., carbon tax shock, ESG mandate, algorithmic pricing...",
+        placeholderZh: "例：碳税冲击、ESG 强制披露、算法定价...",
+        accent: "purple",
+      },
+      {
+        key: "c",
+        badge: "C",
+        labelVi: "Comparator (Nhóm đối chứng / Trước cú sốc)",
+        labelEn: "Comparator / Unexposed Group",
+        labelZh: "Comparator（未暴露对照组）",
+        placeholderVi: "VD: doanh nghiệp không chịu thuế, giai đoạn trước chính sách...",
+        placeholderEn: "e.g., non-regulated firms, pre-policy period...",
+        placeholderZh: "例：未受监管企业、政策实施前阶段...",
+        accent: "amber",
+      },
+      {
+        key: "o",
+        badge: "O",
+        required: true,
+        labelVi: "Outcome (Kết quả đo lường)",
+        labelEn: "Outcome",
+        labelZh: "Outcome（结果变量）",
+        placeholderVi: "VD: năng suất TFP, đổi mới xanh, chi phí vốn...",
+        placeholderEn: "e.g., TFP, green patents, cost of equity, crash risk...",
+        placeholderZh: "例：全要素生产率、绿色专利、权益资本成本...",
+        accent: "teal",
+      },
+    ],
+    buildQuestionVi: (s) =>
+      `Ở nhóm ${s.p || "[Đối tượng]"}, mức độ phơi nhiễm / cú sốc ${s.e || "[Tác nhân]"}${s.c ? ` (so với ${s.c})` : ""} liên hệ nhân quả như thế nào với ${s.o || "[Kết quả]"}?`,
+    buildQuestionEn: (s) =>
+      `Among ${s.p || "[Population]"}, how is exposure to ${s.e || "[Exposure]"}${s.c ? ` compared to ${s.c}` : ""} associated with ${s.o || "[Outcome]"}?`,
+    buildQuestionZh: (s) =>
+      `在 ${s.p || "[研究对象]"} 中，暴露于 ${s.e || "[暴露/冲击]"}${s.c ? `（相较于 ${s.c}）` : ""} 与 ${s.o || "[结果指标]"} 存在何种因果关联？`,
   },
   {
     id: "cimo",
@@ -392,6 +459,62 @@ export const QUESTION_FRAMEWORKS: QuestionFrameworkSpec[] = [
       `Using the TCCM framework for ${s.c1 || "[Context]"}, which theories (${s.t || "T"}), construct characteristics (${s.c2 || "C"}), and methodologies (${s.m || "M"}) dominate the literature, and where do future research gaps lie?`,
     buildQuestionZh: (s) =>
       `基于 TCCM 框架系统综述 ${s.c1 || "[领域情境]"}：哪些理论（${s.t || "T"}）、变量特征（${s.c2 || "C"}）与方法（${s.m || "M"}）占主导，未来研究议程是什么？`,
+  },
+  {
+    id: "ado",
+    code: "ADO",
+    nameVi: "ADO (Antecedents – Decisions – Outcomes)",
+    nameEn: "ADO (Antecedents – Decisions – Outcomes)",
+    nameZh: "ADO（前因 – 决策 – 结果）",
+    bestForVi: "Tổng hợp Mô hình Khái niệm & Mạng lưới Biến số (Paul & Benito, 2018)",
+    bestForEn: "Nomological Network & Conceptual Model Synthesis (Paul & Benito)",
+    bestForZh: "概念模型与变量因果链综合（Paul & Benito, 2018）",
+    citation: "Paul & Benito (2018), APBR",
+    glossarySlug: "ado-framework",
+    slots: [
+      {
+        key: "a",
+        badge: "A",
+        required: true,
+        labelVi: "Antecedents (Tiền tố thúc đẩy / cản trở)",
+        labelEn: "Antecedents (Drivers / Barriers)",
+        labelZh: "Antecedents（驱动/阻碍前因）",
+        placeholderVi: "VD: niềm tin thuật toán, nhận thức rủi ro, áp lực thể chế...",
+        placeholderEn: "e.g., algorithmic trust, perceived risk, institutional pressure...",
+        placeholderZh: "例：算法信任、感知风险、制度压力...",
+        accent: "blue",
+      },
+      {
+        key: "d",
+        badge: "D",
+        required: true,
+        labelVi: "Decisions (Quyết định / Hành vi trung tâm)",
+        labelEn: "Decisions (Focal Behavior / Strategy)",
+        labelZh: "Decisions（核心决策/行为）",
+        placeholderVi: "VD: chấp nhận AI tạo sinh, mua sắm bốc đồng, quốc tế hóa SME...",
+        placeholderEn: "e.g., generative AI adoption, impulse buying, SME internationalization...",
+        placeholderZh: "例：生成式 AI 采纳、冲动购买、中小企业国际化...",
+        accent: "purple",
+      },
+      {
+        key: "o",
+        badge: "O",
+        required: true,
+        labelVi: "Outcomes (Kết quả cá nhân / tổ chức)",
+        labelEn: "Outcomes (Performance / Welfare)",
+        labelZh: "Outcomes（个体/组织结果）",
+        placeholderVi: "VD: lòng trung thành thương hiệu, hiệu quả tài chính, gắn kết nhân viên...",
+        placeholderEn: "e.g., brand loyalty, firm performance, employee engagement...",
+        placeholderZh: "例：品牌忠诚度、企业绩效、员工敬业度...",
+        accent: "teal",
+      },
+    ],
+    buildQuestionVi: (s) =>
+      `Những tiền tố nào (${s.a || "[Antecedents]"}) thúc đẩy quyết định ${s.d || "[Decisions]"}, và quyết định này dẫn đến các kết quả ${s.o || "[Outcomes]"} nào trong y văn hiện có?`,
+    buildQuestionEn: (s) =>
+      `What antecedents (${s.a || "[Antecedents]"}) shape ${s.d || "[Decisions]"}, and what outcomes (${s.o || "[Outcomes]"}) result from these decisions across prior empirical studies?`,
+    buildQuestionZh: (s) =>
+      `现有实证研究中，哪些前因（${s.a || "[前因]"}）驱动 ${s.d || "[核心决策]"}，并进一步带来何种结果（${s.o || "[结果]"}）？`,
   },
 ];
 
