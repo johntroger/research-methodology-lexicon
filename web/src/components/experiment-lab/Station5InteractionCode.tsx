@@ -55,6 +55,9 @@ export default function Station5InteractionCode({
   statCode,
 }: Station5InteractionCodeProps) {
   const { lang, tx } = useLanguage();
+  const [activeSubTab, setActiveSubTab] = useState<"plots" | "table-code">(
+    "plots",
+  );
   const [plotMode, setPlotMode] = useState<"line" | "bar">("line");
   const [sensitivityRho, setSensitivityRho] = useState<number>(0.25);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -249,7 +252,45 @@ export default function Station5InteractionCode({
         </div>
       </div>
 
+      {/* SEGMENTED SUB-VIEW SWITCHER */}
+      <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        {(
+          [
+            {
+              id: "plots",
+              label: {
+                vi: "1. Đồ thị 2×2, Floodlight JN & Độ nhạy Imai ρ",
+                en: "1. 2×2 Plot, Floodlight JN & Imai ρ Sensitivity",
+                zh: "1. 2×2 交互图、泛光灯与 Imai 敏感性",
+              },
+            },
+            {
+              id: "table-code",
+              label: {
+                vi: "2. Bảng APA 7th & Code R / SPSS / Stata / Python",
+                en: "2. APA 7th Table & R / SPSS / Stata / Python Code",
+                zh: "2. APA 第 7 版表格与四语言统计代码",
+              },
+            },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveSubTab(tab.id)}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+              activeSubTab === tab.id
+                ? "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-xs"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            {pickExpTri(lang, tab.label)}
+          </button>
+        ))}
+      </div>
+
       {/* ROW 2: TRIPLE VISUAL ANALYTICS (2x2 LINE/BAR SVG + FLOODLIGHT JN + IMAI MEDIATION RHO) */}
+      {activeSubTab === "plots" && (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* 2x2 Line/Bar SVG */}
         <div className="lg:col-span-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
@@ -454,8 +495,10 @@ export default function Station5InteractionCode({
           </div>
         </div>
       </div>
+      )}
 
       {/* ROW 3: APA 7 ANOVA TABLE (6 COLS) + 4-LANGUAGE CODE STUDIO WITH DOWNLOAD (6 COLS) */}
+      {activeSubTab === "table-code" && (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3 overflow-x-auto">
           <div className="flex items-center justify-between gap-2">
@@ -569,11 +612,12 @@ export default function Station5InteractionCode({
             </div>
           </div>
 
-          <pre className="text-[11px] font-mono bg-slate-950 text-emerald-300 p-3.5 rounded-xl overflow-x-auto max-h-64">
+          <pre className="text-[11px] font-mono bg-slate-950 text-emerald-300 p-3.5 rounded-xl overflow-x-auto max-h-[55vh]">
             {statCode}
           </pre>
         </div>
       </div>
+      )}
     </div>
   );
 }

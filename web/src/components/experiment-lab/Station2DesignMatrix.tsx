@@ -76,6 +76,9 @@ export default function Station2DesignMatrix({
   const { lang, tx } = useLanguage();
 
   const [topologyId, setTopologyId] = useState<FactorialTopologyId>("2x2");
+  const [activeSubTab, setActiveSubTab] = useState<"power" | "random-prereg">(
+    "power",
+  );
   const [clusterSize, setClusterSize] = useState<number>(6);
   const [clusterIcc, setClusterIcc] = useState<number>(0.12);
   const [attritionBufferPct, setAttritionBufferPct] = useState<number>(15);
@@ -257,7 +260,45 @@ export default function Station2DesignMatrix({
 
   return (
     <div className="space-y-4">
+      {/* SEGMENTED SUB-VIEW SWITCHER */}
+      <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        {(
+          [
+            {
+              id: "power",
+              label: {
+                vi: "1. Ma trận, Đường cong Power 16× & Kinh phí",
+                en: "1. Matrix, 16× Power Curve & Budget",
+                zh: "1. 因子矩阵、16 倍功效曲线与预算",
+              },
+            },
+            {
+              id: "random-prereg",
+              label: {
+                vi: "2. Phân bổ Seed .CSV & Tiền đăng ký (3 Chuẩn)",
+                en: "2. Seeded Randomization .CSV & Preregistration",
+                zh: "2. 随机分配表 .CSV 与三标准预注册",
+              },
+            },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveSubTab(tab.id)}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+              activeSubTab === tab.id
+                ? "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-xs"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            {pickExpTri(lang, tab.label)}
+          </button>
+        ))}
+      </div>
+
       {/* ROW 1: TOPOLOGY, POWER CURVE SVG (7 COLS) + VISUAL MATRIX / LATIN SQUARE / BUDGET (5 COLS) */}
+      {activeSubTab === "power" && (
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Left 7 cols */}
         <div className="xl:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4">
@@ -746,8 +787,10 @@ export default function Station2DesignMatrix({
           </div>
         </div>
       </div>
+      )}
 
       {/* ROW 2: SEEDED BLOCK RANDOMIZATION GENERATOR (.CSV) (6 COLS) + 3-STANDARD PREREGISTRATION STUDIO (6 COLS) */}
+      {activeSubTab === "random-prereg" && (
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Left 6 cols: Seeded Block Randomization */}
         <div className="xl:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3.5">
@@ -954,6 +997,7 @@ export default function Station2DesignMatrix({
           </pre>
         </div>
       </div>
+      )}
     </div>
   );
 }

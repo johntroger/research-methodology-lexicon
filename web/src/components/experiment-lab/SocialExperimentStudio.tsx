@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   Shuffle,
@@ -10,6 +10,11 @@ import {
   ExternalLink,
   Maximize2,
   Minimize2,
+  ChevronDown,
+  BookOpen,
+  CheckCircle2,
+  AlertTriangle,
+  Sparkles,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import DictionaryConceptStrip from "@/components/DictionaryConceptStrip";
@@ -65,6 +70,31 @@ export default function SocialExperimentStudio({
     useState<SocialDisciplineId>("marketing");
   const [isSandboxOpen, setIsSandboxOpen] = useState<boolean>(false);
   const [isFullscreenMode, setIsFullscreenMode] = useState<boolean>(false);
+  const [isDisciplineMenuOpen, setIsDisciplineMenuOpen] =
+    useState<boolean>(false);
+  const [showLexiconBar, setShowLexiconBar] = useState<boolean>(false);
+
+  const disciplineMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (
+        disciplineMenuRef.current &&
+        !disciplineMenuRef.current.contains(e.target as Node)
+      ) {
+        setIsDisciplineMenuOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsDisciplineMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onOutside);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onOutside);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
 
   useEffect(() => {
     const onFsChange = () => {
@@ -319,15 +349,28 @@ export default function SocialExperimentStudio({
     );
   }, [r2Challenges, stimulusAudit.rigorScore]);
 
+  const stationHealthMap: Record<ExperimentStationId, "ok" | "warn"> = {
+    "causal-arc": "ok",
+    "design-matrix": powerRes.isAdequatelyPowered ? "ok" : "warn",
+    "stimulus-irb": stimulusAudit.warnings.length === 0 ? "ok" : "warn",
+    "fielding-consort":
+      !fieldingRes.hasDifferentialAttritionWarning && !dropMcFailures
+        ? "ok"
+        : "warn",
+    "interaction-code": "ok",
+    "manuscript-q1": overallQ1Score >= 80 ? "ok" : "warn",
+  };
+
   const currentStationIdx = EXPERIMENT_STATIONS.findIndex(
     (s) => s.id === activeStation,
   );
   const stationMeta =
     EXPERIMENT_STATIONS[currentStationIdx] || EXPERIMENT_STATIONS[0];
+  const linkedTerms = EXPERIMENT_LAB_DICTIONARY_LINKS[activeStation];
 
   return (
     <div
-      className={`w-full flex flex-col bg-slate-50 dark:bg-[#050811] text-slate-900 dark:text-slate-100 ${
+      className={`w-full flex flex-col bg-[#F6F8FA] dark:bg-[#060911] text-slate-900 dark:text-slate-100 ${
         isFullscreenMode
           ? "fixed inset-0 z-50 h-screen overflow-hidden"
           : "min-h-screen lg:h-screen lg:overflow-hidden"
@@ -335,317 +378,491 @@ export default function SocialExperimentStudio({
     >
       {!isFullscreenMode && <SiteHeader />}
 
-      {/* Compact Full-Width Studio Top Toolbar, 9-Discipline Switcher & 6-Station Stepper */}
-      <div className="shrink-0 w-full border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#080D19]/95 backdrop-blur px-4 sm:px-6 xl:px-8 py-2.5 space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-teal-600/10 dark:bg-teal-400/15 border border-teal-300/60 dark:border-teal-800 text-teal-700 dark:text-teal-300 flex items-center justify-center shrink-0">
-              <FlaskConical size={16} />
+      {/* SLIM SINGLE-ROW STUDIO COMMAND BAR (52px) */}
+      <div className="shrink-0 w-full h-13 border-b border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-[#0B101D]/95 backdrop-blur-md px-3 sm:px-5 flex items-center justify-between gap-2.5 z-30">
+        {/* Left: Brand Badge + Sleek 9-Discipline Dropdown Picker */}
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="hidden sm:flex items-center gap-2 shrink-0">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center shadow-xs">
+              <FlaskConical size={14} />
             </div>
-            <div className="min-w-0">
-              <h1 className="font-serif text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate leading-tight">
-                {tx({
-                  vi: "Phòng Thí nghiệm Khoa học Xã hội Thực chiến (Q1 / FT50)",
-                  en: "Social Science Experimentation Studio (Q1 / FT50)",
-                  zh: "社会科学实验研究实战台（Q1 / FT50 全流程）",
-                })}
-              </h1>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                {pickExpTri(lang, preset.disciplineName)} — {customModel.title}
-              </p>
-            </div>
+            <span className="font-serif text-sm font-bold text-slate-900 dark:text-white tracking-tight">
+              {tx({
+                vi: "Thí nghiệm KHXH",
+                en: "Experiment Studio",
+                zh: "社会科学实验台",
+              })}
+            </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0 flex-wrap">
-            <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-1.5 text-xs">
-              <span className="text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400">
-                {tx({ vi: "Chuẩn Q1", en: "Q1 Rigor", zh: "Q1 严密性" })}
-              </span>
-              <span
-                className={`font-black font-mono ${
+          <span className="hidden sm:inline text-slate-300 dark:text-slate-700">/</span>
+
+          {/* Compact 9-Discipline Dropdown */}
+          <div ref={disciplineMenuRef} className="relative min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsDisciplineMenuOpen((o) => !o)}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-900 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-700/80 text-xs font-semibold text-slate-800 dark:text-slate-100 transition cursor-pointer max-w-[230px] sm:max-w-[300px]"
+            >
+              <span className="w-2 h-2 rounded-full bg-teal-500 shrink-0" />
+              <span className="truncate">{pickExpTri(lang, preset.badge)}</span>
+              <ChevronDown
+                size={13}
+                className={`text-slate-400 shrink-0 transition-transform ${
+                  isDisciplineMenuOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {isDisciplineMenuOpen && (
+              <div className="absolute left-0 top-full mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-[#0E1424] border border-slate-200 dark:border-slate-800 shadow-2xl shadow-slate-900/15 dark:shadow-black/50 p-2 z-50">
+                <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-widest font-bold text-slate-400">
+                  {tx({
+                    vi: "Chọn 1 trong 9 Ngành Khoa học Xã hội (Chuẩn Q1)",
+                    en: "Select 1 of 9 Social Science Paradigms (Q1)",
+                    zh: "选择 9 大社会科学学科标准范式（Q1）",
+                  })}
+                </div>
+                <div className="max-h-80 overflow-y-auto space-y-0.5">
+                  {SOCIAL_EXPERIMENT_PRESETS.map((item, idx) => {
+                    const active = item.id === disciplineId;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setDisciplineId(item.id);
+                          setIsDisciplineMenuOpen(false);
+                        }}
+                        className={`w-full text-left px-3 py-2 rounded-xl transition cursor-pointer flex items-start gap-2.5 ${
+                          active
+                            ? "bg-teal-50 dark:bg-teal-950/60 text-teal-900 dark:text-teal-200 ring-1 ring-teal-300 dark:ring-teal-800"
+                            : "hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200"
+                        }`}
+                      >
+                        <span className="text-[11px] font-mono font-bold text-teal-600 dark:text-teal-400 mt-0.5 w-4 shrink-0">
+                          0{idx + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold leading-snug">
+                            {pickExpTri(lang, item.disciplineName)}
+                          </div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                            {pickExpTri(lang, item.title)}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Right: Q1 Score Pill + Lexicon Toggle + Participant Role-Play + Fullscreen */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="hidden md:inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs">
+            <span className="text-[10px] font-mono uppercase text-slate-500">
+              Q1
+            </span>
+            <div className="w-14 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all ${
                   overallQ1Score >= 85
-                    ? "text-emerald-600 dark:text-emerald-400"
+                    ? "bg-emerald-500"
                     : overallQ1Score >= 65
-                      ? "text-amber-600 dark:text-amber-400"
-                      : "text-rose-600 dark:text-rose-400"
+                      ? "bg-amber-500"
+                      : "bg-rose-500"
                 }`}
-              >
-                {overallQ1Score}/100
-              </span>
+                style={{ width: `${overallQ1Score}%` }}
+              />
             </div>
-
-            <button
-              type="button"
-              onClick={() => setIsSandboxOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer"
-            >
-              <Shuffle size={14} />
-              <span>
-                {tx({
-                  vi: "Thử vai Người tham gia",
-                  en: "Role-Play Participant",
-                  zh: "扮演受试者体验",
-                })}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border cursor-pointer transition ${
-                isFullscreenMode
-                  ? "bg-rose-600 text-white border-rose-600 hover:bg-rose-700"
-                  : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-teal-400"
-              }`}
-              title={
-                isFullscreenMode
-                  ? tx({ vi: "Thoát chế độ toàn màn hình", en: "Exit Fullscreen Mode", zh: "退出全屏模式" })
-                  : tx({ vi: "Mở rộng toàn màn hình", en: "Expand to Fullscreen", zh: "切换至全屏模式" })
-              }
-            >
-              {isFullscreenMode ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
-              <span className="hidden md:inline">
-                {isFullscreenMode
-                  ? tx({ vi: "Thoát toàn màn hình", en: "Exit Fullscreen", zh: "退出全屏" })
-                  : tx({ vi: "Toàn màn hình", en: "Fullscreen", zh: "全屏模式" })}
-              </span>
-            </button>
+            <span className="font-mono font-bold text-[11px]">
+              {overallQ1Score}
+            </span>
           </div>
-        </div>
 
-        {/* 9 Social Science Discipline Quick Strip */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold shrink-0 mr-1">
-            {tx({ vi: "9 Ngành:", en: "9 Fields:", zh: "9 学科：" })}
-          </span>
-          {SOCIAL_EXPERIMENT_PRESETS.map((item, idx) => {
-            const active = item.id === disciplineId;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setDisciplineId(item.id)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border whitespace-nowrap shrink-0 transition cursor-pointer ${
-                  active
-                    ? "bg-teal-600 text-white border-teal-600 shadow-2xs"
-                    : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-teal-400"
-                }`}
-              >
-                <span className="font-mono opacity-75 mr-1">{idx + 1}.</span>
-                {pickExpTri(lang, item.badge)}
-              </button>
-            );
-          })}
-        </div>
+          <button
+            type="button"
+            onClick={() => setShowLexiconBar((s) => !s)}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+              showLexiconBar
+                ? "bg-teal-50 dark:bg-teal-950/60 border-teal-300 dark:border-teal-700 text-teal-800 dark:text-teal-200"
+                : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-teal-400"
+            }`}
+            title={tx({
+              vi: "Hiện/Ẩn dải khái niệm Từ điển liên kết",
+              en: "Toggle linked dictionary concepts",
+              zh: "展开/收起关联词典术语条",
+            })}
+          >
+            <BookOpen size={13} />
+            <span className="hidden lg:inline">
+              {tx({ vi: "Từ điển", en: "Lexicon", zh: "术语" })} ({linkedTerms.length})
+            </span>
+          </button>
 
-        {/* 6-Station Full-Width Interactive Stepper */}
-        <nav
-          aria-label={tx({
-            vi: "6 Trạm Thiết kế Thí nghiệm",
-            en: "6 Experimental Workstations",
-            zh: "6 大实验研究工作站",
-          })}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5"
-        >
-          {EXPERIMENT_STATIONS.map((st) => {
-            const isAct = st.id === activeStation;
-            return (
-              <button
-                key={st.id}
-                type="button"
-                onClick={() => setActiveStation(st.id)}
-                className={`text-left rounded-xl px-2.5 py-1.5 border transition cursor-pointer flex items-center justify-between gap-1.5 ${
-                  isAct
-                    ? "bg-teal-600 text-white border-teal-600 shadow-xs"
-                    : "bg-slate-50/80 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400"
-                }`}
-              >
-                <span className="text-[11px] font-bold truncate">
-                  {pickExpTri(lang, st.shortTitle)}
-                </span>
-              </button>
-            );
-          })}
-        </nav>
+          <button
+            type="button"
+            onClick={() => setIsSandboxOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-xs font-bold shadow-xs shadow-teal-600/20 transition cursor-pointer"
+          >
+            <Shuffle size={13} />
+            <span>
+              {tx({
+                vi: "Thử vai Đáp viên",
+                en: "Role-Play",
+                zh: "盲测体验",
+              })}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              isFullscreenMode
+                ? "bg-rose-600 text-white border-rose-600 hover:bg-rose-700"
+                : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-teal-400"
+            }`}
+            title={
+              isFullscreenMode
+                ? tx({ vi: "Thoát toàn màn hình", en: "Exit Fullscreen", zh: "退出全屏" })
+                : tx({ vi: "Toàn màn hình", en: "Fullscreen", zh: "全屏模式" })
+            }
+          >
+            {isFullscreenMode ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+            <span className="hidden xl:inline">
+              {isFullscreenMode
+                ? tx({ vi: "Thoát", en: "Exit", zh: "退出" })
+                : tx({ vi: "Toàn màn hình", en: "Fullscreen", zh: "全屏" })}
+            </span>
+          </button>
+        </div>
       </div>
 
-      {/* Full-Width Edge-to-Edge Scrollable Main Canvas */}
-      <main className="flex-1 min-h-0 overflow-y-auto w-full px-4 sm:px-6 xl:px-8 py-4 space-y-4">
-        <div className="space-y-2.5">
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+      {/* MOBILE / TABLET HORIZONTAL STATION PILLS (HIDDEN ON LG+ WHERE LEFT RAIL TAKES OVER) */}
+      <div className="lg:hidden shrink-0 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B101D] px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+        {EXPERIMENT_STATIONS.map((st) => {
+          const isAct = st.id === activeStation;
+          const health = stationHealthMap[st.id];
+          return (
+            <button
+              key={st.id}
+              type="button"
+              onClick={() => setActiveStation(st.id)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 border transition cursor-pointer ${
+                isAct
+                  ? "bg-teal-600 text-white border-teal-600"
+                  : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  isAct
+                    ? "bg-white"
+                    : health === "ok"
+                      ? "bg-emerald-500"
+                      : "bg-amber-500"
+                }`}
+              />
+              <span>{pickExpTri(lang, st.shortTitle)}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* WORKBENCH BODY: LEFT 6-STATION RAIL (DESKTOP) + BREATHING FULL-WIDTH MAIN CANVAS */}
+      <div className="flex-1 min-h-0 flex overflow-hidden">
+        {/* LEFT SIDEBAR RAIL (LG+) */}
+        <aside className="hidden lg:flex flex-col w-60 xl:w-64 shrink-0 border-r border-slate-200/90 dark:border-slate-800/90 bg-white/80 dark:bg-[#0A0F1C] p-3 justify-between gap-3 overflow-y-auto">
+          <div className="space-y-1.5">
+            <div className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest font-bold text-slate-400">
+              {tx({
+                vi: "Lộ trình 6 Trạm Thực nghiệm",
+                en: "6-Station Causal Workflow",
+                zh: "6 站因果实验流程",
+              })}
+            </div>
+
+            <nav
+              aria-label={tx({
+                vi: "6 Trạm Thiết kế Thí nghiệm",
+                en: "6 Experimental Workstations",
+                zh: "6 大实验研究工作站",
+              })}
+              className="space-y-1"
+            >
+              {EXPERIMENT_STATIONS.map((st) => {
+                const isAct = st.id === activeStation;
+                const health = stationHealthMap[st.id];
+                return (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => setActiveStation(st.id)}
+                    className={`w-full text-left rounded-xl px-3 py-2.5 transition cursor-pointer flex items-start gap-2.5 border ${
+                      isAct
+                        ? "bg-teal-600 text-white border-teal-600 shadow-sm shadow-teal-600/20"
+                        : "bg-transparent border-transparent hover:bg-slate-100/80 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-200"
+                    }`}
+                  >
+                    <span
+                      className={`mt-0.5 w-5 h-5 rounded-md text-[10px] font-mono font-bold flex items-center justify-center shrink-0 ${
+                        isAct
+                          ? "bg-white/20 text-white"
+                          : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                      }`}
+                    >
+                      {st.index}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-xs font-bold truncate leading-tight">
+                          {pickExpTri(lang, st.shortTitle).replace(/^\d+\.\s*/, "")}
+                        </span>
+                        {health === "ok" ? (
+                          <CheckCircle2
+                            size={12}
+                            className={
+                              isAct ? "text-teal-100 shrink-0" : "text-emerald-500 shrink-0"
+                            }
+                          />
+                        ) : (
+                          <AlertTriangle
+                            size={12}
+                            className={
+                              isAct ? "text-amber-200 shrink-0" : "text-amber-500 shrink-0"
+                            }
+                          />
+                        )}
+                      </div>
+                      <div
+                        className={`text-[10px] leading-snug mt-0.5 line-clamp-1 ${
+                          isAct ? "text-teal-100" : "text-slate-500 dark:text-slate-400"
+                        }`}
+                      >
+                        {pickExpTri(lang, st.deliverable)}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Bottom Sidebar Live Experiment Snapshot */}
+          <div className="rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-3.5 space-y-2.5">
+            <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider font-bold text-slate-500">
+              <span className="inline-flex items-center gap-1">
+                <Sparkles size={11} className="text-teal-600" />
+                {tx({ vi: "Hồ sơ Đang chạy", en: "Live Study", zh: "当前实验参数" })}
+              </span>
+              <span className="text-teal-600 dark:text-teal-400">
+                N = {structure === "within" ? cellN : cellN * 4}
+              </span>
+            </div>
+            <div className="text-[11px] font-bold text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug">
+              {customModel.title}
+            </div>
+            <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+              <span>{structure}</span>
+              <Link
+                href={localizePath(stationMeta.href)}
+                className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-400 font-mono hover:underline"
+              >
+                <span>Deep-link</span>
+                <ExternalLink size={10} />
+              </Link>
+            </div>
+          </div>
+        </aside>
+
+        {/* MAIN INTERACTIVE WORKBENCH CANVAS */}
+        <main className="flex-1 min-w-0 min-h-0 overflow-y-auto px-4 sm:px-6 xl:px-8 py-5 space-y-4">
+          {/* Clean Editorial Station Header */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-1 border-b border-slate-200/70 dark:border-slate-800/80">
             <div className="min-w-0">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-teal-600 dark:text-teal-400 font-bold truncate">
-                {pickExpTri(lang, preset.disciplineName)} —{" "}
-                {tx({
-                  vi: "Lý thuyết nền:",
-                  en: "Foundational Theories:",
-                  zh: "理论基础：",
-                })}{" "}
-                {customModel.theory}
+              <div className="text-[11px] font-mono uppercase tracking-wider text-teal-700 dark:text-teal-400 font-bold">
+                {pickExpTri(lang, preset.disciplineName)} · {stationMeta.index}/06
               </div>
-              <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">
+              <h2 className="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight mt-0.5">
                 {pickExpTri(lang, stationMeta.title)}
               </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
+              <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 mt-0.5 max-w-4xl">
                 {pickExpTri(lang, stationMeta.subtitle)}
               </p>
             </div>
-            <Link
-              href={localizePath(stationMeta.href)}
-              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 px-3 py-1.5 rounded-xl shrink-0 hover:bg-teal-100 dark:hover:bg-teal-900/50 transition"
-            >
-              <span>{stationMeta.href}</span>
-              <ExternalLink size={12} />
-            </Link>
           </div>
 
-          <DictionaryConceptStrip
-            items={EXPERIMENT_LAB_DICTIONARY_LINKS[activeStation]}
-            languageMode={lang}
-            accent="teal"
-            compact
-          />
-        </div>
+          {/* On-Demand Linked Dictionary Strip (zero wasted vertical space when collapsed) */}
+          {showLexiconBar && (
+            <DictionaryConceptStrip
+              items={linkedTerms}
+              languageMode={lang}
+              accent="teal"
+              compact
+            />
+          )}
 
-        {activeStation === "causal-arc" && (
-          <Station1CausalArc
-            preset={preset}
-            customModel={customModel}
-            onChangeCustomModel={setCustomModel}
-            onResetCustomModel={() =>
-              setCustomModel(buildDefaultCustomModel(preset, lang))
-            }
-          />
-        )}
+          {/* Active Station Content */}
+          {activeStation === "causal-arc" && (
+            <Station1CausalArc
+              preset={preset}
+              customModel={customModel}
+              onChangeCustomModel={setCustomModel}
+              onResetCustomModel={() =>
+                setCustomModel(buildDefaultCustomModel(preset, lang))
+              }
+            />
+          )}
 
-        {activeStation === "design-matrix" && (
-          <Station2DesignMatrix
-            preset={preset}
-            customModel={customModel}
-            structure={structure}
-            onChangeStructure={setStructure}
-            interactionPattern={interactionPattern}
-            onChangeInteractionPattern={setInteractionPattern}
-            effectSizeD={effectSizeD}
-            onChangeEffectSizeD={setEffectSizeD}
-            cellN={cellN}
-            onChangeCellN={setCellN}
-            withinCorr={withinCorr}
-            onChangeWithinCorr={setWithinCorr}
-            cupedR2={cupedR2}
-            onChangeCupedR2={setCupedR2}
-            includesBehavioralDv={includesBehavioralDv}
-          />
-        )}
+          {activeStation === "design-matrix" && (
+            <Station2DesignMatrix
+              preset={preset}
+              customModel={customModel}
+              structure={structure}
+              onChangeStructure={setStructure}
+              interactionPattern={interactionPattern}
+              onChangeInteractionPattern={setInteractionPattern}
+              effectSizeD={effectSizeD}
+              onChangeEffectSizeD={setEffectSizeD}
+              cellN={cellN}
+              onChangeCellN={setCellN}
+              withinCorr={withinCorr}
+              onChangeWithinCorr={setWithinCorr}
+              cupedR2={cupedR2}
+              onChangeCupedR2={setCupedR2}
+              includesBehavioralDv={includesBehavioralDv}
+            />
+          )}
 
-        {activeStation === "stimulus-irb" && (
-          <Station3StimulusIrb
-            preset={preset}
-            customModel={customModel}
-            customStimuli={customStimuli}
-            onChangeCustomStimuli={setCustomStimuli}
-            onResetStimuli={() =>
-              setCustomStimuli({
-                A0B0: pickExpTri(lang, preset.cellStimuli.A0B0),
-                A1B0: pickExpTri(lang, preset.cellStimuli.A1B0),
-                A0B1: pickExpTri(lang, preset.cellStimuli.A0B1),
-                A1B1: pickExpTri(lang, preset.cellStimuli.A1B1),
-              })
-            }
-            compareTargetCell={compareTargetCell}
-            onChangeCompareTargetCell={setCompareTargetCell}
-            stimulusAudit={stimulusAudit}
-            flowOrder={flowOrder}
-            onChangeFlowOrder={setFlowOrder}
-            ethicsTradition={ethicsTradition}
-            onChangeEthicsTradition={setEthicsTradition}
-            usesDeception={usesDeception}
-            onChangeUsesDeception={setUsesDeception}
-            includesDebriefing={includesDebriefing}
-            onChangeIncludesDebriefing={setIncludesDebriefing}
-            includesBehavioralDv={includesBehavioralDv}
-            onChangeIncludesBehavioralDv={setIncludesBehavioralDv}
-            onOpenSandbox={() => setIsSandboxOpen(true)}
-          />
-        )}
+          {activeStation === "stimulus-irb" && (
+            <Station3StimulusIrb
+              preset={preset}
+              customModel={customModel}
+              customStimuli={customStimuli}
+              onChangeCustomStimuli={setCustomStimuli}
+              onResetStimuli={() =>
+                setCustomStimuli({
+                  A0B0: pickExpTri(lang, preset.cellStimuli.A0B0),
+                  A1B0: pickExpTri(lang, preset.cellStimuli.A1B0),
+                  A0B1: pickExpTri(lang, preset.cellStimuli.A0B1),
+                  A1B1: pickExpTri(lang, preset.cellStimuli.A1B1),
+                })
+              }
+              compareTargetCell={compareTargetCell}
+              onChangeCompareTargetCell={setCompareTargetCell}
+              stimulusAudit={stimulusAudit}
+              flowOrder={flowOrder}
+              onChangeFlowOrder={setFlowOrder}
+              ethicsTradition={ethicsTradition}
+              onChangeEthicsTradition={setEthicsTradition}
+              usesDeception={usesDeception}
+              onChangeUsesDeception={setUsesDeception}
+              includesDebriefing={includesDebriefing}
+              onChangeIncludesDebriefing={setIncludesDebriefing}
+              includesBehavioralDv={includesBehavioralDv}
+              onChangeIncludesBehavioralDv={setIncludesBehavioralDv}
+              onOpenSandbox={() => setIsSandboxOpen(true)}
+            />
+          )}
 
-        {activeStation === "fielding-consort" && (
-          <Station4FieldingConsort
-            preset={preset}
-            fieldingRes={fieldingRes}
-            effectSizeD={effectSizeD}
-            preScreenPct={preScreenPct}
-            onChangePreScreenPct={setPreScreenPct}
-            dropoutControlPct={dropoutControlPct}
-            onChangeDropoutControlPct={setDropoutControlPct}
-            dropoutTreatPct={dropoutTreatPct}
-            onChangeDropoutTreatPct={setDropoutTreatPct}
-            mcFailTreatPct={mcFailTreatPct}
-            onChangeMcFailTreatPct={setMcFailTreatPct}
-            dropMcFailures={dropMcFailures}
-            onChangeDropMcFailures={setDropMcFailures}
-          />
-        )}
+          {activeStation === "fielding-consort" && (
+            <Station4FieldingConsort
+              preset={preset}
+              fieldingRes={fieldingRes}
+              effectSizeD={effectSizeD}
+              preScreenPct={preScreenPct}
+              onChangePreScreenPct={setPreScreenPct}
+              dropoutControlPct={dropoutControlPct}
+              onChangeDropoutControlPct={setDropoutControlPct}
+              dropoutTreatPct={dropoutTreatPct}
+              onChangeDropoutTreatPct={setDropoutTreatPct}
+              mcFailTreatPct={mcFailTreatPct}
+              onChangeMcFailTreatPct={setMcFailTreatPct}
+              dropMcFailures={dropMcFailures}
+              onChangeDropMcFailures={setDropMcFailures}
+            />
+          )}
 
-        {activeStation === "interaction-code" && (
-          <Station5InteractionCode
-            preset={preset}
-            customModel={customModel}
-            cellMeans={cellMeans}
-            onChangeCellMeans={setCellMeans}
-            analysisRes={analysisRes}
-            codeLang={codeLang}
-            onChangeCodeLang={setCodeLang}
-            statCode={statCode}
-          />
-        )}
+          {activeStation === "interaction-code" && (
+            <Station5InteractionCode
+              preset={preset}
+              customModel={customModel}
+              cellMeans={cellMeans}
+              onChangeCellMeans={setCellMeans}
+              analysisRes={analysisRes}
+              codeLang={codeLang}
+              onChangeCodeLang={setCodeLang}
+              statCode={statCode}
+            />
+          )}
 
-        {activeStation === "manuscript-q1" && (
-          <Station6ManuscriptQ1
-            preset={preset}
-            customModel={customModel}
-            jarsDraftText={jarsDraftText}
-            asPredictedText={asPredictedText}
-            statCode={statCode}
-            r2Challenges={r2Challenges}
-            isPowered={powerRes.isAdequatelyPowered}
-            passesCeterisParibus={stimulusAudit.passesCeterisParibus}
-            flowOrder={flowOrder}
-            dropMcFailures={dropMcFailures}
-            hasDifferentialAttrition={fieldingRes.hasDifferentialAttritionWarning}
-            includesBehavioralDv={includesBehavioralDv}
-            includesDebriefing={includesDebriefing}
-            usesDeception={usesDeception}
-            ethicsTradition={ethicsTradition}
-          />
-        )}
+          {activeStation === "manuscript-q1" && (
+            <Station6ManuscriptQ1
+              preset={preset}
+              customModel={customModel}
+              jarsDraftText={jarsDraftText}
+              asPredictedText={asPredictedText}
+              statCode={statCode}
+              r2Challenges={r2Challenges}
+              isPowered={powerRes.isAdequatelyPowered}
+              passesCeterisParibus={stimulusAudit.passesCeterisParibus}
+              flowOrder={flowOrder}
+              dropMcFailures={dropMcFailures}
+              hasDifferentialAttrition={fieldingRes.hasDifferentialAttritionWarning}
+              includesBehavioralDv={includesBehavioralDv}
+              includesDebriefing={includesDebriefing}
+              usesDeception={usesDeception}
+              ethicsTradition={ethicsTradition}
+            />
+          )}
 
-        <CcByLicenseNotice />
-      </main>
+          <div className="pt-2">
+            <CcByLicenseNotice />
+          </div>
+        </main>
+      </div>
 
-      {/* Sticky Full-Width Bottom Action Bar */}
-      <footer className="shrink-0 w-full border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#080D19]/95 backdrop-blur px-4 sm:px-6 xl:px-8 py-2.5 flex items-center justify-between gap-3">
+      {/* SLIM STICKY BOTTOM STEPPER BAR */}
+      <footer className="shrink-0 w-full h-12 border-t border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-[#0B101D]/95 backdrop-blur px-4 sm:px-6 flex items-center justify-between gap-3">
         <button
           type="button"
           disabled={currentStationIdx <= 0}
           onClick={() =>
             setActiveStation(EXPERIMENT_STATIONS[currentStationIdx - 1].id)
           }
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40 hover:border-teal-400 transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-35 hover:border-teal-400 transition cursor-pointer"
         >
           <ArrowLeft size={14} />
           <span>
-            {tx({ vi: "Trạm trước", en: "Previous Station", zh: "上一工作站" })}
+            {tx({ vi: "Trạm trước", en: "Previous", zh: "上一站" })}
           </span>
         </button>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
-          <span>
+        {/* Step Progress Dots */}
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            {EXPERIMENT_STATIONS.map((st, idx) => (
+              <button
+                key={st.id}
+                type="button"
+                onClick={() => setActiveStation(st.id)}
+                aria-label={pickExpTri(lang, st.shortTitle)}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  st.id === activeStation
+                    ? "w-6 bg-teal-600"
+                    : idx < currentStationIdx
+                      ? "w-2 bg-teal-400/70"
+                      : "w-2 bg-slate-300 dark:bg-slate-700"
+                }`}
+              />
+            ))}
+          </div>
+          <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">
             {currentStationIdx + 1} / {EXPERIMENT_STATIONS.length}
-          </span>
-          <span className="hidden md:inline text-slate-400">·</span>
-          <span className="hidden md:inline text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-md">
-            {pickExpTri(lang, stationMeta.deliverable)}
           </span>
         </div>
 
@@ -655,10 +872,10 @@ export default function SocialExperimentStudio({
             onClick={() =>
               setActiveStation(EXPERIMENT_STATIONS[currentStationIdx + 1].id)
             }
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition cursor-pointer shadow-xs"
           >
             <span>
-              {tx({ vi: "Sang trạm tiếp theo", en: "Next Station", zh: "前往下一站" })}
+              {tx({ vi: "Trạm tiếp theo", en: "Next Station", zh: "下一站" })}
             </span>
             <ArrowRight size={14} />
           </button>
@@ -666,14 +883,14 @@ export default function SocialExperimentStudio({
           <button
             type="button"
             onClick={() => setIsSandboxOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer shadow-xs"
           >
             <Shuffle size={14} />
             <span>
               {tx({
-                vi: "Chạy lại Phiên Đóng vai Người tham gia",
-                en: "Test Participant Sandbox Again",
-                zh: "再次体验受试者盲测沙盒",
+                vi: "Thử vai Người tham gia",
+                en: "Launch Sandbox",
+                zh: "启动盲测沙盒",
               })}
             </span>
           </button>

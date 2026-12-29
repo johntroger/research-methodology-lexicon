@@ -59,6 +59,9 @@ export default function Station1CausalArc({
   const { lang, tx } = useLanguage();
 
   const [selectedLink, setSelectedLink] = useState<LibbyLinkId>(2);
+  const [activeSubTab, setActiveSubTab] = useState<
+    "libby" | "mechanism" | "multistudy"
+  >("libby");
   const [isEditingModel, setIsEditingModel] = useState<boolean>(false);
   const [audit, setAudit] = useState<LibbyAuditChecklist>(DEFAULT_LIBBY_AUDIT);
   const [mechanismId, setMechanismId] = useState<MechanismStrategyId>(
@@ -455,7 +458,53 @@ export default function Station1CausalArc({
         </div>
       )}
 
+      {/* SEGMENTED SUB-VIEW SWITCHER FOR FOCUSED SINGLE-VIEWPORT UX */}
+      <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        {(
+          [
+            {
+              id: "libby",
+              label: {
+                vi: "1. Sơ đồ Libby Boxes 5 Liên kết",
+                en: "1. 5-Link Libby Boxes Audit",
+                zh: "1. Libby 五链路效度审计",
+              },
+            },
+            {
+              id: "mechanism",
+              label: {
+                vi: "2. Cơ chế Trung gian & Loại trừ Nhiễu",
+                en: "2. Mechanism & Rival Elimination",
+                zh: "2. 中介机制与竞争解释排除",
+              },
+            },
+            {
+              id: "multistudy",
+              label: {
+                vi: "3. Kiến trúc Gói Multi-Study Q1",
+                en: "3. Multi-Study Q1 Package",
+                zh: "3. 多实验 Q1 论文包架构",
+              },
+            },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveSubTab(tab.id)}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+              activeSubTab === tab.id
+                ? "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-xs"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            {pickExpTri(lang, tab.label)}
+          </button>
+        ))}
+      </div>
+
       {/* MAIN ROW 1: INTERACTIVE CLICK-TO-AUDIT LIBBY BOXES (7 COLS) + LINK DEEP-DIVE INSPECTOR (5 COLS) */}
+      {activeSubTab === "libby" && (
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Left: Interactive 5-Link Libby Boxes Diagram */}
         <div className="xl:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4">
@@ -728,8 +777,10 @@ export default function Station1CausalArc({
           </div>
         </div>
       </div>
+      )}
 
       {/* MAIN ROW 2: MECHANISM IDENTIFICATION STRATEGY (6 COLS) + RIVAL EXPLANATION ELIMINATION MATRIX (6 COLS) */}
+      {activeSubTab === "mechanism" && (
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Left: Spencer, Zanna & Fong (2005) 3-Strategy Selector */}
         <div className="xl:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3.5">
@@ -839,8 +890,10 @@ export default function Station1CausalArc({
           </div>
         </div>
       </div>
+      )}
 
       {/* MAIN ROW 3: INTERACTIVE MULTI-STUDY Q1 PACKAGE ARCHITECT */}
+      {activeSubTab === "multistudy" && (
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
@@ -962,6 +1015,7 @@ export default function Station1CausalArc({
           ))}
         </div>
       </div>
+      )}
     </div>
   );
 }

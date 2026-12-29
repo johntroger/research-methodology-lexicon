@@ -76,6 +76,9 @@ export default function Station3StimulusIrb({
   onOpenSandbox,
 }: Station3StimulusIrbProps) {
   const { lang, tx } = useLanguage();
+  const [activeSubTab, setActiveSubTab] = useState<"diff-flow" | "irb-script">(
+    "diff-flow",
+  );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const fourCellParity = useMemo(
@@ -124,7 +127,45 @@ export default function Station3StimulusIrb({
 
   return (
     <div className="space-y-4">
+      {/* SEGMENTED SUB-VIEW SWITCHER */}
+      <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        {(
+          [
+            {
+              id: "diff-flow",
+              label: {
+                vi: "1. Soi Ceteris Paribus 4 Ô & Luồng Câu hỏi",
+                en: "1. 4-Cell Ceteris Paribus Diff & Flow",
+                zh: "1. 四组刺激控制比对与测量顺序",
+              },
+            },
+            {
+              id: "irb-script",
+              label: {
+                vi: "2. Kịch bản Đồng thuận IRB & Giải mật Phễu",
+                en: "2. Verbatim IRB Consent & Funnel Debriefing",
+                zh: "2. IRB 知情同意书与漏斗式解盲原稿",
+              },
+            },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveSubTab(tab.id)}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+              activeSubTab === tab.id
+                ? "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-xs"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            {pickExpTri(lang, tab.label)}
+          </button>
+        ))}
+      </div>
+
       {/* ROW 1: CETERIS PARIBUS 4-CELL DIFF STUDIO (7 COLS) + FLOW & IRB AUDITOR (5 COLS) */}
+      {activeSubTab === "diff-flow" && (
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Left 7 cols */}
         <div className="xl:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4">
@@ -491,8 +532,10 @@ export default function Station3StimulusIrb({
           </div>
         </div>
       </div>
+      )}
 
       {/* ROW 2: VERBATIM IRB INFORMED CONSENT & FUNNEL DEBRIEFING EXPORTER */}
+      {activeSubTab === "irb-script" && (
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h4 className="text-xs sm:text-sm font-bold flex items-center gap-1.5">
@@ -528,10 +571,11 @@ export default function Station3StimulusIrb({
             </button>
           </div>
         </div>
-        <pre className="text-[11px] whitespace-pre-wrap font-mono bg-slate-50 dark:bg-slate-950 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 max-h-56 overflow-y-auto text-slate-700 dark:text-slate-300 leading-relaxed">
+        <pre className="text-[11px] whitespace-pre-wrap font-mono bg-slate-50 dark:bg-slate-950 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 max-h-[60vh] overflow-y-auto text-slate-700 dark:text-slate-300 leading-relaxed">
           {irbScript}
         </pre>
       </div>
+      )}
     </div>
   );
 }

@@ -66,6 +66,9 @@ export default function Station6ManuscriptQ1({
   ethicsTradition,
 }: Station6ManuscriptQ1Props) {
   const { lang, tx, localizePath } = useLanguage();
+  const [activeSubTab, setActiveSubTab] = useState<"jars" | "journals-r2">(
+    "jars",
+  );
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const jarsAudit = useMemo(
@@ -125,7 +128,45 @@ export default function Station6ManuscriptQ1({
 
   return (
     <div className="space-y-4">
+      {/* SEGMENTED SUB-VIEW SWITCHER */}
+      <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        {(
+          [
+            {
+              id: "jars",
+              label: {
+                vi: "1. Kiểm toán JARS-Quant 10 Mục & Bản thảo Tự động",
+                en: "1. 10-Item JARS-Quant Audit & Auto-Draft",
+                zh: "1. JARS-Quant 十项审计与论文初稿",
+              },
+            },
+            {
+              id: "journals-r2",
+              label: {
+                vi: "2. Tạp chí Q1 (/tap-chi) & Đấu trường Reviewer 2",
+                en: "2. Target Q1 Journals (/tap-chi) & Reviewer-2 Arena",
+                zh: "2. Q1 目标期刊匹配与 2 号审稿人答辩",
+              },
+            },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveSubTab(tab.id)}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+              activeSubTab === tab.id
+                ? "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-xs"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            {pickExpTri(lang, tab.label)}
+          </button>
+        ))}
+      </div>
+
       {/* ROW 1: JARS-QUANT 10-ITEM COMPLIANCE AUDIT (5 COLS) + MANUSCRIPT PROSE & FULL PACK EXPORT (7 COLS) */}
+      {activeSubTab === "jars" && (
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Left 5 cols: 10-Item APA JARS-Quant Live Audit */}
         <div className="xl:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3">
@@ -222,13 +263,15 @@ export default function Station6ManuscriptQ1({
             </div>
           </div>
 
-          <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap text-slate-800 dark:text-slate-200 max-h-[340px] overflow-y-auto">
+          <div className="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap text-slate-800 dark:text-slate-200 max-h-[55vh] overflow-y-auto">
             {jarsDraftText}
           </div>
         </div>
       </div>
+      )}
 
       {/* ROW 2: TARGET Q1 JOURNAL MATCHER (/tap-chi) (5 COLS) + REVIEWER-2 REBUTTAL ARENA (7 COLS) */}
+      {activeSubTab === "journals-r2" && (
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Left 5 cols: Target Q1 Journals */}
         <div className="xl:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3">
@@ -352,6 +395,7 @@ export default function Station6ManuscriptQ1({
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }
