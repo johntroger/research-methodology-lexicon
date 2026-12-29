@@ -301,17 +301,6 @@ export const RESOURCES_SUBITEMS: SubMenuItem[] = [
 
 export const EXPERIMENT_LAB_SUBITEMS: SubMenuItem[] = [
   {
-    id: "simulator",
-    href: "/mo-phong",
-    labelVi: "00. Phòng Mô phỏng Tương tác",
-    labelEn: "00. Interactive Simulator",
-    labelZh: "00. 交互式科研模拟",
-    descVi: "Chạy thử nghiệm trực quan p-value, nội sinh, DID, SEM & Power",
-    descEn: "Hands-on visual labs for p-value, IV, DID, SEM & Power",
-    descZh: "交互式直观演练 p 值、内生性、DID、SEM 与统计功效",
-    icon: PlayCircle,
-  },
-  {
     id: "causal-arc",
     href: "/thi-nghiem/khung-nhan-qua",
     labelVi: "01. Khung Nhân quả & Libby",
@@ -458,9 +447,9 @@ const DROPDOWN_CONFIGS: Record<DropdownMenuId, DropdownConfig> = {
   },
   "experiment-lab": {
     parentHref: "/thi-nghiem",
-    headerVi: "Thí nghiệm KHXH & Phòng Mô phỏng",
-    headerEn: "Experiments & Interactive Simulator",
-    headerZh: "社会实验与交互式模拟",
+    headerVi: "Phòng Thí nghiệm KHXH (6 Trạm & Đóng vai)",
+    headerEn: "Social Science Experiments (6-Station Studio)",
+    headerZh: "社会科学实验研究实战台（6 站全流程）",
     alignRight: true,
     items: EXPERIMENT_LAB_SUBITEMS,
     headerColor: "text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/50",
@@ -546,13 +535,24 @@ const NAV_ITEMS = [
     href: "/thi-nghiem",
     labelVi: "Thí nghiệm",
     labelEn: "Experiments",
-    labelZh: "实验模拟",
+    labelZh: "社会实验",
     icon: TestTubeDiagonal,
-    match: (p: string) =>
-      p.startsWith("/thi-nghiem") || p.startsWith("/mo-phong"),
+    match: (p: string) => p.startsWith("/thi-nghiem"),
     activeColor:
       "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
     iconColor: "text-teal-600 dark:text-teal-400",
+  },
+  {
+    id: "simulation",
+    href: "/mo-phong",
+    labelVi: "Mô phỏng",
+    labelEn: "Simulator",
+    labelZh: "科研模拟",
+    icon: PlayCircle,
+    match: (p: string) => p.startsWith("/mo-phong"),
+    activeColor:
+      "bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
+    iconColor: "text-rose-600 dark:text-rose-400",
   },
   {
     id: "ai-research",
