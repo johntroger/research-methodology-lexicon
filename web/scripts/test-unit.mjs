@@ -120,3 +120,87 @@ test("dictionary-links.ts & inline GlossaryLink: 100% of linked slugs exist in l
   }
   assert.deepEqual(brokenInline, [], `Broken inline GlossaryLink slugs: ${brokenInline.join(", ")}`);
 });
+
+test("social-experiment-presets & engine: 9 disciplines, 16x power rule, and trilingual purity", async () => {
+  const { SOCIAL_EXPERIMENT_PRESETS, EXPERIMENT_STATIONS } = await import(
+    "../src/lib/social-experiment-presets.ts"
+  );
+  const {
+    computeFactorialPower,
+    auditStimulusAndProtocol,
+    analyzeFactorialAndFloodlight,
+  } = await import("../src/lib/social-experiment-engine.ts");
+
+  assert.equal(EXPERIMENT_STATIONS.length, 6, "Must define 6 experiment stations");
+  assert.equal(SOCIAL_EXPERIMENT_PRESETS.length, 9, "Must define 9 social-science presets");
+
+  // Verify 16x interaction power rule: requiredCellNAttenuation === 4 * requiredCellNCrossover === 8 * requiredCellNMain
+  const pwr = computeFactorialPower({
+    effectSizeD: 0.45,
+    targetPower: 0.8,
+    alpha: 0.05,
+    cellN: 80,
+    structure: "between",
+    interactionPattern: "attenuation",
+    withinCorrelation: 0.5,
+    cupedR2: 0,
+    clusterSize: 2,
+    clusterIcc: 0.1,
+  });
+  assert.ok(
+    pwr.requiredCellNAttenuation >= pwr.requiredCellNCrossover * 3.8,
+    "Attenuated interaction per-cell requirement must be ~4x crossover per-cell (16x main effect)",
+  );
+
+  // Verify Economics Zero-Deception linter triggers warning when deception is turned on
+  const econAudit = auditStimulusAndProtocol({
+    controlText: SOCIAL_EXPERIMENT_PRESETS[1].cellStimuli.A0B0.en,
+    treatmentText: SOCIAL_EXPERIMENT_PRESETS[1].cellStimuli.A1B0.en,
+    flowOrder: "dv-first",
+    ethicsTradition: "econ-no-deception",
+    usesCoverStoryDeception: true,
+    includesDebriefing: true,
+    includesBehavioralDv: true,
+  });
+  assert.ok(
+    econAudit.warnings.some((w) => w.en.includes("ZERO-DECEPTION")),
+    "Economics no-deception violation must trigger desk-reject warning",
+  );
+
+  // Verify 2x2 ANOVA & Floodlight on Marketing preset
+  const an = analyzeFactorialAndFloodlight({
+    mA0B0: 4.15,
+    mA1B0: 5.55,
+    mA0B1: 2.55,
+    mA1B1: 2.65,
+    sd: 1.25,
+    cellN: 150,
+  });
+  assert.ok(an.fInteraction > 10 && an.pInteraction < 0.01, "Expected significant 2x2 interaction");
+  assert.equal(an.floodlightPoints.length, 25, "Expected 25 Floodlight curve points");
+
+  // Recursive Language Purity verification across all 9 presets & 6 station definitions
+  const vnRe =
+    /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
+  const cjkRe = /[\u4e00-\u9fff]/;
+
+  const verifyTriTree = (node, pathLabel) => {
+    if (!node || typeof node !== "object") return;
+    if (
+      typeof node.vi === "string" &&
+      typeof node.en === "string" &&
+      typeof node.zh === "string"
+    ) {
+      assert.ok(!cjkRe.test(node.vi), `VI contains CJK at ${pathLabel}: ${node.vi}`);
+      assert.ok(!vnRe.test(node.en) && !cjkRe.test(node.en), `EN impure at ${pathLabel}: ${node.en}`);
+      assert.ok(!vnRe.test(node.zh) && cjkRe.test(node.zh), `ZH impure at ${pathLabel}: ${node.zh}`);
+      return;
+    }
+    for (const [k, v] of Object.entries(node)) {
+      verifyTriTree(v, `${pathLabel}.${k}`);
+    }
+  };
+
+  verifyTriTree(EXPERIMENT_STATIONS, "EXPERIMENT_STATIONS");
+  verifyTriTree(SOCIAL_EXPERIMENT_PRESETS, "SOCIAL_EXPERIMENT_PRESETS");
+});

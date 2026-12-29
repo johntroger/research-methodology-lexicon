@@ -28,6 +28,8 @@ import {
   ShieldCheck,
   GitFork,
   FileText,
+  TestTubeDiagonal,
+  Shuffle,
 } from "lucide-react";
 import {
   stripLocalePrefix,
@@ -260,7 +262,80 @@ export const RESEARCH_METHODS_SUBITEMS: SubMenuItem[] = [
   },
 ];
 
-type DropdownMenuId = "marketing-lab" | "ai-research" | "research-methods";
+export const EXPERIMENT_LAB_SUBITEMS: SubMenuItem[] = [
+  {
+    id: "causal-arc",
+    href: "/thi-nghiem/khung-nhan-qua",
+    labelVi: "01. Khung Nhân quả & Libby",
+    labelEn: "01. Causal & Libby Arc",
+    labelZh: "01. 因果与 Libby 框架",
+    descVi: "Sơ đồ 5 liên kết Libby Boxes & gói 4 Studies chuẩn Q1",
+    descEn: "5-link Libby Boxes blueprint & 4-study Q1 package",
+    descZh: "Libby 五链路效度框图与四实验组合蓝图",
+    icon: Target,
+  },
+  {
+    id: "design-matrix",
+    href: "/thi-nghiem/ma-tran-thiet-ke",
+    labelVi: "02. Ma trận & Cỡ mẫu 16x",
+    labelEn: "02. Matrix & 16x Power",
+    labelZh: "02. 因子矩阵与 16 倍样本",
+    descVi: "Between vs Within, quy tắc tương tác 16x & AsPredicted",
+    descEn: "Between vs Within, 16x interaction power & AsPredicted",
+    descZh: "组间与组内对比、16 倍交互样本与预注册",
+    icon: Calculator,
+  },
+  {
+    id: "stimulus-irb",
+    href: "/thi-nghiem/kich-thich-irb",
+    labelVi: "03. Stimulus, Đóng vai & IRB",
+    labelEn: "03. Stimulus, Role-Play & IRB",
+    labelZh: "03. 刺激材料、盲测与伦理",
+    descVi: "Đóng vai đáp viên mù, soi Ceteris Paribus & No-Deception",
+    descEn: "Blind participant sandbox, Ceteris Paribus & IRB rules",
+    descZh: "受试者盲测沙盒、刺激逐词控制与伦理核查",
+    icon: Shuffle,
+  },
+  {
+    id: "fielding-consort",
+    href: "/thi-nghiem/thu-thap-consort",
+    labelVi: "04. Hao hụt & CONSORT-SPI",
+    labelEn: "04. Attrition & CONSORT-SPI",
+    labelZh: "04. 样本流失与 CONSORT",
+    descVi: "Bẫy Differential Attrition, ITT vs LATE & CONSORT SVG",
+    descEn: "Differential attrition trap, ITT vs LATE & CONSORT SVG",
+    descZh: "差异化流失模拟、ITT 估计与 CONSORT 矢量图",
+    icon: Filter,
+  },
+  {
+    id: "interaction-code",
+    href: "/thi-nghiem/phan-tich-tuong-tac",
+    labelVi: "05. Đồ thị 2x2, JN & Code",
+    labelEn: "05. 2x2 Plot, JN & Code",
+    labelZh: "05. 交互图、泛光灯与代码",
+    descVi: "Simple Slopes 2x2, miền Floodlight JN & R/SPSS/Stata/Py",
+    descEn: "2x2 simple slopes, Johnson-Neyman Floodlight & 4-lang code",
+    descZh: "2x2 简单斜率、Johnson-Neyman 泛光灯与四语言代码",
+    icon: BarChart3,
+  },
+  {
+    id: "manuscript-q1",
+    href: "/thi-nghiem/dong-goi-q1",
+    labelVi: "06. JARS-Quant, Tạp chí & R2",
+    labelEn: "06. JARS-Quant, Journals & R2",
+    labelZh: "06. 论文撰稿、选刊与答辩",
+    descVi: "Bản thảo JARS-Quant, khớp tạp chí /tap-chi & phòng vệ R2",
+    descEn: "JARS-Quant prose, Q1 journal matcher & Reviewer-2 defense",
+    descZh: "JARS-Quant 初稿生成、顶刊匹配与审稿答辩",
+    icon: ShieldCheck,
+  },
+];
+
+type DropdownMenuId =
+  | "marketing-lab"
+  | "ai-research"
+  | "research-methods"
+  | "experiment-lab";
 
 interface DropdownConfig {
   parentHref: string;
@@ -318,10 +393,29 @@ const DROPDOWN_CONFIGS: Record<DropdownMenuId, DropdownConfig> = {
     mobileActiveBtn: "bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800",
     mobileSubActive: "bg-amber-600 text-white",
   },
+  "experiment-lab": {
+    parentHref: "/thi-nghiem",
+    headerVi: "Phòng Thí nghiệm KHXH (6 Trạm & Đóng vai)",
+    headerEn: "Social Science Experiments (6-Station Studio)",
+    headerZh: "社会科学实验研究实战台（6 站全流程）",
+    alignRight: true,
+    items: EXPERIMENT_LAB_SUBITEMS,
+    headerColor: "text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/50",
+    subActiveClass: "bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 ring-1 ring-teal-200 dark:ring-teal-800",
+    subIconActive: "bg-teal-600 text-white",
+    subIconIdle: "bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400",
+    mobileActiveBtn: "bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800",
+    mobileSubActive: "bg-teal-600 text-white",
+  },
 };
 
 function isDropdownId(id: string): id is DropdownMenuId {
-  return id === "marketing-lab" || id === "ai-research" || id === "research-methods";
+  return (
+    id === "marketing-lab" ||
+    id === "ai-research" ||
+    id === "research-methods" ||
+    id === "experiment-lab"
+  );
 }
 
 const NAV_ITEMS = [
@@ -420,6 +514,18 @@ const NAV_ITEMS = [
     iconColor: "text-amber-600 dark:text-amber-400",
   },
   {
+    id: "experiment-lab",
+    href: "/thi-nghiem",
+    labelVi: "Thí nghiệm",
+    labelEn: "Experiments",
+    labelZh: "社会实验",
+    icon: TestTubeDiagonal,
+    match: (p: string) => p.startsWith("/thi-nghiem"),
+    activeColor:
+      "bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
+    iconColor: "text-teal-600 dark:text-teal-400",
+  },
+  {
     id: "simulation",
     href: "/mo-phong",
     labelVi: "Mô phỏng",
@@ -516,7 +622,7 @@ export default function SiteNavTabs({
               onMouseLeave={handleMouseLeave}
             >
               <div
-                className={`rounded-lg text-xs font-semibold transition-all duration-150 flex items-center whitespace-nowrap ${
+                className={`rounded-lg text-[11.5px] 2xl:text-xs font-semibold transition-all duration-150 flex items-center whitespace-nowrap ${
                   isActive
                     ? item.activeColor
                     : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60"
@@ -526,7 +632,7 @@ export default function SiteNavTabs({
                   href={hrefFor(cfg.parentHref)}
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => setOpenMenu(null)}
-                  className="pl-2 xl:pl-2.5 pr-1 py-1.5 flex items-center gap-1.5"
+                  className="pl-1.5 2xl:pl-2.5 pr-0.5 2xl:pr-1 py-1.5 flex items-center gap-1 2xl:gap-1.5"
                 >
                   <Icon
                     size={14}
@@ -633,7 +739,7 @@ export default function SiteNavTabs({
             href={hrefFor(item.href)}
             aria-current={isActive ? "page" : undefined}
             title={pickLabel(activeLang, item.labelVi, item.labelEn, item.labelZh)}
-            className={`px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap ${
+            className={`px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-[11.5px] 2xl:text-xs font-semibold transition-all duration-150 flex items-center gap-1 2xl:gap-1.5 whitespace-nowrap ${
               isActive
                 ? item.activeColor
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60"

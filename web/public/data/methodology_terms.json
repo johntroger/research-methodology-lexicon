@@ -87011,10 +87011,560 @@
         "seed-paper-validation",
         "systematic-literature-review"
       ]
+    },
+    {
+      "id": "between-subjects-design",
+      "term": "Between-Subjects Experimental Design",
+      "term_zh": "被试间实验设计（组间实验设计）",
+      "vietnamese": "Thiết kế thực nghiệm giữa các nhóm độc lập (Between-Subjects Design)",
+      "vietnamese_variants": [
+        "Thiết kế giữa các chủ thể",
+        "Thiết kế nhóm độc lập trong thí nghiệm",
+        "Between-Groups Experimental Design"
+      ],
+      "domain_tags": [
+        "Thiết kế Thực nghiệm",
+        "Suy luận Nhân quả",
+        "Khoa học Xã hội & Hành vi"
+      ],
+      "domain_tags_en": [
+        "Experimental Design",
+        "Causal Inference",
+        "Social & Behavioral Sciences"
+      ],
+      "domain_tags_zh": [
+        "实验设计",
+        "因果推断",
+        "社会与行为科学"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Cấu trúc thí nghiệm trong đó mỗi người tham gia chỉ được phân bổ ngẫu nhiên vào duy nhất một điều kiện can thiệp hoặc một ô trong ma trận giai thừa (ví dụ: 1 trong 4 ô của thiết kế 2x2), nhờ đó loại bỏ hoàn toàn hiệu ứng chuyển tiếp (carryover effects), hiệu ứng học hỏi và khả năng đáp viên đoán ra giả thuyết khi so sánh các kịch bản (Charness, Gneezy, & Kuhn, 2012).",
+      "core_definition_en": "An experimental architecture in which each participant is randomly assigned to only one treatment condition or factorial cell (e.g., one of four cells in a 2x2 matrix), completely eliminating carryover, fatigue, and sensitization effects that arise when respondents compare multiple stimuli (Charness, Gneezy, & Kuhn, 2012).",
+      "core_definition_zh": "一种每位受试者仅被随机分配至单一实验处理条件或因子单元（如 2x2 设计中的四个单元之一）的实验架构，能够彻底消除学习效应、顺序残留效应以及受试者因对比多重情境而猜测研究假设的需求效应（Charness, Gneezy, & Kuhn, 2012）。",
+      "operational_mechanism": "Nhà nghiên cứu sử dụng cơ chế ngẫu nhiên hóa đơn giản hoặc phân tầng (block randomization) để chia mẫu độc lập thành k nhóm. Hiệu ứng nhân quả trung bình (ATE) được ước lượng bằng chênh lệch kỳ vọng giữa các nhóm độc lập thông qua t-test, ANOVA, hoặc hồi quy OLS với sai số chuẩn vững HC3 và biến hiệp phương sai tiền can thiệp (CUPED / Lin, 2013).",
+      "operational_mechanism_en": "Participants are allocated across k independent cells via simple or stratified block randomization. Treatment effects are estimated across independent groups using Welch t-tests, factorial ANOVA, or OLS regression with HC3 robust standard errors and centered pre-treatment covariates (Lin, 2013).",
+      "operational_mechanism_zh": "研究者通过简单随机化或区组随机化将样本独立分配至 k 个实验组，采用 Welch t 检验、因子方差分析（ANOVA）或结合 HC3 稳健标准误与中心化基线协变量的 OLS 回归（Lin, 2013）估计组间平均因果效应。",
+      "benchmarks": "• Cỡ mẫu tối thiểu trong tâm lý và hành vi tiêu dùng hiện đại: n >= 50-75 quan sát mỗi ô đối với hiệu ứng chính trung bình (d = 0.40-0.50, power = 80%), và lớn hơn nhiều nếu kiểm định tương tác suy giảm.",
+      "benchmarks_en": "• Contemporary Q1 benchmark in consumer and behavioral research: at least n >= 50-75 participants per cell for medium main effects (d = 0.40-0.50 at 80% power), and substantially larger samples when testing attenuated interactions.",
+      "benchmarks_zh": "• 当代 Q1 消费者与行为研究基准：中等主效应（d = 0.40-0.50，统计功效 80%）通常要求每组至少 n >= 50-75 名受试者；若检验衰减型交互效应则需成倍扩充样本。",
+      "pitfalls": "• Phương sai nhiễu cá nhân cao hơn so với thiết kế Within-Subjects; tuyệt đối không loại bỏ hậu nghiệm các đáp viên trượt Manipulation Check ở riêng nhóm điều trị vì sẽ phá vỡ tính cân bằng ngẫu nhiên.",
+      "pitfalls_en": "• Higher unsystematic individual-difference variance than within-subjects designs; dropping manipulation-check failures asymmetrically across cells destroys randomization balance.",
+      "pitfalls_zh": "• 个体差异带来的随机误差方差高于被试内设计；切忌在随机化后单方面剔除处理组中未通过操纵检验的样本，否则会破坏组间外生平衡。",
+      "seminal_citation": "Charness, G., Gneezy, U., & Kuhn, M. A. (2012). Experimental methods: Between-subject and within-subject design. Journal of Economic Behavior & Organization, 81(1), 1–8.",
+      "apa_reference": "Charness, G., Gneezy, U., & Kuhn, M. A. (2012). Experimental methods: Between-subject and within-subject design. Journal of Economic Behavior & Organization, 81(1), 1–8. https://doi.org/10.1016/j.jebo.2011.08.009",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "within-subjects-design",
+        "factorial-design",
+        "experimental-design",
+        "experimenter-demand-effects"
+      ]
+    },
+    {
+      "id": "experimental-vignette-methodology-evm",
+      "term": "Experimental Vignette Methodology (EVM)",
+      "term_zh": "实验情境小品法（实验插曲法 EVM）",
+      "vietnamese": "Phương pháp thí nghiệm tình huống chuẩn hóa (Experimental Vignette Methodology - EVM)",
+      "vietnamese_variants": [
+        "Thí nghiệm tình huống giả định EVM",
+        "Factorial Vignette Experiment",
+        "Paper People Vignette Studies"
+      ],
+      "domain_tags": [
+        "Thiết kế Thực nghiệm",
+        "Hành vi Tổ chức & Quản trị",
+        "Marketing & Hành vi Tiêu dùng"
+      ],
+      "domain_tags_en": [
+        "Experimental Design",
+        "Organizational Behavior & Management",
+        "Marketing & Consumer Behavior"
+      ],
+      "domain_tags_zh": [
+        "实验设计",
+        "组织行为与管理学",
+        "市场营销与消费者行为"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Phương pháp thực nghiệm trình bày cho người tham gia các kịch bản tình huống được kiến tạo cẩn trọng và kiểm soát chặt chẽ (văn bản, giao diện giả lập, hồ sơ, video) trong đó chỉ các biến độc lập mục tiêu được thao túng có hệ thống còn toàn bộ bối cảnh khác giữ nguyên bất biến (ceteris paribus) nhằm định danh tác động nhân quả lên phán đoán, thái độ hoặc quyết định (Aguinis & Bradley, 2014).",
+      "core_definition_en": "An experimental paradigm presenting participants with carefully constructed and tightly controlled realistic scenarios (text, UI mockups, dossiers, or multimedia) in which focal independent factors are systematically manipulated while holding all background features strictly constant (ceteris paribus) to isolate causal effects on judgments or choices (Aguinis & Bradley, 2014).",
+      "core_definition_zh": "一种向受试者呈现精心构建且严格控制的逼真情境材料（文本、界面原型、档案或多媒体），在保持全部背景信息严格不变（ceteris paribus）的前提下系统操纵核心自变量，从而识别其对判断、态度或决策因果效应的实验范式（Aguinis & Bradley, 2014）。",
+      "operational_mechanism": "EVM giải quyết lưỡng nan giữa hiệu lực nội tại (Internal Validity) và hiệu lực ngoại tại (External Validity) khi việc thao túng trực tiếp ngoài đời thực là phi đạo đức hoặc bất khả thi (ví dụ: lỗi dịch vụ nghiêm trọng, khủng hoảng đạo đức lãnh đạo). Tất cả các phiên bản kịch bản phải cân bằng độ dài từ, cấu trúc ngữ pháp và kiểm định mức độ chân thực (Scenario Realism Check).",
+      "operational_mechanism_en": "Bridges internal and external validity when real-world manipulation is unethical or infeasible (e.g., severe service failure, abusive supervision). Stimulus versions must be calibrated for word-count parity, lexical neutrality, and verified via quantitative Scenario Realism Checks.",
+      "operational_mechanism_zh": "当现实世界中直接操纵变量不合伦理或不可行（如严重服务失败、领导伦理危机）时，EVM 可兼顾内部效度与外部效度。各实验组剧本须严格对齐字数与句法结构，并通过定量情境真实感检验（Scenario Realism Check）。",
+      "benchmarks": "• Điểm kiểm tra độ chân thực tình huống (Scenario Realism / Believability) trên thang Likert 7 mức cần đạt trung bình M >= 5.0 và không khác biệt có ý nghĩa thống kê giữa các ô điều kiện (p > 0.10).",
+      "benchmarks_en": "• Scenario realism and believability ratings on a 7-point scale should exceed M >= 5.0 and show no significant difference across experimental cells (p > 0.10).",
+      "benchmarks_zh": "• 7 点量表上的情境真实感与可信度均值应达到 M >= 5.0，且各实验处理组之间不得存在显著差异（p > 0.10）。",
+      "pitfalls": "• Lỗi nhiễu từ vựng (Confounded Vignettes): vô tình thay đổi giọng điệu, thông tin tài chính hoặc độ dài đoạn văn cùng lúc với biến thao túng; hoặc chỉ dùng tình huống chữ khô khan ('paper people') thiếu độ nhập tâm mà không có thí nghiệm hành vi bổ trợ.",
+      "pitfalls_en": "• Confounded vignette wording (inadvertently shifting tone, stakes, or word length alongside the focal factor) or relying exclusively on low-immersion 'paper people' tasks without behavioral validation.",
+      "pitfalls_zh": "• 剧本词汇混杂偏误（在操纵核心变量时无意间改变了语气、金额或篇幅长度），或仅依赖缺乏沉浸感的纯文字假想题而无真实行为指标佐证。",
+      "seminal_citation": "Aguinis, H., & Bradley, K. J. (2014). Best practice recommendations for designing and implementing experimental vignette methodology studies. Organizational Research Methods, 17(4), 351–371.",
+      "apa_reference": "Aguinis, H., & Bradley, K. J. (2014). Best practice recommendations for designing and implementing experimental vignette methodology studies. Organizational Research Methods, 17(4), 351–371. https://doi.org/10.1177/1094428114547952",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "vignette-technique-in-survey-interviews",
+        "factorial-design",
+        "manipulation-check-measure",
+        "between-subjects-design"
+      ]
+    },
+    {
+      "id": "predictive-validity-framework-libby-boxes",
+      "term": "Predictive Validity Framework (Libby Boxes)",
+      "term_zh": "预测效度框架（Libby Boxes 实验效度框图）",
+      "vietnamese": "Khung hiệu lực dự đoán Libby Boxes trong thiết kế thực nghiệm",
+      "vietnamese_variants": [
+        "Sơ đồ Libby Boxes",
+        "Khung Libby, Bloomfield & Nelson (2002)",
+        "Conceptual vs Operational Validity Boxes"
+      ],
+      "domain_tags": [
+        "Thiết kế Thực nghiệm",
+        "Kế toán, Kiểm toán & Tài chính Hành vi",
+        "Độ giá trị Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Experimental Design",
+        "Behavioral Accounting & Finance",
+        "Research Validity"
+      ],
+      "domain_tags_zh": [
+        "实验设计",
+        "行为会计与行为金融",
+        "研究效度"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Khung kiến trúc chuẩn mực gồm 5 liên kết do Robert Libby (1981) khởi xướng và Libby, Bloomfield & Nelson (2002) hoàn thiện nhằm thẩm định toàn diện độ giá trị của một nghiên cứu thực nghiệm bằng cách tách biệt rạch ròi tầng Lý thuyết trừu tượng (Khái niệm X -> Khái niệm Y, Liên kết 1) với tầng Vận hành thực nghiệm (Thao túng X_op -> Thang đo Y_op, Liên kết 4), hai liên kết đo lường/thao túng dọc (Liên kết 2 & 3) và tập biến nhiễu/kiểm soát C (Liên kết 5).",
+      "core_definition_en": "A five-link diagnostic architecture pioneered by Libby (1981) and formalized by Libby, Bloomfield, and Nelson (2002) to audit experimental validity by explicitly separating the Conceptual plane (Construct X -> Construct Y, Link 1) from the Operational plane (Stimulus X_op -> Measure Y_op, Link 4), vertical construct-validity links (Links 2 and 3), and competing confounding factors C (Link 5).",
+      "core_definition_zh": "由 Libby（1981）提出并经 Libby、Bloomfield 与 Nelson（2002）完善的五链路实验效度诊断框架，通过明确区分概念层（理论构念 X -> 理论构念 Y，链路 1）与操作层（实验操纵 X_op -> 观测指标 Y_op，链路 4）、纵向构念效度链路（链路 2 与 3）以及潜在混杂因素 C（链路 5），全面审计实验设计的因果严密性。",
+      "operational_mechanism": "Trước khi thu thập dữ liệu, tác giả phải chứng minh: (1) Liên kết 2 & 3 đạt Construct Validity (X_op chỉ tác động lên đúng X mà không kích hoạt khái niệm lân cận; Y_op đo đúng hành vi mục tiêu), và (2) Liên kết 5 đạt Internal Validity thông qua ngẫu nhiên hóa, giữ hằng số ceteris paribus và chọn đúng đối tượng có chuyên môn tương thích với nhiệm vụ (Task-Participant Fit).",
+      "operational_mechanism_en": "Before fielding an experiment, researchers map all five links to verify that X_op cleanly captures Construct X without co-manipulating confounds (Link 2), Y_op captures Construct Y with behavioral realism (Link 3), and randomization plus ceteris paribus controls block alternative explanations C (Link 5).",
+      "operational_mechanism_zh": "在实施实验前，研究者需逐一核验五条链路：确认操纵材料 X_op 精准映射构念 X 而未夹带混杂刺激（链路 2），因变量 Y_op 有效反映目标构念 Y（链路 3），且随机分配与控制条件成功阻断替代解释 C（链路 5）。",
+      "benchmarks": "• Tiêu chuẩn bắt buộc trong bình duyệt các tạp chí Q1/FT50 khối Kế toán, Kiểm toán, Tài chính hành vi, Quản trị và Marketing thực nghiệm (The Accounting Review, CAR, AOS, JMR, Management Science).",
+      "benchmarks_en": "• Standard methodological blueprint required across FT50 and Q1 experimental journals in accounting, finance, management, and marketing (TAR, CAR, AOS, JMR, Management Science).",
+      "benchmarks_zh": "• 会计、金融、管理与市场营销领域 FT50 及 Q1 实验期刊（如 TAR、CAR、AOS、JMR、Management Science）审稿与博士训练的标准方法论蓝图。",
+      "pitfalls": "• Dùng mẫu sinh viên đại cương cho bài toán đòi hỏi tri thức chuyên gia phức tạp (ví dụ: xét đoán rủi ro kiểm toán hoặc định giá phái sinh), vi phạm nguyên tắc khớp nối Nhiệm vụ - Đối tượng của Libby et al. (2002).",
+      "pitfalls_en": "• Recruiting novice student convenience samples for judgment tasks requiring specialized institutional expertise, violating Libby et al.'s (2002) task-participant matching principle.",
+      "pitfalls_zh": "• 对高度依赖专业制度知识的判断任务盲目使用普通本科生便利样本，违背 Libby 等人（2002）提出的“任务—受试者匹配”原则。",
+      "seminal_citation": "Libby, R., Bloomfield, R., & Nelson, M. W. (2002). Experimental research in financial accounting. Accounting, Organizations and Society, 27(8), 775–810.",
+      "apa_reference": "Libby, R., Bloomfield, R., & Nelson, M. W. (2002). Experimental research in financial accounting. Accounting, Organizations and Society, 27(8), 775–810. https://doi.org/10.1016/S0361-3682(01)00011-3",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "construct-validity",
+        "experimental-design",
+        "manipulation-check-measure",
+        "true-experiment"
+      ]
+    },
+    {
+      "id": "audit-correspondence-experiment",
+      "term": "Audit & Correspondence Field Experiment",
+      "term_zh": "审计实验与通信测试（现场简历/申请审计实验）",
+      "vietnamese": "Thí nghiệm kiểm toán hiện trường & hồ sơ đối ứng (Audit / Correspondence Study)",
+      "vietnamese_variants": [
+        "Thí nghiệm gửi hồ sơ giả lập",
+        "Resume Correspondence Testing",
+        "Field Audit Study"
+      ],
+      "domain_tags": [
+        "Thí nghiệm Hiện trường",
+        "Xã hội học & Kinh tế Lao động",
+        "Hành chính công & Chính sách"
+      ],
+      "domain_tags_en": [
+        "Field Experiments",
+        "Sociology & Labor Economics",
+        "Public Administration & Policy"
+      ],
+      "domain_tags_zh": [
+        "现场实验",
+        "社会学与劳动经济学",
+        "公共行政与政策"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Thiết kế thí nghiệm hiện trường tự nhiên trong đó nhà nghiên cứu gửi các hồ sơ, đơn đăng ký hoặc yêu cầu dịch vụ được chuẩn hóa tương đương nhau (ví dụ: CV xin việc, hồ sơ thuê nhà, yêu cầu hành chính công) tới các chủ thể ra quyết định thực tế, chỉ phân bổ ngẫu nhiên tín hiệu mục tiêu (như giới tính, sắc tộc, bằng cấp AI) để đo lường trực tiếp hành vi phân biệt đối xử hoặc phản hồi thực tế mà không chịu thiên kiến xã hội tự báo cáo (Bertrand & Mullainathan, 2004; Gaddis, 2018).",
+      "core_definition_en": "A naturalistic field experimental design in which researchers submit experimentally equated applications, inquiries, or resumes to real-world decision-makers while randomly varying focal signals (e.g., gender, ethnicity, credential type) to measure actual behavioral responses such as callbacks or service replies free from social desirability bias (Bertrand & Mullainathan, 2004; Gaddis, 2018).",
+      "core_definition_zh": "一种自然主义现场实验设计：研究者向真实世界的决策主体提交其他条件完全对等的简历、申请或公共服务咨询，仅随机改变目标信号（如性别、族裔、技能证书），以直接测量回访率或回复质量等真实行为，彻底规避社会期许偏差（Bertrand & Mullainathan, 2004; Gaddis, 2018）。",
+      "operational_mechanism": "Nếu mỗi nhà tuyển dụng nhận từ 2 hồ sơ trở lên (matched-pair correspondence), dữ liệu có cấu trúc phụ thuộc theo cụm nên bắt buộc ước lượng bằng sai số chuẩn cụm (Cluster-Robust SEs) ở cấp đơn vị nhận hồ sơ và kiểm định giả định phương sai sai số đồng nhất Heckman-Siegelman (Neumark, 2012).",
+      "operational_mechanism_en": "When multiple paired applications are sent to the same employer or agency, observations are clustered; estimation requires cluster-robust standard errors at the recipient level and diagnostic checks for the Heckman-Siegelman variance critique (Neumark, 2012).",
+      "operational_mechanism_zh": "当同一雇主或机构收到多份配对申请时，观测值存在聚类相关性，必须按接收主体层面计算聚类稳健标准误，并检验 Heckman-Siegelman 异方差识别问题（Neumark, 2012）。",
+      "benchmarks": "• Phải được Hội đồng Đạo đức (IRB) phê duyệt miễn trừ đồng thuận trước (Waiver of Informed Consent), tối thiểu hóa gánh nặng thời gian cho đơn vị nhận hồ sơ (từ chối lịch sự ngay lập tức khi nhận được lời mời phỏng vấn).",
+      "benchmarks_en": "• Requires formal IRB Waiver of Informed Consent and strict harm-minimization protocols (e.g., promptly declining interview callbacks so employers incur minimal time cost).",
+      "benchmarks_zh": "• 必须事先获得伦理委员会（IRB）的知情同意豁免批准，并严格执行最小负担原则（例如收到面试邀请后立即礼貌婉拒，避免浪费受试机构资源）。",
+      "pitfalls": "• Tín hiệu thao túng vô tình đi kèm tín hiệu tầng lớp kinh tế - xã hội ngoài ý muốn, hoặc gửi quá nhiều hồ sơ tới cùng một thị trường hẹp gây vi phạm giả định không can nhiễu SUTVA.",
+      "pitfalls_en": "• Signal confounding (e.g., names signaling socioeconomic class alongside ethnicity) or flooding small markets and violating the SUTVA no-interference assumption.",
+      "pitfalls_zh": "• 信号混杂（如姓名在传递族裔特征的同时意外传递社会经济阶层信号），或在小规模市场过度投放导致违反 SUTVA 无干扰假设。",
+      "seminal_citation": "Bertrand, M., & Mullainathan, S. (2004). Are Emily and Greg more employable than Lakisha and Jamal? A field experiment on labor market discrimination. American Economic Review, 94(4), 991–1013.",
+      "apa_reference": "Bertrand, M., & Mullainathan, S. (2004). Are Emily and Greg more employable than Lakisha and Jamal? A field experiment on labor market discrimination. American Economic Review, 94(4), 991–1013. https://doi.org/10.1257/0002828042002561",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "randomized-controlled-trial",
+        "stable-unit-treatment-value-sutva",
+        "cluster-robust-standard-errors",
+        "institutional-review-board-irb"
+      ]
+    },
+    {
+      "id": "incentive-compatibility-experiments",
+      "term": "Incentive Compatibility in Behavioral Experiments",
+      "term_zh": "行为实验中的激励相容性（诱导价值理论）",
+      "vietnamese": "Tính tương thích khuyến khích trong thí nghiệm hành vi (Incentive Compatibility)",
+      "vietnamese_variants": [
+        "Thí nghiệm tương thích khuyến khích",
+        "Induced Value Theory (Vernon Smith)",
+        "Consequential Behavioral Choice DV"
+      ],
+      "domain_tags": [
+        "Kinh tế học Thực nghiệm",
+        "Marketing & Định giá",
+        "Thiết kế Thực nghiệm"
+      ],
+      "domain_tags_en": [
+        "Experimental Economics",
+        "Marketing & Pricing",
+        "Experimental Design"
+      ],
+      "domain_tags_zh": [
+        "实验经济学",
+        "市场营销与定价",
+        "实验设计"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Nguyên tắc thiết kế thực nghiệm trong đó thu nhập tiền tệ, phần thưởng vật chất hoặc hệ quả thực tế mà người tham gia nhận được phụ thuộc trực tiếp vào lựa chọn của họ theo một quy tắc minh bạch sao cho việc bộc lộ trung thực sở thích thực sự là chiến lược tối ưu nhất của người tham gia, qua đó khắc phục thiên kiến nói suông không mất chi phí (cheap-talk / hypothetical bias) (Smith, 1976).",
+      "core_definition_en": "An experimental design principle wherein participants' monetary payoffs, tangible rewards, or real-world outcomes are tied directly to their choices through transparent rules such that truthful revelation of underlying preferences is each participant's utility-maximizing strategy, eliminating hypothetical cheap-talk bias (Smith, 1976).",
+      "core_definition_zh": "一种实验设计准则：通过透明的支付规则将受试者的真实货币报酬、实物奖励或实际后果与其决策直接挂钩，使如实表达真实偏好成为受试者的效用最大化策略，从而消除假想情境下的“空谈偏误”（Hypothetical Bias，Smith, 1976）。",
+      "operational_mechanism": "Trong nghiên cứu quy mô lớn trực tuyến, nhà nghiên cứu có thể áp dụng cơ chế xổ số tương thích khuyến khích (Random Lottery Incentive System / BDM Becker-DeGroot-Marschak mechanism): thông báo trước rằng 1 trong N người tham gia sẽ được rút thăm ngẫu nhiên để thực thi giao dịch thật (trừ tiền thưởng để giao sản phẩm thật hoặc quyên góp thật cho quỹ từ thiện).",
+      "operational_mechanism_en": "In large-scale online experiments, researchers frequently operationalize incentive compatibility via the Becker-DeGroot-Marschak (BDM) mechanism or a binding Random Lottery Incentive System (paying out real product/donation choices for a pre-announced subset of participants).",
+      "operational_mechanism_zh": "在大规模在线实验中，常采用 Becker-DeGroot-Marschak（BDM）机制或具有约束力的随机抽奖激励制度（事先声明按固定比例随机抽取受试者，按其选择真实执行扣款购买或慈善捐赠）。",
+      "benchmarks": "• Bắt buộc 100% đối với các tạp chí Kinh tế học thực nghiệm (AER, Experimental Economics, JEBO, Management Science) và được các tạp chí Marketing Q1 (JCR, JMR) đánh giá rất cao ở Study cuối để chứng minh hiệu lực hành vi thực.",
+      "benchmarks_en": "• Strictly mandatory in experimental economics journals (AER, Experimental Economics, JEBO, Management Science) and prized in Q1 marketing journals (JCR, JMR) as consequential behavioral validation.",
+      "benchmarks_zh": "• 实验经济学期刊（AER、Experimental Economics、JEBO、Management Science）的硬性要求，同时也是 Q1 营销学期刊（JCR、JMR）在收官实验中验证真实行为效度的重要加分项。",
+      "pitfalls": "• Hứa hẹn phần thưởng thực trong thí nghiệm nhưng sau đó không chi trả theo lựa chọn thực mà trả đồng đều cho tất cả — hành vi này cấu thành nói dối người tham gia (Deception) và bị cấm tuyệt đối ở các tạp chí kinh tế.",
+      "pitfalls_en": "• Promising choice-contingent payoffs during the task but paying a flat fee afterward constitutes prohibited deception in economics journals.",
+      "pitfalls_zh": "• 实验过程中承诺按决策结果兑现报酬、事后却统一发放固定报酬，这构成欺骗受试者，在经济学期刊中会被直接拒稿。",
+      "seminal_citation": "Smith, V. L. (1976). Experimental economics: Induced value theory. American Economic Review, 66(2), 274–279.",
+      "apa_reference": "Smith, V. L. (1976). Experimental economics: Induced value theory. American Economic Review, 66(2), 274–279.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "experimental-design",
+        "discrete-choice-experiment-dce",
+        "deception-and-debriefing-irb",
+        "experimenter-demand-effects"
+      ]
+    },
+    {
+      "id": "moderation-of-process-causal-chain",
+      "term": "Experimental-Causal-Chain & Moderation-of-Process Designs",
+      "term_zh": "实验因果链与过程调节设计（机制验证实验）",
+      "vietnamese": "Thiết kế chuỗi nhân quả thực nghiệm & điều tiết cơ chế trung gian",
+      "vietnamese_variants": [
+        "Moderation-of-Process Design",
+        "Experimental-Causal-Chain Design",
+        "Kiểm định cơ chế trung gian bằng thực nghiệm (Spencer, Zanna & Fong)"
+      ],
+      "domain_tags": [
+        "Thiết kế Thực nghiệm",
+        "Phân tích Trung gian & Điều tiết",
+        "Tâm lý học & Marketing"
+      ],
+      "domain_tags_en": [
+        "Experimental Design",
+        "Mediation & Moderation",
+        "Psychology & Consumer Research"
+      ],
+      "domain_tags_zh": [
+        "实验设计",
+        "中介与调节机制",
+        "心理学与消费者研究"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Hai chiến lược thiết kế đa thí nghiệm do Spencer, Zanna & Fong (2005) hệ thống hóa nhằm chứng minh cơ chế tâm lý trung gian M trong chuỗi nhân quả X -> M -> Y bằng thực nghiệm thay vì chỉ dựa vào hồi quy trung gian đo lường (Baron-Kenny / Hayes PROCESS), vốn dễ bị chệch nội sinh do biến trung gian M không được phân bổ ngẫu nhiên (Bullock, Green, & Ha, 2010).",
+      "core_definition_en": "Two multi-study experimental strategies formalized by Spencer, Zanna, and Fong (2005) to establish psychological mechanisms (X -> M -> Y) causally rather than relying solely on statistical measurement-of-mediation regressions, which remain vulnerable to omitted-variable bias because measured mediators M are not randomized (Bullock, Green, & Ha, 2010).",
+      "core_definition_zh": "由 Spencer、Zanna 与 Fong（2005）系统化的两类多实验机制验证策略，旨在通过实验操纵来识别心理中介机制（X -> M -> Y），从而克服传统测量型统计中介分析（如 PROCESS）因中介变量 M 未被随机分配而面临的内生混杂偏误（Bullock, Green, & Ha, 2010）。",
+      "operational_mechanism": "(1) Chuỗi nhân quả thực nghiệm (Experimental-Causal-Chain): Study A phân ngẫu nhiên X để đo tác động lên M; Study B trực tiếp phân ngẫu nhiên M để đo tác động lên Y. (2) Điều tiết cơ chế (Moderation-of-Process / Blockage-Enhancement): Thao túng đồng thời X và một biến bối cảnh Z có tác dụng khóa (block) hoặc kích hoạt cơ chế M trong ma trận 2x2; nếu hiệu ứng X -> Y biến mất khi cơ chế M bị khóa, vai trò nhân quả của M được xác lập.",
+      "operational_mechanism_en": "(1) Experimental-Causal-Chain: Study A randomizes X and measures M; Study B directly manipulates M and measures Y. (2) Moderation-of-Process: A 2x2 experiment crosses X with a theoretically targeted moderator that switches off (blocks) or amplifies mechanism M; attenuation of X -> Y under process blockage corroborates M.",
+      "operational_mechanism_zh": "（1）实验因果链：实验 A 随机操纵 X 并测量 M，实验 B 直接随机操纵 M 并测量 Y。（2）过程调节设计：在 2x2 实验中同时操纵 X 与一个能阻断或激活机制 M 的情境边界变量；若当 M 被阻断时 X -> Y 效应显著消失，即可实证支持机制 M。",
+      "benchmarks": "• Kết hợp Measurement-of-Mediation ở Study 2 với Moderation-of-Process hoặc Causal-Chain ở Study 3 là cấu trúc vàng của bài báo Q1 trên Journal of Consumer Research (JCR), Journal of Marketing Research (JMR) và OBHDP.",
+      "benchmarks_en": "• Pairing statistical mediation in Study 2 with experimental moderation-of-process or causal-chain manipulation in Study 3 is the flagship standard in JCR, JMR, JPSP, and OBHDP.",
+      "benchmarks_zh": "• 在研究 2 中报告统计中介检验，并在研究 3 中补充过程调节或实验因果链设计，是 JCR、JMR、JPSP 与 OBHDP 等顶级期刊的黄金论证范式。",
+      "pitfalls": "• Tuyên bố đã chứng minh hoàn toàn trung gian nhân quả chỉ từ một phép kiểm định Bootstrap PROCESS Model 4 trên dữ liệu đo đồng thời M và Y mà không kiểm định độ nhạy nội sinh (sensitivity parameter rho của Imai et al., 2010) hoặc thí nghiệm thao túng cơ chế.",
+      "pitfalls_en": "• Claiming definitive causal mediation solely from a single cross-sectional PROCESS Model 4 bootstrap test without sensitivity analysis (Imai et al., 2010) or experimental mechanism manipulation.",
+      "pitfalls_zh": "• 仅凭单次截面测量的 PROCESS Model 4 自助法显著结果便断言因果中介成立，而未开展敏感性分析（Imai et al., 2010）或过程操纵实验。",
+      "seminal_citation": "Spencer, S. J., Zanna, M. P., & Fong, G. T. (2005). Establishing a causal chain: Why experiments are often more effective than mediational analyses in examining psychological processes. Journal of Personality and Social Psychology, 89(6), 845–851.",
+      "apa_reference": "Spencer, S. J., Zanna, M. P., & Fong, G. T. (2005). Establishing a causal chain: Why experiments are often more effective than mediational analyses in examining psychological processes. Journal of Personality and Social Psychology, 89(6), 845–851. https://doi.org/10.1037/0022-3514.89.6.845",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "factorial-design",
+        "experimental-design",
+        "spotlight-analysis",
+        "johnson-neyman-technique"
+      ]
+    },
+    {
+      "id": "consort-spi-2018-statement",
+      "term": "CONSORT-SPI 2018 Reporting Guideline (Social & Psychological Interventions)",
+      "term_zh": "CONSORT-SPI 2018 社会与心理干预实验报告规范",
+      "vietnamese": "Chuẩn báo cáo thử nghiệm can thiệp xã hội & tâm lý CONSORT-SPI 2018",
+      "vietnamese_variants": [
+        "Lưu đồ CONSORT-SPI 2018",
+        "CONSORT Extension for Social and Psychological Interventions",
+        "APA JARS-Quant Experimental Flow"
+      ],
+      "domain_tags": [
+        "Chuẩn Báo cáo Học thuật",
+        "Thiết kế Thực nghiệm",
+        "Khoa học Xã hội & Tâm lý"
+      ],
+      "domain_tags_en": [
+        "Reporting Guidelines",
+        "Experimental Design",
+        "Social & Psychological Sciences"
+      ],
+      "domain_tags_zh": [
+        "学术报告规范",
+        "实验设计",
+        "社会与心理科学"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Bản mở rộng chính thức của tuyên bố CONSORT được thiết kế chuyên biệt cho các thử nghiệm ngẫu nhiên có đối chứng trong Khoa học Xã hội, Tâm lý học, Giáo dục, Chính sách công và Tội phạm học, quy định 25 mục kiểm tra và lưu đồ dòng chảy người tham gia từ sàng lọc, phân bổ ngẫu nhiên, mức độ tuân thủ can thiệp, hao hụt mẫu từng nhánh đến mẫu phân tích cuối cùng (Montgomery et al., 2018).",
+      "core_definition_en": "An official extension of the CONSORT statement tailored specifically for randomized trials of social, behavioral, educational, and policy interventions, prescribing a 25-item checklist and participant flow diagram tracking enrollment, random allocation, intervention fidelity, arm-specific attrition, and final analytic N (Montgomery et al., 2018).",
+      "core_definition_zh": "专门针对社会科学、心理学、教育学与公共政策随机干预实验制定的 CONSORT 官方扩展报告规范，包含 25 项核查清单及受试者全流程追踪图（涵盖招募筛选、随机分配、干预保真度、各实验臂样本流失与最终分析样本量，Montgomery et al., 2018）。",
+      "operational_mechanism": "Khác với thử nghiệm thuốc y sinh, can thiệp KHXH thường gồm nhiều thành phần hành vi tương tác với bối cảnh tổ chức/cộng đồng; CONSORT-SPI bắt buộc báo cáo rõ lý thuyết thay đổi (Theory of Change), cơ chế che mù (blinding), mức độ tuân thủ giao thức, hiệu ứng cụm/lan tỏa và nguồn tài trợ.",
+      "operational_mechanism_en": "Unlike pharmacological trials, social interventions involve multi-component behavioral mechanisms embedded in institutional contexts; CONSORT-SPI mandates explicit reporting of theory of change, delivery fidelity, spillover controls, and arm-by-arm missingness.",
+      "operational_mechanism_zh": "与生物医药临床试验不同，社会科学干预往往包含多重行为组件并嵌入制度情境；CONSORT-SPI 要求明确报告变革理论机制、干预执行保真度、溢出效应控制以及各组缺失数据原因。",
+      "benchmarks": "• Kết hợp CONSORT-SPI 2018 với chuẩn APA JARS-Quant (Appelbaum et al., 2018) giúp bản thảo thực nghiệm vượt qua vòng rà soát kỹ thuật tại các tạp chí Q1 tâm lý, giáo dục, hành chính công và quản trị.",
+      "benchmarks_en": "• Combining CONSORT-SPI 2018 flow diagrams with APA JARS-Quant tables satisfies transparency mandates across premier psychology, education, policy, and management journals.",
+      "benchmarks_zh": "• 将 CONSORT-SPI 2018 流程图与 APA JARS-Quant 统计报告标准结合使用，可全面满足心理学、教育学、公共政策与管理学顶级期刊的透明性要求。",
+      "pitfalls": "• Chỉ báo cáo tổng cỡ mẫu cuối cùng (N cuối) mà che giấu số lượng người bị loại hoặc bỏ cuộc ở từng nhánh điều kiện thí nghiệm.",
+      "pitfalls_en": "• Reporting only the final analyzed sample size N while omitting how many participants dropped out or failed screening within each specific experimental condition.",
+      "pitfalls_zh": "• 仅报告最终进入回归分析的总样本量 N，却隐瞒各实验处理组分别有多少受试者中途退出或被剔除。",
+      "seminal_citation": "Montgomery, P., Grant, S., Mayo-Wilson, E., Macdonald, G., Michie, S., Hopewell, S., & Moher, D. (2018). Reporting randomised trials of social and psychological interventions: The CONSORT-SPI 2018 Extension. Trials, 19(1), 407.",
+      "apa_reference": "Montgomery, P., Grant, S., Mayo-Wilson, E., Macdonald, G., Michie, S., Hopewell, S., & Moher, D. (2018). Reporting randomised trials of social and psychological interventions: The CONSORT-SPI 2018 Extension. Trials, 19(1), 407. https://doi.org/10.1186/s13063-018-2733-1",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "consort-2010-statement",
+        "randomized-controlled-trial",
+        "differential-attrition-experiments",
+        "preregistration"
+      ]
+    },
+    {
+      "id": "differential-attrition-experiments",
+      "term": "Differential (Selective) Attrition in Experiments",
+      "term_zh": "实验中的差异化样本流失（选择性退出偏误）",
+      "vietnamese": "Hao hụt mẫu chọn lọc theo điều kiện thí nghiệm (Differential Attrition)",
+      "vietnamese_variants": [
+        "Bỏ cuộc lệch giữa các nhóm thí nghiệm",
+        "Selective Dropout Bias in Online Experiments",
+        "Zhou & Fishbach (2016) Attrition Trap"
+      ],
+      "domain_tags": [
+        "Thiết kế Thực nghiệm",
+        "Độ giá trị Nội tại",
+        "Thí nghiệm Trực tuyến"
+      ],
+      "domain_tags_en": [
+        "Experimental Design",
+        "Internal Validity",
+        "Online Experiments"
+      ],
+      "domain_tags_zh": [
+        "实验设计",
+        "内部效度",
+        "在线行为实验"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Mối đe dọa nghiêm trọng tới hiệu lực nội tại xảy ra khi tỷ lệ hoặc đặc điểm của những người tham gia bỏ dở thí nghiệm sau khi đã được phân bổ ngẫu nhiên khác biệt có hệ thống giữa các nhóm điều kiện (ví dụ: nhóm chịu nhiệm vụ nhận thức khó bỏ cuộc 25% trong khi nhóm đối chứng dễ chỉ bỏ cuộc 3%), làm phá vỡ sự tương đương ngẫu nhiên ban đầu và tạo ra hiệu ứng nhân quả hoàn toàn giả tạo (Zhou & Fishbach, 2016).",
+      "core_definition_en": "A severe threat to internal validity occurring when post-randomization dropout rates or drop-out characteristics differ systematically across experimental conditions (e.g., 25% dropout in an effortful treatment cell vs. 3% in an easy control cell), breaking random assignment equivalence and manufacturing spurious causal effects (Zhou & Fishbach, 2016).",
+      "core_definition_zh": "一种严重的内部效度威胁：当受试者在随机分配之后中途退出的比例或特征在不同实验组之间存在系统性差异（例如高认知负荷处理组流失 25%，而轻松对照组仅流失 3%）时，随机化建立的组间同质性即被瓦解，极易制造虚假的显著因果效应（Zhou & Fishbach, 2016）。",
+      "operational_mechanism": "Để phòng ngừa và kiểm toán: (1) Thu thập thông tin nhân khẩu học và kiểm tra sự chú ý TRƯỚC khi phân ngẫu nhiên vào các ô điều kiện; (2) Giữ thời lượng và độ nặng thao tác tương đương giữa các nhóm; (3) Kiểm định Chi-square tỷ lệ bỏ cuộc giữa các ô và ước lượng cận biên không tham số Lee Bounds (Lee, 2009) khi có chênh lệch hao hụt.",
+      "operational_mechanism_en": "Mitigation and diagnostics require: (1) administering consent, demographics, and baseline attention checks BEFORE random assignment; (2) equating task effort across cells; and (3) reporting chi-square attrition balance tests plus Lee (2009) trimming bounds when differential dropout occurs.",
+      "operational_mechanism_zh": "预防与审计措施包括：（1）在随机分配实验条件之前完成基线人口统计与注意力筛查；（2）平衡各组任务耗时与操作负担；（3）报告各组流失率卡方检验，并在存在差异化流失时计算 Lee（2009）非参数边界。",
+      "benchmarks": "• Zhou & Fishbach (2016, JPSP) phát hiện tới 20% nghiên cứu trực tuyến trên MTurk có chênh lệch bỏ cuộc đáng kể; ngưỡng an toàn Q1 yêu cầu tổng tỷ lệ bỏ cuộc sau ngẫu nhiên hóa < 10% và kiểm định chênh lệch giữa các ô p > 0.10.",
+      "benchmarks_en": "• Zhou and Fishbach (2016, JPSP) found substantial selective attrition across online behavioral studies; Q1 rigor demands low overall post-randomization dropout (< 10%) and non-significant cross-cell attrition differences (chi-square p > 0.10).",
+      "benchmarks_zh": "• Zhou 与 Fishbach（2016, JPSP）发现大量在线行为实验存在严重的选择性流失；Q1 审稿标准要求随机化后总流失率低于 10%，且组间流失率卡方检验不显著（p > 0.10）。",
+      "pitfalls": "• Các nền tảng khảo sát trực tuyến mặc định chỉ xuất dữ liệu của những người bấm nộp ở trang cuối cùng, khiến tác giả không hề hay biết nhóm Treatment đã mất 30% đáp viên giữa chừng nếu không bật ghi nhận lượt xem chưa hoàn tất.",
+      "pitfalls_en": "• Survey platforms often export only completed submissions by default, hiding massive mid-task dropout in demanding treatment conditions unless partial responses are explicitly logged.",
+      "pitfalls_zh": "• 在线问卷平台默认往往仅导出完成提交的样本，若未开启未完成记录追踪，研究者甚至无法察觉高难度处理组已在中途流失大量受试者。",
+      "seminal_citation": "Zhou, H., & Fishbach, A. (2016). The pitfall of experimenting on the web: How unattended selective attrition leads to surprising (yet false) research conclusions. Journal of Personality and Social Psychology, 111(4), 493–504.",
+      "apa_reference": "Zhou, H., & Fishbach, A. (2016). The pitfall of experimenting on the web: How unattended selective attrition leads to surprising (yet false) research conclusions. Journal of Personality and Social Psychology, 111(4), 493–504. https://doi.org/10.1037/pspa0000056",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "attrition-bias",
+        "consort-spi-2018-statement",
+        "randomized-controlled-trial",
+        "intention-to-treat-analysis"
+      ]
+    },
+    {
+      "id": "deception-and-debriefing-irb",
+      "term": "Experimental Deception, Debriefing & No-Deception Norms",
+      "term_zh": "实验欺骗控制、事后解盲说明与经济学无欺骗规范",
+      "vietnamese": "Đạo đức đánh lừa có kiểm soát, giải mật (Debriefing) & quy tắc cấm nói dối",
+      "vietnamese_variants": [
+        "Cover Story & Debriefing trong thí nghiệm KHXH",
+        "No-Deception Rule in Experimental Economics",
+        "APA Ethics Standard 8.07 & 8.08"
+      ],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu (IRB)",
+        "Thiết kế Thực nghiệm",
+        "Kinh tế học vs. Tâm lý học"
+      ],
+      "domain_tags_en": [
+        "Research Ethics (IRB)",
+        "Experimental Design",
+        "Economics vs. Psychology Norms"
+      ],
+      "domain_tags_zh": [
+        "研究伦理 (IRB)",
+        "实验设计",
+        "经济学与心理学范式差异"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Sự phân nhánh chuẩn mực đạo đức và phương pháp luận cốt lõi trong Khoa học Xã hội: Trong Tâm lý học và Hành vi tiêu dùng (APA 8.07/8.08), việc dùng kịch bản che giấu nhẹ (cover story) hoặc thông tin giả lập tạm thời được IRB chấp thuận khi không có cách thay thế và bắt buộc đi kèm giải mật đầy đủ (Debriefing) ngay sau phiên thí nghiệm; ngược lại, trong Kinh tế học thực nghiệm, mọi hành vi cung cấp thông tin sai sự thật cho người tham gia đều bị cấm tuyệt đối để bảo vệ uy tín phòng lab (Hertwig & Ortmann, 2001).",
+      "core_definition_en": "A foundational methodological divide across the social sciences: whereas psychology and consumer research permit IRB-approved mild cover stories or temporary deception when scientifically necessary and followed immediately by thorough debriefing (APA Standards 8.07/8.08), experimental economics enforces a strict zero-deception ban to preserve participant trust in incentive structures (Hertwig & Ortmann, 2001).",
+      "core_definition_zh": "社会科学实验中的核心范式与伦理分野：心理学与消费者研究在确有必要且无替代方案时，允许经 IRB 批准使用轻度掩护故事或临时欺骗，但必须在实验结束时立即进行完整的事后解盲说明（APA 准则 8.07/8.08）；而实验经济学则严格执行“零欺骗禁令”，以维护受试者对激励规则的公共信任（Hertwig & Ortmann, 2001）。",
+      "operational_mechanism": "Một quy trình Debriefing chuẩn Q1 gồm 2 tầng (Funnel Debriefing của Bargh & Chartrand, 2000): (1) Hỏi phễu từ chung đến riêng xem đáp viên có nghi ngờ mục đích thật của thí nghiệm không, sau đó (2) Giải thích minh bạch mục tiêu nghiên cứu, đính chính thông tin giả lập và cho phép đáp viên rút lại dữ liệu nếu muốn.",
+      "operational_mechanism_en": "Rigorous debriefing combines Funnel Debriefing (probing suspicion from broad to specific questions to detect demand awareness) with Ethical Debriefing (transparently explaining any cover story, correcting misconceptions, and offering data withdrawal rights).",
+      "operational_mechanism_zh": "高标准的解盲流程结合“漏斗式访谈”（Funnel Debriefing，由宽到窄探测受试者是否看穿实验意图）与“伦理解盲”（透明解释掩护故事、澄清虚假刺激信息并赋予受试者撤回数据的权利）。",
+      "benchmarks": "• Nếu nhắm tới tạp chí Kinh tế học / Quản trị định hướng kinh tế (AER, Management Science, Experimental Economics, JEBO): tuyệt đối 0% Deception (dùng thông tin mơ hồ trung thực hoặc đối tác thật thay cho bot giả danh người thật).",
+      "benchmarks_en": "• When targeting economics-tradition journals (AER, Management Science, Experimental Economics, JEBO), maintain 0% deception by pairing real human counterparts rather than simulated bots.",
+      "benchmarks_zh": "• 若目标期刊属于经济学传统（AER、Management Science、Experimental Economics、JEBO），必须保持 0% 欺骗（例如使用真实受试者配对交互，严禁将程序机器人伪装成真人）。",
+      "pitfalls": "• Dùng bot lập trình sẵn nhưng nói với người tham gia là họ đang tương tác trực tuyến với một người chơi thật rồi nộp bài sang tạp chí Kinh tế học thực nghiệm — lỗi này dẫn tới từ chối bài tự động không qua bình duyệt (desk-reject).",
+      "pitfalls_en": "• Telling participants they are interacting live with another human when they are actually paired with a scripted algorithm leads to automatic desk rejection at economics journals.",
+      "pitfalls_zh": "• 将预设脚本机器人谎称为实时在线真人搭档并投稿至实验经济学期刊，会因违反无欺骗铁律而直接遭到编辑部案头拒稿。",
+      "seminal_citation": "Hertwig, R., & Ortmann, A. (2001). Experimental practices in economics: A methodological challenge for psychologists? Behavioral and Brain Sciences, 24(3), 383–403.",
+      "apa_reference": "Hertwig, R., & Ortmann, A. (2001). Experimental practices in economics: A methodological challenge for psychologists? Behavioral and Brain Sciences, 24(3), 383–403. https://doi.org/10.1017/S0140525X01004149",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "institutional-review-board-irb",
+        "incentive-compatibility-experiments",
+        "experimenter-demand-effects",
+        "experimental-design"
+      ]
+    },
+    {
+      "id": "attenuation-interaction-power-rule",
+      "term": "Attenuation vs. Cross-Over Interaction Power Rule (16x Sample Size Rule)",
+      "term_zh": "衰减型与交叉型交互效应的统计功效法则（16 倍样本量法则）",
+      "vietnamese": "Quy tắc cỡ mẫu 4x / 16x cho hiệu ứng tương tác suy giảm vs. đảo chiều",
+      "vietnamese_variants": [
+        "Simonsohn (2014) 16x Interaction Sample Size Rule",
+        "Knockout vs Reversal 2x2 Interaction Power",
+        "Gelman 16x Interaction Power Rule"
+      ],
+      "domain_tags": [
+        "Lực Thống kê & Cỡ mẫu",
+        "Thiết kế Giai thừa 2x2",
+        "Thiết kế Thực nghiệm"
+      ],
+      "domain_tags_en": [
+        "Statistical Power & Sample Size",
+        "2x2 Factorial Design",
+        "Experimental Design"
+      ],
+      "domain_tags_zh": [
+        "统计功效与样本量",
+        "2x2 因子实验设计",
+        "实验设计"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Định lý phương sai thực nghiệm chỉ ra rằng trong thiết kế giai thừa 2x2, nếu một nghiên cứu cần N người tham gia để phát hiện hiệu ứng chính với lực thống kê 80%, thì việc phát hiện hiệu ứng tương tác đảo chiều hoàn toàn (cross-over / reversal interaction) cần cỡ mẫu 4N (gấp 4 lần), còn việc phát hiện hiệu ứng tương tác làm suy giảm hoặc triệt tiêu hoàn toàn ở một nhánh (knockout / 100% attenuation interaction) đòi hỏi cỡ mẫu lên tới 16N (gấp 16 lần) (Simonsohn, 2014; Gelman, 2018).",
+      "core_definition_en": "A mathematical variance identity showing that if an experiment requires total sample size N to detect a simple main effect at 80% power, detecting a full cross-over (reversal) 2x2 interaction requires 4N, whereas detecting a knockout (100% attenuation) interaction—where an effect holds in one condition and vanishes to zero in another—requires 16N (sixteen times the sample size) (Simonsohn, 2014; Gelman, 2018).",
+      "core_definition_zh": "因子实验中的方差数学定理：若一项实验检验简单主效应达到 80% 统计功效需要总样本量 N，则检验完全反转的交叉型 2x2 交互效应（Cross-over）需要 4N 样本，而检验某一边界条件下效应完全归零的衰减/消除型交互效应（Knockout / Attenuation）则需要高达 16N（即 16 倍）的总样本量（Simonsohn, 2014; Gelman, 2018）。",
+      "operational_mechanism": "Tham số tương tác trong ma trận 2x2 là hiệu của hai hiệu số: delta = (Y_T1 - Y_C1) - (Y_T2 - Y_C2). Phương sai của hiệu hai hiệu số độc lập lớn gấp 4 lần phương sai của một trung bình ô (sai số chuẩn gấp đôi), và khi hiệu ứng ở nhánh thứ hai giảm từ d về 0 (thay vì đảo dấu thành -d), độ lớn tín hiệu tương tác giảm một nửa trong khi sai số chuẩn tăng gấp đôi, dẫn tới tỷ số cỡ mẫu cần thiết tăng 2^2 x 2^2 = 16 lần.",
+      "operational_mechanism_en": "A 2x2 difference-in-differences contrast has twice the standard error of a two-group comparison; when a boundary condition attenuates an effect from d to 0 (rather than reversing it to -d), the interaction signal is halved while the standard error doubles, inflating required total N by 2^2 x 2^2 = 16.",
+      "operational_mechanism_zh": "2x2 交互项本质上是“差值的差值”，其标准误是两组均值差的两倍；当调节变量使效应从 d 衰减至 0（而非反转至 -d）时，交互信号减半而标准误翻倍，导致所需总样本量膨胀 2^2 x 2^2 = 16 倍。",
+      "benchmarks": "• Ví dụ điển hình: Nếu Study 1 cần N = 100 (50/nhóm) để thấy hiệu ứng chính d = 0.57, thì Study 2 thiết kế 2x2 để chứng minh điều kiện biên làm tắt hiệu ứng này cần khoảng N = 800-1,600 (200-400/ô) mới đạt power 80%!",
+      "benchmarks_en": "• Practical benchmark: If Study 1 needed N = 100 (50/cell) to detect a main effect, a 2x2 Study 2 testing a boundary condition that eliminates that effect requires N = 800-1,600 (200-400/cell) for 80% power.",
+      "benchmarks_zh": "• 实操基准：若实验 1 检验主效应需 N = 100（每组 50 人），则实验 2 采用 2x2 设计证明某边界条件使该效应消失时，往往需要总样本 N = 800-1,600（每单元 200-400 人）才能达到 80% 统计功效。",
+      "pitfalls": "• Sai lầm phổ biến nhất trong luận án và bản thảo bị loại ở vòng đầu là dùng cùng cỡ mẫu n = 40-50/ô của thí nghiệm hiệu ứng chính cho thí nghiệm điều tiết 2x2 suy giảm.",
+      "pitfalls_en": "• Reusing main-effect cell sizes (n = 40-50/cell) for attenuated 2x2 moderation experiments, yielding severely underpowered tests and unreplicable false positives.",
+      "pitfalls_zh": "• 直接套用主效应实验的每组样本量（每单元 40-50 人）去检验衰减型 2x2 调节交互效应，导致统计功效极度不足且假阳性难以复现。",
+      "seminal_citation": "Simonsohn, U. (2014). No-way interactions [Data Colada #17]. / Gelman, A., Hill, J., & Vehtari, A. (2020). Regression and other stories (Chapter 16). Cambridge University Press.",
+      "apa_reference": "Gelman, A., Hill, J., & Vehtari, A. (2020). Regression and other stories (pp. 299–303). Cambridge University Press. https://doi.org/10.1017/9781139161879",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "factorial-design",
+        "sample-size-determination-via-power-analysis",
+        "minimum-detectable-effect-mde",
+        "moderation-of-process-causal-chain"
+      ]
+    },
+    {
+      "id": "counterbalancing-latin-square",
+      "term": "Counterbalancing & Latin Square Design",
+      "term_zh": "平衡顺序法与拉丁方设计（消除顺序与残留效应）",
+      "vietnamese": "Đối trọng thứ tự & Thiết kế hình vuông Latinh (Counterbalancing)",
+      "vietnamese_variants": [
+        "Balanced Latin Square (Williams Design)",
+        "Kiểm soát hiệu ứng thứ tự trong Within-Subjects",
+        "Order & Carryover Effect Control"
+      ],
+      "domain_tags": [
+        "Thiết kế Thực nghiệm",
+        "Thiết kế Trong cùng nhóm (Within-Subjects)",
+        "Tâm lý học Nhận thức"
+      ],
+      "domain_tags_en": [
+        "Experimental Design",
+        "Within-Subjects Design",
+        "Cognitive & Behavioral Sciences"
+      ],
+      "domain_tags_zh": [
+        "实验设计",
+        "被试内设计",
+        "认知与行为科学"
+      ],
+      "category": "Causal Inference & Experimental Design",
+      "core_definition": "Kỹ thuật kiểm soát thực nghiệm bắt buộc trong thiết kế lặp lại hoặc trong cùng nhóm (Within-Subjects / Repeated-Measures), trong đó thứ tự xuất hiện của k điều kiện kích thích được hoán vị có hệ thống giữa những người tham gia (hoàn toàn hoặc qua ma trận hình vuông Latinh cân bằng Williams, 1949) sao cho mọi điều kiện đều xuất hiện ở mọi vị trí thứ tự với tần suất bằng nhau và đi sau mọi điều kiện khác số lần bằng nhau.",
+      "core_definition_en": "An experimental control procedure essential for within-subjects and repeated-measures designs in which the presentation sequence of k stimuli is systematically rotated across participants (via complete permutation or Williams's 1949 Balanced Latin Square) so every condition appears equally often in every ordinal position and follows every other condition equally often.",
+      "operational_mechanism": "Khi k <= 3, có thể đối trọng toàn phần (k! = 6 chuỗi thứ tự). Khi k >= 4, hình vuông Latinh cân bằng Williams chỉ cần k chuỗi (nếu k chẵn) hoặc 2k chuỗi (nếu k lẻ) để khử đồng thời hiệu ứng vị trí bậc nhất (practice/fatigue) và hiệu ứng chuyển tiếp liền kề bậc nhất (first-order carryover).",
+      "operational_mechanism_en": "For k <= 3 conditions, complete counterbalancing (k! = 6 sequences) is feasible. For k >= 4, a Williams Balanced Latin Square requires only k sequences (if k is even) or 2k sequences (if k is odd) to neutralize both ordinal practice/fatigue effects and first-order carryover effects.",
+      "operational_mechanism_zh": "当处理水平 k <= 3 时可采用完全平衡（k! = 6 种顺序）；当 k >= 4 时，采用 Williams 平衡拉丁方仅需 k 种序列（k 为偶数）或 2k 种序列（k 为奇数），即可同时抵消练习/疲劳位置效应与一阶相邻残留效应。",
+      "core_definition_zh": "被试内与重复测量实验设计中不可或缺的顺序控制技术：将 k 种实验处理条件的呈现次序在不同受试者之间进行系统轮换（完全排列或采用 Williams 1949 平衡拉丁方矩阵），确保每种条件在每一顺位上出现次数相等，且紧随其他任一条件之后出现的频次也完全均等。",
+      "benchmarks": "• Luôn đưa biến thứ tự trình bày (Sequence / Order factor) vào mô hình kiểm định phụ; nếu tương tác Điều kiện x Thứ tự có ý nghĩa thống kê (p < 0.05), hiệu ứng chuyển tiếp bất đối xứng đã xảy ra và cần phân tích riêng lượt đầu tiên như thiết kế Between-Subjects.",
+      "benchmarks_en": "• Always test for Condition x Order interaction; if significant asymmetric carryover emerges (p < 0.05), fall back to analyzing first-trial observations as a pure between-subjects comparison.",
+      "benchmarks_zh": "• 应在统计模型中纳入呈现顺序交互项（Condition x Order）；若存在显著的非对称残留效应（p < 0.05），需退回仅抽取第一轮观测值进行纯组间对比稳健性检验。",
+      "pitfalls": "• Trình bày cố định các kịch bản từ nhẹ đến nặng cho mọi người tham gia khiến hiệu ứng điều trị bị trộn lẫn hoàn toàn với hiệu ứng mệt mỏi hoặc neo nhận thức.",
+      "pitfalls_en": "• Presenting stimuli in a single fixed order across all participants, hopelessly confounding treatment effects with fatigue, learning, or anchoring.",
+      "pitfalls_zh": "• 对所有受试者按固定顺序呈现实验情境，导致真实处理效应与疲劳、学习或锚定效应彻底混杂。",
+      "seminal_citation": "Williams, E. J. (1949). Experimental designs balanced for the estimation of residual effects of treatments. Australian Journal of Chemistry, 2(2), 149–168.",
+      "apa_reference": "Williams, E. J. (1949). Experimental designs balanced for the estimation of residual effects of treatments. Australian Journal of Chemistry, 2(2), 149–168. https://doi.org/10.1071/CH9490149",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "within-subjects-design",
+        "between-subjects-design",
+        "experimental-design",
+        "experimenter-demand-effects"
+      ]
     }
   ],
   "last_updated": "2026-12-29",
-  "version": "11.3-boolean-pro-enriched",
-  "count": 1786,
-  "total_terms": 1791
+  "version": "11.4-social-experiment-flagships",
+  "count": 1797,
+  "total_terms": 1802
 }

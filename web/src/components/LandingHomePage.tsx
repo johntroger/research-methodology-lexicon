@@ -34,6 +34,7 @@ import {
   ClipboardCheck,
   Sprout,
   Languages,
+  TestTubeDiagonal,
 } from "lucide-react";
 
 interface SpecimenTerm {
@@ -1205,6 +1206,46 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
+
+              <Link
+                href={localizePath("/thi-nghiem")}
+                className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+                      <TestTubeDiagonal size={20} />
+                    </div>
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800">
+                      /thi-nghiem
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition mb-2">
+                    {tx({
+                      vi: "Phòng Thí nghiệm Khoa học Xã hội (6 Trạm Q1)",
+                      en: "Social Science Experimentation Studio (6-Station Q1)",
+                      zh: "社会科学实验研究实战台（6 站全流程）",
+                    })}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {tx({
+                      vi: "9 ngành KHXH, đóng vai người tham gia phân nhóm mù, sơ đồ Libby Boxes, cỡ mẫu tương tác 16x, Ceteris Paribus, CONSORT-SPI 2018 và đồ thị 2x2 / Floodlight.",
+                      en: "9 social-science disciplines, blind participant role-play, Libby Boxes, 16x interaction power, Ceteris Paribus diff, CONSORT-SPI 2018 SVG, and 2x2 / Floodlight plots.",
+                      zh: "覆盖 9 大社科学科，集成受试者盲测沙盒、Libby 效度框图、16 倍交互样本量、刺激控制审计、CONSORT-SPI 流程图与 2x2 / 泛光灯分析。",
+                    })}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-teal-600 dark:text-teal-400 flex items-center gap-1.5">
+                  <span>
+                    {tx({
+                      vi: "Mở Phòng Thí nghiệm KHXH",
+                      en: "Open Experiment Studio",
+                      zh: "进入社会实验实战台",
+                    })}
+                  </span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
             </div>
           </div>
         </section>
@@ -1753,6 +1794,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               </Link>
               <Link href={localizePath("/phuong-phap-nghien-cuu")} className="hover:text-slate-900 dark:hover:text-white transition">
                 {tx({ vi: "Phương pháp nghiên cứu", en: "Methods", zh: "研究方法" })}
+              </Link>
+              <Link href={localizePath("/thi-nghiem")} className="hover:text-slate-900 dark:hover:text-white transition">
+                {tx({ vi: "Thí nghiệm KHXH", en: "Experiments", zh: "社会实验" })}
               </Link>
               <Link href={localizePath("/founder")} className="hover:text-slate-900 dark:hover:text-white transition">
                 {tx({ vi: "Nhà sáng lập", en: "Founder", zh: "创始人" })}

@@ -412,3 +412,61 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
     { slug: "rebuttal-response-to-reviewers", labelVi: "Rebuttal Matrix (R&R)", labelEn: "Response to Reviewers", labelZh: "审稿意见回复矩阵" },
   ],
 };
+
+export type ExperimentStationId =
+  | "causal-arc"
+  | "design-matrix"
+  | "stimulus-irb"
+  | "fielding-consort"
+  | "interaction-code"
+  | "manuscript-q1";
+
+/** Dictionary concepts linked inside Social Science Experimentation Studio (/thi-nghiem) by station */
+export const EXPERIMENT_LAB_DICTIONARY_LINKS: Record<
+  ExperimentStationId,
+  DictionaryLinkItem[]
+> = {
+  "causal-arc": [
+    { slug: "experimental-design", labelVi: "Thiết kế Thực nghiệm", labelEn: "Experimental Design", labelZh: "实验设计" },
+    { slug: "true-experiment", labelVi: "Thí nghiệm Đích thực", labelEn: "True Experiment", labelZh: "真实验设计" },
+    { slug: "predictive-validity-framework-libby-boxes", labelVi: "Khung Libby Boxes", labelEn: "Libby Boxes Framework", labelZh: "Libby Boxes 效度框架" },
+    { slug: "moderation-of-process-causal-chain", labelVi: "Chuỗi Nhân quả & Điều tiết Cơ chế", labelEn: "Moderation-of-Process", labelZh: "实验因果链与过程调节" },
+    { slug: "construct-validity", labelVi: "Construct Validity", labelEn: "Construct Validity", labelZh: "构念效度" },
+  ],
+  "design-matrix": [
+    { slug: "factorial-design", labelVi: "Thiết kế Giai thừa 2×2", labelEn: "Factorial Design (2×2)", labelZh: "因子实验设计 (2×2)" },
+    { slug: "between-subjects-design", labelVi: "Between-Subjects", labelEn: "Between-Subjects Design", labelZh: "被试间设计" },
+    { slug: "within-subjects-design", labelVi: "Within-Subjects", labelEn: "Within-Subjects Design", labelZh: "被试内设计" },
+    { slug: "counterbalancing-latin-square", labelVi: "Latin Square Counterbalancing", labelEn: "Latin Square Counterbalancing", labelZh: "拉丁方平衡顺序" },
+    { slug: "attenuation-interaction-power-rule", labelVi: "Quy tắc Cỡ mẫu 4×/16×", labelEn: "16× Interaction Power Rule", labelZh: "16 倍交互样本量法则" },
+    { slug: "preregistration", labelVi: "Tiền đăng ký (OSF / AsPredicted)", labelEn: "Preregistration", labelZh: "研究预注册" },
+  ],
+  "stimulus-irb": [
+    { slug: "experimental-vignette-methodology-evm", labelVi: "Thí nghiệm Tình huống (EVM)", labelEn: "Experimental Vignette (EVM)", labelZh: "实验情境小品法 (EVM)" },
+    { slug: "incentive-compatibility-experiments", labelVi: "Tương thích Khuyến khích", labelEn: "Incentive Compatibility", labelZh: "激励相容性" },
+    { slug: "audit-correspondence-experiment", labelVi: "Audit / Correspondence Study", labelEn: "Audit / Correspondence Study", labelZh: "现场简历审计实验" },
+    { slug: "manipulation-check-measure", labelVi: "Manipulation Check", labelEn: "Manipulation Check", labelZh: "操纵检验" },
+    { slug: "attention-check-instructed-response-item", labelVi: "Attention Check (IMC)", labelEn: "Attention Check (IMC)", labelZh: "注意力检验题" },
+    { slug: "experimenter-demand-effects", labelVi: "Experimenter Demand (EDE)", labelEn: "Experimenter Demand Effects", labelZh: "实验者需求效应" },
+    { slug: "deception-and-debriefing-irb", labelVi: "Deception & Debriefing (IRB)", labelEn: "Deception & Debriefing", labelZh: "实验欺骗与事后解盲" },
+  ],
+  "fielding-consort": [
+    { slug: "consort-spi-2018-statement", labelVi: "CONSORT-SPI 2018", labelEn: "CONSORT-SPI 2018", labelZh: "CONSORT-SPI 2018" },
+    { slug: "differential-attrition-experiments", labelVi: "Differential Attrition", labelEn: "Differential Attrition", labelZh: "差异化样本流失" },
+    { slug: "attrition-bias", labelVi: "Attrition Bias", labelEn: "Attrition Bias", labelZh: "样本流失偏误" },
+    { slug: "intention-to-treat-analysis", labelVi: "ITT vs. CACE/LATE", labelEn: "Intention-to-Treat (ITT)", labelZh: "意向性治疗分析 (ITT)" },
+    { slug: "stable-unit-treatment-value-sutva", labelVi: "Giả định SUTVA", labelEn: "SUTVA Assumption", labelZh: "SUTVA 稳定性假设" },
+  ],
+  "interaction-code": [
+    { slug: "spotlight-analysis", labelVi: "Spotlight Analysis", labelEn: "Spotlight Analysis", labelZh: "聚光灯分析 (Spotlight)" },
+    { slug: "johnson-neyman-technique", labelVi: "Floodlight (Johnson-Neyman)", labelEn: "Floodlight (Johnson-Neyman)", labelZh: "泛光灯分析 (Johnson-Neyman)" },
+    { slug: "cuped-variance-reduction-lin-estimator", labelVi: "CUPED & Lin (2013)", labelEn: "CUPED & Lin (2013)", labelZh: "CUPED 方差缩减" },
+    { slug: "minimum-detectable-effect-mde", labelVi: "MDE", labelEn: "Minimum Detectable Effect", labelZh: "最小可检测效应 (MDE)" },
+  ],
+  "manuscript-q1": [
+    { slug: "preregistered-analysis-plan-pap", labelVi: "Pre-Analysis Plan (PAP)", labelEn: "Pre-Analysis Plan (PAP)", labelZh: "预分析计划 (PAP)" },
+    { slug: "consort-spi-2018-statement", labelVi: "CONSORT-SPI 2018", labelEn: "CONSORT-SPI 2018", labelZh: "CONSORT-SPI 2018" },
+    { slug: "deception-and-debriefing-irb", labelVi: "Chuẩn Đạo đức Kinh tế vs. Tâm lý", labelEn: "Econ vs. Psych Ethics Norms", labelZh: "经济学与心理学伦理规范" },
+    { slug: "rebuttal-response-to-reviewers", labelVi: "Ma trận Phản biện R2", labelEn: "Reviewer-2 Rebuttal Matrix", labelZh: "审稿意见回复矩阵" },
+  ],
+};
