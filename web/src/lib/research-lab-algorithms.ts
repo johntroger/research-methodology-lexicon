@@ -745,51 +745,78 @@ export function buildTrafficLightSvg(
   criteriaShort: string[],
   rows: AppraisalRow[]
 ): string {
-  const rowH = 34;
-  const colW = 68;
-  const leftW = 240;
-  const headerH = 66;
-  const width = leftW + criteriaShort.length * colW + 40;
-  const height = headerH + Math.max(1, rows.length) * rowH + 46;
+  const rowH = 40;
+  const colW = 92;
+  const scoreColW = 72;
+  const leftW = 216;
+  const padX = 20;
+  const headerTop = 44;
+  const headerH = 46;
+  const tableTop = headerTop + headerH;
+  const width = padX * 2 + leftW + criteriaShort.length * colW + scoreColW;
+  const tableH = Math.max(1, rows.length) * rowH;
+  const height = tableTop + tableH + 54;
 
-  const colorMap: Record<AppraisalRating, { fill: string; symbol: string }> = {
-    yes: { fill: "#16a34a", symbol: "+" },
-    cant_tell: { fill: "#d97706", symbol: "?" },
-    no: { fill: "#dc2626", symbol: "-" },
+  const colorMap: Record<AppraisalRating, { fill: string; ring: string; symbol: string }> = {
+    yes: { fill: "#16a34a", ring: "#dcfce7", symbol: "+" },
+    cant_tell: { fill: "#d97706", ring: "#fef3c7", symbol: "?" },
+    no: { fill: "#dc2626", ring: "#fee2e2", symbol: "−" },
   };
 
   const headers = criteriaShort
-    .map(
-      (c, i) =>
-        `<text x="${leftW + i * colW + colW / 2}" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${escapeXml(c)}</text>`
-    )
-    .join("\n");
+    .map((c, i) => {
+      const cx = padX + leftW + i * colW + colW / 2;
+      const dotIdx = c.indexOf(".");
+      const code = dotIdx > 0 ? c.slice(0, dotIdx) : `D${i + 1}`;
+      const sub = dotIdx > 0 ? c.slice(dotIdx + 1) : c;
+      return `<text x="${cx}" y="${headerTop + 18}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${escapeXml(code)}</text>
+  <text x="${cx}" y="${headerTop + 34}" text-anchor="middle" font-size="10.5" font-weight="500" fill="#64748b">${escapeXml(sub)}</text>`;
+    })
+    .join("\n  ");
+
+  const scoreHeaderX = padX + leftW + criteriaShort.length * colW + scoreColW / 2;
 
   const body = rows
     .map((r, rIdx) => {
-      const y = headerH + rIdx * rowH;
-      const label = r.study.length > 34 ? `${r.study.slice(0, 32)}…` : r.study;
+      const y = tableTop + rIdx * rowH;
+      const label = r.study.length > 28 ? `${r.study.slice(0, 26)}…` : r.study;
+      const pct = Math.round(
+        (r.ratings.filter((x) => x === "yes").length / Math.max(1, r.ratings.length)) * 100
+      );
+      const pctColor = pct >= 80 ? "#15803d" : pct >= 60 ? "#b45309" : "#b91c1c";
+
       const circles = r.ratings
         .map((val, cIdx) => {
-          const cx = leftW + cIdx * colW + colW / 2;
+          const cx = padX + leftW + cIdx * colW + colW / 2;
           const cy = y + rowH / 2;
           const style = colorMap[val] || colorMap.cant_tell;
-          return `<circle cx="${cx}" cy="${cy}" r="11" fill="${style.fill}"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">${style.symbol}</text>`;
+          return `<circle cx="${cx}" cy="${cy}" r="14" fill="${style.ring}"/><circle cx="${cx}" cy="${cy}" r="10.5" fill="${style.fill}"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">${style.symbol}</text>`;
         })
         .join("");
-      return `<rect x="16" y="${y}" width="${width - 32}" height="${rowH}" fill="${rIdx % 2 === 0 ? "#f8fafc" : "#ffffff"}"/><text x="24" y="${y + 21}" font-size="11.5" fill="#0f172a">${escapeXml(label)}</text>${circles}`;
+
+      return `<rect x="${padX}" y="${y}" width="${width - padX * 2}" height="${rowH}" fill="${rIdx % 2 === 0 ? "#ffffff" : "#f8fafc"}"/>
+  <line x1="${padX}" y1="${y + rowH}" x2="${width - padX}" y2="${y + rowH}" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="${padX + 12}" y="${y + 24}" font-size="12" font-weight="600" fill="#0f172a">${escapeXml(label)}</text>
+  ${circles}
+  <text x="${scoreHeaderX}" y="${y + 24}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${pctColor}">${pct}%</text>`;
     })
-    .join("\n");
+    .join("\n  ");
+
+  const legendY = tableTop + tableH + 30;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" font-family="Inter, Arial, sans-serif">
-  <rect width="${width}" height="${height}" fill="#ffffff"/>
-  <text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">${escapeXml(toolName)} — Quality Appraisal Traffic-Light Plot</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" style="max-width:${width}px;height:auto;display:block" font-family="Inter, system-ui, -apple-system, Arial, sans-serif">
+  <rect width="${width}" height="${height}" rx="12" fill="#ffffff"/>
+  <text x="${padX}" y="27" font-size="13.5" font-weight="800" fill="#0f172a">${escapeXml(toolName)}</text>
+  <rect x="${padX}" y="${headerTop}" width="${width - padX * 2}" height="${headerH}" rx="8" fill="#f1f5f9"/>
+  <text x="${padX + 12}" y="${headerTop + 27}" font-size="11.5" font-weight="700" fill="#334155">Study</text>
   ${headers}
+  <text x="${scoreHeaderX}" y="${headerTop + 27}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Score</text>
+  <rect x="${padX}" y="${tableTop}" width="${width - padX * 2}" height="${tableH}" fill="none" stroke="#e2e8f0" stroke-width="1"/>
   ${body}
-  <circle cx="28" cy="${height - 18}" r="7" fill="#16a34a"/><text x="42" y="${height - 14}" font-size="11" fill="#334155">Yes (+)</text>
-  <circle cx="110" cy="${height - 18}" r="7" fill="#d97706"/><text x="124" y="${height - 14}" font-size="11" fill="#334155">Can't Tell (?)</text>
-  <circle cx="220" cy="${height - 18}" r="7" fill="#dc2626"/><text x="234" y="${height - 14}" font-size="11" fill="#334155">No (-)</text>
+  <circle cx="${padX + 10}" cy="${legendY}" r="7" fill="#16a34a"/><text x="${padX + 23}" y="${legendY + 4}" font-size="11" font-weight="600" fill="#334155">Low Risk / Yes (+)</text>
+  <circle cx="${padX + 158}" cy="${legendY}" r="7" fill="#d97706"/><text x="${padX + 171}" y="${legendY + 4}" font-size="11" font-weight="600" fill="#334155">Some Concerns / Can't Tell (?)</text>
+  <circle cx="${padX + 372}" cy="${legendY}" r="7" fill="#dc2626"/><text x="${padX + 385}" y="${legendY + 4}" font-size="11" font-weight="600" fill="#334155">High Risk / No (−)</text>
 </svg>`;
 }
 

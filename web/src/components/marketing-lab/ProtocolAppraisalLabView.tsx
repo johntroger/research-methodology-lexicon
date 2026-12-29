@@ -218,19 +218,24 @@ export default function ProtocolAppraisalLabView({
   }, [activeProject, osfMeta.registry, rows.length, tool.name, languageMode]);
 
   const handleDownloadTrafficPng = () => {
+    const vbMatch = trafficSvg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    const svgW = vbMatch ? Number(vbMatch[1]) : 788;
+    const svgH = vbMatch ? Number(vbMatch[2]) : 304;
+    const exportSvg = trafficSvg.replace('width="100%"', `width="${svgW}" height="${svgH}"`);
     const img = new window.Image();
-    const svgBlob = new Blob([trafficSvg], { type: "image/svg+xml;charset=utf-8" });
+    const svgBlob = new Blob([exportSvg], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(svgBlob);
     img.onload = () => {
+      const scale = 2.5;
       const canvas = document.createElement("canvas");
-      canvas.width = img.width * 2.5;
-      canvas.height = img.height * 2.5;
+      canvas.width = Math.round(svgW * scale);
+      canvas.height = Math.round(svgH * scale);
       const ctx = canvas.getContext("2d");
       if (ctx) {
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.scale(2.5, 2.5);
-        ctx.drawImage(img, 0, 0);
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, 0, 0, svgW, svgH);
         canvas.toBlob((blob) => {
           if (blob) {
             downloadBlob(blob, `${toolId}_traffic_light_300dpi.png`);
@@ -507,13 +512,23 @@ export default function ProtocolAppraisalLabView({
                     <table className="w-full text-xs">
                       <thead className="bg-slate-100 dark:bg-slate-950 font-bold text-slate-700 dark:text-slate-300">
                         <tr>
-                          <th className="p-2 text-left">{t("Bài nghiên cứu", "Study", "研究文献")}</th>
-                          {tool.criteria.map((c) => (
-                            <th key={c} className="p-2 text-center font-mono text-[10px]">
-                              {c}
-                            </th>
-                          ))}
-                          <th className="p-2 text-center font-mono text-[10px]">Score</th>
+                          <th className="p-2.5 text-left min-w-[140px]">{t("Bài nghiên cứu", "Study", "研究文献")}</th>
+                          {tool.criteria.map((c) => {
+                            const [code, sub] = c.split(".");
+                            return (
+                              <th key={c} className="px-2 py-2 text-center whitespace-nowrap">
+                                <div className="font-mono text-[11px] font-bold text-slate-900 dark:text-white leading-tight">
+                                  {code}
+                                </div>
+                                {sub && (
+                                  <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400 leading-tight">
+                                    {sub}
+                                  </div>
+                                )}
+                              </th>
+                            );
+                          })}
+                          <th className="px-2 py-2 text-center font-mono text-[11px]">Score</th>
                           <th className="p-2 w-8"></th>
                         </tr>
                       </thead>
