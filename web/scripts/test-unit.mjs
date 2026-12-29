@@ -203,4 +203,40 @@ test("social-experiment-presets & engine: 9 disciplines, 16x power rule, and tri
 
   verifyTriTree(EXPERIMENT_STATIONS, "EXPERIMENT_STATIONS");
   verifyTriTree(SOCIAL_EXPERIMENT_PRESETS, "SOCIAL_EXPERIMENT_PRESETS");
+
+  // Verify Station 1 causal-arc-engine (Libby Boxes 5-link audit, mechanism strategies, 9-discipline rivals)
+  const {
+    DEFAULT_LIBBY_AUDIT,
+    MECHANISM_STRATEGIES,
+    evaluateLibbyAudit,
+    getRivalExplanations,
+    evaluateMultiStudyBalance,
+  } = await import("../src/lib/causal-arc-engine.ts");
+
+  const libby = evaluateLibbyAudit(DEFAULT_LIBBY_AUDIT);
+  assert.equal(libby.links.length, 5, "Libby Boxes must audit all 5 links");
+  assert.ok(libby.overallScore > 0 && libby.overallScore <= 100);
+  verifyTriTree(libby.links, "LIBBY_LINKS");
+  verifyTriTree(MECHANISM_STRATEGIES, "MECHANISM_STRATEGIES");
+
+  for (const preset of SOCIAL_EXPERIMENT_PRESETS) {
+    const rivals = getRivalExplanations(preset.id);
+    assert.equal(rivals.length, 3, `Expected 3 rival explanations for ${preset.id}`);
+    verifyTriTree(rivals, `RIVALS_${preset.id}`);
+  }
+
+  const singleStudyBalance = evaluateMultiStudyBalance([
+    {
+      id: "s1",
+      enabled: true,
+      label: "Study 1",
+      role: "Core",
+      designSummary: "Single vignette",
+      studyType: "lab-core",
+    },
+  ]);
+  assert.ok(
+    singleStudyBalance.externalBehavioralPct < 40,
+    "Single lab-only study must show low external/behavioral validity score",
+  );
 });

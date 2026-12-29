@@ -33,6 +33,8 @@ import CcByLicenseNotice from "@/components/CcByLicenseNotice";
 import ParticipantRoleplayModal, {
   type CellKey,
 } from "@/components/experiment-lab/ParticipantRoleplayModal";
+import Station1CausalArc from "@/components/experiment-lab/Station1CausalArc";
+import type { CustomCausalModel } from "@/lib/causal-arc-engine";
 import { useLanguage } from "@/lib/i18n";
 import {
   EXPERIMENT_LAB_DICTIONARY_LINKS,
@@ -111,6 +113,31 @@ export default function SocialExperimentStudio({
     [disciplineId],
   );
 
+  const buildDefaultCustomModel = (
+    p: (typeof SOCIAL_EXPERIMENT_PRESETS)[number],
+    l: typeof lang,
+  ): CustomCausalModel => ({
+    title: pickExpTri(l, p.title),
+    researchQuestion: pickExpTri(l, p.researchQuestion),
+    theory: p.theoryBasis.join(" · "),
+    factorAName: pickExpTri(l, p.factorA.name),
+    factorALow: pickExpTri(l, p.factorA.levelLow),
+    factorAHigh: pickExpTri(l, p.factorA.levelHigh),
+    factorAOp: pickExpTri(l, p.factorA.operationalOp),
+    factorBName: pickExpTri(l, p.factorB.name),
+    factorBLow: pickExpTri(l, p.factorB.levelLow),
+    factorBHigh: pickExpTri(l, p.factorB.levelHigh),
+    factorBOp: pickExpTri(l, p.factorB.operationalOp),
+    mediatorName: pickExpTri(l, p.mediator.name),
+    outcomeYName: pickExpTri(l, p.outcomeY.name),
+    outcomeYOp: pickExpTri(l, p.outcomeY.operationalMeasure),
+    confoundControls: pickExpTri(l, p.confoundControl),
+  });
+
+  const [customModel, setCustomModel] = useState<CustomCausalModel>(() =>
+    buildDefaultCustomModel(preset, lang),
+  );
+
   // Station 1 & 2 state
   const [structure, setStructure] = useState<AssignmentStructure>(
     preset.defaultStructure,
@@ -155,6 +182,7 @@ export default function SocialExperimentStudio({
 
   // Sync preset & language updates cleanly
   useEffect(() => {
+    setCustomModel(buildDefaultCustomModel(preset, lang));
     setStructure(preset.defaultStructure);
     setInteractionPattern(preset.interactionPattern);
     setEthicsTradition(preset.ethicsTradition);
@@ -398,7 +426,7 @@ export default function SocialExperimentStudio({
                 })}
               </h1>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                {pickExpTri(lang, preset.disciplineName)} — {pickExpTri(lang, preset.title)}
+                {pickExpTri(lang, preset.disciplineName)} — {customModel.title}
               </p>
             </div>
           </div>
@@ -559,223 +587,14 @@ export default function SocialExperimentStudio({
             STATION 01: CAUSAL HYPOTHESIS, LIBBY BOXES & 4-STUDY Q1 ARC
            ================================================================= */}
         {activeStation === "causal-arc" && (
-          <div className="space-y-6">
-            {/* Research Question & Causal Equation */}
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Sparkles size={16} className="text-teal-600" />
-                  <span>{pickExpTri(lang, preset.title)}</span>
-                </h3>
-                <GlossaryLink
-                  slug="predictive-validity-framework-libby-boxes"
-                  label="Libby Boxes (2002) ↗"
-                />
-              </div>
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/60 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                <strong>
-                  {tx({
-                    vi: "Câu hỏi nhân quả mục tiêu:",
-                    en: "Focal Causal Question:",
-                    zh: "核心因果研究问题：",
-                  })}
-                </strong>{" "}
-                {pickExpTri(lang, preset.researchQuestion)}
-              </p>
-
-              {/* Visual 5-Link Libby Boxes Framework */}
-              <div className="rounded-2xl border border-teal-200 dark:border-teal-900/70 bg-gradient-to-b from-teal-50/40 to-white dark:from-teal-950/20 dark:to-slate-950 p-4 sm:p-5 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-xs font-bold text-teal-800 dark:text-teal-300 uppercase tracking-wide">
-                    {tx({
-                      vi: "Sơ đồ Hiệu lực Dự đoán 5 Liên kết (Libby, Bloomfield & Nelson, 2002)",
-                      en: "5-Link Predictive Validity Framework (Libby Boxes Blueprint)",
-                      zh: "Libby Boxes 五链路实验效度诊断图（概念层 vs. 操作层分离）",
-                    })}
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <GlossaryLink slug="construct-validity" compact label="Construct Validity ↗" />
-                    <GlossaryLink slug="moderation-of-process-causal-chain" compact label="Causal Chain ↗" />
-                  </div>
-                </div>
-
-                {/* Plane 1: Conceptual Theory */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
-                  <div className="rounded-xl border-2 border-indigo-300 dark:border-indigo-800 bg-indigo-50/60 dark:bg-indigo-950/30 p-3.5">
-                    <div className="text-[10px] font-mono font-bold uppercase text-indigo-700 dark:text-indigo-300">
-                      {tx({
-                        vi: "Tầng Lý thuyết: Khái niệm Độc lập (X)",
-                        en: "Conceptual Plane: Construct X",
-                        zh: "概念理论层：自变量构念 (X)",
-                      })}
-                    </div>
-                    <div className="text-xs font-bold mt-1">
-                      A: {pickExpTri(lang, preset.factorA.name)}
-                    </div>
-                    <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">
-                      × B: {pickExpTri(lang, preset.factorB.name)}
-                    </div>
-                  </div>
-
-                  <div className="text-center space-y-1 px-2">
-                    <div className="text-[11px] font-mono font-bold text-indigo-700 dark:text-indigo-300">
-                      {tx({
-                        vi: "Liên kết 1: Lý thuyết nền",
-                        en: "Link 1: Theory & Mechanism",
-                        zh: "链路 1：理论因果机制",
-                      })}
-                    </div>
-                    <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      ──({pickExpTri(lang, preset.mediator.name)})──▶
-                    </div>
-                    <div className="text-[10px] text-slate-500">
-                      {preset.theoryBasis[0]}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border-2 border-indigo-300 dark:border-indigo-800 bg-indigo-50/60 dark:bg-indigo-950/30 p-3.5">
-                    <div className="text-[10px] font-mono font-bold uppercase text-indigo-700 dark:text-indigo-300">
-                      {tx({
-                        vi: "Tầng Lý thuyết: Khái niệm Phụ thuộc (Y)",
-                        en: "Conceptual Plane: Construct Y",
-                        zh: "概念理论层：因变量构念 (Y)",
-                      })}
-                    </div>
-                    <div className="text-xs font-bold mt-1">
-                      {pickExpTri(lang, preset.outcomeY.name)}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Vertical Construct Validity Arrows (Links 2 & 3) */}
-                <div className="grid grid-cols-2 gap-4 text-center text-[11px] font-mono text-teal-700 dark:text-teal-300 py-1">
-                  <div>
-                    ▼{" "}
-                    {tx({
-                      vi: "Liên kết 2 (Construct Validity của Thao túng)",
-                      en: "Link 2 (Manipulation Construct Validity)",
-                      zh: "链路 2（实验操纵的构念效度）",
-                    })}
-                  </div>
-                  <div>
-                    ▼{" "}
-                    {tx({
-                      vi: "Liên kết 3 (Construct Validity của Đo lường DV)",
-                      en: "Link 3 (Outcome Measurement Validity)",
-                      zh: "链路 3（因变量测量的构念效度）",
-                    })}
-                  </div>
-                </div>
-
-                {/* Plane 2: Operational Experiment */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
-                  <div className="rounded-xl border-2 border-teal-400 dark:border-teal-700 bg-white dark:bg-slate-900 p-3.5">
-                    <div className="text-[10px] font-mono font-bold uppercase text-teal-700 dark:text-teal-400">
-                      {tx({
-                        vi: "Tầng Vận hành: Thao túng Kích thích (X_op)",
-                        en: "Operational Plane: Stimulus (X_op)",
-                        zh: "实验操作层：具体操纵刺激 (X_op)",
-                      })}
-                    </div>
-                    <p className="text-xs text-slate-700 dark:text-slate-200 mt-1">
-                      • {pickExpTri(lang, preset.factorA.operationalOp)}
-                    </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                      • {pickExpTri(lang, preset.factorB.operationalOp)}
-                    </p>
-                  </div>
-
-                  <div className="text-center space-y-1 px-2">
-                    <div className="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-300">
-                      {tx({
-                        vi: "Liên kết 4: Hiệu lực Nội tại",
-                        en: "Link 4: Internal Validity",
-                        zh: "链路 4：实验内部效度",
-                      })}
-                    </div>
-                    <div className="text-xs font-bold text-teal-600">
-                      ══════ Ngẫu nhiên hóa / RCT ══════▶
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border-2 border-teal-400 dark:border-teal-700 bg-white dark:bg-slate-900 p-3.5">
-                    <div className="text-[10px] font-mono font-bold uppercase text-teal-700 dark:text-teal-400">
-                      {tx({
-                        vi: "Tầng Vận hành: Biến Quan sát & Hành vi (Y_op)",
-                        en: "Operational Plane: Measured DV (Y_op)",
-                        zh: "实验操作层：观测与行为指标 (Y_op)",
-                      })}
-                    </div>
-                    <p className="text-xs text-slate-700 dark:text-slate-200 mt-1">
-                      {pickExpTri(lang, preset.outcomeY.operationalMeasure)}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Link 5: Competing Confounds Blocked */}
-                <div className="rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 p-3 text-xs text-amber-950 dark:text-amber-200 flex items-start gap-2">
-                  <ShieldCheck size={16} className="text-amber-600 shrink-0 mt-0.5" />
-                  <div>
-                    <strong>
-                      {tx({
-                        vi: "Liên kết 5 — Chặn biến nhiễu cạnh tranh (Ceteris Paribus Controls):",
-                        en: "Link 5 — Blocking Competing Confounds (Ceteris Paribus Controls):",
-                        zh: "链路 5 —— 阻断竞争性混杂因素（Ceteris Paribus 严格控制）：",
-                      })}
-                    </strong>{" "}
-                    {pickExpTri(lang, preset.confoundControl)}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* 4-Study Q1 Package Blueprint */}
-            <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                    {tx({
-                      vi: "Kiến trúc Gói Bài báo Đa Thí nghiệm Chuẩn Tạp chí Q1 (Multi-Study Package)",
-                      en: "Q1 Multi-Study Manuscript Architecture (Why 1 Experiment Is Rarely Enough)",
-                      zh: "Q1 顶刊多实验递进论文架构（为何单一实验难以发表顶刊）",
-                    })}
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {tx({
-                      vi: "Các tạp chí Q1 (JCR, JMR, OBHDP, JAP, Tourism Management) đòi hỏi sự phối hợp giữa Hiệu lực nội tại, Kiểm chứng cơ chế và Hiệu lực ngoại tại:",
-                      en: "Top social-science journals expect a coordinated arc combining internal validity, process evidence, and real-world consequence:",
-                      zh: "顶级社科期刊通常要求兼顾内部因果识别、中介过程证据与真实行为外部效度的递进式多研究组合：",
-                    })}
-                  </p>
-                </div>
-                <GlossaryLink slug="moderation-of-process-causal-chain" />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
-                {preset.multiStudyArc.map((st, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 space-y-2"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded-md bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-[10px] font-mono font-bold">
-                        0{idx + 1}
-                      </span>
-                      <span className="text-[11px] font-semibold text-teal-700 dark:text-teal-400">
-                        {pickExpTri(lang, st.role)}
-                      </span>
-                    </div>
-                    <div className="text-xs font-bold text-slate-900 dark:text-white">
-                      {pickExpTri(lang, st.label)}
-                    </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {pickExpTri(lang, st.designSummary)}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <Station1CausalArc
+            preset={preset}
+            customModel={customModel}
+            onChangeCustomModel={setCustomModel}
+            onResetCustomModel={() =>
+              setCustomModel(buildDefaultCustomModel(preset, lang))
+            }
+          />
         )}
 
         {/* =================================================================
