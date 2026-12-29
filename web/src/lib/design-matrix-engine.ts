@@ -166,14 +166,15 @@ export function computePowerCurveSeries(params: {
 
   const pts: PowerCurvePoint[] = [];
   for (let n = 20; n <= 360; n += 10) {
-    const ncpMain = (d * Math.sqrt(n / 2)) / sigmaEff;
-    const ncpCross = (d * Math.sqrt(n)) / (Math.SQRT2 * sigmaEff);
-    const ncpAtten = (d * Math.sqrt(n)) / (2 * Math.SQRT2 * sigmaEff);
+    // 1x Pooled Main Effect, 4x Knockout (Simonsohn 2014), 16x Partial 50% Attenuation (Gelman 2018)
+    const ncpMain = (d * Math.sqrt(n)) / sigmaEff;
+    const ncpFourX = (d * Math.sqrt(n)) / (2 * sigmaEff);
+    const ncpSixteenX = (d * Math.sqrt(n)) / (4 * sigmaEff);
     pts.push({
       cellN: n,
       powerMain: powerAt(ncpMain),
-      powerCrossover: powerAt(ncpCross),
-      powerAttenuation: powerAt(ncpAtten),
+      powerCrossover: powerAt(ncpFourX),
+      powerAttenuation: powerAt(ncpSixteenX),
     });
   }
   return pts;

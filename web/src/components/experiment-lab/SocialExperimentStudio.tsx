@@ -278,6 +278,29 @@ export default function SocialExperimentStudio({
     ],
   );
 
+  const aPrioriFocalCellIdx = useMemo<0 | 1 | 2 | 3>(() => {
+    const baselineCells = [
+      preset.defaultCellMeans.A0B0,
+      preset.defaultCellMeans.A1B0,
+      preset.defaultCellMeans.A0B1,
+      preset.defaultCellMeans.A1B1,
+    ];
+    let bestIdx = 0;
+    for (let i = 1; i < 4; i++) {
+      if (baselineCells[i] > baselineCells[bestIdx]) bestIdx = i;
+    }
+    return bestIdx as 0 | 1 | 2 | 3;
+  }, [preset]);
+
+  const postAttritionTotalN = useMemo(() => {
+    const retentionRatio =
+      (fieldingRes.analyzedControlN + fieldingRes.analyzedTreatN) /
+      Math.max(fieldingRes.randomizedN, 1);
+    return structure === "within"
+      ? Math.max(12, Math.round(cellN * retentionRatio))
+      : fieldingRes.analyzedControlN + fieldingRes.analyzedTreatN;
+  }, [fieldingRes, structure, cellN]);
+
   const analysisRes = useMemo(
     () =>
       analyzeFactorialAndFloodlight({
@@ -287,13 +310,24 @@ export default function SocialExperimentStudio({
         mA1B1: cellMeans.A1B1,
         sd: cellMeans.sd,
         cellN,
+        structure,
+        withinCorrelation: withinCorr,
+        postAttritionTotalN,
+        aPrioriFocalCellIdx,
       }),
-    [cellMeans, cellN],
+    [
+      cellMeans,
+      cellN,
+      structure,
+      withinCorr,
+      postAttritionTotalN,
+      aPrioriFocalCellIdx,
+    ],
   );
 
   const statCode = useMemo(
-    () => generateStatisticalCode({ preset, lang, codeLang }),
-    [preset, lang, codeLang],
+    () => generateStatisticalCode({ preset, lang, codeLang, customModel }),
+    [preset, lang, codeLang, customModel],
   );
 
   const asPredictedText = useMemo(
@@ -304,8 +338,9 @@ export default function SocialExperimentStudio({
         cellN,
         structure,
         includesBehavioralDv,
+        customModel,
       }),
-    [preset, lang, cellN, structure, includesBehavioralDv],
+    [preset, lang, cellN, structure, includesBehavioralDv, customModel],
   );
 
   const jarsDraftText = useMemo(
@@ -317,8 +352,17 @@ export default function SocialExperimentStudio({
         fielding: fieldingRes,
         flowOrder,
         includesBehavioralDv,
+        customModel,
       }),
-    [preset, lang, analysisRes, fieldingRes, flowOrder, includesBehavioralDv],
+    [
+      preset,
+      lang,
+      analysisRes,
+      fieldingRes,
+      flowOrder,
+      includesBehavioralDv,
+      customModel,
+    ],
   );
 
   const r2Challenges = useMemo(
@@ -901,6 +945,7 @@ export default function SocialExperimentStudio({
         isOpen={isSandboxOpen}
         onClose={() => setIsSandboxOpen(false)}
         preset={preset}
+        customModel={customModel}
         cellMeans={cellMeans}
         customStimuli={customStimuli}
         flowOrder={flowOrder}

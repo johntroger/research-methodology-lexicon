@@ -248,9 +248,9 @@ export default function Station4FieldingConsort({
                 </span>
                 <span className="text-[11px] text-slate-600 dark:text-slate-400">
                   {tx({
-                    vi: "Aronow, Baron & Pinson (2019): Loại mẫu hậu nghiệm tạo thiên lệch chọn lọc; luôn dùng ITT làm ước lượng chính và 2SLS CACE/LATE ở phụ lục.",
-                    en: "Aronow et al. (2019): Conditioning on post-treatment compliance breaks randomization; keep ITT primary and report 2SLS CACE/LATE.",
-                    zh: "Aronow 等（2019）指出事后删样会破坏随机均衡；应坚持 ITT 为主估计量，2SLS CACE/LATE 作为依从者稳健检验。",
+                    vi: "Aronow, Baron & Pinson (2019): Loại mẫu hậu nghiệm tạo thiên lệch chọn lọc; luôn dùng ITT làm ước lượng chính. Lưu ý: 2SLS CACE/LATE chỉ hợp lệ khi có biến tiếp nhận can thiệp khách quan (objective treatment take-up D thỏa Exclusion Restriction), không dùng câu hỏi nhớ lại chủ quan làm biến nội sinh.",
+                    en: "Aronow et al. (2019): Post-treatment filtering breaks randomization; keep ITT primary. Note: 2SLS CACE/LATE requires objective treatment receipt/take-up (satisfying Exclusion Restriction), never a subjective memory manipulation check.",
+                    zh: "Aronow 等（2019）：事后删样破坏随机均衡，应以 ITT 为主估计量。注意：2SLS CACE/LATE 仅适用于客观干预接收/暴露指标（满足排他性约束），不可将主观记忆型操纵检验作为内生被解释工具。",
                   })}{" "}
                   <GlossaryLink slug="intention-to-treat-analysis" compact label="ITT vs. LATE ↗" />
                 </span>

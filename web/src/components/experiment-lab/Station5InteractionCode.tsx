@@ -369,29 +369,31 @@ export default function Station5InteractionCode({
             </text>
             <path d={plotJn.bandPath} fill="#14b8a6" fillOpacity={0.22} />
             <path d={plotJn.linePath} fill="none" stroke="#0d9488" strokeWidth={2.8} />
-            {analysisRes.johnsonNeymanPoint !== null && (
-              <g>
+            {analysisRes.johnsonNeymanPoints.map((jnW, idx) => (
+              <g key={`${jnW}-${idx}`}>
                 <line
-                  x1={plotJn.mapX(analysisRes.johnsonNeymanPoint)}
+                  x1={plotJn.mapX(jnW)}
                   y1={35}
-                  x2={plotJn.mapX(analysisRes.johnsonNeymanPoint)}
+                  x2={plotJn.mapX(jnW)}
                   y2={220}
                   stroke="#d97706"
                   strokeWidth={2}
                   strokeDasharray="5 3"
                 />
                 <text
-                  x={plotJn.mapX(analysisRes.johnsonNeymanPoint)}
-                  y={26}
+                  x={plotJn.mapX(jnW)}
+                  y={idx === 0 ? 24 : 36}
                   fontSize={10}
                   fontWeight={700}
                   fill="#b45309"
                   textAnchor="middle"
                 >
-                  JN W* = {analysisRes.johnsonNeymanPoint}
+                  {analysisRes.johnsonNeymanPoints.length > 1
+                    ? `JN W${idx + 1}*=${jnW}`
+                    : `JN W* = ${jnW}`}
                 </text>
               </g>
-            )}
+            ))}
             {[1, 2, 3, 4, 5, 6, 7].map((w) => (
               <text
                 key={w}
@@ -560,10 +562,20 @@ export default function Station5InteractionCode({
                 <td className="py-2 pl-2 font-mono">d = {analysisRes.simpleA_at_B1.cohensD.toFixed(2)}</td>
               </tr>
               <tr>
-                <td className="py-2 pr-2 text-slate-500">JDM Contrast [-1,+3,-1,-1]</td>
-                <td className="py-2 px-2 font-mono">F = {analysisRes.plannedContrastF.toFixed(2)}</td>
+                <td className="py-2 pr-2 text-slate-600 dark:text-slate-300">
+                  A-Priori Contrast [{analysisRes.plannedContrastWeights.join(",")}]
+                </td>
+                <td className="py-2 px-2 font-mono">F(1,{analysisRes.dfError}) = {analysisRes.plannedContrastF.toFixed(2)}</td>
                 <td className="py-2 px-2 font-mono">{formatPValue(analysisRes.plannedContrastP)}</td>
-                <td className="py-2 pl-2 font-mono">df = 1, {analysisRes.dfError}</td>
+                <td className="py-2 pl-2 font-mono">Guggenmos (2018)</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2 text-slate-500">
+                  Contrast Residual (Unexplained)
+                </td>
+                <td className="py-2 px-2 font-mono">F(2,{analysisRes.dfError}) = {analysisRes.plannedContrastResidualF.toFixed(2)}</td>
+                <td className="py-2 px-2 font-mono">{formatPValue(analysisRes.plannedContrastResidualP)}</td>
+                <td className="py-2 pl-2 font-mono">q² = {(analysisRes.contrastUnexplainedQ2 * 100).toFixed(1)}%</td>
               </tr>
             </tbody>
           </table>

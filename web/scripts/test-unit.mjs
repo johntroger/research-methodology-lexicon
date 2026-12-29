@@ -134,7 +134,7 @@ test("social-experiment-presets & engine: 9 disciplines, 16x power rule, and tri
   assert.equal(EXPERIMENT_STATIONS.length, 6, "Must define 6 experiment stations");
   assert.equal(SOCIAL_EXPERIMENT_PRESETS.length, 9, "Must define 9 social-science presets");
 
-  // Verify 16x interaction power rule: requiredCellNAttenuation === 4 * requiredCellNCrossover === 8 * requiredCellNMain
+  // Verify exact 1x / 4x / 16x interaction power ratios (Simonsohn 2014 4x knockout & Gelman 2018 16x partial attenuation)
   const pwr = computeFactorialPower({
     effectSizeD: 0.45,
     targetPower: 0.8,
@@ -148,8 +148,29 @@ test("social-experiment-presets & engine: 9 disciplines, 16x power rule, and tri
     clusterIcc: 0.1,
   });
   assert.ok(
-    pwr.requiredCellNAttenuation >= pwr.requiredCellNCrossover * 3.8,
-    "Attenuated interaction per-cell requirement must be ~4x crossover per-cell (16x main effect)",
+    Math.abs(pwr.requiredCellNCrossover - 4 * pwr.requiredCellNMain) <= 4,
+    `4x Knockout interaction per-cell requirement (${pwr.requiredCellNCrossover}) must match ceil(4 * unrounded 1x baseline ~ ${4 * pwr.requiredCellNMain})`,
+  );
+  assert.ok(
+    Math.abs(pwr.requiredCellNAttenuation - 16 * pwr.requiredCellNMain) <= 16,
+    `16x Partial 50%-attenuation per-cell requirement (${pwr.requiredCellNAttenuation}) must match ceil(16 * unrounded 1x baseline ~ ${16 * pwr.requiredCellNMain})`,
+  );
+
+  // Verify sequential LCS word-diff catches word-order inversions (unlike unordered Set diff)
+  const inversionAudit = auditStimulusAndProtocol({
+    controlText: "The AI system evaluated and praised the human manager during the quarterly review.",
+    treatmentText: "The human manager evaluated and praised the AI system during the quarterly review.",
+    flowOrder: "dv-first",
+    ethicsTradition: "psych-consumer",
+    usesCoverStoryDeception: false,
+    includesDebriefing: true,
+    includesBehavioralDv: true,
+  });
+  assert.ok(
+    inversionAudit.sharedBackbonePct < 95 &&
+      inversionAudit.controlTokens.some((t) => t.changed) &&
+      inversionAudit.treatmentTokens.some((t) => t.changed),
+    "LCS sequential diff must detect word-order inversions even when vocabulary set is identical",
   );
 
   // Verify Economics Zero-Deception linter triggers warning when deception is turned on
@@ -167,7 +188,7 @@ test("social-experiment-presets & engine: 9 disciplines, 16x power rule, and tri
     "Economics no-deception violation must trigger desk-reject warning",
   );
 
-  // Verify 2x2 ANOVA & Floodlight on Marketing preset
+  // Verify 2x2 ANOVA, Guggenmos et al. (2018) residual contrast q2, and Floodlight on Marketing preset
   const an = analyzeFactorialAndFloodlight({
     mA0B0: 4.15,
     mA1B0: 5.55,
@@ -175,9 +196,43 @@ test("social-experiment-presets & engine: 9 disciplines, 16x power rule, and tri
     mA1B1: 2.65,
     sd: 1.25,
     cellN: 150,
+    aPrioriFocalCellIdx: 1,
   });
   assert.ok(an.fInteraction > 10 && an.pInteraction < 0.01, "Expected significant 2x2 interaction");
   assert.equal(an.floodlightPoints.length, 25, "Expected 25 Floodlight curve points");
+  assert.ok(
+    an.plannedContrastF > 20 && an.contrastUnexplainedQ2 >= 0 && an.contrastUnexplainedQ2 <= 1,
+    "Guggenmos et al. (2018) contrast F and unexplained q2 must be well-formed",
+  );
+
+  // Verify multi-root Johnson-Neyman quadratic solver finds BOTH transition roots on a Cross-over interaction
+  const crossAn = analyzeFactorialAndFloodlight({
+    mA0B0: 3.5,
+    mA1B0: 5.1,
+    mA0B1: 5.1,
+    mA1B1: 3.5,
+    sd: 1.2,
+    cellN: 140,
+  });
+  assert.equal(
+    crossAn.johnsonNeymanPoints.length,
+    2,
+    `Cross-over interaction must yield 2 Johnson-Neyman transition thresholds, got ${JSON.stringify(crossAn.johnsonNeymanPoints)}`,
+  );
+
+  // Verify Within-Subjects ANOVA uses N = cellN and dfError = N - 1 with repeated-measures variance reduction
+  const withinAn = analyzeFactorialAndFloodlight({
+    mA0B0: 4.15,
+    mA1B0: 5.55,
+    mA0B1: 2.55,
+    mA1B1: 2.65,
+    sd: 1.25,
+    cellN: 100,
+    structure: "within",
+    withinCorrelation: 0.5,
+  });
+  assert.equal(withinAn.totalN, 100, "Within-subjects totalN must equal unique participants (cellN)");
+  assert.equal(withinAn.dfError, 99, "Within-subjects 1-df contrast error df must equal N - 1");
 
   // Recursive Language Purity verification across all 9 presets & 6 station definitions
   const vnRe =
@@ -332,6 +387,28 @@ test("social-experiment-presets & engine: 9 disciplines, 16x power rule, and tri
     mcFailTreatPct: 12,
   });
   assert.ok(estCmp.caceLateD > estCmp.ittD, "2SLS CACE/LATE must scale ITT by compliance rate");
+
+  // Under zero differential attrition, 2SLS CACE/LATE must recover exact trueEffectD (Angrist, Imbens & Rubin, 1996)
+  const balancedFld = simulateFieldingAndAttrition({
+    enrolledTotal: 400,
+    preScreenExcludedPct: 0,
+    dropoutControlPct: 5,
+    dropoutTreatmentPct: 5,
+    mcFailControlPct: 10,
+    mcFailTreatmentPct: 20,
+    trueEffectD: 0.5,
+    dropMcFailuresInAnalysis: false,
+  });
+  const balancedCmp = computeEstimatorComparison({
+    fielding: balancedFld,
+    trueEffectD: 0.5,
+    mcFailTreatPct: 20,
+  });
+  assert.equal(
+    balancedCmp.caceLateD,
+    0.5,
+    "Under balanced attrition, 2SLS CACE = ITT / complianceRate must equal trueEffectD",
+  );
   verifyTriTree(
     evaluateConsortSpiChecklist({ fielding: fld, dropMcFailures: false, preScreenPct: 8 }),
     "CONSORT_CHECKLIST",

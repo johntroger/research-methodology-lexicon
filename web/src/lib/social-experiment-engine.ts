@@ -75,7 +75,22 @@ export function stdNormInv(p: number): number {
   );
 }
 
-/** Two-sided p-value from t statistic with Cornish-Fisher normal approximation for df >= 10 */
+export function stdNormPdf(z: number): number {
+  return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+}
+
+/** Approximate two-sided t critical value for alpha = 0.05 (Hill, 1970 Cornish-Fisher expansion) */
+export function tCritTwoSided(alpha: number, df: number): number {
+  const z = stdNormInv(1 - alpha / 2);
+  const v = Math.max(df, 4);
+  return (
+    z +
+    (z * z * z + z) / (4 * v) +
+    (5 * Math.pow(z, 5) + 16 * z * z * z + 3 * z) / (96 * v * v)
+  );
+}
+
+/** Two-sided p-value from t statistic with Cornish-Fisher normal approximation for df >= 4 */
 export function twoSidedPFromT(tAbs: number, df: number): number {
   const safeDf = Math.max(df, 4);
   const z =
@@ -147,35 +162,32 @@ export function computeFactorialPower(
   const totalParticipants =
     input.structure === "within" ? cellN : cellN * 4;
 
-  // Base 2-cell simple effect required per-cell n: n = 2 * varMult * (zAlpha + zBeta)^2 / d^2
-  const baseTwoGroupPerCell = Math.ceil(
-    (2 * varMult * Math.pow(zAlpha + zBeta, 2)) / (d * d),
-  );
+  // Exact Variance Identity in 2x2 Factorial Designs (Simonsohn, 2014 Data Colada #17; Gelman, 2018):
+  // Let d be the focal simple treatment effect standardized by sigma.
+  // 1) 1x Baseline (Pooled Main Effect of magnitude d, or Full +/-d Reversal where |Delta| = 2d):
+  //    SE = sigmaEff / sqrt(n) => NCP = d * sqrt(n) / sigmaEff => n_cell = varMult * (zAlpha + zBeta)^2 / d^2
+  //    (Note: Total 4-cell N = 4 * n_cell, identical to a 2-cell Study 1 total N = 2 * [2 * (zAlpha + zBeta)^2 / d^2]).
+  // 2) 4x Knockout Rule (Simonsohn, 2014: 100% elimination +d in B0 vs. 0 in B1, or +/- 0.5d crossover, |Delta| = d):
+  //    SE_int = 2 * sigmaEff / sqrt(n) => NCP = d * sqrt(n) / (2 * sigmaEff) => n_cell = 4 * n_cell_main (4x total N!).
+  // 3) 16x Partial Attenuation Rule (Gelman, 2018: 50% attenuation +d in B0 vs. +0.5d in B1, |Delta| = 0.5d):
+  //    SE_int = 2 * sigmaEff / sqrt(n) => NCP = (0.5 * d) / (2 * sigmaEff / sqrt(n)) = d * sqrt(n) / (4 * sigmaEff) => n_cell = 16 * n_cell_main (16x total N!).
+  const unitCellBase = (varMult * Math.pow(zAlpha + zBeta, 2)) / (d * d);
 
-  // In a 2x2:
-  // - Pooled Main Effect uses 2n vs 2n -> half the per-cell N of a 2-group simple comparison
-  const requiredCellNMain = Math.max(15, Math.ceil(baseTwoGroupPerCell * 0.5));
-  // - Full Cross-over (+d in B0, -d in B1): interaction contrast = 2d, SE = sqrt(4 * sigma^2 / n) = 2*sigma/sqrt(n) -> z = d*sqrt(n)/sigma -> total N = 4 * (2-group per cell) -> per-cell n = baseTwoGroupPerCell
-  const requiredCellNCrossover = Math.max(20, baseTwoGroupPerCell);
-  // - Knockout / 100% Attenuation (+d in B0, 0 in B1): interaction contrast = d, SE = 2*sigma/sqrt(n) -> z = (d/2)*sqrt(n)/sigma -> n_cell = 4 * baseTwoGroupPerCell -> total 4-cell N = 16 * (pooled main effect cell N) = 8 * (2-group total N)
-  const requiredCellNAttenuation = Math.max(30, baseTwoGroupPerCell * 4);
+  const requiredCellNMain = Math.max(15, Math.ceil(unitCellBase));
+  const requiredCellNCrossover = Math.max(20, Math.ceil(unitCellBase * 4));
+  const requiredCellNAttenuation = Math.max(30, Math.ceil(unitCellBase * 16));
 
   const powerFromNoncentrality = (ncp: number) =>
     stdNormCdf(ncp - zAlpha) + stdNormCdf(-ncp - zAlpha);
 
   const sigmaEff = Math.sqrt(varMult);
-  // Pooled main effect in 2x2 compares 2*cellN vs 2*cellN: SE = sigmaEff * sqrt(1/(2n) + 1/(2n)) = sigmaEff / sqrt(n)
   const ncpMain = (d * Math.sqrt(cellN)) / sigmaEff;
-  // Cross-over interaction: contrast = 2d, SE = 2 * sigmaEff / sqrt(n) -> ncp = d * sqrt(n) / sigmaEff (wait: if simple effect is d in B0 and -d in B1, simple effect SE = sqrt(2)*sigmaEff/sqrt(n), so simple test ncp = d*sqrt(n/2)/sigmaEff, and crossover interaction ncp = 2d / (2*sigmaEff/sqrt(n)) = d*sqrt(n)/sigmaEff -> wait: relative to pooled main effect of magnitude d, crossover of +/- d/2 has ncp = d/(2*sigmaEff/sqrt(n)) = 0.5*ncpMain -> 4x N! Relative to simple effect d reversing to -d, it's 2x per-cell = 4x total of 2-group!)
-  const ncpSimple = (d * Math.sqrt(cellN / 2)) / sigmaEff;
-  const ncpCrossover = (d * Math.sqrt(cellN)) / (Math.SQRT2 * sigmaEff);
-  const ncpAttenuation = (d * Math.sqrt(cellN)) / (2 * Math.SQRT2 * sigmaEff);
+  const ncpFourX = (d * Math.sqrt(cellN)) / (2 * sigmaEff);
+  const ncpSixteenX = (d * Math.sqrt(cellN)) / (4 * sigmaEff);
 
-  const achievedPowerMainEffect = powerFromNoncentrality(
-    input.interactionPattern === "additive" ? ncpMain : ncpSimple,
-  );
-  const achievedPowerCrossover = powerFromNoncentrality(ncpCrossover);
-  const achievedPowerAttenuation = powerFromNoncentrality(ncpAttenuation);
+  const achievedPowerMainEffect = powerFromNoncentrality(ncpMain);
+  const achievedPowerCrossover = powerFromNoncentrality(ncpFourX);
+  const achievedPowerAttenuation = powerFromNoncentrality(ncpSixteenX);
 
   const achievedPowerTarget =
     input.interactionPattern === "attenuation"
@@ -195,8 +207,7 @@ export function computeFactorialPower(
     input.structure === "within" ? targetCellReq : targetCellReq * 4;
 
   const mdeMainD = ((zAlpha + zBeta) * sigmaEff) / Math.sqrt(cellN);
-  const mdeInteractionD =
-    ((zAlpha + zBeta) * 2 * Math.SQRT2 * sigmaEff) / Math.sqrt(cellN);
+  const mdeInteractionD = ((zAlpha + zBeta) * 2 * sigmaEff) / Math.sqrt(cellN);
 
   return {
     totalParticipants,
@@ -264,17 +275,46 @@ export function auditStimulusAndProtocol(params: {
   const cWords = tokenizeStimulus(params.controlText);
   const tWords = tokenizeStimulus(params.treatmentText);
 
-  // Prefix + Suffix + Bag overlap for clean readable highlighting
-  const cSet = new Set(cWords.map((w) => w.toLowerCase()));
-  const tSet = new Set(tWords.map((w) => w.toLowerCase()));
+  // Dynamic-Programming Longest Common Subsequence (LCS) sequential word diff
+  // Properly detects word-order inversions & contiguous phrase substitutions (unlike unordered bag-of-words)
+  const m = cWords.length;
+  const n = tWords.length;
+  const dp: Uint16Array[] = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+  for (let i = m - 1; i >= 0; i--) {
+    const cw = cWords[i].toLowerCase();
+    for (let j = n - 1; j >= 0; j--) {
+      if (cw === tWords[j].toLowerCase()) {
+        dp[i][j] = dp[i + 1][j + 1] + 1;
+      } else {
+        dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+      }
+    }
+  }
 
-  const controlTokens: DiffToken[] = cWords.map((w) => ({
+  const cMatched = new Array<boolean>(m).fill(false);
+  const tMatched = new Array<boolean>(n).fill(false);
+  let ci = 0;
+  let tj = 0;
+  while (ci < m && tj < n) {
+    if (cWords[ci].toLowerCase() === tWords[tj].toLowerCase()) {
+      cMatched[ci] = true;
+      tMatched[tj] = true;
+      ci++;
+      tj++;
+    } else if (dp[ci + 1][tj] >= dp[ci][tj + 1]) {
+      ci++;
+    } else {
+      tj++;
+    }
+  }
+
+  const controlTokens: DiffToken[] = cWords.map((w, idx) => ({
     text: w,
-    changed: !tSet.has(w.toLowerCase()),
+    changed: !cMatched[idx],
   }));
-  const treatmentTokens: DiffToken[] = tWords.map((w) => ({
+  const treatmentTokens: DiffToken[] = tWords.map((w, idx) => ({
     text: w,
-    changed: !cSet.has(w.toLowerCase()),
+    changed: !tMatched[idx],
   }));
 
   const cLen = Math.max(cWords.length, 1);
@@ -482,16 +522,28 @@ export function simulateFieldingAndAttrition(
   const attritionBiasD = attritionDiff * 1.35 * rhoSelection;
   const mcExclusionBiasD = mcDropDiff * 1.45 * rhoSelection;
 
-  // True ITT attenuates slightly by non-compliance rate, whereas dropping post-treatment non-compliers adds selection bias
-  const complianceRate = Math.max(0.5, 1 - 0.5 * (input.mcFailTreatmentPct / 100));
+  // Exact Angrist-Imbens-Rubin (1996) identity: ITT = CACE_true * complianceRate (+ attritionBias if selective dropout occurs).
+  // Thus under zero differential attrition, 2SLS CACE = ITT / complianceRate recovers input.trueEffectD exactly!
+  const complianceRate = Math.max(0.35, 1 - input.mcFailTreatmentPct / 100);
   const ittEstimateD = input.trueEffectD * complianceRate + attritionBiasD;
   const naiveBiasedEstimateD =
     input.trueEffectD + attritionBiasD + mcExclusionBiasD;
-  const selectionBiasInflationD = naiveBiasedEstimateD - input.trueEffectD * complianceRate;
+  const selectionBiasInflationD = naiveBiasedEstimateD - ittEstimateD;
 
-  // Lee (2009) Nonparametric Trimming Bounds width grows with |pDropT - pDropC|
-  const trimShare = Math.min(0.45, Math.abs(attritionDiff) / Math.max(1 - Math.min(pDropC, pDropT), 0.2));
-  const boundHalfWidth = trimShare * 1.25;
+  // Exact Lee (2009, Review of Economic Studies) analytical Gaussian trimming bounds:
+  // Excess retention trimming share q = |(1 - pDropT) - (1 - pDropC)| / max(1 - pDropT, 1 - pDropC).
+  // Truncated standard normal conditional mean shift = phi(Phi^-1(1 - q)) / (1 - q).
+  const retainC = Math.max(0.15, 1 - pDropC);
+  const retainT = Math.max(0.15, 1 - pDropT);
+  const trimQ = Math.min(
+    0.48,
+    Math.abs(retainT - retainC) / Math.max(retainT, retainC),
+  );
+  let boundHalfWidth = 0;
+  if (trimQ > 1e-6) {
+    const zCut = stdNormInv(1 - trimQ);
+    boundHalfWidth = stdNormPdf(zCut) / (1 - trimQ);
+  }
   const leeBoundsLowerD = ittEstimateD - boundHalfWidth;
   const leeBoundsUpperD = ittEstimateD + boundHalfWidth;
 
@@ -598,6 +650,10 @@ export interface FactorialAnalysisInput {
   mA1B1: number;
   sd: number;
   cellN: number;
+  structure?: AssignmentStructure;
+  withinCorrelation?: number;
+  postAttritionTotalN?: number;
+  aPrioriFocalCellIdx?: 0 | 1 | 2 | 3;
 }
 
 export interface FloodlightPoint {
@@ -640,21 +696,39 @@ export interface FactorialAnalysisResult {
     ciLow: number;
     ciHigh: number;
   };
+  plannedContrastWeights: [number, number, number, number];
   plannedContrastF: number;
   plannedContrastP: number;
+  plannedContrastResidualF: number;
+  plannedContrastResidualP: number;
+  contrastUnexplainedQ2: number;
   interactionShape: ExpTriText;
   floodlightPoints: FloodlightPoint[];
+  johnsonNeymanPoints: number[];
   johnsonNeymanPoint: number | null;
 }
 
 export function analyzeFactorialAndFloodlight(
   inp: FactorialAnalysisInput,
 ): FactorialAnalysisResult {
-  const n = Math.max(10, Math.round(inp.cellN));
+  const isWithin = inp.structure === "within";
+  const isMixed = inp.structure === "mixed";
+  const rho = Math.min(Math.max(inp.withinCorrelation ?? 0.5, 0), 0.85);
+
+  const totalN = isWithin
+    ? Math.max(12, Math.round(inp.postAttritionTotalN ?? inp.cellN))
+    : Math.max(32, Math.round(inp.postAttritionTotalN ?? inp.cellN * 4));
+  const n = isWithin ? totalN : Math.max(8, totalN / 4);
+
   const sd = Math.max(0.25, inp.sd);
-  const mse = sd * sd;
-  const totalN = n * 4;
-  const dfError = totalN - 4;
+  const mse =
+    isWithin
+      ? sd * sd * (1 - rho)
+      : isMixed
+        ? sd * sd * (1 - 0.5 * rho)
+        : sd * sd;
+  const dfError = isWithin ? Math.max(8, Math.round(totalN - 1)) : Math.max(8, Math.round(totalN - 4));
+  const tCrit = tCritTwoSided(0.05, dfError);
 
   const grandMean = (inp.mA0B0 + inp.mA1B0 + inp.mA0B1 + inp.mA1B1) / 4;
   const meanA0 = (inp.mA0B0 + inp.mA0B1) / 2;
@@ -672,6 +746,7 @@ export function analyzeFactorialAndFloodlight(
   const ssA = n * 2 * (Math.pow(meanA0 - grandMean, 2) + Math.pow(meanA1 - grandMean, 2));
   const ssB = n * 2 * (Math.pow(meanB0 - grandMean, 2) + Math.pow(meanB1 - grandMean, 2));
   const ssAB = (n * Math.pow(interactionContrast, 2)) / 4;
+  const ssBetween = ssA + ssB + ssAB;
   const ssError = dfError * mse;
 
   const fA = ssA / mse;
@@ -686,21 +761,31 @@ export function analyzeFactorialAndFloodlight(
   const eta2B = ssB / Math.max(ssB + ssError, 1e-9);
   const eta2Interaction = ssAB / Math.max(ssAB + ssError, 1e-9);
 
-  const seSimple = sd * Math.sqrt(2 / n);
-  const cellCiHalfWidth = 1.96 * (sd / Math.sqrt(n));
+  const seSimple = Math.sqrt((2 * mse) / n);
+  const cellCiHalfWidth = tCrit * Math.sqrt(mse / n);
 
   const tB0 = diffB0 / seSimple;
   const tB1 = diffB1 / seSimple;
 
-  // Accounting/JDM Asymmetric Focal-Cell Planned Contrast (e.g., A1B0 vs other 3 or peak cell vs other 3)
+  // A-Priori Planned Contrast + Guggenmos, Piercey & Agoglia (2018, The Accounting Review) Residual Variance Audit
+  // Fixed a-priori focal cell index (default 1 => [-1, +3, -1, -1], NEVER post-hoc cherry-picked from observed means!)
+  const focalIdx = inp.aPrioriFocalCellIdx ?? 1;
+  const weights: [number, number, number, number] = [-1, -1, -1, -1];
+  weights[focalIdx] = 3;
   const cells = [inp.mA0B0, inp.mA1B0, inp.mA0B1, inp.mA1B1];
-  const peakIdx = cells.indexOf(Math.max(...cells));
-  const weights = [-1, -1, -1, -1];
-  weights[peakIdx] = 3;
-  const psi = cells.reduce((acc, m, idx) => acc + m * weights[idx], 0);
-  const ssContrast = (n * psi * psi) / 12; // sum(w^2) = 9 + 1 + 1 + 1 = 12
+  const psi = cells.reduce((acc, mVal, idx) => acc + mVal * weights[idx], 0);
+  const ssContrast = (n * psi * psi) / 12; // sum(w_i^2) = 9 + 1 + 1 + 1 = 12
+  const ssResidual = Math.max(0, ssBetween - ssContrast);
   const plannedContrastF = ssContrast / mse;
   const plannedContrastP = twoSidedPFromT(Math.sqrt(Math.max(plannedContrastF, 0)), dfError);
+  // 2 df residual between-cells F = (SS_residual / 2) / MSE; approximate two-sided p via F(2, dfError) survival: (1 + F / (dfError/2))^(-dfError/2)
+  const plannedContrastResidualF = (ssResidual / 2) / mse;
+  const plannedContrastResidualP = Math.pow(
+    1 + (2 * plannedContrastResidualF) / dfError,
+    -dfError / 2,
+  );
+  const contrastUnexplainedQ2 =
+    ssBetween > 1e-9 ? ssResidual / ssBetween : 0;
 
   // Classify geometry
   let interactionShape: ExpTriText;
@@ -733,31 +818,50 @@ export function analyzeFactorialAndFloodlight(
     };
   }
 
-  // Johnson-Neyman Floodlight across continuous moderator W in [1, 7]
-  // Anchor W = 2.0 to diffB0 and W = 6.0 to diffB1 so the continuous floodlight mirrors the substantive moderator slope!
+  // Exact Spiller, Fitzsimons, Lynch & McClelland (2013, JMR) Johnson-Neyman Floodlight Solver:
+  // Regression Y = b0 + b1*X + b2*W_c + b3*(X*W_c) + e, X in {-0.5, +0.5} (Var(X)=0.25), W in [1,7] centered at 4.0 (sigma_W^2 = 1.8225).
+  const effSampleForJn = isWithin ? totalN * 2 : totalN;
+  const b1Mean = (diffB0 + diffB1) / 2;
   const slopeB3 = (diffB1 - diffB0) / 4.0;
-  const interceptB1 = diffB0 - slopeB3 * 2.0;
-  const varB1Mean = (2 * mse) / (totalN / 2); // variance at mean W = 4.0
-  const varSlope = mse / (totalN * 1.15); // variance of interaction slope
+  const varB1Mean = (4 * mse) / effSampleForJn;
+  const sigmaW2 = 1.8225;
+  const varSlope = (4 * mse) / (effSampleForJn * sigmaW2);
+
+  // Analytical Quadratic Roots for u = W - 4 where (b1 + b3*u)^2 = tCrit^2 * (varB1Mean + u^2 * varSlope):
+  // (b3^2 - tCrit^2 * varSlope) * u^2 + (2 * b1 * b3) * u + (b1^2 - tCrit^2 * varB1Mean) = 0
+  const qA = slopeB3 * slopeB3 - tCrit * tCrit * varSlope;
+  const qB = 2 * b1Mean * slopeB3;
+  const qC = b1Mean * b1Mean - tCrit * tCrit * varB1Mean;
+  const jnRoots: number[] = [];
+  if (Math.abs(qA) < 1e-10) {
+    if (Math.abs(qB) > 1e-10) {
+      const wRoot = 4.0 - qC / qB;
+      if (wRoot >= 1.0 && wRoot <= 7.0) jnRoots.push(Number(wRoot.toFixed(2)));
+    }
+  } else {
+    const disc = qB * qB - 4 * qA * qC;
+    if (disc >= 0) {
+      const sqrtD = Math.sqrt(disc);
+      const r1 = 4.0 + (-qB - sqrtD) / (2 * qA);
+      const r2 = 4.0 + (-qB + sqrtD) / (2 * qA);
+      for (const r of [r1, r2].sort((a, b) => a - b)) {
+        if (r >= 1.0 && r <= 7.0) {
+          const rounded = Number(r.toFixed(2));
+          if (!jnRoots.includes(rounded)) jnRoots.push(rounded);
+        }
+      }
+    }
+  }
 
   const floodlightPoints: FloodlightPoint[] = [];
-  let jnPoint: number | null = null;
-  let prevSig: boolean | null = null;
-  let prevW = 1.0;
-
   for (let i = 0; i <= 24; i++) {
     const w = Number((1 + i * 0.25).toFixed(2));
-    const effect = interceptB1 + slopeB3 * w;
-    const seW = Math.sqrt(varB1Mean + Math.pow(w - 4.0, 2) * varSlope);
-    const ciLow = effect - 1.96 * seW;
-    const ciHigh = effect + 1.96 * seW;
-    const sig = Math.abs(effect / seW) >= 1.96;
-    if (prevSig !== null && sig !== prevSig && jnPoint === null) {
-      // Linear interpolation for exact crossing where |t| = 1.96
-      jnPoint = Number(((prevW + w) / 2).toFixed(2));
-    }
-    prevSig = sig;
-    prevW = w;
+    const u = w - 4.0;
+    const effect = b1Mean + slopeB3 * u;
+    const seW = Math.sqrt(varB1Mean + u * u * varSlope);
+    const ciLow = effect - tCrit * seW;
+    const ciHigh = effect + tCrit * seW;
+    const sig = Math.abs(effect / seW) >= tCrit;
     floodlightPoints.push({ w, effect, ciLow, ciHigh, significant: sig });
   }
 
@@ -782,27 +886,47 @@ export function analyzeFactorialAndFloodlight(
       t: tB0,
       p: twoSidedPFromT(Math.abs(tB0), dfError),
       cohensD: diffB0 / sd,
-      ciLow: diffB0 - 1.96 * seSimple,
-      ciHigh: diffB0 + 1.96 * seSimple,
+      ciLow: diffB0 - tCrit * seSimple,
+      ciHigh: diffB0 + tCrit * seSimple,
     },
     simpleA_at_B1: {
       diff: diffB1,
       t: tB1,
       p: twoSidedPFromT(Math.abs(tB1), dfError),
       cohensD: diffB1 / sd,
-      ciLow: diffB1 - 1.96 * seSimple,
-      ciHigh: diffB1 + 1.96 * seSimple,
+      ciLow: diffB1 - tCrit * seSimple,
+      ciHigh: diffB1 + tCrit * seSimple,
     },
+    plannedContrastWeights: weights,
     plannedContrastF,
     plannedContrastP,
+    plannedContrastResidualF,
+    plannedContrastResidualP,
+    contrastUnexplainedQ2,
     interactionShape,
     floodlightPoints,
-    johnsonNeymanPoint: jnPoint,
+    johnsonNeymanPoints: jnRoots,
+    johnsonNeymanPoint: jnRoots.length > 0 ? jnRoots[0] : null,
   };
+}
+
+export interface CustomModelOverrides {
+  title: string;
+  factorAName: string;
+  factorALow: string;
+  factorAHigh: string;
+  factorBName: string;
+  factorBLow: string;
+  factorBHigh: string;
+  mediatorName: string;
+  outcomeYName: string;
+  outcomeYOp: string;
+  confoundControls: string;
 }
 
 export function generateStatisticalCode(params: {
   preset: SocialExperimentPreset;
+  customModel?: CustomModelOverrides;
   lang: SupportedLanguage;
   codeLang: "r" | "spss" | "stata" | "python";
 }): string {
@@ -812,13 +936,15 @@ export function generateStatisticalCode(params: {
   const dv = "outcome_Y";
   const modW = "cont_moderator_W";
   const preX = "baseline_cov";
+  const studyHeader =
+    params.customModel?.title || pickExpTri(params.lang, params.preset.title);
 
   if (params.codeLang === "r") {
-    return `# Q1 Social Science Experiment Pipeline in R (ANOVA, Simple Effects, Floodlight & CUPED)
-library(afex)          # Type-III Factorial ANOVA with effect sizes
-library(emmeans)       # Simple effects / Spotlight & Planned Contrasts
+    return `# Q1 Social Science Experiment Pipeline in R: ${studyHeader}
+library(afex)          # Type-III Factorial ANOVA with partial eta-squared
+library(emmeans)       # Simple effects / Spotlight & Guggenmos (2018) Planned Contrasts
 library(interactions)  # Spiller et al. (2013) Johnson-Neyman Floodlight
-library(estimatr)      # Lin (2013) HC3 Covariate-Adjusted ATE (CUPED)
+library(estimatr)      # Lin (2013) Fully-Interacted HC3 Covariate-Adjusted ATE (CUPED)
 
 # 1. Differential Attrition Balance Check across 2x2 Cells (Zhou & Fishbach, 2016)
 chisq.test(table(df_all$condition_cell, df_all$dropped_out))
@@ -828,27 +954,27 @@ m_aov <- aov_ez(id = "participant_id", dv = "${dv}", data = df,
                 between = c("${fA}", "${fB}"), es = "pes")
 summary(m_aov)
 
-# 3. Simple Effects (Effect of Factor A within each level of Factor B) & Planned Contrast
+# 3. Simple Effects (Effect of Factor A within each level of Factor B)
 emm <- emmeans(m_aov, ~ ${fA} | ${fB})
 pairs(emm, adjust = "holm")
 confint(pairs(emm))
 
-# Accounting/JDM Asymmetric Planned Contrast [-1, +3, -1, -1] (Guggenmos et al., 2018)
+# A-Priori Planned Contrast [-1, +3, -1, -1] + Residual Between-Cells Variance Check (Guggenmos et al., 2018, TAR)
 emm_4 <- emmeans(m_aov, ~ ${fA} * ${fB})
-contrast(emm_4, list(focal_peak = c(-1, 3, -1, -1)))
+contrast(emm_4, list(focal_apriori = c(-1, 3, -1, -1), orth_res1 = c(1, 0, -1, 0), orth_res2 = c(1, 0, 1, -2)))
 
 # 4. Johnson-Neyman Floodlight Analysis for Continuous Moderator (Spiller et al., 2013)
 m_jn <- lm(${dv} ~ ${fA}_num * ${modW}, data = df)
 johnson_neyman(model = m_jn, pred = ${fA}_num, modx = ${modW}, alpha = 0.05)
 
-# 5. Lin (2013) / CUPED Variance-Reduced Treatment Effect with HC3 Robust SE
+# 5. Lin (2013) / CUPED Variance-Reduced Factorial Model (interact centered covariate with ALL treatment arms!)
 df$${preX}_c <- df$${preX} - mean(df$${preX}, na.rm = TRUE)
-m_lin <- lm_robust(${dv} ~ ${fA} * ${fB} + ${fA} * ${preX}_c, data = df, se_type = "HC3")
+m_lin <- lm_robust(${dv} ~ ${fA} * ${fB} * ${preX}_c, data = df, se_type = "HC3")
 summary(m_lin)`;
   }
 
   if (params.codeLang === "spss") {
-    return `* Q1 2x2 Factorial ANOVA, Simple Effects & Hayes PROCESS Syntax in SPSS.
+    return `* Q1 2x2 Factorial ANOVA, Simple Effects & Hayes PROCESS Syntax in SPSS: ${studyHeader}.
 
 * 1. Differential Attrition Chi-Square Check across Experimental Cells.
 CROSSTABS
@@ -871,27 +997,29 @@ PROCESS y=${dv} /x=${fA} /m=${med} /w=${fB} /model=8 /hc=3 /boot=10000.`;
   }
 
   if (params.codeLang === "stata") {
-    return `* Q1 Experimental Analysis in Stata 18 (Factorial OLS HC3, Simple Effects & Marginsplot)
+    return `* Q1 Experimental Analysis in Stata 18: ${studyHeader}
 
 * 1. Differential Attrition Check & Baseline Covariate Balance
 tab condition_cell dropped_out, chi2
 
-* 2. 2x2 Factorial Regression with HC3 Robust Standard Errors (or vce(cluster employer_id) for Audit RCT)
+* 2. 2x2 Factorial Regression with HC3 Robust SE (or vce(cluster employer_id) for Audit RCT)
 reg ${dv} i.${fA}##i.${fB}, vce(hc3)
-estat esize   // Report partial eta-squared and omega-squared (ANOVA model: anova ${dv} i.${fA}##i.${fB})
+anova ${dv} i.${fA}##i.${fB}
+estat esize   // Partial eta-squared and omega-squared
 
-* 3. Simple Effects of Factor A at each level of Factor B + Publication Plot
+* 3. Lin (2013) Fully-Interacted Centered Covariate Adjustment (CUPED)
+quietly summarize ${preX}
+gen ${preX}_c = ${preX} - r(mean)
+reg ${dv} i.${fA}##i.${fB}##c.${preX}_c, vce(hc3)
+
+* 4. Simple Effects & Continuous Moderator Floodlight Curve
 margins ${fB}, dydx(${fA})
-margins ${fA}#${fB}
-marginsplot, noci scheme(s1mono) title("2x2 Experimental Interaction")
-
-* 4. Continuous Moderator Spotlight (+/- 1 SD) & Floodlight Curve
 reg ${dv} i.${fA}##c.${modW}, vce(hc3)
 margins, dydx(${fA}) at(${modW}=(1(0.5)7))
 marginsplot, yline(0, lpattern(dash))`;
   }
 
-  return `# Q1 Experimental Analysis in Python (pingouin ANOVA + statsmodels HC3 & Simple Slopes)
+  return `# Q1 Experimental Analysis in Python: ${studyHeader}
 import pandas as pd
 import pingouin as pg
 import statsmodels.formula.api as smf
@@ -906,9 +1034,9 @@ print(f"Differential Attrition Chi2 = {chi2:.3f}, p = {p_attr:.4f}")
 aov = pg.anova(data=df, dv="${dv}", between=["${fA}", "${fB}"], effsize="np2")
 print(aov)
 
-# 3. OLS with HC3 Robust Standard Errors & Lin (2013) Centered Covariate (CUPED)
+# 3. Lin (2013) Fully-Interacted HC3 Robust Regression (CUPED)
 df["${preX}_c"] = df["${preX}"] - df["${preX}"].mean()
-m_hc3 = smf.ols("${dv} ~ C(${fA}) * C(${fB}) + C(${fA}) * ${preX}_c", data=df).fit(cov_type="HC3")
+m_hc3 = smf.ols("${dv} ~ C(${fA}) * C(${fB}) * ${preX}_c", data=df).fit(cov_type="HC3")
 print(m_hc3.summary())
 
 # 4. Pairwise Simple Effects with Holm-Bonferroni Correction
@@ -922,94 +1050,119 @@ print(posthoc)`;
 
 export function generateAsPredictedDraft(params: {
   preset: SocialExperimentPreset;
+  customModel?: CustomModelOverrides;
   lang: SupportedLanguage;
   cellN: number;
   structure: AssignmentStructure;
   includesBehavioralDv: boolean;
 }): string {
-  const { preset, lang, cellN, structure } = params;
+  const { preset, customModel: cm, lang, cellN, structure } = params;
   const p = (t: ExpTriText) => pickExpTri(lang, t);
+  const title = cm?.title || p(preset.title);
+  const fAName = cm?.factorAName || p(preset.factorA.name);
+  const fALow = cm?.factorALow || p(preset.factorA.levelLow);
+  const fAHigh = cm?.factorAHigh || p(preset.factorA.levelHigh);
+  const fBName = cm?.factorBName || p(preset.factorB.name);
+  const fBLow = cm?.factorBLow || p(preset.factorB.levelLow);
+  const fBHigh = cm?.factorBHigh || p(preset.factorB.levelHigh);
+  const medName = cm?.mediatorName || p(preset.mediator.name);
+  const yName = cm?.outcomeYName || p(preset.outcomeY.name);
+  const yOp = cm?.outcomeYOp || p(preset.outcomeY.operationalMeasure);
   const totalN = structure === "within" ? cellN : cellN * 4;
 
   if (lang === "en") {
     return `# AsPredicted.org / OSF Standard Preregistration Protocol
-**Study Title**: ${p(preset.title)}
+**Study Title**: ${title}
 
 1. **Data Collection Status**: No data have been collected for this study yet.
-2. **Hypothesis**: We hypothesize a 2 (${p(preset.factorA.name)}: ${p(preset.factorA.levelLow)} vs. ${p(preset.factorA.levelHigh)}) x 2 (${p(preset.factorB.name)}: ${p(preset.factorB.levelLow)} vs. ${p(preset.factorB.levelHigh)}) interaction on ${p(preset.outcomeY.name)}, mediated by ${p(preset.mediator.name)}.
-3. **Dependent Variable(s)**: Primary attitudinal DV: ${p(preset.outcomeY.operationalMeasure)} (1-7 scale). ${params.includesBehavioralDv ? `Consequential behavioral DV: ${p(preset.outcomeY.behavioralAddOn)}` : ""}
-4. **Conditions & Randomization**: ${structure === "within" ? "Within-subjects Balanced Latin Square" : "2x2 Between-subjects block-randomized"} design across 4 cells. All non-focal wording held constant (ceteris paribus).
-5. **Analyses**: Type-III 2x2 ANOVA and OLS with HC3 robust standard errors, followed by planned simple-effects contrasts of ${p(preset.factorA.name)} within each level of ${p(preset.factorB.name)} and chi-square differential-attrition diagnostics.
+2. **Hypothesis**: We hypothesize a 2 (${fAName}: ${fALow} vs. ${fAHigh}) x 2 (${fBName}: ${fBLow} vs. ${fBHigh}) interaction on ${yName}, mediated by ${medName}.
+3. **Dependent Variable(s)**: Primary DV: ${yOp} (1-7 scale). ${params.includesBehavioralDv ? `Consequential behavioral DV: ${p(preset.outcomeY.behavioralAddOn)}` : ""}
+4. **Conditions & Randomization**: ${structure === "within" ? "Within-subjects Williams Balanced Latin Square" : "2x2 Between-subjects block-randomized"} design across 4 cells. All non-focal wording held constant (ceteris paribus).
+5. **Analyses**: Type-III 2x2 ANOVA and Lin (2013) HC3 robust OLS, followed by planned simple-effects contrasts of ${fAName} within each level of ${fBName} and chi-square differential-attrition diagnostics.
 6. **Outliers & Exclusions**: Pre-randomization Instructional Manipulation Check (IMC) failures are screened out prior to treatment allocation. Post-randomization manipulation-check failures are RETAINED in the primary Intention-to-Treat (ITT) analysis to preserve random assignment balance (Aronow et al., 2019).
-7. **Sample Size**: Target analytic N = ${totalN} (${cellN} per cell), justified via a-priori power analysis accounting for attenuated interaction variance (Simonsohn, 2014).
-8. **Exploratory / Secondary Analyses**: Floodlight (Johnson-Neyman) moderation test across ${p(preset.continuousModeratorName)} and causal mediation sensitivity check.`;
+7. **Sample Size**: Target analytic N = ${totalN} (${cellN} per cell), justified via a-priori power analysis accounting for knockout (4x, Simonsohn, 2014) and partial attenuation (16x, Gelman, 2018) interaction variance.
+8. **Exploratory / Secondary Analyses**: Floodlight (Johnson-Neyman) moderation test across ${p(preset.continuousModeratorName)} and Imai et al. (2010) causal mediation sensitivity check.`;
   }
 
   if (lang === "zh") {
     return `# AsPredicted.org / OSF 标准八项预注册方案
-**研究标题**：${p(preset.title)}
+**研究标题**：${title}
 
 1. **数据收集状态**：本研究尚未开始正式收集任何数据。
-2. **核心假设**：预测 ${p(preset.factorA.name)}（${p(preset.factorA.levelLow)} vs. ${p(preset.factorA.levelHigh)}）与 ${p(preset.factorB.name)}（${p(preset.factorB.levelLow)} vs. ${p(preset.factorB.levelHigh)}）对 ${p(preset.outcomeY.name)} 存在显著 2x2 交互效应，并通过 ${p(preset.mediator.name)} 发挥中介作用。
-3. **因变量测量**：主因变量采用 ${p(preset.outcomeY.operationalMeasure)}（1-7 分量表）。${params.includesBehavioralDv ? `真实行为指标：${p(preset.outcomeY.behavioralAddOn)}` : ""}
-4. **实验条件与随机化**：采用 ${structure === "within" ? "平衡拉丁方被试内设计" : "2x2 区组随机被试间设计"}（共 4 个实验条件），除核心操纵词外其余背景严格保持不变（ceteris paribus）。
-5. **统计分析模型**：执行 Type-III 2x2 方差分析与 HC3 稳健标准误回归，检验 ${p(preset.factorA.name)} 在 ${p(preset.factorB.name)} 各水平下的简单效应，并报告组间流失率卡方检验。
+2. **核心假设**：预测 ${fAName}（${fALow} vs. ${fAHigh}）与 ${fBName}（${fBLow} vs. ${fBHigh}）对 ${yName} 存在显著 2x2 交互效应，并通过 ${medName} 发挥中介作用。
+3. **因变量测量**：主因变量采用 ${yOp}（1-7 分量表）。${params.includesBehavioralDv ? `真实行为指标：${p(preset.outcomeY.behavioralAddOn)}` : ""}
+4. **实验条件与随机化**：采用 ${structure === "within" ? "Williams 平衡拉丁方被试内设计" : "2x2 区组随机被试间设计"}（共 4 个实验条件），除核心操纵词外其余背景严格保持不变（ceteris paribus）。
+5. **统计分析模型**：执行 Type-III 2x2 方差分析与 Lin (2013) HC3 稳健标准误回归，检验 ${fAName} 在 ${fBName} 各水平下的简单效应，并报告组间流失率卡方检验。
 6. **异常值与样本剔除规则**：所有注意力检验（IMC）在随机分配前完成筛查；随机化后未通过操纵检验的样本一律保留在主意向性分析（ITT）中，绝不事后单侧剔除以免破坏随机均衡（Aronow et al., 2019）。
-7. **目标样本量**：总有效样本量 N = ${totalN}（每组 n = ${cellN}），依据衰减型交互效应 16 倍方差法则完成先验功效测算。
-8. **探索性与补充检验**：针对 ${p(preset.continuousModeratorName)} 开展 Johnson-Neyman 泛光灯分析及中介敏感性检验。`;
+7. **目标样本量**：总有效样本量 N = ${totalN}（每组 n = ${cellN}），依据完全消除（4 倍，Simonsohn, 2014）与半衰减（16 倍，Gelman, 2018）交互方差法则完成先验功效测算。
+8. **探索性与补充检验**：针对 ${p(preset.continuousModeratorName)} 开展 Johnson-Neyman 泛光灯分析及 Imai (2010) 中介敏感性检验。`;
   }
 
   return `# Hồ sơ Tiền đăng ký Chuẩn Quốc tế (AsPredicted.org / OSF 8 Mục)
-**Tên nghiên cứu**: ${p(preset.title)}
+**Tên nghiên cứu**: ${title}
 
 1. **Trạng thái dữ liệu**: Chưa thu thập dữ liệu chính thức tại thời điểm đăng ký.
-2. **Giả thuyết nhân quả**: Dự báo hiệu ứng tương tác 2 (${p(preset.factorA.name)}: ${p(preset.factorA.levelLow)} vs. ${p(preset.factorA.levelHigh)}) × 2 (${p(preset.factorB.name)}: ${p(preset.factorB.levelLow)} vs. ${p(preset.factorB.levelHigh)}) lên ${p(preset.outcomeY.name)}, qua cơ chế trung gian ${p(preset.mediator.name)}.
-3. **Biến phụ thuộc (DVs)**: Biến chính: ${p(preset.outcomeY.operationalMeasure)} (thang 1–7). ${params.includesBehavioralDv ? `Biến hành vi thực bổ trợ: ${p(preset.outcomeY.behavioralAddOn)}` : ""}
-4. **Điều kiện & Ngẫu nhiên hóa**: Thiết kế ${structure === "within" ? "Within-Subjects đối trọng hình vuông Latinh" : "2×2 Between-Subjects phân ngẫu nhiên theo khối"} gồm 4 ô điều kiện; giữ bất biến toàn bộ bối cảnh nền (ceteris paribus).
-5. **Kế hoạch phân tích chính**: Kiểm định ANOVA 2×2 (Type III) & OLS sai số chuẩn vững HC3, phân tích Simple Effects của ${p(preset.factorA.name)} tại từng mức ${p(preset.factorB.name)}, kèm kiểm định Chi-square hao hụt mẫu.
+2. **Giả thuyết nhân quả**: Dự báo hiệu ứng tương tác 2 (${fAName}: ${fALow} vs. ${fAHigh}) × 2 (${fBName}: ${fBLow} vs. ${fBHigh}) lên ${yName}, qua cơ chế trung gian ${medName}.
+3. **Biến phụ thuộc (DVs)**: Biến chính: ${yOp} (thang 1–7). ${params.includesBehavioralDv ? `Biến hành vi thực bổ trợ: ${p(preset.outcomeY.behavioralAddOn)}` : ""}
+4. **Điều kiện & Ngẫu nhiên hóa**: Thiết kế ${structure === "within" ? "Within-Subjects đối trọng hình vuông Latinh Williams" : "2×2 Between-Subjects phân ngẫu nhiên theo khối"} gồm 4 ô điều kiện; giữ bất biến toàn bộ bối cảnh nền (ceteris paribus).
+5. **Kế hoạch phân tích chính**: Kiểm định ANOVA 2×2 (Type III) & hồi quy Lin (2013) sai số chuẩn vững HC3, phân tích Simple Effects của ${fAName} tại từng mức ${fBName}, kèm kiểm định Chi-square hao hụt mẫu.
 6. **Quy tắc loại mẫu (Exclusions)**: Câu kiểm tra sự chú ý (IMC) đặt TRƯỚC bước phân ngẫu nhiên. Toàn bộ đáp viên sau phân ngẫu nhiên được giữ nguyên theo nguyên tắc Intention-to-Treat (ITT), tuyệt đối không tự ý xóa người trượt Manipulation Check để tránh thiên lệch chọn lọc (Aronow et al., 2019).
-7. **Cỡ mẫu mục tiêu**: Tổng N = ${totalN} (${cellN} quan sát/ô), xác định từ phân tích lực thống kê tiên nghiệm có tính quy tắc phương sai tương tác (Simonsohn, 2014).
-8. **Phân tích mở rộng**: Phân tích miền Floodlight (Johnson-Neyman) theo biến ${p(preset.continuousModeratorName)}.`;
+7. **Cỡ mẫu mục tiêu**: Tổng N = ${totalN} (${cellN} quan sát/ô), xác định từ phân tích lực thống kê tiên nghiệm có tính quy tắc tương tác triệt tiêu 4× (Simonsohn, 2014) và suy giảm bán phần 16× (Gelman, 2018).
+8. **Phân tích mở rộng**: Phân tích miền Floodlight (Johnson-Neyman) theo biến ${p(preset.continuousModeratorName)} và độ nhạy trung gian Imai et al. (2010).`;
 }
 
 export function generateJarsQuantDraft(params: {
   preset: SocialExperimentPreset;
+  customModel?: CustomModelOverrides;
   lang: SupportedLanguage;
   analysis: FactorialAnalysisResult;
   fielding: FieldingSimResult;
   flowOrder: QuestionFlowOrder;
   includesBehavioralDv: boolean;
 }): string {
-  const { preset, lang, analysis, fielding } = params;
+  const { preset, customModel: cm, lang, analysis, fielding } = params;
   const p = (t: ExpTriText) => pickExpTri(lang, t);
+  const fAName = cm?.factorAName || p(preset.factorA.name);
+  const fALow = cm?.factorALow || p(preset.factorA.levelLow);
+  const fAHigh = cm?.factorAHigh || p(preset.factorA.levelHigh);
+  const fBName = cm?.factorBName || p(preset.factorB.name);
+  const fBLow = cm?.factorBLow || p(preset.factorB.levelLow);
+  const fBHigh = cm?.factorBHigh || p(preset.factorB.levelHigh);
+  const medName = cm?.mediatorName || p(preset.mediator.name);
+  const yName = cm?.outcomeYName || p(preset.outcomeY.name);
+  const confCtrl = cm?.confoundControls || p(preset.confoundControl);
+  const jnLabel =
+    analysis.johnsonNeymanPoints.length > 0
+      ? analysis.johnsonNeymanPoints.map((v) => `W = ${v}`).join(", ")
+      : null;
 
   if (lang === "en") {
     return `### Method & Results Manuscript Draft (APA JARS-Quant & CONSORT-SPI 2018 Compliant)
 
-**Participants and Design.** We preregistered and conducted a 2 (${p(preset.factorA.name)}: ${p(preset.factorA.levelLow)} vs. ${p(preset.factorA.levelHigh)}) × 2 (${p(preset.factorB.name)}: ${p(preset.factorB.levelLow)} vs. ${p(preset.factorB.levelHigh)}) experimental study. Out of ${fielding.assessedN} initially screened individuals, ${fielding.randomizedN} passed baseline eligibility and pre-randomization attention checks and were randomly assigned across conditions. Post-randomization attrition was ${(((fielding.lostControlN + fielding.lostTreatN) / fielding.randomizedN) * 100).toFixed(1)}% overall and did not differ significantly across arms, chi2(1) = ${fielding.attritionChiSquare.toFixed(2)}, p ${formatPValue(fielding.attritionPValue)}, yielding a final Intention-to-Treat analytic sample of N = ${analysis.totalN}.
+**Participants and Design.** We preregistered and conducted a 2 (${fAName}: ${fALow} vs. ${fAHigh}) × 2 (${fBName}: ${fBLow} vs. ${fBHigh}) experimental study. Out of ${fielding.assessedN} initially screened individuals, ${fielding.randomizedN} passed baseline eligibility and pre-randomization attention checks and were randomly assigned across conditions. Post-randomization attrition was ${(((fielding.lostControlN + fielding.lostTreatN) / fielding.randomizedN) * 100).toFixed(1)}% overall (${fielding.lostControlN + fielding.lostTreatN} dropouts; arm-balance chi2(1) = ${fielding.attritionChiSquare.toFixed(2)}, p ${formatPValue(fielding.attritionPValue)}), yielding a final analyzed sample of N = ${analysis.totalN}.
 
-**Procedure and Stimuli.** Participants reviewed controlled stimuli where only the focal factors varied while all contextual details remained strictly constant (${p(preset.confoundControl)}). Following exposure, respondents completed the primary outcome (${p(preset.outcomeY.name)})${params.includesBehavioralDv ? ", the consequential behavioral choice task," : ""} and the process measure (${p(preset.mediator.name)}), ${params.flowOrder === "dv-first" ? "followed at the end by manipulation and scenario-realism checks to prevent demand sensitization (Hauser et al., 2018)" : "alongside manipulation and realism checks"}.
+**Procedure and Stimuli.** Participants reviewed controlled stimuli where only the focal factors varied while all contextual details remained strictly constant (${confCtrl}). Following exposure, respondents completed the primary outcome (${yName})${params.includesBehavioralDv ? ", the consequential behavioral choice task," : ""} and the process measure (${medName}), ${params.flowOrder === "dv-first" ? "followed at the end by manipulation and scenario-realism checks to prevent demand sensitization (Hauser et al., 2018)" : "alongside manipulation and realism checks"}.
 
-**Results (2×2 ANOVA & Simple Effects).** A 2 × 2 ANOVA on ${p(preset.outcomeY.name)} revealed a main effect of ${p(preset.factorA.name)}, F(1, ${analysis.dfError}) = ${analysis.fA.toFixed(2)}, p ${formatPValue(analysis.pA)}, partial eta2 = ${analysis.eta2A.toFixed(3)}, qualified by the predicted ${p(preset.factorA.name)} × ${p(preset.factorB.name)} interaction, F(1, ${analysis.dfError}) = ${analysis.fInteraction.toFixed(2)}, p ${formatPValue(analysis.pInteraction)}, partial eta2 = ${analysis.eta2Interaction.toFixed(3)}. Planned simple-effects contrasts showed that under ${p(preset.factorB.levelLow)}, ${p(preset.factorA.levelHigh)} versus ${p(preset.factorA.levelLow)} yielded M_diff = ${analysis.simpleA_at_B0.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B0.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B0.p)}, Cohen's d = ${analysis.simpleA_at_B0.cohensD.toFixed(2)}, 95% CI [${analysis.simpleA_at_B0.ciLow.toFixed(2)}, ${analysis.simpleA_at_B0.ciHigh.toFixed(2)}]. Under ${p(preset.factorB.levelHigh)}, the corresponding contrast was M_diff = ${analysis.simpleA_at_B1.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B1.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B1.p)}, d = ${analysis.simpleA_at_B1.cohensD.toFixed(2)}, 95% CI [${analysis.simpleA_at_B1.ciLow.toFixed(2)}, ${analysis.simpleA_at_B1.ciHigh.toFixed(2)}].${analysis.johnsonNeymanPoint !== null ? ` Johnson-Neyman floodlight analysis across ${p(preset.continuousModeratorName)} identified a significance transition threshold at W = ${analysis.johnsonNeymanPoint}.` : ""}`;
+**Results (2×2 ANOVA & Simple Effects).** A 2 × 2 ANOVA on ${yName} revealed a main effect of ${fAName}, F(1, ${analysis.dfError}) = ${analysis.fA.toFixed(2)}, p ${formatPValue(analysis.pA)}, partial eta2 = ${analysis.eta2A.toFixed(3)}, qualified by the predicted ${fAName} × ${fBName} interaction, F(1, ${analysis.dfError}) = ${analysis.fInteraction.toFixed(2)}, p ${formatPValue(analysis.pInteraction)}, partial eta2 = ${analysis.eta2Interaction.toFixed(3)}. Planned simple-effects contrasts showed that under ${fBLow}, ${fAHigh} versus ${fALow} yielded M_diff = ${analysis.simpleA_at_B0.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B0.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B0.p)}, Cohen's d = ${analysis.simpleA_at_B0.cohensD.toFixed(2)}, 95% CI [${analysis.simpleA_at_B0.ciLow.toFixed(2)}, ${analysis.simpleA_at_B0.ciHigh.toFixed(2)}]. Under ${fBHigh}, the corresponding contrast was M_diff = ${analysis.simpleA_at_B1.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B1.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B1.p)}, d = ${analysis.simpleA_at_B1.cohensD.toFixed(2)}, 95% CI [${analysis.simpleA_at_B1.ciLow.toFixed(2)}, ${analysis.simpleA_at_B1.ciHigh.toFixed(2)}].${jnLabel ? ` Johnson-Neyman floodlight analysis across ${p(preset.continuousModeratorName)} identified significance transition threshold(s) at ${jnLabel}.` : ""}`;
   }
 
   if (lang === "zh") {
     return `### 方法与结果论文章节初稿（符合 APA JARS-Quant 与 CONSORT-SPI 2018 规范）
 
-**样本与实验设计。** 本研究在预注册基础上开展了一项 2（${p(preset.factorA.name)}：${p(preset.factorA.levelLow)} vs. ${p(preset.factorA.levelHigh)}）× 2（${p(preset.factorB.name)}：${p(preset.factorB.levelLow)} vs. ${p(preset.factorB.levelHigh)}）控制实验。在初筛的 ${fielding.assessedN} 名受试者中，共 ${fielding.randomizedN} 人通过随机分配前的基线资格与注意力检验并进入随机分组。随机化后总体样本流失率为 ${(((fielding.lostControlN + fielding.lostTreatN) / fielding.randomizedN) * 100).toFixed(1)}%，组间流失率不存在显著差异（chi2(1) = ${fielding.attritionChiSquare.toFixed(2)}, p ${formatPValue(fielding.attritionPValue)}），最终纳入意向性分析（ITT）的有效样本量为 N = ${analysis.totalN}。
+**样本与实验设计。** 本研究在预注册基础上开展了一项 2（${fAName}：${fALow} vs. ${fAHigh}）× 2（${fBName}：${fBLow} vs. ${fBHigh}）控制实验。在初筛的 ${fielding.assessedN} 名受试者中，共 ${fielding.randomizedN} 人通过随机分配前的基线资格与注意力检验并进入随机分组。随机化后总体样本流失率为 ${(((fielding.lostControlN + fielding.lostTreatN) / fielding.randomizedN) * 100).toFixed(1)}%（共流失 ${fielding.lostControlN + fielding.lostTreatN} 人，组间流失卡方 chi2(1) = ${fielding.attritionChiSquare.toFixed(2)}, p ${formatPValue(fielding.attritionPValue)}），最终纳入统计模型的有效样本量为 N = ${analysis.totalN}。
 
-**实验程序与刺激控制。** 受试者阅读经过严格对等校准的实验刺激材料，除核心操纵变量外，其余情境细节均保持严格恒定（${p(preset.confoundControl)}）。在接触刺激后，受试者依次完成核心因变量（${p(preset.outcomeY.name)}）${params.includesBehavioralDv ? "、激励相容真实行为选择任务" : ""}与中介机制变量（${p(preset.mediator.name)}）的测量，${params.flowOrder === "dv-first" ? "最后完成操纵检验与情境真实感检验，以避免前置操纵检验引发需求效应（Hauser et al., 2018）" : "并完成操纵与真实感核验"}。
+**实验程序与刺激控制。** 受试者阅读经过严格对等校准的实验刺激材料，除核心操纵变量外，其余情境细节均保持严格恒定（${confCtrl}）。在接触刺激后，受试者依次完成核心因变量（${yName}）${params.includesBehavioralDv ? "、激励相容真实行为选择任务" : ""}与中介机制变量（${medName}）的测量，${params.flowOrder === "dv-first" ? "最后完成操纵检验与情境真实感检验，以避免前置操纵检验引发需求效应（Hauser et al., 2018）" : "并完成操纵与真实感核验"}。
 
-**假设检验结果（2×2 方差分析与简单效应）。** 以 ${p(preset.outcomeY.name)} 为因变量的 2 × 2 方差分析显示：${p(preset.factorA.name)} 主效应为 F(1, ${analysis.dfError}) = ${analysis.fA.toFixed(2)}, p ${formatPValue(analysis.pA)}, 偏 eta2 = ${analysis.eta2A.toFixed(3)}；核心交互项 ${p(preset.factorA.name)} × ${p(preset.factorB.name)} 达到统计检验水平，F(1, ${analysis.dfError}) = ${analysis.fInteraction.toFixed(2)}, p ${formatPValue(analysis.pInteraction)}, 偏 eta2 = ${analysis.eta2Interaction.toFixed(3)}。简单效应分解表明：在 ${p(preset.factorB.levelLow)} 条件下，${p(preset.factorA.levelHigh)} 相比 ${p(preset.factorA.levelLow)} 的效应差值为 M_diff = ${analysis.simpleA_at_B0.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B0.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B0.p)}, Cohen's d = ${analysis.simpleA_at_B0.cohensD.toFixed(2)}, 95% CI [${analysis.simpleA_at_B0.ciLow.toFixed(2)}, ${analysis.simpleA_at_B0.ciHigh.toFixed(2)}]；而在 ${p(preset.factorB.levelHigh)} 条件下，效应为 M_diff = ${analysis.simpleA_at_B1.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B1.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B1.p)}, d = ${analysis.simpleA_at_B1.cohensD.toFixed(2)}。${analysis.johnsonNeymanPoint !== null ? `针对连续调节变量 ${p(preset.continuousModeratorName)} 的 Johnson-Neyman 泛光灯分析识别出显著域临界点 W = ${analysis.johnsonNeymanPoint}。` : ""}`;
+**假设检验结果（2×2 方差分析与简单效应）。** 以 ${yName} 为因变量的 2 × 2 方差分析显示：${fAName} 主效应为 F(1, ${analysis.dfError}) = ${analysis.fA.toFixed(2)}, p ${formatPValue(analysis.pA)}, 偏 eta2 = ${analysis.eta2A.toFixed(3)}；核心交互项 ${fAName} × ${fBName} 达到统计检验水平，F(1, ${analysis.dfError}) = ${analysis.fInteraction.toFixed(2)}, p ${formatPValue(analysis.pInteraction)}, 偏 eta2 = ${analysis.eta2Interaction.toFixed(3)}。简单效应分解表明：在 ${fBLow} 条件下，${fAHigh} 相比 ${fALow} 的效应差值为 M_diff = ${analysis.simpleA_at_B0.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B0.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B0.p)}, Cohen's d = ${analysis.simpleA_at_B0.cohensD.toFixed(2)}, 95% CI [${analysis.simpleA_at_B0.ciLow.toFixed(2)}, ${analysis.simpleA_at_B0.ciHigh.toFixed(2)}]；而在 ${fBHigh} 条件下，效应为 M_diff = ${analysis.simpleA_at_B1.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B1.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B1.p)}, d = ${analysis.simpleA_at_B1.cohensD.toFixed(2)}。${jnLabel ? `针对连续调节变量 ${p(preset.continuousModeratorName)} 的 Johnson-Neyman 泛光灯分析识别出显著域临界点 ${jnLabel}。` : ""}`;
   }
 
   return `### Bản thảo Mục Phương pháp & Kết quả (Chuẩn APA JARS-Quant & CONSORT-SPI 2018)
 
-**Mẫu nghiên cứu và Thiết kế thực nghiệm.** Chúng tôi tiền đăng ký và triển khai thí nghiệm giai thừa 2 (${p(preset.factorA.name)}: ${p(preset.factorA.levelLow)} vs. ${p(preset.factorA.levelHigh)}) × 2 (${p(preset.factorB.name)}: ${p(preset.factorB.levelLow)} vs. ${p(preset.factorB.levelHigh)}). Trong tổng số ${fielding.assessedN} người tham gia sàng lọc ban đầu, ${fielding.randomizedN} đáp viên đạt tiêu chí đầu vào và vượt qua câu kiểm tra sự chú ý trước khi được phân bổ ngẫu nhiên vào các ô điều kiện. Tỷ lệ hao hụt sau phân ngẫu nhiên ở mức ${(((fielding.lostControlN + fielding.lostTreatN) / fielding.randomizedN) * 100).toFixed(1)}% và không có sự khác biệt chọn lọc giữa các nhánh, chi2(1) = ${fielding.attritionChiSquare.toFixed(2)}, p ${formatPValue(fielding.attritionPValue)}, tạo thành mẫu phân tích Intention-to-Treat (ITT) cuối cùng gồm N = ${analysis.totalN} quan sát.
+**Mẫu nghiên cứu và Thiết kế thực nghiệm.** Chúng tôi tiền đăng ký và triển khai thí nghiệm giai thừa 2 (${fAName}: ${fALow} vs. ${fAHigh}) × 2 (${fBName}: ${fBLow} vs. ${fBHigh}). Trong tổng số ${fielding.assessedN} người tham gia sàng lọc ban đầu, ${fielding.randomizedN} đáp viên đạt tiêu chí đầu vào và vượt qua câu kiểm tra sự chú ý trước khi được phân bổ ngẫu nhiên vào các ô điều kiện. Tỷ lệ hao hụt sau phân ngẫu nhiên ở mức ${(((fielding.lostControlN + fielding.lostTreatN) / fielding.randomizedN) * 100).toFixed(1)}% (${fielding.lostControlN + fielding.lostTreatN} trường hợp bỏ cuộc; kiểm định cân bằng nhánh chi2(1) = ${fielding.attritionChiSquare.toFixed(2)}, p ${formatPValue(fielding.attritionPValue)}), tạo thành mẫu phân tích thực tế cuối cùng gồm N = ${analysis.totalN} quan sát.
 
-**Quy trình và Kiểm soát Tác nhân Kích thích.** Người tham gia tiếp nhận kịch bản kích thích trong đó chỉ các nhân tố mục tiêu được thao túng có hệ thống, còn toàn bộ bối cảnh nền giữ cố định tuyệt đối (${p(preset.confoundControl)}). Sau khi đọc tình huống, đáp viên trả lời biến kết quả chính (${p(preset.outcomeY.name)})${params.includesBehavioralDv ? ", thực hiện nhiệm vụ lựa chọn hành vi có hệ quả thực tế," : ""} và biến trung gian (${p(preset.mediator.name)}), ${params.flowOrder === "dv-first" ? "trước khi trả lời câu hỏi kiểm tra thao túng (Manipulation Check) và độ chân thực ở cuối phiếu nhằm ngăn ngừa hiệu ứng suy đoán giả thuyết (Hauser et al., 2018)" : "cùng các câu kiểm tra thao túng và độ chân thực"}.
+**Quy trình và Kiểm soát Tác nhân Kích thích.** Người tham gia tiếp nhận kịch bản kích thích trong đó chỉ các nhân tố mục tiêu được thao túng có hệ thống, còn toàn bộ bối cảnh nền giữ cố định tuyệt đối (${confCtrl}). Sau khi đọc tình huống, đáp viên trả lời biến kết quả chính (${yName})${params.includesBehavioralDv ? ", thực hiện nhiệm vụ lựa chọn hành vi có hệ quả thực tế," : ""} và biến trung gian (${medName}), ${params.flowOrder === "dv-first" ? "trước khi trả lời câu hỏi kiểm tra thao túng (Manipulation Check) và độ chân thực ở cuối phiếu nhằm ngăn ngừa hiệu ứng suy đoán giả thuyết (Hauser et al., 2018)" : "cùng các câu kiểm tra thao túng và độ chân thực"}.
 
-**Kết quả Kiểm định (ANOVA 2×2 & Simple Effects).** Phân tích phương sai 2 × 2 trên biến ${p(preset.outcomeY.name)} ghi nhận hiệu ứng chính của ${p(preset.factorA.name)} đạt F(1, ${analysis.dfError}) = ${analysis.fA.toFixed(2)}, p ${formatPValue(analysis.pA)}, partial eta2 = ${analysis.eta2A.toFixed(3)}, đi kèm hiệu ứng tương tác ${p(preset.factorA.name)} × ${p(preset.factorB.name)} đạt F(1, ${analysis.dfError}) = ${analysis.fInteraction.toFixed(2)}, p ${formatPValue(analysis.pInteraction)}, partial eta2 = ${analysis.eta2Interaction.toFixed(3)}. Phân rã hiệu ứng đơn (Simple Effects) cho thấy tại điều kiện ${p(preset.factorB.levelLow)}, chênh lệch giữa ${p(preset.factorA.levelHigh)} và ${p(preset.factorA.levelLow)} đạt M_diff = ${analysis.simpleA_at_B0.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B0.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B0.p)}, Cohen's d = ${analysis.simpleA_at_B0.cohensD.toFixed(2)}, 95% CI [${analysis.simpleA_at_B0.ciLow.toFixed(2)}, ${analysis.simpleA_at_B0.ciHigh.toFixed(2)}]; trong khi tại điều kiện ${p(preset.factorB.levelHigh)}, hiệu ứng tương ứng là M_diff = ${analysis.simpleA_at_B1.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B1.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B1.p)}, d = ${analysis.simpleA_at_B1.cohensD.toFixed(2)}.${analysis.johnsonNeymanPoint !== null ? ` Phân tích miền Floodlight (Johnson-Neyman) theo biến ${p(preset.continuousModeratorName)} xác định ngưỡng chuyển đổi ý nghĩa thống kê tại W = ${analysis.johnsonNeymanPoint}.` : ""}`;
+**Kết quả Kiểm định (ANOVA 2×2 & Simple Effects).** Phân tích phương sai 2 × 2 trên biến ${yName} ghi nhận hiệu ứng chính của ${fAName} đạt F(1, ${analysis.dfError}) = ${analysis.fA.toFixed(2)}, p ${formatPValue(analysis.pA)}, partial eta2 = ${analysis.eta2A.toFixed(3)}, đi kèm hiệu ứng tương tác ${fAName} × ${fBName} đạt F(1, ${analysis.dfError}) = ${analysis.fInteraction.toFixed(2)}, p ${formatPValue(analysis.pInteraction)}, partial eta2 = ${analysis.eta2Interaction.toFixed(3)}. Phân rã hiệu ứng đơn (Simple Effects) cho thấy tại điều kiện ${fBLow}, chênh lệch giữa ${fAHigh} và ${fALow} đạt M_diff = ${analysis.simpleA_at_B0.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B0.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B0.p)}, Cohen's d = ${analysis.simpleA_at_B0.cohensD.toFixed(2)}, 95% CI [${analysis.simpleA_at_B0.ciLow.toFixed(2)}, ${analysis.simpleA_at_B0.ciHigh.toFixed(2)}]; trong khi tại điều kiện ${fBHigh}, hiệu ứng tương ứng là M_diff = ${analysis.simpleA_at_B1.diff.toFixed(2)}, t(${analysis.dfError}) = ${analysis.simpleA_at_B1.t.toFixed(2)}, p ${formatPValue(analysis.simpleA_at_B1.p)}, d = ${analysis.simpleA_at_B1.cohensD.toFixed(2)}.${jnLabel ? ` Phân tích miền Floodlight (Johnson-Neyman) theo biến ${p(preset.continuousModeratorName)} xác định ngưỡng chuyển đổi ý nghĩa thống kê tại ${jnLabel}.` : ""}`;
 }
 
 export interface Reviewer2Challenge {
@@ -1065,9 +1218,9 @@ export function getReviewer2Challenges(params: {
         zh: "审稿人 2：“你们在随机分组后剔除了未通过操纵检验的受试者！这种事后非对称删样彻底破坏了随机实验的外生均衡（Aronow et al., 2019）。”",
       },
       rebuttalStrategy: {
-        vi: "Chiến lược bảo vệ: Giữ 100% mẫu đã phân ngẫu nhiên trong ước lượng chính Intention-to-Treat (ITT), và chỉ dùng biến phân nhóm làm biến công cụ (2SLS CACE/LATE) ở phụ lục kiểm định độ vững.",
-        en: "Defense: Report full-sample Intention-to-Treat (ITT) as the primary estimate, using randomized assignment as an instrument (2SLS CACE) only as a secondary complier check.",
-        zh: "答辩策略：主模型严格报告保留全部随机样本的意向性估计（ITT），仅在稳健性附录中使用随机分配作为工具变量报告依从者效应（2SLS CACE）。",
+        vi: "Chiến lược bảo vệ: Giữ 100% mẫu đã phân ngẫu nhiên trong ước lượng chính Intention-to-Treat (ITT). Lưu ý Aronow et al. (2019): Chỉ dùng 2SLS CACE/LATE khi biến tuân thủ là tiếp nhận can thiệp khách quan (thỏa mãn Exclusion Restriction), không dùng câu hỏi trí nhớ chủ quan làm biến công cụ.",
+        en: "Defense: Report full-sample Intention-to-Treat (ITT) as primary. Per Aronow et al. (2019), apply 2SLS CACE/LATE only for objective treatment take-up satisfying the Exclusion Restriction, never for subjective memory checks.",
+        zh: "答辩策略：主模型严格报告完整样本意向性估计（ITT）。遵循 Aronow et al. (2019)，仅在客观干预接收率满足排他性约束时使用 2SLS CACE/LATE，绝不将主观记忆检验题当作工具变量。",
       },
     },
     {

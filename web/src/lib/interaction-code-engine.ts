@@ -121,5 +121,5 @@ export function buildApaAnovaMarkdownTable(
 | **Interaction A x B** | **F(1, ${analysis.dfError}) = ${analysis.fInteraction.toFixed(2)}** | **${fmtP(analysis.pInteraction)}** | **partial eta2 = ${analysis.eta2Interaction.toFixed(3)}** |
 | Simple A at B0 | t(${analysis.dfError}) = ${analysis.simpleA_at_B0.t.toFixed(2)} | ${fmtP(analysis.simpleA_at_B0.p)} | d = ${analysis.simpleA_at_B0.cohensD.toFixed(2)} [${analysis.simpleA_at_B0.ciLow.toFixed(2)}, ${analysis.simpleA_at_B0.ciHigh.toFixed(2)}] |
 | Simple A at B1 | t(${analysis.dfError}) = ${analysis.simpleA_at_B1.t.toFixed(2)} | ${fmtP(analysis.simpleA_at_B1.p)} | d = ${analysis.simpleA_at_B1.cohensD.toFixed(2)} [${analysis.simpleA_at_B1.ciLow.toFixed(2)}, ${analysis.simpleA_at_B1.ciHigh.toFixed(2)}] |
-| Planned Contrast [-1,+3,-1,-1] | F(1, ${analysis.dfError}) = ${analysis.plannedContrastF.toFixed(2)} | ${fmtP(analysis.plannedContrastP)} | Guggenmos et al. (2018) |`;
+| A-Priori Contrast [${analysis.plannedContrastWeights.join(",")}] | F(1, ${analysis.dfError}) = ${analysis.plannedContrastF.toFixed(2)} | ${fmtP(analysis.plannedContrastP)} | Residual F(2, ${analysis.dfError}) = ${analysis.plannedContrastResidualF.toFixed(2)}, p = ${fmtP(analysis.plannedContrastResidualP)}, q2 = ${(analysis.contrastUnexplainedQ2 * 100).toFixed(1)}% |`;
 }

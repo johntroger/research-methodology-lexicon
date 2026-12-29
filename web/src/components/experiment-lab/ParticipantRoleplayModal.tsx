@@ -17,6 +17,7 @@ import {
   type SocialExperimentPreset,
 } from "@/lib/social-experiment-presets";
 import type { QuestionFlowOrder } from "@/lib/social-experiment-engine";
+import type { CustomCausalModel } from "@/lib/causal-arc-engine";
 
 export type CellKey = "A0B0" | "A1B0" | "A0B1" | "A1B1";
 
@@ -24,6 +25,7 @@ interface ParticipantRoleplayModalProps {
   isOpen: boolean;
   onClose: () => void;
   preset: SocialExperimentPreset;
+  customModel?: CustomCausalModel;
   cellMeans: { A0B0: number; A1B0: number; A0B1: number; A1B1: number; sd: number };
   customStimuli: Record<CellKey, string>;
   flowOrder: QuestionFlowOrder;
@@ -36,6 +38,7 @@ export default function ParticipantRoleplayModal({
   isOpen,
   onClose,
   preset,
+  customModel,
   cellMeans,
   customStimuli,
   flowOrder,
@@ -44,6 +47,7 @@ export default function ParticipantRoleplayModal({
   const { lang, tx } = useLanguage();
 
   const [phase, setPhase] = useState<"consent" | "stimulus" | "measures" | "reveal">("consent");
+  const [showXrayLabels, setShowXrayLabels] = useState<boolean>(false);
   const [assignedCell, setAssignedCell] = useState<CellKey>(() =>
     CELL_KEYS[Math.floor(Math.random() * 4)],
   );
@@ -69,11 +73,19 @@ export default function ParticipantRoleplayModal({
     setBehavioralChoice(null);
   };
 
+  const aLowLabel = customModel?.factorALow || pickExpTri(lang, preset.factorA.levelLow);
+  const aHighLabel = customModel?.factorAHigh || pickExpTri(lang, preset.factorA.levelHigh);
+  const bLowLabel = customModel?.factorBLow || pickExpTri(lang, preset.factorB.levelLow);
+  const bHighLabel = customModel?.factorBHigh || pickExpTri(lang, preset.factorB.levelHigh);
+  const studyTitle = customModel?.title || pickExpTri(lang, preset.title);
+  const outcomeName = customModel?.outcomeYName || pickExpTri(lang, preset.outcomeY.name);
+  const mediatorLabel = customModel?.mediatorName || pickExpTri(lang, preset.mediator.name);
+
   const cellLabelMap: Record<CellKey, string> = {
-    A0B0: `${pickExpTri(lang, preset.factorA.levelLow)} × ${pickExpTri(lang, preset.factorB.levelLow)}`,
-    A1B0: `${pickExpTri(lang, preset.factorA.levelHigh)} × ${pickExpTri(lang, preset.factorB.levelLow)}`,
-    A0B1: `${pickExpTri(lang, preset.factorA.levelLow)} × ${pickExpTri(lang, preset.factorB.levelHigh)}`,
-    A1B1: `${pickExpTri(lang, preset.factorA.levelHigh)} × ${pickExpTri(lang, preset.factorB.levelHigh)}`,
+    A0B0: `${aLowLabel} × ${bLowLabel}`,
+    A1B0: `${aHighLabel} × ${bLowLabel}`,
+    A0B1: `${aLowLabel} × ${bHighLabel}`,
+    A1B1: `${aHighLabel} × ${bHighLabel}`,
   };
 
   const imcPassed = imcAnswer === 2;
@@ -96,7 +108,7 @@ export default function ParticipantRoleplayModal({
               })}
             </span>
             <h3 className="text-sm font-bold truncate">
-              {pickExpTri(lang, preset.title)}
+              {studyTitle}
             </h3>
           </div>
           <button
@@ -264,6 +276,30 @@ export default function ParticipantRoleplayModal({
 
           {phase === "measures" && (
             <div className="space-y-4">
+              {/* Blind Survey vs Researcher X-Ray Header Toggle */}
+              <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-slate-600 dark:text-slate-300">
+                  {tx({
+                    vi: "Mặc định ẩn nhãn thuật ngữ (DV, Mediator, Manipulation Check) để tránh lộ giả thuyết (Demand Characteristics - Orne, 1962).",
+                    en: "Neutral respondent headings shown by default — exposing labels like 'Mediator' or 'Manipulation Check' leaks experimental demand (Orne, 1962).",
+                    zh: "默认采用受试者中性标题——在真实问卷中暴露“中介变量/操纵检验”等学术标签会诱发需求特征偏误（Orne, 1962）。",
+                  })}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowXrayLabels((v) => !v)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer shrink-0 ${
+                    showXrayLabels
+                      ? "bg-indigo-600 text-white border-indigo-600"
+                      : "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                  }`}
+                >
+                  {showXrayLabels
+                    ? tx({ vi: "Đang bật Nhãn X-Ray", en: "X-Ray Labels: ON", zh: "研究者透视标签：开" })
+                    : tx({ vi: "Bật Nhãn X-Ray Nhà nghiên cứu", en: "Toggle Researcher X-Ray", zh: "开启研究者透视标签" })}
+                </button>
+              </div>
+
               {flowOrder === "mc-before-dv" && (
                 <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 p-3 text-xs text-amber-800 dark:text-amber-200 flex items-start gap-2">
                   <AlertTriangle size={15} className="shrink-0 mt-0.5" />
@@ -281,7 +317,13 @@ export default function ParticipantRoleplayModal({
               {flowOrder === "mc-before-dv" && (
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
                   <div className="text-[11px] font-mono uppercase text-amber-600 dark:text-amber-400 font-bold">
-                    Manipulation Checks
+                    {showXrayLabels
+                      ? "X-Ray: Pre-DV Manipulation Checks (Priming Risk)"
+                      : tx({
+                          vi: "Phần mở đầu: Cảm nhận của bạn về tình huống vừa đọc",
+                          en: "Section A: Your Impressions of the Scenario",
+                          zh: "第一部分：您对上述情境的直观印象",
+                        })}
                   </div>
                   <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
                     {pickExpTri(lang, preset.manipulationCheckA)}
@@ -312,18 +354,24 @@ export default function ParticipantRoleplayModal({
               <div className="rounded-xl border border-teal-200 dark:border-teal-800/80 bg-teal-50/30 dark:bg-teal-950/20 p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono uppercase font-bold text-teal-700 dark:text-teal-300">
-                    {tx({
-                      vi: "Biến Phụ thuộc Chính (Primary Dependent Variable - Y)",
-                      en: "Primary Dependent Variable (Y)",
-                      zh: "核心因变量测量 (Primary DV - Y)",
-                    })}
+                    {showXrayLabels
+                      ? tx({
+                          vi: "X-Ray: Biến Phụ thuộc Chính (Primary Dependent Variable - Y)",
+                          en: "X-Ray: Primary Dependent Variable (Y)",
+                          zh: "X-Ray：核心因变量测量 (Primary DV - Y)",
+                        })
+                      : tx({
+                          vi: "Phần 1: Đánh giá & Quyết định của bạn",
+                          en: "Part 1: Your Evaluation & Decision",
+                          zh: "问卷第 1 部分：您的综合评价与决定",
+                        })}
                   </span>
                   <span className="text-sm font-bold text-teal-700 dark:text-teal-300">
                     {dvScore} / 7
                   </span>
                 </div>
                 <div className="text-xs font-bold text-slate-900 dark:text-white">
-                  {pickExpTri(lang, preset.outcomeY.name)}
+                  {outcomeName}
                 </div>
                 <div className="grid grid-cols-7 gap-1.5">
                   {[1, 2, 3, 4, 5, 6, 7].map((v) => (
@@ -350,11 +398,17 @@ export default function ParticipantRoleplayModal({
               {includesBehavioralDv && (
                 <div className="rounded-xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 space-y-2.5">
                   <div className="text-[11px] font-mono uppercase font-bold text-emerald-700 dark:text-emerald-300">
-                    {tx({
-                      vi: "Biến Hành vi Thực / Tương thích Khuyến khích (Consequential DV)",
-                      en: "Consequential / Incentive-Compatible Behavioral Choice",
-                      zh: "真实后果 / 激励相容行为选择项",
-                    })}
+                    {showXrayLabels
+                      ? tx({
+                          vi: "X-Ray: Biến Hành vi Thực / Tương thích Khuyến khích (Consequential DV)",
+                          en: "X-Ray: Consequential / Incentive-Compatible Behavioral Choice",
+                          zh: "X-Ray：真实后果 / 激励相容行为选择项",
+                        })
+                      : tx({
+                          vi: "Lựa chọn thực tế cuối phiên",
+                          en: "Your Action Choice",
+                          zh: "您的实际行动选择",
+                        })}
                   </div>
                   <p className="text-xs text-slate-700 dark:text-slate-300">
                     {pickExpTri(lang, preset.outcomeY.behavioralAddOn)}
@@ -398,8 +452,13 @@ export default function ParticipantRoleplayModal({
               <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2">
                 <div className="flex justify-between text-xs font-bold text-slate-800 dark:text-slate-100">
                   <span>
-                    {tx({ vi: "Cơ chế Trung gian (M):", en: "Process Mediator (M):", zh: "中介机制测量 (M)：" })}{" "}
-                    {pickExpTri(lang, preset.mediator.name)}
+                    {showXrayLabels
+                      ? `${tx({ vi: "X-Ray Cơ chế Trung gian (M):", en: "X-Ray Process Mediator (M):", zh: "X-Ray 中介机制测量 (M)：" })} ${mediatorLabel}`
+                      : tx({
+                          vi: "Phần 2: Suy nghĩ & Cảm nhận trong quá trình đọc",
+                          en: "Part 2: Your Thoughts & Perceptions",
+                          zh: "问卷第 2 部分：您的阅读体验与感受",
+                        })}
                   </span>
                   <span className="text-teal-600 dark:text-teal-400">{medScore}/7</span>
                 </div>
@@ -419,11 +478,17 @@ export default function ParticipantRoleplayModal({
               {flowOrder !== "mc-before-dv" && (
                 <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
                   <div className="text-[11px] font-mono uppercase text-slate-500 font-bold">
-                    {tx({
-                      vi: "Kiểm tra Thao túng đặt cuối phiếu (Chuẩn Hauser et al., 2018)",
-                      en: "Exit Manipulation Checks (Placed Post-DV per Hauser et al., 2018)",
-                      zh: "置于末尾的操纵检验（遵循 Hauser et al., 2018 规范）",
-                    })}
+                    {showXrayLabels
+                      ? tx({
+                          vi: "X-Ray: Kiểm tra Thao túng đặt cuối phiếu (Chuẩn Hauser et al., 2018)",
+                          en: "X-Ray: Exit Manipulation Checks (Placed Post-DV per Hauser et al., 2018)",
+                          zh: "X-Ray：置于末尾的操纵检验（遵循 Hauser et al., 2018 规范）",
+                        })
+                      : tx({
+                          vi: "Phần 3: Một vài câu hỏi kiểm tra lại thông tin tình huống",
+                          en: "Part 3: Brief Questions About Scenario Details",
+                          zh: "问卷第 3 部分：关于情境细节的简短回顾",
+                        })}
                   </div>
                   <p className="text-xs text-slate-700 dark:text-slate-300">
                     1) {pickExpTri(lang, preset.manipulationCheckA)} ({mcAScore}/7)

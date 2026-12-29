@@ -395,25 +395,25 @@ export default function Station2DesignMatrix({
                     {
                       id: "attenuation",
                       label: {
-                        vi: "Suy giảm / Tắt ở biên — Quy tắc 16× (Khắt khe nhất)",
-                        en: "Attenuation / Knockout — 16× Rule (Most Demanding)",
-                        zh: "边界衰减/归零型 —— 16 倍样本法则（最严苛）",
+                        vi: "Suy giảm một phần 50% (+d → +0.5d) — Quy tắc 16× (Gelman, 2018)",
+                        en: "Partial 50% Attenuation (+d → +0.5d) — 16× Rule (Gelman, 2018)",
+                        zh: "50% 部分衰减交互 (+d → +0.5d) —— 16 倍样本法则 (Gelman, 2018)",
                       },
                     },
                     {
                       id: "crossover",
                       label: {
-                        vi: "Đảo chiều dấu chữ X — Quy tắc 4×",
-                        en: "Cross-over Reversal (X) — 4× Rule",
-                        zh: "交叉反向交互 (X 型) —— 4 倍样本法则",
+                        vi: "Tắt hoàn toàn ở biên (+d → 0) — Quy tắc 4× Knockout (Simonsohn, 2014)",
+                        en: "Complete Knockout (+d → 0) — 4× Rule (Simonsohn, 2014)",
+                        zh: "完全归零交互 (+d → 0) —— 4 倍样本法则 (Simonsohn, 2014)",
                       },
                     },
                     {
                       id: "additive",
                       label: {
-                        vi: "Hiệu ứng chính đơn — Chuẩn 1×",
-                        en: "Simple Main Effect — 1× Baseline",
-                        zh: "简单主效应基准 —— 1 倍法则",
+                        vi: "Hiệu ứng chính gộp / Đảo dấu đối xứng (±d) — Chuẩn 1×",
+                        en: "Pooled Main Effect / Symmetric ±d Reversal — 1× Baseline",
+                        zh: "合并主效应 / 对称 ±d 反向交叉 —— 1 倍基准",
                       },
                     },
                   ] as const
@@ -558,13 +558,13 @@ export default function Station2DesignMatrix({
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-3 font-bold">
                 <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
-                  ● 1× Main: {Math.round(powerRes.achievedPowerMainEffect * 100)}%
+                  ● 1× Main / ±d: {Math.round(powerRes.achievedPowerMainEffect * 100)}%
                 </span>
                 <span className="inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-400">
-                  ● 4× Cross: {Math.round(powerRes.achievedPowerCrossover * 100)}%
+                  ● 4× Knockout: {Math.round(powerRes.achievedPowerCrossover * 100)}%
                 </span>
                 <span className="inline-flex items-center gap-1 text-rose-700 dark:text-rose-400">
-                  ● 16× Atten: {Math.round(powerRes.achievedPowerAttenuation * 100)}%
+                  ● 16× 50%-Atten: {Math.round(powerRes.achievedPowerAttenuation * 100)}%
                 </span>
               </div>
               <button
