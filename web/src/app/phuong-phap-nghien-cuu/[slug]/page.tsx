@@ -7,6 +7,7 @@ import {
   getAdjacentMethods,
   getRelatedMethods,
 } from "@/lib/research-methods-data";
+import { getRelatedMethodSlugsFromGraph } from "@/lib/internal-link-loader";
 import { METHOD_ZH } from "@/lib/i18n/zh-overlays/research-methods-zh";
 import { buildLocalizedMetadata } from "@/lib/seo-metadata";
 
@@ -51,7 +52,11 @@ export default async function ResearchMethodDetailPage({
   if (!method) notFound();
 
   const { prev, next } = getAdjacentMethods(slug);
-  const related = getRelatedMethods(method);
+  const graphSlugs = getRelatedMethodSlugsFromGraph(slug);
+  const graphRelated = graphSlugs
+    .map((s) => getMethodBySlug(s))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const related = graphRelated.length > 0 ? graphRelated : getRelatedMethods(method);
 
   return (
     <ResearchMethodDetailView

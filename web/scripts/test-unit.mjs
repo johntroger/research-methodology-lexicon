@@ -455,3 +455,228 @@ test("social-experiment-presets & engine: 9 disciplines, 16x power rule, and tri
   assert.equal(jarsRes.compliancePct, 100);
   verifyTriTree(jarsRes.items, "JARS_QUANT_ITEMS");
 });
+
+// ---------------------------------------------------------------------------
+// Two-Layer Hybrid Internal Linking Engine Unit Tests (4 Mandatory Suites)
+// ---------------------------------------------------------------------------
+
+test("internal-link-engine (Suite 1): HTML AST safety, stoplist, smart boundaries & link budget", async () => {
+  const {
+    autoLinkHtml,
+    buildEntityTrie,
+    isValidEntitySurface,
+    resolveCanonicalPath,
+  } = await import("../src/lib/internal-link-engine.ts");
+
+  // Stoplist & min-length guardrails
+  assert.equal(isValidEntitySurface("data", "en"), false, "Generic stoplist word 'data' must be rejected");
+  assert.equal(isValidEntitySurface("model", "en"), false, "Generic stoplist word 'model' must be rejected");
+  assert.equal(isValidEntitySurface("IV", "en"), false, "2-char Latin token must be rejected");
+  assert.equal(isValidEntitySurface("模型", "zh"), false, "2-char generic CJK token must be rejected");
+  assert.equal(isValidEntitySurface("PLS-SEM", "en"), true);
+  assert.equal(isValidEntitySurface("结构方程模型", "zh"), true);
+
+  // Alias canonicalization blocks 301 links
+  assert.equal(resolveCanonicalPath("/research-methods"), "/phuong-phap-nghien-cuu");
+  assert.equal(resolveCanonicalPath("/en/journals"), "/tap-chi");
+
+  const trie = buildEntityTrie([
+    {
+      term: "PLS-SEM",
+      canonicalPath: "/tra-cuu-tu-dien/partial-least-squares-sem-pls-sem",
+      targetId: "partial-least-squares-sem-pls-sem",
+      kind: "term",
+      priority: 70,
+      caseSensitive: true,
+    },
+    {
+      term: "HTMT",
+      canonicalPath: "/tra-cuu-tu-dien/discriminant-validity-htmt",
+      targetId: "discriminant-validity-htmt",
+      kind: "term",
+      priority: 70,
+      caseSensitive: true,
+    },
+    {
+      term: "Common Method Bias",
+      canonicalPath: "/tra-cuu-tu-dien/common-method-bias",
+      targetId: "common-method-bias",
+      kind: "term",
+      priority: 70,
+      caseSensitive: false,
+    },
+    {
+      term: "Gaussian Copula",
+      canonicalPath: "/tra-cuu-tu-dien/gaussian-copula",
+      targetId: "gaussian-copula",
+      kind: "term",
+      priority: 70,
+      caseSensitive: false,
+    },
+  ]);
+
+  const sampleHtml = [
+    "<h2>PLS-SEM &amp; HTMT Overview</h2>",
+    "<p><strong>PLS-SEM:</strong> See https://example.org/PLS-SEM/doc or email info@HTMT.org or run --HTMT or check HTMT.com.</p>",
+    "<p>Use <code>PLS-SEM</code> and evaluate HTMT. Then test common method bias and PLS-SEM again, plus Gaussian Copula.</p>",
+    "<li>Check Gaussian Copula for endogeneity.</li>",
+  ].join("");
+
+  const linked = autoLinkHtml(sampleHtml, trie, {
+    locale: "en",
+    selfCanonicalPath: "/tra-cuu-tu-dien/partial-least-squares-sem-pls-sem", // self-link must be blocked
+    maxLinks: 3,
+    maxLinksPerBlock: 2,
+  });
+
+  // Forbidden tags untouched
+  assert.ok(linked.includes("<h2>PLS-SEM &amp; HTMT Overview</h2>"), "Must never link inside <h2>");
+  assert.ok(linked.includes("<strong>PLS-SEM:</strong>"), "Must never link inside <strong>");
+  assert.ok(linked.includes("<code>PLS-SEM</code>"), "Must never link inside <code>");
+
+  // URL, email, CLI flag, and domain untouched
+  assert.ok(linked.includes("https://example.org/PLS-SEM/doc"), "Must never link inside URL");
+  assert.ok(linked.includes("info@HTMT.org"), "Must never link inside email");
+  assert.ok(linked.includes("--HTMT"), "Must never link inside CLI flag");
+  assert.ok(linked.includes("HTMT.com"), "Must never link inside domain name");
+
+  // Self-link blocked
+  assert.ok(
+    !linked.includes("/tra-cuu-tu-dien/partial-least-squares-sem-pls-sem"),
+    "Must never create a self-link"
+  );
+
+  // Sentence-ending period allowed ("HTMT.") & case preserved ("common method bias")
+  assert.ok(
+    linked.includes('href="/en/tra-cuu-tu-dien/discriminant-validity-htmt"'),
+    "Should link 'HTMT.' at end of sentence with /en prefix"
+  );
+  assert.ok(
+    linked.includes(">common method bias</a>"),
+    "Must preserve exact original surface casing"
+  );
+
+  // Block cap (2 per <p>) pushes Gaussian Copula to <li>
+  const allLinks = [...linked.matchAll(/<a\s+href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(allLinks.length, 3, "Must respect total maxLinks=3 and maxLinksPerBlock=2");
+  assert.equal(new Set(allLinks).size, 3, "First-occurrence-only: every target URL must be unique");
+});
+
+test("internal-link-engine (Suite 2): Trilingual purity on Layer 1 outputs (VI / EN / ZH)", async () => {
+  const {
+    CJK_RE,
+    VN_DIACRITIC_RE,
+    buildEntityTrie,
+    isValidEntitySurface,
+    tokenizeTextWithLinks,
+  } = await import("../src/lib/internal-link-engine.ts");
+
+  assert.equal(isValidEntitySurface("Phương pháp hồi quy", "en"), false, "EN must reject Vietnamese");
+  assert.equal(isValidEntitySurface("结构方程模型", "en"), false, "EN must reject CJK");
+  assert.equal(isValidEntitySurface("结构方程模型", "vi"), false, "VI must reject CJK");
+  assert.equal(isValidEntitySurface("Độ tin cậy", "zh"), false, "ZH must reject Vietnamese");
+  assert.equal(isValidEntitySurface("PLS-SEM", "zh"), true, "ZH allows international academic acronyms");
+
+  const zhTrie = buildEntityTrie([
+    {
+      term: "结构方程模型",
+      canonicalPath: "/tra-cuu-tu-dien/partial-least-squares-sem-pls-sem",
+      targetId: "partial-least-squares-sem-pls-sem",
+      kind: "term",
+      priority: 70,
+      caseSensitive: false,
+    },
+  ]);
+
+  const zhTokens = tokenizeTextWithLinks("在实证研究中广泛采用结构方程模型进行路径检验。", zhTrie, {
+    locale: "zh",
+    maxLinks: 2,
+  });
+  const zhLink = zhTokens.find((t) => t.type === "link");
+  assert.ok(zhLink, "Should link CJK entity in ZH prose");
+  assert.equal(zhLink.href, "/zh/tra-cuu-tu-dien/partial-least-squares-sem-pls-sem");
+  assert.ok(!VN_DIACRITIC_RE.test(zhLink.text));
+  assert.ok(CJK_RE.test(zhLink.text));
+});
+
+test("internal-link-engine (Suite 3): Balanced graph determinism, zero orphans & production graph check", async () => {
+  const { buildBalancedGraph } = await import("../src/lib/internal-link-engine.ts");
+
+  // 3A. Verify determinism on synthetic 20-node dataset
+  const nodes = Array.from({ length: 20 }, (_, i) => ({
+    id: `node-${i}`,
+    canonicalPath: `/tra-cuu-tu-dien/node-${i}`,
+    kind: "term",
+    title: `Method Concept ${i}`,
+    group: i < 10 ? "quant" : "qual",
+    facets: i < 10 ? ["sem", "regression"] : ["interview", "coding"],
+    titleText: i < 10 ? `structural equation regression factor ${i}` : `qualitative interview coding theme ${i}`,
+    tagText: i < 10 ? "quantitative statistics" : "qualitative inquiry",
+    summaryText: `Detailed research methodology explanation for topic ${i % 5}`,
+    quality: i === 0 ? 1.0 : 0.4,
+  }));
+
+  const g1 = buildBalancedGraph(nodes, { k: 4, minInDegree: 3, lambda: 2.2 });
+  const g2 = buildBalancedGraph(nodes, { k: 4, minInDegree: 3, lambda: 2.2 });
+
+  assert.deepEqual(g1.adjacency, g2.adjacency, "Graph build must be 100% deterministic");
+  assert.equal(g1.stats.orphanCount, 0, "Synthetic graph must have 0 orphans");
+  assert.ok(g1.stats.minInDegree >= 3, `Expected minInDegree >= 3, got ${g1.stats.minInDegree}`);
+
+  // 3B. Verify production generated internal_link_graph.json
+  const prodGraphPath = path.join(WEB_ROOT, "public", "data", "internal_link_graph.json");
+  assert.ok(fs.existsSync(prodGraphPath), "internal_link_graph.json must exist");
+  const prod = JSON.parse(fs.readFileSync(prodGraphPath, "utf8"));
+  assert.equal(prod.stats.termOrphanCount, 0, "Production term graph must have 0 orphans");
+  assert.ok(prod.stats.termMinInDegree >= 3, "Production term graph must have minInDegree >= 3");
+  assert.equal(prod.stats.methodOrphanCount, 0, "Production method graph must have 0 orphans");
+  assert.ok(prod.stats.methodMinInDegree >= 2, "Production method graph must have minInDegree >= 2");
+});
+
+test("internal-link-engine (Suite 4): Future content automatically receives >= minInDegree incoming & K outgoing links", async () => {
+  const { buildBalancedGraph } = await import("../src/lib/internal-link-engine.ts");
+
+  const baseNodes = Array.from({ length: 18 }, (_, i) => ({
+    id: `existing-${i}`,
+    canonicalPath: `/tra-cuu-tu-dien/existing-${i}`,
+    kind: "term",
+    title: `Existing Term ${i}`,
+    group: "causal",
+    facets: ["causal", "econometrics"],
+    titleText: `causal inference econometrics panel estimator ${i}`,
+    tagText: "causal inference econometrics",
+    summaryText: `Standard causal identification strategy number ${i}`,
+    quality: 0.7,
+  }));
+
+  // Simulate adding a brand-new niche term in the future with zero manual backlinks
+  const futureNicheTerm = {
+    id: "quantum-econometric-bootstrap-2027",
+    canonicalPath: "/tra-cuu-tu-dien/quantum-econometric-bootstrap-2027",
+    kind: "term",
+    title: "Quantum Econometric Bootstrap",
+    group: "causal",
+    facets: ["econometrics", "resampling"],
+    titleText: "quantum econometric bootstrap resampling inference",
+    tagText: "econometrics causal",
+    summaryText: "A brand-new niche econometrics resampling method added in the future.",
+    quality: 0.5,
+  };
+
+  const graph = buildBalancedGraph([...baseNodes, futureNicheTerm], {
+    k: 5,
+    minInDegree: 3,
+    lambda: 2.2,
+  });
+
+  assert.equal(
+    graph.adjacency[futureNicheTerm.id].length,
+    5,
+    "Future content must automatically receive K=5 outgoing related links"
+  );
+  assert.ok(
+    graph.inDegree[futureNicheTerm.id] >= 3,
+    `Future content must automatically receive >= 3 incoming links from older pages, got ${graph.inDegree[futureNicheTerm.id]}`
+  );
+  assert.equal(graph.stats.orphanCount, 0, "Adding future content must keep orphanCount === 0");
+});

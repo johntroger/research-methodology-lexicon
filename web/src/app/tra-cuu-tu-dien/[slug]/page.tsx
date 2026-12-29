@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BookOpen, ExternalLink, GraduationCap, ShieldAlert, Sparkles } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  BookOpen,
+  Compass,
+  ExternalLink,
+  GraduationCap,
+  Network,
+  ShieldAlert,
+  Sparkles,
+} from "lucide-react";
 import { getTermById } from "@/lib/data-loader";
 import {
   buildLocalizedMetadata,
@@ -16,6 +26,13 @@ import {
   getTermOperationalMechanism,
   getTermPitfalls,
 } from "@/lib/monolingual-academic-data";
+import { tokenizeTextWithLinks } from "@/lib/internal-link-engine";
+import {
+  getEntityTrieForLocale,
+  getRelatedTermIdsFromGraph,
+  getTermCrossSiloBridges,
+} from "@/lib/internal-link-loader";
+import InlineLinkedText from "@/components/InlineLinkedText";
 
 export const revalidate = 86400;
 
@@ -78,6 +95,35 @@ export default async function TermDetailSsrPage({
   const benchmarks = getTermBenchmarks(term, locale);
   const pitfalls = getTermPitfalls(term, locale);
   const domains = getTermDomainTags(term, locale);
+
+  // Layer 1: Contextual Auto-Linking (shared budget across sections: max 5/page, max 2/section, no self-link)
+  const selfCanonicalPath = `/tra-cuu-tu-dien/${term.id}`;
+  const trie = getEntityTrieForLocale(locale);
+  const seenTargets = new Set<string>([selfCanonicalPath]);
+  const linkBudget = { remaining: 5 };
+  const linkSection = (text: string) =>
+    trie
+      ? tokenizeTextWithLinks(text, trie, {
+          locale,
+          selfCanonicalPath,
+          maxLinks: 5,
+          maxLinksPerBlock: 2,
+          seenTargets,
+          budget: linkBudget,
+        })
+      : [{ type: "text" as const, text }];
+
+  const definitionTokens = linkSection(definition);
+  const mechanismTokens = mechanism ? linkSection(mechanism) : [];
+  const benchmarksTokens = benchmarks ? linkSection(benchmarks) : [];
+  const pitfallsTokens = pitfalls ? linkSection(pitfalls) : [];
+
+  // Layer 2: Balanced Related Terms Graph (zero-orphan) + Cross-Silo Bridges
+  const relatedTermIds = getRelatedTermIdsFromGraph(term.id);
+  const relatedTerms = relatedTermIds
+    .map((id) => getTermById(id))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t));
+  const crossSiloBridges = getTermCrossSiloBridges(term.id);
 
   const workbenchHref = `${getLocalizedPath("/tra-cuu-tu-dien", locale)}?term=${encodeURIComponent(term.id)}`;
   const homeHref = getLocalizedPath("/", locale);
@@ -174,7 +220,7 @@ export default async function TermDetailSsrPage({
               <span>{isZh ? "核心概念定义" : isVi ? "Định nghĩa cốt lõi" : "Core Definition"}</span>
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
-              {definition}
+              <InlineLinkedText tokens={definitionTokens} />
             </p>
           </section>
 
@@ -185,7 +231,7 @@ export default async function TermDetailSsrPage({
                 <span>{isZh ? "运作机制" : isVi ? "Cơ chế vận hành" : "Operational Mechanism"}</span>
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line">
-                {mechanism}
+                <InlineLinkedText tokens={mechanismTokens} />
               </p>
             </section>
           )}
@@ -196,7 +242,7 @@ export default async function TermDetailSsrPage({
                 {isZh ? "Q1 实证检验阈值" : isVi ? "Ngưỡng kiểm định Q1" : "Q1 Empirical Benchmarks"}
               </h2>
               <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
-                {benchmarks}
+                <InlineLinkedText tokens={benchmarksTokens} />
               </p>
             </section>
           )}
@@ -208,7 +254,7 @@ export default async function TermDetailSsrPage({
                 <span>{isZh ? "审稿陷阱与注意事项" : isVi ? "Bẫy phản biện & Lưu ý" : "Peer-Review Pitfalls"}</span>
               </h2>
               <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
-                {pitfalls}
+                <InlineLinkedText tokens={pitfallsTokens} />
               </p>
             </section>
           )}
@@ -241,6 +287,116 @@ export default async function TermDetailSsrPage({
             </Link>
           </div>
         </article>
+
+        {/* Layer 2: Cross-Silo Bridges (Research Methods & Interactive Labs) */}
+        {crossSiloBridges.length > 0 && (
+          <section className="rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-xs space-y-3">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-2">
+              <Compass size={16} />
+              <span>
+                {isZh
+                  ? "关联研究方法与交互实验室"
+                  : isVi
+                    ? "Phương pháp Nghiên cứu & Phòng Lab ứng dụng"
+                    : "Applied Research Methods & Interactive Labs"}
+              </span>
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {crossSiloBridges.map((bridge) => {
+                const label = isZh
+                  ? bridge.labelZh
+                  : isVi
+                    ? bridge.labelVi
+                    : bridge.labelEn;
+                const badge =
+                  bridge.kind === "method"
+                    ? isZh
+                      ? "研究方法"
+                      : isVi
+                        ? "Phương pháp"
+                        : "Method"
+                    : isZh
+                      ? "交互工具"
+                      : isVi
+                        ? "Phòng Lab"
+                        : "Interactive Lab";
+                return (
+                  <Link
+                    key={bridge.id}
+                    href={getLocalizedPath(bridge.canonicalPath, locale)}
+                    data-internal-link="true"
+                    data-target-kind={bridge.kind}
+                    className="group flex items-start justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-3.5 hover:border-indigo-400 dark:hover:border-indigo-600 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 transition"
+                  >
+                    <div className="space-y-1 min-w-0">
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100/80 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                        {badge}
+                      </span>
+                      <p className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition leading-snug">
+                        {label}
+                      </p>
+                    </div>
+                    <ArrowUpRight
+                      size={16}
+                      className="shrink-0 mt-1 text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition"
+                    />
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Layer 2: Balanced Related Terms Graph (Zero-Orphan Semantic Neighbors) */}
+        {relatedTerms.length > 0 && (
+          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-xs space-y-3">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-2">
+              <Network size={16} className="text-blue-600 dark:text-blue-400" />
+              <span>
+                {isZh
+                  ? "相关学术术语推荐"
+                  : isVi
+                    ? "Thuật ngữ liên quan trong Hệ sinh thái"
+                    : "Related Methodology Terms"}
+              </span>
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {relatedTerms.map((rel) => {
+                const subLabel = isZh
+                  ? rel.term_zh || ""
+                  : isVi
+                    ? rel.vietnamese || ""
+                    : "";
+                const snippet = getTermDefinition(rel, locale).slice(0, 95);
+                return (
+                  <Link
+                    key={rel.id}
+                    href={getLocalizedPath(`/tra-cuu-tu-dien/${rel.id}`, locale)}
+                    data-internal-link="true"
+                    data-target-kind="term"
+                    className="group rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 hover:border-blue-400 dark:hover:border-blue-600 hover:bg-blue-50/40 dark:hover:bg-blue-950/30 transition flex flex-col justify-between gap-2"
+                  >
+                    <div className="space-y-1">
+                      <p className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition leading-snug">
+                        {rel.term}
+                      </p>
+                      {subLabel && (
+                        <p className="text-xs font-medium text-blue-700/90 dark:text-blue-400/90 leading-snug">
+                          {subLabel}
+                        </p>
+                      )}
+                      {snippet && (
+                        <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                          {snippet}...
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
       </main>
     </div>
   );

@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { RESEARCH_METHODS } from "@/lib/research-methods-data";
+import { getAllTerms } from "@/lib/data-loader";
 import { SITE_URL } from "@/lib/seo-metadata";
 
 const LAST_MODIFIED = new Date("2026-12-27T00:00:00.000Z");
@@ -51,6 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/phuong-phap-nghien-cuu/${m.slug}`,
       changeFrequency: "monthly",
       priority: 0.85,
+    })),
+    ...getAllTerms().map((t): RouteDef => ({
+      path: `/tra-cuu-tu-dien/${t.id}`,
+      changeFrequency: "monthly",
+      priority: 0.78,
+      includeZh: Boolean(t.core_definition_zh),
     })),
   ];
 

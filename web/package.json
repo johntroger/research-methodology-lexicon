@@ -7,10 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sync:data": "node scripts/build-dictionary-assets.mjs",
+    "sync:data": "node scripts/build-dictionary-assets.mjs && node scripts/build-internal-links.mjs",
+    "build:links": "node scripts/build-internal-links.mjs",
+    "audit:links": "node scripts/audit-internal-links.mjs",
     "test:i18n": "node scripts/check-trilingual-purity.mjs",
     "test:unit": "node --test scripts/test-unit.mjs",
-    "test": "npm run test:i18n && npm run test:unit"
+    "test": "npm run test:i18n && npm run test:unit && npm run audit:links"
   },
   "dependencies": {
     "firebase": "^13.1.0",
