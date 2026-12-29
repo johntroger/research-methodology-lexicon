@@ -792,3 +792,127 @@ export function buildTrafficLightSvg(
   <circle cx="220" cy="${height - 18}" r="7" fill="#dc2626"/><text x="234" y="${height - 14}" font-size="11" fill="#334155">No (-)</text>
 </svg>`;
 }
+
+/* ==========================================================================
+ * 8. BIBLIOMETRICS SVG GENERATORS (CO-OCCURRENCE NETWORK & ANNUAL CHART)
+ * ========================================================================== */
+
+export function buildCoOccurrenceNetworkSvg(
+  topKeywords: { keyword: string; count: number }[],
+  pairs: { a: string; b: string; weight: number }[]
+): string {
+  const nodes = topKeywords.slice(0, 12);
+  const w = 680;
+  const h = 380;
+  const cx = w / 2;
+  const cy = h / 2 + 10;
+  const rx = 225;
+  const ry = 128;
+  const palette = ["#4f46e5", "#0891b2", "#059669", "#d97706", "#9333ea", "#e11d48"];
+
+  const maxCount = Math.max(1, ...nodes.map((n) => n.count));
+  const pos = new Map<string, { x: number; y: number; r: number; color: string }>();
+
+  nodes.forEach((n, idx) => {
+    const angle = (2 * Math.PI * idx) / Math.max(1, nodes.length) - Math.PI / 2;
+    const x = Math.round(cx + rx * Math.cos(angle));
+    const y = Math.round(cy + ry * Math.sin(angle));
+    const r = Math.round(12 + (n.count / maxCount) * 16);
+    pos.set(n.keyword, { x, y, r, color: palette[idx % palette.length] });
+  });
+
+  const maxW = Math.max(1, ...pairs.map((p) => p.weight));
+  const edgeSvg = pairs
+    .filter((p) => pos.has(p.a) && pos.has(p.b))
+    .map((p) => {
+      const p1 = pos.get(p.a)!;
+      const p2 = pos.get(p.b)!;
+      const strokeW = (1 + (p.weight / maxW) * 3.5).toFixed(1);
+      return `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="${strokeW}"/>`;
+    })
+    .join("\n  ");
+
+  const nodeSvg = nodes
+    .map((n) => {
+      const p = pos.get(n.keyword)!;
+      const label = n.keyword.length > 20 ? `${n.keyword.slice(0, 18)}…` : n.keyword;
+      return `<g>
+    <circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${p.color}" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+    <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">${n.count}</text>
+    <text x="${p.x}" y="${p.y + p.r + 13}" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">${escapeXml(label)}</text>
+  </g>`;
+    })
+    .join("\n  ");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Inter, Arial, sans-serif">
+  <rect width="${w}" height="${h}" fill="#ffffff"/>
+  <text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">Keyword Co-Occurrence Network (Top ${nodes.length} Author Keywords)</text>
+  ${edgeSvg}
+  ${nodeSvg}
+</svg>`;
+}
+
+export function buildAnnualProductionSvg(
+  annualTrend: { year: number; count: number; citations: number }[]
+): string {
+  const w = 680;
+  const h = 300;
+  const padL = 48;
+  const padR = 28;
+  const padT = 46;
+  const padB = 42;
+  const chartW = w - padL - padR;
+  const chartH = h - padT - padB;
+  const maxC = Math.max(1, ...annualTrend.map((d) => d.count));
+  const barSlot = annualTrend.length > 0 ? chartW / annualTrend.length : chartW;
+  const barW = Math.min(36, Math.max(12, barSlot * 0.6));
+
+  const bars = annualTrend
+    .map((d, idx) => {
+      const x = Math.round(padL + idx * barSlot + (barSlot - barW) / 2);
+      const bh = Math.round((d.count / maxC) * chartH);
+      const y = padT + chartH - bh;
+      return `<rect x="${x}" y="${y}" width="${Math.round(barW)}" height="${bh}" rx="4" fill="#4f46e5"/>
+  <text x="${Math.round(x + barW / 2)}" y="${y - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">${d.count}</text>
+  <text x="${Math.round(x + barW / 2)}" y="${h - 18}" text-anchor="middle" font-size="10.5" fill="#475569">${d.year}</text>`;
+    })
+    .join("\n  ");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Inter, Arial, sans-serif">
+  <rect width="${w}" height="${h}" fill="#ffffff"/>
+  <text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">Annual Scientific Production (${annualTrend[0]?.year || ""}–${annualTrend[annualTrend.length - 1]?.year || ""})</text>
+  <line x1="${padL}" y1="${padT + chartH}" x2="${w - padR}" y2="${padT + chartH}" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + chartH}" stroke="#94a3b8" stroke-width="1.2"/>
+  ${bars}
+</svg>`;
+}
+
+export function buildSynthesisReportMarkdown(
+  biblio: BibliometricsSummary,
+  schema: MatrixSchemaId,
+  rows: EvidenceMatrixRow[],
+  gapAgendaText: string
+): string {
+  return [
+    "# Bibliometric & Evidence Synthesis Report",
+    `- **Total Articles**: ${biblio.totalPapers}`,
+    `- **Total Citations**: ${biblio.totalCitations} (Avg: ${biblio.avgCitations} cites/paper)`,
+    `- **Time Span**: ${biblio.yearSpan}${biblio.cagrPercent !== null ? ` (CAGR: ${biblio.cagrPercent}%)` : ""}`,
+    "",
+    "## 1. Core Journals (Bradford's Law — Zone 1)",
+    ...(biblio.bradfordZones[0]?.journals.map(
+      (j) => `- **${j.journal}**: ${j.count} docs (${j.citations} citations)`
+    ) || ["- —"]),
+    "",
+    "## 2. Top Productive Authors (Lotka's Law)",
+    ...(biblio.topAuthors.slice(0, 8).map((a) => `- ${a.author} (${a.count} papers)`) || ["- —"]),
+    "",
+    `## 3. Evidence Extraction Matrix (${schema.toUpperCase()})`,
+    buildMatrixMarkdown(schema, rows),
+    "",
+    "## 4. Synthesized Research Gaps & Future Research Agenda",
+    gapAgendaText,
+  ].join("\n");
+}

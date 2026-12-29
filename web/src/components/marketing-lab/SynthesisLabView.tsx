@@ -12,6 +12,14 @@ import {
   ExternalLink,
   Trash2,
   Sparkles,
+  ShieldCheck,
+  Loader2,
+  Users,
+  Award,
+  Network,
+  Copy,
+  Check,
+  FileText,
 } from "lucide-react";
 import { tx, withLocalePrefix, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
@@ -26,6 +34,9 @@ import {
   parseWosPlainText,
   computeBibliometrics,
   buildBibliometrixRScript,
+  buildCoOccurrenceNetworkSvg,
+  buildAnnualProductionSvg,
+  buildSynthesisReportMarkdown,
   MatrixSchemaId,
   EvidenceMatrixRow,
   getMatrixHeaders,
@@ -38,6 +49,11 @@ interface SynthesisLabViewProps {
   languageMode: SupportedLanguage;
   incomingDocs: ScreeningDoc[] | null;
   onToast: (msg: string) => void;
+}
+
+interface VerifiedJournalMeta {
+  status: "safe" | "warning" | "danger" | "unverified" | "not_found";
+  badge: string;
 }
 
 function downloadText(content: string, filename: string, mime = "text/plain;charset=utf-8;") {
@@ -64,6 +80,10 @@ export default function SynthesisLabView({
 
   const [records, setRecords] = useState<ParsedBibRecord[]>(DEFAULT_RECORDS);
   const [schema, setSchema] = useState<MatrixSchemaId>("tccm");
+  const [verifyingJournals, setVerifyingJournals] = useState(false);
+  const [journalBadges, setJournalBadges] = useState<Record<string, VerifiedJournalMeta>>({});
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
   const [matrixRows, setMatrixRows] = useState<EvidenceMatrixRow[]>(() =>
     DEFAULT_RECORDS.slice(0, 5).map((r, idx) => ({
       id: `row-${idx}-${r.id}`,
@@ -92,6 +112,7 @@ export default function SynthesisLabView({
         citedBy: "0",
       }));
       setRecords(converted);
+      setJournalBadges({});
       setMatrixRows(
         incomingDocs.slice(0, 12).map((d, idx) => ({
           id: `inc-${idx}-${d.id}`,
@@ -109,6 +130,24 @@ export default function SynthesisLabView({
   const biblio = useMemo(() => computeBibliometrics(records), [records]);
   const [h1, h2, h3, h4] = getMatrixHeaders(schema);
 
+  const networkSvg = useMemo(
+    () => buildCoOccurrenceNetworkSvg(biblio.topKeywords, biblio.coOccurrencePairs),
+    [biblio.topKeywords, biblio.coOccurrencePairs]
+  );
+
+  const annualSvg = useMemo(
+    () => buildAnnualProductionSvg(biblio.annualTrend),
+    [biblio.annualTrend]
+  );
+
+  const allBradfordJournals = useMemo(
+    () =>
+      biblio.bradfordZones.flatMap((z) =>
+        z.journals.map((j) => ({ ...j, zone: z.zone }))
+      ),
+    [biblio.bradfordZones]
+  );
+
   const gapStats = useMemo(() => {
     const countCol = (getter: (r: EvidenceMatrixRow) => string) => {
       const map = new Map<string, number>();
@@ -119,13 +158,81 @@ export default function SynthesisLabView({
       }
       return Array.from(map.entries())
         .sort((a, b) => b[1] - a[1])
-        .slice(0, 5);
+        .slice(0, 6);
     };
     return {
       col1: countCol((r) => r.col1),
+      col2: countCol((r) => r.col2),
       col4: countCol((r) => r.col4),
     };
   }, [matrixRows]);
+
+  const synthesizedGapParagraph = useMemo(() => {
+    const dom1 = gapStats.col1[0]?.[0] || "dominant theoretical lenses";
+    const dom2 = gapStats.col2[0]?.[0] || "single-country settings";
+    const dom4 = gapStats.col4[0]?.[0] || "cross-sectional surveys";
+    return t(
+      `Tổng hợp theo khung ${schema.toUpperCase()} trên ${matrixRows.length} nghiên cứu cho thấy y văn hiện tại tập trung dày đặc vào "${dom1}" (${h1}), bối cảnh "${dom2}" (${h2}) và phương pháp "${dom4}" (${h4}). Các khoảng trống nghiên cứu ưu tiên cho tương lai bao gồm: (1) tích hợp đa lý thuyết thay thế cho "${dom1}", (2) mở rộng kiểm chứng xuyên văn hóa ngoài "${dom2}", và (3) áp dụng thiết kế theo chiều dọc / bán thực nghiệm (DID, thực nghiệm trường) để khắc phục hạn chế nhân quả của "${dom4}".`,
+      `Synthesis of ${matrixRows.length} coded studies under the ${schema.toUpperCase()} matrix reveals heavy concentration in "${dom1}" (${h1}), "${dom2}" (${h2}), and "${dom4}" (${h4}). Priority future research avenues include: (1) advancing competing theoretical mechanisms beyond "${dom1}", (2) conducting cross-market replication beyond "${dom2}", and (3) adopting longitudinal or quasi-experimental designs (DID, field experiments) to overcome endogeneity limits of "${dom4}".`,
+      `基于 ${schema.toUpperCase()} 矩阵对 ${matrixRows.length} 篇文献的编码汇总显示，现有研究高度集中于“${dom1}”（${h1}）、“${dom2}”（${h2}）及“${dom4}”（${h4}）。未来优先研究议程包括：（1）突破“${dom1}”引入竞争性理论机制；（2）在“${dom2}”之外开展跨市场/跨文化验证；（3）采用纵向面板或准自然实验（DID、田野实验）以克服“${dom4}”的因果识别局限。`
+    );
+  }, [gapStats, schema, matrixRows.length, h1, h2, h4, languageMode]);
+
+  const handleVerifyJournals = async () => {
+    const names = allBradfordJournals
+      .map((j) => j.journal)
+      .filter((name) => name && name !== "Unknown Journal")
+      .slice(0, 20);
+    if (names.length === 0) {
+      onToast(t("Không có tên tạp chí hợp lệ để đối chiếu", "No journal titles to verify", "无有效期刊名可校验"));
+      return;
+    }
+    setVerifyingJournals(true);
+    try {
+      const res = await fetch("/api/journals/batch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: names }),
+      });
+      const data = await res.json();
+      if (!res.ok || !Array.isArray(data?.rows)) {
+        onToast(data?.error || "Journal verification failed");
+      } else {
+        const next: Record<string, VerifiedJournalMeta> = {};
+        for (const row of data.rows) {
+          const item = row.item;
+          const parts: string[] = [];
+          if (item?.scopusQuartile) parts.push(`Scopus ${item.scopusQuartile}`);
+          if (item?.abdcRank) parts.push(`ABDC ${item.abdcRank}`);
+          if (item?.absRank) parts.push(`ABS ${item.absRank}`);
+          if (item?.wosIndex) parts.push(String(item.wosIndex));
+          const badge =
+            row.status === "danger"
+              ? "DELISTED / RISK"
+              : row.status === "warning"
+                ? "WARNING"
+                : parts.length > 0
+                  ? parts.slice(0, 2).join(" · ")
+                  : row.status === "safe"
+                    ? "Verified"
+                    : "Unlisted";
+          next[String(row.input).toLowerCase()] = { status: row.status, badge };
+        }
+        setJournalBadges(next);
+        onToast(
+          t(
+            `Đã đối chiếu ${data.rows.length} tạp chí với kho xếp hạng /tap-chi!`,
+            `Verified ${data.rows.length} journals against /tap-chi rankings!`,
+            `已完成 ${data.rows.length} 本期刊的评级核验！`
+          )
+        );
+      }
+    } catch {
+      onToast(t("Lỗi kết nối API /tap-chi", "Failed to reach /api/journals/batch", "连接期刊核验接口失败"));
+    } finally {
+      setVerifyingJournals(false);
+    }
+  };
 
   const handleUploadCorpus = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
@@ -145,6 +252,7 @@ export default function SynthesisLabView({
     }
     const clean = deduplicateAndAuditRecords(loaded).uniqueRecords;
     setRecords(clean);
+    setJournalBadges({});
     onToast(
       t(
         `Đã nạp ${clean.length} bài vào Bảng Trắc lượng Thư mục tức thì!`,
@@ -154,7 +262,18 @@ export default function SynthesisLabView({
     );
   };
 
-  const maxYearCount = Math.max(1, ...biblio.annualTrend.map((y) => y.count));
+  const handleCopy = async (key: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      onToast(t("Đã sao chép!", "Copied!", "已复制！"));
+      setTimeout(() => setCopiedKey(null), 1600);
+    } catch {
+      onToast(t("Không thể sao chép", "Copy failed", "复制失败"));
+    }
+  };
+
+  const currentYear = new Date().getFullYear();
 
   return (
     <div className="space-y-6">
@@ -166,18 +285,18 @@ export default function SynthesisLabView({
               <BarChart3 size={13} />
               <span>
                 {t(
-                  "Trắc lượng Thư mục Tức thì trên Trình duyệt · 100% Cục bộ",
-                  "Instant Browser Bibliometrics · Zero R/Python Setup",
-                  "浏览器端即时文献计量看板 · 无需安装 R/Python"
+                  "Mini-Biblioshiny Trực tiếp trên Trình duyệt · Xuất SVG Vector · Khớp /tap-chi",
+                  "Browser Bibliometrics Studio · Vector SVG Plots · Live /tap-chi Verification",
+                  "浏览器端文献计量看板 · 矢量 SVG 导出 · 期刊评级实时核验"
                 )}
               </span>
             </div>
             <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-0.5 flex flex-wrap items-center gap-2">
               <span>
                 {t(
-                  "05. Synthesis Lab · Phân tích Bradford, Lotka, Co-word & Khớp Tạp chí",
-                  "05. Synthesis Lab · Bradford, Lotka, Co-Word & Journal Tier Check",
-                  "05. 证据合成实验室 · 布拉德福、洛特卡、共词网络与期刊匹配"
+                  "05. Synthesis Lab · Bradford, Lotka, Mạng Co-word SVG & Ma trận TCCM",
+                  "05. Synthesis Lab · Bradford, Lotka, Co-Word SVG & TCCM Matrix",
+                  "05. 证据合成实验室 · 布拉德福、洛特卡、共词网络与 TCCM 矩阵"
                 )}
               </span>
               <GlossaryLink slug="bibliometric-analysis" label="Bibliometrics ↗" compact />
@@ -188,7 +307,7 @@ export default function SynthesisLabView({
           <div className="flex flex-wrap items-center gap-2">
             <label className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
               <Upload size={13} />
-              <span>{t("Nạp CSV/Bib/WoS TXT", "Upload CSV/Bib/TXT", "上传 CSV/Bib/TXT")}</span>
+              <span>{t("Nạp CSV/Bib/TXT", "Upload CSV/Bib/TXT", "上传文献")}</span>
               <input
                 type="file"
                 multiple
@@ -206,7 +325,24 @@ export default function SynthesisLabView({
               className="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
             >
               <Code2 size={13} />
-              <span>{t("Tải R Script", "Download R Script", "下载 R 脚本")}</span>
+              <span>R Script</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const md = buildSynthesisReportMarkdown(
+                  biblio,
+                  schema,
+                  matrixRows,
+                  synthesizedGapParagraph
+                );
+                downloadText(md, "Synthesis_Bibliometrics_Report.md", "text/markdown;charset=utf-8;");
+                onToast(t("Đã xuất Báo cáo Tổng hợp trọn gói (.md)!", "Exported full Synthesis Report (.md)!", "已导出完整合成分析报告（.md）！"));
+              }}
+              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+            >
+              <FileText size={13} />
+              <span>{t("Báo cáo (.md)", "Full Report (.md)", "完整报告 (.md)")}</span>
             </button>
           </div>
         </div>
@@ -250,102 +386,218 @@ export default function SynthesisLabView({
             </div>
           </div>
 
-          {/* Annual Trend + Bradford Core Journals */}
+          {/* Row 1: Annual Production SVG + Keyword Co-Occurrence Network SVG */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-6 rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
-              <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                {t("Sản lượng khoa học theo năm", "Annual Scientific Production", "年度发文趋势")}
+            <div className="lg:col-span-6 rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  {t("Biểu đồ Sản lượng theo Năm (Vector SVG)", "Annual Scientific Production (SVG)", "年度发文量趋势图（SVG）")}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    downloadText(annualSvg, "annual_scientific_production.svg", "image/svg+xml;charset=utf-8;");
+                    onToast(t("Đã tải biểu đồ năm SVG!", "Downloaded Annual Production SVG!", "已下载年度趋势 SVG！"));
+                  }}
+                  className="px-2 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Download size={11} /> SVG
+                </button>
               </div>
-              <div className="flex items-end gap-2 h-40 pt-4">
-                {biblio.annualTrend.map((pt) => (
-                  <div key={pt.year} className="flex-1 flex flex-col items-center gap-1">
-                    <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400">
-                      {pt.count}
-                    </span>
-                    <div
-                      className="w-full max-w-[36px] rounded-t-md bg-gradient-to-t from-indigo-600 to-cyan-500 transition-all"
-                      style={{ height: `${Math.max(12, Math.round((pt.count / maxYearCount) * 110))}px` }}
-                    />
-                    <span className="text-[10px] font-mono text-slate-500">{pt.year}</span>
-                  </div>
-                ))}
-              </div>
+              <div
+                className="rounded-lg bg-white p-2 border border-slate-200 dark:border-slate-700 overflow-x-auto"
+                dangerouslySetInnerHTML={{ __html: annualSvg }}
+              />
             </div>
 
             <div className="lg:col-span-6 rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                  {t("Tạp chí lõi (Bradford's Law — Zone 1)", "Core Journals (Bradford's Law — Zone 1)", "核心期刊（布拉德福第一区）")}
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5">
+                  <Network size={13} className="text-cyan-600" />
+                  {t("Mạng lưới Đồng xuất hiện Từ khóa (Mini-VOSviewer SVG)", "Keyword Co-Occurrence Network (SVG)", "关键词共现网络图（SVG）")}
                 </span>
-                <Link
-                  href={withLocalePrefix("/tap-chi", languageMode)}
-                  target="_blank"
-                  className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
+                <button
+                  type="button"
+                  onClick={() => {
+                    downloadText(networkSvg, "keyword_cooccurrence_network.svg", "image/svg+xml;charset=utf-8;");
+                    onToast(t("Đã tải đồ thị Co-occurrence SVG!", "Downloaded Co-Occurrence Network SVG!", "已下载共词网络 SVG！"));
+                  }}
+                  className="px-2 py-1 rounded-md bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                 >
-                  {t("Tra cứu Q1/ABDC/ABS tại /tap-chi", "Check Q1/ABDC/ABS on /tap-chi", "前往 /tap-chi 查期刊评级")}
-                  <ExternalLink size={11} />
-                </Link>
+                  <Download size={11} /> SVG
+                </button>
               </div>
-              <div className="space-y-1.5 max-h-44 overflow-y-auto text-xs">
-                {biblio.bradfordZones[0]?.journals.map((j) => (
-                  <div
-                    key={j.journal}
-                    className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"
-                  >
-                    <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
-                      {j.journal}
-                    </span>
-                    <span className="font-mono text-[11px] text-indigo-700 dark:text-indigo-300 shrink-0">
-                      {j.count} {t("bài", "docs", "篇")} · {j.citations} cites
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <div
+                className="rounded-lg bg-white p-2 border border-slate-200 dark:border-slate-700 overflow-x-auto"
+                dangerouslySetInnerHTML={{ __html: networkSvg }}
+              />
             </div>
           </div>
 
-          {/* Keywords & Co-occurrence Pairs */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2">
-              <div className="font-bold text-slate-700 dark:text-slate-200">
-                {t("Từ khóa nổi bật (Top Author Keywords)", "Top Author Keywords", "高频作者关键词")}
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {biblio.topKeywords.map((kw) => (
-                  <span
-                    key={kw.keyword}
-                    className="px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-purple-800 dark:text-purple-200 border border-purple-200 dark:border-purple-900 font-mono text-[11px]"
+          {/* Row 2: Bradford Core Journals + Live /tap-chi Matching & Lotka Top Authors */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-7 rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  {t("Phân vùng Tạp chí (Bradford's Law) & Khớp Xếp hạng /tap-chi", "Bradford's Law Core Journals + Live Tier Check", "布拉德福核心期刊与期刊评级核验")}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={verifyingJournals}
+                    onClick={handleVerifyJournals}
+                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                   >
-                    {kw.keyword} ({kw.count})
-                  </span>
-                ))}
+                    {verifyingJournals ? <Loader2 size={11} className="animate-spin" /> : <ShieldCheck size={11} />}
+                    {t("Khớp Q1 / ABDC / ABS", "Verify Q1 / ABDC / ABS", "核验 Q1 / ABDC")}
+                  </button>
+                  <Link
+                    href={withLocalePrefix("/tap-chi", languageMode)}
+                    target="_blank"
+                    className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
+                  >
+                    /tap-chi <ExternalLink size={10} />
+                  </Link>
+                </div>
+              </div>
+              <div className="space-y-1.5 max-h-56 overflow-y-auto text-xs">
+                {allBradfordJournals.slice(0, 15).map((j) => {
+                  const badgeInfo = journalBadges[j.journal.toLowerCase()];
+                  return (
+                    <div
+                      key={j.journal}
+                      className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"
+                    >
+                      <div className="flex items-center gap-2 min-w-0 flex-1">
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold shrink-0 ${
+                            j.zone === 1
+                              ? "bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300"
+                              : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                          }`}
+                        >
+                          Z{j.zone}
+                        </span>
+                        <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
+                          {j.journal}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {badgeInfo && (
+                          <span
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${
+                              badgeInfo.status === "danger"
+                                ? "bg-rose-600 text-white"
+                                : badgeInfo.status === "warning"
+                                  ? "bg-amber-500 text-white"
+                                  : badgeInfo.status === "safe"
+                                    ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
+                                    : "bg-slate-200 dark:bg-slate-800 text-slate-600"
+                            }`}
+                          >
+                            {badgeInfo.badge}
+                          </span>
+                        )}
+                        <span className="font-mono text-[11px] text-indigo-700 dark:text-indigo-300">
+                          {j.count} {t("bài", "docs", "篇")} · {j.citations} cites
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2">
-              <div className="font-bold text-slate-700 dark:text-slate-200">
-                {t("Cặp Đồng xuất hiện (Co-occurrence Links)", "Top Co-Occurrence Pairs", "高频共词对")}
+            {/* Lotka's Law Top Authors */}
+            <div className="lg:col-span-5 rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+              <div className="text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5">
+                <Users size={13} className="text-purple-600" />
+                <span>{t("Tác giả Năng suất cao (Lotka's Law)", "Most Productive Authors (Lotka's Law)", "高产作者榜（洛特卡定律）")}</span>
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {biblio.coOccurrencePairs.length === 0 ? (
+              <div className="space-y-1.5 max-h-56 overflow-y-auto text-xs">
+                {biblio.topAuthors.length === 0 ? (
                   <span className="text-slate-400">—</span>
                 ) : (
-                  biblio.coOccurrencePairs.map((p) => (
-                    <span
-                      key={`${p.a}-${p.b}`}
-                      className="px-2.5 py-1 rounded-lg bg-cyan-50 dark:bg-cyan-950/40 text-cyan-800 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-900 font-mono text-[11px]"
+                  biblio.topAuthors.map((a, idx) => (
+                    <div
+                      key={a.author}
+                      className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"
                     >
-                      {p.a} ↔ {p.b} ({p.weight})
-                    </span>
+                      <span className="truncate font-medium text-slate-800 dark:text-slate-200">
+                        <strong className="font-mono text-slate-400 mr-1.5">#{idx + 1}</strong>
+                        {a.author}
+                      </span>
+                      <span className="font-mono text-[11px] font-bold text-purple-700 dark:text-purple-300 shrink-0">
+                        {a.count} {t("bài", "papers", "篇")}
+                      </span>
+                    </div>
                   ))
                 )}
               </div>
             </div>
           </div>
+
+          {/* Row 3: Top Cited Landmark Papers */}
+          {biblio.topCited.length > 0 && (
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+              <div className="text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5">
+                <Award size={14} className="text-amber-600" />
+                <span>
+                  {t(
+                    "Các Công trình Nền tảng Trích dẫn Cao nhất (Landmark Papers)",
+                    "Top Cited Landmark Papers (Total & Citations/Year)",
+                    "高被引奠基性文献（总被引与年均被引）"
+                  )}
+                </span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-300 font-bold">
+                    <tr>
+                      <th className="p-2">{t("Tiêu đề", "Title", "文献标题")}</th>
+                      <th className="p-2 w-16">{t("Năm", "Year", "年份")}</th>
+                      <th className="p-2 w-40">{t("Tạp chí", "Journal", "期刊")}</th>
+                      <th className="p-2 w-20 text-right">{t("Trích dẫn", "Cites", "被引")}</th>
+                      <th className="p-2 w-20 text-right">Cites/yr</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                    {biblio.topCited.map((p, idx) => {
+                      const yr = Number(p.year);
+                      const age = Number.isFinite(yr) && yr > 1950 ? Math.max(1, currentYear - yr + 1) : 1;
+                      const cpy = (p.citedBy / age).toFixed(1);
+                      return (
+                        <tr key={idx}>
+                          <td className="p-2 font-medium text-slate-900 dark:text-white">
+                            {p.doi ? (
+                              <a
+                                href={p.doi.startsWith("http") ? p.doi : `https://doi.org/${p.doi}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-indigo-600 hover:underline"
+                              >
+                                {p.title}
+                              </a>
+                            ) : (
+                              p.title
+                            )}
+                          </td>
+                          <td className="p-2 font-mono text-slate-500">{p.year}</td>
+                          <td className="p-2 text-slate-600 dark:text-slate-300 truncate max-w-[160px]">{p.journal}</td>
+                          <td className="p-2 font-mono font-bold text-right text-amber-700 dark:text-amber-400">{p.citedBy}</td>
+                          <td className="p-2 font-mono text-right text-slate-500">{cpy}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Section 2: Evidence Extraction Matrix (TCCM / ADO / PICO) */}
+      {/* Section 2: Evidence Extraction Matrix (TCCM / ADO / PICO) + Auto Gap Synthesis */}
       <section className="rounded-2xl bg-white dark:bg-slate-900 border border-purple-200/90 dark:border-purple-900/60 shadow-sm overflow-hidden">
         <div className="p-5 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-purple-50/80 via-white to-amber-50/50 dark:from-purple-950/35 dark:via-slate-900 dark:to-amber-950/20 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -353,9 +605,9 @@ export default function SynthesisLabView({
               <Table2 size={13} />
               <span>
                 {t(
-                  "Ma trận Trích xuất Bằng chứng & Phát hiện Research Gap",
-                  "Structured Evidence Extraction Matrix & Gap Finder",
-                  "结构化证据提取矩阵与研究空白发现"
+                  "Ma trận Trích xuất Bằng chứng & Tự sinh Research Gap Agenda",
+                  "Structured Evidence Extraction Matrix & Auto Gap Agenda",
+                  "结构化证据提取矩阵与研究空白议程自动生成"
                 )}
               </span>
             </div>
@@ -452,9 +704,7 @@ export default function SynthesisLabView({
                     <td className="p-1.5 text-center">
                       <button
                         type="button"
-                        onClick={() =>
-                          setMatrixRows((prev) => prev.filter((r) => r.id !== row.id))
-                        }
+                        onClick={() => setMatrixRows((prev) => prev.filter((r) => r.id !== row.id))}
                         className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
                         aria-label="Remove row"
                       >
@@ -467,38 +717,51 @@ export default function SynthesisLabView({
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() =>
-                setMatrixRows((prev) => [
-                  ...prev,
-                  {
-                    id: `row-${Date.now()}`,
-                    study: "Author (2025)",
-                    year: "2025",
-                    col1: "",
-                    col2: "",
-                    col3: "",
-                    col4: "",
-                  },
-                ])
-              }
-              className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-            >
-              <Plus size={13} />
-              {t("Thêm dòng nghiên cứu", "Add Study Row", "新增文献行")}
-            </button>
+          <button
+            type="button"
+            onClick={() =>
+              setMatrixRows((prev) => [
+                ...prev,
+                {
+                  id: `row-${Date.now()}`,
+                  study: "Author (2025)",
+                  year: "2025",
+                  col1: "",
+                  col2: "",
+                  col3: "",
+                  col4: "",
+                },
+              ])
+            }
+            className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+          >
+            <Plus size={13} />
+            {t("Thêm dòng nghiên cứu", "Add Study Row", "新增文献行")}
+          </button>
 
-            <div className="text-xs text-slate-600 dark:text-slate-400 inline-flex items-center gap-2 flex-wrap">
-              <Sparkles size={13} className="text-purple-500" />
-              <strong>{t("Tần suất nổi bật:", "Dominant Patterns:", "高频分布：")}</strong>
-              {gapStats.col1.map(([k, v]) => (
-                <span key={k} className="px-2 py-0.5 rounded bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 font-mono text-[11px]">
-                  {k}: {v}
-                </span>
-              ))}
+          {/* Auto-Synthesized Research Gap & Future Agenda Box */}
+          <div className="rounded-xl border border-purple-200 dark:border-purple-900 bg-purple-50/50 dark:bg-purple-950/25 p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold text-purple-900 dark:text-purple-200 inline-flex items-center gap-1.5">
+                <Sparkles size={14} className="text-purple-600" />
+                {t(
+                  "Bản nháp Tổng hợp Research Gap & Future Research Agenda (tự động từ Ma trận)",
+                  "Auto-Synthesized Research Gaps & Future Research Agenda Draft",
+                  "基于矩阵自动生成的研究空白与未来议程草稿"
+                )}
+              </span>
+              <button
+                type="button"
+                onClick={() => handleCopy("gap-draft", synthesizedGapParagraph)}
+                className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-purple-200 dark:border-purple-800 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+              >
+                {copiedKey === "gap-draft" ? <Check size={11} className="text-emerald-600" /> : <Copy size={11} />}
+                {t("Chép đoạn văn", "Copy Draft", "复制草稿")}
+              </button>
             </div>
+            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              {synthesizedGapParagraph}
+            </p>
           </div>
         </div>
       </section>

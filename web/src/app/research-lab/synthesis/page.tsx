@@ -5,19 +5,19 @@ import { buildLocalizedMetadata } from "@/lib/seo-metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildLocalizedMetadata("/research-lab/synthesis", {
     vi: {
-      title: "05. Synthesis Lab — Trắc lượng Thư mục Tức thì & Ma trận TCCM / ADO | Research Lab",
+      title: "05. Synthesis Lab — Trắc lượng Tức thì, Mạng Co-word SVG, Khớp /tap-chi & TCCM Gap | Research Lab",
       description:
-        "Phân tích trắc lượng thư mục tức thì trên trình duyệt (Bradford, Lotka, CAGR, Co-word, R Script), khớp xếp hạng tạp chí Q1/ABDC/ABS và lập Ma trận trích xuất bằng chứng TCCM/ADO/PICO.",
+        "Phân tích trắc lượng thư mục tức thì trên trình duyệt: Biểu đồ năm SVG, Mạng lưới đồng xuất hiện từ khóa SVG, Bradford + khớp xếp hạng Q1/ABDC/ABS từ /tap-chi, Lotka, Top Cited, Ma trận TCCM/ADO/PICO & Tự sinh Research Gap.",
     },
     en: {
-      title: "05. Synthesis Lab — Instant Bibliometrics & TCCM / ADO Evidence Matrix | Research Lab",
+      title: "05. Synthesis Lab — Instant Bibliometrics, Co-Word SVG, Journal Tier Match & TCCM Gap | Research Lab",
       description:
-        "Browser-based instant bibliometrics (annual growth, Bradford's Law, Lotka's Law, co-word clusters, R bibliometrix script), journal tier matching, and structured TCCM/ADO/PICO evidence extraction matrix.",
+        "Browser-based instant bibliometrics studio: annual production SVG, interactive Co-Word Network SVG, Bradford's Law with live /tap-chi Q1/ABDC/ABS verification, Lotka's Law, Top Cited papers, and TCCM/ADO/PICO Gap Synthesis.",
     },
     zh: {
-      title: "05. 证据合成与文献计量实验室 — 即时计量看板与 TCCM/ADO 矩阵 | 科研实训实验室",
+      title: "05. 证据合成与文献计量实验室 — 共词网络 SVG、期刊评级校验与 TCCM 空白分析 | 科研实训实验室",
       description:
-        "浏览器端即时文献计量分析（年度增长、布拉德福定律、洛特卡定律、共词网络与 R 脚本）、期刊等级匹配及 TCCM/ADO/PICO 证据提取矩阵。",
+        "浏览器端即时文献计量看板：年度发文 SVG 图、共词网络 SVG 图、布拉德福核心期刊自动校验（Q1/ABDC/ABS）、洛特卡作者榜、高被引文献与 TCCM/ADO/PICO 研究空白自动生成。",
     },
   });
 }
