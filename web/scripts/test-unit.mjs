@@ -239,4 +239,53 @@ test("social-experiment-presets & engine: 9 disciplines, 16x power rule, and tri
     singleStudyBalance.externalBehavioralPct < 40,
     "Single lab-only study must show low external/behavioral validity score",
   );
+
+  // Verify Station 2 design-matrix-engine (Williams Latin Square, seeded reproducibility, power curve, budget)
+  const {
+    FACTORIAL_TOPOLOGIES,
+    generateWilliamsLatinSquare,
+    generateSeededRandomizationSchedule,
+    computePowerCurveSeries,
+    calculateFieldingBudget,
+  } = await import("../src/lib/design-matrix-engine.ts");
+
+  assert.equal(FACTORIAL_TOPOLOGIES.length, 4);
+  verifyTriTree(FACTORIAL_TOPOLOGIES, "FACTORIAL_TOPOLOGIES");
+
+  const ls4 = generateWilliamsLatinSquare(["A0B0", "A1B0", "A0B1", "A1B1"]);
+  assert.equal(ls4.length, 4, "Even k=4 Williams Latin square must have 4 sequences");
+  const ls3 = generateWilliamsLatinSquare(["A0", "A1", "A2"]);
+  assert.equal(ls3.length, 6, "Odd k=3 Williams Latin square must have 2k=6 sequences");
+
+  const sch1 = generateSeededRandomizationSchedule({
+    seed: 20261229,
+    cellCodes: ["A0B0", "A1B0", "A0B1", "A1B1"],
+    totalParticipants: 40,
+    stratified: true,
+    structure: "between",
+  });
+  const sch2 = generateSeededRandomizationSchedule({
+    seed: 20261229,
+    cellCodes: ["A0B0", "A1B0", "A0B1", "A1B1"],
+    totalParticipants: 40,
+    stratified: true,
+    structure: "between",
+  });
+  assert.equal(sch1.csvContent, sch2.csvContent, "Same seed must produce identical schedule");
+  assert.equal(sch1.cellCounts.A0B0, 10, "Permuted blocks must balance arm counts exactly");
+
+  const curve = computePowerCurveSeries({
+    effectSizeD: 0.45,
+    alpha: 0.05,
+    effectiveVarianceFactor: 1,
+  });
+  assert.ok(curve.length >= 30 && curve[curve.length - 1].powerMain > curve[0].powerMain);
+
+  const budget = calculateFieldingBudget({
+    analyticTotalN: 400,
+    attritionBufferPct: 20,
+    costPerParticipantUsd: 2,
+  });
+  assert.equal(budget.grossRecruitN, 500);
+  assert.equal(budget.estimatedCostUsd, 1000);
 });
