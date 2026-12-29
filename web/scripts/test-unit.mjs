@@ -288,4 +288,93 @@ test("social-experiment-presets & engine: 9 disciplines, 16x power rule, and tri
   });
   assert.equal(budget.grossRecruitN, 500);
   assert.equal(budget.estimatedCostUsd, 1000);
+
+  // Verify Station 3, 4, 5, 6 engines & trilingual purity
+  const { analyzeFourCellParity, buildQuestionnairePipeline } = await import(
+    "../src/lib/stimulus-irb-engine.ts"
+  );
+  const parity = analyzeFourCellParity({
+    A0B0: SOCIAL_EXPERIMENT_PRESETS[0].cellStimuli.A0B0.en,
+    A1B0: SOCIAL_EXPERIMENT_PRESETS[0].cellStimuli.A1B0.en,
+    A0B1: SOCIAL_EXPERIMENT_PRESETS[0].cellStimuli.A0B1.en,
+    A1B1: SOCIAL_EXPERIMENT_PRESETS[0].cellStimuli.A1B1.en,
+  });
+  assert.equal(parity.metrics.length, 4);
+  const pipe = buildQuestionnairePipeline({
+    flowOrder: "dv-first",
+    includesBehavioralDv: true,
+    includesDebriefing: true,
+  });
+  verifyTriTree(pipe, "QUESTIONNAIRE_PIPELINE");
+
+  const {
+    FIELDING_CRISIS_PRESETS,
+    computeEstimatorComparison,
+    evaluateConsortSpiChecklist,
+  } = await import("../src/lib/fielding-consort-engine.ts");
+  verifyTriTree(FIELDING_CRISIS_PRESETS, "FIELDING_CRISIS_PRESETS");
+  const { simulateFieldingAndAttrition } = await import(
+    "../src/lib/social-experiment-engine.ts"
+  );
+  const fld = simulateFieldingAndAttrition({
+    enrolledTotal: 400,
+    preScreenExcludedPct: 8,
+    dropoutControlPct: 4,
+    dropoutTreatmentPct: 26,
+    mcFailControlPct: 6,
+    mcFailTreatmentPct: 12,
+    trueEffectD: 0.45,
+    dropMcFailuresInAnalysis: false,
+  });
+  const estCmp = computeEstimatorComparison({
+    fielding: fld,
+    trueEffectD: 0.45,
+    mcFailTreatPct: 12,
+  });
+  assert.ok(estCmp.caceLateD > estCmp.ittD, "2SLS CACE/LATE must scale ITT by compliance rate");
+  verifyTriTree(
+    evaluateConsortSpiChecklist({ fielding: fld, dropMcFailures: false, preScreenPct: 8 }),
+    "CONSORT_CHECKLIST",
+  );
+
+  const { computeMediationSensitivity, buildInteractionPlotSvg } = await import(
+    "../src/lib/interaction-code-engine.ts"
+  );
+  const medSens = computeMediationSensitivity({
+    simpleEffectB0: 1.4,
+    sd: 1.25,
+    rho: 0.25,
+  });
+  assert.ok(medSens.breakdownRhoStar > 0.3, "Expected meaningful breakdown rho*");
+  const barSvg = buildInteractionPlotSvg({
+    mode: "bar",
+    mA0B0: 4.15,
+    mA1B0: 5.55,
+    mA0B1: 2.55,
+    mA1B1: 2.65,
+    ciHalfWidth: 0.22,
+    labelALow: "Low A",
+    labelAHigh: "High A",
+    labelBLow: "Low B",
+    labelBHigh: "High B",
+  });
+  assert.ok(barSvg.includes("<rect") && barSvg.includes("</svg>"));
+
+  const { evaluateJarsQuantChecklist } = await import(
+    "../src/lib/manuscript-q1-engine.ts"
+  );
+  const jarsRes = evaluateJarsQuantChecklist({
+    isPowered: true,
+    passesCeterisParibus: true,
+    flowOrder: "dv-first",
+    dropMcFailures: false,
+    hasDifferentialAttrition: false,
+    includesBehavioralDv: true,
+    includesDebriefing: true,
+    usesDeception: false,
+    ethicsTradition: "psych-consumer",
+  });
+  assert.equal(jarsRes.items.length, 10);
+  assert.equal(jarsRes.compliancePct, 100);
+  verifyTriTree(jarsRes.items, "JARS_QUANT_ITEMS");
 });
