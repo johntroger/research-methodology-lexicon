@@ -41,9 +41,11 @@ import {
 import { ScreeningDoc } from "@/lib/marketing-lab-algorithms";
 import BooleanLiveWorkbench from "@/components/marketing-lab/BooleanLiveWorkbench";
 import { type SupportedLanguage, tx, useLanguage } from "@/lib/i18n";
+import { ResearchDomainId } from "@/lib/research-lab-domains";
 
 interface BooleanLabViewProps {
   languageMode: SupportedLanguage;
+  domainId?: ResearchDomainId;
   onToast: (msg: string) => void;
   handoffPayload: HandoffPayload | null;
   onClearHandoff: () => void;
@@ -98,6 +100,7 @@ const PRESET_TOPICS = MKT_EXAMPLES.slice(0, 16);
 
 export default function BooleanLabView({
   languageMode,
+  domainId = "marketing",
   onToast,
   handoffPayload,
   onClearHandoff,
@@ -619,6 +622,7 @@ export default function BooleanLabView({
       {/* Algorithmic Boolean AST Linter + Live OpenAlex Sandbox */}
       <BooleanLiveWorkbench
         languageMode={activeLang}
+        domainId={domainId}
         queryText={savedBooleanQuery || liveQuery}
         onChangeQueryText={(q) => onSaveBooleanQuery?.(q)}
         targetDb={db}

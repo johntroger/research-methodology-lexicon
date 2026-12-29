@@ -86966,10 +86966,55 @@
         "cimo-logic-context-intervention-mechanism-outcome",
         "systematic-literature-review"
       ]
+    },
+    {
+      "id": "press-2015-search-peer-review",
+      "term": "PRESS 2015 Guideline (Peer Review of Electronic Search Strategies)",
+      "term_zh": "PRESS 2015 电子检索策略同行评审指南",
+      "vietnamese": "Chuẩn PRESS 2015 — Thẩm định Chiến lược Tìm kiếm Điện tử",
+      "vietnamese_variants": [
+        "Checklist thẩm định chuỗi Boolean PRESS 2015",
+        "Peer Review of Electronic Search Strategies"
+      ],
+      "domain_tags": [
+        "Tìm kiếm Tài liệu",
+        "Tổng quan Hệ thống (SLR)"
+      ],
+      "domain_tags_en": [
+        "Literature Search",
+        "Systematic Literature Review"
+      ],
+      "domain_tags_zh": [
+        "文献检索",
+        "系统综述 (SLR)"
+      ],
+      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
+      "core_definition": "Bộ hướng dẫn thẩm định độc lập gồm 6 trụ cột do Jessie McGowan và cộng sự (2016) công bố trên Journal of Clinical Epidemiology, được coi là tiêu chuẩn vàng quốc tế để kiểm lỗi và nâng cao độ nhạy/độ chính xác của chuỗi tìm kiếm Boolean trước khi chạy chính thức trong tổng quan hệ thống: (1) Chuyển dịch câu hỏi nghiên cứu, (2) Toán tử Boolean & tiệm cận, (3) Từ khóa chủ đề có kiểm soát, (4) Từ khóa tự do & biến thể Anh–Mỹ, (5) Lỗi chính tả & cú pháp từng CSDL, và (6) Bộ lọc giới hạn.",
+      "core_definition_en": "An evidence-based 6-pillar peer-review checklist published by McGowan et al. (2016) in the Journal of Clinical Epidemiology for auditing electronic Boolean search strategies prior to execution in systematic reviews: translation of the research question, Boolean and proximity operators, subject headings, text-word searching (synonyms & UK/US spelling), spelling/syntax/line errors, and limits/filters.",
+      "core_definition_zh": "由 McGowan 等人（2016）发表于 Journal of Clinical Epidemiology 的循证 6 维度电子检索策略同行评审指南，用于在正式执行系统综述检索前审计布尔检索式：研究问题转化、布尔与邻近算符、主题词标引、自由词与英美拼写变体、拼写语法错误及检索限定条件。",
+      "operational_mechanism": "Một chuyên viên thư viện hoặc đồng tác giả độc lập chấm từng trụ cột trong 6 tiêu chí của PRESS 2015 nhằm phát hiện lỗi sai thứ tự ưu tiên AND/OR, thiếu biến thể chính tả Anh–Mỹ (VD: behavior/behaviour), sai ký hiệu proximity (W/n vs NEAR/n) hoặc bộ lọc năm/loại tài liệu quá chặt gây sót bài.",
+      "operational_mechanism_en": "An independent reviewer or information specialist audits each of the six PRESS pillars to catch AND/OR precedence bugs, missing UK/US spelling variants (e.g., behavior/behaviour), cross-database proximity mismatches (W/n vs NEAR/n), or overly restrictive filters.",
+      "benchmarks": "• Kết hợp PRESS 2015 (thẩm định trước khi chạy) với PRISMA-S (báo cáo đầy đủ sau khi chạy) là chuẩn mực cao nhất tại các tạp chí Q1.",
+      "benchmarks_en": "• Pairing PRESS 2015 (pre-execution audit) with PRISMA-S (post-execution reporting) represents best practice for Q1 systematic reviews.",
+      "benchmarks_zh": "• 将 PRESS 2015（检索前审计）与 PRISMA-S（检索后报告）结合使用，是 Q1 期刊系统综述的最高标准。",
+      "pitfalls": "• Bỏ qua kiểm tra biến thể chính tả Anh–Mỹ và lỗi ngoặc kép cong khi sao chép từ Microsoft Word vào Scopus/WoS, làm giảm mạnh độ bao phủ (Recall).",
+      "pitfalls_en": "• Neglecting UK/US spelling variants or pasting smart curly quotes from word processors into Scopus/WoS, silently slashing search recall.",
+      "pitfalls_zh": "• 忽略英美拼写变体或从 Word 复制弯引号至 Scopus/WoS，会隐蔽地大幅降低文献查全率。",
+      "seminal_citation": "McGowan, J., Sampson, M., Salzwedel, D. M., Cogo, E., Foerster, V., & Lefebvre, C. (2016). PRESS Peer Review of Electronic Search Strategies: 2015 Guideline Statement. Journal of Clinical Epidemiology, 75, 40–46.",
+      "apa_reference": "McGowan, J., Sampson, M., Salzwedel, D. M., Cogo, E., Foerster, V., & Lefebvre, C. (2016). PRESS Peer Review of Electronic Search Strategies: 2015 Guideline Statement. Journal of Clinical Epidemiology, 75, 40–46. https://doi.org/10.1016/j.jclinepi.2016.01.021",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "boolean-search-strategy",
+        "prisma-s-search-reporting",
+        "seed-paper-validation",
+        "systematic-literature-review"
+      ]
     }
   ],
   "last_updated": "2026-12-29",
-  "version": "11.2-frameworks-studio-enriched",
-  "count": 1785,
-  "total_terms": 1790
+  "version": "11.3-boolean-pro-enriched",
+  "count": 1786,
+  "total_terms": 1791
 }

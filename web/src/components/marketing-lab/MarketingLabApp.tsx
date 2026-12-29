@@ -664,6 +664,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
           ) : activeLab === "boolean" ? (
             <BooleanLabView
               languageMode={legacyLang}
+              domainId={activeDomain}
               onToast={showToast}
               handoffPayload={handoffPayload}
               onClearHandoff={() => setHandoffPayload(null)}

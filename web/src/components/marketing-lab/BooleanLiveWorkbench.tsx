@@ -25,6 +25,9 @@ import {
 import { type SupportedLanguage, tx, useLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
 import SeedAndSnowballPanel from "@/components/marketing-lab/SeedAndSnowballPanel";
+import BooleanProToolsPanel from "@/components/marketing-lab/BooleanProToolsPanel";
+import { DOMAIN_BOOLEAN_PRESETS } from "@/lib/research-boolean-pro";
+import { ResearchDomainId, RESEARCH_DOMAINS } from "@/lib/research-lab-domains";
 
 interface LiveWorkItem {
   id: string;
@@ -48,6 +51,7 @@ interface LiveSearchResult {
 
 interface BooleanLiveWorkbenchProps {
   languageMode: SupportedLanguage;
+  domainId?: ResearchDomainId;
   queryText: string;
   onChangeQueryText: (q: string) => void;
   targetDb: DatabaseSyntax;
@@ -62,6 +66,7 @@ const SAMPLE_BROKEN_QUERY =
 
 export default function BooleanLiveWorkbench({
   languageMode,
+  domainId = "marketing",
   queryText,
   onChangeQueryText,
   targetDb,
@@ -124,7 +129,7 @@ export default function BooleanLiveWorkbench({
     setLiveError(null);
     setVerdicts({});
     try {
-      const res = await fetch("/api/marketing-lab/live-search", {
+      const res = await fetch("/api/research-lab/live-search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -221,6 +226,23 @@ export default function BooleanLiveWorkbench({
               {t("Lấy chuỗi từ Builder", "Sync from Builder", "从构建器同步检索式")}
             </button>
           )}
+          <button
+            type="button"
+            onClick={() => {
+              const preset = DOMAIN_BOOLEAN_PRESETS[domainId] || DOMAIN_BOOLEAN_PRESETS.marketing;
+              onChangeQueryText(preset.query);
+              onToast(
+                t(
+                  `Đã nạp chuỗi chuẩn Q1: ${preset.labelVi}`,
+                  `Loaded Q1 preset: ${preset.labelEn}`,
+                  `已加载 Q1 示例：${preset.labelZh}`
+                )
+              );
+            }}
+            className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white cursor-pointer"
+          >
+            {t("Nạp mẫu ngành đang chọn", "Load Domain Preset", "加载当前学科示例")}
+          </button>
           <button
             type="button"
             onClick={() => onChangeQueryText(SAMPLE_BROKEN_QUERY)}
@@ -681,6 +703,45 @@ export default function BooleanLiveWorkbench({
             </div>
           </div>
         )}
+
+        <BooleanProToolsPanel
+          languageMode={activeLang}
+          queryText={queryText}
+          targetDb={targetDb}
+          lint={lint}
+          yearFrom={yearFrom}
+          yearTo={yearTo}
+          currentLiveHits={liveResult?.totalHits ?? null}
+          onChangeQueryText={onChangeQueryText}
+          onToast={onToast}
+        />
+
+        {/* Quick 7-Domain Preset Strip */}
+        <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span className="font-bold text-slate-500 mr-1">
+            {t("Mẫu Boolean 7 ngành:", "7-Domain Presets:", "7 学科标准检索式：")}
+          </span>
+          {RESEARCH_DOMAINS.map((d) => {
+            const p = DOMAIN_BOOLEAN_PRESETS[d.id];
+            return (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => {
+                  onChangeQueryText(p.query);
+                  onToast(t(`Đã nạp mẫu ${d.shortVi}`, `Loaded ${d.shortEn} preset`, `已加载${d.shortZh}检索式`));
+                }}
+                className={`px-2.5 py-1 rounded-lg border font-semibold cursor-pointer transition ${
+                  d.id === domainId
+                    ? "bg-teal-50 dark:bg-teal-950/50 border-teal-400 text-teal-800 dark:text-teal-200"
+                    : "bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-teal-400"
+                }`}
+              >
+                {t(d.shortVi, d.shortEn, d.shortZh)}
+              </button>
+            );
+          })}
+        </div>
 
         <SeedAndSnowballPanel
           languageMode={activeLang}

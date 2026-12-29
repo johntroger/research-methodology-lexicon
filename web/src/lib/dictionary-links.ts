@@ -333,6 +333,7 @@ export const MARKETING_LAB_DICTIONARY_LINKS: Record<
   ],
   boolean: [
     { slug: "boolean-search-strategy", labelVi: "Boolean Search Strategy", labelEn: "Boolean Search Strategy", labelZh: "Boolean 布尔检索策略" },
+    { slug: "press-2015-search-peer-review", labelVi: "PRESS 2015 Audit", labelEn: "PRESS 2015 Audit", labelZh: "PRESS 2015 检索审计" },
     { slug: "seed-paper-validation", labelVi: "Seed Paper Validation", labelEn: "Seed Paper Validation", labelZh: "种子文献召回验证" },
     { slug: "prisma-s-search-reporting", labelVi: "PRISMA-S Search Reporting", labelEn: "PRISMA-S", labelZh: "PRISMA-S 检索报告" },
     { slug: "snowballing-citation-chaining", labelVi: "Snowballing (Citation Chaining)", labelEn: "Snowballing", labelZh: "滚雪球引文追踪" },
