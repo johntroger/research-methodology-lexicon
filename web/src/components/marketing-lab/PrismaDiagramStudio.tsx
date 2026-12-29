@@ -1,7 +1,18 @@
 "use client";
 
 import React, { useMemo, useState, useEffect } from "react";
-import { Download, Copy, Check, FileCode2, Image as ImageIcon } from "lucide-react";
+import {
+  Download,
+  Copy,
+  Check,
+  FileCode2,
+  Image as ImageIcon,
+  Plus,
+  Trash2,
+  CheckCircle2,
+  AlertTriangle,
+  Sparkles,
+} from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
 import {
@@ -15,6 +26,7 @@ interface PrismaDiagramStudioProps {
   languageMode: SupportedLanguage;
   initialIdentified?: number;
   initialDuplicates?: number;
+  initialAutomationIneligible?: number;
   initialRetracted?: number;
   initialIncluded?: number;
   initialExcluded?: number;
@@ -38,6 +50,7 @@ export default function PrismaDiagramStudio({
   languageMode,
   initialIdentified = 0,
   initialDuplicates = 0,
+  initialAutomationIneligible = 0,
   initialRetracted = 0,
   initialIncluded = 0,
   initialExcluded = 0,
@@ -67,16 +80,101 @@ export default function PrismaDiagramStudio({
 
   useEffect(() => {
     if (initialIdentified > 0) {
-      const screened = Math.max(0, initialIdentified - initialDuplicates - initialRetracted);
+      const screened = Math.max(
+        0,
+        initialIdentified - initialDuplicates - initialAutomationIneligible - initialRetracted
+      );
       setState((prev) => ({
         ...prev,
         dbIdentified: initialIdentified,
         duplicatesRemoved: initialDuplicates,
+        automationIneligible: initialAutomationIneligible,
         retractedRemoved: initialRetracted,
         recordsScreened: screened,
       }));
     }
-  }, [initialIdentified, initialDuplicates, initialRetracted]);
+  }, [initialIdentified, initialDuplicates, initialAutomationIneligible, initialRetracted]);
+
+  const arithmeticAudit = useMemo(() => {
+    const totalId = state.dbIdentified + state.otherIdentified;
+    const totalRemoved =
+      state.duplicatesRemoved + state.automationIneligible + state.retractedRemoved;
+    const expectedScreened = Math.max(0, totalId - totalRemoved);
+    const expectedFullText = Math.max(
+      0,
+      state.recordsScreened - state.recordsExcludedTitleAbs - state.reportsNotRetrieved
+    );
+    const totalFtExcluded = state.exclusionReasons.reduce((s, r) => s + r.count, 0);
+    const expectedIncluded = Math.max(0, state.reportsAssessedFullText - totalFtExcluded);
+
+    const issues: string[] = [];
+    if (state.recordsScreened !== expectedScreened) {
+      issues.push(
+        t(
+          `Screened (${state.recordsScreened}) ≠ Identified (${totalId}) − Removed (${totalRemoved}) = ${expectedScreened}`,
+          `Screened (${state.recordsScreened}) ≠ Identified (${totalId}) − Removed (${totalRemoved}) = ${expectedScreened}`,
+          `初筛数 (${state.recordsScreened}) ≠ 总识别 (${totalId}) − 剔除 (${totalRemoved}) = ${expectedScreened}`
+        )
+      );
+    }
+    if (state.reportsAssessedFullText !== expectedFullText) {
+      issues.push(
+        t(
+          `Full-text (${state.reportsAssessedFullText}) ≠ Screened (${state.recordsScreened}) − Excluded Ti/Ab (${state.recordsExcludedTitleAbs}) − Not Retrieved (${state.reportsNotRetrieved}) = ${expectedFullText}`,
+          `Full-text (${state.reportsAssessedFullText}) ≠ Screened (${state.recordsScreened}) − Excluded Ti/Ab (${state.recordsExcludedTitleAbs}) − Not Retrieved (${state.reportsNotRetrieved}) = ${expectedFullText}`,
+          `全文评估 (${state.reportsAssessedFullText}) ≠ 初筛 (${state.recordsScreened}) − 初筛排除 (${state.recordsExcludedTitleAbs}) − 未获取 (${state.reportsNotRetrieved}) = ${expectedFullText}`
+        )
+      );
+    }
+    if (state.studiesIncluded !== expectedIncluded) {
+      issues.push(
+        t(
+          `Included (${state.studiesIncluded}) ≠ Full-text (${state.reportsAssessedFullText}) − Excluded w/ Reasons (${totalFtExcluded}) = ${expectedIncluded}`,
+          `Included (${state.studiesIncluded}) ≠ Full-text (${state.reportsAssessedFullText}) − Excluded w/ Reasons (${totalFtExcluded}) = ${expectedIncluded}`,
+          `最终纳入 (${state.studiesIncluded}) ≠ 全文评估 (${state.reportsAssessedFullText}) − 全文排除 (${totalFtExcluded}) = ${expectedIncluded}`
+        )
+      );
+    }
+    return {
+      isValid: issues.length === 0,
+      issues,
+      expectedScreened,
+      expectedFullText,
+      expectedIncluded,
+    };
+  }, [state, languageMode]);
+
+  const handleAutoBalance = () => {
+    setState((prev) => {
+      const screened = Math.max(
+        0,
+        prev.dbIdentified +
+          prev.otherIdentified -
+          prev.duplicatesRemoved -
+          prev.automationIneligible -
+          prev.retractedRemoved
+      );
+      const ft = Math.max(
+        0,
+        screened - prev.recordsExcludedTitleAbs - prev.reportsNotRetrieved
+      );
+      const ftExcl = prev.exclusionReasons.reduce((s, r) => s + r.count, 0);
+      const inc = Math.max(0, ft - ftExcl);
+      return {
+        ...prev,
+        recordsScreened: screened,
+        reportsAssessedFullText: ft,
+        studiesIncluded: inc,
+      };
+    });
+    onToast(
+      t(
+        "Đã cân bằng tự động 100% phương trình số học PRISMA 2020!",
+        "Auto-balanced all PRISMA 2020 arithmetic equations!",
+        "已自动配平全部 PRISMA 2020 流程数量！"
+      )
+    );
+  };
 
   const [codeTab, setCodeTab] = useState<"preview" | "mermaid" | "tikz">("preview");
   const [copied, setCopied] = useState(false);
@@ -199,14 +297,55 @@ export default function PrismaDiagramStudio({
       <div className="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Controls */}
         <div className="lg:col-span-4 space-y-3 text-xs">
+          {/* PRISMA Arithmetic Validator */}
+          <div
+            className={`p-3 rounded-xl border space-y-2 ${
+              arithmeticAudit.isValid
+                ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900 text-emerald-900 dark:text-emerald-200"
+                : "bg-amber-50/80 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-200"
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 font-bold">
+              <span className="inline-flex items-center gap-1.5">
+                {arithmeticAudit.isValid ? (
+                  <CheckCircle2 size={14} className="text-emerald-600" />
+                ) : (
+                  <AlertTriangle size={14} className="text-amber-600" />
+                )}
+                {arithmeticAudit.isValid
+                  ? t("Số học PRISMA chuẩn 100%", "PRISMA Arithmetic Valid", "PRISMA 数量核验通过")
+                  : t("Lệch số học PRISMA", "PRISMA Arithmetic Mismatch", "PRISMA 数量不平")}
+              </span>
+              {!arithmeticAudit.isValid && (
+                <button
+                  type="button"
+                  onClick={handleAutoBalance}
+                  className="px-2 py-0.5 rounded-md bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Sparkles size={10} />
+                  {t("Cân bằng", "Auto-Balance", "一键配平")}
+                </button>
+              )}
+            </div>
+            {!arithmeticAudit.isValid && (
+              <ul className="space-y-0.5 text-[11px] font-mono">
+                {arithmeticAudit.issues.map((iss, idx) => (
+                  <li key={idx}>• {iss}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+
           <div className="grid grid-cols-2 gap-2.5">
             {[
               { k: "dbIdentified", vi: "CSDL (Scopus/WoS)", en: "Databases (n)", zh: "数据库检索 (n)" },
               { k: "otherIdentified", vi: "Snowballing/Khác", en: "Other methods (n)", zh: "滚雪球/其他 (n)" },
               { k: "duplicatesRemoved", vi: "Trùng lặp đã xóa", en: "Duplicates removed", zh: "去重剔除" },
+              { k: "automationIneligible", vi: "Lọc tự động (Năm/AB)", en: "Auto-filtered", zh: "自动过滤剔除" },
               { k: "retractedRemoved", vi: "Bài bị rút (Retracted)", en: "Retracted removed", zh: "撤稿剔除" },
               { k: "recordsScreened", vi: "Sàng lọc Tiêu đề/AB", en: "Records screened", zh: "标题摘要筛选" },
               { k: "recordsExcludedTitleAbs", vi: "Loại Tiêu đề/AB", en: "Excluded (Ti/Ab)", zh: "初筛排除" },
+              { k: "reportsNotRetrieved", vi: "Thiếu toàn văn", en: "Not retrieved", zh: "未获取全文" },
               { k: "reportsAssessedFullText", vi: "Đọc toàn văn", en: "Full-text assessed", zh: "全文评估" },
               { k: "studiesIncluded", vi: "Bài đưa vào Tổng quan", en: "Studies included", zh: "最终纳入" },
             ].map((item) => (
@@ -228,11 +367,29 @@ export default function PrismaDiagramStudio({
           </div>
 
           <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
-            <div className="font-bold text-slate-700 dark:text-slate-200">
-              {t("Lý do loại ở vòng Toàn văn:", "Full-text exclusion reasons:", "全文排除理由：")}
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-bold text-slate-700 dark:text-slate-200">
+                {t("Lý do loại ở vòng Toàn văn:", "Full-text exclusion reasons:", "全文排除理由：")}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setState((prev) => ({
+                    ...prev,
+                    exclusionReasons: [
+                      ...prev.exclusionReasons,
+                      { reason: "Other reason", count: 0 },
+                    ],
+                  }))
+                }
+                className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold inline-flex items-center gap-0.5 cursor-pointer"
+              >
+                <Plus size={11} />
+                {t("Thêm", "Add", "新增")}
+              </button>
             </div>
             {state.exclusionReasons.map((r, idx) => (
-              <div key={idx} className="flex gap-1.5">
+              <div key={idx} className="flex gap-1.5 items-center">
                 <input
                   type="text"
                   value={r.reason}
@@ -254,6 +411,21 @@ export default function PrismaDiagramStudio({
                   }}
                   className="w-16 px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-xs"
                 />
+                {state.exclusionReasons.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setState((prev) => ({
+                        ...prev,
+                        exclusionReasons: prev.exclusionReasons.filter((_, i) => i !== idx),
+                      }))
+                    }
+                    className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
+                    aria-label="Remove reason"
+                  >
+                    <Trash2 size={12} />
+                  </button>
+                )}
               </div>
             ))}
           </div>

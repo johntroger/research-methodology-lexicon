@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import {
   Upload,
   Download,
@@ -12,6 +12,10 @@ import {
   Tags,
   ShieldAlert,
   Loader2,
+  Filter,
+  Plus,
+  Search,
+  FileText,
 } from "lucide-react";
 import { tx, type SupportedLanguage } from "@/lib/i18n";
 import GlossaryLink from "@/components/GlossaryLink";
@@ -19,6 +23,7 @@ import PrismaDiagramStudio from "@/components/marketing-lab/PrismaDiagramStudio"
 import {
   ParsedBibRecord,
   ScreeningDoc,
+  ThesaurusPair,
   SAMPLE_SCOPUS_WOS_RECORDS,
   parseBibOrCsvFile,
   deduplicateAndAuditRecords,
@@ -60,10 +65,30 @@ export default function DataCleaningPrismaView({
   const [retractionLoading, setRetractionLoading] = useState(false);
   const [retractedDois, setRetractedDois] = useState<Record<string, boolean>>({});
 
+  // Interactive Pre-Screening Filters
+  const [filterYearFrom, setFilterYearFrom] = useState<number>(2000);
+  const [filterYearTo, setFilterYearTo] = useState<number>(2026);
+  const [excludeMissingAbstract, setExcludeMissingAbstract] = useState<boolean>(false);
+  const [excludeRetracted, setExcludeRetracted] = useState<boolean>(true);
+  const [searchCorpus, setSearchCorpus] = useState<string>("");
+
+  // Interactive VOSviewer Thesaurus Editor
+  const [customThesaurus, setCustomThesaurus] = useState<ThesaurusPair[]>([]);
+  const [newLabel, setNewLabel] = useState("");
+  const [newReplaceBy, setNewReplaceBy] = useState("");
+
   const audit = useMemo(() => {
     if (records.length === 0) return null;
     return deduplicateAndAuditRecords(records);
   }, [records]);
+
+  useEffect(() => {
+    if (audit) {
+      setCustomThesaurus(audit.thesaurusPairs);
+    } else {
+      setCustomThesaurus([]);
+    }
+  }, [audit]);
 
   const retractedCount = useMemo(() => {
     if (!audit) return 0;
@@ -71,6 +96,86 @@ export default function DataCleaningPrismaView({
       (r) => r.doi && retractedDois[r.doi.toLowerCase().trim()]
     ).length;
   }, [audit, retractedDois]);
+
+  const { filteredRecords, autoFilteredCount, retractedRemovedCount } = useMemo(() => {
+    if (!audit) {
+      return { filteredRecords: [] as ParsedBibRecord[], autoFilteredCount: 0, retractedRemovedCount: 0 };
+    }
+    let autoRemoved = 0;
+    let retractedRemoved = 0;
+    const q = searchCorpus.trim().toLowerCase();
+    const kept: ParsedBibRecord[] = [];
+
+    for (const r of audit.uniqueRecords) {
+      const isRet = Boolean(r.doi && retractedDois[r.doi.toLowerCase().trim()]);
+      if (excludeRetracted && isRet) {
+        retractedRemoved++;
+        continue;
+      }
+      const yr = Number(r.year);
+      if (Number.isFinite(yr) && yr > 0 && (yr < filterYearFrom || yr > filterYearTo)) {
+        autoRemoved++;
+        continue;
+      }
+      if (excludeMissingAbstract && (!r.abstract || r.abstract.trim().length < 20)) {
+        autoRemoved++;
+        continue;
+      }
+      if (
+        q &&
+        !`${r.title} ${r.authors} ${r.journal} ${r.keywords}`.toLowerCase().includes(q)
+      ) {
+        continue;
+      }
+      kept.push(r);
+    }
+    return {
+      filteredRecords: kept,
+      autoFilteredCount: autoRemoved,
+      retractedRemovedCount: retractedRemoved,
+    };
+  }, [
+    audit,
+    retractedDois,
+    excludeRetracted,
+    filterYearFrom,
+    filterYearTo,
+    excludeMissingAbstract,
+    searchCorpus,
+  ]);
+
+  const handleExportAuditReport = () => {
+    if (!audit) return;
+    const md = [
+      "# Bibliographic Deduplication & Metadata Audit Report (PRISMA 2020)",
+      `- **Date**: ${new Date().toISOString().slice(0, 10)}`,
+      `- **Records Identified**: ${audit.identifiedTotal}`,
+      `- **Duplicates Removed** (Tier-1 DOI + Tier-2 Fuzzy Title >= 0.90): ${audit.duplicatesRemoved}`,
+      `- **Auto-Filtered (Year ${filterYearFrom}–${filterYearTo}${excludeMissingAbstract ? ", Missing Abstract" : ""})**: ${autoFilteredCount}`,
+      `- **Retracted Papers Removed**: ${retractedRemovedCount}`,
+      `- **Final Unique Corpus Ready for Screening**: ${filteredRecords.length}`,
+      "",
+      "## Metadata Completeness",
+      `| Field | Completeness (%) |`,
+      `| :--- | :---: |`,
+      `| DOI | ${audit.completeness.doiPct}% |`,
+      `| Abstract | ${audit.completeness.abstractPct}% |`,
+      `| Keywords | ${audit.completeness.keywordsPct}% |`,
+      `| Cited References (CR) | ${audit.completeness.referencesPct}% |`,
+      `| Publication Year | ${audit.completeness.yearPct}% |`,
+      "",
+      `## VOSviewer Thesaurus Pairs (${customThesaurus.length})`,
+      ...customThesaurus.map((tp) => `- \`${tp.label}\` -> \`${tp.replaceBy}\``),
+    ].join("\n");
+    downloadBlob(md, "PRISMA_Metadata_Audit_Report.md", "text/markdown;charset=utf-8;");
+    onToast(
+      t(
+        "Đã xuất Báo cáo Kiểm toán Metadata & Khử trùng (.md)!",
+        "Exported Metadata & Deduplication Audit Report (.md)!",
+        "已导出元数据与去重审计报告（.md）！"
+      )
+    );
+  };
 
   const handleRetractionCheck = async () => {
     if (!audit) return;
@@ -427,6 +532,200 @@ export default function DataCleaningPrismaView({
               </div>
             </div>
 
+            {/* Interactive Pre-Screening Filter Bar */}
+            <div className="p-4 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-900/60 space-y-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold text-teal-900 dark:text-teal-200 inline-flex items-center gap-1.5">
+                  <Filter size={13} />
+                  <span>
+                    {t(
+                      `Bộ lọc Tự động Trước Sàng lọc · Còn ${filteredRecords.length}/${audit.uniqueRecords.length} bài sạch`,
+                      `Pre-Screening Automation Filters · ${filteredRecords.length}/${audit.uniqueRecords.length} clean records`,
+                      `预筛选自动化过滤器 · 剩余 ${filteredRecords.length}/${audit.uniqueRecords.length} 篇`
+                    )}
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono text-teal-700 dark:text-teal-300">
+                  {t(
+                    `Loại tự động: −${autoFilteredCount} · Retracted: −${retractedRemovedCount}`,
+                    `Auto-filtered: −${autoFilteredCount} · Retracted: −${retractedRemovedCount}`,
+                    `自动剔除：−${autoFilteredCount} · 撤稿剔除：−${retractedRemovedCount}`
+                  )}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="inline-flex items-center gap-1.5">
+                  <span className="font-semibold text-slate-600 dark:text-slate-300">
+                    {t("Năm:", "Years:", "年份：")}
+                  </span>
+                  <input
+                    type="number"
+                    value={filterYearFrom}
+                    onChange={(e) => setFilterYearFrom(Number(e.target.value) || 1990)}
+                    className="w-20 px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-xs"
+                  />
+                  <span>–</span>
+                  <input
+                    type="number"
+                    value={filterYearTo}
+                    onChange={(e) => setFilterYearTo(Number(e.target.value) || 2026)}
+                    className="w-20 px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-xs"
+                  />
+                </label>
+
+                <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={excludeMissingAbstract}
+                    onChange={(e) => setExcludeMissingAbstract(e.target.checked)}
+                    className="accent-teal-600"
+                  />
+                  <span>{t("Loại bài thiếu Abstract", "Drop missing Abstract", "剔除无摘要文献")}</span>
+                </label>
+
+                <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={excludeRetracted}
+                    onChange={(e) => setExcludeRetracted(e.target.checked)}
+                    className="accent-rose-600"
+                  />
+                  <span>{t("Loại bài bị rút (Retracted)", "Drop Retracted papers", "剔除撤稿文献")}</span>
+                </label>
+
+                <div className="flex-1 min-w-[180px] flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                  <Search size={12} className="text-slate-400" />
+                  <input
+                    type="text"
+                    value={searchCorpus}
+                    onChange={(e) => setSearchCorpus(e.target.value)}
+                    placeholder={t("Lọc tiêu đề, tạp chí, từ khóa...", "Search title, journal, keyword...", "搜索标题、期刊、关键词...")}
+                    className="w-full bg-transparent text-xs focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive VOSviewer Thesaurus Editor */}
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5">
+                  <Tags size={13} className="text-amber-600" />
+                  <span>
+                    {t(
+                      `Trình Chỉnh sửa Thesaurus VOSviewer (${customThesaurus.length} cặp gộp đồng nghĩa)`,
+                      `Interactive VOSviewer Thesaurus Editor (${customThesaurus.length} merge rules)`,
+                      `交互式 VOSviewer 同义词表编辑器（${customThesaurus.length} 条规则）`
+                    )}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <input
+                    type="text"
+                    value={newLabel}
+                    onChange={(e) => setNewLabel(e.target.value)}
+                    placeholder="label (e.g. e-commerce)"
+                    className="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-mono w-40"
+                  />
+                  <span>→</span>
+                  <input
+                    type="text"
+                    value={newReplaceBy}
+                    onChange={(e) => setNewReplaceBy(e.target.value)}
+                    placeholder="replace by (ecommerce)"
+                    className="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-mono w-40"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!newLabel.trim() || !newReplaceBy.trim()) return;
+                      setCustomThesaurus((prev) => [
+                        ...prev,
+                        {
+                          label: newLabel.trim().toLowerCase(),
+                          replaceBy: newReplaceBy.trim().toLowerCase(),
+                          reason: "custom-rule",
+                        },
+                      ]);
+                      setNewLabel("");
+                      setNewReplaceBy("");
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Plus size={11} />
+                    {t("Thêm cặp", "Add", "添加")}
+                  </button>
+                </div>
+              </div>
+              {customThesaurus.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
+                  {customThesaurus.map((tp, idx) => (
+                    <span
+                      key={`${tp.label}-${idx}`}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px]"
+                    >
+                      <span className="text-slate-600 dark:text-slate-300">{tp.label}</span>
+                      <span className="text-slate-400">→</span>
+                      <strong className="text-emerald-700 dark:text-emerald-400">{tp.replaceBy}</strong>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCustomThesaurus((prev) => prev.filter((_, i) => i !== idx))
+                        }
+                        className="text-slate-400 hover:text-rose-600 cursor-pointer"
+                        aria-label="Remove thesaurus pair"
+                      >
+                        <Trash2 size={10} />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Clean Corpus Preview Table */}
+            {filteredRecords.length > 0 && (
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-slate-100 dark:bg-slate-950 font-bold text-slate-700 dark:text-slate-300">
+                    <tr>
+                      <th className="p-2.5">{t("Tiêu đề (Tập dữ liệu sạch)", "Title (Clean Corpus)", "标题（清洗后语料）")}</th>
+                      <th className="p-2.5 w-16">{t("Năm", "Year", "年份")}</th>
+                      <th className="p-2.5 w-44">{t("Tạp chí", "Journal", "期刊")}</th>
+                      <th className="p-2.5 w-20 text-right">{t("Trích dẫn", "Cites", "被引")}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                    {filteredRecords.slice(0, 12).map((r) => {
+                      const isRet = Boolean(r.doi && retractedDois[r.doi.toLowerCase().trim()]);
+                      return (
+                        <tr key={r.id} className="bg-white dark:bg-slate-900">
+                          <td className="p-2.5">
+                            <div className="font-semibold text-slate-900 dark:text-white line-clamp-1">
+                              {isRet && (
+                                <span className="mr-1.5 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-mono">
+                                  RETRACTED
+                                </span>
+                              )}
+                              {r.title}
+                            </div>
+                          </td>
+                          <td className="p-2.5 font-mono text-slate-500">{r.year || "n.d."}</td>
+                          <td className="p-2.5 text-slate-600 dark:text-slate-300 truncate max-w-[180px]">
+                            {r.journal || "—"}
+                          </td>
+                          <td className="p-2.5 font-mono text-right text-slate-700 dark:text-slate-300">
+                            {r.citedBy || "0"}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
             {/* Action Downloads + Handoff */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               <div className="flex flex-wrap gap-2">
@@ -434,26 +733,26 @@ export default function DataCleaningPrismaView({
                   type="button"
                   onClick={() => {
                     downloadBlob(
-                      buildCleanCsv(audit.uniqueRecords),
+                      buildCleanCsv(filteredRecords),
                       "cleaned_deduplicated_records.csv",
                       "text/csv;charset=utf-8;"
                     );
                     onToast(
-                      t("Đã tải file CSV sạch", "Exported clean CSV", "已导出清洗后的 CSV 文件")
+                      t(`Đã tải ${filteredRecords.length} bài CSV sạch`, `Exported ${filteredRecords.length} clean CSV records`, `已导出 ${filteredRecords.length} 篇清洗后 CSV`)
                     );
                   }}
                   className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <FileSpreadsheet size={14} />
-                  <span>{t("Tải CSV đã khử trùng", "Download Clean CSV", "下载去重后 CSV")}</span>
+                  <span>{t(`Tải CSV (${filteredRecords.length})`, `Clean CSV (${filteredRecords.length})`, `导出 CSV (${filteredRecords.length})`)}</span>
                 </button>
 
-                {audit.thesaurusPairs.length > 0 && (
+                {customThesaurus.length > 0 && (
                   <button
                     type="button"
                     onClick={() => {
                       downloadBlob(
-                        buildVosviewerThesaurusTxt(audit.thesaurusPairs),
+                        buildVosviewerThesaurusTxt(customThesaurus),
                         "vosviewer_thesaurus.txt",
                         "text/plain;charset=utf-8;"
                       );
@@ -476,7 +775,7 @@ export default function DataCleaningPrismaView({
                   type="button"
                   onClick={() => {
                     downloadBlob(
-                      buildCleanBibtex(audit.uniqueRecords),
+                      buildCleanBibtex(filteredRecords),
                       "clean_deduplicated_records.bib",
                       "text/plain;charset=utf-8;"
                     );
@@ -492,7 +791,7 @@ export default function DataCleaningPrismaView({
                   type="button"
                   onClick={() => {
                     downloadBlob(
-                      buildCleanRis(audit.uniqueRecords),
+                      buildCleanRis(filteredRecords),
                       "clean_deduplicated_records.ris",
                       "text/plain;charset=utf-8;"
                     );
@@ -502,6 +801,15 @@ export default function DataCleaningPrismaView({
                 >
                   <Download size={13} />
                   RIS
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleExportAuditReport}
+                  className="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <FileText size={13} />
+                  <span>{t("Báo cáo Audit (.md)", "Audit Report (.md)", "审计报告 (.md)")}</span>
                 </button>
 
                 <button
@@ -526,7 +834,7 @@ export default function DataCleaningPrismaView({
                   type="button"
                   onClick={() =>
                     onSendToScreening(
-                      audit.uniqueRecords.map((r) => ({
+                      filteredRecords.map((r) => ({
                         id: r.id,
                         title: r.title,
                         year: r.year,
@@ -541,9 +849,9 @@ export default function DataCleaningPrismaView({
                 >
                   <span>
                     {t(
-                      "Đẩy sang Xưởng Sàng lọc TF-IDF",
-                      "Send Unique Records to TF-IDF Screening",
-                      "将去重文献发送至 TF-IDF 筛选台"
+                      `Đẩy ${filteredRecords.length} bài sang Bước 04 Screening`,
+                      `Send ${filteredRecords.length} Clean Records to Step 04`,
+                      `将 ${filteredRecords.length} 篇送入步骤 04 筛选`
                     )}
                   </span>
                   <ArrowRight size={14} />
@@ -560,7 +868,8 @@ export default function DataCleaningPrismaView({
           languageMode={languageMode}
           initialIdentified={audit?.identifiedTotal || 0}
           initialDuplicates={audit?.duplicatesRemoved || 0}
-          initialRetracted={retractedCount}
+          initialAutomationIneligible={autoFilteredCount}
+          initialRetracted={retractedRemovedCount}
           onToast={onToast}
         />
       </div>
