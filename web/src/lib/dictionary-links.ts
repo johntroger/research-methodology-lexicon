@@ -470,3 +470,79 @@ export const EXPERIMENT_LAB_DICTIONARY_LINKS: Record<
     { slug: "rebuttal-response-to-reviewers", labelVi: "Ma trận Phản biện R2", labelEn: "Reviewer-2 Rebuttal Matrix", labelZh: "审稿意见回复矩阵" },
   ],
 };
+
+export type AcademySectionId =
+  | "roadmap"
+  | "courses"
+  | "books"
+  | "practice"
+  | "articles"
+  | "anatomy"
+  | "templates";
+
+/** Dictionary concepts linked inside Research Academy (/hoc-vien) by active section */
+export const ACADEMY_DICTIONARY_LINKS: Record<
+  AcademySectionId,
+  DictionaryLinkItem[]
+> = {
+  roadmap: [
+    { slug: "research-onion", labelVi: "Research Onion (Saunders)", labelEn: "Research Onion (Saunders)", labelZh: "研究洋葱模型 (Saunders)" },
+    { slug: "research-proposal", labelVi: "Đề cương Nghiên cứu", labelEn: "Research Proposal", labelZh: "研究计划书 (开题报告)" },
+    { slug: "research-gap", labelVi: "Khoảng trống Nghiên cứu", labelEn: "Research Gap", labelZh: "研究空白 (Research Gap)" },
+    { slug: "conceptual-framework-vs-theoretical-framework", labelVi: "Khung Lý thuyết vs Khái niệm", labelEn: "Theoretical vs Conceptual Framework", labelZh: "理论框架与概念框架" },
+    { slug: "falsificationism", labelVi: "Khả năng Bác bỏ (Popper)", labelEn: "Falsificationism (Popper)", labelZh: "可证伪性 (Popper)" },
+    { slug: "preregistration", labelVi: "Tiền đăng ký (OSF)", labelEn: "Preregistration (OSF)", labelZh: "研究预注册 (OSF)" },
+  ],
+  courses: [
+    { slug: "positivism", labelVi: "Chủ nghĩa Thực chứng", labelEn: "Positivism", labelZh: "实证主义" },
+    { slug: "critical-realism", labelVi: "Hiện thực Phê phán", labelEn: "Critical Realism", labelZh: "批判实在论" },
+    { slug: "pragmatism", labelVi: "Chủ nghĩa Thực dụng", labelEn: "Pragmatism", labelZh: "实用主义范式" },
+    { slug: "mixed-methods-research", labelVi: "Phương pháp Hỗn hợp", labelEn: "Mixed Methods Research", labelZh: "混合方法研究" },
+    { slug: "construct-validity", labelVi: "Độ giá trị Khái niệm", labelEn: "Construct Validity", labelZh: "构念效度" },
+    { slug: "internal-validity", labelVi: "Độ giá trị Nội tại", labelEn: "Internal Validity", labelZh: "内部效度" },
+    { slug: "external-validity", labelVi: "Độ giá trị Ngoại tại", labelEn: "External Validity", labelZh: "外部效度" },
+  ],
+  books: [
+    { slug: "partial-least-squares-sem-pls-sem", labelVi: "PLS-SEM (Hair et al.)", labelEn: "PLS-SEM (Hair et al.)", labelZh: "PLS-SEM (Hair 等)" },
+    { slug: "covariance-based-sem-cb-sem", labelVi: "CB-SEM (Kline)", labelEn: "CB-SEM (Kline)", labelZh: "CB-SEM (Kline)" },
+    { slug: "difference-in-differences", labelVi: "DID & Kinh tế lượng", labelEn: "DID & Econometrics", labelZh: "双重差分与计量经济学" },
+    { slug: "two-stage-least-squares", labelVi: "Biến công cụ 2SLS", labelEn: "2SLS Instrumental Variables", labelZh: "两阶段最小二乘 (2SLS)" },
+    { slug: "gioia-methodology", labelVi: "Phương pháp Gioia", labelEn: "Gioia Methodology", labelZh: "Gioia 质性归纳法" },
+    { slug: "case-study", labelVi: "Nghiên cứu Tình huống (Yin)", labelEn: "Case Study Research (Yin)", labelZh: "案例研究法 (Yin)" },
+    { slug: "systematic-literature-review", labelVi: "Tổng quan Hệ thống (SLR)", labelEn: "Systematic Literature Review", labelZh: "系统文献综述 (SLR)" },
+  ],
+  practice: [
+    { slug: "p-hacking", labelVi: "Bẫy p-Hacking", labelEn: "p-Hacking Trap", labelZh: "p 值操纵陷阱" },
+    { slug: "harking-hypothesizing-after-results-are-known", labelVi: "Bẫy HARKing", labelEn: "HARKing Fallacy", labelZh: "事后设假 (HARKing)" },
+    { slug: "common-method-bias", labelVi: "Common Method Bias (CMB)", labelEn: "Common Method Bias (CMB)", labelZh: "共同方法偏差 (CMB)" },
+    { slug: "endogeneity", labelVi: "Tính nội sinh (Endogeneity)", labelEn: "Endogeneity", labelZh: "内生性 (Endogeneity)" },
+    { slug: "discriminant-validity-htmt", labelVi: "Chỉ số HTMT", labelEn: "HTMT Discriminant Validity", labelZh: "HTMT 判别效度" },
+    { slug: "cronbachs-alpha", labelVi: "Cronbach's Alpha", labelEn: "Cronbach's Alpha", labelZh: "Cronbach's α 信度" },
+    { slug: "sample-size-determination-via-power-analysis", labelVi: "Phân tích Lực thống kê", labelEn: "Statistical Power Analysis", labelZh: "统计功效分析" },
+  ],
+  articles: [
+    { slug: "research-gap", labelVi: "Xác lập Research Gap", labelEn: "Establishing Research Gaps", labelZh: "确立研究空白" },
+    { slug: "mediating-variable", labelVi: "Biến Trung gian (Mediator)", labelEn: "Mediating Variable", labelZh: "中介变量 (Mediator)" },
+    { slug: "moderating-variable", labelVi: "Biến Điều tiết (Moderator)", labelEn: "Moderating Variable", labelZh: "调节变量 (Moderator)" },
+    { slug: "common-method-bias", labelVi: "Kiểm soát CMB", labelEn: "Controlling CMB", labelZh: "控制共同方法偏差" },
+    { slug: "endogeneity", labelVi: "Xử lý Nội sinh", labelEn: "Addressing Endogeneity", labelZh: "内生性识别与治理" },
+    { slug: "rebuttal-response-to-reviewers", labelVi: "Phản hồi Phản biện (R&R)", labelEn: "Response to Reviewers (R&R)", labelZh: "审稿意见回复 (R&R)" },
+    { slug: "jars-quant-reporting-standards", labelVi: "Chuẩn JARS-Quant", labelEn: "JARS-Quant Standards", labelZh: "JARS-Quant 报告准则" },
+  ],
+  anatomy: [
+    { slug: "imrad-structure", labelVi: "Cấu trúc IMRaD", labelEn: "IMRaD Structure", labelZh: "IMRaD 论文结构" },
+    { slug: "research-gap", labelVi: "Khoảng trống Lý thuyết", labelEn: "Theoretical Research Gap", labelZh: "理论空白界定" },
+    { slug: "desk-rejection-desk-reject", labelVi: "Chống Desk-Reject", labelEn: "Preventing Desk Rejection", labelZh: "防范编辑直接拒稿" },
+    { slug: "spar-4-slr-protocol", labelVi: "Giao thức SPAR-4-SLR", labelEn: "SPAR-4-SLR Protocol", labelZh: "SPAR-4-SLR 综述协议" },
+    { slug: "prisma-2020-statement", labelVi: "PRISMA 2020", labelEn: "PRISMA 2020", labelZh: "PRISMA 2020" },
+    { slug: "jars-quant-reporting-standards", labelVi: "JARS-Quant", labelEn: "JARS-Quant", labelZh: "JARS-Quant 规范" },
+  ],
+  templates: [
+    { slug: "research-proposal", labelVi: "Mẫu Đề cương Nghiên cứu", labelEn: "Research Proposal Blueprint", labelZh: "开题报告模板" },
+    { slug: "imrad-structure", labelVi: "Dàn ý IMRaD Q1", labelEn: "IMRaD Manuscript Outline", labelZh: "IMRaD 论文提纲" },
+    { slug: "finer-criteria", labelVi: "Tiêu chuẩn FINER", labelEn: "FINER Feasibility Criteria", labelZh: "FINER 选题评估标准" },
+    { slug: "desk-rejection-desk-reject", labelVi: "Bảng kiểm Desk-Reject", labelEn: "Desk-Rejection Rubric", labelZh: "Desk-Reject 自查量表" },
+    { slug: "manuscript-pre-submission-audit", labelVi: "Kiểm toán Trước nộp", labelEn: "Pre-Submission Audit", labelZh: "投稿前综合审计" },
+    { slug: "statcheck-statistical-consistency", labelVi: "Nhất quán Statcheck APA", labelEn: "APA Statcheck Consistency", labelZh: "APA Statcheck 核验" },
+  ],
+};

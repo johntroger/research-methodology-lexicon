@@ -680,3 +680,62 @@ test("internal-link-engine (Suite 4): Future content automatically receives >= m
   );
   assert.equal(graph.stats.orphanCount, 0, "Adding future content must keep orphanCount === 0");
 });
+
+test("research-academy (/hoc-vien): 7 modules, rubric=100, verified lexicon slugs & trilingual purity", async () => {
+  const m1 = await import("../src/lib/academy/academy-types-roadmap.ts");
+  const m2 = await import("../src/lib/academy/academy-books-data.ts");
+  const m3 = await import("../src/lib/academy/academy-practice-data.ts");
+  const m4 = await import("../src/lib/academy/academy-articles-anatomy-templates.ts");
+
+  assert.equal(m1.ACADEMY_SECTIONS.length, 7, "Must define 7 Academy subpages");
+  assert.equal(m1.LEARNING_PATHS.length, 4, "Must define 4 staged learning paths");
+  assert.ok(m1.ACADEMY_COURSES.length >= 6, "Expected >= 6 open interactive courses");
+  assert.ok(m2.ACADEMY_BOOKS.length >= 16, "Expected >= 16 canonical books");
+  assert.equal(m3.PRACTICE_MCQ_BANK.length, 20, "Expected 20 diagnostic MCQs");
+  assert.equal(m3.REVIEWER2_FLAW_CASES.length, 8, "Expected 8 Reviewer-2 flaw cases");
+  assert.equal(m3.METHODOLOGY_FLASHCARDS.length, 16, "Expected 16 flashcards");
+  assert.equal(m4.ACADEMY_ARTICLES.length, 8, "Expected 8 scholarly methodology articles");
+  assert.equal(m4.Q1_PAPER_ANATOMY_TRACKS.length, 4, "Expected 4 Q1 paper anatomy tracks");
+
+  const rubricSum = m4.PRE_SUBMISSION_RUBRIC.reduce((acc, r) => acc + r.weight, 0);
+  assert.equal(rubricSum, 100, `Pre-submission rubric weights must total 100, got ${rubricSum}`);
+
+  for (const q of m3.PRACTICE_MCQ_BANK) {
+    assert.equal(q.options.length, 4);
+    assert.ok(q.correctIndex >= 0 && q.correctIndex < 4);
+  }
+  for (const fc of m3.REVIEWER2_FLAW_CASES) {
+    assert.equal(fc.options.length, 3);
+    assert.ok(fc.correctIndex >= 0 && fc.correctIndex < 3);
+  }
+
+  const litePath = path.join(WEB_ROOT, "public", "data", "lexicon_index.json");
+  const indexIds = new Set(
+    JSON.parse(fs.readFileSync(litePath, "utf8")).terms.map((t) => t.id)
+  );
+  const vnRe =
+    /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
+  const cjkRe = /[\u4e00-\u9fff]/;
+
+  const verifyNode = (node, label) => {
+    if (!node || typeof node !== "object") return;
+    if (typeof node.vi === "string" && typeof node.en === "string" && typeof node.zh === "string") {
+      assert.ok(!cjkRe.test(node.vi), `VI contains CJK at ${label}`);
+      assert.ok(!vnRe.test(node.en) && !cjkRe.test(node.en), `EN impure at ${label}: ${node.en}`);
+      assert.ok(!vnRe.test(node.zh) && cjkRe.test(node.zh), `ZH impure at ${label}: ${node.zh}`);
+    }
+    if (typeof node.dictionarySlug === "string") {
+      assert.ok(indexIds.has(node.dictionarySlug), `Missing slug ${node.dictionarySlug} at ${label}`);
+    }
+    if (Array.isArray(node.dictionarySlugs)) {
+      for (const s of node.dictionarySlugs) {
+        assert.ok(indexIds.has(s), `Missing slug ${s} at ${label}`);
+      }
+    }
+    for (const [k, v] of Object.entries(node)) {
+      verifyNode(v, `${label}.${k}`);
+    }
+  };
+
+  verifyNode({ m1, m2, m3, m4 }, "ACADEMY");
+});

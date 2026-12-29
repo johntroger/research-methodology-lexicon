@@ -31,6 +31,10 @@ import {
   TestTubeDiagonal,
   Shuffle,
   Trophy,
+  GraduationCap,
+  Award,
+  Microscope,
+  ClipboardCheck,
 } from "lucide-react";
 import {
   stripLocalePrefix,
@@ -368,7 +372,88 @@ export const EXPERIMENT_LAB_SUBITEMS: SubMenuItem[] = [
   },
 ];
 
+export const ACADEMY_SUBITEMS: SubMenuItem[] = [
+  {
+    id: "roadmap",
+    href: "/hoc-vien/lo-trinh",
+    labelVi: "01. Lộ trình Học tập",
+    labelEn: "01. Learning Paths",
+    labelZh: "01. 学习路线",
+    descVi: "Chẩn đoán 30s & 4 lộ trình Đại học -> Thạc sĩ -> Tiến sĩ -> Q1",
+    descEn: "30s diagnostic & 4 tracks from Undergrad to PhD & Scopus Q1",
+    descZh: "30 秒能力测评与本硕博至 Q1 发表四阶进阶路线",
+    icon: Compass,
+  },
+  {
+    id: "courses",
+    href: "/hoc-vien/khoa-hoc",
+    labelVi: "02. Khóa học Phương pháp",
+    labelEn: "02. Open Courses",
+    labelZh: "02. 方法课程",
+    descVi: "6 khóa tự học 24 bài giảng (lưu tiến độ) & 8 MOOC MIT/Stanford",
+    descEn: "6 interactive courses (24 lessons) & 8 MIT/Stanford/Harvard MOOCs",
+    descZh: "6 门交互课程（24 讲进度追踪）与 8 门名校免费公开课",
+    icon: GraduationCap,
+  },
+  {
+    id: "books",
+    href: "/hoc-vien/sach",
+    labelVi: "03. Sách Phương pháp",
+    labelEn: "03. Classic Books",
+    labelZh: "03. 经典书库",
+    descVi: "16 giáo trình kinh điển & Open-Access kèm APA 7th / BibTeX",
+    descEn: "16 canonical textbooks & Open-Access books with APA / BibTeX",
+    descZh: "16 部经典教材与免费开放获取专著（附一键 APA/BibTeX）",
+    icon: BookOpen,
+  },
+  {
+    id: "practice",
+    href: "/hoc-vien/luyen-tap",
+    labelVi: "04. Luyện tập Câu hỏi",
+    labelEn: "04. Practice & Quiz",
+    labelZh: "04. 题库实训",
+    descVi: "20 câu trắc nghiệm Q1, 8 hồ sơ bắt lỗi Reviewer 2 & 16 Flashcards",
+    descEn: "20 Q1 MCQs, 8 Reviewer-2 flaw cases & 16 benchmark flashcards",
+    descZh: "20 道诊断单选、8 个审稿人挑错案例与 16 张阈值闪卡",
+    icon: Award,
+  },
+  {
+    id: "articles",
+    href: "/hoc-vien/bai-viet",
+    labelVi: "05. Bài viết Học thuật",
+    labelEn: "05. Scholarly Articles",
+    labelZh: "05. 学术专栏",
+    descVi: "8 chuyên khảo toàn văn: Gap, Trung gian/Điều tiết, SEM, Nội sinh & R&R",
+    descEn: "8 full-text essays: Gaps, Mediation, SEM, Endogeneity, CMB & R&R",
+    descZh: "8 篇方法深度长文：研究空白、中介调节、SEM、内生性与 R&R",
+    icon: FileText,
+  },
+  {
+    id: "anatomy",
+    href: "/hoc-vien/giai-phau-q1",
+    labelVi: "06. Giải phẫu Bài Q1",
+    labelEn: "06. Q1 Paper Anatomy",
+    labelZh: "06. 顶刊论文解剖",
+    descVi: "X-Ray 6 mục IMRaD trên 4 khuôn mẫu bài Q1 & cảnh báo Desk-Reject",
+    descEn: "X-Ray 6 IMRaD sections across 4 Q1 genres & desk-reject alerts",
+    descZh: "逐段解剖 4 类 Q1 顶刊论文 IMRaD 结构与直接拒稿红线",
+    icon: Microscope,
+  },
+  {
+    id: "templates",
+    href: "/hoc-vien/mau-bieu",
+    labelVi: "07. Mẫu biểu & Bảo vệ",
+    labelEn: "07. Templates & Viva",
+    labelZh: "07. 模板与答辩",
+    descVi: "5 mẫu Đề cương/IMRaD/R&R, Rubric 12 mục & 10 câu hỏi Hội đồng",
+    descEn: "5 Markdown templates, 12-item readiness rubric & 10 Viva Q&As",
+    descZh: "5 套科研模板下载、12 项投稿自查量表与 10 道答辩问答",
+    icon: ClipboardCheck,
+  },
+];
+
 type DropdownMenuId =
+  | "academy"
   | "resources"
   | "marketing-lab"
   | "ai-research"
@@ -391,6 +476,19 @@ interface DropdownConfig {
 }
 
 const DROPDOWN_CONFIGS: Record<DropdownMenuId, DropdownConfig> = {
+  academy: {
+    parentHref: "/hoc-vien",
+    headerVi: "Học viện Nghiên cứu Khoa học (7 Phân hệ)",
+    headerEn: "Scientific Research Academy (7 Modules)",
+    headerZh: "科学研究方法学院（7 大实训模块）",
+    items: ACADEMY_SUBITEMS,
+    headerColor: "text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50",
+    subActiveClass: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 ring-1 ring-emerald-200 dark:ring-emerald-800",
+    subIconActive: "bg-emerald-600 text-white",
+    subIconIdle: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400",
+    mobileActiveBtn: "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800",
+    mobileSubActive: "bg-emerald-600 text-white",
+  },
   resources: {
     parentHref: "/tap-chi",
     headerVi: "Tài nguyên & Thẩm định Học thuật",
@@ -463,6 +561,7 @@ const DROPDOWN_CONFIGS: Record<DropdownMenuId, DropdownConfig> = {
 
 function isDropdownId(id: string): id is DropdownMenuId {
   return (
+    id === "academy" ||
     id === "resources" ||
     id === "marketing-lab" ||
     id === "ai-research" ||
@@ -483,6 +582,18 @@ const NAV_ITEMS = [
     activeColor:
       "bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
     iconColor: "text-blue-600 dark:text-blue-400",
+  },
+  {
+    id: "academy",
+    href: "/hoc-vien",
+    labelVi: "Học viện",
+    labelEn: "Academy",
+    labelZh: "科研学院",
+    icon: GraduationCap,
+    match: (p: string) => p.startsWith("/hoc-vien"),
+    activeColor:
+      "bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-700",
+    iconColor: "text-emerald-600 dark:text-emerald-400",
   },
   {
     id: "resources",
@@ -652,7 +763,7 @@ export default function SiteNavTabs({
               onMouseLeave={handleMouseLeave}
             >
               <div
-                className={`rounded-lg text-[11.5px] 2xl:text-xs font-semibold transition-all duration-150 flex items-center whitespace-nowrap ${
+                className={`rounded-lg text-[11px] 2xl:text-xs font-semibold transition-all duration-150 flex items-center whitespace-nowrap ${
                   isActive
                     ? item.activeColor
                     : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60"
@@ -662,10 +773,10 @@ export default function SiteNavTabs({
                   href={hrefFor(cfg.parentHref)}
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => setOpenMenu(null)}
-                  className="pl-1.5 2xl:pl-2.5 pr-0.5 2xl:pr-1 py-1.5 flex items-center gap-1 2xl:gap-1.5"
+                  className="pl-1.5 2xl:pl-2 pr-0.5 py-1.5 flex items-center gap-1 2xl:gap-1.5"
                 >
                   <Icon
-                    size={14}
+                    size={13}
                     className={`shrink-0 ${
                       isActive
                         ? item.iconColor
@@ -688,10 +799,10 @@ export default function SiteNavTabs({
                     e.stopPropagation();
                     setOpenMenu((prev) => (prev === menuId ? null : menuId));
                   }}
-                  className="pr-1.5 pl-0.5 py-1.5 flex items-center cursor-pointer"
+                  className="pr-1 2xl:pr-1.5 pl-0.5 py-1.5 flex items-center cursor-pointer"
                 >
                   <ChevronDown
-                    size={13}
+                    size={12}
                     className={`shrink-0 transition-transform duration-150 ${
                       isOpen ? "rotate-180" : ""
                     } ${
@@ -769,14 +880,14 @@ export default function SiteNavTabs({
             href={hrefFor(item.href)}
             aria-current={isActive ? "page" : undefined}
             title={pickLabel(activeLang, item.labelVi, item.labelEn, item.labelZh)}
-            className={`px-1.5 2xl:px-2.5 py-1.5 rounded-lg text-[11.5px] 2xl:text-xs font-semibold transition-all duration-150 flex items-center gap-1 2xl:gap-1.5 whitespace-nowrap ${
+            className={`px-1.5 2xl:px-2 py-1.5 rounded-lg text-[11px] 2xl:text-xs font-semibold transition-all duration-150 flex items-center gap-1 2xl:gap-1.5 whitespace-nowrap ${
               isActive
                 ? item.activeColor
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60"
             }`}
           >
             <Icon
-              size={14}
+              size={13}
               className={`shrink-0 ${
                 isActive
                   ? item.iconColor

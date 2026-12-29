@@ -33,6 +33,7 @@ import {
   MARKETING_LAB_DICTIONARY_LINKS,
   AI_RESEARCH_DICTIONARY_LINKS,
   EXPERIMENT_LAB_DICTIONARY_LINKS,
+  ACADEMY_DICTIONARY_LINKS,
 } from "../src/lib/dictionary-links.ts";
 import { SITE_HUB_NODES } from "../src/lib/site-hub-registry.ts";
 
@@ -198,6 +199,15 @@ curatedTargetToTerms["hub-ai-research"] = [
 curatedTargetToTerms["hub-experiment-studio"] = [
   ...new Set(
     Object.values(EXPERIMENT_LAB_DICTIONARY_LINKS)
+      .flat()
+      .map((i) => i.slug)
+      .filter((s) => termIdSet.has(s))
+  ),
+];
+
+curatedTargetToTerms["hub-research-academy"] = [
+  ...new Set(
+    Object.values(ACADEMY_DICTIONARY_LINKS)
       .flat()
       .map((i) => i.slug)
       .filter((s) => termIdSet.has(s))

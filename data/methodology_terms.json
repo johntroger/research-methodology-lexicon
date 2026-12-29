@@ -87561,10 +87561,160 @@
         "experimental-design",
         "experimenter-demand-effects"
       ]
+    },
+    {
+      "id": "imrad-structure",
+      "term": "IMRaD Manuscript Structure",
+      "term_zh": "IMRaD 科技论文标准结构（引言、方法、结果与讨论）",
+      "vietnamese": "Cấu trúc bài báo khoa học IMRaD (Introduction – Methods – Results – and – Discussion)",
+      "vietnamese_variants": [
+        "IMRaD Format",
+        "Bố cục bài báo thực nghiệm IMRaD",
+        "Cấu trúc chuẩn bài báo Q1"
+      ],
+      "domain_tags": [
+        "Viết Học thuật",
+        "Xuất bản Quốc tế",
+        "Thiết kế Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Academic Writing",
+        "Scholarly Publishing",
+        "Research Design"
+      ],
+      "domain_tags_zh": [
+        "学术写作",
+        "国际学术出版",
+        "研究设计"
+      ],
+      "category": "Scholarly Publishing & Research Integrity",
+      "core_definition": "Khuôn mẫu kiến trúc chuẩn mực quốc tế cho các bài báo nghiên cứu thực nghiệm từ nửa sau thế kỷ 20, tổ chức lập luận khoa học thành bốn trụ cột tuần tự: Introduction (vấn đề & khoảng trống nghiên cứu), Methods (thiết kế, dữ liệu & chiến lược định danh), Results (kết quả kiểm định khách quan) và Discussion (diễn giải đóng góp lý thuyết, hàm ý thực tiễn & giới hạn).",
+      "core_definition_en": "The canonical architectural standard for empirical scientific manuscripts organizing scholarly inquiry into four sequential pillars: Introduction (research problem and gap), Methods (design, sampling, and identification strategy), Results (objective empirical findings), and Discussion (theoretical interpretation, practical implications, and limitations).",
+      "core_definition_zh": "国际实证学术论文通用的标准篇章架构，将科学论证组织为四个递进模块：引言（Introduction，界定研究问题与文献空白）、方法（Methods，交代研究设计、抽样与识别策略）、结果（Results，客观呈现统计或质性证据）与讨论（Discussion，阐明理论贡献、实践启示与研究局限）。",
+      "operational_mechanism": "Cấu trúc IMRaD vận hành theo hình đồng hồ cát (Hourglass Model): mở rộng từ bối cảnh học thuật chung ở đầu mục Introduction, thu hẹp tối đa vào câu hỏi nghiên cứu và thiết kế đo lường/kiểm định cụ thể ở Methods & Results, rồi mở rộng trở lại tầm khái quát hóa lý thuyết ở Discussion.",
+      "operational_mechanism_en": "Operates as an analytical hourglass: narrowing from a broad scholarly conversation in the Introduction down to focal hypotheses, identification, and tests in Methods and Results, before expanding back to generalizable theoretical contributions in the Discussion.",
+      "operational_mechanism_zh": "遵循沙漏型（Hourglass）论证逻辑：在引言开头从宏观学术对话逐步收束至核心假设，在方法与结果部分聚焦于严密的操作化与检验，最后在讨论部分重新拓展至可推广的理论贡献。",
+      "benchmarks": "• Phân bổ dung lượng chuẩn trên tạp chí Q1 (bản thảo 8.000–10.000 từ): Title & Abstract (~200–250 từ), Introduction (12–15%), Literature & Hypotheses (22–25%), Methodology (20–25%), Results & Robustness (20–22%), Discussion & Conclusion (18–22%).",
+      "benchmarks_en": "• Typical Q1 empirical word-budget allocation (8,000–10,000 words): Abstract (200–250 words), Introduction (12–15%), Theory & Hypotheses (22–25%), Methods (20–25%), Results & Robustness (20–22%), Discussion & Limitations (18–22%).",
+      "benchmarks_zh": "• Q1 实证期刊典型篇幅比例（8,000–10,000 词）：摘要（200–250 词）、引言（12–15%）、理论与假设（22–25%）、研究方法（20–25%）、结果与稳健性（20–22%）、讨论与局限（18–22%）。",
+      "pitfalls": "• Trộn lẫn bình luận chủ quan vào mục Results hoặc lặp lại nguyên văn các con số thống kê ở mục Discussion thay vì đối thoại với lý thuyết gốc đã nêu ở Introduction.",
+      "pitfalls_en": "• Injecting speculative theoretical commentary into the Results section, or merely repeating statistical numbers in the Discussion without reconnecting to the theoretical tension introduced in the Introduction.",
+      "pitfalls_zh": "• 在结果部分混入主观推论，或在讨论部分简单重复统计数字而未回应引言提出的理论张力。",
+      "seminal_citation": "Sollaci, L. B., & Pereira, M. G. (2004). The introduction, methods, results, and discussion (IMRAD) structure: A fifty-year survey. Journal of the Medical Library Association, 92(3), 364–370.",
+      "apa_reference": "Sollaci, L. B., & Pereira, M. G. (2004). The introduction, methods, results, and discussion (IMRAD) structure: A fifty-year survey. Journal of the Medical Library Association, 92(3), 364–370.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "research-gap",
+        "desk-rejection-desk-reject",
+        "manuscript-pre-submission-audit",
+        "rebuttal-response-to-reviewers"
+      ]
+    },
+    {
+      "id": "research-proposal",
+      "term": "Research Proposal",
+      "term_zh": "科学研究计划书（开题报告）",
+      "vietnamese": "Đề cương Nghiên cứu Khoa học (Research Proposal)",
+      "vietnamese_variants": [
+        "Thesis / Dissertation Proposal",
+        "Đề cương Luận văn / Luận án",
+        "Thuyết minh Đề tài Nghiên cứu"
+      ],
+      "domain_tags": [
+        "Thiết kế Nghiên cứu",
+        "Đào tạo Sau đại học",
+        "Quản trị Dự án Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Research Design",
+        "Doctoral Training",
+        "Research Planning"
+      ],
+      "domain_tags_zh": [
+        "研究设计",
+        "硕博科研训练",
+        "科研规划"
+      ],
+      "category": "Research Design & Foundations",
+      "core_definition": "Văn kiện thiết kế tiền thực nghiệm trình bày toàn diện tính cấp thiết, khoảng trống lý thuyết, câu hỏi nghiên cứu, mô hình khái niệm, phương pháp chọn mẫu, công cụ đo lường, kế hoạch phân tích dữ liệu và tuân thủ đạo đức (IRB) nhằm thuyết phục hội đồng chuyên môn hoặc quỹ tài trợ phê duyệt trước khi triển khai thu thập dữ liệu.",
+      "core_definition_en": "A formal pre-execution methodological blueprint detailing the research problem, theoretical gap, focal questions, conceptual framework, sampling plan, measurement instruments, analytical strategy, and ethical safeguards submitted for academic committee or grant approval prior to data collection.",
+      "core_definition_zh": "在正式收集数据前提交给学术委员会或资助机构审议的前置方法论蓝图，系统阐明研究问题、理论空白、核心假设、概念模型、抽样方案、测量工具、数据分析计划与伦理合规保障。",
+      "operational_mechanism": "Đóng vai trò như hợp đồng học thuật hai chiều giữa người nghiên cứu và hội đồng hướng dẫn: khóa chặt tính khả thi (tiêu chuẩn FINER), khớp nối từng câu hỏi nghiên cứu với phép kiểm định cụ thể (Alignment Matrix) và ngăn ngừa thiên lệch HARKing hoặc p-hacking về sau.",
+      "operational_mechanism_en": "Functions as a methodological contract that enforces FINER feasibility, locks an explicit alignment matrix connecting research questions to statistical or qualitative procedures, and guards against post-hoc HARKing and p-hacking.",
+      "operational_mechanism_zh": "作为研究者与指导委员会之间的学术契约，通过 FINER 可行性检验与研究问题至统计检验对齐矩阵锁定分析路径，从源头防范事后改写假设（HARKing）与 p 值操纵。",
+      "benchmarks": "• Một đề cương chuẩn sau đại học bắt buộc chứng minh tính nhất quán dọc (Vertical Alignment) giữa 5 mắt xích: Vấn đề nghiên cứu -> Khoảng trống lý thuyết -> Câu hỏi/Giả thuyết -> Thang đo/Thiết kế mẫu (kèm Power Analysis tiền định) -> Mô hình ước lượng dự kiến.",
+      "benchmarks_en": "• A rigorous graduate or grant proposal must demonstrate strict vertical alignment across Problem -> Theoretical Gap -> Research Questions/Hypotheses -> A-priori Power & Measurement Design -> Analytical Estimation Plan.",
+      "benchmarks_zh": "• 高标准硕博开题报告须呈现严密的纵向对齐：研究问题 -> 理论空白 -> 研究假设 -> 事前统计功效与测量方案 -> 预期估计与稳健性检验策略。",
+      "pitfalls": "• Đề xuất chủ đề quá rộng không khả thi trong khung thời gian khóa luận/luận án, hoặc liệt kê tên phần mềm (SPSS, SmartPLS, Stata) thay vì trình bày chiến lược định danh và kiểm soát sai số.",
+      "pitfalls_en": "• Proposing an overly broad, unfeasible scope or merely naming software packages (SPSS, SmartPLS, Stata) in lieu of specifying an identification strategy and validity controls.",
+      "pitfalls_zh": "• 选题范围过于宽泛而超出时间预算，或在方法章节仅罗列软件名称（如 SPSS、SmartPLS、Stata）却未说明因果识别策略与效度控制方案。",
+      "seminal_citation": "Creswell, J. W., & Creswell, J. D. (2023). Research design: Qualitative, quantitative, and mixed methods approaches (6th ed.). SAGE Publications.",
+      "apa_reference": "Creswell, J. W., & Creswell, J. D. (2023). Research design: Qualitative, quantitative, and mixed methods approaches (6th ed.). SAGE Publications.",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "research-gap",
+        "research-onion",
+        "preregistration",
+        "finer-criteria"
+      ]
+    },
+    {
+      "id": "jars-quant-reporting-standards",
+      "term": "JARS-Quant Reporting Standards",
+      "term_zh": "APA JARS-Quant 定量研究论文报告规范",
+      "vietnamese": "Chuẩn báo cáo bài báo định lượng JARS-Quant (APA Journal Article Reporting Standards)",
+      "vietnamese_variants": [
+        "APA JARS-Quant",
+        "Tiêu chuẩn báo cáo thống kê JARS",
+        "Journal Article Reporting Standards for Quantitative Research"
+      ],
+      "domain_tags": [
+        "Chuẩn Báo cáo Học thuật",
+        "Phương pháp Định lượng",
+        "Khoa học Mở"
+      ],
+      "domain_tags_en": [
+        "Reporting Standards",
+        "Quantitative Methodology",
+        "Open Science"
+      ],
+      "domain_tags_zh": [
+        "学术报告规范",
+        "定量研究方法",
+        "开放科学"
+      ],
+      "category": "Scholarly Publishing & Research Integrity",
+      "core_definition": "Hệ thống tiêu chuẩn báo cáo minh bạch do Hiệp hội Tâm lý học Hoa Kỳ (APA, Appelbaum et al., 2018) ban hành cho các nghiên cứu định lượng, quy định chi tiết những thông tin bắt buộc phải công bố về quy trình loại mẫu, tiền đăng ký, kiểm định giả định thống kê, độ lớn hiệu ứng (Effect sizes) và khoảng tin cậy chính xác.",
+      "core_definition_en": "Comprehensive reporting guidelines established by the American Psychological Association (Appelbaum et al., 2018) specifying mandatory methodological disclosures for quantitative manuscripts, including participant flow, preregistration status, assumption checks, exact p-values, effect sizes, and confidence intervals.",
+      "core_definition_zh": "由美国心理学会（APA，Appelbaum et al., 2018）制定的定量研究透明报告准则，明确规定论文必须披露的样本筛选流程、预注册状态、统计前提检验、精确 p 值、效应量及置信区间。",
+      "operational_mechanism": "Phân tách yêu cầu báo cáo thành bảng tiêu chuẩn cốt lõi cho mọi thiết kế định lượng kèm các mô-đun chuyên biệt cho thực nghiệm có ngẫu nhiên hóa, bán thực nghiệm, nghiên cứu dọc, mô hình cấu trúc SEM và phân tích gộp.",
+      "operational_mechanism_en": "Organizes mandatory disclosures into a universal quantitative core table supplemented by specialized modules for randomized experiments, nonrandomized designs, longitudinal studies, structural equation modeling, and replication.",
+      "operational_mechanism_zh": "将披露清单划分为适用于所有定量研究的核心模块，以及针对随机实验、非随机设计、纵向追踪、结构方程模型（SEM）与重复验证研究的专项模块。",
+      "benchmarks": "• Mọi phép kiểm định suy diễn phải báo cáo đầy đủ bộ tứ: trị số thống kê kèm bậc tự do, p-value chính xác đến 3 chữ số thập phân (trừ khi p < .001), chỉ số độ lớn hiệu ứng (Cohen d, eta-squared, f-squared, OR) và khoảng tin cậy 95% CI.",
+      "benchmarks_en": "• Every inferential test must report the test statistic with degrees of freedom, exact p-value (to 2 or 3 decimals unless p < .001), a standardized or unstandardized effect size, and its 95% confidence interval.",
+      "benchmarks_zh": "• 每项统计推断均须完整报告检验统计量与自由度、精确 p 值（保留至小数点后三位，除非 p < .001）、效应量指标（如 d、eta-squared、f-squared）以及 95% 置信区间。",
+      "pitfalls": "• Chỉ báo cáo dấu sao ý nghĩa thống kê (p < 0.05) mà bỏ qua độ lớn hiệu ứng và quy tắc loại trừ ngoại lai, khiến bài báo thất bại khi thẩm định tái lập hoặc quét Statcheck.",
+      "pitfalls_en": "• Reporting bare significance stars (p < 0.05) while omitting effect sizes, confidence intervals, and data-exclusion rules, triggering desk rejection or Statcheck inconsistencies.",
+      "pitfalls_zh": "• 仅报告显著性星号（p < 0.05）而遗漏效应量、置信区间及异常值剔除规则，导致复现性审核失败或 Statcheck 统计不一致警告。",
+      "seminal_citation": "Appelbaum, M., Cooper, H., Kline, R. B., Mayo-Wilson, E., Nezu, A. M., & Rao, S. M. (2018). Journal article reporting standards for quantitative research in psychology: The APA Publications and Communications Board task force report. American Psychologist, 73(1), 3–25.",
+      "apa_reference": "Appelbaum, M., Cooper, H., Kline, R. B., Mayo-Wilson, E., Nezu, A. M., & Rao, S. M. (2018). Journal article reporting standards for quantitative research in psychology: The APA Publications and Communications Board task force report. American Psychologist, 73(1), 3–25. https://doi.org/10.1037/amp0000191",
+      "tier": "flagship",
+      "is_flagship": true,
+      "expert_status": "verified",
+      "related_terms": [
+        "imrad-structure",
+        "statcheck-statistical-consistency",
+        "effect-size",
+        "consort-spi-2018-statement"
+      ]
     }
   ],
-  "last_updated": "2026-12-29",
-  "version": "11.4-social-experiment-flagships",
-  "count": 1797,
-  "total_terms": 1802
+  "last_updated": "2026-12-30",
+  "version": "11.5-academy-flagships",
+  "count": 1800,
+  "total_terms": 1805
 }

@@ -196,4 +196,23 @@ export const SITE_HUB_NODES: SiteHubNode[] = [
       "microdata", "survey dataset", "archival data", "reproducibility", "osf",
     ],
   },
+  {
+    id: "hub-research-academy",
+    canonicalPath: "/hoc-vien",
+    labelVi: "Học viện Nghiên cứu Khoa học (Khóa học, Sách kinh điển, Trắc nghiệm & Giải phẫu Q1)",
+    labelEn: "Scientific Research Academy (Open Courses, Classic Books, Practice Quizzes & Q1 Anatomy)",
+    labelZh: "科学研究院（研究方法课程、经典书库、题库实训与 Q1 论文解剖）",
+    group: "academy",
+    keywords: [
+      "research proposal", "imrad", "research onion", "research gap", "jars-quant",
+      "desk rejection", "academic writing", "doctoral training", "methodology course",
+      "methodology textbook", "viva defense", "peer review", "theoretical framework",
+      "conceptual framework", "falsificationism", "positivism", "critical realism",
+    ],
+    strategicPhrases: {
+      vi: ["học viện nghiên cứu", "khóa học phương pháp nghiên cứu", "sách phương pháp nghiên cứu"],
+      en: ["research methodology academy", "research methods courses", "q1 paper anatomy"],
+      zh: ["科研方法学院", "研究方法课程", "顶刊论文解剖"],
+    },
+  },
 ];

@@ -8,7 +8,7 @@ import type { DictionaryLinkItem } from "@/lib/dictionary-links";
 interface DictionaryConceptStripProps {
   items: DictionaryLinkItem[];
   languageMode: SupportedLanguage;
-  accent?: "purple" | "cyan" | "amber" | "blue" | "teal";
+  accent?: "purple" | "cyan" | "amber" | "blue" | "teal" | "emerald";
   titleVi?: string;
   titleEn?: string;
   titleZh?: string;
@@ -40,6 +40,11 @@ const ACCENT_STYLES = {
     box: "bg-teal-50/60 dark:bg-teal-950/20 border-teal-200/80 dark:border-teal-900/50",
     label: "text-teal-700 dark:text-teal-300",
     chip: "bg-white dark:bg-slate-900 border-teal-200/90 dark:border-teal-800/80 text-teal-900 dark:text-teal-100 hover:bg-teal-600 hover:text-white hover:border-teal-600",
+  },
+  emerald: {
+    box: "bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200/80 dark:border-emerald-900/50",
+    label: "text-emerald-700 dark:text-emerald-300",
+    chip: "bg-white dark:bg-slate-900 border-emerald-200/90 dark:border-emerald-800/80 text-emerald-900 dark:text-emerald-100 hover:bg-emerald-600 hover:text-white hover:border-emerald-600",
   },
 };
 

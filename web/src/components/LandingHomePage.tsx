@@ -1008,6 +1008,46 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
               </Link>
 
               <Link
+                href={localizePath("/hoc-vien")}
+                className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                      <GraduationCap size={20} />
+                    </div>
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800">
+                      /hoc-vien
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-bold text-xl text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition mb-2">
+                    {tx({
+                      vi: "Học viện Nghiên cứu Khoa học",
+                      en: "Research Methodology Academy",
+                      zh: "科学研究方法学院",
+                    })}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {tx({
+                      vi: "Lộ trình 4 cấp độ (Đại học -> Scopus Q1), 6 khóa học mở 24 bài giảng, 16 sách kinh điển, ngân hàng câu hỏi trắc nghiệm & bắt lỗi Reviewer 2, chuyên khảo phương pháp và giải phẫu bài báo Q1.",
+                      en: "4-tier learning paths, 6 interactive courses (24 lessons), 16 classic textbooks, diagnostic MCQs & Reviewer-2 flaw spotter, full-text method essays, and Q1 paper anatomy.",
+                      zh: "本硕博至 Q1 四阶学习路线、6 门交互课程（24 讲）、16 部经典专著、诊断题库与审稿人挑错实训、方法深度专栏及顶刊论文解剖。",
+                    })}
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                  <span>
+                    {tx({
+                      vi: "Vào Học viện Nghiên cứu",
+                      en: "Enter Research Academy",
+                      zh: "进入科学研究学院",
+                    })}
+                  </span>
+                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+
+              <Link
                 href={localizePath("/tap-chi")}
                 className="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
               >

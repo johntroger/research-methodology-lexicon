@@ -27,6 +27,7 @@ export const en: LocaleDictionary = {
     mobileLabel: "Mobile navigation",
     home: "Home",
     dictionary: "Dictionary",
+    academy: "Academy",
     journals: "Journals",
     data: "Open Data",
     marketingLab: "Practice",

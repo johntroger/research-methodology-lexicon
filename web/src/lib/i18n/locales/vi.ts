@@ -25,6 +25,7 @@ export const vi = {
     mobileLabel: "Điều hướng di động",
     home: "Trang chủ",
     dictionary: "Tra cứu Từ điển",
+    academy: "Học viện",
     journals: "Tạp chí",
     data: "Dữ liệu mở",
     marketingLab: "Thực hành",

@@ -27,6 +27,7 @@ export const zh: LocaleDictionary = {
     mobileLabel: "移动端导航",
     home: "首页",
     dictionary: "词典检索",
+    academy: "科研学院",
     journals: "期刊核验",
     data: "开放数据",
     marketingLab: "实训",
