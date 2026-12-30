@@ -18,4 +18,5 @@ export {
   type AiArticleSectionBlock,
   type AiResearchArticle,
 } from "./ai-articles-data.ts";
+export * from "./q1-anatomy-enrichment.ts";
 export * from "./academy-articles-anatomy-templates.ts";

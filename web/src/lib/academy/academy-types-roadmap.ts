@@ -169,19 +169,19 @@ export const ACADEMY_SECTIONS: AcademySectionMeta[] = [
       zh: "06. 顶刊论文解剖",
     },
     title: {
-      vi: "Giải phẫu X-Ray Cấu trúc Bài báo Quốc tế Chuẩn Q1",
-      en: "X-Ray Anatomy of Q1 Empirical & Review Manuscripts",
-      zh: "Q1 国际顶刊论文结构 X-Ray 逐段解剖",
+      vi: "Phòng Giải phẫu X-Ray Cấu trúc Bài báo Quốc tế Chuẩn Q1 (6 Khuôn mẫu)",
+      en: "Q1 Manuscript X-Ray Dissection Studio (6 Empirical & Review Genres)",
+      zh: "Q1 国际顶刊论文 X-Ray 逐段解剖工作室（6 大范式）",
     },
     subtitle: {
-      vi: "Mổ xẻ 6 phần IMRaD trên 4 khuôn mẫu bài Q1 (Khảo sát/SEM, Kinh tế lượng Nhân quả, Định tính Gioia, Tổng quan SLR) kèm cảnh báo Desk-Reject",
-      en: "Dissect all 6 IMRaD sections across 4 Q1 genres (Survey/SEM, Causal Econometrics, Inductive Qualitative, SLR) with desk-reject alerts",
-      zh: "针对 4 类主流 Q1 论文范式（问卷 SEM、因果计量、Gioia 质性、系统综述）逐节剖析 IMRaD 写作逻辑与拒稿红线",
+      vi: "Mổ xẻ 6 phần IMRaD trên 6 khuôn mẫu Q1 (SEM, DID/IV, Gioia, SLR, Thí nghiệm Đa nghiên cứu, Hỗn hợp fsQCA) kèm so sánh Bad vs Q1, bảng biểu bắt buộc, bản đồ 15 phút Editor & xuất khung .md",
+      en: "Dissect 6 IMRaD sections across 6 Q1 genres (SEM, DID/IV, Gioia, SLR, Multi-Study Experiments, Mixed/fsQCA) with prose diffs, mandatory exhibits, 15-min editor triage & .md export",
+      zh: "覆盖 6 大 Q1 范式（SEM、因果计量、Gioia、系统综述、多研究实验、混合与 fsQCA）的 36 模块解剖，含范句对比、必备图表、主编 15 分钟初审路线图与骨架导出",
     },
     metricBadge: {
-      vi: "4 Khuôn mẫu Q1 · 24 Trạm X-Ray",
-      en: "4 Q1 Genres · 24 X-Ray Blocks",
-      zh: "4 类顶刊范式 · 24 个解剖模块",
+      vi: "6 Khuôn mẫu Q1 · 36 Trạm X-Ray",
+      en: "6 Q1 Genres · 36 X-Ray Stations",
+      zh: "6 大顶刊范式 · 36 个解剖模块",
     },
   },
   {
