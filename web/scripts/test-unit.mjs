@@ -100,6 +100,26 @@ test("every dictionary entry has a display name, a Vietnamese name and a definit
   }
 });
 
+test("dictionary citations: well-formed DOIs, none from the known-wrong list", () => {
+  const knownWrong = new Set(
+    JSON.parse(fs.readFileSync(path.join(__dirname, "known-wrong-dois.json"), "utf8")).dois.map((d) => d.toLowerCase())
+  );
+  const { terms } = JSON.parse(
+    fs.readFileSync(path.join(WEB_ROOT, "public", "data", "methodology_terms.json"), "utf8")
+  );
+  const problems = [];
+  for (const t of terms) {
+    for (const field of ["apa_reference", "seminal_citation"]) {
+      for (const [, rest] of (t[field] || "").matchAll(/doi\.org\/(\S*)/g)) {
+        const doi = rest.replace(/[;.,)]+$/, (tail) => (tail.startsWith(")") && rest.includes("(") ? ")" : ""));
+        if (!/^10\.\d{4,9}\/\S+$/.test(doi)) problems.push(`${t.id}.${field}: malformed DOI "${rest}"`);
+        else if (knownWrong.has(doi.toLowerCase())) problems.push(`${t.id}.${field}: known-wrong DOI ${doi}`);
+      }
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
 test("dictionary-links.ts & inline GlossaryLink: 100% of linked slugs exist in lexicon_index.json", () => {
   const litePath = path.join(WEB_ROOT, "public", "data", "lexicon_index.json");
   const linksPath = path.join(WEB_ROOT, "src", "lib", "dictionary-links.ts");

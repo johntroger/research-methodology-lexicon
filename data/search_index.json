@@ -126,9 +126,9 @@
       "slug": "exploratory-sequential-design",
       "vietnamese": "Thiết kế hỗn hợp khám phá tuần tự (QUAL trước → quan sau)",
       "domain": "Measurement & Psychometrics",
-      "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and Conducting Mixed Methods Research (3rd ed.). SAGE Publications; Onwuegbuzie, A. J., Bustamante, R. M., & Nelson, J. A. (2010). Mixed research in education: A framework for instrument development. International Journal of Multiple Research Approaches, 4(1), 56-78.",
+      "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and Conducting Mixed Methods Research (3rd ed.). SAGE Publications; Onwuegbuzie, A. J., Bustamante, R. M., & Nelson, J. A. (2010). Mixed research as a tool for developing quantitative instruments. Journal of Mixed Methods Research, 4(1), 56-78. https://doi.org/10.1177/1558689809355805",
       "tier": "flagship",
-      "citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and Conducting Mixed Methods Research (3rd ed.). SAGE Publications; Onwuegbuzie, A. J., Bustamante, R. M., & Nelson, J. A. (2010). Mixed research in education: A framework for instrument development. International Journal of Multiple Research Approaches, 4(1), 56-78."
+      "citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and Conducting Mixed Methods Research (3rd ed.). SAGE Publications; Onwuegbuzie, A. J., Bustamante, R. M., & Nelson, J. A. (2010). Mixed research as a tool for developing quantitative instruments. Journal of Mixed Methods Research, 4(1), 56-78. https://doi.org/10.1177/1558689809355805"
     },
     {
       "term": "Purposive Sampling (Patton Framework)",
@@ -558,9 +558,9 @@
       "slug": "placebo-effect",
       "vietnamese": "Hiệu ứng Giả dược & Nhóm Đối chứng Giả định",
       "domain": "Research Design & Experimental Methods",
-      "source": "Beecher, H. K. (1955). The powerful placebo. Journal of the American Medical Association, 159(17), 1602–1606; Benedetti, F. (2014). Placebo effects: From the neurobiological paradigm to the entire medical and social science experience (2nd ed.). Oxford University Press.",
+      "source": "Beecher, H. K. (1955). The powerful placebo. Journal of the American Medical Association, 159(17), 1602–1606; Benedetti, F. (2014). Placebo effects: From the neurobiological paradigm to translational implications. Neuron, 84(3), 623-637. https://doi.org/10.1016/j.neuron.2014.10.023",
       "tier": "flagship",
-      "citation": "Beecher, H. K. (1955). The powerful placebo. Journal of the American Medical Association, 159(17), 1602–1606; Benedetti, F. (2014). Placebo effects: From the neurobiological paradigm to the entire medical and social science experience (2nd ed.). Oxford University Press."
+      "citation": "Beecher, H. K. (1955). The powerful placebo. Journal of the American Medical Association, 159(17), 1602–1606; Benedetti, F. (2014). Placebo effects: From the neurobiological paradigm to translational implications. Neuron, 84(3), 623-637. https://doi.org/10.1016/j.neuron.2014.10.023"
     },
     {
       "term": "Harman's Single-Factor Test",
@@ -945,9 +945,9 @@
       "slug": "adaptive-trial-design",
       "vietnamese": "Thiết kế thử nghiệm thích ứng",
       "domain": "Research Design & Experimental Methods",
-      "source": "Chow & Chang (2008); FDA (2019) — Chow, S. C., & Chang, M. (2008). Adaptive design methods in clinical trials. Chapman and Hall/CRC. https://doi.org/10.1201/9781420011524",
+      "source": "Chow & Chang (2006); FDA (2019) — Chow, S. C., & Chang, M. (2006). Adaptive design methods in clinical trials. Chapman and Hall/CRC. https://doi.org/10.1201/9781584887775",
       "tier": "flagship",
-      "citation": "Chow & Chang (2008); FDA (2019) — Chow, S. C., & Chang, M. (2008). Adaptive design methods in clinical trials. Chapman and Hall/CRC. https://doi.org/10.1201/9781420011524"
+      "citation": "Chow & Chang (2006); FDA (2019) — Chow, S. C., & Chang, M. (2006). Adaptive design methods in clinical trials. Chapman and Hall/CRC. https://doi.org/10.1201/9781584887775"
     },
     {
       "term": "ADF Test (Augmented Dickey-Fuller)",
@@ -1296,9 +1296,9 @@
       "slug": "article-influence-score-ais",
       "vietnamese": "Chỉ số ảnh hưởng bài báo",
       "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "West, J. D., Bergstrom, T. C., & Bergstrom, C. T. (2010). The Eigenfactor metrics: A network approach to assessing scholarly journals. The Journal of Neuroscience, 30(32), 10601-10607.",
+      "source": "West, J. D., Bergstrom, T. C., & Bergstrom, C. T. (2010). The Eigenfactor metrics: A network approach to assessing scholarly journals. College & Research Libraries, 71(3), 236-244. https://doi.org/10.5860/0710236",
       "tier": "flagship",
-      "citation": "West, J. D., Bergstrom, T. C., & Bergstrom, C. T. (2010). The Eigenfactor metrics: A network approach to assessing scholarly journals. The Journal of Neuroscience, 30(32), 10601-10607."
+      "citation": "West, J. D., Bergstrom, T. C., & Bergstrom, C. T. (2010). The Eigenfactor metrics: A network approach to assessing scholarly journals. College & Research Libraries, 71(3), 236-244. https://doi.org/10.5860/0710236"
     },
     {
       "term": "Article Processing Charge (APC)",
@@ -2439,9 +2439,9 @@
       "slug": "clarivate-highly-cited-researchers-hcr",
       "vietnamese": "Danh sách Nhà nghiên cứu được trích dẫn cao Clarivate (HCR)",
       "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Pendlebury, D. A., & Adams, J. (2012). Comments on a critique of the Thomson Reuters Highly Cited Researchers database. Scientometrics, 92(2), 395-401. https://doi.org/10.1007/s11192-012-0731-y",
+      "source": "Pendlebury, D. A., & Adams, J. (2012). Comments on a critique of the Thomson Reuters journal impact factor. Scientometrics, 92(2), 395-401. https://doi.org/10.1007/s11192-012-0689-6",
       "tier": "flagship",
-      "citation": "Pendlebury, D. A., & Adams, J. (2012). Comments on a critique of the Thomson Reuters Highly Cited Researchers database. Scientometrics, 92(2), 395-401. https://doi.org/10.1007/s11192-012-0731-y"
+      "citation": "Pendlebury, D. A., & Adams, J. (2012). Comments on a critique of the Thomson Reuters journal impact factor. Scientometrics, 92(2), 395-401. https://doi.org/10.1007/s11192-012-0689-6"
     },
     {
       "term": "Classic Glaserian Grounded Theory (Emergent / Objectivist Approach)",
@@ -2574,9 +2574,9 @@
       "slug": "co-word-analysis",
       "vietnamese": "Phân tích đồng xuất hiện từ khóa",
       "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Callon, M., Courtial, J. P., Turner, W. A., & Bauin, S. (1983). From translations to problematic networks: An introduction to co-word analysis. Social Science Information, 22(2), 191-235. https://doi.org/10.1177/0539018483022002003",
+      "source": "Callon, M., Courtial, J. P., Turner, W. A., & Bauin, S. (1983). From translations to problematic networks: An introduction to co-word analysis. Social Science Information, 22(2), 191-235. https://doi.org/10.1177/053901883022002003",
       "tier": "flagship",
-      "citation": "Callon, M., Courtial, J. P., Turner, W. A., & Bauin, S. (1983). From translations to problematic networks: An introduction to co-word analysis. Social Science Information, 22(2), 191-235. https://doi.org/10.1177/0539018483022002003"
+      "citation": "Callon, M., Courtial, J. P., Turner, W. A., & Bauin, S. (1983). From translations to problematic networks: An introduction to co-word analysis. Social Science Information, 22(2), 191-235. https://doi.org/10.1177/053901883022002003"
     },
     {
       "term": "Coarsened Exact Matching (CEM)",
@@ -2619,9 +2619,9 @@
       "slug": "cochrane-central-register-of-controlled-trials-central",
       "vietnamese": "Cơ sở dữ liệu thử nghiệm có đối chứng Cochrane (CENTRAL)",
       "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Dickersin, K., Manheimer, E., Wieland, S., Robinson, K. A., Lefebvre, C., & McDonald, S. (2002). Development of the Cochrane Collaboration's CENTRAL Register of controlled clinical trials. Controlled Clinical Trials, 23(5), 580-588. https://doi.org/10.1016/S0197-2456(02)00234-3",
+      "source": "Dickersin, K., Manheimer, E., Wieland, S., Robinson, K. A., Lefebvre, C., & McDonald, S. (2002). Development of the Cochrane Collaboration's CENTRAL Register of controlled clinical trials. Evaluation & the Health Professions, 25(1), 38-64. https://doi.org/10.1177/016327870202500104",
       "tier": "flagship",
-      "citation": "Dickersin, K., Manheimer, E., Wieland, S., Robinson, K. A., Lefebvre, C., & McDonald, S. (2002). Development of the Cochrane Collaboration's CENTRAL Register of controlled clinical trials. Controlled Clinical Trials, 23(5), 580-588. https://doi.org/10.1016/S0197-2456(02)00234-3"
+      "citation": "Dickersin, K., Manheimer, E., Wieland, S., Robinson, K. A., Lefebvre, C., & McDonald, S. (2002). Development of the Cochrane Collaboration's CENTRAL Register of controlled clinical trials. Evaluation & the Health Professions, 25(1), 38-64. https://doi.org/10.1177/016327870202500104"
     },
     {
       "term": "Cochrane Risk of Bias Tool 2 (RoB 2 for Randomized Controlled Trials)",
@@ -2709,9 +2709,9 @@
       "slug": "cognitive-interviewing-reporting-format-cirf",
       "vietnamese": "Khung chuẩn báo cáo phỏng vấn nhận thức CIRF (Hennie Boeije & Gordon Willis)",
       "domain": "Measurement & Psychometrics",
-      "source": "Boeije, H., & Willis, G. (2013). The Cognitive Interviewing Reporting Format (CIRF): Expanding the tools for cognitive interviewing. Evaluation and the Health Professions, 36(1), 87-104.",
+      "source": "Boeije, H., & Willis, G. (2013). The Cognitive Interviewing Reporting Framework (CIRF): Towards the harmonization of cognitive testing reports. Methodology, 9(3), 87-95. https://doi.org/10.1027/1614-2241/a000075",
       "tier": "flagship",
-      "citation": "Boeije, H., & Willis, G. (2013). The Cognitive Interviewing Reporting Format (CIRF): Expanding the tools for cognitive interviewing. Evaluation and the Health Professions, 36(1), 87-104."
+      "citation": "Boeije, H., & Willis, G. (2013). The Cognitive Interviewing Reporting Framework (CIRF): Towards the harmonization of cognitive testing reports. Methodology, 9(3), 87-95. https://doi.org/10.1027/1614-2241/a000075"
     },
     {
       "term": "Cognitive Mapping in Strategic Decision Research",
@@ -3168,9 +3168,9 @@
       "slug": "confirmatory-factor-analysis",
       "vietnamese": "Phân tích Nhân tố Khẳng định (Phương pháp CFA Jöreskog)",
       "domain": "SEM & Multivariate Analysis",
-      "source": "Jöreskog, K. G. (1969). A general approach to confirmatory maximum likelihood factor analysis. Psychometrika, 34(2), 183–202. https://doi.org/10.1007/BF02289368; Brown, T. A. (2015). Confirmatory factor analysis for applied research (2nd ed.). Guilford Press.",
+      "source": "Jöreskog, K. G. (1969). A general approach to confirmatory maximum likelihood factor analysis. Psychometrika, 34(2), 183–202. https://doi.org/10.1007/BF02289343; Brown, T. A. (2015). Confirmatory factor analysis for applied research (2nd ed.). Guilford Press.",
       "tier": "flagship",
-      "citation": "Jöreskog, K. G. (1969). A general approach to confirmatory maximum likelihood factor analysis. Psychometrika, 34(2), 183–202. https://doi.org/10.1007/BF02289368; Brown, T. A. (2015). Confirmatory factor analysis for applied research (2nd ed.). Guilford Press."
+      "citation": "Jöreskog, K. G. (1969). A general approach to confirmatory maximum likelihood factor analysis. Psychometrika, 34(2), 183–202. https://doi.org/10.1007/BF02289343; Brown, T. A. (2015). Confirmatory factor analysis for applied research (2nd ed.). Guilford Press."
     },
     {
       "term": "Conflict of Interest Disclosure (COI)",
@@ -3195,9 +3195,9 @@
       "slug": "confounding-by-indication",
       "vietnamese": "Nhiễu do chỉ định (Nhiễu chỉ định điều trị)",
       "domain": "Econometrics & Causal Inference",
-      "source": "Miettinen, O. S. (1983). The need for randomization in the study of intended effects. Statistics in Medicine, 2(2), 267-271. https://doi.org/10.1002/sim.4780020224",
+      "source": "Miettinen, O. S. (1983). The need for randomization in the study of intended effects. Statistics in Medicine, 2(2), 267-271. https://doi.org/10.1002/sim.4780020222",
       "tier": "flagship",
-      "citation": "Miettinen, O. S. (1983). The need for randomization in the study of intended effects. Statistics in Medicine, 2(2), 267-271. https://doi.org/10.1002/sim.4780020224"
+      "citation": "Miettinen, O. S. (1983). The need for randomization in the study of intended effects. Statistics in Medicine, 2(2), 267-271. https://doi.org/10.1002/sim.4780020222"
     },
     {
       "term": "Confounding Variable (Confounder)",
@@ -3672,9 +3672,9 @@
       "slug": "cost-benefit-analysis-cba",
       "vietnamese": "Phân tích chi phí - lợi ích (CBA)",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "Prest, A. R., & Turvey, R. (1965). Cost-benefit analysis: A survey. The Economic Journal, 75(300), 683-735. https://doi.org/10.2307/2229570",
+      "source": "Prest, A. R., & Turvey, R. (1965). Cost-benefit analysis: A survey. The Economic Journal, 75(300), 683-735. https://doi.org/10.2307/2229670",
       "tier": "flagship",
-      "citation": "Prest, A. R., & Turvey, R. (1965). Cost-benefit analysis: A survey. The Economic Journal, 75(300), 683-735. https://doi.org/10.2307/2229570"
+      "citation": "Prest, A. R., & Turvey, R. (1965). Cost-benefit analysis: A survey. The Economic Journal, 75(300), 683-735. https://doi.org/10.2307/2229670"
     },
     {
       "term": "Cost-Utility Analysis (CUA)",
@@ -3780,9 +3780,9 @@
       "slug": "cragg-donald-wald-f-statistic",
       "vietnamese": "Thống kê Wald F của Cragg-Donald (Kiểm định công cụ yếu)",
       "domain": "Econometrics & Causal Inference",
-      "source": "Cragg, J. G., & Donald, S. G. (1993). Testing identifiability and specification in instrumental variable models. Econometric Theory, 9(2), 222-240. https://doi.org/10.1017/S026646660000751X",
+      "source": "Cragg, J. G., & Donald, S. G. (1993). Testing identifiability and specification in instrumental variable models. Econometric Theory, 9(2), 222-240. https://doi.org/10.1017/S0266466600007519",
       "tier": "flagship",
-      "citation": "Cragg, J. G., & Donald, S. G. (1993). Testing identifiability and specification in instrumental variable models. Econometric Theory, 9(2), 222-240. https://doi.org/10.1017/S026646660000751X"
+      "citation": "Cragg, J. G., & Donald, S. G. (1993). Testing identifiability and specification in instrumental variable models. Econometric Theory, 9(2), 222-240. https://doi.org/10.1017/S0266466600007519"
     },
     {
       "term": "Creative Commons Licenses (CC-BY, CC-BY-NC)",
@@ -3969,9 +3969,9 @@
       "slug": "cross-national-web-probing",
       "vietnamese": "Thăm dò trực tuyến đa quốc gia (Web Probing)",
       "domain": "Sampling & Data Collection",
-      "source": "Behr, D., Kaczmirek, L., Bandilla, W., & Braun, M. (2012). Asking web participants about operational thinking: A new approach for cognitive pretesting. Field Methods, 24(3), 282-300. https://doi.org/10.1177/1525822X12442910",
+      "source": "Behr, D., Kaczmirek, L., Bandilla, W., & Braun, M. (2012). Asking probing questions in web surveys: Which factors have an impact on the quality of responses? Social Science Computer Review, 30(4), 487-498. https://doi.org/10.1177/0894439311435305",
       "tier": "flagship",
-      "citation": "Behr, D., Kaczmirek, L., Bandilla, W., & Braun, M. (2012). Asking web participants about operational thinking: A new approach for cognitive pretesting. Field Methods, 24(3), 282-300. https://doi.org/10.1177/1525822X12442910"
+      "citation": "Behr, D., Kaczmirek, L., Bandilla, W., & Braun, M. (2012). Asking probing questions in web surveys: Which factors have an impact on the quality of responses? Social Science Computer Review, 30(4), 487-498. https://doi.org/10.1177/0894439311435305"
     },
     {
       "term": "Cross-Sectional Research Design",
@@ -4014,9 +4014,9 @@
       "slug": "crsp-database-center-for-research-in-security-prices",
       "vietnamese": "Cơ sở dữ liệu chứng khoán CRSP (Đại học Chicago)",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "Fisher, L., & Lorie, J. H. (1964). Rates of return on investments in common stocks. The Journal of Business, 37(1), 1-21. https://doi.org/10.1086/294657",
+      "source": "Fisher, L., & Lorie, J. H. (1964). Rates of return on investments in common stocks. The Journal of Business, 37(1), 1-21. https://doi.org/10.1086/294647",
       "tier": "flagship",
-      "citation": "Fisher, L., & Lorie, J. H. (1964). Rates of return on investments in common stocks. The Journal of Business, 37(1), 1-21. https://doi.org/10.1086/294657"
+      "citation": "Fisher, L., & Lorie, J. H. (1964). Rates of return on investments in common stocks. The Journal of Business, 37(1), 1-21. https://doi.org/10.1086/294647"
     },
     {
       "term": "Quantitative Survey Continuum",
@@ -5814,9 +5814,9 @@
       "slug": "finite-mixture-partial-least-squares",
       "vietnamese": "Mô hình hỗn hợp hữu hạn trong bình phương bé nhất từng phần",
       "domain": "SEM & Multivariate Analysis",
-      "source": "Sarstedt, M., Becker, J. M., Ringle, C. M., & Schwaiger, M. (2011). Uncovering and treating unobserved heterogeneity with FIMIX-PLS: Which model selection criterion provides the best results? Information Systems Research, 22(4), 606-628.",
+      "source": "Sarstedt, M., Becker, J. M., Ringle, C. M., & Schwaiger, M. (2011). Uncovering and treating unobserved heterogeneity with FIMIX-PLS: Which model selection criterion provides an appropriate number of segments? Schmalenbach Business Review, 63(1), 34–62. https://doi.org/10.1007/BF03396886",
       "tier": "flagship",
-      "citation": "Sarstedt, M., Becker, J. M., Ringle, C. M., & Schwaiger, M. (2011). Uncovering and treating unobserved heterogeneity with FIMIX-PLS: Which model selection criterion provides the best results? Information Systems Research, 22(4), 606-628."
+      "citation": "Sarstedt, M., Becker, J. M., Ringle, C. M., & Schwaiger, M. (2011). Uncovering and treating unobserved heterogeneity with FIMIX-PLS: Which model selection criterion provides an appropriate number of segments? Schmalenbach Business Review, 63(1), 34–62. https://doi.org/10.1007/BF03396886"
     },
     {
       "term": "First-Stage F-Statistic Threshold",
@@ -5994,18 +5994,18 @@
       "slug": "friedman-test",
       "vietnamese": "Kiểm định Friedman",
       "domain": "Econometrics & Causal Inference",
-      "source": "Friedman (1937, 1939) — Friedman, M. (1937). The use of ranks to avoid the assumption of normality implicit in the analysis of variance. Journal of the American Statistical Association, 32(200), 675–701. https://doi.org/10.1080/01621459.1937.10503522",
+      "source": "Friedman (1937, 1940) — Friedman, M. (1937). The use of ranks to avoid the assumption of normality implicit in the analysis of variance. Journal of the American Statistical Association, 32(200), 675–701. https://doi.org/10.1080/01621459.1937.10503522",
       "tier": "flagship",
-      "citation": "Friedman (1937, 1939) — Friedman, M. (1937). The use of ranks to avoid the assumption of normality implicit in the analysis of variance. Journal of the American Statistical Association, 32(200), 675–701. https://doi.org/10.1080/01621459.1937.10503522"
+      "citation": "Friedman (1937, 1940) — Friedman, M. (1937). The use of ranks to avoid the assumption of normality implicit in the analysis of variance. Journal of the American Statistical Association, 32(200), 675–701. https://doi.org/10.1080/01621459.1937.10503522"
     },
     {
       "term": "Friedman Two-Way ANOVA by Ranks",
       "slug": "friedman-two-way-anova",
       "vietnamese": "Phân tích phương sai hai yếu tố Friedman theo thứ hạng",
       "domain": "Econometrics & Causal Inference",
-      "source": "Friedman (1937); Skillings & Mack (1981) — Friedman, M. (1939). A comparison of alternative tests of significance for the problem of m rankings. The Annals of Mathematical Statistics, 10(1), 67–87. https://doi.org/10.1214/aoms/1177732244",
+      "source": "Friedman (1937); Skillings & Mack (1981) — Friedman, M. (1940). A comparison of alternative tests of significance for the problem of m rankings. The Annals of Mathematical Statistics, 11(1), 86–92. https://doi.org/10.1214/aoms/1177731944",
       "tier": "flagship",
-      "citation": "Friedman (1937); Skillings & Mack (1981) — Friedman, M. (1939). A comparison of alternative tests of significance for the problem of m rankings. The Annals of Mathematical Statistics, 10(1), 67–87. https://doi.org/10.1214/aoms/1177732244"
+      "citation": "Friedman (1937); Skillings & Mack (1981) — Friedman, M. (1940). A comparison of alternative tests of significance for the problem of m rankings. The Annals of Mathematical Statistics, 11(1), 86–92. https://doi.org/10.1214/aoms/1177731944"
     },
     {
       "term": "Front-Door Criterion",
@@ -8289,9 +8289,9 @@
       "slug": "lead-time-bias",
       "vietnamese": "Thiên lệch thời gian dẫn",
       "domain": "Research Design & Experimental Methods",
-      "source": "Feinleib (1971); Morrison (1993) — Feinleib, M. (1971). The persistent problem of lead time bias. Journal of Chronic Diseases, 24(5), 285–286. https://doi.org/10.1016/0021-9681(71)90097-6",
+      "source": "Feinleib & Zelen (1969); Morrison (1993) — Feinleib, M., & Zelen, M. (1969). Some pitfalls in the evaluation of screening programs. Archives of Environmental Health: An International Journal, 19(3), 412-415. https://doi.org/10.1080/00039896.1969.10666863",
       "tier": "flagship",
-      "citation": "Feinleib (1971); Morrison (1993) — Feinleib, M. (1971). The persistent problem of lead time bias. Journal of Chronic Diseases, 24(5), 285–286. https://doi.org/10.1016/0021-9681(71)90097-6"
+      "citation": "Feinleib & Zelen (1969); Morrison (1993) — Feinleib, M., & Zelen, M. (1969). Some pitfalls in the evaluation of screening programs. Archives of Environmental Health: An International Journal, 19(3), 412-415. https://doi.org/10.1080/00039896.1969.10666863"
     },
     {
       "term": "Leader-Member Exchange Theory (LMX)",
@@ -9180,9 +9180,9 @@
       "slug": "mixed-methods-case-study-design",
       "vietnamese": "Thiết kế nghiên cứu tình huống phương pháp hỗn hợp",
       "domain": "Qualitative Methodology",
-      "source": "Guetterman, T. C., & Fetters, M. D. (2018). Two methodological approaches to conduct mixed methods case study research. Journal of Mixed Methods Research, 12(4), 450-473.",
+      "source": "Guetterman, T. C., & Fetters, M. D. (2018). Two methodological approaches to the integration of mixed methods and case study designs: A systematic review. American Behavioral Scientist, 62(7), 900-918. https://doi.org/10.1177/0002764218772641",
       "tier": "flagship",
-      "citation": "Guetterman, T. C., & Fetters, M. D. (2018). Two methodological approaches to conduct mixed methods case study research. Journal of Mixed Methods Research, 12(4), 450-473."
+      "citation": "Guetterman, T. C., & Fetters, M. D. (2018). Two methodological approaches to the integration of mixed methods and case study designs: A systematic review. American Behavioral Scientist, 62(7), 900-918. https://doi.org/10.1177/0002764218772641"
     },
     {
       "term": "Mixed Methods Evaluation Design",
@@ -9297,9 +9297,9 @@
       "slug": "model-of-athlete-brand-image-mabi",
       "vietnamese": "Mô hình hình ảnh thương hiệu vận động viên (MABI)",
       "domain": "Measurement & Psychometrics",
-      "source": "Arai, A., Ko, Y. J., & Ross, S. (2014). Athlete brand image: Scale development and model test. European Sport Management Quarterly, 14(3), 295-318.",
+      "source": "Arai, A., Ko, Y. J., & Kaplanidou, K. (2013). Athlete brand image: Scale development and model test. European Sport Management Quarterly, 13(4), 383-403. https://doi.org/10.1080/16184742.2013.811609",
       "tier": "flagship",
-      "citation": "Arai, A., Ko, Y. J., & Ross, S. (2014). Athlete brand image: Scale development and model test. European Sport Management Quarterly, 14(3), 295-318."
+      "citation": "Arai, A., Ko, Y. J., & Kaplanidou, K. (2013). Athlete brand image: Scale development and model test. European Sport Management Quarterly, 13(4), 383-403. https://doi.org/10.1080/16184742.2013.811609"
     },
     {
       "term": "Conditional Indirect Effect (Moderated Mediation)",
@@ -10431,9 +10431,9 @@
       "slug": "partial-least-squares-prediction-assessment",
       "vietnamese": "Quy trình đánh giá năng lực dự báo trong PLS-SEM",
       "domain": "SEM & Multivariate Analysis",
-      "source": "Shmueli, G., Ray, S., Velasquez Estrada, J. M., & Chatla, S. B. (2016). The elephant in the room: Predictive performance of PLS-SEM. Information Systems Research, 27(3), 455-474.",
+      "source": "Shmueli, G., Ray, S., Velasquez Estrada, J. M., & Chatla, S. B. (2016). The elephant in the room: Predictive performance of PLS models. Journal of Business Research, 69(10), 4552–4564. https://doi.org/10.1016/j.jbusres.2016.03.049",
       "tier": "flagship",
-      "citation": "Shmueli, G., Ray, S., Velasquez Estrada, J. M., & Chatla, S. B. (2016). The elephant in the room: Predictive performance of PLS-SEM. Information Systems Research, 27(3), 455-474."
+      "citation": "Shmueli, G., Ray, S., Velasquez Estrada, J. M., & Chatla, S. B. (2016). The elephant in the room: Predictive performance of PLS models. Journal of Business Research, 69(10), 4552–4564. https://doi.org/10.1016/j.jbusres.2016.03.049"
     },
     {
       "term": "Partial Mediation (Complementary & Competitive Mediation)",
@@ -11277,18 +11277,18 @@
       "slug": "prospero-registration",
       "vietnamese": "Quy trình đăng ký đề cương trên hệ thống PROSPERO",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "Stewart, L., Moher, D., & Clarke, M. (2012). Presenting the new prospective register of systematic reviews. Cochrane Database of Systematic Reviews, (2), ED000038.",
+      "source": "Stewart, L., Moher, D., & Shekelle, P. (2012). Why prospective registration of systematic reviews makes sense. Systematic Reviews, 1, Article 7. https://doi.org/10.1186/2046-4053-1-7",
       "tier": "flagship",
-      "citation": "Stewart, L., Moher, D., & Clarke, M. (2012). Presenting the new prospective register of systematic reviews. Cochrane Database of Systematic Reviews, (2), ED000038."
+      "citation": "Stewart, L., Moher, D., & Shekelle, P. (2012). Why prospective registration of systematic reviews makes sense. Systematic Reviews, 1, Article 7. https://doi.org/10.1186/2046-4053-1-7"
     },
     {
       "term": "Protopathic Bias (Reverse Causality in Pharmacoepidemiology)",
       "slug": "protopathic-bias",
       "vietnamese": "Thiên lệch tiền chứng (Mối quan hệ nhân quả đảo ngược trong dịch tễ dược học)",
       "domain": "Econometrics & Causal Inference",
-      "source": "Horwitz, R. I., & Feinstein, A. R. (1980). The problem of 'protopathic bias' in epidemiologic studies of disease-drug associations. Cancer, 45(4), 803-808.",
+      "source": "Horwitz, R. I., & Feinstein, A. R. (1980). The problem of 'protopathic bias' in case-control studies. The American Journal of Medicine, 68(2), 255-258. https://doi.org/10.1016/0002-9343(80)90363-0",
       "tier": "flagship",
-      "citation": "Horwitz, R. I., & Feinstein, A. R. (1980). The problem of 'protopathic bias' in epidemiologic studies of disease-drug associations. Cancer, 45(4), 803-808."
+      "citation": "Horwitz, R. I., & Feinstein, A. R. (1980). The problem of 'protopathic bias' in case-control studies. The American Journal of Medicine, 68(2), 255-258. https://doi.org/10.1016/0002-9343(80)90363-0"
     },
     {
       "term": "Psychological Capital (PsyCap - HERO Framework)",
@@ -11934,9 +11934,9 @@
       "slug": "relevance",
       "vietnamese": "Tính phù hợp / Tính thích đáng học thuật",
       "domain": "Research Design & Experimental Methods",
-      "source": "Hammersley, M. (1992). What's Wrong with Ethnography? Methodological Explorations. Routledge. https://doi.org/10.4324/9780203413289",
+      "source": "Hammersley, M. (1992). What's Wrong with Ethnography? Methodological Explorations. Routledge. https://doi.org/10.4324/9781351038027",
       "tier": "flagship",
-      "citation": "Hammersley, M. (1992). What's Wrong with Ethnography? Methodological Explorations. Routledge. https://doi.org/10.4324/9780203413289"
+      "citation": "Hammersley, M. (1992). What's Wrong with Ethnography? Methodological Explorations. Routledge. https://doi.org/10.4324/9781351038027"
     },
     {
       "term": "Reliability (Psychometric & Methodological)",
@@ -12168,9 +12168,9 @@
       "slug": "revise-and-resubmit-rr",
       "vietnamese": "Quyết định sửa chữa và nộp lại bài báo (R&R)",
       "domain": "Research Ethics, Open Science & Publishing",
-      "source": "Kumar, M. (2014). Effective response to reviewer comments: The 'do's and 'don't's. Journal of Young Pharmacists, 6(4), 1–2. https://doi.org/10.5530/jyp.2014.4.1; Mudrak, B. (2015). Peer review: How to respond to reviewers. Nature. https://doi.org/10.1038/nature.2015.17060",
+      "source": "Kumar, M. (2014). Effective response to reviewer comments: The 'do's and 'don't's. Journal of Young Pharmacists, 6(4), 1–2; Mudrak, B. (2015). Peer review: How to respond to reviewers. Nature.",
       "tier": "flagship",
-      "citation": "Kumar, M. (2014). Effective response to reviewer comments: The 'do's and 'don't's. Journal of Young Pharmacists, 6(4), 1–2. https://doi.org/10.5530/jyp.2014.4.1; Mudrak, B. (2015). Peer review: How to respond to reviewers. Nature. https://doi.org/10.1038/nature.2015.17060"
+      "citation": "Kumar, M. (2014). Effective response to reviewer comments: The 'do's and 'don't's. Journal of Young Pharmacists, 6(4), 1–2; Mudrak, B. (2015). Peer review: How to respond to reviewers. Nature."
     },
     {
       "term": "Rhetorical Structure in Academic Writing (CARS Model)",
@@ -12402,9 +12402,9 @@
       "slug": "san-francisco-declaration-on-research-assessment-dora",
       "vietnamese": "Tuyên ngôn San Francisco về Đánh giá Nghiên cứu (DORA)",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "Alberts, B. (2013). Impacting research assessment. Science, 340(6134), 787. https://doi.org/10.1126/science.1239912; Cagan, R. (2013). The San Francisco Declaration on Research Assessment. Disease Models & Mechanisms, 6(4), 869–870. https://doi.org/10.1242/dmm.012955",
+      "source": "Alberts, B. (2013). Impact factor distortions. Science, 340(6134), 787. https://doi.org/10.1126/science.1240319; Cagan, R. (2013). The San Francisco Declaration on Research Assessment. Disease Models & Mechanisms, 6(4), 869–870. https://doi.org/10.1242/dmm.012955",
       "tier": "flagship",
-      "citation": "Alberts, B. (2013). Impacting research assessment. Science, 340(6134), 787. https://doi.org/10.1126/science.1239912; Cagan, R. (2013). The San Francisco Declaration on Research Assessment. Disease Models & Mechanisms, 6(4), 869–870. https://doi.org/10.1242/dmm.012955"
+      "citation": "Alberts, B. (2013). Impact factor distortions. Science, 340(6134), 787. https://doi.org/10.1126/science.1240319; Cagan, R. (2013). The San Francisco Declaration on Research Assessment. Disease Models & Mechanisms, 6(4), 869–870. https://doi.org/10.1242/dmm.012955"
     },
     {
       "term": "Sargan Test of Overidentifying Restrictions",
@@ -13455,9 +13455,9 @@
       "slug": "stepwise-regression-caveats",
       "vietnamese": "Các cảnh báo tử huyệt của hồi quy từng bước (Stepwise Regression)",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "Hurvich, C. M., & Tsai, C. L. (1990). The impact of model selection on inference in linear regression. The American Statistician, 44(3), 214–217. https://doi.org/10.1080/00031305.1990.10475723; Harrell, F. E. (2015). Regression Modeling Strategies: With Applications to Linear Models, Logistic and Ordinal Regression, and Survival Analysis (2nd ed.). Springer.",
+      "source": "Hurvich, C. M., & Tsai, C. L. (1990). The impact of model selection on inference in linear regression. The American Statistician, 44(3), 214–217. https://doi.org/10.1080/00031305.1990.10475722; Harrell, F. E. (2015). Regression Modeling Strategies: With Applications to Linear Models, Logistic and Ordinal Regression, and Survival Analysis (2nd ed.). Springer.",
       "tier": "flagship",
-      "citation": "Hurvich, C. M., & Tsai, C. L. (1990). The impact of model selection on inference in linear regression. The American Statistician, 44(3), 214–217. https://doi.org/10.1080/00031305.1990.10475723; Harrell, F. E. (2015). Regression Modeling Strategies: With Applications to Linear Models, Logistic and Ordinal Regression, and Survival Analysis (2nd ed.). Springer."
+      "citation": "Hurvich, C. M., & Tsai, C. L. (1990). The impact of model selection on inference in linear regression. The American Statistician, 44(3), 214–217. https://doi.org/10.1080/00031305.1990.10475722; Harrell, F. E. (2015). Regression Modeling Strategies: With Applications to Linear Models, Logistic and Ordinal Regression, and Survival Analysis (2nd ed.). Springer."
     },
     {
       "term": "Stochastic Frontier Analysis (SFA)",
@@ -13500,9 +13500,9 @@
       "slug": "straightlining-in-online-surveys",
       "vietnamese": "Hành vi trả lời đường thẳng trong khảo sát trực tuyến (Straightlining)",
       "domain": "Sampling & Data Collection",
-      "source": "Kim, Y., Dykema, J., Stevenson, J., Black, P., & Moberg, D. P. (2019). Straightlining: A priming perspective on acquiescence and satisficing. Survey Practice, 12(2), 1–14. https://doi.org/10.29115/SP-2019-0012; Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455. https://doi.org/10.1037/a0028085",
+      "source": "Kim, Y., Dykema, J., Stevenson, J., Black, P., & Moberg, D. P. (2019). Straightlining: Overview of measurement, comparison of indicators, and effects in mail–web mixed-mode surveys. Social Science Computer Review, 37(2), 214–233. https://doi.org/10.1177/0894439317752406; Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455. https://doi.org/10.1037/a0028085",
       "tier": "flagship",
-      "citation": "Kim, Y., Dykema, J., Stevenson, J., Black, P., & Moberg, D. P. (2019). Straightlining: A priming perspective on acquiescence and satisficing. Survey Practice, 12(2), 1–14. https://doi.org/10.29115/SP-2019-0012; Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455. https://doi.org/10.1037/a0028085"
+      "citation": "Kim, Y., Dykema, J., Stevenson, J., Black, P., & Moberg, D. P. (2019). Straightlining: Overview of measurement, comparison of indicators, and effects in mail–web mixed-mode surveys. Social Science Computer Review, 37(2), 214–233. https://doi.org/10.1177/0894439317752406; Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455. https://doi.org/10.1037/a0028085"
     },
     {
       "term": "Stratified Random Sampling (Proportional vs. Disproportional)",
@@ -13977,9 +13977,9 @@
       "slug": "text-recycling-self-plagiarism",
       "vietnamese": "Tái chế văn bản và Tự đạo văn trong xuất bản học thuật (Text Recycling)",
       "domain": "Research Ethics, Open Science & Publishing",
-      "source": "COPE Council. (2019). Text Recycling Guidelines. Committee on Publication Ethics. https://doi.org/10.24318/cope.2019.2.6; Moskovitz, C. (2019). Text recycling in scientific writing. Accountability in Research, 26(2), 101–124. https://doi.org/10.1080/08989621.2019.1584852",
+      "source": "COPE Council. (2019). Text Recycling Guidelines. Committee on Publication Ethics; Moskovitz, C. (2019). Text recycling in scientific writing. Science and Engineering Ethics, 25(3), 813–851. https://doi.org/10.1007/s11948-017-0008-y",
       "tier": "flagship",
-      "citation": "COPE Council. (2019). Text Recycling Guidelines. Committee on Publication Ethics. https://doi.org/10.24318/cope.2019.2.6; Moskovitz, C. (2019). Text recycling in scientific writing. Accountability in Research, 26(2), 101–124. https://doi.org/10.1080/08989621.2019.1584852"
+      "citation": "COPE Council. (2019). Text Recycling Guidelines. Committee on Publication Ethics; Moskovitz, C. (2019). Text recycling in scientific writing. Science and Engineering Ethics, 25(3), 813–851. https://doi.org/10.1007/s11948-017-0008-y"
     },
     {
       "term": "TGARCH and GJR-GARCH Models (Asymmetric Volatility & Leverage Effect)",
@@ -14022,9 +14022,9 @@
       "slug": "thematic-map-callons-centrality-density",
       "vietnamese": "Bản đồ Chủ đề Trắc lượng Thư mục (Ma trận Tâm điểm và Mật độ Callon)",
       "domain": "Qualitative Methodology",
-      "source": "Callon, M., Courtial, J. P., & Laville, F. (1991). Co-word analysis as a tool for describing the network of representations in science. Scientometrics, 22(1), 155–205. https://doi.org/10.1007/BF02019280; Cobo, M. J., López-Herrera, A. G., Herrera-Viedma, E., & Herrera, F. (2011). An approach for detecting, quantifying, and visualizing the evolution of a research field: A practical application to Fuzzy Logic research. Journal of Informetrics, 5(1), 146–166.",
+      "source": "Callon, M., Courtial, J. P., & Laville, F. (1991). Co-word analysis as a tool for describing the network of interactions between basic and technological research: The case of polymer chemistry. Scientometrics, 22(1), 155–205. https://doi.org/10.1007/BF02019280; Cobo, M. J., López-Herrera, A. G., Herrera-Viedma, E., & Herrera, F. (2011). An approach for detecting, quantifying, and visualizing the evolution of a research field: A practical application to Fuzzy Logic research. Journal of Informetrics, 5(1), 146–166.",
       "tier": "flagship",
-      "citation": "Callon, M., Courtial, J. P., & Laville, F. (1991). Co-word analysis as a tool for describing the network of representations in science. Scientometrics, 22(1), 155–205. https://doi.org/10.1007/BF02019280; Cobo, M. J., López-Herrera, A. G., Herrera-Viedma, E., & Herrera, F. (2011). An approach for detecting, quantifying, and visualizing the evolution of a research field: A practical application to Fuzzy Logic research. Journal of Informetrics, 5(1), 146–166."
+      "citation": "Callon, M., Courtial, J. P., & Laville, F. (1991). Co-word analysis as a tool for describing the network of interactions between basic and technological research: The case of polymer chemistry. Scientometrics, 22(1), 155–205. https://doi.org/10.1007/BF02019280; Cobo, M. J., López-Herrera, A. G., Herrera-Viedma, E., & Herrera, F. (2011). An approach for detecting, quantifying, and visualizing the evolution of a research field: A practical application to Fuzzy Logic research. Journal of Informetrics, 5(1), 146–166."
     },
     {
       "term": "Theoretical Density in Grounded Theory",
@@ -14733,9 +14733,9 @@
       "slug": "uniform-distribution-continuous-discrete",
       "vietnamese": "Phân phối Đồng đều (Liên tục và Rời rạc)",
       "domain": "Qualitative Methodology",
-      "source": "Laplace (1812); Fishman (1996) — Fishman, G. S. (1996). Monte Carlo: Concepts, algorithms, and applications. Springer-Verlag. https://doi.org/10.1007/978-1-4612-4026-6",
+      "source": "Laplace (1812); Fishman (1996) — Fishman, G. S. (1996). Monte Carlo: Concepts, algorithms, and applications. Springer-Verlag. https://doi.org/10.1007/978-1-4757-2553-7",
       "tier": "flagship",
-      "citation": "Laplace (1812); Fishman (1996) — Fishman, G. S. (1996). Monte Carlo: Concepts, algorithms, and applications. Springer-Verlag. https://doi.org/10.1007/978-1-4612-4026-6"
+      "citation": "Laplace (1812); Fishman (1996) — Fishman, G. S. (1996). Monte Carlo: Concepts, algorithms, and applications. Springer-Verlag. https://doi.org/10.1007/978-1-4757-2553-7"
     },
     {
       "term": "Uniform Manifold Approximation and Projection",
@@ -15354,18 +15354,18 @@
       "slug": "pls-predict",
       "vietnamese": "Quy trình Thẩm định Năng lực Dự báo Ngoài mẫu trong PLS-SEM",
       "domain": "SEM & Multivariate Analysis",
-      "source": "Shmueli, G., Ray, S., Velasquez Estrada, J. M., & Chatla, S. B. (2016). The elephant in the room: Predictive performance of PLS-SEM. Long Range Planning, 49(5), 552–567. https://doi.org/10.1016/j.lrp.2016.03.001; Shmueli, G., Sarstedt, M., Hair, J. F., Cheah, J. H., Ting, H., Vaithilingam, S., & Ringle, C. M. (2019). Predictive model assessment in PLS-SEM: guidelines for using PLSpredict. European Journal of Marketing, 53(11), 2322–2347. https://doi.org/10.1108/EJM-02-2019-0189",
+      "source": "Shmueli, G., Ray, S., Velasquez Estrada, J. M., & Chatla, S. B. (2016). The elephant in the room: Predictive performance of PLS models. Journal of Business Research, 69(10), 4552–4564. https://doi.org/10.1016/j.jbusres.2016.03.049; Shmueli, G., Sarstedt, M., Hair, J. F., Cheah, J. H., Ting, H., Vaithilingam, S., & Ringle, C. M. (2019). Predictive model assessment in PLS-SEM: guidelines for using PLSpredict. European Journal of Marketing, 53(11), 2322–2347. https://doi.org/10.1108/EJM-02-2019-0189",
       "tier": "flagship",
-      "citation": "Shmueli, G., Ray, S., Velasquez Estrada, J. M., & Chatla, S. B. (2016). The elephant in the room: Predictive performance of PLS-SEM. Long Range Planning, 49(5), 552–567. https://doi.org/10.1016/j.lrp.2016.03.001; Shmueli, G., Sarstedt, M., Hair, J. F., Cheah, J. H., Ting, H., Vaithilingam, S., & Ringle, C. M. (2019). Predictive model assessment in PLS-SEM: guidelines for using PLSpredict. European Journal of Marketing, 53(11), 2322–2347. https://doi.org/10.1108/EJM-02-2019-0189"
+      "citation": "Shmueli, G., Ray, S., Velasquez Estrada, J. M., & Chatla, S. B. (2016). The elephant in the room: Predictive performance of PLS models. Journal of Business Research, 69(10), 4552–4564. https://doi.org/10.1016/j.jbusres.2016.03.049; Shmueli, G., Sarstedt, M., Hair, J. F., Cheah, J. H., Ting, H., Vaithilingam, S., & Ringle, C. M. (2019). Predictive model assessment in PLS-SEM: guidelines for using PLSpredict. European Journal of Marketing, 53(11), 2322–2347. https://doi.org/10.1108/EJM-02-2019-0189"
     },
     {
       "term": "Cross-Validated Predictive Ability Test (CVPAT)",
       "slug": "cvpat",
       "vietnamese": "Kiểm định Năng lực Dự báo Kiểm thực Chéo (Kiểm định CVPAT)",
       "domain": "SEM & Multivariate Analysis",
-      "source": "Liengaard, B. D., Sharma, P. N., Hult, G. T. M., Jensen, M. B., Sarstedt, M., Hair, J. F., & Ringle, C. M. (2021). Prediction: Covariance-based structural equation modeling or partial least squares path modeling? Journal of the Academy of Marketing Science, 49(2), 275–293. https://doi.org/10.1007/s11747-020-00755-2; Sharma, P. N., Liengaard, B. D., Hair, J. F., Sarstedt, M., & Ringle, C. M. (2023). Predictive model selection in PLS-SEM. Journal of the Academy of Marketing Science, 51(3), 643–663. https://doi.org/10.1007/s11747-022-00889-4",
+      "source": "Liengaard, B. D., Sharma, P. N., Hult, G. T. M., Jensen, M. B., Sarstedt, M., Hair, J. F., & Ringle, C. M. (2021). Prediction: Coveted, yet forsaken? Introducing a cross-validated predictive ability test in partial least squares path modeling. Decision Sciences, 52(2), 362–392. https://doi.org/10.1111/deci.12445; Sharma, P. N., Liengaard, B. D., Hair, J. F., Sarstedt, M., & Ringle, C. M. (2023). Predictive model assessment and selection in composite-based modeling using PLS-SEM: Extensions and guidelines for using CVPAT. European Journal of Marketing, 57(6), 1662–1677. https://doi.org/10.1108/EJM-08-2020-0636",
       "tier": "flagship",
-      "citation": "Liengaard, B. D., Sharma, P. N., Hult, G. T. M., Jensen, M. B., Sarstedt, M., Hair, J. F., & Ringle, C. M. (2021). Prediction: Covariance-based structural equation modeling or partial least squares path modeling? Journal of the Academy of Marketing Science, 49(2), 275–293. https://doi.org/10.1007/s11747-020-00755-2; Sharma, P. N., Liengaard, B. D., Hair, J. F., Sarstedt, M., & Ringle, C. M. (2023). Predictive model selection in PLS-SEM. Journal of the Academy of Marketing Science, 51(3), 643–663. https://doi.org/10.1007/s11747-022-00889-4"
+      "citation": "Liengaard, B. D., Sharma, P. N., Hult, G. T. M., Jensen, M. B., Sarstedt, M., Hair, J. F., & Ringle, C. M. (2021). Prediction: Coveted, yet forsaken? Introducing a cross-validated predictive ability test in partial least squares path modeling. Decision Sciences, 52(2), 362–392. https://doi.org/10.1111/deci.12445; Sharma, P. N., Liengaard, B. D., Hair, J. F., Sarstedt, M., & Ringle, C. M. (2023). Predictive model assessment and selection in composite-based modeling using PLS-SEM: Extensions and guidelines for using CVPAT. European Journal of Marketing, 57(6), 1662–1677. https://doi.org/10.1108/EJM-08-2020-0636"
     },
     {
       "term": "Consistent Partial Least Squares (PLSc)",
@@ -15390,18 +15390,18 @@
       "slug": "gaussian-copula",
       "vietnamese": "Phương pháp Tiếp cận Copula Gauss Xử lý Biến Nội sinh",
       "domain": "SEM & Multivariate Analysis",
-      "source": "Park, S., & Gupta, S. (2012). Handling endogenous regressors by a copula-based latent factor approach. Marketing Science, 31(4), 567–586. https://doi.org/10.1287/mksc.1120.0718; Hult, G. T. M., Hair, J. F., Proksch, D., Sarstedt, M., Pinkwart, A., & Ringle, C. M. (2018). Addressing endogeneity in international business research. Journal of International Business Studies, 49(8), 1079–1098. https://doi.org/10.1057/s41267-018-0175-1",
+      "source": "Park, S., & Gupta, S. (2012). Handling endogenous regressors by joint estimation using copulas. Marketing Science, 31(4), 567–586. https://doi.org/10.1287/mksc.1120.0718; Hult, G. T. M., Hair, J. F., Proksch, D., Sarstedt, M., Pinkwart, A., & Ringle, C. M. (2018). Addressing endogeneity in international marketing applications of partial least squares structural equation modeling. Journal of International Marketing, 26(3), 1–21. https://doi.org/10.1509/jim.17.0151",
       "tier": "flagship",
-      "citation": "Park, S., & Gupta, S. (2012). Handling endogenous regressors by a copula-based latent factor approach. Marketing Science, 31(4), 567–586. https://doi.org/10.1287/mksc.1120.0718; Hult, G. T. M., Hair, J. F., Proksch, D., Sarstedt, M., Pinkwart, A., & Ringle, C. M. (2018). Addressing endogeneity in international business research. Journal of International Business Studies, 49(8), 1079–1098. https://doi.org/10.1057/s41267-018-0175-1"
+      "citation": "Park, S., & Gupta, S. (2012). Handling endogenous regressors by joint estimation using copulas. Marketing Science, 31(4), 567–586. https://doi.org/10.1287/mksc.1120.0718; Hult, G. T. M., Hair, J. F., Proksch, D., Sarstedt, M., Pinkwart, A., & Ringle, C. M. (2018). Addressing endogeneity in international marketing applications of partial least squares structural equation modeling. Journal of International Marketing, 26(3), 1–21. https://doi.org/10.1509/jim.17.0151"
     },
     {
       "term": "Control Function Approach",
       "slug": "control-function-approach",
       "vietnamese": "Phương pháp Hàm Kiểm soát Xử lý Biến Nội sinh",
       "domain": "Econometrics & Causal Inference",
-      "source": "Wooldridge, J. M. (2015). Control function methods in applied econometrics. Journal of Human Resources, 50(2), 420–445. https://doi.org/10.3368/jhr.50.2.420; Petrin, A., & Train, K. (2010). A control function approach to endogeneity with discussion of discrete choice models. Econometrica, 78(1), 281–310. https://doi.org/10.3982/ECTA7855",
+      "source": "Wooldridge, J. M. (2015). Control function methods in applied econometrics. Journal of Human Resources, 50(2), 420–445. https://doi.org/10.3368/jhr.50.2.420; Petrin, A., & Train, K. (2010). A control function approach to endogeneity in consumer choice models. Journal of Marketing Research, 47(1), 3–13. https://doi.org/10.1509/jmkr.47.1.3",
       "tier": "flagship",
-      "citation": "Wooldridge, J. M. (2015). Control function methods in applied econometrics. Journal of Human Resources, 50(2), 420–445. https://doi.org/10.3368/jhr.50.2.420; Petrin, A., & Train, K. (2010). A control function approach to endogeneity with discussion of discrete choice models. Econometrica, 78(1), 281–310. https://doi.org/10.3982/ECTA7855"
+      "citation": "Wooldridge, J. M. (2015). Control function methods in applied econometrics. Journal of Human Resources, 50(2), 420–445. https://doi.org/10.3368/jhr.50.2.420; Petrin, A., & Train, K. (2010). A control function approach to endogeneity in consumer choice models. Journal of Marketing Research, 47(1), 3–13. https://doi.org/10.1509/jmkr.47.1.3"
     },
     {
       "term": "Multiverse Analysis & Specification Curve Analysis",
