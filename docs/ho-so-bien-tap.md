@@ -41,6 +41,15 @@ Các khoảng trên phục vụ lập kế hoạch. Chọn nguồn theo độ ph
 
 Mỗi mục phân tích nên mở bằng đoạn trả lời độc lập khoảng 40–75 từ. Viết tiếng Việt rõ nghĩa, giới thiệu thuật ngữ tiếng Anh ở lần xuất hiện đầu. Giữ mức độ chắc chắn nhất quán giữa tiêu đề, bảng, tóm tắt, FAQ và thân bài.
 
+### Yêu cầu tương đương giữa ba ngôn ngữ
+
+Mỗi bài mới và mỗi lần cập nhật phải có đủ bản tiếng Việt, tiếng Anh và tiếng Trung giản thể. Người đọc ở cả ba ngôn ngữ phải nhận được đầy đủ nội dung và có thể thực hiện cùng các bước thực hành.
+
+- Giữ cùng cấu trúc, thứ tự mục, luận điểm, bằng chứng, ví dụ, phép tính, bảng biểu, giới hạn và kết luận. Dịch đầy đủ cả chú thích, câu lệnh mẫu, bảng kiểm, bài tập và FAQ. Không dùng bản tóm lược thay cho bản dịch đầy đủ.
+- Giữ đúng số liệu, đơn vị, điều kiện áp dụng, ý phủ định và mức độ chắc chắn. Gắn cùng trích dẫn với luận điểm tương ứng và dùng chung danh mục tài liệu tham khảo.
+- Diễn đạt tự nhiên theo từng ngôn ngữ. Có thể tách hoặc gộp câu nếu giữ trọn ý. Không yêu cầu số từ hay số ký tự bằng nhau.
+- Khi sửa nội dung ở một bản, cập nhật hai bản còn lại trong cùng đợt. Chỉ xuất bản sau khi đối chiếu từng mục và xử lý các chỗ thiếu hoặc lệch nghĩa.
+
 ## 3. Kiểm chứng từng luận điểm
 
 | Loại phát biểu | Căn cứ cần ghi |
@@ -85,7 +94,7 @@ Trước khi công bố, loại bỏ hoặc thu hẹp phát biểu thiếu căn 
 7. Viết bản Việt, gắn trích dẫn ngay tại luận điểm.
 8. Rà soát phản biện, kiểm tra tính toán, ví dụ, giới hạn và cách diễn đạt.
 9. Đối chiếu hai chiều giữa trích dẫn trong bài và danh mục APA 7.
-10. Biên soạn tiếng Anh và tiếng Trung giản thể. So sánh số liệu, thuật ngữ, phủ định, mức độ chắc chắn và nguồn giữa ba bản.
+10. Biên soạn đủ ba bản theo yêu cầu tương đương ở mục 2. Đối chiếu nội dung từng mục, thuật ngữ và trích dẫn, rồi ghi kết quả vào phiếu biên tập. Kiểm thử kỹ thuật không thay thế việc so sánh ý nghĩa.
 11. Thiết kế banner riêng, kiểm tra ảnh thu nhỏ. Đánh số hình và bảng học thuật, ghi chú thích, nguồn, quyền sử dụng và mô tả thay thế phù hợp.
 12. Liên kết mục từ thực sự liên quan và hoạt động thực hành. Kiểm tra đích đến theo ngôn ngữ.
 13. Kiểm tra tiêu đề, mô tả, URL chuẩn, ngôn ngữ thay thế, ảnh chia sẻ, ScholarlyArticle và FAQPage so với nội dung hiển thị.
@@ -114,7 +123,8 @@ Sao chép mẫu dưới đây khi bắt đầu bài mới hoặc sửa bài cũ.
 | Ví dụ, dữ liệu, quyền sử dụng và kiểm tra tái lập | |
 | Khai báo AI, tài trợ và xung đột lợi ích | |
 | Người thẩm định, phạm vi, ngày và kết quả nếu có | |
-| Đối chiếu APA 7 và ba ngôn ngữ | |
+| Đối chiếu APA 7 và trích dẫn theo từng luận điểm | |
+| Đối chiếu Việt, Anh, Trung giản thể theo mục 2 | Ghi phạm vi đã đối chiếu, chênh lệch đã sửa và điểm còn chờ xác minh. |
 | Banner, hình, liên kết, metadata và kiểm thử | |
 | Quyết định biên tập và điểm còn chờ xác minh | |
 | Lịch sử đính chính, commit và URL đã kiểm tra | |
