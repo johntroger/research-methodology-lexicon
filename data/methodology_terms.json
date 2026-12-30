@@ -85928,7 +85928,16 @@
       "stt": 94,
       "tier": "flagship",
       "is_flagship": true,
-      "expert_status": "verified"
+      "expert_status": "verified",
+      "term_zh": "硅基抽样（合成受访者）",
+      "domain_tags_zh": [
+        "问卷研究",
+        "生成式人工智能"
+      ],
+      "core_definition_zh": "给大型语言模型指定人口统计特征与生活背景，在正式招募真人前模拟问卷回答（Argyle et al., 2023；Sarstedt et al., 2024）。可用于预测试措辞与探索假设，不能直接替代实证检验所需的真人数据。",
+      "operational_mechanism_zh": "构建反映目标总体的多种人物档案，让模型按档案回答问卷并解释题意。比较各组理解，定位歧义或诱导性措辞，修订后再请真实受访者试答。",
+      "benchmarks_zh": "将预测试数据与真人样本分开。若研究模拟方法，应以真实调查为参照，报告方差收缩及群体分布偏差。",
+      "pitfalls_zh": "模型给出的相似回答可能制造样本量很大的假象，掩盖真实人群差异。缺乏外部验证时，不应据此推断总体态度。"
     },
     {
       "id": "attention-check-instructed-response-item",
@@ -87711,10 +87720,1147 @@
         "effect-size",
         "consort-spi-2018-statement"
       ]
+    },
+    {
+      "id": "gamer-checklist",
+      "term": "GAMER checklist",
+      "term_zh": "生成式 AI 使用报告清单 GAMER",
+      "vietnamese": "Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu",
+        "Trí tuệ Nhân tạo & NLP",
+        "Tái lập Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Research Ethics",
+        "AI in Research",
+        "Research Reproducibility"
+      ],
+      "domain_tags_zh": [
+        "科研伦理",
+        "人工智能与 NLP",
+        "研究可复现性"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Bảng kiểm giúp tác giả mô tả AI tạo sinh đã tham gia những phần nào của nghiên cứu và bản thảo.",
+      "core_definition_en": "A reporting checklist for documenting how generative AI contributed to a study and its manuscript.",
+      "core_definition_zh": "用于说明生成式 AI 在研究与稿件撰写中具体作用的报告清单。",
+      "operational_mechanism": "Ghi công cụ, nhiệm vụ, cách đặt lời nhắc và cách con người kiểm tra đầu ra. Chỉ đến trang giải thích từng mục.",
+      "operational_mechanism_en": "Record the tool, task, prompting approach and human checks. Point to the page covering each item.",
+      "operational_mechanism_zh": "记录工具、任务、提示方法和人工核查，并标明每项所在页码。",
+      "benchmarks": "Thử truy ngược một kết quả từ bản thảo về bước dùng AI và người xác minh.",
+      "benchmarks_en": "Trace one reported result to the AI-assisted step and the person who verified it.",
+      "benchmarks_zh": "从一项结果追溯到使用 AI 的步骤及核查人。",
+      "pitfalls": "Điền đủ mục chưa chứng minh kết quả chính xác hoặc dữ liệu được phép chia sẻ.",
+      "pitfalls_en": "Completing the checklist does not establish correctness or permission to share data.",
+      "pitfalls_zh": "填完清单并不能证明结果正确或数据获准共享。",
+      "seminal_citation": "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
+      "apa_reference": "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "ai-disclosure-statement"
+      ]
+    },
+    {
+      "id": "five-safes-framework",
+      "term": "Five Safes framework",
+      "term_zh": "五重安全框架",
+      "vietnamese": "Khung Five Safes",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu",
+        "Trí tuệ Nhân tạo & NLP",
+        "Tái lập Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Research Ethics",
+        "AI in Research",
+        "Research Reproducibility"
+      ],
+      "domain_tags_zh": [
+        "科研伦理",
+        "人工智能与 NLP",
+        "研究可复现性"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Khung đánh giá khả năng chia sẻ dữ liệu dựa vào con người, dự án, môi trường, dữ liệu và đầu ra.",
+      "core_definition_en": "A framework for assessing data access across people, projects, settings, data and outputs.",
+      "core_definition_zh": "从人员、项目、环境、数据和输出五个方面评估数据访问的框架。",
+      "operational_mechanism": "Xác định người dùng và mục đích được phép, bố trí nơi xử lý, giảm nguy cơ nhận diện và duyệt kết quả trước khi đưa ra ngoài.",
+      "operational_mechanism_en": "Identify authorised users and purposes, control the setting, reduce identification risk and review outputs before release.",
+      "operational_mechanism_zh": "明确获准用户与用途，控制处理环境，降低识别风险，在发布前审核输出。",
+      "benchmarks": "Thử lần theo một trích đoạn từ phòng dữ liệu đến báo cáo và ghi người duyệt ở mỗi bước.",
+      "benchmarks_en": "Trace an excerpt from the secure environment to the report and identify who approves each step.",
+      "benchmarks_zh": "跟踪一段引文从安全环境进入报告的过程，记录各环节审核人。",
+      "pitfalls": "Xóa tên vẫn có thể để lộ danh tính qua tổ hợp chức vụ và địa điểm.",
+      "pitfalls_en": "Removing names can leave people identifiable through combinations of role and location.",
+      "pitfalls_zh": "删除姓名后，职位与地点的组合仍可暴露身份。",
+      "seminal_citation": "UK Data Service. (n.d.-c). What is the Five Safes framework? Retrieved December 30, 2026, from",
+      "apa_reference": "UK Data Service. (n.d.-c). What is the Five Safes framework? Retrieved December 30, 2026, from https://ukdataservice.ac.uk/help/secure-lab/what-is-the-five-safes-framework/",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "ai-governance-research"
+      ]
+    },
+    {
+      "id": "data-minimisation",
+      "term": "Data minimisation",
+      "term_zh": "数据最小化",
+      "vietnamese": "Giảm thiểu dữ liệu",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu",
+        "Trí tuệ Nhân tạo & NLP",
+        "Tái lập Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Research Ethics",
+        "AI in Research",
+        "Research Reproducibility"
+      ],
+      "domain_tags_zh": [
+        "科研伦理",
+        "人工智能与 NLP",
+        "研究可复现性"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Nguyên tắc giới hạn dữ liệu cá nhân ở mức đủ, liên quan và cần thiết cho mục đích đã xác định.",
+      "core_definition_en": "The principle of limiting personal data to what is adequate, relevant and necessary for a defined purpose.",
+      "core_definition_zh": "将个人数据限制在明确目的所需、相关且足够的范围内的原则。",
+      "operational_mechanism": "Lập danh sách trường dữ liệu và giải thích mỗi trường phục vụ quyết định phân tích nào trước khi chuyển tệp.",
+      "operational_mechanism_en": "List fields and justify the analytical decision each supports before transferring a file.",
+      "operational_mechanism_zh": "传输前列出各字段及其所支持的分析决策。",
+      "benchmarks": "Thử bỏ từng trường và kiểm tra xem câu hỏi nghiên cứu còn trả lời được không.",
+      "benchmarks_en": "Remove one field at a time and check whether the research question remains answerable.",
+      "benchmarks_zh": "逐个删除字段，检验能否继续回答研究问题。",
+      "pitfalls": "Lược bỏ bối cảnh thiết yếu có thể làm mất ý nghĩa của một lời kể.",
+      "pitfalls_en": "Removing essential context may destroy the meaning of an account.",
+      "pitfalls_zh": "删除关键语境可能扭曲叙述原意。",
+      "seminal_citation": "Information Commissioner’s Office. (n.d.). Principle (c): Data minimisation. Retrieved December 30, 2026, from",
+      "apa_reference": "Information Commissioner’s Office. (n.d.). Principle (c): Data minimisation. Retrieved December 30, 2026, from https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "de-identification-anonymization"
+      ]
+    },
+    {
+      "id": "crossmark",
+      "term": "Crossmark",
+      "term_zh": "Crossmark 文献更新核查",
+      "vietnamese": "Kiểm tra cập nhật công bố bằng Crossmark",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Báo cáo nghiên cứu",
+        "Xuất bản học thuật"
+      ],
+      "domain_tags_en": [
+        "Research reporting",
+        "Scholarly publishing"
+      ],
+      "domain_tags_zh": [
+        "研究报告",
+        "学术出版"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Dịch vụ của Crossref cho phép tra cứu các cập nhật mà đơn vị xuất bản đã đăng ký cho một công trình.",
+      "core_definition_en": "A Crossref service that exposes updates registered by a publisher for a scholarly work.",
+      "core_definition_zh": "Crossref 服务，用于查询出版方为某项成果登记的更新。",
+      "operational_mechanism": "Mở Crossmark trên bài, theo liên kết đến thông báo và xác định phần kết quả chịu ảnh hưởng.",
+      "operational_mechanism_en": "Open Crossmark on the article, follow the notice and identify affected results.",
+      "operational_mechanism_zh": "打开文章的 Crossmark，查阅更新通知并定位受影响的结果。",
+      "benchmarks": "Ghi ngày tra, phiên bản và quyết định có cần trích xuất lại dữ liệu hay không.",
+      "benchmarks_en": "Record the check date, version and decision about repeating data extraction.",
+      "benchmarks_zh": "记录核查日期、版本及是否重新提取数据的决定。",
+      "pitfalls": "Không thấy thông báo chưa đủ chứng minh công trình không có sai sót.",
+      "pitfalls_en": "Absence of a notice is no guarantee that the work is error-free.",
+      "pitfalls_zh": "没有更新通知不能保证研究无误。",
+      "seminal_citation": "Crossref. (n.d.). Crossmark: Registering updates. Retrieved December 30, 2026, from",
+      "apa_reference": "Crossref. (n.d.). Crossmark: Registering updates. Retrieved December 30, 2026, from https://support.crossref.org/hc/en-us/articles/115000501246-Crossmark-registering-updates",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "retraction-notice"
+      ]
+    },
+    {
+      "id": "prisma-p-protocol",
+      "term": "PRISMA-P",
+      "term_zh": "PRISMA-P 系统综述方案报告指南",
+      "vietnamese": "Hướng dẫn báo cáo đề cương PRISMA-P",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Tổng hợp bằng chứng",
+        "Tổng quan tài liệu",
+        "Phương pháp nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Evidence Synthesis",
+        "Literature Review",
+        "Research Methodology"
+      ],
+      "domain_tags_zh": [
+        "证据综合",
+        "文献综述",
+        "研究方法论"
+      ],
+      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
+      "core_definition": "Bộ mục báo cáo đề cương tổng quan hệ thống và phân tích gộp, mô tả những gì nhóm dự định làm.",
+      "core_definition_en": "Reporting items for systematic review and meta-analysis protocols that specify planned methods.",
+      "core_definition_zh": "用于说明系统综述与荟萃分析预定方法的方案报告条目。",
+      "operational_mechanism": "Ghi tiêu chí chọn, nguồn tìm kiếm, cách trích xuất và kế hoạch tổng hợp trước khi xem kết quả.",
+      "operational_mechanism_en": "Document eligibility, search sources, extraction and synthesis plans before inspecting results.",
+      "operational_mechanism_zh": "查看结果前记录纳入条件、检索来源、提取与综合计划。",
+      "benchmarks": "Đối chiếu phương pháp cuối với đề cương và giải thích từng thay đổi có ngày.",
+      "benchmarks_en": "Compare final methods with the protocol and explain each dated amendment.",
+      "benchmarks_zh": "对照最终方法与原方案，逐项说明有日期的修订。",
+      "pitfalls": "Báo cáo đề cương khác với đăng ký đề cương và báo cáo tổng quan đã hoàn tất.",
+      "pitfalls_en": "Reporting a protocol is distinct from registering it and reporting the completed review.",
+      "pitfalls_zh": "报告方案、注册方案和报告完成的综述是不同环节。",
+      "seminal_citation": "Moher, D., Shamseer, L., Clarke, M., Ghersi, D., Liberati, A., Petticrew, M., Shekelle, P., Stewart, L. A., & PRISMA-P Group (2015). Preferred reporting items for systematic review and meta-analysis protocols (PRISMA-P) 2015 statement. Systematic Reviews, 4, 1.",
+      "apa_reference": "Moher, D., Shamseer, L., Clarke, M., Ghersi, D., Liberati, A., Petticrew, M., Shekelle, P., Stewart, L. A., & PRISMA-P Group (2015). Preferred reporting items for systematic review and meta-analysis protocols (PRISMA-P) 2015 statement. Systematic Reviews, 4, 1. https://doi.org/10.1186/2046-4053-4-1",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "prisma-2020-statement"
+      ]
+    },
+    {
+      "id": "asreview",
+      "term": "ASReview",
+      "term_zh": "ASReview 主动学习筛选",
+      "vietnamese": "Sàng lọc bằng ASReview",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Tổng hợp bằng chứng",
+        "Tổng quan tài liệu",
+        "Phương pháp nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Evidence Synthesis",
+        "Literature Review",
+        "Research Methodology"
+      ],
+      "domain_tags_zh": [
+        "证据综合",
+        "文献综述",
+        "研究方法论"
+      ],
+      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
+      "core_definition": "Công cụ hỗ trợ sàng lọc tài liệu bằng học chủ động để ưu tiên hồ sơ có khả năng liên quan.",
+      "core_definition_en": "An active learning tool for prioritising potentially relevant records in literature screening.",
+      "core_definition_zh": "利用主动学习优先排列可能相关文献的筛选工具。",
+      "operational_mechanism": "Người đọc gán nhãn một số hồ sơ, mô hình cập nhật thứ tự và nhận phản hồi từ các lượt tiếp theo.",
+      "operational_mechanism_en": "Reviewers label records, the model updates their ranking and subsequent decisions feed back into prioritisation.",
+      "operational_mechanism_zh": "评审者标注部分记录，模型更新排序，后续判定继续反馈给排序过程。",
+      "benchmarks": "Báo cáo tỷ lệ tìm thấy trên tập chuẩn cùng số hồ sơ phải đọc và quy tắc dừng.",
+      "benchmarks_en": "Report recall on a reference set alongside screening workload and the stopping rule.",
+      "benchmarks_zh": "同时报告参照集召回率、阅读量和停止规则。",
+      "pitfalls": "Hồ sơ xếp cuối chưa được đọc vẫn có thể đủ điều kiện.",
+      "pitfalls_en": "Unread records near the end of the ranking may still be eligible.",
+      "pitfalls_zh": "排在末尾的未读记录仍可能合格。",
+      "seminal_citation": "van de Schoot, R., de Bruin, J., Schram, R., Zahedi, P., de Boer, J., Weijdema, F., Kramer, B., Huijts, M., Hoogerwerf, M., Ferdinands, G., Harkema, A., Willemsen, J., Ma, Y., Fang, Q., Hindriks, S., Tummers, L., & Oberski, D. L. (2021). An open source machine learning framework for efficient and transparent systematic reviews. Nature Machine Intelligence, 3(2), 125–133.",
+      "apa_reference": "van de Schoot, R., de Bruin, J., Schram, R., Zahedi, P., de Boer, J., Weijdema, F., Kramer, B., Huijts, M., Hoogerwerf, M., Ferdinands, G., Harkema, A., Willemsen, J., Ma, Y., Fang, Q., Hindriks, S., Tummers, L., & Oberski, D. L. (2021). An open source machine learning framework for efficient and transparent systematic reviews. Nature Machine Intelligence, 3(2), 125–133. https://doi.org/10.1038/s42256-020-00287-7",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "active-learning-screening-tfidf"
+      ]
+    },
+    {
+      "id": "rayyan-screening",
+      "term": "Rayyan",
+      "term_zh": "Rayyan 协作文献筛选",
+      "vietnamese": "Sàng lọc tài liệu với Rayyan",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Tổng hợp bằng chứng",
+        "Tổng quan tài liệu",
+        "Phương pháp nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Evidence Synthesis",
+        "Literature Review",
+        "Research Methodology"
+      ],
+      "domain_tags_zh": [
+        "证据综合",
+        "文献综述",
+        "研究方法论"
+      ],
+      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
+      "core_definition": "Ứng dụng hỗ trợ nhiều người quản lý và sàng lọc hồ sơ trong tổng quan hệ thống.",
+      "core_definition_en": "An application for collaborative management and screening of records in systematic reviews.",
+      "core_definition_zh": "供多人在系统综述中管理和筛选文献的应用。",
+      "operational_mechanism": "Nhập kết quả tìm kiếm, phân công đọc, lưu quyết định độc lập và đối chiếu bất đồng trước khi chốt.",
+      "operational_mechanism_en": "Import search results, assign records, retain independent decisions and reconcile disagreements.",
+      "operational_mechanism_zh": "导入检索结果，分配记录，保存独立判断并核对分歧。",
+      "benchmarks": "Đối chiếu số hồ sơ nhập, đã quyết định và còn chờ với nhật ký tìm kiếm.",
+      "benchmarks_en": "Reconcile imported, decided and pending counts with the search log.",
+      "benchmarks_zh": "对照检索日志核查导入、已判定和待审数量。",
+      "pitfalls": "Một nhãn gợi ý chưa thể thay cho quyết định theo tiêu chí chọn của đề cương.",
+      "pitfalls_en": "A suggested label cannot replace a decision based on protocol eligibility criteria.",
+      "pitfalls_zh": "建议标签不能取代依据方案纳入标准作出的决定。",
+      "seminal_citation": "Ouzzani, M., Hammady, H., Fedorowicz, Z., & Elmagarmid, A. (2016). Rayyan-a web and mobile app for systematic reviews. Systematic Reviews, 5(1), 210.",
+      "apa_reference": "Ouzzani, M., Hammady, H., Fedorowicz, Z., & Elmagarmid, A. (2016). Rayyan-a web and mobile app for systematic reviews. Systematic Reviews, 5(1), 210. https://doi.org/10.1186/s13643-016-0384-4",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "systematic-literature-review"
+      ]
+    },
+    {
+      "id": "cross-survey-reporting",
+      "term": "CROSS survey reporting checklist",
+      "term_zh": "CROSS 调查报告清单",
+      "vietnamese": "Bảng kiểm báo cáo khảo sát CROSS",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Báo cáo nghiên cứu",
+        "Xuất bản học thuật"
+      ],
+      "domain_tags_en": [
+        "Research reporting",
+        "Scholarly publishing"
+      ],
+      "domain_tags_zh": [
+        "研究报告",
+        "学术出版"
+      ],
+      "category": "Measurement & Psychometrics",
+      "core_definition": "Hướng dẫn báo cáo nghiên cứu khảo sát để người đọc đánh giá cách tuyển người, thu thập và phân tích câu trả lời.",
+      "core_definition_en": "A reporting checklist for assessing recruitment, data collection and analysis in survey studies.",
+      "core_definition_zh": "帮助读者评估调查研究招募、收集及回答分析过程的报告清单。",
+      "operational_mechanism": "Mô tả tổng thể, khung mẫu, cách thử bảng hỏi, kênh mời và quy tắc xử lý phản hồi chưa đầy đủ.",
+      "operational_mechanism_en": "Describe the population, sampling frame, pretesting, invitation channel and handling of partial responses.",
+      "operational_mechanism_zh": "说明总体、抽样框、问卷预测试、邀请渠道及不完整回答的处理。",
+      "benchmarks": "Đối chiếu số được mời, đủ điều kiện và hoàn tất trước khi diễn giải tỷ lệ trả lời.",
+      "benchmarks_en": "Reconcile invited, eligible and completed counts before interpreting response rates.",
+      "benchmarks_zh": "解释响应率前核对受邀、合格与完成人数。",
+      "pitfalls": "Không gộp lượt sinh đáp án của mô hình với người thật trong mẫu số.",
+      "pitfalls_en": "Do not pool model generations with human respondents in the denominator.",
+      "pitfalls_zh": "分母中不可混合模型生成次数和真实参与人数。",
+      "seminal_citation": "Sharma, A., Minh Duc, N. T., Luu Lam Thang, T., Nam, N. H., Ng, S. J., Abbas, K. S., Huy, N. T., Marušić, A., Paul, C. L., Kwok, J., Karbwang, J., de Waure, C., Drummond, F. J., Kizawa, Y., Taal, E., Vermeulen, J., Lee, G. H. M., Gyedu, A., To, K. G., … Karamouzian, M. (2021). A consensus-based checklist for reporting of survey studies (CROSS). Journal of General Internal Medicine, 36(10), 3179–3187.",
+      "apa_reference": "Sharma, A., Minh Duc, N. T., Luu Lam Thang, T., Nam, N. H., Ng, S. J., Abbas, K. S., Huy, N. T., Marušić, A., Paul, C. L., Kwok, J., Karbwang, J., de Waure, C., Drummond, F. J., Kizawa, Y., Taal, E., Vermeulen, J., Lee, G. H. M., Gyedu, A., To, K. G., … Karamouzian, M. (2021). A consensus-based checklist for reporting of survey studies (CROSS). Journal of General Internal Medicine, 36(10), 3179–3187. https://doi.org/10.1007/s11606-021-06737-1",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "cognitive-interviewing-tourangeau"
+      ]
+    },
+    {
+      "id": "factscore",
+      "term": "FActScore",
+      "term_zh": "FActScore 原子事实精确率",
+      "vietnamese": "Độ chính xác sự kiện theo FActScore",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Y văn",
+        "Khoa học Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "研究中的人工智能"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Thước đo tỷ lệ mệnh đề sự kiện đơn lẻ trong văn bản sinh được nguồn tri thức chỉ định hỗ trợ.",
+      "core_definition_en": "The proportion of atomic factual claims in generated text supported by a designated knowledge source.",
+      "core_definition_zh": "生成文本中获指定知识源支持的原子事实占比。",
+      "operational_mechanism": "Tách câu ghép thành mệnh đề có thể kiểm tra riêng, tìm nguồn rồi chấm từng mệnh đề.",
+      "operational_mechanism_en": "Split compound sentences into independently checkable facts, retrieve evidence and score each claim.",
+      "operational_mechanism_zh": "把复句拆成可独立核查的事实，检索证据后逐项评分。",
+      "benchmarks": "Nếu 8 trong 10 mệnh đề được hỗ trợ thì điểm của đoạn là 80%.",
+      "benchmarks_en": "Eight supported claims among ten give the passage a score of 80%.",
+      "benchmarks_zh": "十项中八项有依据，该段得分为 80%。",
+      "pitfalls": "Điểm cao vẫn có thể đi kèm việc bỏ sót một kết quả quan trọng.",
+      "pitfalls_en": "High precision can coexist with omission of a crucial result.",
+      "pitfalls_zh": "精确率高也可能漏掉关键结果。",
+      "seminal_citation": "Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 12076–12100). Association for Computational Linguistics.",
+      "apa_reference": "Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 12076–12100). Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.emnlp-main.741",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "citation-misattribution-faithfulness"
+      ]
+    },
+    {
+      "id": "ais-attribution",
+      "term": "Attributable to Identified Sources (AIS)",
+      "term_zh": "指定来源归因评估（AIS）",
+      "vietnamese": "Quy thuộc phát biểu cho nguồn xác định (AIS)",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Y văn",
+        "Khoa học Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "研究中的人工智能"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Khung đánh giá xem phát biểu có thể hiểu trong ngữ cảnh và được nguồn xác định hỗ trợ hay không.",
+      "core_definition_en": "A framework for judging whether a statement is interpretable in context and supported by identified sources.",
+      "core_definition_zh": "评估表述能否结合上下文理解且获得指定来源支持的框架。",
+      "operational_mechanism": "Làm rõ chủ thể và đại từ rồi đối chiếu toàn bộ ý nghĩa với đoạn bằng chứng.",
+      "operational_mechanism_en": "Resolve subjects and pronouns before checking the full meaning against the evidence.",
+      "operational_mechanism_zh": "先厘清主语和代词指向，再对照证据核查完整含义。",
+      "benchmarks": "Kiểm tra cả quần thể, hướng tác động và điều kiện giới hạn.",
+      "benchmarks_en": "Check the population, direction of effect and qualifying conditions.",
+      "benchmarks_zh": "同时核查人群、效应方向及限定条件。",
+      "pitfalls": "Trùng từ khóa chưa chứng minh nguồn xác nhận phát biểu.",
+      "pitfalls_en": "Keyword overlap alone cannot establish support.",
+      "pitfalls_zh": "关键词重合并不等于来源支持论断。",
+      "seminal_citation": "Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring Attribution in Natural Language Generation Models. Computational Linguistics, 49(4), 777–840.",
+      "apa_reference": "Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring Attribution in Natural Language Generation Models. Computational Linguistics, 49(4), 777–840. https://doi.org/10.1162/coli_a_00486",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "citation-misattribution-faithfulness"
+      ]
+    },
+    {
+      "id": "alce-citations",
+      "term": "ALCE citation evaluation",
+      "term_zh": "ALCE 引文回答评估",
+      "vietnamese": "Đánh giá câu trả lời có trích dẫn bằng ALCE",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Y văn",
+        "Khoa học Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "研究中的人工智能"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Bộ đánh giá câu trả lời có dẫn nguồn, tách chất lượng diễn đạt, độ đúng và chất lượng trích dẫn.",
+      "core_definition_en": "A benchmark for cited answers that distinguishes fluency, correctness and citation quality.",
+      "core_definition_zh": "分别考察流畅性、正确性和引文质量的有引文回答评测基准。",
+      "operational_mechanism": "Xét các phát biểu cần nguồn rồi kiểm tra từng nguồn gắn với chúng.",
+      "operational_mechanism_en": "Identify claims needing support and examine the evidence attached to each.",
+      "operational_mechanism_zh": "识别需要证据的论断，逐项检查所附来源。",
+      "benchmarks": "Báo cáo riêng mức bao phủ bằng chứng và mức liên quan của các trích dẫn đã dùng.",
+      "benchmarks_en": "Report evidence coverage and relevance of supplied citations separately.",
+      "benchmarks_zh": "分别报告证据覆盖情况与所引资料的相关性。",
+      "pitfalls": "Nhiều đường dẫn có thể cùng lặp một nguồn và bỏ trống luận điểm khác.",
+      "pitfalls_en": "Multiple links can repeat one source while leaving another claim unsupported.",
+      "pitfalls_zh": "多个链接可能重复同一来源而遗漏其他论断。",
+      "seminal_citation": "Gao, T., Yen, H., Yu, J., & Chen, D. (2023). Enabling large language models to generate text with citations. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 6465–6488). Association for Computational Linguistics.",
+      "apa_reference": "Gao, T., Yen, H., Yu, J., & Chen, D. (2023). Enabling large language models to generate text with citations. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 6465–6488). Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.emnlp-main.398",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "citation-misattribution-faithfulness"
+      ]
+    },
+    {
+      "id": "ragas-evaluation",
+      "term": "RAGAs",
+      "term_zh": "RAGAs 检索增强生成评估",
+      "vietnamese": "Đánh giá hệ thống RAG bằng RAGAs",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Y văn",
+        "Khoa học Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "研究中的人工智能"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Khung đánh giá thế hệ đầu của RAGAs phân biệt độ liên quan của ngữ cảnh, tính trung thành và mức đáp ứng câu hỏi.",
+      "core_definition_en": "The original RAGAs framework distinguishes context relevance, faithfulness and answer relevance in retrieval-augmented generation.",
+      "core_definition_zh": "初版 RAGAs 框架区分检索增强生成中的上下文相关性、忠实性和回答相关性。",
+      "operational_mechanism": "Lưu câu hỏi, đoạn lấy về và câu trả lời cùng nhau để định vị lỗi ở khâu tìm hoặc viết.",
+      "operational_mechanism_en": "Retain the query, retrieved passages and answer together to locate retrieval or generation failures.",
+      "operational_mechanism_zh": "将问题、检索段落与回答配对保存，以定位检索或生成错误。",
+      "benchmarks": "Đối chiếu điểm tự động với nhận xét độc lập trên một tập nhỏ đã đọc kỹ.",
+      "benchmarks_en": "Compare automated scores with independent judgements on a carefully read sample.",
+      "benchmarks_zh": "在精读样本上对照自动评分与独立判断。",
+      "pitfalls": "Trung thành với đoạn sai vẫn dẫn đến câu trả lời sai.",
+      "pitfalls_en": "Faithfulness to incorrect context can still produce an incorrect answer.",
+      "pitfalls_zh": "忠于错误的上下文仍会得出错误回答。",
+      "seminal_citation": "Es, S., James, J., Espinosa Anke, L., & Schockaert, S. (2024). RAGAs: Automated Evaluation of Retrieval Augmented Generation. In Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations (pp. 150–158). Association for Computational Linguistics.",
+      "apa_reference": "Es, S., James, J., Espinosa Anke, L., & Schockaert, S. (2024). RAGAs: Automated Evaluation of Retrieval Augmented Generation. In Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations (pp. 150–158). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.eacl-demo.16",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "retrieval-augmented-generation-rag"
+      ]
+    },
+    {
+      "id": "ragtruth-corpus",
+      "term": "RAGTruth",
+      "term_zh": "RAGTruth 幻觉标注语料库",
+      "vietnamese": "Kho dữ liệu lỗi sinh văn bản RAGTruth",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Y văn",
+        "Khoa học Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "研究中的人工智能"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Kho câu trả lời RAG có chú giải vị trí nội dung thiếu căn cứ hoặc mâu thuẫn với dữ liệu cung cấp.",
+      "core_definition_en": "A corpus of RAG responses annotated for spans unsupported by or inconsistent with supplied evidence.",
+      "core_definition_zh": "标注检索增强回答中缺乏支持或与输入证据矛盾片段的语料库。",
+      "operational_mechanism": "So từng đoạn sinh với nguồn và xác định chính xác phần làm thay đổi nghĩa.",
+      "operational_mechanism_en": "Compare output with its source and locate the span that changes meaning.",
+      "operational_mechanism_zh": "对照输出与原文，定位改变语义的片段。",
+      "benchmarks": "Tách đánh giá theo câu trả lời khỏi đánh giá khả năng khoanh đúng từ sai.",
+      "benchmarks_en": "Distinguish response-level detection from localisation of erroneous words.",
+      "benchmarks_zh": "分开评估整条回答检错和具体错误词定位。",
+      "pitfalls": "Một con số đúng có thể đi cùng tên nhóm sai.",
+      "pitfalls_en": "A correct number may accompany the wrong group name.",
+      "pitfalls_zh": "数字正确时组名仍可能错误。",
+      "seminal_citation": "Niu, C., Wu, Y., Zhu, J., Xu, S., Shum, K., Zhong, R., Song, J., & Zhang, T. (2024). RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 10862–10878). Association for Computational Linguistics.",
+      "apa_reference": "Niu, C., Wu, Y., Zhu, J., Xu, S., Shum, K., Zhong, R., Song, J., & Zhang, T. (2024). RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 10862–10878). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.acl-long.585",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "ai-hallucination"
+      ]
+    },
+    {
+      "id": "longbench",
+      "term": "LongBench",
+      "term_zh": "LongBench 长上下文评测",
+      "vietnamese": "Bộ đánh giá ngữ cảnh dài LongBench",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Y văn",
+        "Khoa học Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "研究中的人工智能"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Bộ thử đa nhiệm bằng tiếng Anh và tiếng Trung để đánh giá khả năng xử lý ngữ cảnh dài.",
+      "core_definition_en": "A bilingual multitask benchmark for long-context understanding in English and Chinese.",
+      "core_definition_zh": "用于评测英中文长上下文理解能力的多任务基准。",
+      "operational_mechanism": "So sánh mô hình theo nhiệm vụ như hỏi đáp nhiều tài liệu và tóm tắt với cùng điều kiện đầu vào.",
+      "operational_mechanism_en": "Compare models by task, including multi-document QA and summarisation, under matched input conditions.",
+      "operational_mechanism_zh": "在相同输入条件下按多文档问答、摘要等任务比较模型。",
+      "benchmarks": "Ghi giới hạn độ dài, cách cắt và điểm riêng từng nhiệm vụ.",
+      "benchmarks_en": "Record length limits, truncation policy and task-specific scores.",
+      "benchmarks_zh": "记录长度限制、截断策略与各任务分数。",
+      "pitfalls": "Điểm trung bình không bảo đảm tìm đủ ngoại lệ trong tài liệu tiếng Việt.",
+      "pitfalls_en": "An average score does not guarantee recovery of exceptions in Vietnamese texts.",
+      "pitfalls_zh": "平均分不能保证找全越南语资料中的例外。",
+      "seminal_citation": "Bai, Y., Lv, X., Zhang, J., Lyu, H., Tang, J., Huang, Z., Du, Z., Liu, X., Zeng, A., Hou, L., Dong, Y., Tang, J., & Li, J. (2024). LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 3119–3137). Association for Computational Linguistics.",
+      "apa_reference": "Bai, Y., Lv, X., Zhang, J., Lyu, H., Tang, J., Huang, Z., Du, Z., Liu, X., Zeng, A., Hou, L., Dong, Y., Tang, J., & Li, J. (2024). LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 3119–3137). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.acl-long.172",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "lost-in-the-middle-llm-context"
+      ]
+    },
+    {
+      "id": "summeval",
+      "term": "SummEval",
+      "term_zh": "SummEval 摘要评测",
+      "vietnamese": "Đánh giá tóm tắt với SummEval",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Y văn",
+        "Khoa học Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "研究中的人工智能"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Nguồn dữ liệu và khung so sánh chỉ số đánh giá tóm tắt tự động với nhận xét của người đọc.",
+      "core_definition_en": "A dataset and evaluation framework comparing automatic summarisation metrics with human judgements.",
+      "core_definition_zh": "对比自动摘要指标与人工判断的数据集和评估框架。",
+      "operational_mechanism": "Đánh giá riêng tính mạch lạc, nhất quán với nguồn, lưu loát và liên quan.",
+      "operational_mechanism_en": "Judge coherence, consistency with the source, fluency and relevance separately.",
+      "operational_mechanism_zh": "分别评判连贯性、与原文的一致性、流畅性和相关性。",
+      "benchmarks": "Đối chiếu thứ hạng của hệ thống theo từng tiêu chí và theo từng nhóm người đánh giá.",
+      "benchmarks_en": "Compare system rankings across criteria and rater groups.",
+      "benchmarks_zh": "按指标和评分群体比较系统排序。",
+      "pitfalls": "Một bản tóm tắt trôi chảy vẫn có thể đảo chiều kết luận.",
+      "pitfalls_en": "A fluent summary can reverse the conclusion.",
+      "pitfalls_zh": "流畅的摘要仍可能颠倒结论。",
+      "seminal_citation": "Fabbri, A. R., Kryściński, W., McCann, B., Xiong, C., Socher, R., & Radev, D. (2021). SummEval: Re-evaluating Summarization Evaluation. Transactions of the Association for Computational Linguistics, 9, 391–409.",
+      "apa_reference": "Fabbri, A. R., Kryściński, W., McCann, B., Xiong, C., Socher, R., & Radev, D. (2021). SummEval: Re-evaluating Summarization Evaluation. Transactions of the Association for Computational Linguistics, 9, 391–409. https://doi.org/10.1162/tacl_a_00373",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "lost-in-the-middle-llm-context"
+      ]
+    },
+    {
+      "id": "checklist-nlp",
+      "term": "CheckList behavioural testing",
+      "term_zh": "CheckList 语言模型行为测试",
+      "vietnamese": "Kiểm thử hành vi ngôn ngữ bằng CheckList",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Y văn",
+        "Khoa học Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "研究中的人工智能"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Phương pháp kiểm tra hành vi mô hình ngôn ngữ theo năng lực và dạng phép thử.",
+      "core_definition_en": "A method for testing language model behaviour by capability and test type.",
+      "core_definition_zh": "按语言能力与测试类型检验模型行为的方法。",
+      "operational_mechanism": "Tạo ví dụ cơ bản, thay đổi phải giữ đáp án và thay đổi phải làm kết quả dịch theo hướng dự kiến.",
+      "operational_mechanism_en": "Build basic examples, meaning-preserving perturbations and changes with an expected direction of effect.",
+      "operational_mechanism_zh": "设计基础例子、应保持答案的扰动及预期方向明确的变化。",
+      "benchmarks": "Tính tỷ lệ thất bại từng nhóm, chẳng hạn các cặp thêm hoặc bỏ phủ định.",
+      "benchmarks_en": "Report failure rates by group, for example pairs that add or remove negation.",
+      "benchmarks_zh": "按组报告失败率，例如增加或删除否定词的样本对。",
+      "pitfalls": "Người chấm cần xác nhận trước quan hệ kỳ vọng giữa hai đầu vào.",
+      "pitfalls_en": "Reviewers must first verify the expected relation between the inputs.",
+      "pitfalls_zh": "评审者需先确认两个输入之间的预期关系。",
+      "seminal_citation": "Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 4902–4912). Association for Computational Linguistics.",
+      "apa_reference": "Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 4902–4912). Association for Computational Linguistics. https://doi.org/10.18653/v1/2020.acl-main.442",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "prompt-engineering-research"
+      ]
+    },
+    {
+      "id": "posix-prompt-sensitivity",
+      "term": "Prompt Sensitivity Index (POSIX)",
+      "term_zh": "提示敏感性指数 POSIX",
+      "vietnamese": "Chỉ số độ nhạy lời nhắc POSIX",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Trí tuệ Nhân tạo & NLP",
+        "Phương pháp Tổng quan Y văn",
+        "Khoa học Dữ liệu"
+      ],
+      "domain_tags_en": [
+        "AI in Research"
+      ],
+      "domain_tags_zh": [
+        "研究中的人工智能"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Chỉ số đo mức thay đổi xác suất mô hình gán cho đầu ra khi cách viết lời nhắc biến đổi.",
+      "core_definition_en": "An index of how the probability assigned to an output changes when a prompt is reworded.",
+      "core_definition_zh": "衡量提示改写后模型赋予输出的概率变化的指标。",
+      "operational_mechanism": "So xác suất log của cùng đầu ra dưới các biến thể tương đương nghĩa, có chuẩn hóa theo độ dài.",
+      "operational_mechanism_en": "Compare length-normalised log probabilities of the same output under equivalent prompt variants.",
+      "operational_mechanism_zh": "对同一输出，比较不同等义提示下经长度归一化的对数概率。",
+      "benchmarks": "Ghi tập biến thể và phiên bản mô hình để có thể so sánh.",
+      "benchmarks_en": "Report the variant set and model version to support comparisons.",
+      "benchmarks_zh": "报告改写集合和模型版本以便比较。",
+      "pitfalls": "Tỷ lệ đổi nhãn quan sát được không thay thế trực tiếp phép tính POSIX.",
+      "pitfalls_en": "Observed label flips are not a direct substitute for POSIX.",
+      "pitfalls_zh": "观察到的标签翻转率不能直接替代 POSIX。",
+      "seminal_citation": "Chatterjee, A., Renduchintala, H. S. V. N. S. K., Bhatia, S., & Chakraborty, T. (2024). POSIX: A Prompt Sensitivity Index For Large Language Models. In Findings of the Association for Computational Linguistics: EMNLP 2024 (pp. 14550–14565). Association for Computational Linguistics.",
+      "apa_reference": "Chatterjee, A., Renduchintala, H. S. V. N. S. K., Bhatia, S., & Chakraborty, T. (2024). POSIX: A Prompt Sensitivity Index For Large Language Models. In Findings of the Association for Computational Linguistics: EMNLP 2024 (pp. 14550–14565). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.findings-emnlp.852",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "prompt-engineering-research"
+      ]
+    },
+    {
+      "id": "probability-calibration",
+      "term": "Probability calibration",
+      "term_zh": "概率校准",
+      "vietnamese": "Hiệu chuẩn xác suất",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Phân loại",
+        "Đánh giá mô hình"
+      ],
+      "domain_tags_en": [
+        "Classification",
+        "Model evaluation"
+      ],
+      "domain_tags_zh": [
+        "分类",
+        "模型评估"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Mức tương ứng giữa xác suất dự báo và tần suất quan sát của biến cố mục tiêu.",
+      "core_definition_en": "Agreement between predicted probabilities and observed frequencies of a target event.",
+      "core_definition_zh": "预测概率与目标事件实际发生频率的一致程度。",
+      "operational_mechanism": "Gom dự báo thành khoảng và đối chiếu trung bình xác suất với tỷ lệ thật trên dữ liệu độc lập.",
+      "operational_mechanism_en": "Bin predictions and compare mean probability with observed rates on independent data.",
+      "operational_mechanism_zh": "将预测分箱，在独立数据上比较平均预测概率和实际比例。",
+      "benchmarks": "Trong nhóm dự báo gần 0,8, một hệ thống được hiệu chuẩn tốt có tỷ lệ quan sát gần 80% khi mẫu đủ lớn.",
+      "benchmarks_en": "With enough cases near a prediction of 0.8, a well-calibrated system should show about 80% observed events.",
+      "benchmarks_zh": "若样本充分，预测概率约为 0.8 的组应有约八成事件发生。",
+      "pitfalls": "Khả năng xếp hạng tốt không bảo đảm xác suất đáng tin.",
+      "pitfalls_en": "Good ranking need not imply reliable probabilities.",
+      "pitfalls_zh": "排序良好不保证概率可信。",
+      "seminal_citation": "Zhang, H., Zhang, Y., Yu, Y., Madeka, D., Foster, D., Xing, E., Lakkaraju, H., & Kakade, S. (2024). A Study on the Calibration of In-context Learning. In Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 6118–6136). Association for Computational Linguistics.",
+      "apa_reference": "Zhang, H., Zhang, Y., Yu, Y., Madeka, D., Foster, D., Xing, E., Lakkaraju, H., & Kakade, S. (2024). A Study on the Calibration of In-context Learning. In Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 6118–6136). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.naacl-long.340",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "confusion-matrix-metrics-f1-precision-recall"
+      ]
+    },
+    {
+      "id": "diagnostic-sensitivity",
+      "term": "Sensitivity (true positive rate)",
+      "term_zh": "灵敏度（真正率）",
+      "vietnamese": "Độ nhạy phân loại",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Phân loại",
+        "Đánh giá mô hình"
+      ],
+      "domain_tags_en": [
+        "Classification",
+        "Model evaluation"
+      ],
+      "domain_tags_zh": [
+        "分类",
+        "模型评估"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Tỷ lệ trường hợp thật sự dương tính được phép thử phát hiện theo chuẩn đối chiếu.",
+      "core_definition_en": "The fraction of reference-positive cases detected by the test.",
+      "core_definition_zh": "参照标准下实际阳性案例被检出的比例。",
+      "operational_mechanism": "Chia số dương tính đúng cho tổng dương tính đúng và âm tính giả.",
+      "operational_mechanism_en": "Divide true positives by the sum of true positives and false negatives.",
+      "operational_mechanism_zh": "用真阳性数除以真阳性与假阴性数之和。",
+      "benchmarks": "Phát hiện 40 trong 50 trường hợp mục tiêu cho độ nhạy 80% tại ngưỡng đã chọn.",
+      "benchmarks_en": "Detecting 40 of 50 target cases gives 80% sensitivity at the chosen threshold.",
+      "benchmarks_zh": "在所选阈值下，五十例检出四十例，灵敏度为 80%。",
+      "pitfalls": "Không dùng tổng số cảnh báo làm mẫu số của độ nhạy.",
+      "pitfalls_en": "The number of alerts is not the denominator for sensitivity.",
+      "pitfalls_zh": "灵敏度的分母不是警报总数。",
+      "seminal_citation": "Akobeng, A. K. (2007). Understanding diagnostic tests 1: sensitivity, specificity and predictive values. Acta Paediatrica (Oslo, Norway : 1992), 96(3), 338–341.",
+      "apa_reference": "Akobeng, A. K. (2007). Understanding diagnostic tests 1: sensitivity, specificity and predictive values. Acta Paediatrica (Oslo, Norway : 1992), 96(3), 338–341. https://doi.org/10.1111/j.1651-2227.2006.00180.x",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "specificity"
+      ]
+    },
+    {
+      "id": "positive-predictive-value",
+      "term": "Positive predictive value (PPV)",
+      "term_zh": "阳性预测值",
+      "vietnamese": "Giá trị dự báo dương tính",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Phân loại",
+        "Đánh giá mô hình"
+      ],
+      "domain_tags_en": [
+        "Classification",
+        "Model evaluation"
+      ],
+      "domain_tags_zh": [
+        "分类",
+        "模型评估"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Xác suất một trường hợp thuộc nhóm mục tiêu khi phép thử cho kết quả dương tính.",
+      "core_definition_en": "The probability that a case belongs to the target class given a positive result.",
+      "core_definition_zh": "在检测结果为阳性时，案例属于目标类别的概率。",
+      "operational_mechanism": "Chia số cảnh báo đúng cho tổng số cảnh báo trong cùng quần thể.",
+      "operational_mechanism_en": "Divide true alerts by all alerts in the same population.",
+      "operational_mechanism_zh": "将正确警报数除以同一总体中的警报总数。",
+      "benchmarks": "Với 40 cảnh báo đúng và 38 cảnh báo nhầm, giá trị là 40/78, khoảng 51,3%.",
+      "benchmarks_en": "With 40 true and 38 false alerts, PPV is 40/78, about 51.3%.",
+      "benchmarks_zh": "四十次正确警报与三十八次误报对应 40/78，约 51.3%。",
+      "pitfalls": "Khi tỷ lệ nền đổi, giá trị này có thể đổi dù độ nhạy và độ đặc hiệu giữ nguyên.",
+      "pitfalls_en": "Changing prevalence can alter PPV even at fixed sensitivity and specificity.",
+      "pitfalls_zh": "即使灵敏度与特异度不变，基率变化也会改变阳性预测值。",
+      "seminal_citation": "Akobeng, A. K. (2007). Understanding diagnostic tests 1: sensitivity, specificity and predictive values. Acta Paediatrica (Oslo, Norway : 1992), 96(3), 338–341.",
+      "apa_reference": "Akobeng, A. K. (2007). Understanding diagnostic tests 1: sensitivity, specificity and predictive values. Acta Paediatrica (Oslo, Norway : 1992), 96(3), 338–341. https://doi.org/10.1111/j.1651-2227.2006.00180.x",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "false-positive-rate"
+      ]
+    },
+    {
+      "id": "ai-text-detection",
+      "term": "AI-generated text detection",
+      "term_zh": "AI 生成文本检测",
+      "vietnamese": "Phát hiện văn bản do AI tạo",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Phân loại",
+        "Đánh giá mô hình"
+      ],
+      "domain_tags_en": [
+        "Classification",
+        "Model evaluation"
+      ],
+      "domain_tags_zh": [
+        "分类",
+        "模型评估"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Bài toán phân loại văn bản theo dấu hiệu liên quan đến nguồn tạo trong một tập đã định nghĩa.",
+      "core_definition_en": "A classification task using textual signals associated with how texts in a defined collection were generated.",
+      "core_definition_zh": "依据特定文本集合中与生成来源相关的语言特征进行分类的任务。",
+      "operational_mechanism": "Xác định nhãn nguồn gốc, đơn vị đoạn hay bài và ngưỡng cảnh báo trước khi kiểm tra.",
+      "operational_mechanism_en": "Specify provenance labels, passage or document units and an alert threshold before testing.",
+      "operational_mechanism_zh": "测试前明确来源标签、段落或全文单位及警报阈值。",
+      "benchmarks": "Báo cáo báo nhầm và bỏ sót theo ngôn ngữ, thể loại và phiên bản.",
+      "benchmarks_en": "Report false alarms and misses by language, genre and version.",
+      "benchmarks_zh": "按语言、体裁和版本报告误报与漏检。",
+      "pitfalls": "Điểm mô hình chưa xác lập người đã viết từng đoạn hoặc hành vi vi phạm.",
+      "pitfalls_en": "A score alone cannot establish who wrote a passage or whether a rule was breached.",
+      "pitfalls_zh": "仅凭分数不能确定段落作者或是否违规。",
+      "seminal_citation": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib, J., Popoola, O., Šigut, P., & Waddington, L. (2023). Testing of detection tools for AI-generated text. International Journal for Educational Integrity, 19(1), Article 26.",
+      "apa_reference": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib, J., Popoola, O., Šigut, P., & Waddington, L. (2023). Testing of detection tools for AI-generated text. International Journal for Educational Integrity, 19(1), Article 26. https://doi.org/10.1007/s40979-023-00146-z",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "false-positive-rate"
+      ]
+    },
+    {
+      "id": "raid-detection-benchmark",
+      "term": "RAID detector benchmark",
+      "term_zh": "RAID 检测器评测基准",
+      "vietnamese": "Bộ đánh giá bộ dò RAID",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Phân loại",
+        "Đánh giá mô hình"
+      ],
+      "domain_tags_en": [
+        "Classification",
+        "Model evaluation"
+      ],
+      "domain_tags_zh": [
+        "分类",
+        "模型评估"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Bộ chuẩn đánh giá độ bền của công cụ phát hiện văn bản máy tạo trong nhiều điều kiện.",
+      "core_definition_en": "A shared benchmark for robustness of machine-generated text detectors across conditions.",
+      "core_definition_zh": "评估不同条件下机器文本检测器稳健性的共享基准。",
+      "operational_mechanism": "So sánh kết quả trên các nguồn sinh và lĩnh vực khác nhau với cùng quy tắc chấm.",
+      "operational_mechanism_en": "Compare generators and domains under a common scoring rule.",
+      "operational_mechanism_zh": "在相同评分规则下比较不同生成来源和领域。",
+      "benchmarks": "Đặt tỷ lệ phát hiện cạnh tỷ lệ báo nhầm tại cùng ngưỡng.",
+      "benchmarks_en": "Pair detection and false-positive rates at the same threshold.",
+      "benchmarks_zh": "在同一阈值下同时列出检出率和误报率。",
+      "pitfalls": "Điểm tổng hợp có thể che sai số lớn ở một thể loại.",
+      "pitfalls_en": "An aggregate score can conceal large errors within a genre.",
+      "pitfalls_zh": "综合得分可能掩盖特定体裁的高误差。",
+      "seminal_citation": "Dugan, L., Hwang, A., Trhlík, F., Zhu, A., Ludan, J. M., Xu, H., Ippolito, D., & Callison-Burch, C. (2024). RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 12463–12492). Association for Computational Linguistics.",
+      "apa_reference": "Dugan, L., Hwang, A., Trhlík, F., Zhu, A., Ludan, J. M., Xu, H., Ippolito, D., & Callison-Burch, C. (2024). RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 12463–12492). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.acl-long.674",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "ai-text-detection"
+      ]
+    },
+    {
+      "id": "m4-text-detection",
+      "term": "M4 multilingual detection benchmark",
+      "term_zh": "M4 多语言文本检测基准",
+      "vietnamese": "Bộ dữ liệu phát hiện văn bản đa ngôn ngữ M4",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Phân loại",
+        "Đánh giá mô hình"
+      ],
+      "domain_tags_en": [
+        "Classification",
+        "Model evaluation"
+      ],
+      "domain_tags_zh": [
+        "分类",
+        "模型评估"
+      ],
+      "category": "Computational, Bayesian & AI Methods",
+      "core_definition": "Bộ dữ liệu kiểm tra phát hiện văn bản máy tạo qua nhiều mô hình, lĩnh vực và ngôn ngữ.",
+      "core_definition_en": "A dataset for evaluating machine-generated text detection across generators, domains and languages.",
+      "core_definition_zh": "跨生成模型、领域和语言评估机器文本检测的数据集。",
+      "operational_mechanism": "Tách tập theo nguồn sinh hoặc lĩnh vực để kiểm tra khả năng chuyển sang nguồn chưa gặp.",
+      "operational_mechanism_en": "Split by generator or domain to examine transfer to unseen sources.",
+      "operational_mechanism_zh": "按生成器或领域划分数据以测试对未见来源的迁移。",
+      "benchmarks": "Đối chiếu sai số trong miền và ngoài miền cho từng ngôn ngữ.",
+      "benchmarks_en": "Compare in-domain and out-of-domain errors for each language.",
+      "benchmarks_zh": "逐种语言比较域内与域外误差。",
+      "pitfalls": "Kết quả ở một ngôn ngữ chưa bảo đảm áp dụng được cho ngôn ngữ khác.",
+      "pitfalls_en": "Results in one language may not generalise to another.",
+      "pitfalls_zh": "一种语言的结果未必适用于另一种语言。",
+      "seminal_citation": "Wang, Y., Mansurov, J., Ivanov, P., Su, J., Shelmanov, A., Tsvigun, A., Whitehouse, C., Mohammed Afzal, O., Mahmoud, T., Sasaki, T., Arnold, T., Aji, A. F., Habash, N., Gurevych, I., & Nakov, P. (2024). M4: Multi-generator, multi-domain, and multi-lingual black-box machine-generated text detection. In Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Vol. 1, pp. 1369–1407). Association for Computational Linguistics.",
+      "apa_reference": "Wang, Y., Mansurov, J., Ivanov, P., Su, J., Shelmanov, A., Tsvigun, A., Whitehouse, C., Mohammed Afzal, O., Mahmoud, T., Sasaki, T., Arnold, T., Aji, A. F., Habash, N., Gurevych, I., & Nakov, P. (2024). M4: Multi-generator, multi-domain, and multi-lingual black-box machine-generated text detection. In Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Vol. 1, pp. 1369–1407). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.eacl-long.83",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "ai-text-detection"
+      ]
+    },
+    {
+      "id": "airepr",
+      "term": "AIRepr",
+      "term_zh": "AIRepr 可复现性评估框架",
+      "vietnamese": "Khung kiểm tra tái lập AIRepr",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu",
+        "Trí tuệ Nhân tạo & NLP",
+        "Tái lập Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Research Ethics",
+        "AI in Research",
+        "Research Reproducibility"
+      ],
+      "domain_tags_zh": [
+        "科研伦理",
+        "人工智能与 NLP",
+        "研究可复现性"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Khung đánh giá khả năng làm lại phân tích dữ liệu do mô hình ngôn ngữ thực hiện.",
+      "core_definition_en": "A framework for assessing whether data analyses produced by language models can be reproduced.",
+      "core_definition_zh": "评估语言模型完成的数据分析能否复现的框架。",
+      "operational_mechanism": "Tách vai trò tạo kết quả khỏi vai trò dùng tài liệu bàn giao để kiểm tra lại quy trình.",
+      "operational_mechanism_en": "Separate the analyst producing the result from the inspector checking the workflow using the supplied materials.",
+      "operational_mechanism_zh": "区分生成结果的分析者与使用交付材料复核流程的检查者。",
+      "benchmarks": "Ghi kết quả khớp, bước đầu tiên khác biệt và dữ liệu cần để chạy lại.",
+      "benchmarks_en": "Record matched outputs, the first divergence and data needed for reruns.",
+      "benchmarks_zh": "记录吻合结果、首次差异和重跑所需数据。",
+      "pitfalls": "Một phép tính sai có thể lặp lại hoàn toàn giống nhau.",
+      "pitfalls_en": "An incorrect calculation can be perfectly reproducible.",
+      "pitfalls_zh": "错误计算也可以完全复现。",
+      "seminal_citation": "Zeng, Q., Jin, C., Wang, X., Zheng, Y., & Li, Q. (2025). AIRepr: An Analyst-Inspector Framework for Evaluating Reproducibility of LLMs in Data Science. In Findings of the Association for Computational Linguistics: EMNLP 2025 (pp. 10170–10201). Association for Computational Linguistics.",
+      "apa_reference": "Zeng, Q., Jin, C., Wang, X., Zheng, Y., & Li, Q. (2025). AIRepr: An Analyst-Inspector Framework for Evaluating Reproducibility of LLMs in Data Science. In Findings of the Association for Computational Linguistics: EMNLP 2025 (pp. 10170–10201). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.findings-emnlp.539",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "reproducible-research-workflow"
+      ]
+    },
+    {
+      "id": "openreviewer",
+      "term": "OpenReviewer",
+      "term_zh": "OpenReviewer 模拟评审模型",
+      "vietnamese": "Mô hình phản biện thử OpenReviewer",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Đạo đức Nghiên cứu",
+        "Trí tuệ Nhân tạo & NLP",
+        "Tái lập Nghiên cứu"
+      ],
+      "domain_tags_en": [
+        "Research Ethics",
+        "AI in Research",
+        "Research Reproducibility"
+      ],
+      "domain_tags_zh": [
+        "科研伦理",
+        "人工智能与 NLP",
+        "研究可复现性"
+      ],
+      "category": "Research Ethics & Open Science",
+      "core_definition": "Mô hình ngôn ngữ chuyên tạo phản hồi phê bình cho bản thảo nghiên cứu.",
+      "core_definition_en": "A language model specialised in generating critical feedback on scientific manuscripts.",
+      "core_definition_zh": "专门为科研稿件生成批评性反馈的语言模型。",
+      "operational_mechanism": "Trên tài liệu được phép sử dụng, gắn mỗi nhận xét với đoạn cần kiểm tra và bằng chứng liên quan.",
+      "operational_mechanism_en": "For permitted material, map each comment to the passage and evidence to be checked.",
+      "operational_mechanism_zh": "对获准使用的材料，将意见与待查段落和证据对应。",
+      "benchmarks": "Đánh giá cả tính đúng của nhận xét và khả năng hành động dựa vào nó.",
+      "benchmarks_en": "Evaluate both comment accuracy and whether it suggests a useful action.",
+      "benchmarks_zh": "同时评价意见准确性和可操作性。",
+      "pitfalls": "Phân bố điểm giống người chấm chưa chứng minh hai bên chọn cùng bài.",
+      "pitfalls_en": "Matching rating distributions do not imply selection of the same papers.",
+      "pitfalls_zh": "评分分布相似不代表选中了同一批论文。",
+      "seminal_citation": "Idahl, M., & Ahmadi, Z. (2025). OpenReviewer: A Specialized Large Language Model for Generating Critical Scientific Paper Reviews. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (System Demonstrations) (pp. 550–562). Association for Computational Linguistics.",
+      "apa_reference": "Idahl, M., & Ahmadi, Z. (2025). OpenReviewer: A Specialized Large Language Model for Generating Critical Scientific Paper Reviews. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (System Demonstrations) (pp. 550–562). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.naacl-demo.44",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "rebuttal-response-to-reviewers"
+      ]
+    },
+    {
+      "id": "consort-2025-statement",
+      "term": "CONSORT 2025",
+      "term_zh": "CONSORT 2025 随机试验报告规范",
+      "vietnamese": "Chuẩn báo cáo thử nghiệm ngẫu nhiên CONSORT 2025",
+      "vietnamese_variants": [],
+      "domain_tags": [
+        "Báo cáo nghiên cứu",
+        "Xuất bản học thuật"
+      ],
+      "domain_tags_en": [
+        "Research reporting",
+        "Scholarly publishing"
+      ],
+      "domain_tags_zh": [
+        "研究报告",
+        "学术出版"
+      ],
+      "category": "Research Ethics, Open Science & Publishing",
+      "core_definition": "Bản cập nhật năm 2025 của hướng dẫn báo cáo thử nghiệm ngẫu nhiên, có phần về khoa học mở.",
+      "core_definition_en": "The 2025 revision of reporting guidance for randomised trials includes a section on open science.",
+      "core_definition_zh": "2025 年更新的随机试验报告指南，包含开放科学部分。",
+      "operational_mechanism": "Đối chiếu phân bổ, dòng người tham gia, phân tích, kết quả và thông tin tiếp cận tài liệu nghiên cứu.",
+      "operational_mechanism_en": "Check allocation, participant flow, analyses, outcomes and access to research materials.",
+      "operational_mechanism_zh": "核查分配、参与者流程、分析、结局及研究资料获取信息。",
+      "benchmarks": "Giải thích số lượng khác nhau giữa nhóm được phân bổ và nhóm được phân tích.",
+      "benchmarks_en": "Account for differences between numbers allocated and analysed.",
+      "benchmarks_zh": "解释分配人数与分析人数之间的差异。",
+      "pitfalls": "Triển khai theo đợt chưa chứng minh có phân bổ ngẫu nhiên.",
+      "pitfalls_en": "Phased rollout alone does not establish random allocation.",
+      "pitfalls_zh": "分期实施本身不能证明随机分配。",
+      "seminal_citation": "Hopewell, S., Chan, A. W., Collins, G. S., Hróbjartsson, A., Moher, D., Schulz, K. F., Tunn, R., Aggarwal, R., Berkwits, M., Berlin, J. A., Bhandari, N., Butcher, N. J., Campbell, M. K., Chidebe, R. C. W., Elbourne, D., Farmer, A., Fergusson, D. A., Golub, R. M., Goodman, S. N., . . . Boutron, I. (2025). CONSORT 2025 statement: Updated guideline for reporting randomised trials. PLoS Medicine, 22(4), e1004587.",
+      "apa_reference": "Hopewell, S., Chan, A. W., Collins, G. S., Hróbjartsson, A., Moher, D., Schulz, K. F., Tunn, R., Aggarwal, R., Berkwits, M., Berlin, J. A., Bhandari, N., Butcher, N. J., Campbell, M. K., Chidebe, R. C. W., Elbourne, D., Farmer, A., Fergusson, D. A., Golub, R. M., Goodman, S. N., . . . Boutron, I. (2025). CONSORT 2025 statement: Updated guideline for reporting randomised trials. PLoS Medicine, 22(4), e1004587. https://doi.org/10.1371/journal.pmed.1004587",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "consort-2010-statement"
+      ]
+    },
+    {
+      "id": "sample-variance",
+      "term": "Sample variance",
+      "vietnamese": "Phương sai mẫu",
+      "term_zh": "样本方差",
+      "vietnamese_variants": [],
+      "category": "Qualitative Methodology",
+      "domain_tags": [
+        "Phương pháp định lượng"
+      ],
+      "domain_tags_en": [
+        "Quantitative methods"
+      ],
+      "domain_tags_zh": [
+        "定量方法"
+      ],
+      "seminal_citation": "NIST/SEMATECH. (n.d.). Measures of scale. In e-Handbook of Statistical Methods (Section 1.3.5.6).",
+      "apa_reference": "NIST/SEMATECH. (n.d.). Measures of scale. In e-Handbook of Statistical Methods (Section 1.3.5.6). https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "confidence-interval"
+      ],
+      "core_definition": "Đại lượng đo độ phân tán quanh trung bình mẫu theo đơn vị bình phương.",
+      "core_definition_en": "A measure of spread about the sample mean in squared units.",
+      "core_definition_zh": "衡量观测值围绕样本均值离散程度的量，单位为原单位的平方。",
+      "operational_mechanism": "Cộng bình phương độ lệch của từng giá trị so với trung bình rồi chia cho n − 1 với n lớn hơn 1.",
+      "operational_mechanism_en": "Sum the squared deviations from the sample mean and divide by n − 1 for n greater than one.",
+      "operational_mechanism_zh": "当 n 大于一时，将各值与样本均值之差的平方相加，再除以 n − 1。",
+      "benchmarks": "Dãy 1, 3, 5 cho (4 + 0 + 4)/2 = 4. Dãy 3, 3, 3 cho 0.",
+      "benchmarks_en": "For 1, 3, 5 the result is (4 + 0 + 4)/2 = 4. For 3, 3, 3 it is zero.",
+      "benchmarks_zh": "1、3、5 的样本方差为 (4 + 0 + 4)/2 = 4，3、3、3 的为零。",
+      "pitfalls": "Với một quan sát, phương sai mẫu theo định nghĩa này không xác định.",
+      "pitfalls_en": "For a single observation this sample variance is undefined.",
+      "pitfalls_zh": "按此定义，仅一个观测值时样本方差无定义。"
+    },
+    {
+      "id": "base-rate",
+      "term": "Base rate",
+      "vietnamese": "Tỷ lệ nền",
+      "term_zh": "基率",
+      "vietnamese_variants": [],
+      "category": "Computational, Bayesian & AI Methods",
+      "domain_tags": [
+        "Phương pháp định lượng"
+      ],
+      "domain_tags_en": [
+        "Quantitative methods"
+      ],
+      "domain_tags_zh": [
+        "定量方法"
+      ],
+      "seminal_citation": "Akobeng, A. K. (2007). Understanding diagnostic tests 1: sensitivity, specificity and predictive values. Acta Paediatrica (Oslo, Norway : 1992), 96(3), 338–341.",
+      "apa_reference": "Akobeng, A. K. (2007). Understanding diagnostic tests 1: sensitivity, specificity and predictive values. Acta Paediatrica (Oslo, Norway : 1992), 96(3), 338–341. https://doi.org/10.1111/j.1651-2227.2006.00180.x",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "positive-predictive-value"
+      ],
+      "core_definition": "Tỷ lệ trường hợp thuộc lớp mục tiêu trong quần thể trước khi xét tín hiệu phân loại.",
+      "core_definition_en": "The proportion of target cases in the population before conditioning on a classification signal.",
+      "core_definition_zh": "给定分类信号之前，总体中目标类别所占的比例。",
+      "operational_mechanism": "Chia số trường hợp mục tiêu theo chuẩn độc lập cho toàn bộ trường hợp đủ điều kiện trong cùng tập.",
+      "operational_mechanism_en": "Divide independently verified target cases by all eligible cases in the same set.",
+      "operational_mechanism_zh": "将独立确认的目标案例数除以同一集合全部合格案例数。",
+      "benchmarks": "Trong 1.000 bài có 50 bài máy tạo, tỷ lệ nền là 5%.",
+      "benchmarks_en": "Fifty generated texts among 1,000 give a 5% base rate.",
+      "benchmarks_zh": "一千篇中五十篇由机器生成，基率为 5%。",
+      "pitfalls": "Tập chỉ gồm hồ sơ đã bị gắn cờ thường không đại diện cho tỷ lệ nền.",
+      "pitfalls_en": "Flagged records alone generally misrepresent the base rate.",
+      "pitfalls_zh": "仅用被标记记录通常无法代表总体基率。"
+    },
+    {
+      "id": "two-way-fixed-effects",
+      "term": "Two-way fixed effects (TWFE)",
+      "vietnamese": "Hiệu ứng cố định hai chiều",
+      "term_zh": "双向固定效应",
+      "vietnamese_variants": [],
+      "category": "Econometrics & Causal Inference",
+      "domain_tags": [
+        "Phương pháp định lượng"
+      ],
+      "domain_tags_en": [
+        "Quantitative methods"
+      ],
+      "domain_tags_zh": [
+        "定量方法"
+      ],
+      "seminal_citation": "Sun, L., & Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. Journal of Econometrics, 225(2), 175–199.",
+      "apa_reference": "Sun, L., & Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. Journal of Econometrics, 225(2), 175–199. https://doi.org/10.1016/j.jeconom.2020.09.006",
+      "tier": "flagship",
+      "is_flagship": true,
+      "related_terms": [
+        "staggered-difference-in-differences"
+      ],
+      "core_definition": "Mô hình dữ liệu bảng có hiệu ứng riêng cho từng đơn vị và từng thời kỳ.",
+      "core_definition_en": "A panel model with separate fixed effects for units and time periods.",
+      "core_definition_zh": "同时包含个体固定效应和时期固定效应的面板模型。",
+      "operational_mechanism": "Kiểm soát khác biệt bất biến theo thời gian giữa đơn vị và biến động chung theo kỳ khi ước lượng hệ số quan tâm.",
+      "operational_mechanism_en": "Estimate the coefficient of interest while absorbing time-invariant unit differences and common period shocks.",
+      "operational_mechanism_zh": "估计目标系数时吸收个体不随时间变化的差异和各期共同冲击。",
+      "benchmarks": "Trong nghiên cứu sự kiện, liệt kê các nhóm và các kỳ tạo nên từng phép so sánh.",
+      "benchmarks_en": "In event studies, identify the cohorts and periods contributing to each comparison.",
+      "benchmarks_zh": "事件研究应列出每项比较涉及的批次与时期。",
+      "pitfalls": "Khi can thiệp triển khai lệch thời điểm và tác động khác nhau, hệ số có thể pha lẫn tác động từ kỳ khác.",
+      "pitfalls_en": "Staggered adoption and heterogeneous effects can contaminate coefficients with effects from other periods.",
+      "pitfalls_zh": "分期实施且效应异质时，系数可能混入其他时期的效应。"
     }
   ],
   "last_updated": "2026-12-30",
-  "version": "11.5-academy-flagships",
-  "count": 1800,
-  "total_terms": 1805
+  "version": "11.6-academy-lexicon",
+  "count": 1834,
+  "total_terms": 1834
 }

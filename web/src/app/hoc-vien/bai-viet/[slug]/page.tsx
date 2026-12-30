@@ -1,4 +1,5 @@
 import { expandArticle } from "@/lib/academy/monographs";
+import lexicon from "../../../../../public/data/lexicon_index.json";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AcademyHub from "@/components/academy/AcademyHub";
@@ -7,6 +8,11 @@ import {
   getAiArticleBySlug,
 } from "@/lib/academy";
 import { SITE_URL, buildLocalizedMetadata, getRequestLang, getLocalizedPath, getHtmlLang } from "@/lib/seo-metadata";
+
+// Resolve names on the server. Send only the selected entries to the reader.
+const labels = new Map(lexicon.terms.map(t => [
+  t.id, { vi: t.vietnamese, en: t.term, zh: t.term_zh || t.term },
+]));
 
 export function generateStaticParams() {
   return AI_RESEARCH_ARTICLES.map((a) => ({ slug: a.slug }));
@@ -63,6 +69,11 @@ export default async function HocVienBaiVietDetailPage({
   const summary = getAiArticleBySlug(slug);
   if (!summary) notFound();
   const article = expandArticle(summary);
+  const dictionaryLabels = Object.fromEntries(article.dictionarySlugs.map(slug => {
+    const name = labels.get(slug);
+    if (!name) throw new Error(`Unknown article term: ${slug}`);
+    return [slug, name];
+  }));
 
   const lang = await getRequestLang();
   const articleUrl = SITE_URL + getLocalizedPath(`/hoc-vien/bai-viet/${article.slug}`, lang);
@@ -98,7 +109,7 @@ export default async function HocVienBaiVietDetailPage({
         citation: article.keyReferences.map((r) => [r.apa, r.url].filter(Boolean).join(" ")),
         mentions: article.dictionarySlugs.map((termSlug) => ({
           "@type": "DefinedTerm",
-          name: termSlug,
+            name: dictionaryLabels[termSlug][lang],
           url: SITE_URL + getLocalizedPath(`/tra-cuu-tu-dien/${termSlug}`, lang),
         })),
       },
@@ -139,7 +150,7 @@ export default async function HocVienBaiVietDetailPage({
           {
             "@type": "ListItem",
             position: 4,
-            name: article.title.vi,
+            name: article.title[lang],
             item: articleUrl,
           },
         ],
@@ -153,7 +164,7 @@ export default async function HocVienBaiVietDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <AcademyHub initialSection="articles" initialArticle={article} />
+      <AcademyHub initialSection="articles" initialArticle={{ ...article, dictionaryLabels }} />
     </>
   );
 }

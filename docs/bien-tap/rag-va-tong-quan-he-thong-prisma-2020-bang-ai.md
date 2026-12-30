@@ -79,3 +79,25 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 31 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 23 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/rag-va-tong-quan-he-thong-prisma-2020-bang-ai) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/rag-va-tong-quan-he-thong-prisma-2020-bang-ai) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 15 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Tạo sinh tăng cường truy xuất thông tin (RAG trong nghiên cứu)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/retrieval-augmented-generation-rag)
+- [Tổng quan Tài liệu Hệ thống (Chuẩn mực PRISMA 2020)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/systematic-literature-review)
+- [Tuyên bố PRISMA 2020 cập nhật](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/prisma-2020-statement)
+- [Chuẩn báo cáo tìm kiếm tài liệu PRISMA-S](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/prisma-s-search-reporting)
+- [Hướng dẫn báo cáo đề cương PRISMA-P](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/prisma-p-protocol) (mới)
+- [Sàng lọc bằng ASReview](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/asreview) (mới)
+- [Sàng lọc tài liệu với Rayyan](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/rayyan-screening) (mới)
+- [Chuẩn PRESS 2015 — Thẩm định Chiến lược Tìm kiếm Điện tử](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/press-2015-search-peer-review)
+- [Độ chính xác sự kiện theo FActScore](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/factscore) (mới)
+- [Quy thuộc phát biểu cho nguồn xác định (AIS)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ais-attribution) (mới)
+- [Đánh giá hệ thống RAG bằng RAGAs](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ragas-evaluation) (mới)
+- [Kho dữ liệu lỗi sinh văn bản RAGTruth](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ragtruth-corpus) (mới)
+- [Độ nhạy phân loại](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/diagnostic-sensitivity) (mới)
+- [Đánh giá câu trả lời có trích dẫn bằng ALCE](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/alce-citations) (mới)
+- [Sàng lọc Tài liệu bằng Học máy Chủ động (TF-IDF & Cosine)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/active-learning-screening-tfidf)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Vì sao DOI có thật mà trích dẫn vẫn sai?](ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop.md), [Đọc 50 bài bằng AI mà không bỏ quên bằng chứng ở giữa](hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm.md), [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

@@ -420,11 +420,14 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
       }
     ],
     dictionarySlugs: [
-      "llm-as-a-judge",
-      "krippendorffs-alpha",
       "cohens-kappa-coefficient",
-      "inter-coder-agreement-rate-benchmark"
+      "krippendorffs-alpha",
+      "qualitative-codebook",
+      "missing-completely-at-random-mcar",
+      "reflexive-thematic-analysis-braun-clarke-2019",
+      "coreq-checklist"
     ],
+    relatedArticleIds: ["ai-art-08", "ai-art-06", "ai-art-12"],
     actionLabHref: "/phuong-phap-nghien-cuu/chon-kiem-dinh",
     actionLabLabel: {
       vi: "Chọn phép kiểm định",
@@ -856,11 +859,18 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
       }
     ],
     dictionarySlugs: [
-      "human-in-the-loop-ai",
-      "institutional-review-board-ethical-approval",
-      "algorithmic-bias-in-research",
-      "ai-disclosure-statement"
+      "gioia-methodology",
+      "reflexive-thematic-analysis-braun-clarke-2019",
+      "coreq-checklist",
+      "srqr-checklist",
+      "cognitive-interviewing-tourangeau",
+      "information-power-qualitative",
+      "large-language-models-in-research",
+      "data-minimisation",
+      "five-safes-framework",
+      "gamer-checklist"
     ],
+    relatedArticleIds: ["ai-art-07", "ai-art-02", "ai-art-09"],
     actionLabHref: "/hoc-vien/giai-phau-q1",
     actionLabLabel: {
       vi: "Phân tích cấu trúc bài báo",
@@ -1091,8 +1101,8 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         },
         leadAnswer: {
           vi: "Trước khi thu dữ liệu, viết rõ đại lượng đích là hành vi của mô hình hay hành vi của người. Lựa chọn này quyết định cách lấy mẫu và ý nghĩa của mỗi khoảng tin cậy.",
-          en: "Specify whether the estimand concerns models or people before collection. That choice shapes sampling and interpretation of uncertainty.",
-          zh: "收集前界定目标是模型还是人的行为，据此设计抽样并解释不确定性。"
+          en: "Before collecting data, specify whether the estimand concerns model behaviour or human behaviour. This choice determines how to sample and how to interpret each confidence interval.",
+          zh: "收集数据前，应明确目标量描述的是模型行为还是人的行为。这一选择决定如何抽样，以及如何解释每个置信区间。"
         },
         paragraphs: []
       }
@@ -1288,10 +1298,15 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     ],
     dictionarySlugs: [
       "silicon-sampling-synthetic-respondents",
-      "algorithmic-bias-in-research",
-      "preregistration",
-      "confirmation-bias-in-scientific-inquiry"
+      "cognitive-interviewing-tourangeau",
+      "prompt-engineering-research",
+      "missing-data",
+      "cross-survey-reporting",
+      "gamer-checklist",
+      "sample-variance",
+      "confidence-interval"
     ],
+    relatedArticleIds: ["ai-art-08", "ai-art-06", "ai-art-10"],
     actionLabHref: "/thi-nghiem",
     actionLabLabel: {
       vi: "Thiết kế thí nghiệm",
@@ -1718,11 +1733,18 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
       }
     ],
     dictionarySlugs: [
-      "reproducible-research-workflow",
-      "preregistered-analysis-plan-pap",
-      "large-language-models-in-research",
-      "open-science-badges"
+      "missing-data",
+      "strobe-statement",
+      "cluster-robust-standard-errors",
+      "airepr",
+      "crossmark",
+      "consort-2025-statement",
+      "confidence-interval",
+      "two-way-fixed-effects",
+      "control-variable",
+      "reproducible-research-workflow"
     ],
+    relatedArticleIds: ["ai-art-09", "ai-art-11", "ai-art-04"],
     actionLabHref: "/phuong-phap-nghien-cuu/kiem-toan-csv",
     actionLabLabel: {
       vi: "Kiểm tra dữ liệu CSV",
@@ -2164,11 +2186,15 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
       }
     ],
     dictionarySlugs: [
-      "llm-as-a-judge",
-      "ai-disclosure-statement",
-      "human-in-the-loop-ai",
-      "citation-misattribution-faithfulness"
+      "rebuttal-response-to-reviewers",
+      "openreviewer",
+      "control-variable",
+      "authorship-contributorship-matrix-credit",
+      "cope-flowcharts-committee-on-publication-ethics",
+      "gamer-checklist",
+      "confounder"
     ],
+    relatedArticleIds: ["ai-art-01", "ai-art-03", "ai-art-10"],
     actionLabHref: "/phuong-phap-nghien-cuu/soan-phuong-phap",
     actionLabLabel: {
       vi: "Soạn phần phương pháp",
@@ -2615,11 +2641,20 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
       }
     ],
     dictionarySlugs: [
-      "algorithmic-bias-in-research",
-      "ai-disclosure-statement",
-      "text-recycling-self-plagiarism",
-      "ai-governance-research"
+      "false-positive-rate",
+      "ai-text-detection",
+      "probability-calibration",
+      "m4-text-detection",
+      "raid-detection-benchmark",
+      "diagnostic-sensitivity",
+      "specificity",
+      "positive-predictive-value",
+      "stard-2015-statement",
+      "cohens-kappa-coefficient",
+      "confidence-interval",
+      "base-rate"
     ],
+    relatedArticleIds: ["ai-art-07", "ai-art-01", "ai-art-11"],
     actionLabHref: "/ai-nghien-cuu/cam-nang",
     actionLabLabel: {
       vi: "Cẩm nang AI",

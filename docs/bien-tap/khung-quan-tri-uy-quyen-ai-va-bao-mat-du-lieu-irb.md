@@ -77,3 +77,18 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 30 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 21 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/khung-quan-tri-uy-quyen-ai-va-bao-mat-du-lieu-irb) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/khung-quan-tri-uy-quyen-ai-va-bao-mat-du-lieu-irb) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 8 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Quy chuẩn phê duyệt đạo đức của Hội đồng đánh giá thể chế](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/institutional-review-board-ethical-approval)
+- [Sự Đồng thuận Tự nguyện có Đầy đủ Thông tin (Đạo đức Nghiên cứu)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/informed-consent)
+- [Khử định danh và Ẩn danh hóa dữ liệu](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/de-identification-anonymization)
+- [Khung Five Safes](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/five-safes-framework) (mới)
+- [Phương pháp luận Gioia (Cấu trúc dữ liệu 3 cấp độ trong nghiên cứu định tính quy nạp)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gioia-methodology)
+- [Phân tích chủ đề phản tư (Hệ hình Braun & Clarke)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/reflexive-thematic-analysis-braun-clarke-2019)
+- [Danh mục kiểm tra COREQ cho Phỏng vấn và Thảo luận nhóm](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/coreq-checklist)
+- [Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gamer-checklist) (mới)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Từ lời phỏng vấn đến chủ đề nghiên cứu. AI có thể hỗ trợ đến đâu?](ai-trong-nghien-cuu-dinh-tinh-gioia-va-phien-am-phong-van.md), [Khai báo việc dùng AI khi nộp bài báo khoa học](chinh-sach-ai-elsevier-nature-springer-apa-cope.md), [Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng](dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

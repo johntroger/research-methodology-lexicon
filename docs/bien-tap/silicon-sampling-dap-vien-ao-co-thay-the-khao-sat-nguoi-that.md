@@ -77,3 +77,18 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 35 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 22 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/silicon-sampling-dap-vien-ao-co-thay-the-khao-sat-nguoi-that) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/silicon-sampling-dap-vien-ao-co-thay-the-khao-sat-nguoi-that) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 8 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Mẫu Giả lập LLM (Silicon Sampling)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/silicon-sampling-synthetic-respondents)
+- [Phỏng vấn nhận thức tiền kiểm bảng hỏi (Mô hình 4 giai đoạn Tourangeau)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/cognitive-interviewing-tourangeau)
+- [Kỹ thuật Thiết kế Câu lệnh Học thuật (Prompt Engineering)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/prompt-engineering-research)
+- [Dữ liệu khuyết (Thiếu dữ liệu)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/missing-data)
+- [Bảng kiểm báo cáo khảo sát CROSS](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/cross-survey-reporting) (mới)
+- [Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gamer-checklist) (mới)
+- [Phương sai mẫu](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/sample-variance) (mới)
+- [Khoảng tin cậy](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/confidence-interval)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Từ lời phỏng vấn đến chủ đề nghiên cứu. AI có thể hỗ trợ đến đâu?](ai-trong-nghien-cuu-dinh-tinh-gioia-va-phien-am-phong-van.md), [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md), [Kiểm tra mã R, Python và Stata do AI viết trước khi tin vào kết quả](ai-ho-tro-lap-trinh-r-python-stata-va-tai-lap-khoa-hoc.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

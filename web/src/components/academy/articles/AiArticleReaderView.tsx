@@ -22,6 +22,8 @@ import {
   Terminal,
 } from "lucide-react";
 import GlossaryLink from "@/components/GlossaryLink";
+import { planArticleLinks } from "@/lib/academy/article-links";
+import type { TriText } from "@/lib/academy/academy-types-roadmap";
 import { useLanguage } from "@/lib/i18n";
 import {
   AI_RESEARCH_ARTICLES,
@@ -61,15 +63,23 @@ export default function AiArticleReaderView({
   };
   const catMeta = getAiCategoryMeta(article.category);
 
-  const relatedArticles = useMemo(() => {
-    const sameCat = AI_RESEARCH_ARTICLES.filter(
-      (a) => a.category === article.category && a.id !== article.id,
-    );
-    const others = AI_RESEARCH_ARTICLES.filter(
-      (a) => a.category !== article.category && a.id !== article.id,
-    );
-    return [...sameCat, ...others].slice(0, 3);
-  }, [article]);
+  const plan = useMemo(() => planArticleLinks(article, lang), [article, lang]);
+  const renderParagraph = (paragraph: TriText) => {
+    const value = pickAcademyTri(lang, paragraph);
+    const pieces: React.ReactNode[] = [];
+    let from = 0;
+    for (const { slug, start, end } of plan.get(paragraph) ?? []) {
+      pieces.push(withCitations(value.slice(from, start)));
+      pieces.push(
+        <GlossaryLink key={slug} slug={slug} inline compact label={value.slice(start, end)} />,
+      );
+      from = end;
+    }
+    pieces.push(withCitations(value.slice(from)));
+    return pieces;
+  };
+  const relatedArticles = article.relatedArticleIds.flatMap(id =>
+    AI_RESEARCH_ARTICLES.filter(a => a.id === id));
 
   const handleCopyPrompt = () => {
     navigator.clipboard.writeText(pickAcademyTri(lang, article.samplePrompt.promptText));
@@ -283,14 +293,14 @@ export default function AiArticleReaderView({
                   {pickAcademyTri(lang, sec.heading)}
                 </h2>
                 <p className="font-serif text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed bg-slate-50 dark:bg-slate-950/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                  {withCitations(pickAcademyTri(lang, sec.leadAnswer))}
+                  {renderParagraph(sec.leadAnswer)}
                 </p>
                 {sec.paragraphs.map((p, idx) => (
                   <p
                     key={idx}
                     className="font-serif text-sm sm:text-[16px] text-slate-700 dark:text-slate-200 leading-relaxed"
                   >
-                    {withCitations(pickAcademyTri(lang, p))}
+                      {renderParagraph(p)}
                   </p>
                 ))}
                 {sec.calloutRule && (
@@ -481,7 +491,7 @@ export default function AiArticleReaderView({
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {article.dictionarySlugs.map((s) => (
-                  <GlossaryLink key={s} slug={s} label={s} />
+                  <GlossaryLink key={s} slug={s} label={article.dictionaryLabels?.[s]?.[lang]} />
                 ))}
               </div>
             </div>

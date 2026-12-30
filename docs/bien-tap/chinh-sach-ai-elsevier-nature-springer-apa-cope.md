@@ -84,3 +84,17 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 30 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 25 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/chinh-sach-ai-elsevier-nature-springer-apa-cope) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/chinh-sach-ai-elsevier-nature-springer-apa-cope) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 7 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Tuyên bố Minh bạch Sử dụng AI (AI Disclosure Statement)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ai-disclosure-statement)
+- [Phân loại vai trò đóng góp tác giả CRediT](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/authorship-contributorship-matrix-credit)
+- [Lưu đồ và Hướng dẫn đạo đức xuất bản của COPE](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/cope-flowcharts-committee-on-publication-ethics)
+- [Tuyên bố PRISMA 2020 cập nhật](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/prisma-2020-statement)
+- [Sàng lọc bằng ASReview](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/asreview) (mới)
+- [Đánh giá câu trả lời có trích dẫn bằng ALCE](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/alce-citations) (mới)
+- [Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gamer-checklist) (mới)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng](dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal.md), [Ai được phép đưa dữ liệu phỏng vấn vào AI?](khung-quan-tri-uy-quyen-ai-va-bao-mat-du-lieu-irb.md), [Vì sao DOI có thật mà trích dẫn vẫn sai?](ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

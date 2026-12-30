@@ -81,3 +81,22 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 35 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 26 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/phat-hien-van-ban-ai-va-sai-so-duong-tinh-gia-o-tac-gia-esl) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/phat-hien-van-ban-ai-va-sai-so-duong-tinh-gia-o-tac-gia-esl) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 12 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Tỷ lệ dương tính giả (FPR)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/false-positive-rate)
+- [Phát hiện văn bản do AI tạo](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ai-text-detection) (mới)
+- [Hiệu chuẩn xác suất](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/probability-calibration) (mới)
+- [Bộ dữ liệu phát hiện văn bản đa ngôn ngữ M4](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/m4-text-detection) (mới)
+- [Bộ đánh giá bộ dò RAID](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/raid-detection-benchmark) (mới)
+- [Độ nhạy phân loại](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/diagnostic-sensitivity) (mới)
+- [Độ đặc hiệu (Tỷ lệ âm tính thật)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/specificity)
+- [Giá trị dự báo dương tính](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/positive-predictive-value) (mới)
+- [Tuyên bố STARD 2015 về Chuẩn mực Báo cáo Nghiên cứu Độ chính xác Chẩn đoán](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/stard-2015-statement)
+- [Hệ số Kappa Cohen (Độ tin cậy Đồng thuận giữa các Người đánh giá)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/cohens-kappa-coefficient)
+- [Khoảng tin cậy](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/confidence-interval)
+- [Tỷ lệ nền](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/base-rate) (mới)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Khi người và AI cùng mã hóa, 90% đồng thuận có đủ không?](llm-as-a-coder-ma-hoa-dinh-tinh-va-krippendorff-alpha.md), [Khai báo việc dùng AI khi nộp bài báo khoa học](chinh-sach-ai-elsevier-nature-springer-apa-cope.md), [Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng](dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

@@ -199,6 +199,8 @@ export interface AiResearchArticle {
   faq: AiArticleFaqItem[];
   keyReferences: AiArticleReference[];
   dictionarySlugs: string[];
+  dictionaryLabels?: Record<string, TriText>;
+  relatedArticleIds: string[];
   actionLabHref: string;
   actionLabLabel: TriText;
 }

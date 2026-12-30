@@ -11,6 +11,7 @@ interface GlossaryLinkProps {
   label?: string;
   className?: string;
   compact?: boolean;
+  inline?: boolean;
 }
 
 /**
@@ -23,6 +24,7 @@ export default function GlossaryLink({
   label,
   className = "",
   compact = false,
+  inline = false,
 }: GlossaryLinkProps) {
   const { localizePath, tx } = useLanguage();
   const entry = termKey ? SIMULATION_GLOSSARY[termKey] : undefined;
@@ -47,13 +49,14 @@ export default function GlossaryLink({
       rel="noopener noreferrer"
       title={tooltip}
       onClick={(e) => e.stopPropagation()}
-      className={`inline-flex items-center gap-1 rounded-md transition cursor-pointer ${
+      data-lexicon-inline={inline ? resolvedSlug : undefined}
+      className={inline ? "text-sky-800 dark:text-sky-300 underline decoration-dotted underline-offset-4 hover:decoration-solid focus-visible:outline-2" : `inline-flex items-center gap-1 rounded-md transition cursor-pointer ${
         compact
           ? "px-1 py-0.5 text-[10px] text-blue-600 dark:text-blue-400 hover:bg-blue-100/80 dark:hover:bg-blue-950/70"
           : "px-1.5 py-0.5 text-[10px] font-semibold bg-blue-50/90 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/70 hover:bg-blue-100 dark:hover:bg-blue-900/60"
       } ${className}`}
     >
-      <BookOpen size={10} className="shrink-0" />
+      {!inline && <BookOpen size={10} className="shrink-0" />}
       {label ? <span>{label}</span> : !compact && <span>{tx({ vi: "Tra từ điển ↗", en: "Lexicon ↗", zh: "查词典 ↗" })}</span>}
     </a>
   );

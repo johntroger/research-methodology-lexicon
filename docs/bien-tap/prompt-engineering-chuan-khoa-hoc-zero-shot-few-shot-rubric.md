@@ -81,3 +81,20 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 33 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 25 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 10 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Kỹ thuật Câu lệnh Zero-Shot & Few-Shot (Học theo Ngữ cảnh)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/few-shot-zero-shot-prompting)
+- [Kỹ thuật Thiết kế Câu lệnh Học thuật (Prompt Engineering)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/prompt-engineering-research)
+- [Hướng dẫn báo cáo đề cương PRISMA-P](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/prisma-p-protocol) (mới)
+- [Tuyên bố PRISMA 2020 cập nhật](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/prisma-2020-statement)
+- [Chỉ số độ nhạy lời nhắc POSIX](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/posix-prompt-sensitivity) (mới)
+- [Kiểm thử hành vi ngôn ngữ bằng CheckList](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/checklist-nlp) (mới)
+- [Hiệu chuẩn xác suất](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/probability-calibration) (mới)
+- [Độ nhạy phân loại](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/diagnostic-sensitivity) (mới)
+- [Hệ số Kappa Cohen (Độ tin cậy Đồng thuận giữa các Người đánh giá)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/cohens-kappa-coefficient)
+- [Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gamer-checklist) (mới)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Đọc 50 bài bằng AI mà không bỏ quên bằng chứng ở giữa](hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm.md), [Khi người và AI cùng mã hóa, 90% đồng thuận có đủ không?](llm-as-a-coder-ma-hoa-dinh-tinh-va-krippendorff-alpha.md), [Dùng RAG ở bước nào của tổng quan hệ thống?](rag-va-tong-quan-he-thong-prisma-2020-bang-ai.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

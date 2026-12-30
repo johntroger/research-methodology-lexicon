@@ -81,3 +81,17 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 35 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 25 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 7 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Thư Trả lời Phản biện & Bảng Giải trình Từng điểm (Rebuttal Matrix)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/rebuttal-response-to-reviewers)
+- [Mô hình phản biện thử OpenReviewer](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/openreviewer) (mới)
+- [Biến kiểm soát](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/control-variable)
+- [Phân loại vai trò đóng góp tác giả CRediT](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/authorship-contributorship-matrix-credit)
+- [Lưu đồ và Hướng dẫn đạo đức xuất bản của COPE](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/cope-flowcharts-committee-on-publication-ethics)
+- [Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gamer-checklist) (mới)
+- [Biến nhiễu trong suy luận nhân quả](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/confounder)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Khai báo việc dùng AI khi nộp bài báo khoa học](chinh-sach-ai-elsevier-nature-springer-apa-cope.md), [Vì sao DOI có thật mà trích dẫn vẫn sai?](ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop.md), [Kiểm tra mã R, Python và Stata do AI viết trước khi tin vào kết quả](ai-ho-tro-lap-trinh-r-python-stata-va-tai-lap-khoa-hoc.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

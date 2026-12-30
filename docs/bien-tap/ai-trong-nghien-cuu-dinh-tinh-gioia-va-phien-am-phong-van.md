@@ -79,3 +79,20 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 34 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 23 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/ai-trong-nghien-cuu-dinh-tinh-gioia-va-phien-am-phong-van) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/ai-trong-nghien-cuu-dinh-tinh-gioia-va-phien-am-phong-van) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 10 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Phương pháp luận Gioia (Cấu trúc dữ liệu 3 cấp độ trong nghiên cứu định tính quy nạp)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gioia-methodology)
+- [Phân tích chủ đề phản tư (Hệ hình Braun & Clarke)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/reflexive-thematic-analysis-braun-clarke-2019)
+- [Danh mục kiểm tra COREQ cho Phỏng vấn và Thảo luận nhóm](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/coreq-checklist)
+- [Quy trình thực thi danh mục 21 mục kiểm tra SRQR](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/srqr-checklist)
+- [Phỏng vấn nhận thức tiền kiểm bảng hỏi (Mô hình 4 giai đoạn Tourangeau)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/cognitive-interviewing-tourangeau)
+- [Sức mạnh Thông tin (Information Power trong Nghiên cứu Định tính)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/information-power-qualitative)
+- [Mô hình Ngôn ngữ Lớn (LLM) & AI Tạo sinh trong Nghiên cứu Khoa học](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/large-language-models-in-research)
+- [Giảm thiểu dữ liệu](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/data-minimisation) (mới)
+- [Khung Five Safes](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/five-safes-framework) (mới)
+- [Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gamer-checklist) (mới)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Khi người và AI cùng mã hóa, 90% đồng thuận có đủ không?](llm-as-a-coder-ma-hoa-dinh-tinh-va-krippendorff-alpha.md), [Ai được phép đưa dữ liệu phỏng vấn vào AI?](khung-quan-tri-uy-quyen-ai-va-bao-mat-du-lieu-irb.md), [Đáp viên ảo giúp thử bảng hỏi tới đâu?](silicon-sampling-dap-vien-ao-co-thay-the-khao-sat-nguoi-that.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

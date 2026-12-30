@@ -436,10 +436,14 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     ],
     dictionarySlugs: [
       "ai-disclosure-statement",
-      "ai-governance-research",
       "authorship-contributorship-matrix-credit",
-      "cope-flowcharts-committee-on-publication-ethics"
+      "cope-flowcharts-committee-on-publication-ethics",
+      "prisma-2020-statement",
+      "asreview",
+      "alce-citations",
+      "gamer-checklist"
     ],
+    relatedArticleIds: ["ai-art-11", "ai-art-02", "ai-art-03"],
     actionLabHref: "/ai-nghien-cuu/khai-bao",
     actionLabLabel: {
       vi: "Khai báo AI",
@@ -861,11 +865,16 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
       }
     ],
     dictionarySlugs: [
-      "ai-governance-research",
-      "human-in-the-loop-ai",
       "institutional-review-board-ethical-approval",
-      "code-of-ethics"
+      "informed-consent",
+      "de-identification-anonymization",
+      "five-safes-framework",
+      "gioia-methodology",
+      "reflexive-thematic-analysis-braun-clarke-2019",
+      "coreq-checklist",
+      "gamer-checklist"
     ],
+    relatedArticleIds: ["ai-art-08", "ai-art-01", "ai-art-11"],
     actionLabHref: "/ai-nghien-cuu/hoach-dinh",
     actionLabLabel: {
       vi: "Lập kế hoạch nghiên cứu",
@@ -1297,11 +1306,19 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
       }
     ],
     dictionarySlugs: [
+      "digital-object-identifier-doi",
       "ai-hallucination",
       "citation-misattribution-faithfulness",
-      "large-language-models-in-research",
-      "snowballing-citation-chaining"
+      "factscore",
+      "ais-attribution",
+      "ragas-evaluation",
+      "ragtruth-corpus",
+      "prisma-s-search-reporting",
+      "crossmark",
+      "cope-flowcharts-committee-on-publication-ethics",
+      "alce-citations"
     ],
+    relatedArticleIds: ["ai-art-04", "ai-art-05", "ai-art-11"],
     actionLabHref: "/tap-chi",
     actionLabLabel: {
       vi: "Tra cứu tạp chí",
@@ -1446,15 +1463,15 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
           zh: "检索片段与筛选研究"
         },
         leadAnswer: {
-          vi: "Trong RAG, bộ truy xuất chọn đoạn cho mô hình sinh câu trả lời. Nghiên cứu nền tảng đánh giá các tác vụ xử lý ngôn ngữ như hỏi đáp mở. Tìm đúng một đoạn và tìm đủ mọi nghiên cứu đủ điều kiện là hai mục tiêu khác nhau (Lewis et al., 2020).",
-          en: "In RAG a retriever supplies passages to a generator. The original work evaluated tasks including open-domain questions. Finding a relevant passage differs from finding every eligible study (Lewis et al., 2020).",
-          zh: "检索器为生成器提供段落。原研究测试了开放域问答等任务。找到相关段落与找全合格研究的目标不同。 (Lewis et al., 2020)"
+          vi: "Khi dùng RAG trong tổng quan hệ thống, bộ truy xuất chọn đoạn cho mô hình sinh câu trả lời. Nghiên cứu nền tảng đánh giá các tác vụ xử lý ngôn ngữ như hỏi đáp mở. Tìm đúng một đoạn và tìm đủ mọi nghiên cứu đủ điều kiện là hai mục tiêu khác nhau (Lewis et al., 2020).",
+          en: "When using RAG in a systematic review, a retriever supplies passages to a generator. The original work evaluated tasks including open-domain questions. Finding a relevant passage differs from finding every eligible study (Lewis et al., 2020).",
+          zh: "在系统综述中使用 RAG 时，检索器为生成器提供段落。原研究测试了开放域问答等任务。找到相关段落与找全合格研究的目标不同。 (Lewis et al., 2020)"
         },
         paragraphs: [
           {
             vi: "PRISMA 2020 hướng dẫn mô tả việc chọn nghiên cứu và công cụ tự động tham gia ra sao. PRISMA-S bổ sung 16 mục về báo cáo tìm kiếm. Giữ cả chiến lược truy vấn cơ sở dữ liệu và lịch sử tìm đoạn trong kho nội bộ (Page et al., 2021; Rethlefsen et al., 2021).",
             en: "PRISMA 2020 addresses selection and the role of automation. PRISMA-S adds 16 search reporting items. Keep database strategies and internal passage queries separately (Page et al., 2021; Rethlefsen et al., 2021).",
-            zh: "PRISMA 2020要求说明筛选及自动化环节，检索扩展提供16项报告内容。分别保留数据库检索式与库内段落查询。 (Page et al., 2021; Rethlefsen et al., 2021)"
+            zh: "PRISMA 2020要求说明筛选及自动化环节，PRISMA-S 检索扩展提供16项报告内容。分别保留数据库检索式与库内段落查询。 (Page et al., 2021; Rethlefsen et al., 2021)"
           },
           {
             vi: "ASReview dùng học chủ động để ưu tiên hồ sơ cho người đọc. Kết quả mô phỏng về tiết kiệm công sức của công cụ này không xác nhận độ bao phủ của một hệ thống RAG khác. Hãy đánh giá từng phần trên đúng nhiệm vụ. (van de Schoot et al., 2021)",
@@ -1736,8 +1753,20 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
       "retrieval-augmented-generation-rag",
       "systematic-literature-review",
       "prisma-2020-statement",
-      "prisma-s-search-reporting"
+      "prisma-s-search-reporting",
+      "prisma-p-protocol",
+      "asreview",
+      "rayyan-screening",
+      "press-2015-search-peer-review",
+      "factscore",
+      "ais-attribution",
+      "ragas-evaluation",
+      "ragtruth-corpus",
+      "diagnostic-sensitivity",
+      "alce-citations",
+      "active-learning-screening-tfidf"
     ],
+    relatedArticleIds: ["ai-art-03", "ai-art-05", "ai-art-06"],
     actionLabHref: "/research-lab",
     actionLabLabel: {
       vi: "Phòng thực hành tổng quan",
@@ -2170,10 +2199,16 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     ],
     dictionarySlugs: [
       "lost-in-the-middle-llm-context",
-      "prompt-engineering-research",
-      "few-shot-zero-shot-prompting",
-      "human-in-the-loop-ai"
+      "longbench",
+      "summeval",
+      "checklist-nlp",
+      "ais-attribution",
+      "alce-citations",
+      "ragas-evaluation",
+      "large-language-models-in-research",
+      "gamer-checklist"
     ],
+    relatedArticleIds: ["ai-art-04", "ai-art-06", "ai-art-03"],
     actionLabHref: "/ai-nghien-cuu/prompt",
     actionLabLabel: {
       vi: "Thư viện prompt",
@@ -2615,11 +2650,18 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
       }
     ],
     dictionarySlugs: [
-      "prompt-engineering-research",
       "few-shot-zero-shot-prompting",
-      "llm-as-a-judge",
-      "reproducible-research-workflow"
+      "prompt-engineering-research",
+      "prisma-p-protocol",
+      "prisma-2020-statement",
+      "posix-prompt-sensitivity",
+      "checklist-nlp",
+      "probability-calibration",
+      "diagnostic-sensitivity",
+      "cohens-kappa-coefficient",
+      "gamer-checklist"
     ],
+    relatedArticleIds: ["ai-art-05", "ai-art-07", "ai-art-04"],
     actionLabHref: "/ai-nghien-cuu/prompt",
     actionLabLabel: {
       vi: "Thư viện prompt",

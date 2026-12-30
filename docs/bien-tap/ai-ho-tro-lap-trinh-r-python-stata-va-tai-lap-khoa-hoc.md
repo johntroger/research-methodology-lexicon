@@ -77,3 +77,20 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 36 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 22 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/ai-ho-tro-lap-trinh-r-python-stata-va-tai-lap-khoa-hoc) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/ai-ho-tro-lap-trinh-r-python-stata-va-tai-lap-khoa-hoc) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 10 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Dữ liệu khuyết (Thiếu dữ liệu)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/missing-data)
+- [Quy trình thực thi bảng kiểm 22 mục STROBE trong nghiên cứu quan sát](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/strobe-statement)
+- [Sai số chuẩn điều chỉnh cụm vững](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/cluster-robust-standard-errors)
+- [Khung kiểm tra tái lập AIRepr](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/airepr) (mới)
+- [Kiểm tra cập nhật công bố bằng Crossmark](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/crossmark) (mới)
+- [Chuẩn báo cáo thử nghiệm ngẫu nhiên CONSORT 2025](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/consort-2025-statement) (mới)
+- [Khoảng tin cậy](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/confidence-interval)
+- [Hiệu ứng cố định hai chiều](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/two-way-fixed-effects) (mới)
+- [Biến kiểm soát](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/control-variable)
+- [Quy trình nghiên cứu có thể tái lập](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/reproducible-research-workflow)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Đáp viên ảo giúp thử bảng hỏi tới đâu?](silicon-sampling-dap-vien-ao-co-thay-the-khao-sat-nguoi-that.md), [Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng](dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal.md), [Dùng RAG ở bước nào của tổng quan hệ thống?](rag-va-tong-quan-he-thong-prisma-2020-bang-ai.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

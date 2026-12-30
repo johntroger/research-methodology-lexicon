@@ -50,6 +50,14 @@ Mỗi bài mới và mỗi lần cập nhật phải có đủ bản tiếng Vi�
 - Diễn đạt tự nhiên theo từng ngôn ngữ. Có thể tách hoặc gộp câu nếu giữ trọn ý. Không yêu cầu số từ hay số ký tự bằng nhau.
 - Khi sửa nội dung ở một bản, cập nhật hai bản còn lại trong cùng đợt. Chỉ xuất bản sau khi đối chiếu từng mục và xử lý các chỗ thiếu hoặc lệch nghĩa.
 
+### Lexicon-First cho bài mới và bài cập nhật
+
+1. Lập danh sách khái niệm, phương pháp, chỉ số, khung báo cáo và công cụ có vai trò trong lập luận. Tra tên, viết tắt và biến thể của cả ba ngôn ngữ trong `web/public/data/lexicon_index.json`. Đọc định nghĩa để tránh liên kết nhầm thuật ngữ đồng âm hoặc các phiên bản khác nhau.
+2. Nếu thiếu khái niệm, thêm mục từ vào `data/methodology_terms.json` với mã duy nhất, tên, định nghĩa, cơ chế, mốc đối chiếu, cạm bẫy và thẻ lĩnh vực bằng cả ba ngôn ngữ. Đặt `tier` là `flagship`, `is_flagship` là `true`. Ghi nguồn gốc, tài liệu APA, DOI hoặc URL và mục liên quan. Chạy `npm run sync:data` trong `web/` trước khi sử dụng.
+3. Chọn các mục từ thực sự giúp đọc bài trong `dictionarySlugs`. Ghi các cách diễn đạt tương ứng vào `web/src/lib/academy/article-terms.ts`. Mỗi phiên bản phải liên kết cùng tập mục từ. Dùng `GlossaryLink` tại lần xuất hiện phù hợp đầu tiên trong thân bài, mở tab mới và giữ vị trí đọc. Tối đa hai liên kết từ điển trong một đoạn và một lần cho mỗi mục từ trong thân bài. Nếu đã đủ hai, chuyển sang lần xuất hiện phù hợp tiếp theo. Không chèn vào trích dẫn, mã, tiêu đề hay tài liệu tham khảo.
+4. Cuối bài hiển thị tên mục từ theo ngôn ngữ đang đọc. Chọn ba bài đọc tiếp có liên hệ cụ thể về vấn đề hoặc phương pháp trong `relatedArticleIds`. Tránh tự liên kết hoặc trùng đích. Kiểm tra đường dẫn hoạt động thực hành và bảo đảm bài mới có liên kết từ một bài khác.
+5. Chạy `npm test` (gồm `test:i18n`, `test:unit` và `audit:links`), `npx tsc --noEmit` và `npm run build`. Kiểm tra HTML, tên hiển thị, liên kết đúng ngữ cảnh và trang đích Việt, Anh, Trung trên bản công khai. Kiểm thử tự động không thay thế việc đọc lại ý nghĩa của cụm từ được liên kết.
+
 ## 3. Kiểm chứng từng luận điểm
 
 | Loại phát biểu | Căn cứ cần ghi |
@@ -96,7 +104,7 @@ Trước khi công bố, loại bỏ hoặc thu hẹp phát biểu thiếu căn 
 9. Đối chiếu hai chiều giữa trích dẫn trong bài và danh mục APA 7.
 10. Biên soạn đủ ba bản theo yêu cầu tương đương ở mục 2. Đối chiếu nội dung từng mục, thuật ngữ và trích dẫn, rồi ghi kết quả vào phiếu biên tập. Kiểm thử kỹ thuật không thay thế việc so sánh ý nghĩa.
 11. Thiết kế banner riêng, kiểm tra ảnh thu nhỏ. Đánh số hình và bảng học thuật, ghi chú thích, nguồn, quyền sử dụng và mô tả thay thế phù hợp.
-12. Liên kết mục từ thực sự liên quan và hoạt động thực hành. Kiểm tra đích đến theo ngôn ngữ.
+12. Thực hiện Lexicon-First ở mục 2 và ghi kết quả trong phiếu biên tập.
 13. Kiểm tra tiêu đề, mô tả, URL chuẩn, ngôn ngữ thay thế, ảnh chia sẻ, ScholarlyArticle và FAQPage so với nội dung hiển thị.
 14. Chạy kiểm thử, dựng website và kiểm tra bố cục trên màn hình nhỏ và lớn. Ghi riêng kết quả kiểm chứng học thuật.
 15. Với bài được giao xuất bản, đưa đúng tệp liên quan lên GitHub. Kiểm tra bản Vercel công khai, ảnh, liên kết và ba phiên bản. Báo cáo mã commit, URL và điểm còn hạn chế.
@@ -126,5 +134,6 @@ Sao chép mẫu dưới đây khi bắt đầu bài mới hoặc sửa bài cũ.
 | Đối chiếu APA 7 và trích dẫn theo từng luận điểm | |
 | Đối chiếu Việt, Anh, Trung giản thể theo mục 2 | Ghi phạm vi đã đối chiếu, chênh lệch đã sửa và điểm còn chờ xác minh. |
 | Banner, hình, liên kết, metadata và kiểm thử | |
+| Lexicon-First | Ghi mục từ đã đối chiếu, mục bổ sung, số liên kết trong thân bài mỗi ngôn ngữ, ba bài đọc tiếp và kết quả kiểm tra đích đến. |
 | Quyết định biên tập và điểm còn chờ xác minh | |
 | Lịch sử đính chính, commit và URL đã kiểm tra | |

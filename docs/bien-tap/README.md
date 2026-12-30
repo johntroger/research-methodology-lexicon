@@ -66,3 +66,9 @@ Codex biên tập, dịch và rà soát. Tìm chọn lọc theo câu hỏi phư�
 30/12/2026 · Cập nhật từ 56add56. Ghi chú về bản dịch cô đọng ở mục 3.0 mô tả phiên bản trước. Đợt này thay 409 đoạn mỗi ngôn ngữ gồm tóm tắt, đoạn dẫn và phân tích trong 12 chuyên khảo, đồng thời bổ sung 19 đoạn ở các mục hướng dẫn. Google Dịch tạo bản nháp từ nội dung công khai. Codex rà soát thuật ngữ, chỉnh câu và đối chiếu các ví dụ định lượng. Chưa có hiệu đính độc lập bởi chuyên gia song ngữ.
 
 Bản Việt, thứ tự các mục và danh mục tài liệu được giữ nguyên. Kiểm thử so khớp trích dẫn theo đoạn và kiểm tra HTML lần đầu tải của 36 trang với 1.992 mục gồm tóm tắt, tiêu đề mục và đoạn văn. Đã kiểm tra 24 trang dịch trong Edge ở chiều rộng 375 và 1.440 px, chạy 15 kiểm thử, kiểm tra liên kết, TypeScript và bản dựng Next.js. Các phép kiểm kỹ thuật không đánh giá được toàn bộ sắc thái của bản dịch.
+
+## Lexicon-First · 31/12/2026
+
+12 chuyên khảo dùng chung 70 mục từ, gồm 29 mục mới. Mỗi ngôn ngữ có 113 liên kết từ điển trong nội dung. Danh sách trong từng phiếu dùng tên và đường dẫn tiếng Việt để đối chiếu.
+
+Kiểm thử kỹ thuật trên 36 trang cục bộ bao gồm đích từ điển, tên hiển thị theo ngôn ngữ, mật độ liên kết, neo trích dẫn, bài đọc liên quan và đường dẫn thực hành. Codex rà soát cách dùng thuật ngữ bằng AI. Đợt này chưa có thẩm định độc lập của chuyên gia.

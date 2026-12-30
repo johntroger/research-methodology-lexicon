@@ -78,3 +78,21 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 32 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 23 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 11 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Định danh đối tượng kỹ thuật số (DOI)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/digital-object-identifier-doi)
+- [Ảo giác AI & Bịa đặt Trích dẫn (AI Hallucination)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ai-hallucination)
+- [Trích dẫn Sai lệch Luận điểm & Độ Trung thực Nguồn (Citation Faithfulness)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/citation-misattribution-faithfulness)
+- [Độ chính xác sự kiện theo FActScore](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/factscore) (mới)
+- [Quy thuộc phát biểu cho nguồn xác định (AIS)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ais-attribution) (mới)
+- [Đánh giá hệ thống RAG bằng RAGAs](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ragas-evaluation) (mới)
+- [Kho dữ liệu lỗi sinh văn bản RAGTruth](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ragtruth-corpus) (mới)
+- [Chuẩn báo cáo tìm kiếm tài liệu PRISMA-S](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/prisma-s-search-reporting)
+- [Kiểm tra cập nhật công bố bằng Crossmark](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/crossmark) (mới)
+- [Lưu đồ và Hướng dẫn đạo đức xuất bản của COPE](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/cope-flowcharts-committee-on-publication-ethics)
+- [Đánh giá câu trả lời có trích dẫn bằng ALCE](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/alce-citations) (mới)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Dùng RAG ở bước nào của tổng quan hệ thống?](rag-va-tong-quan-he-thong-prisma-2020-bang-ai.md), [Đọc 50 bài bằng AI mà không bỏ quên bằng chứng ở giữa](hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm.md), [Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng](dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

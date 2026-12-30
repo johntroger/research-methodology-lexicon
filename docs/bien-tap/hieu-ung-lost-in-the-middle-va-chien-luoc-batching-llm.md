@@ -78,3 +78,19 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 31 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 23 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 9 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Hiệu ứng Suy giảm Chú ý Giữa Ngữ cảnh (Lost in the Middle trong LLM)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/lost-in-the-middle-llm-context)
+- [Bộ đánh giá ngữ cảnh dài LongBench](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/longbench) (mới)
+- [Đánh giá tóm tắt với SummEval](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/summeval) (mới)
+- [Kiểm thử hành vi ngôn ngữ bằng CheckList](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/checklist-nlp) (mới)
+- [Quy thuộc phát biểu cho nguồn xác định (AIS)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ais-attribution) (mới)
+- [Đánh giá câu trả lời có trích dẫn bằng ALCE](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/alce-citations) (mới)
+- [Đánh giá hệ thống RAG bằng RAGAs](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/ragas-evaluation) (mới)
+- [Mô hình Ngôn ngữ Lớn (LLM) & AI Tạo sinh trong Nghiên cứu Khoa học](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/large-language-models-in-research)
+- [Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gamer-checklist) (mới)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Dùng RAG ở bước nào của tổng quan hệ thống?](rag-va-tong-quan-he-thong-prisma-2020-bang-ai.md), [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md), [Vì sao DOI có thật mà trích dẫn vẫn sai?](ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

@@ -77,3 +77,16 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 ## Bản dịch 3.1 · 30/12/2026
 
 Đã thay bản cô đọng của phần chuyên khảo bằng bản dịch theo từng đoạn, gồm tóm tắt và 35 đoạn dẫn, phân tích trong mỗi ngôn ngữ. Giữ nguyên bản Việt, thứ tự mục và 22 tài liệu. Đã đối chiếu trích dẫn theo từng đoạn. [Tiếng Anh](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/llm-as-a-coder-ma-hoa-dinh-tinh-va-krippendorff-alpha) · [Tiếng Trung giản thể](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/llm-as-a-coder-ma-hoa-dinh-tinh-va-krippendorff-alpha) · [Phương pháp và giới hạn](README.md#bản-dịch-31)
+
+## Lexicon-First · 31/12/2026
+
+Đã kiểm tra trên bản dựng cục bộ. Mỗi bản Việt, Anh và Trung có 6 liên kết từ điển trong nội dung, cùng tập mục từ và đúng đường dẫn theo ngôn ngữ. Mỗi mục xuất hiện dưới dạng liên kết một lần trong thân bài.
+
+- [Hệ số Kappa Cohen (Độ tin cậy Đồng thuận giữa các Người đánh giá)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/cohens-kappa-coefficient)
+- [Hệ số Alpha của Krippendorff (Độ tin cậy trong phân tích nội dung)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/krippendorffs-alpha)
+- [Quy trình xây dựng sổ tay mã hóa định tính](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/qualitative-codebook)
+- [Khuyết thiếu hoàn toàn ngẫu nhiên](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/missing-completely-at-random-mcar)
+- [Phân tích chủ đề phản tư (Hệ hình Braun & Clarke)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/reflexive-thematic-analysis-braun-clarke-2019)
+- [Danh mục kiểm tra COREQ cho Phỏng vấn và Thảo luận nhóm](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/coreq-checklist)
+
+Ba bài liên quan được chọn theo chủ đề gồm [Từ lời phỏng vấn đến chủ đề nghiên cứu. AI có thể hỗ trợ đến đâu?](ai-trong-nghien-cuu-dinh-tinh-gioia-va-phien-am-phong-van.md), [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md), [Khi bộ dò AI gắn cờ một bài viết tiếng Anh, cần kiểm tra điều gì?](phat-hien-van-ban-ai-va-sai-so-duong-tinh-gia-o-tac-gia-esl.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).

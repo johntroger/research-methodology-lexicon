@@ -711,6 +711,48 @@ test("internal-link-engine (Suite 4): Future content automatically receives >= m
   assert.equal(graph.stats.orphanCount, 0, "Adding future content must keep orphanCount === 0");
 });
 
+test("Academy articles: inline glossary coverage, link density, citation safety and related reading", async () => {
+  const { AI_RESEARCH_ARTICLES: articles } = await import("../src/lib/academy/ai-articles-data.ts");
+  const { expandArticle } = await import("../src/lib/academy/monographs/index.ts");
+  const { planArticleLinks } = await import("../src/lib/academy/article-links.ts");
+  const { terms } = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, "public/data/lexicon_index.json"), "utf8"));
+  const byId = new Map(terms.map(term => [term.id, term]));
+  const incoming = new Set();
+  for (const summary of articles) {
+    const article = expandArticle(summary);
+    const related = article.relatedArticleIds;
+    assert.equal(related.length, 3);
+    assert.equal(new Set(related).size, 3);
+    for (const id of related) {
+      assert.ok(id !== article.id && articles.some(other => other.id === id), id);
+      incoming.add(id);
+    }
+    for (const slug of article.dictionarySlugs) {
+      const term = byId.get(slug);
+      assert.ok(term?.vietnamese && term.term && term.term_zh, slug);
+    }
+    for (const lang of ["vi", "en", "zh"]) {
+      const found = [];
+      for (const [p, hits] of planArticleLinks(article, lang)) {
+        assert.ok(hits.length <= 2);
+        let last = 0;
+        for (const { slug, start, end } of hits) {
+          assert.ok(start >= last && start < end && end <= p[lang].length);
+          for (const ref of article.keyReferences) {
+            const at = p[lang].indexOf(ref.cite);
+            assert.ok(at < 0 || at >= end || at + ref.cite.length <= start, ref.cite);
+          }
+          found.push(slug);
+          last = end;
+        }
+      }
+      assert.equal(found.length, new Set(found).size);
+      assert.deepEqual(found.sort(), [...article.dictionarySlugs].sort(), article.id + "/" + lang);
+    }
+  }
+  assert.equal(incoming.size, articles.length, "Every article needs an incoming related link");
+});
+
 test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, verified lexicon slugs & trilingual purity", async () => {
   const m1 = await import("../src/lib/academy/academy-types-roadmap.ts");
   const m2 = await import("../src/lib/academy/academy-books-data.ts");
