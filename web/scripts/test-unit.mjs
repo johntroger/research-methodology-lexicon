@@ -769,7 +769,7 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
   }
   assert.equal(m4.ACADEMY_ARTICLES.length, 8, "Expected 8 legacy methodology articles");
   assert.equal(m8.AI_ARTICLE_CATEGORIES.length, 6, "Expected 6 extensible AI research article categories");
-  assert.equal(m8.AI_RESEARCH_ARTICLES.length, 12, "Expected 12 AI-in-scientific-research pillar monographs");
+  assert.ok(m8.AI_RESEARCH_ARTICLES.length >= 12, "Expected at least 12 AI-in-scientific-research pillar monographs");
   const artSlugs = new Set();
   for (const cat of m8.AI_ARTICLE_CATEGORIES) {
     const inCat = m8.AI_RESEARCH_ARTICLES.filter((a) => a.category === cat.id);

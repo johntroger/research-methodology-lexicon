@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -151,6 +152,16 @@ export default function AiArticleReaderView({
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               {pickAcademyTri(lang, article.abstractSummary)}
             </p>
+            <Image
+              src={`/article-banners/${article.slug}.webp`}
+              alt=""
+              width={1200}
+              height={630}
+              unoptimized
+              loading="eager"
+              fetchPriority="high"
+              className="w-full h-auto rounded-xl"
+            />
           </header>
 
           {/* AEO DIRECT ANSWER / TL;DR BOX (40-65 words Answer-First) */}

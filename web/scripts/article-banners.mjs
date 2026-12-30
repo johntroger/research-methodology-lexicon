@@ -1,0 +1,89 @@
+import sharp from "sharp";
+import { mkdir, writeFile } from "node:fs/promises";
+import { AI_RESEARCH_ARTICLES, AI_ARTICLE_CATEGORIES } from "../src/lib/academy/ai-articles-data.ts";
+
+const palettes = [
+  ["#093a41","#18a689","#ffc453"], ["#102d59","#339ad2","#ff805a"],
+  ["#28215a","#8070dc","#ffb643"], ["#482442","#d96a57","#ffc969"],
+  ["#083254","#18afa9","#f9c652"], ["#421f48","#ca5384","#ffad59"]
+];
+const paper = "#fff6df";
+const repeat = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join("");
+const group = (transform,body) => `<g transform="${transform}">${body}</g>`;
+const circle = (x,y,r,fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const rect = (x,y,w,h,fill,r=0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${r}"/>`;
+const path = (d,fill="none",stroke="none",w=1) => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+
+function illustration({category,id,slug}) {
+  const index = AI_ARTICLE_CATEGORIES.findIndex(c=>c.id===category);
+  const [ink,tone,sun] = palettes[index % palettes.length];
+  const seed = [...slug].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,0);
+  const line = (d,color=ink,w=4)=>path(d,"none",color,w);
+  const sheet = (x,y,a=0)=> group(`translate(${x} ${y}) rotate(${a})`,
+    rect(-64,-85,140,188,ink,4)+rect(-70,-92,140,188,paper,4)+
+    rect(-50,-68,63,12,tone)+repeat(9,i=>rect(-50,-40+i*13,i%3===2?64:100,4,ink)));
+  const check = line("M-22 0l15 16 32-35",ink,10);
+  const badge = circle(0,0,48,ink)+circle(0,0,41,sun)+check;
+  const lens = group("translate(333 138) rotate(-6)",
+    line("M46 46L119 119",ink,27)+line("M61 61L113 113",sun,15)+
+    circle(0,0,79,ink)+circle(0,0,70,sun)+circle(0,0,64,paper)+line("M-49 0A49 49 0 0 1 0-49",tone,5));
+  const chat = (x,y,c,flip)=>group(`translate(${x} ${y}) scale(${flip} 1)`,
+    path("M-82-52H82V44H-27L-65 75V44H-82Z",c,ink,5)+
+    repeat(3,i=>rect(-59,i*19-29,i===2?76:118,6,ink)));
+  const wave = (x,y,n,c)=>group(`translate(${x} ${y})`,repeat(n,i=>{
+    const h=6+Math.abs(Math.sin(i*0.38)*Math.cos(i*0.16))*62;
+    return rect(i*9,-h,5,h*2,c,2);
+  }));
+  const person = (x,y,c)=>group(`translate(${x} ${y})`,
+    circle(0,-21,19,c)+path("M-33 28A33 28 0 0 1 33 28Z",c));
+  const terminal = rect(174,75,266,176,ink,13)+rect(167,67,266,176,paper,12)+
+    rect(178,101,244,131,ink,5)+repeat(3,i=>circle(187+15*i,84,4,[sun,tone,ink][i]));
+  const scenes = {
+    "ai-art-01":()=>sheet(243,163,-16)+sheet(349,161,14)+sheet(300,154)+group("translate(360 207)",badge),
+    "ai-art-02":()=>sheet(255,151,-12)+path("M350 64Q388 95 438 98Q440 216 350 256Q260 216 262 98Q312 95 350 64",sun,ink,7)+
+      line("M326 160V139a24 24 0 0 1 48 0v21",ink,11)+rect(311,150,78,54,ink,7)+circle(350,174,8,paper)+rect(347,177,6,14,paper),
+    "ai-art-03":()=>sheet(264,154,-8)+lens+group("translate(333 138) scale(1.55)",check),
+    "ai-art-04":()=>repeat(3,i=>group(`translate(196 ${79+76*i})`,
+      rect(-51,-29,102,58,paper,4)+rect(-40,-17,32,7,tone)+repeat(2,j=>rect(-40,j*10,80,4,ink))+
+      line(`M51 0Q110 0 133 ${(1-i)*76}H185`,sun,4)))+sheet(392,155,5)+group("translate(431 213) scale(.75)",badge),
+    "ai-art-05":()=>repeat(9,i=>group(`translate(${144+i*39} ${135+Math.sin(i*Math.PI/8)*40}) rotate(${i*5-20})`,
+      rect(-33,-65,76,130,i===4?sun:paper,3)+rect(-31,-65,7,130,ink)+repeat(6,j=>rect(-15,j*16-46,45,4,ink))))+
+      path("M284 64H316L300 88Z",sun),
+    "ai-art-06":()=>terminal+line("M205 138l29 24-29 24M253 188h47",sun,9)+
+      repeat(3,i=>rect(317,138+i*20,77-i*12,6,paper))+group("translate(415 224) scale(.76)",badge),
+    "ai-art-07":()=>sheet(258,155,-5)+repeat(3,i=>group(`translate(0 ${i*43})`,
+      rect(213,113,93,10,[sun,tone,sun][i])+line("M307 118h35l20-17h26",ink,3)+rect(355,89,85,25,[sun,paper,sun][i],4)+rect(366,99,58,5,ink))),
+    "ai-art-08":()=>chat(242,117,paper,1)+chat(361,188,sun,-1)+rect(282,140,158,87,sun)+group("translate(290 185) scale(.8 .55)",wave(0,0,20,ink)),
+    "ai-art-09":()=>repeat(8,i=>person(174+84*(i%4),119+91*Math.floor(i/4),i===5?sun:i<4?paper:"url(#stripe)")),
+    "ai-art-10":()=>terminal+line("M235 143l-28 25 28 25M270 199l20-63M319 143l28 25-28 25",paper,8)+
+      group("translate(394 193)",circle(0,0,53,sun)+line("M24-10A26 26 0 1 0 24 12",ink,7)+path("M5-9H32V-35Z",ink)),
+    "ai-art-11":()=>sheet(299,151,-5)+group("translate(201 111) scale(.78)",chat(0,0,sun,1))+group("translate(398 190) scale(.8)",chat(0,0,paper,-1)),
+    "ai-art-12":()=>sheet(265,156,-7)+lens+group("translate(285 139) scale(.8 .55)",wave(0,0,14,ink))
+  };
+  const fallback = ()=>sheet(299,153,seed%25-12)+group("translate(365 197)",badge);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 600 315" stroke-linecap="round" stroke-linejoin="round">
+  <defs><pattern id="stripe" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="2.5" height="5" fill="${paper}"/></pattern>
+  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="${paper}"/></pattern></defs>
+  ${rect(0,0,600,315,ink)}
+  ${circle(300,158,138,tone)}
+  <g opacity=".26">${circle(seed%2?179:425,161,114,"url(#dots)")}</g>
+  <g opacity=".52">${repeat(28,i=>line(`M-5 ${90+i*6} C145 ${seed%250+i*3} 135 ${360-i*6} 300 157 S470 ${seed%300-i*4} 605 ${80+i*6}`,tone,1))}</g>
+  ${repeat(10,i=>{
+    const x=34+(seed+i*73)%113+(i%2)*420,y=32+(seed+i*53)%250;
+    return i%3?circle(x,y,2,sun):group(`translate(${x} ${y})`,path("M0-10L2-2 10 0 2 2 0 10-2 2-10 0-2-2Z",paper));
+  })}
+  ${(scenes[id]??fallback)()}</svg>`;
+}
+
+await mkdir("public/article-banners",{recursive:true});
+for (const article of AI_RESEARCH_ARTICLES) {
+  if (!/^[a-z0-9-]+$/.test(article.slug)) throw Error(article.slug);
+  const svg = Buffer.from(illustration(article));
+  for (const width of [1200,600]) {
+    const file = `public/article-banners/${article.slug}${width===600?"-small":""}.webp`;
+    const data = await sharp(svg,{density:144}).resize(width).webp({quality:86,effort:5}).toBuffer();
+    if (data.length > (width===600?40000:100000)) throw Error("Oversized banner "+file);
+    await writeFile(file,data);
+    console.log(article.id,width,data.length);
+  }
+}

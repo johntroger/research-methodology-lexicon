@@ -50,7 +50,7 @@ export async function generateMetadata({
       title: `${article.title.zh} | AI 科研专刊`,
       description: article.abstractSummary.zh,
     },
-  });
+  }, { articleImage: `${SITE_URL}/article-banners/${article.slug}.webp` });
 }
 
 export default async function HocVienBaiVietDetailPage({
@@ -71,6 +71,7 @@ export default async function HocVienBaiVietDetailPage({
       {
         "@type": "ScholarlyArticle",
         "@id": `${articleUrl}#article`,
+        image: `${SITE_URL}/article-banners/${article.slug}.webp`,
         headline: article.title.vi,
         alternativeHeadline: article.title.en,
         abstract: article.directAnswer.vi,

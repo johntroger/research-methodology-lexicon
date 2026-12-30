@@ -45,11 +45,13 @@ export interface LocalizedMetaCopy {
 export async function buildLocalizedMetadata(
   basePath: string,
   copy: LocalizedMetaCopy,
-  options?: { includeZhAlternate?: boolean }
+  options?: { includeZhAlternate?: boolean; articleImage?: string }
 ): Promise<Metadata> {
   const locale = await getRequestLang();
   const includeZh = options?.includeZhAlternate ?? true;
   const active = copy[locale];
+  const image = options?.articleImage;
+  const images = image ? [{ url: image, width: 1200, height: 630, alt: active.title }] : undefined;
   const canonicalPath = getLocalizedPath(basePath, locale);
 
   const languages: Record<string, string> = {
@@ -73,10 +75,12 @@ export async function buildLocalizedMetadata(
       description: active.description,
       url: `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}`,
       locale: getOgLocale(locale),
-      type: "website",
+      type: image ? "article" : "website",
+      ...(images && { images }),
     },
     twitter: {
       card: "summary_large_image",
+      ...(images && { images }),
       title: active.title,
       description: active.description,
     },

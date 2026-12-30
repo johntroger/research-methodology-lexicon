@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -288,6 +289,19 @@ export default function AcademyArticlesView({
                 className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4 hover:border-[#146EBE] hover:shadow-md transition"
               >
                 <div className="space-y-3">
+                  <Link
+                    href={localizePath(`/hoc-vien/bai-viet/${art.slug}`)}
+                    className="block -mx-5 -mt-5 mb-4 rounded-t-2xl overflow-hidden"
+                  >
+                    <Image
+                      src={`/article-banners/${art.slug}-small.webp`}
+                      alt={pickAcademyTri(lang, art.title)}
+                      width={600}
+                      height={315}
+                      unoptimized
+                      className="w-full h-auto"
+                    />
+                  </Link>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <span
                       className={`px-2.5 py-0.5 rounded-lg border font-bold ${cat.accentClass}`}

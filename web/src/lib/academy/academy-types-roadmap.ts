@@ -149,14 +149,14 @@ export const ACADEMY_SECTIONS: AcademySectionMeta[] = [
       zh: "人工智能与科学研究方法深度专刊",
     },
     subtitle: {
-      vi: "12 chuyên khảo chuẩn Q1/COPE chia 6 chuyên mục (Chính sách NXB, RAG/PRISMA, Prompt tái lập, LLM-as-a-Coder, Silicon Sampling, Red-Team R2 & ESL) chuẩn SEO/AEO/GEO",
-      en: "12 Q1/COPE-aligned monographs across 6 categories (Publisher Policies, RAG/PRISMA, Reproducible Prompting, LLM-as-a-Coder, Silicon Sampling, Red-Teaming & ESL) with JSON-LD",
-      zh: "12 篇 Q1/COPE 标准专著覆盖 6 大专栏（出版政策、RAG/PRISMA、可复现提示词、LLM 质性编码、硅基样本与审稿模拟），全面遵循 SEO/AEO/GEO 规范",
+      vi: "Các chuyên khảo chuẩn Q1/COPE chia 6 chuyên mục (Chính sách NXB, RAG/PRISMA, Prompt tái lập, LLM-as-a-Coder, Silicon Sampling, Red-Team R2 & ESL) chuẩn SEO/AEO/GEO",
+      en: "Q1/COPE-aligned monographs across 6 categories (Publisher Policies, RAG/PRISMA, Reproducible Prompting, LLM-as-a-Coder, Silicon Sampling, Red-Teaming & ESL) with JSON-LD",
+      zh: "Q1/COPE 标准专著覆盖 6 大专栏（出版政策、RAG/PRISMA、可复现提示词、LLM 质性编码、硅基样本与审稿模拟），全面遵循 SEO/AEO/GEO 规范",
     },
     metricBadge: {
-      vi: "12 Chuyên khảo AI · 6 Chuyên mục",
-      en: "12 AI Monographs · 6 Categories",
-      zh: "12 篇 AI 专著 · 6 大专栏",
+      vi: "Chuyên khảo AI · 6 Chuyên mục",
+      en: "AI Monographs · 6 Categories",
+      zh: "AI 专著 · 6 大专栏",
     },
   },
   {
