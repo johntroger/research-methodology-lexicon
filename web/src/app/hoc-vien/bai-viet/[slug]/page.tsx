@@ -5,7 +5,7 @@ import {
   AI_RESEARCH_ARTICLES,
   getAiArticleBySlug,
 } from "@/lib/academy";
-import { SITE_URL, buildLocalizedMetadata } from "@/lib/seo-metadata";
+import { SITE_URL, buildLocalizedMetadata, getRequestLang, getLocalizedPath, getHtmlLang } from "@/lib/seo-metadata";
 
 export function generateStaticParams() {
   return AI_RESEARCH_ARTICLES.map((a) => ({ slug: a.slug }));
@@ -23,16 +23,16 @@ export async function generateMetadata({
       vi: {
         title: "Chuyên san AI trong Nghiên cứu Khoa học | Học viện",
         description:
-          "Hệ thống chuyên khảo về ứng dụng AI có trách nhiệm, tái lập và chuẩn Q1 trong nghiên cứu khoa học.",
+          "Hướng dẫn dùng AI trong nghiên cứu, từ bảo mật dữ liệu và kiểm chứng trích dẫn đến phân tích, phản biện và khai báo khi công bố.",
       },
       en: {
         title: "AI in Scientific Research Journal | Research Academy",
         description:
-          "Peer-checked monographs on responsible, reproducible AI in scientific research.",
+          "Practical guides to AI in research, from privacy and citation checks to analysis, peer review and disclosure.",
       },
       zh: {
         title: "AI 科学研究方法深度专刊 | 科学研究方法学院",
-        description: "面向国际顶刊标准的负责任与可复现 AI 科研方法深度专刊。",
+        description: "科研人工智能实践指南，涵盖隐私保护、引文核验、分析、同行评审与使用披露。",
       },
     });
   }
@@ -62,7 +62,8 @@ export default async function HocVienBaiVietDetailPage({
   const article = getAiArticleBySlug(slug);
   if (!article) notFound();
 
-  const articleUrl = `${SITE_URL}/hoc-vien/bai-viet/${article.slug}`;
+  const lang = await getRequestLang();
+  const articleUrl = SITE_URL + getLocalizedPath(`/hoc-vien/bai-viet/${article.slug}`, lang);
 
   // Multi-layer SEO + AEO + GEO Schema JSON-LD (ScholarlyArticle + FAQPage + BreadcrumbList)
   const jsonLd = {
@@ -72,14 +73,14 @@ export default async function HocVienBaiVietDetailPage({
         "@type": "ScholarlyArticle",
         "@id": `${articleUrl}#article`,
         image: `${SITE_URL}/article-banners/${article.slug}.webp`,
-        headline: article.title.vi,
-        alternativeHeadline: article.title.en,
-        abstract: article.directAnswer.vi,
-        description: article.abstractSummary.vi,
+        headline: article.title[lang],
+        keywords: article.keywords[lang],
+        abstract: article.directAnswer[lang],
+        description: article.abstractSummary[lang],
         url: articleUrl,
         datePublished: article.publishedAt,
         dateModified: article.updatedAt,
-        inLanguage: ["vi", "en", "zh-Hans"],
+        inLanguage: getHtmlLang(lang),
         isAccessibleForFree: true,
         license: "https://creativecommons.org/licenses/by/4.0/",
         author: {
@@ -92,11 +93,11 @@ export default async function HocVienBaiVietDetailPage({
           name: "VNEconomics Research Ecosystem",
           url: SITE_URL,
         },
-        citation: article.keyReferences.map((r) => r.apa),
+        citation: article.keyReferences.map((r) => [r.apa, r.url].filter(Boolean).join(" ")),
         mentions: article.dictionarySlugs.map((termSlug) => ({
           "@type": "DefinedTerm",
           name: termSlug,
-          url: `${SITE_URL}/tra-cuu-tu-dien/${termSlug}`,
+          url: SITE_URL + getLocalizedPath(`/tra-cuu-tu-dien/${termSlug}`, lang),
         })),
       },
       {
@@ -104,10 +105,10 @@ export default async function HocVienBaiVietDetailPage({
         "@id": `${articleUrl}#faq`,
         mainEntity: article.faq.map((f) => ({
           "@type": "Question",
-          name: f.q.vi,
+          name: f.q[lang],
           acceptedAnswer: {
             "@type": "Answer",
-            text: f.a.vi,
+            text: f.a[lang],
           },
         })),
       },
@@ -118,20 +119,20 @@ export default async function HocVienBaiVietDetailPage({
           {
             "@type": "ListItem",
             position: 1,
-            name: "Trang chủ",
-            item: SITE_URL,
+            name: { vi: "Trang chủ", en: "Home", zh: "首页" }[lang],
+            item: SITE_URL + getLocalizedPath("/", lang),
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: "Học viện",
-            item: `${SITE_URL}/hoc-vien`,
+            name: { vi: "Học viện", en: "Academy", zh: "学院" }[lang],
+            item: SITE_URL + getLocalizedPath("/hoc-vien", lang),
           },
           {
             "@type": "ListItem",
             position: 3,
-            name: "Chuyên san AI Nghiên cứu",
-            item: `${SITE_URL}/hoc-vien/bai-viet`,
+            name: { vi: "Chuyên san AI Nghiên cứu", en: "AI in research", zh: "科研人工智能" }[lang],
+            item: SITE_URL + getLocalizedPath("/hoc-vien/bai-viet", lang),
           },
           {
             "@type": "ListItem",

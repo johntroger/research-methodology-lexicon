@@ -1,1136 +1,2060 @@
 import type { AiResearchArticle } from "./ai-articles-types.ts";
 
-/**
- * Categories 04, 05, 06 (6 Pillar Monographs):
- * - 04: Qualitative Inquiry & LLM-as-a-Coder Validation (2 articles)
- * - 05: Quantitative Analysis, Reproducible Code & Silicon Sampling (2 articles)
- * - 06: Peer Review Red-Teaming, AI Detectors & Q1 Publishing (2 articles)
- */
 export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
-  /* ----------------------------------------------------------------------- */
-  /* ART 07 — Category 04: Qualitative & LLM-as-a-Coder                      */
-  /* ----------------------------------------------------------------------- */
   {
     id: "ai-art-07",
     slug: "llm-as-a-coder-ma-hoa-dinh-tinh-va-krippendorff-alpha",
     category: "ai-qualitative-coding",
     paradigm: "qualitative",
     level: "phd",
-    readingTimeMin: 11,
+    readingTimeMin: 5,
     publishedAt: "2026-12-26",
     updatedAt: "2026-12-30",
     title: {
-      vi: "LLM-as-a-Coder trong Mã hóa Định tính & Phân tích Nội dung: Thiết kế Codebook, Few-Shot & Kiểm định Độ tin cậy (κ, α)",
-      en: "LLM-as-a-Coder for Qualitative & Content Analysis: Codebook Design, Few-Shot Anchoring & Inter-Coder Reliability (κ, α)",
-      zh: "质性与内容分析中的 LLM-as-a-Coder：编码手册设计、少样本锚定与编码员间信度（κ, α）验证",
+      vi: "Khi người và AI cùng mã hóa, 90% đồng thuận có đủ không?",
+      en: "Is 90% agreement enough for human and AI coding?",
+      zh: "人机编码一致率达到90%就够了吗？"
+    },
+    keywords: {
+      vi: "mã hóa, đồng thuận, kappa, alpha, độ tin cậy",
+      en: "coding, agreement, kappa, alpha, reliability",
+      zh: "编码, 一致性, 卡帕系数, 阿尔法系数, 信度"
+    },
+    revisionNote: {
+      vi: "Đã bỏ yêu cầu chung về tỷ lệ mẫu và ngưỡng 0,80 để được nhận đăng. Bổ sung ví dụ κ bằng 0.",
+      en: "Removed universal sample and 0.80 publication cutoffs. Added a zero-kappa example.",
+      zh: "删除统一样本比例与0.80发表门槛，补充零卡帕算例。"
     },
     abstractSummary: {
-      vi: "Hướng dẫn quy trình sử dụng LLM như một mã hóa viên thứ hai (Second Coder) trong phân tích nội dung và mã hóa suy diễn, cách đo độ đồng thuận giữa Người và AI bằng Cohen's Kappa và Krippendorff's Alpha (α ≥ 0.80), và giới hạn trong nghiên cứu quy nạp sâu (Gioia).",
-      en: "Shows how to deploy LLMs as an audited second coder in deductive content analysis, validate human-LLM agreement via Cohen's kappa and Krippendorff's alpha (alpha >= 0.80), and respect inductive qualitative boundaries.",
-      zh: "系统介绍在演绎式内容分析中将 LLM 作为辅助第二编码员的规范流程，如何采用 Cohen's Kappa 与 Krippendorff's Alpha（α ≥ 0.80）检验人机一致性，并界定其在深度归纳质性研究中的适用边界。",
+      vi: "Trong phân tích khiếu nại, nhóm cần phát hiện phát ngôn đe dọa. Nếu đa số câu vô hại, một mô hình luôn đoán “không” vẫn trông đáng tin khi chỉ tính phần trăm trùng nhãn.",
+      en: "A complaints study needs to detect threats. If most statements are harmless, always answering no can look convincing on raw agreement.",
+      zh: "投诉分析要识别威胁。若多数语句无害，全部判断为无威胁也可能得到很高的一致率。"
     },
     directAnswer: {
-      vi: "LLM có thể đạt độ đồng thuận tương đương hoặc vượt trợ lý nghiên cứu con người trong mã hóa suy diễn (deductive coding) khi có Sổ tay mã hóa (Codebook) tường minh (Gilardi et al., 2023, PNAS). Để được tạp chí Q1 chấp nhận, tác giả bắt buộc phải (1) để con người mã hóa độc lập một tập vàng (Gold-Standard Set, tối thiểu 10–20% mẫu), (2) báo cáo Cohen's κ hoặc Krippendorff's α ≥ 0.80 giữa Người và LLM, và (3) tự giải quyết toàn bộ trường hợp bất đồng.",
-      en: "With an explicit codebook, LLMs can match or surpass crowd coders in deductive text annotation (Gilardi et al., 2023, PNAS). Q1 acceptance requires three safeguards: (1) an independently human-coded gold-standard subset (10–20% of corpus), (2) reported human-LLM Cohen's kappa or Krippendorff's alpha >= 0.80, and (3) human adjudication of disagreements.",
-      zh: "在具备清晰编码手册的演绎式文本标注中，大语言模型的一致性可媲美甚至超过人工众包编码员（Gilardi et al., 2023, PNAS）。要通过 Q1 审稿，须满足三项硬要求：（1）独立人工标注 10%–20% 黄金验证集；（2）报告人机 Cohen's κ 或 Krippendorff's α ≥ 0.80；（3）由人类研究者仲裁全部编码分歧。",
+      vi: "Độ đồng thuận 90% có thể che việc bỏ sót toàn bộ nhãn hiếm. Hãy đọc bảng chéo trước khi chọn hệ số, xác định đơn vị mã hóa và phân biệt sự nhất trí với độ đúng so với một bộ nhãn đã được thẩm định.",
+      en: "Agreement of 90% can conceal every rare case being missed. Inspect the cross-tabulation, define the coding unit and distinguish inter-coder agreement from accuracy against a validated reference.",
+      zh: "90%的一致率可能掩盖全部稀有类别被漏掉。先看交叉表、确定编码单位，再区分编码一致性与对照标注的准确性。"
     },
     executiveTakeaways: [
       {
-        vi: "Phân biệt rõ: LLM rất mạnh ở Mã hóa Suy diễn có Codebook sẵn (Deductive Content Analysis), nhưng KHÔNG thể thay thế trực giác diễn giải của con người trong Mã hóa Quy nạp sâu kiểu Gioia hay Dân tộc học.",
-        en: "LLMs excel at deductive codebook annotation, but cannot replace human interpretive reflexivity in deep inductive Gioia or ethnographic fieldwork.",
-        zh: "须严格区分：LLM 擅长基于既定编码手册的演绎标注，但无法替代人类在 Gioia 归纳扎根或民族志田野中的深度阐释反思。",
+        vi: "Xem nhãn hiếm trước khi tính hệ số.",
+        en: "Inspect rare labels before coefficients.",
+        zh: "先检查稀有标签。"
       },
       {
-        vi: "Krippendorff's α là chỉ số ưu tiên hàng đầu vì xử lý được nhiều mã hóa viên (Người 1 + Người 2 + LLM), dữ liệu thiếu và cả thang đo định danh/thứ bậc.",
-        en: "Krippendorff's alpha is preferred because it accommodates multiple coders (Human 1 + Human 2 + LLM), missing entries, and nominal/ordinal scales.",
-        zh: "Krippendorff's α 为首选信度指标，因其同时兼容多位编码员（人 1 + 人 2 + LLM）、缺失值以及定类/定序量表。",
+        vi: "Báo cáo đồng thuận trước khi hòa giải.",
+        en: "Report agreement before adjudication.",
+        zh: "报告裁决前的一致率。"
       },
+      {
+        vi: "Phân biệt bất đồng và sai nhãn.",
+        en: "Separate disagreement from error.",
+        zh: "区分分歧与错误。"
+      }
     ],
     comparisonTable: {
       caption: {
-        vi: "Bảng 1. Ngưỡng Kiểm định Độ tin cậy Mã hóa Người – LLM (Inter-Coder Reliability Benchmarks)",
-        en: "Table 1. Human-LLM Inter-Coder Reliability Thresholds for Q1 Journals",
-        zh: "表 1. Q1 期刊人机编码员间信度（ICR）核心判定阈值",
+        vi: "Bảng 1. Rủi ro và cách kiểm tra",
+        en: "Table 1. Risks and checks",
+        zh: "表1 风险与核查"
       },
       headers: [
-        { vi: "Chỉ số", en: "Metric", zh: "信度指标" },
-        { vi: "Ngưỡng chấp nhận tạm (Khám phá)", en: "Tentative / Exploratory", zh: "探索性可接受阈值" },
-        { vi: "Ngưỡng chuẩn Q1 (Kết luận)", en: "Q1 Confirmatory Standard", zh: "Q1 正式发表标准" },
+        {
+          vi: "Khâu",
+          en: "Stage",
+          zh: "环节"
+        },
+        {
+          vi: "Rủi ro",
+          en: "Risk",
+          zh: "风险"
+        },
+        {
+          vi: "Cách kiểm tra",
+          en: "Check",
+          zh: "核查方法"
+        }
       ],
       rows: [
         [
-          { vi: "Krippendorff's Alpha (α)", en: "Krippendorff's Alpha (alpha)", zh: "克里彭多夫信度 Krippendorff's α" },
-          { vi: "0.67 ≤ α < 0.80", en: "0.67 <= alpha < 0.80", zh: "区间 0.67 ≤ α < 0.80" },
-          { vi: "α ≥ 0.80 (Krippendorff, 2004)", en: "alpha >= 0.80 (Krippendorff, 2004)", zh: "标准 α ≥ 0.80（Krippendorff, 2004）" },
+          {
+            vi: "Đơn vị",
+            en: "Unit",
+            zh: "单位"
+          },
+          {
+            vi: "Ranh giới khác nhau",
+            en: "Different boundaries",
+            zh: "边界不同"
+          },
+          {
+            vi: "Khóa quy tắc tách câu",
+            en: "Freeze segmentation",
+            zh: "固定分句规则"
+          }
         ],
         [
-          { vi: "Cohen's Kappa (κ)", en: "Cohen's Kappa (kappa)", zh: "科恩卡帕系数 Cohen's κ" },
-          { vi: "0.61 – 0.80 (Substantial)", en: "0.61 – 0.80 (Substantial)", zh: "0.61 – 0.80（高度一致）" },
-          { vi: "κ ≥ 0.81 (Almost Perfect)", en: "kappa >= 0.81 (Almost Perfect)", zh: "κ ≥ 0.81（近乎完全一致）" },
+          {
+            vi: "Đồng thuận",
+            en: "Agreement",
+            zh: "一致性"
+          },
+          {
+            vi: "Mất nhãn hiếm",
+            en: "Missing rare labels",
+            zh: "漏掉稀有标签"
+          },
+          {
+            vi: "Đọc các ô bất đồng",
+            en: "Inspect discordant cells",
+            zh: "查看分歧格"
+          }
         ],
         [
-          { vi: "Độ ổn định lặp lại của LLM (Test-Retest)", en: "LLM Intra-Coder Stability", zh: "LLM 内部重测稳定性" },
-          { vi: "Chạy 2 lần độc lập ở Temp = 0", en: "2 independent runs at Temp = 0", zh: "Temp = 0 下独立运行 2 次" },
-          { vi: "Độ trùng khớp ≥ 95% giữa các lần chạy", en: ">= 95% agreement across repeated runs", zh: "多次运行间一致率 ≥ 95%" },
-        ],
-      ],
+          {
+            vi: "Độ đúng",
+            en: "Accuracy",
+            zh: "准确性"
+          },
+          {
+            vi: "Chọn chuẩn thiên lệch",
+            en: "Biased reference",
+            zh: "参照偏差"
+          },
+          {
+            vi: "Xác định nguồn nhãn chuẩn",
+            en: "Identify reference labels",
+            zh: "核实参照标签"
+          }
+        ]
+      ]
     },
     sections: [
       {
-        id: "four-stage-llm-coding",
+        id: "evidence",
         heading: {
-          vi: "1. Quy trình Mã hóa Người – LLM 4 Bước Đạt Chuẩn Bình duyệt",
-          en: "1. Four-Stage Human-LLM Coding Pipeline That Survives Peer Review",
-          zh: "1. 经得起顶刊盲审的四步人机协同编码流程",
+          vi: "Đọc bảng chéo trước khi đọc hệ số",
+          en: "Read the cross-tabulation first",
+          zh: "先读交叉表"
         },
         leadAnswer: {
-          vi: "Quy trình 4 bước gồm: (1) Hai tác giả con người xây Codebook và tự mã hóa 15–20% tập dữ liệu để tạo Tập Vàng (Gold Standard); (2) Chạy LLM trên Tập Vàng với Prompt chứa định nghĩa & ví dụ biên; (3) Tính Krippendorff's α và phân tích Ma trận nhầm lẫn (Confusion Matrix) để hiệu chỉnh Codebook; (4) Chỉ khi α ≥ 0.80 mới triển khai LLM trên phần còn lại kèm kiểm tra ngẫu nhiên 10%.",
-          en: "Follow four stages: (1) two humans author the codebook and annotate 15–20% as a Gold Standard; (2) run the LLM on that subset; (3) compute Krippendorff's alpha and inspect the confusion matrix to refine rules; and (4) scale to the full corpus only once alpha >= 0.80, auditing a random 10% slice.",
-          zh: "严格执行四步流程：（1）两位人类研究者制定编码手册并独立标注 15%–20% 构建黄金集；（2）在黄金集上试跑 LLM；（3）计算 Krippendorff's α 并审查混淆矩阵以修订规则；（4）仅当 α ≥ 0.80 时才推广至全量数据，并随机抽检 10%。",
+          vi: "Với hai người hoặc hệ thống gán nhãn danh nghĩa, κ của Cohen hiệu chỉnh theo mức trùng kỳ vọng từ tỷ lệ nhãn của từng bên. Tính κ bằng cách lấy đồng thuận quan sát trừ đồng thuận kỳ vọng rồi chia cho một trừ đồng thuận kỳ vọng (Cohen, 1960).",
+          en: "For two nominal coders, Cohen’s kappa adjusts for agreement expected from each coder’s label proportions. Divide observed minus expected agreement by one minus expected agreement (Cohen, 1960).",
+          zh: "两个编码者进行名义分类时，卡帕系数根据边际比例校正偶然一致。用观察一致率减期望一致率，再除以一减期望一致率。 (Cohen, 1960)"
         },
         paragraphs: [
           {
-            vi: "Không bao giờ dùng LLM tự gán nhãn rồi lại dùng chính LLM đó chấm độ tin cậy của mình — đó là sai lầm vòng tròn (circular validation). Điểm chuẩn bắt buộc phải là sự đồng thuận với mã hóa viên con người độc lập.",
-            en: "Never ask the same LLM to self-verify its own labels (circular validation). Reliability must always be benchmarked against independent human ground truth.",
-            zh: "绝不能让同一个大语言模型自查自身编码结果（循环验证）；信度基准必须始终锚定于独立的人类真值标注。",
+            vi: "Một nghiên cứu trên bốn mẫu gồm 6.183 bài đăng Twitter và bài báo ghi nhận ChatGPT vượt người làm nhiệm vụ trên nền tảng cộng đồng ở một số tác vụ chú giải. Kết quả không trả lời câu hỏi về bản ghi phỏng vấn tiếng Việt hoặc chuyên gia ngành (Gilardi et al., 2023).",
+            en: "Across four samples totaling 6,183 tweets and news articles, ChatGPT outperformed crowd workers on several annotation tasks. This does not settle performance on Vietnamese interviews or against specialists (Gilardi et al., 2023).",
+            zh: "在四组共6183条推文和新闻材料中，模型在若干标注任务上优于众包人员。该结果不能直接推广到越南语访谈或领域专家。 (Gilardi et al., 2023)"
           },
-        ],
+          {
+            vi: "Khi số người mã hóa khác nhau giữa các đơn vị, có thể cân nhắc α của Krippendorff và nêu cách xử lý thiếu cùng thang đo. Không được biến một ngưỡng quen dùng thành điều kiện nhận đăng chung cho mọi ngành (Krippendorff, 2004).",
+            en: "When coder counts vary, consider Krippendorff’s alpha and document missingness and measurement level. A conventional cutoff cannot guarantee publication (Krippendorff, 2004).",
+            zh: "各单位编码人数不同时可考虑克里彭多夫系数，说明缺失处理和测量尺度。惯用阈值不能保证发表。 (Krippendorff, 2004)"
+          }
+        ]
       },
+      {
+        id: "example",
+        heading: {
+          vi: "Ví dụ mô phỏng",
+          en: "Worked example with simulated data",
+          zh: "模拟案例"
+        },
+        leadAnswer: {
+          vi: "Trong 100 câu, người mã hóa đánh dấu 10 câu có đe dọa, AI đánh dấu 0. Hai bên cùng ghi “không” ở 90 câu. Mức trùng kỳ vọng là 0,10 × 0 + 0,90 × 1 = 0,90. Do đó κ = (0,90 − 0,90)/(1 − 0,90) = 0.",
+          en: "Of 100 statements a human flags ten and AI flags none. Both say no on 90. Expected agreement is 0.10 × 0 + 0.90 × 1 = 0.90. Thus κ = (0.90 − 0.90)/(1 − 0.90) = 0.",
+          zh: "100句中人工标出10句，模型未标出任何一句。双方在90句上均否定。期望一致率为0.10 × 0 + 0.90 × 1 = 0.90，因此卡帕系数为0。"
+        },
+        paragraphs: [
+          {
+            vi: "Thử thay dữ liệu bằng bảng cân bằng hơn. Hai bên cùng ghi có ở 45 câu, cùng ghi không ở 45 câu và bất đồng mỗi chiều ở 5 câu. Tỷ lệ trùng vẫn là 90% nhưng mức kỳ vọng là 50%, do đó κ bằng 0,80. Sự khác biệt nằm ở phân phối biên.",
+            en: "Now both mark 45 positives and 45 negatives in common, with five disagreements each way. Agreement stays at 90%, expected agreement drops to 50% and κ becomes 0.80. The margins changed.",
+            zh: "双方同判正例45句、负例45句，两个方向各分歧5句。一致率仍为90%，期望一致率为50%，卡帕为0.80。差异来自边际分布。"
+          }
+        ]
+      },
+      {
+        id: "application",
+        heading: {
+          vi: "Cách áp dụng và giới hạn",
+          en: "Application and limits",
+          zh: "应用与局限"
+        },
+        leadAnswer: {
+          vi: "Chọn câu hay đoạn làm đơn vị, ghi ví dụ sát ranh giới và khóa sổ tay mã. Hai bên làm độc lập. Lưu bảng chéo trước hòa giải, sau đó nhờ người có chuyên môn đọc lại từng bất đồng và ghi lý do chỉnh nhãn.",
+          en: "Choose sentences or passages, document boundary cases and freeze the codebook. Code independently. Save the pre-adjudication table, then have a specialist justify resolutions.",
+          zh: "确定句或段为单位，记录边界案例并冻结手册。独立编码，先存裁决前交叉表，再由专家说明分歧处理。"
+        },
+        paragraphs: [
+          {
+            vi: "Một người đọc cũng có thể nhầm. Nếu chưa có nhãn chuẩn độc lập, chỉ nói “bất đồng ở 10 câu”. Khi cả hai luôn chọn cùng một nhãn, mẫu số của κ bằng 0 và hệ số không xác định.",
+            en: "A human can err too. Without independent reference labels, report ten disagreements. If both always assign the same single label, kappa is undefined because its denominator vanishes.",
+            zh: "人工也会出错。没有独立参照时只能说有10处分歧。若双方始终只选同一类别，分母为零，系数无定义。"
+          }
+        ]
+      },
+      {
+        id: "reporting",
+        heading: {
+          vi: "Khi nào cần giữ lại bất đồng?",
+          en: "When should disagreements be preserved?",
+          zh: "何时保留分歧？"
+        },
+        leadAnswer: {
+          vi: "Trong các tác vụ chủ quan, nhiều nhãn có thể hợp lý. Plank lập luận rằng biến thiên giữa người gán nhãn có thể mang thông tin. Trước khi ép chọn một nhãn duy nhất, hãy xác định nhóm đang đo hành vi quan sát được hay cảm nhận của người đọc (Plank, 2022).",
+          en: "For subjective tasks, several labels may be defensible. Plank argues that label variation can carry information. Ask whether the target is observable conduct or reader perception before forcing consensus (Plank, 2022).",
+          zh: "主观任务可能有多个合理标签。标注差异本身可能有信息。强求一致前先明确测量行为还是感受。 (Plank, 2022)"
+        },
+        paragraphs: [
+          {
+            vi: "Một câu “rồi anh sẽ thấy” có thể là cảnh báo, đe dọa hoặc lời hẹn tùy ngữ cảnh. Nếu thiếu lượt thoại trước, cho phép nhãn “thiếu thông tin”. Khi báo cáo, ghi số câu thuộc nhóm này, cách tính hệ số khi có nhãn đó và thay đổi nếu loại chúng khỏi phân tích.",
+            en: "“You’ll see” may be a warning, threat or promise. Allow insufficient context when earlier turns are absent. Report that count, its treatment in the coefficient and sensitivity to exclusion.",
+            zh: "一句“你等着看”可能是警告、威胁或承诺。缺前文时允许语境不足标签，报告数量、计算方式及剔除后的变化。"
+          }
+        ]
+      },
+      {
+        id: "conclusion",
+        heading: {
+          vi: "Kết luận",
+          en: "Conclusion",
+          zh: "结论"
+        },
+        leadAnswer: {
+          vi: "Quyết định giao việc cho mô hình cần dựa vào hậu quả của nhãn bị bỏ sót. Khi nhãn hiếm quyết định hành động, hãy kiểm tra riêng nhóm đó và giữ đường chuyển cho người đọc.",
+          en: "Base delegation on the consequences of missed labels. Audit consequential rare labels separately and retain human escalation.",
+          zh: "按漏标后果决定委托范围，单独复核重要稀有类别并保留人工处理途径。"
+        },
+        paragraphs: []
+      }
     ],
     samplePrompt: {
       title: {
-        vi: "Prompt Mã hóa Định tính Suy diễn kèm Trích xuất Đoạn bằng chứng (Audit-Ready)",
-        en: "Audit-Ready Deductive Qualitative Coding Prompt",
-        zh: "可审计的演绎式质性编码提示词模板",
+        vi: "Bài tập với prompt mẫu",
+        en: "Practice prompt",
+        zh: "提示词练习"
       },
-      modelParams: "Temperature: 0.0 | Validation: Gold Standard n >= 100 | Metric: Krippendorff's alpha",
+      modelParams: {
+        vi: "Ghi công cụ, phiên bản, ngày chạy và thiết lập thực tế. Chỉ dùng dữ liệu được phép.",
+        en: "Record tool, version, date and actual settings. Use authorized inputs only.",
+        zh: "记录工具、版本、日期和实际设置，仅用获准数据。"
+      },
       promptText: {
-        vi: "Áp dụng Sổ tay mã hóa sau cho đoạn phỏng vấn [TEXT]. Chỉ gán các mã trong danh sách: [CODE_A: Định nghĩa + tiêu chí loại trừ], [CODE_B: Định nghĩa + tiêu chí loại trừ]. Trả về JSON: {segment_id, assigned_codes: [], verbatim_anchor: 'trích nguyên văn từ [TEXT]', boundary_note: 'nếu nằm ranh giới'}. Không tự tạo mã mới ngoài danh sách.",
-        en: "Apply the following codebook to interview excerpt [TEXT]. Assign ONLY from: [CODE_A: definition + exclusion], [CODE_B: definition + exclusion]. Output JSON: {segment_id, assigned_codes: [], verbatim_anchor: 'exact quote from [TEXT]', boundary_note: 'if ambiguous'}. Do not invent codes outside the codebook.",
-        zh: "请对访谈片段 [TEXT] 应用以下编码手册，仅限从既定列表中赋码：[CODE_A：定义与排除标准]、[CODE_B：定义与排除标准]。输出 JSON：{segment_id, assigned_codes: [], verbatim_anchor: '原文摘录', boundary_note: '边界存疑说明'}，严禁自造列表外编码。",
+        vi: "Mã hóa [câu giả lập] theo [sổ tay]. Ghi mã, cụm từ hỗ trợ và trường hợp không đủ ngữ cảnh. Không xem nhãn người đọc.",
+        en: "Code [synthetic statements] using [codebook]. Return label, supporting span and insufficient context flags. Do not inspect human labels.",
+        zh: "按手册标注模拟语句，给出标签、证据和语境不足标记，不查看人工标签。"
       },
       hitlCheck: {
-        vi: "Xuất toàn bộ bảng mã hóa của Người và LLM sang R (`irr::kripp.alpha`) hoặc Python để tính chính xác Krippendorff's α và báo cáo trong mục Methods.",
-        en: "Export human and LLM label matrices to R (`irr::kripp.alpha`) or Python to compute exact Krippendorff's alpha for the Methods section.",
-        zh: "将人工与 LLM 编码矩阵导出至 R（`irr::kripp.alpha`）或 Python 计算精确 Krippendorff's α 并写入方法章节。",
-      },
+        vi: "Đối chiếu từng kết quả với dữ liệu đầu vào. Ghi lại lỗi và quyết định sửa của người phụ trách.",
+        en: "Check each result against the inputs. Record errors and the responsible person’s corrections.",
+        zh: "逐项核对输入，记录错误和负责人作出的修正。"
+      }
     },
     checklist: [
       {
-        vi: "Đã tách riêng Tập Vàng (Gold Standard) do con người mã hóa độc lập trước khi chạy LLM.",
-        en: "Independent human-coded Gold Standard established prior to LLM annotation.",
-        zh: "在运行 LLM 前已建立独立人工标注的黄金验证集。",
+        vi: "Khóa quy tắc tách câu",
+        en: "Freeze segmentation",
+        zh: "固定分句规则"
       },
       {
-        vi: "Báo cáo đầy đủ Cohen's κ hoặc Krippendorff's α kèm khoảng tin cậy 95% trong mục Methods.",
-        en: "Reported human-LLM Cohen's kappa or Krippendorff's alpha with 95% CI in Methods.",
-        zh: "在方法部分完整报告人机 Cohen's κ 或 Krippendorff's α 及其 95% 置信区间。",
+        vi: "Đọc các ô bất đồng",
+        en: "Inspect discordant cells",
+        zh: "查看分歧格"
       },
       {
-        vi: "Phân tích lỗi hệ thống (Confusion Matrix) xem LLM có thiên lệch với nhóm thiểu số hoặc sắc thái mỉa mai không.",
-        en: "Inspected confusion matrix for systematic LLM bias on sarcasm or minority subgroups.",
-        zh: "已审查混淆矩阵，排查 LLM 对反讽语境或少数群体的系统性偏差。",
-      },
+        vi: "Xác định nguồn nhãn chuẩn",
+        en: "Identify reference labels",
+        zh: "核实参照标签"
+      }
     ],
     faq: [
       {
         q: {
-          vi: "Có thể dùng LLM làm mã hóa viên duy nhất mà không cần người chấm đối chiếu không?",
-          en: "Can an LLM serve as the sole coder without human reliability verification?",
-          zh: "能否完全由 LLM 充当唯一编码员而省略人工信度核验？",
+          vi: "κ thấp có nghĩa AI sai?",
+          en: "Does low kappa implicate AI?",
+          zh: "低系数说明模型错吗？"
         },
         a: {
-          vi: "Không. Hầu hết tạp chí Q1 sẽ yêu cầu sửa lớn hoặc từ chối ngay nếu không có kiểm định độ đồng thuận với người chấm độc lập trên tập kiểm chứng.",
-          en: "No. Nearly all Q1 journals reject or require major revision if LLM annotations lack validation against an independent human-coded subset.",
-          zh: "不可以。绝大多数 Q1 期刊若未见到独立人工验证集的一致性报告，将直接要求大修或拒稿。",
-        },
+          vi: "Cần chuẩn độc lập để quy lỗi.",
+          en: "Attribution needs independent labels.",
+          zh: "需独立参照。"
+        }
       },
       {
         q: {
-          vi: "Tỷ lệ phần trăm trùng khớp (Percent Agreement) có thay thế được Krippendorff's α không?",
-          en: "Can raw Percent Agreement replace Cohen's kappa or Krippendorff's alpha?",
-          zh: "原始一致率（Percent Agreement）能替代 Cohen's κ 或 Krippendorff's α 吗？",
+          vi: "Tính sau hòa giải?",
+          en: "After adjudication?",
+          zh: "裁决后计算吗？"
         },
         a: {
-          vi: "Không, vì Percent Agreement không hiệu chỉnh xác suất trùng khớp ngẫu nhiên (chance agreement), đặc biệt sai lệch nặng khi một nhãn chiếm 80–90% dữ liệu.",
-          en: "No—raw percent agreement ignores chance agreement and severely inflates reliability on imbalanced categories.",
-          zh: "不能。原始一致率未校正随机巧合概率，在类别不平衡数据中会严重高估信度。",
-        },
+          vi: "Báo cáo độ tin cậy trước hòa giải.",
+          en: "Report reliability beforehand.",
+          zh: "报告裁决前信度。"
+        }
       },
       {
         q: {
-          vi: "LLM-as-a-Judge trong đánh giá định lượng câu trả lời mở có rủi ro thiên kiến nào?",
-          en: "What biases affect LLM-as-a-Judge when scoring open-ended responses?",
-          zh: "用 LLM-as-a-Judge 评估开放题答案时有哪些典型偏见？",
+          vi: "Lấy bao nhiêu mẫu?",
+          en: "How large a sample?",
+          zh: "样本多大？"
         },
         a: {
-          vi: "Hai thiên kiến phổ biến nhất là Thiên kiến độ dài (Verbosity Bias — chấm điểm cao hơn cho câu dài) và Thiên kiến vị trí (Position Bias — ưu tiên phương án đứng đầu khi so sánh cặp). Cần đảo thứ tự ngẫu nhiên (position swapping) để khử nhiễu.",
-          en: "Verbosity bias (favoring longer answers) and position bias (favoring the first option in pairwise comparison). Always randomize presentation order.",
-          zh: "最常见的是“冗长偏见”（偏好更长文本）与“位置偏见”（成对比较时偏好首项），须通过随机调换展示顺序来消除。",
-        },
-      },
+          vi: "Cân nhắc tần suất nhãn hiếm và độ chính xác cần đạt.",
+          en: "Plan around rare labels and desired precision.",
+          zh: "考虑稀有标签频率和精度。"
+        }
+      }
     ],
     keyReferences: [
       {
-        apa: "Gilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30), e2305016120.",
-        url: "https://doi.org/10.1073/pnas.2305016120",
+        cite: "Cohen, 1960",
+        apa: "Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46.",
+        url: "https://doi.org/10.1177/001316446002000104"
       },
       {
-        apa: "Krippendorff, K. (2004). Reliability in content analysis: Some common misconceptions and recommendations. Human Communication Research, 30(3), 411–433.",
-        url: "https://doi.org/10.1111/j.1468-2958.2004.tb00738.x",
+        cite: "Gilardi et al., 2023",
+        apa: "Gilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30), e2305016120.",
+        url: "https://doi.org/10.1073/pnas.2305016120"
       },
+      {
+        cite: "Krippendorff, 2004",
+        apa: "Krippendorff, K. (2004). Reliability in content analysis: Some common misconceptions and recommendations. Human Communication Research, 30(3), 411–433.",
+        url: "https://doi.org/10.1111/j.1468-2958.2004.tb00738.x"
+      },
+      {
+        cite: "Plank, 2022",
+        apa: "Plank, B. (2022). The “problem” of human label variation: On ground truth in data, modeling and evaluation. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 10671–10682). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.emnlp-main.731"
+      }
     ],
     dictionarySlugs: [
       "llm-as-a-judge",
       "krippendorffs-alpha",
       "cohens-kappa-coefficient",
-      "inter-coder-agreement-rate-benchmark",
+      "inter-coder-agreement-rate-benchmark"
     ],
     actionLabHref: "/phuong-phap-nghien-cuu/chon-kiem-dinh",
     actionLabLabel: {
-      vi: "Tra cứu Kiểm định Độ tin cậy tại Cây Quyết định",
-      en: "Inspect Reliability Tests in Decision Tree",
-      zh: "前往统计检验决策树查询信度检验",
-    },
+      vi: "Chọn phép kiểm định",
+      en: "Test selection",
+      zh: "选择检验"
+    }
   },
-
-  /* ----------------------------------------------------------------------- */
-  /* ART 08 — Category 04: Qualitative & LLM-as-a-Coder                      */
-  /* ----------------------------------------------------------------------- */
   {
     id: "ai-art-08",
     slug: "ai-trong-nghien-cuu-dinh-tinh-gioia-va-phien-am-phong-van",
     category: "ai-qualitative-coding",
     paradigm: "qualitative",
     level: "masters",
-    readingTimeMin: 9,
+    readingTimeMin: 5,
     publishedAt: "2026-12-27",
     updatedAt: "2026-12-30",
     title: {
-      vi: "Ứng dụng AI trong Nghiên cứu Định tính Gioia & Phân tích Chủ đề: Phiên âm, Sàng lọc Mệnh đề Bậc 1 và Bảo toàn Tính Phản tư",
-      en: "Using AI Responsibly in Gioia & Thematic Qualitative Research: Transcription, First-Order Screening & Preserving Reflexivity",
-      zh: "AI 辅助 Gioia 归纳与主题质性研究：访谈转录、一阶概念初筛与保持研究者反思性",
+      vi: "Từ lời phỏng vấn đến chủ đề nghiên cứu. AI có thể hỗ trợ đến đâu?",
+      en: "From interview to theme: where can AI help?",
+      zh: "从访谈到主题，人工智能可以协助哪些环节？"
+    },
+    keywords: {
+      vi: "Gioia, phiên âm, phản tư, chủ đề, diễn giải",
+      en: "Gioia, transcription, reflexivity, themes, interpretation",
+      zh: "焦亚方法, 转录, 反思性, 主题, 诠释"
+    },
+    revisionNote: {
+      vi: "Đã phân biệt phân tích theo Gioia với phân tích chủ đề phản tư và nêu rõ vai trò diễn giải của người nghiên cứu.",
+      en: "Distinguished Gioia analysis from reflexive thematic analysis and clarified researcher interpretation.",
+      zh: "区分焦亚方法和反思性主题分析，说明研究者的解释作用。"
     },
     abstractSummary: {
-      vi: "Phân tích ranh giới nhận thức luận khi đưa AI vào nghiên cứu định tính diễn giải (Interpretivism): cách dùng Whisper phiên âm ngoại tuyến, đối chiếu bảng dữ liệu 3 bậc (1st-order -> 2nd-order -> Aggregate Dimensions) mà không đánh mất giọng nói người trong cuộc.",
-      en: "Examines epistemological boundaries when using AI in interpretive qualitative work: offline Whisper transcription, guarding informant voices across Gioia 1st-to-2nd order coding, and documenting reflexivity.",
-      zh: "从认识论高度探讨阐释型质性研究中引入 AI 的边界：离线 Whisper 转录、在 Gioia 三阶编码中守住受访者原声，以及规范记录反思性日志。",
+      vi: "Một nhân viên nói “Tôi cứ ở lại đến khi sếp về”. Mô hình gợi ý mã “tận tâm”. Người phỏng vấn nhớ người nói đã cười ngượng. Có ít nhất hai cách đọc và bản phiên âm thuần chữ chưa đủ để quyết định.",
+      en: "An employee says, “I stay until my manager leaves.” A model suggests dedication. The interviewer remembers an uneasy laugh. A plain transcript cannot settle the interpretation.",
+      zh: "员工说自己总等经理走后才离开。模型建议标为敬业，访谈者却记得尴尬的笑声。纯文字无法裁定。"
     },
     directAnswer: {
-      vi: "Trong nghiên cứu định tính diễn giải (Gioia, Grounded Theory, Thematic Analysis), AI chỉ nên đóng vai trò hỗ trợ cơ học — phiên âm ngoại tuyến (Whisper), tìm nhanh đoạn trích dẫn đối lập (negative case search) và kiểm tra tính nhất quán bảng dữ liệu. Quá trình trừu tượng hóa từ Khái niệm bậc 1 (lời người phỏng vấn) lên Chủ đề bậc 2 và Chiều lý thuyết tổng hợp bắt buộc do nhà nghiên cứu con người trực tiếp thực hiện để bảo toàn tính phản tư (Reflexivity).",
-      en: "In interpretive qualitative designs (Gioia, Grounded Theory, Reflexive Thematic Analysis), AI should stay strictly mechanical—offline Whisper transcription, negative-case retrieval, and quote-table auditing. Abstracting 1st-order informant terms into 2nd-order theoretical themes must remain human-led to preserve researcher reflexivity.",
-      zh: "在阐释型质性研究（Gioia、扎根理论、反思性主题分析）中，AI 仅宜承担机械性辅助——如离线 Whisper 转录、反例片段检索与引文表核对；从受访者一阶原话抽象至二阶理论主题的过程必须由人类研究者主导，以保全反思性（Reflexivity）。",
+      vi: "AI có thể giúp tìm đoạn liên quan và so sánh các cách đọc nếu dữ liệu được phép xử lý. Hãy lưu đường dẫn từ lời kể đến diễn giải, ghi vai trò của nhà nghiên cứu và chọn tiêu chí chất lượng phù hợp với phương pháp đã công bố.",
+      en: "AI can locate passages and contrast readings when processing is authorized. Preserve the path from speech to interpretation, document the researcher’s role and select quality criteria that fit the declared method.",
+      zh: "获准处理资料后，可用工具定位段落、对照解读。保留从叙述到解释的路径，说明研究者角色并选择符合方法的质量标准。"
     },
     executiveTakeaways: [
       {
-        vi: "Phiên âm phỏng vấn bằng Whisper chạy cục bộ (offline) vừa đạt độ chính xác cao cho tiếng Việt/Anh/Trung vừa đảm bảo 100% bảo mật dữ liệu IRB.",
-        en: "Running open-source Whisper locally provides accurate multilingual transcription while keeping IRB audio 100% offline.",
-        zh: "本地离线部署开源 Whisper 模型既能实现高精度多语种访谈转录，又可确保 IRB 录音 100% 不外泄。",
+        vi: "Giữ câu gốc và mốc âm thanh.",
+        en: "Keep the transcript and timestamp.",
+        zh: "保留原句及音频位置。"
       },
       {
-        vi: "Dùng AI để 'tìm bằng chứng phản bác' (Deviant / Negative Case Analysis) trong 200 trang biên bản giúp tăng độ tin cậy (Trustworthiness) theo chuẩn Lincoln & Guba.",
-        en: "Using AI to search 200 pages of transcripts for deviant/negative cases strengthens trustworthiness under Lincoln & Guba criteria.",
-        zh: "利用 AI 在数百页访谈记录中定向检索反常案例（Negative Cases），可显著增强林肯与古巴标准下的研究可信度。",
+        vi: "Thử ít nhất một cách diễn giải khác.",
+        en: "Explore an alternative reading.",
+        zh: "探索另一种解释。"
       },
+      {
+        vi: "Giải thích vai trò của người phân tích.",
+        en: "Make the analyst’s role explicit.",
+        zh: "说明分析者的角色。"
+      }
     ],
     comparisonTable: {
       caption: {
-        vi: "Bảng 1. Ranh giới Sử dụng AI trong Chuỗi Phân tích Định tính Chuẩn Gioia",
-        en: "Table 1. Responsible AI Boundaries Across the Gioia Qualitative Workflow",
-        zh: "表 1. Gioia 质性分析流程中的 AI 合规使用边界",
+        vi: "Bảng 1. Rủi ro và cách kiểm tra",
+        en: "Table 1. Risks and checks",
+        zh: "表1 风险与核查"
       },
       headers: [
-        { vi: "Bước phân tích", en: "Qualitative Step", zh: "质性分析步骤" },
-        { vi: "AI nên làm", en: "Appropriate AI Assistance", zh: "推荐 AI 辅助" },
-        { vi: "Con người bắt buộc làm chủ", en: "Human Researcher Ownership", zh: "人类研究者主导职责" },
+        {
+          vi: "Khâu",
+          en: "Stage",
+          zh: "环节"
+        },
+        {
+          vi: "Rủi ro",
+          en: "Risk",
+          zh: "风险"
+        },
+        {
+          vi: "Cách kiểm tra",
+          en: "Check",
+          zh: "核查方法"
+        }
       ],
       rows: [
         [
-          { vi: "Phiên âm & làm sạch", en: "Transcription & Cleaning", zh: "录音转录与清洗" },
-          { vi: "Whisper chạy cục bộ tạo bản nháp có timestamp", en: "Local Whisper draft with timestamps", zh: "本地 Whisper 生成带时间戳初稿" },
-          { vi: "Nghe lại sửa thuật ngữ chuyên ngành & xóa định danh", en: "Verify domain jargon & remove identifiers", zh: "回听校对专业术语并完成去标识化" },
+          {
+            vi: "Phiên âm",
+            en: "Transcript",
+            zh: "转录"
+          },
+          {
+            vi: "Bỏ sót từ phủ định",
+            en: "Lost negation",
+            zh: "遗漏否定"
+          },
+          {
+            vi: "Đối chiếu mốc thời gian",
+            en: "Verify timestamps",
+            zh: "核对时间戳"
+          }
         ],
         [
-          { vi: "Mã hóa Bậc 1 & Bậc 2", en: "1st & 2nd-Order Coding", zh: "一阶与二阶编码" },
-          { vi: "Tìm đoạn tương đồng hoặc bằng chứng phản bác", en: "Retrieve similar passages or negative cases", zh: "检索相似语段或反例证据" },
-          { vi: "Đặt tên khái niệm giữ nguyên giọng điệu thực địa", en: "Name constructs preserving informant voice", zh: "凝练概念命名并忠实保留田野语境" },
+          {
+            vi: "Mã hóa",
+            en: "Coding",
+            zh: "编码"
+          },
+          {
+            vi: "Áp đặt động cơ",
+            en: "Imputed motives",
+            zh: "强加动机"
+          },
+          {
+            vi: "Phân biệt lời kể và suy luận",
+            en: "Separate speech from inference",
+            zh: "区分原话和推论"
+          }
         ],
         [
-          { vi: "Kiến tạo Lý thuyết", en: "Theory Building", zh: "理论建构" },
-          { vi: "Kiểm tra tính nhất quán giữa bảng trích dẫn và sơ đồ", en: "Audit alignment between proof quotes & model", zh: "核查证据引文表与理论模型图的一致性" },
-          { vi: "Xây dựng cơ chế động & đối thoại với lý thuyết nền", en: "Craft dynamic process model & theory contribution", zh: "构建动态过程模型并与经典理论展开对话" },
-        ],
-      ],
+          {
+            vi: "Chủ đề",
+            en: "Theme",
+            zh: "主题"
+          },
+          {
+            vi: "Chỉ giữ lời xác nhận",
+            en: "Confirmation bias",
+            zh: "仅留支持材料"
+          },
+          {
+            vi: "Lưu trường hợp trái chiều",
+            en: "Retain a counterexample",
+            zh: "保留反例"
+          }
+        ]
+      ]
     },
     sections: [
       {
-        id: "preserving-epistemological-integrity",
+        id: "evidence",
         heading: {
-          vi: "1. Vì sao không nên giao cho LLM 'tự nghĩ ra chủ đề' trong Phân tích Định tính?",
-          en: "1. Why Outsourcing Theme Generation to LLMs Undermines Qualitative Rigor",
-          zh: "1. 为何不能让大语言模型在质性研究中“自动生成主题”？",
+          vi: "Khi một lời kể có hai cách hiểu",
+          en: "When a statement has two readings",
+          zh: "一句话的两种解读"
         },
         leadAnswer: {
-          vi: "LLM có xu hướng làm phẳng sắc thái địa phương và quy mọi cuộc phỏng vấn về các chủ đề sáo rỗng phổ biến trên Internet (homogenization bias). Trong khi đó, giá trị cốt lõi của nghiên cứu định tính Q1 nằm ở việc phát hiện những mâu thuẫn tinh tế, khoảng lặng và bối cảnh đặc thù chỉ người trực tiếp đi thực địa mới nắm bắt được.",
-          en: "LLMs flatten local nuance into generic textbook themes (homogenization bias), whereas Q1 qualitative papers succeed by surfacing subtle tensions, silences, and contextual surprises observed in fieldwork.",
-          zh: "大模型倾向于将丰富的本土细节抹平为千篇一律的泛化标签（同质化偏见），而 Q1 质性论文的真正价值在于捕捉田野现场的微妙张力、沉默与意外发现。",
+          vi: "Theo cách tiếp cận Gioia, khái niệm bậc một giữ gần cách diễn đạt của người tham gia. Ở bậc hai, nhà nghiên cứu đề xuất quan hệ lý thuyết và có thể tập hợp thành chiều khái quát. Bước chuyển này cần lập luận truy được về dữ liệu (Gioia et al., 2013).",
+          en: "In the Gioia approach, first-order concepts stay close to informants’ terms. Researchers develop second-order themes and aggregate dimensions. Each move needs a traceable argument (Gioia et al., 2013).",
+          zh: "焦亚方法的一阶概念贴近受访者表达，研究者再形成二阶主题和聚合维度。每次转化都需有据可查。 (Gioia et al., 2013)"
         },
         paragraphs: [
           {
-            vi: "Theo Braun & Clarke (2022) về Phân tích Chủ đề Phản tư (Reflexive Thematic Analysis), chủ đề nghiên cứu không 'nằm sẵn trong dữ liệu để máy đào lên', mà được đồng kiến tạo từ sự tương tác sâu giữa nhà nghiên cứu, dữ liệu và khung lý thuyết.",
-            en: "As Braun and Clarke (2022) emphasize in Reflexive Thematic Analysis, themes do not passively 'emerge' for a machine to extract; they are actively constructed through researcher-data-theory engagement.",
-            zh: "正如 Braun 与 Clarke（2022）在反思性主题分析中所强调的，主题并非被动潜伏在文本中等待机器挖掘，而是研究者与数据、理论深度互动的产物。",
+            vi: "Trong phân tích chủ đề phản tư, vị thế và giả định của người phân tích góp phần tạo nghĩa. Đòi mọi người đạt cùng một mã có thể che đi khác biệt diễn giải đáng nghiên cứu (Braun & Clarke, 2021).",
+            en: "Reflexive thematic analysis treats the analyst’s position as part of meaning making. Requiring identical codes can obscure informative differences (Braun & Clarke, 2021).",
+            zh: "反思性主题分析把研究者立场视为意义建构的一部分，强求一致编码可能掩盖有价值的分歧。 (Braun & Clarke, 2021)"
           },
-        ],
+          {
+            vi: "Một tệp đã bỏ tên vẫn có thể lộ người nói qua chức vụ và chi nhánh. Nếu khái quát hóa làm mất quan hệ cấp bậc cần phân tích, hãy giữ bản chi tiết trong môi trường được duyệt và chỉ dùng tình huống tự dựng để thử công cụ (UK Data Service, n.d.).",
+            en: "Role and branch can identify a speaker. If redaction destroys hierarchy relevant to analysis, retain detail in the approved environment and pilot with fictional material (UK Data Service, n.d.).",
+            zh: "职位和分支机构仍可暴露身份。若脱敏破坏关键层级信息，原文仅留在获批环境，试用工具时采用虚构案例。 (UK Data Service, n.d.)"
+          }
+        ]
       },
+      {
+        id: "example",
+        heading: {
+          vi: "Ví dụ mô phỏng",
+          en: "Worked example with simulated data",
+          zh: "模拟案例"
+        },
+        leadAnswer: {
+          vi: "Giữ mã gần lời kể là “đợi sếp về”. Thử hai diễn giải “học việc ngoài giờ” và “áp lực phải hiện diện”. Câu tiếp theo “tôi sợ bị ghi là về sớm” nghiêng về cách thứ hai. Ghi rõ câu nào đã làm thay đổi nhận định.",
+          en: "Keep “waiting for the boss to leave” as the initial code. Contrast after-hours learning with pressure to be seen. A later fear of being recorded as leaving early supports the latter. Log what changed the reading.",
+          zh: "先编码为等待领导离开，对比加班学习和在场压力。后文提到怕被记早退，更支持后者。记录改变判断的语句。"
+        },
+        paragraphs: [
+          {
+            vi: "Tìm người cũng ở lại muộn nhưng kể rằng họ chờ chuyến xe cuối cùng. Nếu cả hai cùng bị gán “áp lực hiện diện”, chủ đề đang bao trùm quá rộng. Viết lại điều kiện để một phát ngôn được xem là bằng chứng của áp lực, đồng thời giữ trường hợp chờ xe trong nhật ký.",
+            en: "Find a late worker who stays to catch a bus. Coding both accounts as pressure may overextend the theme. State what warrants that reading and preserve the transport case in the memo.",
+            zh: "若另一人留下只是为了等车，把两者都归为在场压力会过度概括。注明支持压力解读的条件，并保留等车反例。"
+          }
+        ]
+      },
+      {
+        id: "application",
+        heading: {
+          vi: "Cách áp dụng và giới hạn",
+          en: "Application and limits",
+          zh: "应用与局限"
+        },
+        leadAnswer: {
+          vi: "Nghe lại đoạn có phủ định, ngập ngừng và chuyển người nói. Đánh dấu thời gian, ghi cách hiểu ban đầu trước khi xem gợi ý máy. Tìm một trường hợp làm lung lay chủ đề rồi cập nhật bản ghi nhớ phân tích.",
+          en: "Replay negations, pauses and speaker changes. Timestamp the passage and write your initial reading before seeing model suggestions. Find a counterexample and update the analytic memo.",
+          zh: "重听否定、停顿和说话人切换处。标时间并先写初步理解，再看模型建议。寻找反例并更新备忘录。"
+        },
+        paragraphs: [
+          {
+            vi: "Tiếng cười cũng có thể do quan hệ với người phỏng vấn. Không gán cảm xúc chắc chắn từ một tín hiệu. Một cụm từ xuất hiện nhiều lần chưa đủ để khẳng định tầm quan trọng lý thuyết.",
+            en: "Laughter may reflect the interview relationship. Avoid assigning emotion from one cue or theoretical importance from frequency alone.",
+            zh: "笑声可能源于访谈关系。勿凭单一线索断定情绪，也勿仅靠频率判断理论价值。"
+          }
+        ]
+      },
+      {
+        id: "reporting",
+        heading: {
+          vi: "Đưa quá trình diễn giải vào báo cáo",
+          en: "Reporting the interpretive process",
+          zh: "呈现解释过程"
+        },
+        leadAnswer: {
+          vi: "COREQ là bảng kiểm 32 mục cho phỏng vấn và thảo luận nhóm. Khi có hỗ trợ tự động, có thể bổ sung mô tả các bước có AI từ GAMER rồi giải thích sự khác nhau giữa thay đổi bản ghi và thay đổi cách diễn giải (EQUATOR Network, n.d.; Tong et al., 2007).",
+          en: "COREQ provides 32 reporting items for interviews and focus groups. Add AI-specific details from GAMER and distinguish transcript corrections from interpretive changes (EQUATOR Network, n.d.; Tong et al., 2007).",
+          zh: "COREQ为访谈和焦点小组提供32项报告内容。可借助GAMER补充工具使用并区分转录修正和解释变化。 (EQUATOR Network, n.d.; Tong et al., 2007)"
+        },
+        paragraphs: [
+          {
+            vi: "Chẳng hạn, sửa “tôi muốn nghỉ” thành “tôi không muốn nghỉ” sau khi nghe lại là sửa dữ liệu. Đổi chủ đề “thiếu động lực” thành “tìm cách duy trì công việc” là thay đổi phân tích. Ghi hai quyết định ở hai dòng khác nhau để đồng nghiệp biết cần nghe lại âm thanh hay đọc lập luận.",
+            en: "Restoring a dropped “not” after replay corrects data. Replacing low motivation with efforts to stay employed revises interpretation. Log these separately so a colleague knows whether to replay audio or inspect reasoning.",
+            zh: "重听后补回否定词是修正数据，将缺乏动力改为努力保住工作是修正解释。分行记录，便于同事决定核查录音还是论证。"
+          }
+        ]
+      },
+      {
+        id: "conclusion",
+        heading: {
+          vi: "Kết luận",
+          en: "Conclusion",
+          zh: "结论"
+        },
+        leadAnswer: {
+          vi: "Trong báo cáo, trình bày một chuỗi diễn giải và một trường hợp ngoại lệ. Người đọc cần thấy vì sao nhóm chọn cách đọc cuối cùng và AI đã tác động ở bước nào.",
+          en: "Show an interpretive chain and an exception. Explain why the final reading prevailed and where AI influenced it.",
+          zh: "展示解释链及例外，说明最终判断依据和工具介入环节。"
+        },
+        paragraphs: []
+      }
     ],
     samplePrompt: {
       title: {
-        vi: "Prompt Tìm Bằng chứng Phản bác (Negative Case Audit) trên Biên bản Đã Khử Định danh",
-        en: "Negative / Deviant Case Retrieval Prompt on De-Identified Transcripts",
-        zh: "基于去标识化访谈记录的反常案例（Negative Case）定向检索提示词",
+        vi: "Bài tập với prompt mẫu",
+        en: "Practice prompt",
+        zh: "提示词练习"
       },
-      modelParams: "Mode: Offline Local LLM or ZDR Enterprise API | Temperature: 0.1",
+      modelParams: {
+        vi: "Ghi công cụ, phiên bản, ngày chạy và thiết lập thực tế. Chỉ dùng dữ liệu được phép.",
+        en: "Record tool, version, date and actual settings. Use authorized inputs only.",
+        zh: "记录工具、版本、日期和实际设置，仅用获准数据。"
+      },
       promptText: {
-        vi: "Giả thuyết sơ bộ từ thực địa của tôi là: '[MÔ TẢ MẪU HÌNH CHÍNH]'. Hãy đọc toàn bộ biên bản đã khử định danh đính kèm và CHỈ liệt kê các đoạn trích dẫn nguyên văn (kèm mã người trả lời `[Pxx]`) đi NGƯỢC LẠI, đặt ngoại lệ, hoặc làm phức tạp hóa giả thuyết trên. Không tóm tắt chung chung.",
-        en: "My preliminary fieldwork pattern is: '[DESCRIBE EMERGING THEME]'. Inspect the de-identified transcript and list ONLY verbatim quotes (with `[Pxx]` IDs) that contradict, qualify, or complicate this pattern. Do not produce generic summaries.",
-        zh: "我的初步田野发现为：“[描述初步主题]”。请审阅附带的去标识化访谈记录，仅列出与该发现相矛盾、构成例外或使其复杂化的受访者原句摘录（附 `[Pxx]` 编号），不要做泛泛总结。",
+        vi: "Với [đoạn hư cấu], tách lời kể và suy luận. Đưa hai cách đọc, bằng chứng phản bác và câu hỏi cần hỏi thêm.",
+        en: "For [fictional passage], separate speech and inference. Offer two readings, counterevidence and a follow-up question.",
+        zh: "对虚构段落区分原话和推论，列两种解释、反证和追问。"
       },
       hitlCheck: {
-        vi: "Đọc lại ngữ cảnh đầy đủ trước và sau mỗi đoạn phản bác trong biên bản gốc để kiểm tra xem đó là ngoại lệ lý thuyết hay do hiểu nhầm câu hỏi phỏng vấn.",
-        en: "Re-read surrounding paragraphs of every retrieved quote in the original transcript to distinguish genuine theoretical boundary conditions from interview misunderstandings.",
-        zh: "回到原始记录通读每条反例原句的上下文，甄别其究竟是理论边界条件还是访谈提问误解。",
-      },
+        vi: "Đối chiếu từng kết quả với dữ liệu đầu vào. Ghi lại lỗi và quyết định sửa của người phụ trách.",
+        en: "Check each result against the inputs. Record errors and the responsible person’s corrections.",
+        zh: "逐项核对输入，记录错误和负责人作出的修正。"
+      }
     },
     checklist: [
       {
-        vi: "Đã chạy phiên âm cục bộ (hoặc xóa toàn bộ danh tính) trước khi phân tích văn bản.",
-        en: "Audio transcribed locally or fully de-identified before any text analysis.",
-        zh: "已在本地完成录音转录或彻底去标识化后再行文本处理。",
+        vi: "Đối chiếu mốc thời gian",
+        en: "Verify timestamps",
+        zh: "核对时间戳"
       },
       {
-        vi: "Tất cả Khái niệm Bậc 1 và Chủ đề Bậc 2 đều có chuỗi trích dẫn nguyên văn đối chiếu được.",
-        en: "Every 1st-order concept and 2nd-order theme links back to verified informant quotes.",
-        zh: "所有一阶概念与二阶主题均对应可核查的受访者原话。",
+        vi: "Phân biệt lời kể và suy luận",
+        en: "Separate speech from inference",
+        zh: "区分原话和推论"
       },
       {
-        vi: "Đã thực hiện kiểm tra Bằng chứng Phản bác (Negative Case Analysis) và ghi nhật ký phản tư.",
-        en: "Negative case analysis conducted and reflexivity memo documented.",
-        zh: "已完成反常案例检验并留存研究者反思备忘录。",
-      },
+        vi: "Lưu trường hợp trái chiều",
+        en: "Retain a counterexample",
+        zh: "保留反例"
+      }
     ],
     faq: [
       {
         q: {
-          vi: "Phần mềm phân tích định tính (NVivo, ATLAS.ti, MAXQDA) hiện đã tích hợp AI — có hợp lệ không?",
-          en: "Are built-in AI features in NVivo, ATLAS.ti, and MAXQDA accepted by Q1 journals?",
-          zh: "NVivo、ATLAS.ti、MAXQDA 内置的 AI 编码功能被 Q1 期刊认可吗？",
+          vi: "Dùng κ cho mọi bài?",
+          en: "Always use kappa?",
+          zh: "都用卡帕吗？"
         },
         a: {
-          vi: "Hợp lệ nếu bạn tuân thủ 2 điều kiện: (1) cấu hình tuân thủ quyền riêng tư IRB và (2) coi gợi ý mã của AI là bước nháp, báo cáo rõ quy trình con người rà soát lại toàn bộ cây mã hóa.",
-          en: "Yes, provided you satisfy IRB privacy requirements and treat AI code suggestions strictly as drafts fully audited by human researchers.",
-          zh: "只要满足两项前提即合规：（1）符合 IRB 隐私合规配置；（2）将 AI 生成编码视为初稿，并在文中写明人工全面复审编码树的流程。",
-        },
+          vi: "Chọn theo mục tiêu và quan điểm phân tích.",
+          en: "Match the analytic aim and stance.",
+          zh: "视分析目标和立场而定。"
+        }
       },
       {
         q: {
-          vi: "Có nên dùng AI dịch toàn bộ biên bản phỏng vấn tiếng Việt sang tiếng Anh rồi mới mã hóa?",
-          en: "Should I machine-translate non-English transcripts into English before coding?",
-          zh: "是否应该先用 AI 将非英语访谈记录全部翻译成英文再进行编码？",
+          vi: "Sửa câu trích cho trôi chảy?",
+          en: "Polish quotations?",
+          zh: "润色引文吗？"
         },
         a: {
-          vi: "Không nên. Chuẩn định tính khuyến nghị mã hóa trực tiếp trên ngôn ngữ gốc của người tham gia để giữ trọn ẩn dụ văn hóa, và chỉ dịch (kèm back-translation kiểm chứng) các đoạn trích dẫn đưa vào bài báo.",
-          en: "Avoid doing so. Qualitative best practice recommends coding in the original informant language to preserve cultural idioms, translating only selected proof quotes with back-translation checks.",
-          zh: "不建议。质性研究规范推荐在受访者母语文本上直接编码以保留文化隐喻，仅对拟选入论文的证据引文进行翻译并实施回译校对。",
-        },
+          vi: "Giữ bản gốc và ghi minh bạch mọi lược bỏ.",
+          en: "Retain originals and mark omissions.",
+          zh: "保留原文并标明删节。"
+        }
       },
       {
         q: {
-          vi: "Làm sao chứng minh tính phản tư (Reflexivity) khi có dùng công cụ AI hỗ trợ?",
-          en: "How do I demonstrate reflexivity when using AI support tools?",
-          zh: "使用 AI 辅助工具时如何向审稿人展现研究者的反思性？",
+          vi: "Máy đề xuất chủ đề mới?",
+          en: "New machine theme?",
+          zh: "模型提出新主题？"
         },
         a: {
-          vi: "Trình bày ngắn gọn trong mục Methods/Trustworthiness: AI chỉ hỗ trợ tổ chức dữ liệu và tìm bằng chứng đối lập, còn tác giả tự lập sổ nhật ký phân tích (analytical memos) và thảo luận chéo giữa các đồng tác giả.",
-          en: "Document in Methods/Trustworthiness that AI handled data organization and deviant-case retrieval while authors authored analytical memos and peer-debriefed every theme.",
-          zh: "在方法与可信度章节中说明：AI 仅承担语料整理与反例检索，而分析备忘录撰写与主题同行研讨均由人类作者团队独立完成。",
-        },
-      },
+          vi: "Quay lại toàn bộ ngữ cảnh trước khi dùng.",
+          en: "Check the full context first.",
+          zh: "先复核完整语境。"
+        }
+      }
     ],
     keyReferences: [
       {
-        apa: "Gioia, D. A., Corley, K. G., & Hamilton, A. L. (2013). Seeking qualitative rigor in inductive research: Notes on the Gioia methodology. Organizational Research Methods, 16(1), 15–31.",
-        url: "https://doi.org/10.1177/1094428112452151",
+        cite: "Braun & Clarke, 2021",
+        apa: "Braun, V., & Clarke, V. (2021). One size fits all? What counts as quality practice in (reflexive) thematic analysis? Qualitative Research in Psychology, 18(3), 328–352.",
+        url: "https://doi.org/10.1080/14780887.2020.1769238"
       },
       {
-        apa: "Braun, V., & Clarke, V. (2022). Thematic analysis: A practical guide. SAGE Publications.",
+        cite: "EQUATOR Network, n.d.",
+        apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
+        url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
       },
+      {
+        cite: "Gioia et al., 2013",
+        apa: "Gioia, D. A., Corley, K. G., & Hamilton, A. L. (2013). Seeking qualitative rigor in inductive research: Notes on the Gioia methodology. Organizational Research Methods, 16(1), 15–31.",
+        url: "https://doi.org/10.1177/1094428112452151"
+      },
+      {
+        cite: "Tong et al., 2007",
+        apa: "Tong, A., Sainsbury, P., & Craig, J. (2007). Consolidated criteria for reporting qualitative research (COREQ): A 32-item checklist for interviews and focus groups. International Journal for Quality in Health Care, 19(6), 349–357.",
+        url: "https://doi.org/10.1093/intqhc/mzm042"
+      },
+      {
+        cite: "UK Data Service, n.d.",
+        apa: "UK Data Service. (n.d.). Anonymisation for text data. Retrieved December 30, 2026, from",
+        url: "https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/anonymising-data-and-protecting-participants/anonymisationfortextdata/"
+      }
     ],
     dictionarySlugs: [
       "human-in-the-loop-ai",
       "institutional-review-board-ethical-approval",
       "algorithmic-bias-in-research",
-      "ai-disclosure-statement",
+      "ai-disclosure-statement"
     ],
     actionLabHref: "/hoc-vien/giai-phau-q1",
     actionLabLabel: {
-      vi: "Xem Giải phẫu X-Ray Bài báo Định tính Gioia Q1",
-      en: "Inspect Q1 Gioia Paper X-Ray Anatomy",
-      zh: "前往 Q1 顶刊解剖台查看 Gioia 质性范式",
-    },
+      vi: "Phân tích cấu trúc bài báo",
+      en: "Paper analysis",
+      zh: "论文分析"
+    }
   },
-
-  /* ----------------------------------------------------------------------- */
-  /* ART 09 — Category 05: Quant, Code & Synthetic Data                      */
-  /* ----------------------------------------------------------------------- */
   {
     id: "ai-art-09",
     slug: "silicon-sampling-dap-vien-ao-co-thay-the-khao-sat-nguoi-that",
     category: "ai-quantitative-code",
     paradigm: "causal",
     level: "phd",
-    readingTimeMin: 11,
+    readingTimeMin: 5,
     publishedAt: "2026-12-28",
     updatedAt: "2026-12-30",
     title: {
-      vi: "Silicon Sampling (Đáp viên Ảo bằng LLM): Khi nào Hợp lệ cho Pilot Thí nghiệm và Khi nào Bị Từ chối Thẳng (Desk-Reject)?",
-      en: "Silicon Sampling (LLM Synthetic Respondents): Valid Use Cases for Experimental Piloting vs. Desk-Reject Boundaries",
-      zh: "硅基抽样（Silicon Sampling / LLM 虚拟受访者）：实验预测试的合规边界与直接拒稿红线",
+      vi: "Đáp viên ảo giúp thử bảng hỏi tới đâu?",
+      en: "What can simulated respondents tell us about a questionnaire?",
+      zh: "模拟受访者能怎样帮助预测试问卷？"
+    },
+    keywords: {
+      vi: "đáp viên ảo, khảo sát, phương sai, suy luận, thử nghiệm",
+      en: "silicon sampling, surveys, variance, inference, piloting",
+      zh: "模拟抽样, 调查, 方差, 推断, 预测试"
+    },
+    revisionNote: {
+      vi: "Đã sửa nguồn Sarstedt và cộng sự sang DOI 10.1002/mar.21982 và giới hạn suy luận theo đại lượng đích.",
+      en: "Corrected the Sarstedt reference to DOI 10.1002/mar.21982 and qualified inference by estimand.",
+      zh: "更正文献为 DOI 10.1002/mar.21982，按估计目标限定推论。"
     },
     abstractSummary: {
-      vi: "Đánh giá toàn diện bằng chứng thực nghiệm về Silicon Sampling (Argyle et al., 2023; Sarstedt et al., 2024): phân tích 3 lỗi chí mạng (thu hẹp phương sai, thiên kiến WEIRD, mất tính ngẫu nhiên hành vi) và khung sử dụng hợp lệ cho bước Pilot.",
-      en: "Evaluates empirical evidence on Silicon Sampling (Argyle et al., 2023; Sarstedt et al., 2024): dissecting variance collapse, WEIRD bias, and valid pilot-testing boundaries.",
-      zh: "全面评估硅基抽样（Argyle et al., 2023; Sarstedt et al., 2024）的实证证据，剖析方差坍塌、WEIRD 文化偏见三大硬伤，并界定预实验阶段的合规边界。",
+      vi: "Một nhóm muốn chọn giá bán bằng 1.000 câu trả lời từ cùng một mô hình. Con số này đếm số lần sinh đầu ra. Muốn biết ai được đại diện, phải quay lại cách xây dựng hồ sơ và nguồn dữ liệu đối chiếu.",
+      en: "A team prices a product using 1,000 outputs from one model. That counts generations. Representation depends on persona construction and validation data.",
+      zh: "团队依据同一模型的1000次回答定价。次数只代表生成量，代表性取决于人物设定和验证数据。"
     },
     directAnswer: {
-      vi: "Silicon Sampling (dùng LLM đóng vai người trả lời khảo sát hoặc thí nghiệm) TUYỆT ĐỐI KHÔNG thể thay thế dữ liệu người thật trong các kiểm định giả thuyết thực nghiệm chính thức trên tạp chí Q1 (Sarstedt et al., 2024). Tuy nhiên, nó hợp lệ và hữu ích như một công cụ tiền kiểm (Pre-testing / Pilot) để dò lỗi diễn đạt bảng hỏi, kiểm tra sắc thái kịch bản thí nghiệm và ước lượng kịch bản giả lập — với điều kiện khai báo rõ ràng và luôn kiểm chứng cuối cùng trên mẫu người thật.",
-      en: "Silicon Sampling (LLM-simulated survey/experiment respondents) CANNOT replace human participants for confirmatory hypothesis testing in Q1 journals (Sarstedt et al., 2024). Its legitimate role is restricted to pre-testing—auditing questionnaire wording, stress-testing experimental stimuli, or theoretical simulations—always disclosed transparently and validated with real human data.",
-      zh: "硅基抽样（用 LLM 模拟问卷或实验受访者）绝对不能替代真实人类样本用于 Q1 期刊的验证性假设检验（Sarstedt et al., 2024）。其合规定位仅限于预测试（Pre-testing）——用于排查问卷措辞歧义、压力测试实验刺激材料或理论仿真，且必须透明披露并最终以真实人类数据验证。",
+      vi: "Đáp viên ảo có ích khi nhóm muốn phát hiện câu mơ hồ hoặc thử đường đi trong bảng hỏi. Muốn suy luận về khách hàng thật, cần chứng minh dữ liệu mô phỏng phù hợp với dân số và đại lượng cần ước lượng. Khớp trung bình chỉ là một phép kiểm tra.",
+      en: "Simulated respondents can expose ambiguous wording and routing errors. Inference about actual customers requires validation for the population and estimand. Matching a mean is only one check.",
+      zh: "模拟受访者可发现歧义与跳转错误。推断真实顾客时需针对目标群体和估计量验证，仅比较均值远远不够。"
     },
     executiveTakeaways: [
       {
-        vi: "Ba sai lệch chí mạng của Đáp viên Ảo: (1) Sụp đổ phương sai (Variance Collapse — câu trả lời quá đồng nhất làm sai lệch sai số chuẩn & p-value); (2) Thiên kiến phương Tây WEIRD; (3) Thiên kiến chiều lòng (Sycophancy / Social Desirability).",
-        en: "Three fatal flaws of synthetic respondents: (1) Variance Collapse (artificially shrinking SEs and inflating p-values), (2) WEIRD cultural bias, and (3) Sycophancy/social desirability distortion.",
-        zh: "虚拟受访者存在三大致命偏差：（1）方差坍塌（人为压低标准误导致假显著）；（2）WEIRD 西方文化偏见；（3）迎合偏差与社会期许失真。",
+        vi: "Thử đường đi trước khi khảo sát thật.",
+        en: "Pilot routing before fieldwork.",
+        zh: "调查前测试跳转。"
       },
       {
-        vi: "Mọi hành vi trà trộn dữ liệu sinh từ AI vào tập mẫu khảo sát người thật mà không khai báo bị xếp vào tội Ngụy tạo dữ liệu (Data Fabrication) dẫn tới rút bài vĩnh viễn.",
-        en: "Mixing undisclosed AI-generated rows into human survey datasets constitutes Data Fabrication and triggers permanent retraction.",
-        zh: "将未披露的 AI 生成数据混入真实人类问卷样本属于严重的“数据伪造（Data Fabrication）”，将导致永久撤稿。",
+        vi: "Đối chiếu cả độ phân tán lẫn trung bình.",
+        en: "Compare spread as well as means.",
+        zh: "同时比较离散程度和均值。"
       },
+      {
+        vi: "Đếm riêng người tham gia và lần sinh.",
+        en: "Count people and generations separately.",
+        zh: "分别统计人员与生成次数。"
+      }
     ],
     comparisonTable: {
       caption: {
-        vi: "Bảng 1. Đánh giá Tính Hợp lệ của Silicon Sampling theo Từng Giai đoạn Nghiên cứu",
-        en: "Table 1. Validity Matrix for Silicon Sampling Across Research Stages",
-        zh: "表 1. 硅基抽样在科研各阶段的效度与合规矩阵",
+        vi: "Bảng 1. Rủi ro và cách kiểm tra",
+        en: "Table 1. Risks and checks",
+        zh: "表1 风险与核查"
       },
       headers: [
-        { vi: "Mục đích sử dụng", en: "Use Case", zh: "应用场景" },
-        { vi: "Trạng thái chuẩn Q1", en: "Q1 Editorial Standing", zh: "Q1 期刊合规状态" },
-        { vi: "Lý do Phương pháp luận", en: "Methodological Rationale", zh: "方法学依据" },
+        {
+          vi: "Khâu",
+          en: "Stage",
+          zh: "环节"
+        },
+        {
+          vi: "Rủi ro",
+          en: "Risk",
+          zh: "风险"
+        },
+        {
+          vi: "Cách kiểm tra",
+          en: "Check",
+          zh: "核查方法"
+        }
       ],
       rows: [
         [
-          { vi: "Kiểm tra lỗi diễn đạt bảng hỏi (Cognitive Pre-test)", en: "Questionnaire wording & ambiguity check", zh: "问卷措辞歧义排查" },
-          { vi: "Hợp lệ (Bổ trợ)", en: "Permitted (Supplementary)", zh: "合规（辅助工具）" },
-          { vi: "Phát hiện nhanh câu hỏi hai nghĩa trước khi pilot người thật", en: "Catches double-barreled items before human piloting", zh: "在真人预测试前快速发现双重提问等硬伤" },
+          {
+            vi: "Thử câu",
+            en: "Pilot",
+            zh: "预测试"
+          },
+          {
+            vi: "Diễn giải đa nghĩa",
+            en: "Ambiguity",
+            zh: "歧义"
+          },
+          {
+            vi: "So sánh cách hiểu",
+            en: "Compare interpretations",
+            zh: "比较理解"
+          }
         ],
         [
-          { vi: "Thử nghiệm sơ bộ kích thích thí nghiệm 2×2", en: "Early 2x2 stimulus manipulation check", zh: "2×2 实验刺激材料初测" },
-          { vi: "Hợp lệ có điều kiện (Khai báo + xác thực người thật)", en: "Conditional (Disclose + human replication)", zh: "有条件允许（披露 + 真人验证）" },
-          { vi: "Ước lượng hướng thao túng nhưng không thay thế kiểm định chính", en: "Screens manipulation direction; cannot replace human main study", zh: "可用于筛选操纵方向，但不可替代真人主实验" },
+          {
+            vi: "Đối chiếu",
+            en: "Validation",
+            zh: "验证"
+          },
+          {
+            vi: "Giảm phương sai",
+            en: "Reduced variance",
+            zh: "方差降低"
+          },
+          {
+            vi: "Kiểm tra phân phối từng nhóm",
+            en: "Check subgroup distributions",
+            zh: "比较各组分布"
+          }
         ],
         [
-          { vi: "Chạy SEM / Hồi quy báo cáo kết quả chính thức", en: "Main SEM / Regression hypothesis testing", zh: "作为正式样本运行 SEM / 回归检验" },
-          { vi: "Cấm tuyệt đối (Desk-Reject / Fabrication)", en: "Strictly Prohibited (Fabrication)", zh: "绝对禁止（数据伪造）" },
-          { vi: "Sụp đổ phương sai & không phản ánh hành vi thực ngoài đời", en: "Severe variance collapse & zero real-world external validity", zh: "严重方差坍塌且缺乏真实世界外部效度" },
-        ],
-      ],
+          {
+            vi: "Suy luận",
+            en: "Inference",
+            zh: "推断"
+          },
+          {
+            vi: "Sai quần thể đích",
+            en: "Wrong population",
+            zh: "总体错置"
+          },
+          {
+            vi: "Tách người và lượt sinh",
+            en: "Separate people and draws",
+            zh: "区分人员与生成次数"
+          }
+        ]
+      ]
     },
     sections: [
       {
-        id: "variance-collapse-and-weird-bias",
+        id: "evidence",
         heading: {
-          vi: "1. Vì sao Dữ liệu Tổng hợp làm hỏng mọi kiểm định p-value và SEM?",
-          en: "1. Why Synthetic Respondents Break p-Values and Structural Equation Models",
-          zh: "1. 为何合成受访者数据会彻底破坏 p 值与结构方程模型？",
+          vi: "Mô hình đang đại diện cho ai?",
+          en: "Whom does the model represent?",
+          zh: "模型代表谁？"
         },
         leadAnswer: {
-          vi: "LLM được huấn luyện để sinh câu trả lời 'trung bình hợp lý nhất', do đó phân phối điểm Likert của đáp viên ảo co cụm rất hẹp quanh giá trị trung bình (Variance Collapse). Khi phương sai mẫu bị thu hẹp giả tạo, sai số chuẩn giảm mạnh và hệ số tương quan bị thổi phồng, tạo ra các giá trị p < 0.001 hoàn toàn ảo.",
-          en: "LLMs optimize for modal, prototypical responses, causing synthetic Likert distributions to collapse tightly around means (Variance Collapse). Artificially compressed variance shrinks standard errors and inflates correlations, manufacturing illusory p < 0.001 significance.",
-          zh: "大模型倾向于输出“最典型、最稳妥”的均值化回答，导致虚拟受访者的李克特量表分布高度集中（方差坍塌）。人为压缩的方差会压低标准误并夸大相关系数，制造虚假的 p < 0.001 显著性。",
+          vi: "Khi thay đổi mô tả nhân khẩu học trong prompt, ta đang khảo sát phân phối phản hồi có điều kiện của mô hình. Khoảng cách đến phân phối của khách hàng có thể khác nhau theo nhóm tuổi, câu hỏi và thời điểm.",
+          en: "Changing persona descriptions probes the model’s conditional distribution. Its distance from customer responses can vary by age, question and date.",
+          zh: "调整人物描述是在探查模型的条件分布。它与顾客实际回答的差距可能因年龄、问题和时间而异。"
         },
         paragraphs: [
           {
-            vi: "Ngoài ra, Sarstedt et al. (2024, Journal of Marketing) chỉ ra rằng đáp viên ảo phản ánh nặng nề định kiến khuôn mẫu (stereotypes) của dữ liệu huấn luyện tiếng Anh phương Tây, nên không thể đại diện cho hành vi tiêu dùng hay văn hóa tổ chức tại các thị trường mới nổi như Việt Nam hay châu Á.",
-            en: "Furthermore, Sarstedt et al. (2024) demonstrate that LLM personas reproduce Western English-corpus stereotypes rather than authentic behavioral heterogeneity in emerging Asian or local institutional markets.",
-            zh: "此外，Sarstedt 等（2024）指出，LLM 虚拟画像高度固化了西方英语语料的刻板印象，无法真实反映亚洲或新兴市场受访者的行为异质性。",
+            vi: "Với GPT-3 và thông tin nền về các nhóm dân số, nghiên cứu của Argyle và cộng sự cho thấy có thể tái hiện một số khuôn mẫu thái độ. Tổng hợp trong marketing nhận thấy kết quả khác nhau giữa lĩnh vực và đề xuất tận dụng ở giai đoạn thử ban đầu (Argyle et al., 2023; Sarstedt et al., 2024).",
+            en: "Conditioned GPT-3 reproduced some subgroup patterns in attitude data. A marketing review found variation across domains and identified potential in early pretesting (Argyle et al., 2023; Sarstedt et al., 2024).",
+            zh: "带背景条件的模型再现了部分群体态度模式。营销综述发现跨领域表现不同，建议探索早期预测试用途。 (Argyle et al., 2023; Sarstedt et al., 2024)"
           },
-        ],
+          {
+            vi: "So sánh với khảo sát ANES cho thấy trung bình có thể gần nhau trong khi câu trả lời mô phỏng ít phân tán hơn và nhiều hệ số hồi quy khác đi. Một kiểm tra phù hợp cho dự báo trung bình có thể không đủ cho phân tích quan hệ (Bisbee et al., 2024).",
+            en: "Against ANES data, similar averages coexisted with lower synthetic variation and different regression coefficients. Validation for a mean may be insufficient for associations (Bisbee et al., 2024).",
+            zh: "与美国选举调查比较时，均值相近却伴随较小的模拟离散程度和不同的回归系数。验证均值不足以验证关联。 (Bisbee et al., 2024)"
+          }
+        ]
       },
+      {
+        id: "example",
+        heading: {
+          vi: "Ví dụ mô phỏng",
+          en: "Worked example with simulated data",
+          zh: "模拟案例"
+        },
+        leadAnswer: {
+          vi: "Xét hai dãy điểm giả lập 1, 3, 5 và 3, 3, 3. Cả hai có trung bình 3. Phương sai mẫu lần lượt là 4 và 0. Nếu ngưỡng mua là 4 điểm, dãy thứ nhất có một người đạt ngưỡng, dãy thứ hai không có ai.",
+          en: "Two invented sets, 1, 3, 5 and 3, 3, 3, both average three. Sample variances are four and zero. At a purchase threshold of four, one qualifies in the first set and none in the second.",
+          zh: "虚构的两组分数为1、3、5和3、3、3。均值都是3，样本方差分别为4和0。购买门槛为4时，第一组一人达到，第二组无人达到。"
+        },
+        paragraphs: [
+          {
+            vi: "Thử đổi câu “bạn có thường mua hàng xanh không” thành câu hỏi về số lần mua trong bốn tuần. Nếu người thật hiểu “xanh” là bao bì còn mô hình hiểu là phát thải, sửa định nghĩa trước khi so tần suất. Hai nhóm đang trả lời hai câu khác nhau.",
+            en: "Replace “often buy green products” with purchases over four weeks. If people interpret green as packaging and the model as emissions, clarify the construct before comparing counts.",
+            zh: "将经常购买绿色产品改成过去四周购买次数。若人理解为包装、模型理解为排放，应先统一概念再比较次数。"
+          }
+        ]
+      },
+      {
+        id: "application",
+        heading: {
+          vi: "Cách áp dụng và giới hạn",
+          en: "Application and limits",
+          zh: "应用与局限"
+        },
+        leadAnswer: {
+          vi: "Chạy thử câu hỏi với các hồ sơ đối lập. Ghi chỗ mô hình hiểu sai đơn vị hoặc chọn phương án không có. Sau khi sửa, phỏng vấn thử người thuộc nhóm đích và yêu cầu họ diễn đạt lại câu hỏi. So sánh hai danh sách lỗi.",
+          en: "Test contrasting personas. Log unit errors and unavailable choices. After revision, ask actual target participants to paraphrase the item and compare problem lists.",
+          zh: "用不同人物设定测试，记录单位误读和选项缺失。修改后请目标人群复述题意，对比两份问题清单。"
+        },
+        paragraphs: [
+          {
+            vi: "Không cộng lượt sinh vào cỡ mẫu người trả lời. Khi chính mô hình là đối tượng nghiên cứu, có thể phân tích đầu ra nhưng phải mô tả sự phụ thuộc giữa lần chạy, phiên bản và biến thể prompt.",
+            en: "Keep generations outside human sample counts. When studying model behavior itself, describe dependence across runs, versions and prompt variants.",
+            zh: "生成次数不得计入真人样本。若研究模型本身，应交代运行、版本和提示变体间的依赖。"
+          }
+        ]
+      },
+      {
+        id: "reporting",
+        heading: {
+          vi: "Kiểm tra cách hiểu của người trả lời",
+          en: "Checking respondent understanding",
+          zh: "核查受访者的理解"
+        },
+        leadAnswer: {
+          vi: "Phỏng vấn nhận thức giúp tìm hiểu cách người tham gia hiểu câu hỏi và hình thành câu trả lời. Đây là một cách để kiểm tra xem lỗi mà mô hình dự đoán có xuất hiện ở người thuộc nhóm đích hay không (Centers for Disease Control and Prevention, 2024).",
+          en: "Cognitive interviewing explores how respondents understand questions and form answers. Use it to examine whether anticipated problems actually occur in the target group (Centers for Disease Control and Prevention, 2024).",
+          zh: "认知访谈探查受访者如何理解题意并形成回答，可用来核实模型预判的问题是否出现。 (Centers for Disease Control and Prevention, 2024)"
+        },
+        paragraphs: [
+          {
+            vi: "Hỏi “Anh chị đã nhớ lại lần mua nào khi chọn đáp án này?” trước khi nêu cách hiểu của mô hình. Nếu gợi ý ngay hai cách diễn giải, người tham gia có thể chọn một trong hai dù ban đầu nghĩ đến điều khác. Giữ cả những cách hiểu mà mô hình không dự đoán được.",
+            en: "Ask which purchase came to mind before suggesting model-generated interpretations. Offering two choices too early can suppress an unanticipated reading. Keep explanations the model missed.",
+            zh: "先问作答时想起哪次购买，再展示模型解读。过早提供选项可能遮蔽新理解，应保留模型未预测的解释。"
+          }
+        ]
+      },
+      {
+        id: "conclusion",
+        heading: {
+          vi: "Kết luận",
+          en: "Conclusion",
+          zh: "结论"
+        },
+        leadAnswer: {
+          vi: "Trước khi thu dữ liệu, viết rõ đại lượng đích là hành vi của mô hình hay hành vi của người. Lựa chọn này quyết định cách lấy mẫu và ý nghĩa của mỗi khoảng tin cậy.",
+          en: "Specify whether the estimand concerns models or people before collection. That choice shapes sampling and interpretation of uncertainty.",
+          zh: "收集前界定目标是模型还是人的行为，据此设计抽样并解释不确定性。"
+        },
+        paragraphs: []
+      }
     ],
     samplePrompt: {
       title: {
-        vi: "Prompt Tiền kiểm Bảng hỏi (Cognitive Pre-testing — Hợp lệ trước khi khảo sát thật)",
-        en: "Legitimate Pre-Testing Prompt: Auditing Questionnaire Ambiguity",
-        zh: "合规预测试提示词：排查调查问卷措辞歧义与引导性偏误",
+        vi: "Bài tập với prompt mẫu",
+        en: "Practice prompt",
+        zh: "提示词练习"
       },
-      modelParams: "Purpose: Instrument Audit ONLY (Zero Synthetic Data Generation) | Temperature: 0.2",
+      modelParams: {
+        vi: "Ghi công cụ, phiên bản, ngày chạy và thiết lập thực tế. Chỉ dùng dữ liệu được phép.",
+        en: "Record tool, version, date and actual settings. Use authorized inputs only.",
+        zh: "记录工具、版本、日期和实际设置，仅用获准数据。"
+      },
       promptText: {
-        vi: "Đóng vai chuyên gia đo lường tâm lý học (Psychometrician). Rà soát 12 câu hỏi thang đo Likert dưới đây và chỉ ra: (1) Câu hỏi hai vế (double-barreled), (2) Từ ngữ dẫn dắt gây thiên kiến xã hội, (3) Thuật ngữ khó hiểu với người trả lời phổ thông, và (4) Đề xuất sửa ngắn gọn giữ nguyên nghĩa gốc của biến tiềm ẩn. KHÔNG tạo dữ liệu trả lời giả.",
-        en: "Act as a psychometrician auditing the 12 Likert items below. Flag: (1) double-barreled wording, (2) leading/socially desirable phrasing, (3) jargon unclear to lay respondents, and (4) concise revisions preserving construct meaning. DO NOT generate synthetic respondent answers.",
-        zh: "请你作为心理测量学专家审校以下 12 道李克特量表题项，指出：（1）双重提问题项；（2）诱导性或社会期许措辞；（3）普通受访者难以理解的术语；（4）保持原构念含义的精炼修改建议。严禁生成任何虚拟受访者作答数据。",
+        vi: "Thử [bảng hỏi] với hai hồ sơ hư cấu trái ngược. Chỉ liệt kê chỗ mơ hồ, lỗi chuyển câu và lựa chọn thiếu. Không dự báo thị phần.",
+        en: "Test [survey] with two contrasting fictional personas. Report ambiguities, routing errors and missing options only. Do not forecast market share.",
+        zh: "用两个相反的虚构人物测试问卷，仅列歧义、跳转错误和缺失选项，不预测份额。"
       },
       hitlCheck: {
-        vi: "Sau khi chỉnh sửa câu chữ, bắt buộc chạy Pilot trên n ≥ 30 người thật để đo Cronbach's Alpha và phỏng vấn ngắn kiểm tra độ rõ ràng.",
-        en: "After refining wording, run a real human pilot (n >= 30) to verify comprehension and baseline reliability.",
-        zh: "修订措辞后，务必在 n ≥ 30 名真实受访者中开展预调查，核验理解度与基础信度。",
-      },
+        vi: "Đối chiếu từng kết quả với dữ liệu đầu vào. Ghi lại lỗi và quyết định sửa của người phụ trách.",
+        en: "Check each result against the inputs. Record errors and the responsible person’s corrections.",
+        zh: "逐项核对输入，记录错误和负责人作出的修正。"
+      }
     },
     checklist: [
       {
-        vi: "100% dữ liệu kiểm định giả thuyết chính thức được thu thập từ người tham gia thật (hoặc dữ liệu thứ cấp có nguồn xác thực).",
-        en: "100% of confirmatory hypothesis-testing data comes from real human participants or verified archival datasets.",
-        zh: "100% 的正式假设检验数据源自真实人类受访者或权威二手数据库。",
+        vi: "So sánh cách hiểu",
+        en: "Compare interpretations",
+        zh: "比较理解"
       },
       {
-        vi: "Nếu có dùng Silicon Sampling ở bước Pilot, đã khai báo rõ ràng và tách biệt hoàn toàn khỏi mẫu chính thức.",
-        en: "Any pilot Silicon Sampling is transparently disclosed and strictly isolated from the main empirical sample.",
-        zh: "若预测试阶段使用了硅基抽样，已透明披露并与正式实证样本彻底隔离。",
+        vi: "Kiểm tra phân phối từng nhóm",
+        en: "Check subgroup distributions",
+        zh: "比较各组分布"
       },
       {
-        vi: "Đã cài câu hỏi kiểm tra chú ý & chống bot AI (Attention Checks + Open-ended screening) khi khảo sát trực tuyến.",
-        en: "Online human surveys include attention checks and bot/LLM-respondent screening.",
-        zh: "在线真人问卷已嵌入注意力检验题与防 AI 自动填答排查机制。",
-      },
+        vi: "Tách người và lượt sinh",
+        en: "Separate people and draws",
+        zh: "区分人员与生成次数"
+      }
     ],
     faq: [
       {
         q: {
-          vi: "Có tạp chí nào hiện chấp nhận nghiên cứu hoàn toàn bằng Silicon Sampling không?",
-          en: "Do any journals accept papers based purely on Silicon Sampling?",
-          zh: "目前有期刊接受完全基于硅基抽样的论文吗？",
+          vi: "Tăng lượt sinh có hết lệch?",
+          en: "More runs remove bias?",
+          zh: "多生成能消除偏差吗？"
         },
         a: {
-          vi: "Chỉ những bài báo chuyên về phương pháp luận (methodological benchmarks) hoặc mô phỏng tác nhân (Agent-Based Modeling) nơi đối tượng nghiên cứu chính là bản thân hành vi của LLM — và luôn phải nêu rõ ngay trên tiêu đề là 'LLM Simulation'.",
-          en: "Only methodological benchmark or Agent-Based Modeling papers explicitly studying LLM behavior itself—clearly labeled as simulations rather than human empirical findings.",
-          zh: "仅有明确以 LLM 行为本身为研究对象的方法学基准测试或基于主体的仿真（ABM）论文例外，且必须在标题中明确标注为模拟研究。",
-        },
+          vi: "Sai lệch hệ thống có thể còn nguyên.",
+          en: "Systematic discrepancies can persist.",
+          zh: "系统偏差可能保留。"
+        }
       },
       {
         q: {
-          vi: "Làm sao phát hiện người trả lời khảo sát trực tuyến dùng ChatGPT điền hộ phiếu?",
-          en: "How can researchers detect online survey respondents using ChatGPT to fill out answers?",
-          zh: "在线问卷调查中如何识别受访者使用 ChatGPT 代填？",
+          vi: "Có chạy hồi quy được?",
+          en: "Can I regress outputs?",
+          zh: "能做回归吗？"
         },
         a: {
-          vi: "Kết hợp 3 chốt kiểm soát: ghi nhận thời gian điền phiếu bất thường, theo dõi thao tác dán văn bản (copy-paste tracking) ở câu hỏi mở, và kiểm tra mẫu trả lời thẳng hàng (straightlining) tại Lab Kiểm toán CSV.",
-          en: "Combine three checks: completion-time cutoffs, copy-paste detection on open-ended probes, and straightlining diagnostics in our CSV Forensic Lab.",
-          zh: "结合三道防线：异常作答时长筛查、开放题复制粘贴监测以及在本站 CSV 法医审计实验室排查直线敷衍作答。",
-        },
+          vi: "Xác định rõ hệ số mô tả dữ liệu nào.",
+          en: "Specify what population the coefficient describes.",
+          zh: "先说明系数描述的总体。"
+        }
       },
       {
         q: {
-          vi: "Silicon Sampling có dùng để ước lượng cỡ mẫu (Power Analysis) được không?",
-          en: "Can Silicon Sampling replace G*Power for a-priori sample size calculation?",
-          zh: "能用硅基抽样替代 G*Power 做事前样本量估算吗？",
+          vi: "Cần ghi ngày chạy?",
+          en: "Record dates?",
+          zh: "记录日期吗？"
         },
         a: {
-          vi: "Không nên, vì cỡ hiệu ứng từ đáp viên ảo thường bị phóng đại do phương sai quá nhỏ. Hãy dùng cỡ hiệu ứng từ phân tích gộp (meta-analysis) trước đó hoặc máy tính Power Analysis chuẩn.",
-          en: "No—synthetic respondents inflate effect sizes via variance collapse. Base a-priori power calculations on prior meta-analyses or conservative smallest effect sizes of interest.",
-          zh: "不宜替代，因为虚拟样本方差过小会夸大效应量。应依据既有元分析效应量或保守最小关注效应量执行标准功效分析。",
-        },
-      },
+          vi: "Có, để kiểm tra thay đổi theo thời gian.",
+          en: "Yes, to check temporal drift.",
+          zh: "需要，以检查时间漂移。"
+        }
+      }
     ],
     keyReferences: [
       {
+        cite: "Argyle et al., 2023",
         apa: "Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., & Wingate, D. (2023). Out of one, many: Using language models to simulate human samples. Political Analysis, 31(3), 337–351.",
-        url: "https://doi.org/10.1017/pan.2023.2",
+        url: "https://doi.org/10.1017/pan.2023.2"
       },
       {
-        apa: "Sarstedt, M., Adler, S. J., Ringle, C. M., Cho, G., Diamantopoulos, A., Hwang, H., & Liengaard, B. D. (2024). Same same but different: Using generative AI to generate synthetic data in consumer research. Psychology & Marketing, 41(9), 2088–2105.",
-        url: "https://doi.org/10.1002/mar.22029",
+        cite: "Bisbee et al., 2024",
+        apa: "Bisbee, J., Clinton, J. D., Dorff, C., Kenkel, B., & Larson, J. M. (2024). Synthetic replacements for human survey data? The perils of large language models. Political Analysis, 32(4), 401–416.",
+        url: "https://doi.org/10.1017/pan.2024.5"
       },
+      {
+        cite: "Centers for Disease Control and Prevention, 2024",
+        apa: "Centers for Disease Control and Prevention. (2024, April 16). Cognitive interviewing.",
+        url: "https://www.cdc.gov/nchs/ccqder/question-evaluation/cognitive-interviewing.html"
+      },
+      {
+        cite: "Sarstedt et al., 2024",
+        apa: "Sarstedt, M., Adler, S., Rau, L., & Schmitt, B. (2024). Using large language models to generate silicon samples in consumer and marketing research: Challenges, opportunities, and guidelines. Psychology & Marketing, 41(6), 1254–1270.",
+        url: "https://doi.org/10.1002/mar.21982"
+      }
     ],
     dictionarySlugs: [
       "silicon-sampling-synthetic-respondents",
       "algorithmic-bias-in-research",
       "preregistration",
-      "confirmation-bias-in-scientific-inquiry",
+      "confirmation-bias-in-scientific-inquiry"
     ],
     actionLabHref: "/thi-nghiem",
     actionLabLabel: {
-      vi: "Thiết kế Thí nghiệm Người thật Chuẩn Q1 tại /thi-nghiem",
-      en: "Design Q1 Human Experiments in Experiment Studio",
-      zh: "前往社会科学实验工作室设计合规真人实验",
-    },
+      vi: "Thiết kế thí nghiệm",
+      en: "Experiment design",
+      zh: "实验设计"
+    }
   },
-
-  /* ----------------------------------------------------------------------- */
-  /* ART 10 — Category 05: Quant, Code & Synthetic Data                      */
-  /* ----------------------------------------------------------------------- */
   {
     id: "ai-art-10",
     slug: "ai-ho-tro-lap-trinh-r-python-stata-va-tai-lap-khoa-hoc",
     category: "ai-quantitative-code",
     paradigm: "quantitative",
     level: "masters",
-    readingTimeMin: 10,
+    readingTimeMin: 5,
     publishedAt: "2026-12-28",
     updatedAt: "2026-12-30",
     title: {
-      vi: "Dùng AI Viết & Kiểm toán Mã R / Python / Stata (SEM, DID, RDD): Quy trình Đảm bảo Tái lập 100% (Reproducible Workflow)",
-      en: "AI-Assisted Coding in R, Python & Stata (SEM, DID, RDD): A 100% Reproducible & Auditable Econometric Workflow",
-      zh: "AI 辅助 R / Python / Stata 实证编程（SEM、DID、RDD）：确保 100% 可复现的计量审计规程",
+      vi: "Kiểm tra mã R, Python và Stata do AI viết trước khi tin vào kết quả",
+      en: "Auditing AI-generated R, Python and Stata before trusting results",
+      zh: "如何审查人工智能生成的统计代码"
+    },
+    keywords: {
+      vi: "tái lập, mã nguồn, dữ liệu thiếu, kiểm thử, ước lượng",
+      en: "reproducibility, code, missing data, testing, estimation",
+      zh: "可复现性, 代码, 缺失数据, 测试, 估计"
+    },
+    revisionNote: {
+      vi: "Đã bỏ cam kết tái lập 100% và tách kiểm thử mã khỏi đánh giá thiết kế nghiên cứu.",
+      en: "Removed the 100% reproducibility guarantee and separated code tests from design checks.",
+      zh: "撤回百分之百复现承诺，区分代码测试与设计评估。"
     },
     abstractSummary: {
-      vi: "Hướng dẫn tận dụng LLM để tăng tốc viết mã phân tích thống kê bằng R (`lavaan`, `fixest`), Python (`statsmodels`, `pyfixest`) và Stata mà không dính lỗi hàm bịa (hallucinated packages), sai tham số mặc định hay rò rỉ dữ liệu.",
-      en: "How to accelerate R (`lavaan`, `fixest`), Python (`statsmodels`), and Stata coding with LLMs while eliminating hallucinated packages, silent default-option bugs, and non-reproducible scripts.",
-      zh: "详解如何借助大模型加速 R（`lavaan`、`fixest`）、Python 与 Stata 实证代码开发，同时规避虚构函数包、隐蔽默认参数陷阱及不可复现脚本问题。",
+      vi: "Bảng hồi quy có 920 quan sát trong khi tệp khảo sát có 1.000 dòng. Trước khi diễn giải hệ số, hãy truy xem 80 dòng mất ở bước nối bảng, xử lý giá trị thiếu hay chọn mẫu.",
+      en: "A regression uses 920 of 1,000 survey rows. Trace the missing 80 to joins, missingness or sample rules before interpreting coefficients.",
+      zh: "调查有1000行但回归只用了920行。先追查合并、缺失处理或筛选在哪一步减少了80行。"
     },
     directAnswer: {
-      vi: "Dùng AI hỗ trợ viết mã R, Python hoặc Stata là một trong những ứng dụng hợp lệ và hiệu quả nhất trong nghiên cứu định lượng — với điều kiện tác giả áp dụng 4 chốt kiểm toán: (1) Không bao giờ tải dữ liệu thô nhạy cảm lên LLM (chỉ gửi cấu trúc cột `str(df)`); (2) Chạy kiểm thử trên dữ liệu mô phỏng biết trước đáp án (Unit Test); (3) Kiểm tra thủ công các tham số mặc định quan trọng (cluster SE, estimator ML/WLSMV, xử lý missing); (4) Khóa `set.seed()` và phiên bản gói trong Replication Package.",
-      en: "AI-assisted coding in R, Python, or Stata is among the highest-leverage legitimate uses of LLMs in quantitative research—provided you enforce four safeguards: (1) share only schema metadata (`str(df)`), never sensitive raw data; (2) validate scripts on synthetic data with known ground-truth parameters; (3) audit silent defaults (clustered SEs, WLSMV vs. ML, missing-data handling); and (4) lock `set.seed()` and package versions.",
-      zh: "用 AI 辅助编写 R、Python 或 Stata 代码是定量研究中最具杠杆效应的合规用法，前提是落实四道审计防线：（1）仅提供数据结构摘要（`str(df)`），不上传敏感原始数据；（2）用已知真值的仿真数据对代码做单元测试；（3）逐项核查默认参数（聚类标准误、ML/WLSMV、缺失值处理）；（4）锁定随机种子 `set.seed()` 与依赖包版本。",
+      vi: "Hãy tính trước một kết quả nhỏ bằng tay, chạy mã trên dữ liệu thử và kiểm tra số dòng qua từng bước. Sau đó dựng lại bảng kết quả từ đầu trong môi trường sạch. Một quy trình chạy ổn định vẫn có thể ước lượng sai đại lượng nghiên cứu.",
+      en: "Calculate a small example by hand, run the code on test data and check row counts at each step. Then rebuild the table in a clean environment. A stable workflow can still estimate the wrong quantity.",
+      zh: "先手算小例子，在测试数据上运行代码并逐步核对行数，再在干净环境重建结果表。稳定运行仍可能估错目标。"
     },
     executiveTakeaways: [
       {
-        vi: "Lỗi nguy hiểm nhất của AI khi viết code thống kê không phải là lỗi cú pháp (vì máy sẽ báo đỏ ngay), mà là code CHẠY MƯỢT NHƯNG SAI NGẦM GIẢ ĐỊNH (vd: quên cluster sai số chuẩn theo doanh nghiệp hoặc dùng TWFE cũ cho Staggered DID).",
-        en: "The deadliest AI coding bug is not a syntax error (which crashes loudly), but silent statistical misspecification—such as omitting firm-clustered SEs or using biased TWFE on staggered DID.",
-        zh: "AI 编程最致命的隐患不是报错的语法错误，而是“顺利运行却暗藏方法设定错误”——如漏加企业层面聚类标准误或在交错 DID 中误用传统 TWFE。",
+        vi: "Tính tay một trường hợp đã biết.",
+        en: "Hand-check a known case.",
+        zh: "手算已知案例。"
       },
       {
-        vi: "Luôn chạy kiểm thử Recovery Test (sinh dữ liệu giả với hệ số β_true = 0.50 rồi chạy code AI viết xem có ước lượng lại đúng 0.50 không).",
-        en: "Always run a parameter-recovery test on simulated data (e.g., true beta = 0.50) to verify the AI-generated script recovers the exact target estimand.",
-        zh: "务必执行参数还原测试（用真值 β = 0.50 构造仿真数据，验证 AI 编写的脚本能否准确还原该系数）。",
+        vi: "Kiểm tra mã định danh khi nối dữ liệu.",
+        en: "Audit identifiers across joins.",
+        zh: "合并时核查标识符。"
       },
+      {
+        vi: "Phân biệt tái lập bảng với xác nhận mô hình.",
+        en: "Separate table reproduction from model validation.",
+        zh: "区分表格复现与模型验证。"
+      }
     ],
     comparisonTable: {
       caption: {
-        vi: "Bảng 1. Các Lỗi Ngầm Phổ biến khi Dùng AI Viết Code Thống kê & Cách Kiểm toán",
-        en: "Table 1. Common Silent Bugs in AI-Generated Statistical Code & Audit Remedies",
-        zh: "表 1. AI 生成实证统计代码中的常见隐蔽错误与审计对策",
+        vi: "Bảng 1. Rủi ro và cách kiểm tra",
+        en: "Table 1. Risks and checks",
+        zh: "表1 风险与核查"
       },
       headers: [
-        { vi: "Phương pháp", en: "Method", zh: "实证方法" },
-        { vi: "Lỗi ngầm AI hay mắc", en: "Typical Silent AI Bug", zh: "AI 常见隐蔽错误" },
-        { vi: "Chốt kiểm toán bắt buộc", en: "Mandatory Verification Check", zh: "强制核查项" },
+        {
+          vi: "Khâu",
+          en: "Stage",
+          zh: "环节"
+        },
+        {
+          vi: "Rủi ro",
+          en: "Risk",
+          zh: "风险"
+        },
+        {
+          vi: "Cách kiểm tra",
+          en: "Check",
+          zh: "核查方法"
+        }
       ],
       rows: [
         [
-          { vi: "CB-SEM (`lavaan`)", en: "CB-SEM (`lavaan`)", zh: "协方差结构方程 CB-SEM（`lavaan`）" },
-          { vi: "Dùng mặc định `ML` cho dữ liệu Likert lệch nặng thay vì `MLR` / `WLSMV`", en: "Defaults to `ML` on skewed ordinal items instead of `MLR` / `WLSMV`", zh: "在偏态定序量表上默认使用 `ML` 而非 `MLR`/`WLSMV`" },
-          { vi: "Kiểm tra `estimator = 'MLR'`, `missing = 'fiml'`", en: "Verify `estimator = 'MLR'`, `missing = 'fiml'`", zh: "显式核验 `estimator = 'MLR'` 与 `missing = 'fiml'`" },
+          {
+            vi: "Dữ liệu",
+            en: "Data",
+            zh: "数据"
+          },
+          {
+            vi: "Loại dòng âm thầm",
+            en: "Silent exclusions",
+            zh: "无提示排除"
+          },
+          {
+            vi: "Đối chiếu mẫu số",
+            en: "Reconcile denominators",
+            zh: "核对分母"
+          }
         ],
         [
-          { vi: "Staggered DID (`fixest` / `did`)", en: "Staggered DID (`fixest` / `did`)", zh: "交错 DID（`fixest` / `did`）" },
-          { vi: "Chạy TWFE cổ điển bỏ qua trọng số âm khi hiệu ứng dị biệt theo thời gian", en: "Runs naive TWFE ignoring negative-weight bias under staggered rollout", zh: "套用传统 TWFE 忽略交错处理下的负权重偏差" },
-          { vi: "Kiểm tra Sun & Abraham (`sunab`) hoặc Callaway & Sant'Anna (`att_gt`)", en: "Verify `sunab()` or `did::att_gt()` implementation", zh: "核验 `sunab()` 或 Callaway & Sant'Anna（`att_gt`）" },
+          {
+            vi: "Mã",
+            en: "Code",
+            zh: "代码"
+          },
+          {
+            vi: "Điền sai giá trị thiếu",
+            en: "Wrong imputation",
+            zh: "错误填补"
+          },
+          {
+            vi: "Chạy ca có đáp án",
+            en: "Run known-answer tests",
+            zh: "运行已知答案测试"
+          }
         ],
         [
-          { vi: "Panel FE (`feols` / `xtreg`)", en: "Panel FE (`feols` / `xtreg`)", zh: "面板固定效应（`feols` / `xtreg`）" },
-          { vi: "Bỏ sót `cluster = ~firm_id` khiến sai số chuẩn bị thu hẹp giả tạo", en: "Omits `cluster = ~firm_id`, artificially shrinking SEs", zh: "遗漏 `cluster = ~firm_id` 导致标准误被人为低估" },
-          { vi: "Kiểm tra rõ cấp độ cluster khớp với cấp độ can thiệp", en: "Match cluster level strictly to treatment assignment level", zh: "确保聚类层级与政策干预分配层级严格一致" },
-        ],
-      ],
+          {
+            vi: "Thiết kế",
+            en: "Design",
+            zh: "设计"
+          },
+          {
+            vi: "Hiệu ứng khác biệt",
+            en: "Heterogeneous effects",
+            zh: "效应异质性"
+          },
+          {
+            vi: "Đọc lại giả định nhận dạng",
+            en: "Revisit identifying assumptions",
+            zh: "复核识别假设"
+          }
+        ]
+      ]
     },
     sections: [
       {
-        id: "reproducible-replication-package",
+        id: "evidence",
         heading: {
-          vi: "1. Đóng gói Replication Package Chuẩn Q1 (AEA / OSF) khi Có AI Hỗ trợ",
-          en: "1. Packaging a Q1-Ready Replication Archive (AEA / OSF Standard)",
-          zh: "1. 面向 Q1 期刊（AEA / OSF 标准）打包可复现代码归档",
+          vi: "Ba lớp kiểm tra một bảng hồi quy",
+          en: "Three checks on a regression table",
+          zh: "回归表的三层检查"
         },
         leadAnswer: {
-          vi: "Một gói mã tái lập chuẩn tạp chí kinh tế/quản trị Q1 phải chạy mượt từ đầu đến cuối chỉ bằng 1 file điều phối (`00_master.R` hoặc `run_all.py`) mà không cần chỉnh đường dẫn thủ công, kèm tệp `README.md`, tệp khóa phiên bản (`renv.lock` / `requirements.txt`) và `set.seed()` cố định cho mọi phép Bootstrap.",
-          en: "A Q1-ready replication package executes end-to-end from a single master script (`00_master.R` or `run_all.py`) with relative paths, a clear `README.md`, locked dependencies (`renv.lock` / `requirements.txt`), and explicit `set.seed()` for all bootstraps.",
-          zh: "符合 Q1 规范的可复现代码包应通过单一主控脚本（`00_master.R` 或 `run_all.py`）使用相对路径一键跑通，附带 `README.md`、依赖锁文件（`renv.lock` / `requirements.txt`）及所有 Bootstrap 的固定随机种子。",
+          vi: "Tách ba câu hỏi. Mã có chạy đến cuối không? Kết quả có khớp đặc tả đã viết không? Đặc tả đó có trả lời câu hỏi khoa học không? Nhật ký chạy giải đáp phần đầu, còn hai phần sau cần phép thử và lập luận.",
+          en: "Separate execution, fidelity to a written specification and scientific suitability. Logs address execution. The other questions need tests and substantive reasoning.",
+          zh: "区分能否执行、是否符合书面设定和能否回答科学问题。运行日志只说明执行情况，后两项需测试和论证。"
         },
         paragraphs: [
           {
-            vi: "Khi nộp bài, bạn không nên để nguyên các đoạn chú thích dài dòng do AI sinh ra mà không hiểu rõ. Hãy yêu cầu AI viết kèm các câu lệnh `stopifnot()` / `assert` kiểm tra số quan sát trước và sau khi ghép bảng (`merge`/`join`) để phát hiện sớm lỗi nhân đôi dòng (many-to-many join).",
-            en: "Strip verbose boilerplate AI comments and instead add `stopifnot()` / `assert` checks verifying row counts before and after joins to catch silent many-to-many duplications.",
-            zh: "清理冗长的 AI 模板注释，转而添加 `stopifnot()` / `assert` 断言语句，在数据合并前后核验样本行数，杜绝静默的多对多重复行错误。",
+            vi: "Hướng dẫn về thực hành tính toán khoa học đề xuất tổ chức dữ liệu và ghi lại các bước xử lý. Có thể vận dụng bằng cách tách thư mục dữ liệu gốc, mã nguồn và kết quả, rồi dùng một lệnh gọi toàn bộ quy trình (Wilson et al., 2017).",
+            en: "Scientific computing guidance recommends organized data and documented processing. One implementation separates raw data, scripts and outputs under a single entry point (Wilson et al., 2017).",
+            zh: "科学计算指南建议组织数据并记录处理步骤。可分别保存原始数据、脚本和输出，再用一个入口执行。 (Wilson et al., 2017)"
           },
-        ],
+          {
+            vi: "Với nghiên cứu sự kiện có thời điểm can thiệp khác nhau, Sun và Abraham chỉ ra hệ số ở một thời điểm có thể lẫn hiệu ứng của thời điểm khác khi tác động không đồng nhất. Chạy lại cùng mã không giải quyết vấn đề nhận dạng này (Sun & Abraham, 2021).",
+            en: "In staggered event studies, heterogeneous effects can contaminate a lead or lag with effects from other periods. Rerunning the same specification cannot resolve identification (Sun & Abraham, 2021).",
+            zh: "分期干预的事件研究中，异质效应可能使某期系数混入其他时期的影响。重跑无法解决识别问题。 (Sun & Abraham, 2021)"
+          }
+        ]
       },
+      {
+        id: "example",
+        heading: {
+          vi: "Ví dụ mô phỏng",
+          en: "Worked example with simulated data",
+          zh: "模拟案例"
+        },
+        leadAnswer: {
+          vi: "Ba giá trị là 10, thiếu và 20. Trung bình trên hai dòng quan sát được bằng 15. Mã tự đổi ô thiếu thành 0 cho trung bình 10. Cả hai đều chạy được. Muốn chọn cách tính, phải biết ô trống đại diện cho không phát sinh hay chưa được ghi nhận.",
+          en: "For 10, missing and 20, the observed mean is 15. Replacing missing with zero gives 10. Both run. Decide whether a blank means no event or no measurement.",
+          zh: "数据为10、缺失、20，观测均值15，缺失填零后为10。需分清空白表示未发生还是未记录。"
+        },
+        paragraphs: [
+          {
+            vi: "Một phép nối còn có thể giữ nguyên tổng số dòng mà vẫn làm sai mẫu. Nếu mất một mã A và nhân đôi mã B, tổng số không đổi. Hãy so tập mã trước và sau cùng số lần xuất hiện của từng mã. Với dữ liệu bảng, dùng cặp mã cá nhân và thời điểm.",
+            en: "A join can lose A and duplicate B without changing the total. Compare unique identifiers and their multiplicities. For panels use person–time keys.",
+            zh: "合并可能丢掉甲又重复乙，总行数不变。核对编号集合和频次，面板数据可用个人与时间联合键。"
+          }
+        ]
+      },
+      {
+        id: "application",
+        heading: {
+          vi: "Cách áp dụng và giới hạn",
+          en: "Application and limits",
+          zh: "应用与局限"
+        },
+        leadAnswer: {
+          vi: "Với biến x, thử mean(x, na.rm = TRUE) trong R, df[\"x\"].mean(skipna=True) trong pandas hoặc summarize x, meanonly rồi xem r(N) và r(mean) trong Stata. Trên bộ thử, yêu cầu đồng thời n = 2 và trung bình = 15. Thêm một ca toàn giá trị thiếu để thử cảnh báo.",
+          en: "For x, try mean(x, na.rm = TRUE) in R, df[\"x\"].mean(skipna=True) in pandas, or summarize x, meanonly and inspect r(N) and r(mean) in Stata. Require n = 2 and mean = 15. Add an all-missing warning test.",
+          zh: "在R中用 mean(x, na.rm = TRUE)，在 pandas 用 df[\"x\"].mean(skipna=True)，或在 Stata 用 summarize x, meanonly 后检查 r(N) 和 r(mean)。要求有效数2、均值15，再测试全缺失情况。"
+        },
+        paragraphs: [
+          {
+            vi: "Lưu phiên bản phần mềm, thư viện, hạt giống nếu có ngẫu nhiên và quy tắc làm tròn. Chia sẻ dữ liệu mô phỏng kèm hướng dẫn truy cập hợp lệ nếu dữ liệu gốc bị hạn chế.",
+            en: "Record software, dependencies, random seeds when relevant and rounding rules. For restricted inputs share a mock dataset and lawful access instructions.",
+            zh: "记录软件、依赖、随机种子和舍入规则。原始数据受限时提供模拟数据及合规访问说明。"
+          }
+        ]
+      },
+      {
+        id: "reporting",
+        heading: {
+          vi: "Lưu bản mã thực sự đã tạo ra bảng",
+          en: "Archiving the code behind a table",
+          zh: "归档生成表格的实际代码"
+        },
+        leadAnswer: {
+          vi: "Ghi lại chính xác phiên bản chương trình bên ngoài và mô tả những phần do AI tạo hoặc sửa. Khi có thể, giữ cả bản đề xuất và bản đã chạy để thấy nhà nghiên cứu can thiệp ở đâu (EQUATOR Network, n.d.; Sandve et al., 2013).",
+          en: "Record exact external program versions and describe AI-generated or edited components. Where feasible preserve proposed and executed code so interventions are visible (EQUATOR Network, n.d.; Sandve et al., 2013).",
+          zh: "记录外部程序版本并说明工具生成或修改的部分。尽量同时保存建议稿和执行稿以显示人工干预。 (EQUATOR Network, n.d.; Sandve et al., 2013)"
+        },
+        paragraphs: [
+          {
+            vi: "Chọn một ô trong bảng cuối, ghi tên tập lệnh sinh ô đó, phiên bản dữ liệu, cột nguồn và quy tắc chọn mẫu. Nhờ đồng nghiệp chạy từ thư mục mới chỉ với tài liệu kèm theo. Nếu họ phải xin thêm một tệp trung gian, gói tái lập đang thiếu một bước hoặc thiếu mô tả quyền truy cập.",
+            en: "Trace one final cell to its script, dataset version, input columns and sample rule. Ask a colleague to start in a new folder. A missing intermediate file signals an undocumented step or access condition.",
+            zh: "追踪一个单元格的脚本、数据版本、列和筛选规则。请同事在新目录重做，若缺中间文件，应补步骤或访问说明。"
+          }
+        ]
+      },
+      {
+        id: "conclusion",
+        heading: {
+          vi: "Kết luận",
+          en: "Conclusion",
+          zh: "结论"
+        },
+        leadAnswer: {
+          vi: "Một gói tái lập hữu ích cho phép đồng nghiệp xác định bước đầu tiên tạo ra khác biệt. Kèm bảng số dòng và kết quả kỳ vọng thay vì chỉ gửi tệp mã cuối.",
+          en: "A useful package lets colleagues locate the first divergence. Include expected counts and outputs alongside scripts.",
+          zh: "复现材料应能定位首次偏差，随脚本提供预期行数和结果。"
+        },
+        paragraphs: []
+      }
     ],
     samplePrompt: {
       title: {
-        vi: "Prompt Yêu cầu AI Viết Mã R/Stata Kèm Kiểm thử Tự động (Defensive Coding)",
-        en: "Defensive Reproducible R/Stata Coding Prompt",
-        zh: "防御式可复现 R / Stata 计量编程提示词",
+        vi: "Bài tập với prompt mẫu",
+        en: "Practice prompt",
+        zh: "提示词练习"
       },
-      modelParams: "Input: Column schema ONLY (no raw rows) | Temperature: 0.0",
+      modelParams: {
+        vi: "Ghi công cụ, phiên bản, ngày chạy và thiết lập thực tế. Chỉ dùng dữ liệu được phép.",
+        en: "Record tool, version, date and actual settings. Use authorized inputs only.",
+        zh: "记录工具、版本、日期和实际设置，仅用获准数据。"
+      },
       promptText: {
-        vi: "Cấu trúc bảng dữ liệu của tôi gồm các cột: [firm_id, year, treat_year, y_roa, size, lev]. Viết mã R dùng gói `fixest` ước lượng Staggered DID theo Sun & Abraham (2021) với sai số chuẩn cluster theo `firm_id`. Yêu cầu bắt buộc: (1) Ghi rõ `set.seed(2026)`, (2) Thêm lệnh `stopifnot()` kiểm tra không trùng cặp `(firm_id, year)`, (3) Viết kèm 15 dòng kiểm thử trên dữ liệu mô phỏng với hiệu ứng thật τ = 0.05 để xác minh code ước lượng đúng.",
-        en: "My panel schema has columns: [firm_id, year, treat_year, y_roa, size, lev]. Write an R script using `fixest::sunab()` for Sun & Abraham (2021) staggered DID clustered by `firm_id`. Mandatory: (1) explicit `set.seed(2026)`, (2) `stopifnot()` asserting unique `(firm_id, year)` keys, and (3) a 15-line simulated-data recovery test with true tau = 0.05.",
-        zh: "我的面板数据结构包含字段：[firm_id, year, treat_year, y_roa, size, lev]。请用 R 的 `fixest::sunab()` 编写 Sun & Abraham（2021）交错 DID 脚本并按 `firm_id` 聚类标准误。强制要求：（1）写明 `set.seed(2026)`；（2）用 `stopifnot()` 断言 `(firm_id, year)` 无重复；（3）附带 15 行真值 τ = 0.05 的仿真数据参数还原测试。",
+        vi: "Đối chiếu [mã] với [đặc tả]. Chỉ ra bước đổi mẫu số, đề xuất ca kiểm thử nhỏ và kết quả kỳ vọng. Phân biệt dự đoán với kết quả đã chạy.",
+        en: "Compare [code] to [specification]. Identify denominator changes and propose small tests with expected results. Distinguish predictions from executed results.",
+        zh: "对照代码与设定，指出分母变化，设计小测试并列预期结果，区分预测与实测。"
       },
       hitlCheck: {
-        vi: "Chạy đoạn kiểm thử mô phỏng trước, đối chiếu phiên bản gói trong `sessionInfo()`, rồi mới chạy trên tập dữ liệu thực tế.",
-        en: "Execute the simulated recovery test first, log `sessionInfo()`, and only then run on your empirical dataset.",
-        zh: "先跑通仿真参数还原测试并记录 `sessionInfo()`，确认无误后再运行真实实证数据。",
-      },
+        vi: "Đối chiếu từng kết quả với dữ liệu đầu vào. Ghi lại lỗi và quyết định sửa của người phụ trách.",
+        en: "Check each result against the inputs. Record errors and the responsible person’s corrections.",
+        zh: "逐项核对输入，记录错误和负责人作出的修正。"
+      }
     },
     checklist: [
       {
-        vi: "Chỉ chia sẻ tên cột & kiểu dữ liệu với AI; không tải tệp CSV chứa dữ liệu mật lên LLM công cộng.",
-        en: "Shared only schema metadata with AI; never uploaded confidential CSV datasets.",
-        zh: "仅向 AI 提供字段结构，未上传涉密原始 CSV 数据集。",
+        vi: "Đối chiếu mẫu số",
+        en: "Reconcile denominators",
+        zh: "核对分母"
       },
       {
-        vi: "Đã chạy kiểm thử khôi phục tham số trên dữ liệu mô phỏng và kiểm tra lại mọi tham số mặc định.",
-        en: "Executed parameter-recovery test and audited all estimator defaults (SE clustering, missing handling).",
-        zh: "已通过仿真参数还原测试并核查所有估计量默认参数。",
+        vi: "Chạy ca có đáp án",
+        en: "Run known-answer tests",
+        zh: "运行已知答案测试"
       },
       {
-        vi: "Khóa `set.seed()` và lưu `sessionInfo()` / `requirements.txt` trong gói tái lập.",
-        en: "Locked `set.seed()` and archived `sessionInfo()` / `requirements.txt`.",
-        zh: "已锁定随机种子并归档运行环境依赖清单。",
-      },
+        vi: "Đọc lại giả định nhận dạng",
+        en: "Revisit identifying assumptions",
+        zh: "复核识别假设"
+      }
     ],
     faq: [
       {
         q: {
-          vi: "Có cần khai báo AI Disclosure nếu chỉ dùng AI sửa lỗi cú pháp R/Python?",
-          en: "Should I disclose using AI to debug R or Python analysis code?",
-          zh: "仅用 AI 调试 R 或 Python 统计代码需要披露吗？",
+          vi: "Đặt seed là đủ?",
+          en: "Is a seed enough?",
+          zh: "固定种子够吗？"
         },
         a: {
-          vi: "Một câu khai báo minh bạch ngắn gọn trong mục Methods/Acknowledgements (vd: 'LLM was used to assist R syntax debugging; all scripts were audited and executed independently by the authors') là thực hành tốt nhất theo chuẩn Open Science.",
-          en: "A concise sentence in Methods or Acknowledgements ('LLM assisted R syntax debugging; all scripts were independently audited and executed by the authors') is Open Science best practice.",
-          zh: "按照开放科学最佳实践，在方法或致谢部分加一句简短说明（“使用 LLM 辅助 R 代码语法排错，全部脚本均由作者独立审校并运行”）即可。",
-        },
+          vi: "Còn cần môi trường và phiên bản dữ liệu.",
+          en: "Record environment and data versions too.",
+          zh: "还需环境和数据版本。"
+        }
       },
       {
         q: {
-          vi: "Có nên dùng Code Interpreter của AI chạy thẳng số liệu để lấy bảng kết quả đưa vào bài báo không?",
-          en: "Should I paste statistical tables directly from an AI Code Interpreter into my manuscript?",
-          zh: "可以直接把 AI 代码解释器跑出的统计表格粘贴进论文吗？",
+          vi: "Khi nối bảng?",
+          en: "After joins?",
+          zh: "合并后查什么？"
         },
         a: {
-          vi: "Không nên dùng trực tiếp làm bản cuối. Hãy tải mã nguồn về chạy trên môi trường R/Python/Stata cục bộ có kiểm soát phiên bản gói để đảm bảo sau 2 năm khi Reviewer yêu cầu chạy lại vẫn ra đúng đến chữ số thập phân thứ 3.",
-          en: "Never rely on ephemeral cloud sandboxes for final tables. Download and re-run the script in a version-locked local R/Python/Stata environment so results reproduce identically during R&R.",
-          zh: "不建议直接作为终稿表格。应将脚本下载至锁定依赖版本的本地 R/Python/Stata 环境重新运行，确保返修阶段复现结果精确到小数点后三位。",
-        },
+          vi: "Kiểm tra khóa trùng và số dòng tăng.",
+          en: "Check duplicate keys and row inflation.",
+          zh: "检查重复键和行数膨胀。"
+        }
       },
       {
         q: {
-          vi: "Làm sao xử lý khi AI gợi ý một hàm hoặc tham số không tồn tại trong gói R?",
-          en: "How do I handle AI-hallucinated functions or arguments in R/Python packages?",
-          zh: "AI 在 R/Python 代码中编造不存在的函数或参数怎么办？",
+          vi: "Khác chữ số cuối?",
+          en: "Last digit differs?",
+          zh: "末位不同？"
         },
         a: {
-          vi: "Luôn kiểm tra tài liệu chính thức bằng `?ten_ham` trong R hoặc `help()` trong Python; dán đúng phần Usage từ tài liệu chính thức vào prompt để AI sửa lại theo đúng phiên bản gói bạn đang cài.",
-          en: "Inspect live docs via `?fn` in R or `help()` in Python and paste the official Usage signature into the prompt so the LLM writes against your exact installed version.",
-          zh: "在 R 中运行 `?函数名` 或在 Python 中运行 `help()` 查看当前安装版本的官方文档，并将真实函数签名贴入提示词供模型修正。",
-        },
-      },
+          vi: "Đặt sai số cho phép theo mục tiêu phân tích.",
+          en: "Define tolerance for the analytic purpose.",
+          zh: "按分析目标设容差。"
+        }
+      }
     ],
     keyReferences: [
       {
-        apa: "Nosek, B. A., Alter, G., Banks, G. C., Borsboom, D., Bowman, S. D., Breckler, S. J., ... & Yarkoni, T. (2015). Promoting an open research culture (TOP Guidelines). Science, 348(6242), 1422–1425.",
-        url: "https://doi.org/10.1126/science.aab2374",
+        cite: "EQUATOR Network, n.d.",
+        apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
+        url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
       },
       {
-        apa: "Sun, L., & Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. Journal of Econometrics, 225(2), 175–199.",
-        url: "https://doi.org/10.1016/j.jeconom.2020.09.006",
+        cite: "Sandve et al., 2013",
+        apa: "Sandve, G. K., Nekrutenko, A., Taylor, J., & Hovig, E. (2013). Ten simple rules for reproducible computational research. PLOS Computational Biology, 9(10), Article e1003285.",
+        url: "https://doi.org/10.1371/journal.pcbi.1003285"
       },
+      {
+        cite: "Sun & Abraham, 2021",
+        apa: "Sun, L., & Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. Journal of Econometrics, 225(2), 175–199.",
+        url: "https://doi.org/10.1016/j.jeconom.2020.09.006"
+      },
+      {
+        cite: "Wilson et al., 2017",
+        apa: "Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., & Teal, T. K. (2017). Good enough practices in scientific computing. PLOS Computational Biology, 13(6), Article e1005510.",
+        url: "https://doi.org/10.1371/journal.pcbi.1005510"
+      }
     ],
     dictionarySlugs: [
       "reproducible-research-workflow",
       "preregistered-analysis-plan-pap",
       "large-language-models-in-research",
-      "open-science-badges",
+      "open-science-badges"
     ],
     actionLabHref: "/phuong-phap-nghien-cuu/kiem-toan-csv",
     actionLabLabel: {
-      vi: "Kiểm toán Dữ liệu Trước Phân tích tại Lab CSV",
-      en: "Audit Your Dataset in CSV Forensic Lab",
-      zh: "前往 CSV 数据法医审计实验室核验数据",
-    },
+      vi: "Kiểm tra dữ liệu CSV",
+      en: "CSV audit",
+      zh: "检查数据"
+    }
   },
-
-  /* ----------------------------------------------------------------------- */
-  /* ART 11 — Category 06: Peer Review & AI Detectors                        */
-  /* ----------------------------------------------------------------------- */
   {
     id: "ai-art-11",
     slug: "dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal",
     category: "ai-publishing-review",
     paradigm: "publishing",
     level: "q1-scholar",
-    readingTimeMin: 10,
+    readingTimeMin: 5,
     publishedAt: "2026-12-29",
     updatedAt: "2026-12-30",
     title: {
-      vi: "Dùng AI Mô phỏng Phản biện Khó tính (Red-Team Reviewer 2) & Nâng cấp Thư Giải trình R&R Không Mất Giọng Học thuật",
-      en: "Red-Team Reviewer-2 Simulation with LLMs & Polishing R&R Response Letters Without Losing Authorial Voice",
-      zh: "用 AI 模拟严苛红队审稿人（Reviewer 2）及打磨 R&R 回复信而不失学者本色",
+      vi: "Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng",
+      en: "Using AI for mock review and a verifiable response letter",
+      zh: "用人工智能模拟审稿并撰写可核对的回复"
+    },
+    keywords: {
+      vi: "phản biện, thư giải trình, bản thảo, bảo mật, sửa bài",
+      en: "peer review, response letter, manuscript, confidentiality, revision",
+      zh: "同行评审, 回复信, 稿件, 保密, 修订"
+    },
+    revisionNote: {
+      vi: "Đã tách độ trùng ý kiến khỏi chất lượng phản biện và bổ sung điều kiện bảo mật.",
+      en: "Separated overlap from review quality and added confidentiality checks.",
+      zh: "区分意见重合度与审稿质量，补充保密检查。"
     },
     abstractSummary: {
-      vi: "Hướng dẫn thiết kế phiên 'Red-Teaming' trước khi nộp bản thảo để AI chỉ ra lỗ hổng logic, thiếu kiểm định độ vững và lệch mục tiêu tạp chí; đồng thời trình bày cách dùng AI biên tập giọng điệu cầu thị cho Thư Giải trình (Rebuttal Letter) chuẩn Q1.",
-      en: "A structured pre-submission Red-Teaming workflow using LLMs to expose logic gaps and missing robustness checks, plus ethical guidelines for polishing Major Revision rebuttal letters.",
-      zh: "介绍投稿前利用大模型开展红队压力测试（Red-Teaming）以提前暴露逻辑漏洞与稳健性短板，并提供合规润色大修回复信的实操策略。",
+      vi: "Phản biện yêu cầu giải thích vì sao 12 quan sát bị loại. AI viết ngay “chúng tôi đã thực hiện kiểm tra độ bền”. Câu lịch sự này tạo ra một cam kết sai nếu nhóm chưa chạy lại phân tích.",
+      en: "A reviewer asks why 12 observations were excluded. AI replies that robustness checks were performed. That courteous sentence is false if the analysis never ran.",
+      zh: "审稿人询问为何排除12条记录。模型回复已做稳健性检验。若尚未执行，礼貌措辞仍是错误陈述。"
     },
     directAnswer: {
-      vi: "Dùng LLM làm 'Phản biện Red-Team' trên chính bản thảo CỦA BẠN trước khi nộp (hoặc biên tập giọng điệu nhã nhặn cho thư giải trình R&R) hoàn toàn hợp lệ và mang lại hiệu quả vượt trội trong việc phát hiện lỗi cấu trúc sớm. Tuy nhiên, để tránh lời khen sáo rỗng (sycophancy), bạn phải ép mô hình chấm điểm theo Rubric cụ thể (Nội sinh, CMB, Đóng góp lý thuyết, JARS-Quant) và không bao giờ để AI tự bịa thêm kết quả thực nghiệm trong thư trả lời phản biện.",
-      en: "Using an LLM to red-team your OWN pre-submission manuscript—or to soften defensive tone in an R&R response letter—is fully ethical and highly effective. To defeat LLM sycophancy, force scoring against an explicit methodological rubric (endogeneity, CMB, theoretical hook, JARS-Quant) and never let AI invent new empirical claims in your rebuttal.",
-      zh: "在投稿前用大模型对自己的手稿进行“红队审稿”或在返修时优化回复信的礼貌语气完全合规且高效。为破除大模型的迎合夸赞倾向，须强制其按显性方法论量表（内生性、CMB、理论贡献、JARS-Quant）逐项挑刺，且严禁让 AI 在回复信中虚构新的实证结果。",
+      vi: "Hãy dùng bản thảo mà bạn có quyền xử lý để thử tìm lỗ hổng lập luận. Với mỗi góp ý, đối chiếu văn bản gốc, quyết định sửa hay giải thích và ghi vị trí thay đổi. Trong thư giải trình, chỉ xác nhận những việc đã hoàn thành.",
+      en: "Use only material you are authorized to process. Check each criticism against the text, decide whether to revise or explain, and locate the change. Claim only completed work in the response letter.",
+      zh: "仅使用获准处理的材料。逐条核对意见，决定修改还是解释，标出位置。回复信只能确认已完成的工作。"
     },
     executiveTakeaways: [
       {
-        vi: "Nếu chỉ hỏi 'Bài này hay không?', LLM sẽ khen lịch sự; hãy hỏi 'Nếu bạn là Phó Tổng biên tập tạp chí Q1 đang phải loại 85% bản thảo, hãy liệt kê 5 lý do chí mạng nhất để Desk-Reject bài này'.",
-        en: "Asking 'Is my paper good?' triggers sycophantic praise; instead prompt: 'As an Associate Editor rejecting 85% of submissions, list the 5 strongest methodological reasons to desk-reject this manuscript.'",
-        zh: "切忌问“这篇文章写得怎么样”（会触发空洞夸赞），应问“作为拒稿率 85% 的 Q1 副主编，请列出直接初审拒稿的 5 个最致命方法学硬伤”。",
+        vi: "Góp ý mô phỏng cần kiểm chứng.",
+        en: "Verify simulated criticism.",
+        zh: "核实模拟意见。"
       },
       {
-        vi: "Cảnh báo bảo mật: Chỉ Red-Team bản thảo CỦA CHÍNH BẠN (không bao giờ tải thư phản biện chứa thông tin mật của tạp chí nếu NXB cấm, hãy tóm tắt lại ý chính của phản biện trước khi nhờ biên tập giọng văn).",
-        en: "Confidentiality check: Red-team only your own manuscript; summarize reviewer comments in your own words rather than pasting confidential editorial letters verbatim if journal policy restricts it.",
-        zh: "保密核查：仅对本人手稿做红队测试；若期刊禁止上传审稿意见原文，应先自行概括审稿要点再请 AI 润色回复语气。",
+        vi: "Mỗi thay đổi cần một vị trí cụ thể.",
+        en: "Locate each revision precisely.",
+        zh: "标明每处修改。"
       },
+      {
+        vi: "Giữ kín nhận xét chưa được phép chia sẻ.",
+        en: "Protect confidential reviews.",
+        zh: "保护保密评语。"
+      }
     ],
     comparisonTable: {
       caption: {
-        vi: "Bảng 1. 4 Góc soi Red-Team Hiệu quả nhất Trước Khi Nộp Bản thảo Q1",
-        en: "Table 1. Four High-Impact Pre-Submission Red-Teaming Lenses",
-        zh: "表 1. 投稿前最有效的四大红队模拟审稿视角",
+        vi: "Bảng 1. Rủi ro và cách kiểm tra",
+        en: "Table 1. Risks and checks",
+        zh: "表1 风险与核查"
       },
       headers: [
-        { vi: "Góc soi Red-Team", en: "Red-Team Lens", zh: "红队审查视角" },
-        { vi: "Lỗi thường phát hiện được", en: "Defects Commonly Caught", zh: "常能提前捕获的隐患" },
-        { vi: "Hành động khắc phục của Tác giả", en: "Author Remediation Action", zh: "作者修正行动" },
+        {
+          vi: "Khâu",
+          en: "Stage",
+          zh: "环节"
+        },
+        {
+          vi: "Rủi ro",
+          en: "Risk",
+          zh: "风险"
+        },
+        {
+          vi: "Cách kiểm tra",
+          en: "Check",
+          zh: "核查方法"
+        }
       ],
       rows: [
         [
-          { vi: "1. Mở bài & Khoảng trống", en: "1. Hook & Theoretical Gap", zh: "1. 引言与理论空白" },
-          { vi: "Lập luận 'chưa ai làm ở nước X', thiếu căng thẳng lý thuyết", en: "'Never tested in country X' gap, weak theoretical hook", zh: "停留在地域填补空白，缺乏理论张力" },
-          { vi: "Viết lại 3 trang đầu theo cấu trúc Hook–Tension–Contribution", en: "Rewrite intro around Hook–Tension–Contribution", zh: "按“切入—张力—贡献”重构前三页" },
+          {
+            vi: "Yêu cầu",
+            en: "Request",
+            zh: "要求"
+          },
+          {
+            vi: "Bỏ sót câu hỏi phụ",
+            en: "Missed subquestion",
+            zh: "遗漏子问题"
+          },
+          {
+            vi: "Tách ý và gán mã",
+            en: "Split and assign IDs",
+            zh: "拆分并编号"
+          }
         ],
         [
-          { vi: "2. Thiết kế & Nội sinh", en: "2. Identification & Endogeneity", zh: "2. 因果识别与内生性" },
-          { vi: "Bỏ sót biến gây nhiễu, khẳng định nhân quả từ dữ liệu cắt ngang", en: "Omitted confounders, causal verbs from cross-sectional survey", zh: "遗漏混杂变量、横截面数据误用因果动词" },
-          { vi: "Hạ giọng ngôn ngữ tương quan hoặc bổ sung IV/DID/Robustness", en: "Calibrate correlational language or add IV/DID/Robustness", zh: "校准相关性表述或补充 IV/DID/稳健性检验" },
+          {
+            vi: "Thay đổi",
+            en: "Revision",
+            zh: "修订"
+          },
+          {
+            vi: "Trang đã đổi số",
+            en: "Shifted pagination",
+            zh: "页码变化"
+          },
+          {
+            vi: "Kiểm tra bản sạch",
+            en: "Inspect the clean copy",
+            zh: "核对净稿"
+          }
         ],
         [
-          { vi: "3. Khớp Số liệu & Bảng", en: "3. Internal Consistency", zh: "3. 图表与正文一致性" },
-          { vi: "Số N, hệ số β hoặc p-value trong chữ lệch so với Bảng kết quả", en: "Mismatched N, beta, or p-values between prose and tables", zh: "正文叙述的 N、β 或 p 值与结果表不一致" },
-          { vi: "Đối chiếu thủ công 100% số liệu & chạy kiểm tra Statcheck", en: "Audit 100% of numbers manually & run Statcheck", zh: "100% 人工核对数字并运行 Statcheck" },
-        ],
-        [
-          { vi: "4. Giọng điệu Thư R&R", en: "4. R&R Tone Calibration", zh: "4. 返修回复信语气校准" },
-          { vi: "Lời giải trình mang tính phòng thủ, tranh cãi tay đôi với Reviewer", en: "Defensive or confrontational wording toward reviewers", zh: "措辞具防御性或与审稿人正面争辩" },
-          { vi: "Chuyển sang cấu trúc: Cảm ơn -> Đồng thuận/Làm rõ -> Chỉ đúng trang đã sửa", en: "Reframe as: Thank -> Clarify -> Point to exact revised page/line", zh: "改为“致谢 -> 坦诚回应 -> 标明修改页码行号”三步法" },
-        ],
-      ],
+          {
+            vi: "Phản hồi",
+            en: "Reply",
+            zh: "回复"
+          },
+          {
+            vi: "Khẳng định chưa kiểm tra",
+            en: "Unverified claim",
+            zh: "未经验证的断言"
+          },
+          {
+            vi: "Đối chiếu từng cam kết",
+            en: "Verify every commitment",
+            zh: "逐项核实承诺"
+          }
+        ]
+      ]
     },
     sections: [
       {
-        id: "anti-sycophancy-red-teaming",
+        id: "evidence",
         heading: {
-          vi: "1. Khử Thiên kiến Chiều lòng (Sycophancy) khi Mô phỏng Phản biện",
-          en: "1. Defeating LLM Sycophancy in Pre-Submission Peer Review",
-          zh: "1. 模拟审稿中如何消除大模型的“迎合赞美偏差”？",
+          vi: "Góp ý thử và yêu cầu sửa thật",
+          en: "Mock criticism and actual requests",
+          zh: "模拟意见与真实要求"
         },
         leadAnswer: {
-          vi: "Hầu hết các LLM thương mại được tinh chỉnh bằng RLHF để làm hài lòng người dùng nên có xu hướng khen ngợi bản thảo. Để biến LLM thành một Reviewer 2 thực thụ, bạn phải thiết lập ngữ cảnh phản biện đối kháng (Adversarial Framing) và cấm mô hình viết đoạn khen xã giao.",
-          en: "RLHF-tuned consumer LLMs default to polite encouragement. To turn an LLM into an incisive Reviewer 2, apply explicit adversarial framing and ban generic praise.",
-          zh: "经过 RLHF 对齐的消费级大模型默认倾向于礼貌夸赞。要让其成为犀利的 2 号审稿人，必须设定对抗式审稿语境并明确禁止客套表扬。",
+          vi: "Tách đọc phản biện thử trước khi nộp khỏi trả lời nhận xét chính thức. Bước đầu tạo giả thuyết về điểm yếu. Bước sau phải bám sát từng yêu cầu thật và các thay đổi trong phiên bản nộp lại.",
+          en: "Mock review generates hypotheses about weaknesses. A formal reply must track actual requests and changes in the resubmitted version.",
+          zh: "模拟评审提出潜在弱点，正式回复则须对应真实要求和重投稿的具体修改。"
         },
         paragraphs: [
           {
-            vi: "Lưu ý quan trọng: AI không thể thay thế phản biện từ đồng nghiệp chuyên ngành (friendly review) vì nó không nắm được lịch sử tranh luận ngầm mới nhất của từng tạp chí. Hãy coi AI Red-Team là vòng lọc kỹ thuật số 0 trước khi gửi đồng nghiệp đọc góp ý.",
-            en: "Remember that AI Red-Teaming is a 'Round 0' technical stress-test—not a replacement for friendly reviews from domain scholars who know a target journal's live editorial debates.",
-            zh: "请牢记：AI 红队模拟只是“第 0 轮”技术压力测试，不能替代熟悉目标期刊最新学术对话脉络的同行预审。",
+            vi: "Khi so sánh ý kiến GPT-4 và người phản biện, mức trùng trung bình về các điểm được nêu là 30,85% ở nhóm tạp chí Nature và 39,23% ở ICLR. Độ trùng không đo xác suất bài được chấp nhận hay tính đúng của từng nhận xét (Liang et al., 2024).",
+            en: "Average overlap between GPT-4 and human review points was 30.85% for Nature journals and 39.23% for ICLR. Overlap measures neither acceptance probability nor correctness (Liang et al., 2024).",
+            zh: "模型与人工意见的平均重合度在自然系列期刊为30.85%，在ICLR为39.23%。重合度不能表示录用率或正确性。 (Liang et al., 2024)"
           },
-        ],
+          {
+            vi: "Noble khuyến nghị trả lời đủ từng ý và để thư tự giải thích được thay đổi. Một góp ý không phù hợp vẫn đáng được giải đáp. Có thể nêu vì sao đề nghị đổi câu hỏi nghiên cứu rồi đề xuất cách làm rõ phạm vi (Noble, 2017).",
+            en: "Noble recommends complete, self-contained replies. Even an unsuitable request merits an explanation of how it changes the question and a clarification of scope (Noble, 2017).",
+            zh: "Noble建议逐条且完整地回复。即使建议不适用，也应解释它如何改变研究问题并澄清范围。 (Noble, 2017)"
+          }
+        ]
       },
+      {
+        id: "example",
+        heading: {
+          vi: "Ví dụ mô phỏng",
+          en: "Worked example with simulated data",
+          zh: "模拟案例"
+        },
+        leadAnswer: {
+          vi: "Giả sử nhật ký cho thấy 12 dòng trùng mã trong 312 dòng và nhóm đã cập nhật trang 6. Có thể trả lời “Chúng tôi đã bổ sung quy tắc giữ bản ghi đầu tiên ở trang 6. Sau khi loại 12 dòng trùng, còn 300 dòng”. Chưa có căn cứ để nói hệ số không đổi.",
+          en: "Suppose a log confirms 12 duplicates among 312 rows and page 6 was updated. Report the first-record rule on page 6 and the remaining 300 rows. Unchanged coefficients would require a separate comparison.",
+          zh: "若日志确认312行中有12行重复并已修改第6页，可说明保留首条的规则及剩余300行。系数是否不变需另行比较。"
+        },
+        paragraphs: [
+          {
+            vi: "Nếu phản biện yêu cầu kết luận nhân quả từ khảo sát cắt ngang, câu trả lời có thể nêu giới hạn về thứ tự thời gian, dẫn vị trí đã sửa từ “tác động” thành “liên hệ” và giải thích vì sao phân tích thêm không thể tự khôi phục mốc thời gian chưa đo.",
+            en: "If asked to infer causality from a cross-sectional survey, explain missing temporal order, locate the change from effect to association and state why further analysis cannot recover unmeasured timing.",
+            zh: "若要求横断面调查得出因果结论，应解释时间顺序缺失，指出把效应改为关联的位置，并说明追加分析无法补回未测时间。"
+          }
+        ]
+      },
+      {
+        id: "application",
+        heading: {
+          vi: "Cách áp dụng và giới hạn",
+          en: "Application and limits",
+          zh: "应用与局限"
+        },
+        leadAnswer: {
+          vi: "Tách mỗi nhận xét thành một yêu cầu. Gắn mã R2.1, ghi bằng chứng, người phụ trách, trạng thái và trang mới. Trước khi gửi, tìm từng câu “đã bổ sung” trong thư rồi mở đúng vị trí trong bản sạch.",
+          en: "Split comments into requests. Assign IDs such as R2.1, evidence, owner, status and revised page. Verify every claim of an addition against the clean manuscript.",
+          zh: "拆分要求，分配编号、证据、责任人、状态和新页码。提交前逐一核对净稿中声称新增的内容。"
+        },
+        paragraphs: [
+          {
+            vi: "Quyền xử lý bản thảo của nhóm không tự động bao gồm thư phản biện mật. APA có hướng dẫn riêng cho người nhận bản thảo để đánh giá. Khi chưa rõ quyền chia sẻ, giữ tài liệu trong kênh được phép và tự dựng câu hỏi tương tự (American Psychological Association, n.d.).",
+            en: "Control over your draft does not extend automatically to confidential reports. APA provides role-specific reviewer guidance. When permissions are unclear, keep materials within approved channels and invent analogous questions (American Psychological Association, n.d.).",
+            zh: "自己的稿件权限不自动涵盖保密审稿信。美国心理学会另有审稿要求。权限不明时保留在获准渠道，另拟类似问题。 (American Psychological Association, n.d.)"
+          }
+        ]
+      },
+      {
+        id: "reporting",
+        heading: {
+          vi: "Khi bản sửa có thêm nội dung do AI hỗ trợ",
+          en: "When AI contributes to the revision",
+          zh: "修订时新增人工智能辅助"
+        },
+        leadAnswer: {
+          vi: "Khi nhóm dùng công cụ để viết lại đoạn phương pháp hoặc tạo thêm phân tích, kiểm tra xem khai báo ban đầu còn đúng không. Hướng dẫn ICMJE phân biệt vai trò hỗ trợ viết và vai trò phân tích, còn GAMER gợi ý mô tả cách xác minh (EQUATOR Network, n.d.; International Committee of Medical Journal Editors, n.d.).",
+          en: "Revisit disclosure when tools revise methods prose or contribute analyses. ICMJE distinguishes writing and analysis. GAMER prompts documentation of verification (EQUATOR Network, n.d.; International Committee of Medical Journal Editors, n.d.).",
+          zh: "若工具改写方法或参与分析，应复核原声明。医学期刊指南区分写作与分析，GAMER提示记录核查过程。 (EQUATOR Network, n.d.; International Committee of Medical Journal Editors, n.d.)"
+        },
+        paragraphs: [
+          {
+            vi: "Lập hai cột cho mỗi nhận xét. Cột thứ nhất ghi hành động trong bản thảo. Cột thứ hai ghi hành động với dữ liệu hoặc mã. Sửa diễn đạt ở cột đầu không được biến thành tuyên bố đã chạy thêm mô hình ở cột sau. Kiểm tra lại cả phụ lục và thư gửi tòa soạn.",
+            en: "Use separate columns for manuscript changes and data or code changes. A wording edit cannot be reported as a new model run. Check supplements and the cover letter too.",
+            zh: "分列稿件修改与数据或代码修改。改写文字不能写成重新估计模型，同时复核附录和投稿信。"
+          }
+        ]
+      },
+      {
+        id: "conclusion",
+        heading: {
+          vi: "Kết luận",
+          en: "Conclusion",
+          zh: "结论"
+        },
+        leadAnswer: {
+          vi: "Đọc lại thư như một danh sách cam kết có địa chỉ kiểm tra. Một bất đồng được giải thích bằng bằng chứng hữu ích hơn lời đồng ý chưa có hành động.",
+          en: "Read the letter as a set of verifiable commitments. An evidenced disagreement is more useful than agreement without action.",
+          zh: "把回复信视作可核实的承诺。基于证据的异议优于尚未落实的同意。"
+        },
+        paragraphs: []
+      }
     ],
     samplePrompt: {
       title: {
-        vi: "Prompt Mô phỏng Phản biện Khó tính (Adversarial Reviewer-2 Rubric)",
-        en: "Adversarial Q1 Reviewer-2 Red-Teaming Prompt",
-        zh: "Q1 顶刊对抗式 2 号审稿人红队压力测试提示词",
+        vi: "Bài tập với prompt mẫu",
+        en: "Practice prompt",
+        zh: "提示词练习"
       },
-      modelParams: "Temperature: 0.2 | Input: Your own Abstract + Intro + Methods | Ban generic praise",
+      modelParams: {
+        vi: "Ghi công cụ, phiên bản, ngày chạy và thiết lập thực tế. Chỉ dùng dữ liệu được phép.",
+        en: "Record tool, version, date and actual settings. Use authorized inputs only.",
+        zh: "记录工具、版本、日期和实际设置，仅用获准数据。"
+      },
       promptText: {
-        vi: "Đóng vai Phản biện viên nghiêm khắc nhất (Reviewer 2) của một tạp chí Scopus Q1. KHÔNG viết lời khen xã giao. Đọc phần Mở bài & Phương pháp của tôi và xuất báo cáo gồm 4 mục: (1) 3 lỗ hổng lý thuyết/khoảng trống dễ bị Desk-Reject nhất; (2) 3 mối đe dọa nội sinh / đo lường / CMB chưa được kiểm soát; (3) Danh sách câu khẳng định đang vượt quá phạm vi dữ liệu cho phép (overclaiming); (4) Đề xuất 3 kiểm định độ vững (robustness checks) cụ thể để nâng tầm bản thảo.",
-        en: "Act as a rigorous Reviewer 2 for a Scopus Q1 journal. Skip all polite praise. Audit my attached Introduction and Methods across 4 blocks: (1) 3 theoretical/gap weaknesses risking desk rejection; (2) 3 uncontrolled endogeneity, measurement, or CMB threats; (3) exact sentences exhibiting causal overclaiming; and (4) 3 concrete robustness checks to strengthen the paper.",
-        zh: "请你扮演 Scopus Q1 期刊最严苛的 2 号审稿人，省略所有客套夸奖。请从四大维度审查我附带的引言与方法部分：（1）最易触发初审拒稿的 3 个理论或空白硬伤；（2）3 项未充分控制的内生性、测量或 CMB 威胁；（3）存在过度因果推断（overclaiming）的具体原句；（4）可显著提升稿件严谨度的 3 项稳健性检验建议。",
+        vi: "Đọc [đoạn được phép]. Nêu một phản ví dụ, câu bị ảnh hưởng và phép kiểm tra cần làm. Không viết rằng nhóm đã thực hiện phép thử.",
+        en: "Read [authorized passage]. Give one counterexample, affected sentence and needed check. Do not claim it was run.",
+        zh: "阅读获准段落，列一个反例、受影响句子和待做检验，不得声称已经完成。"
       },
       hitlCheck: {
-        vi: "Tự phân loại từng góp ý của AI thành 3 nhóm: Đúng cần sửa ngay / Đúng nhưng ngoài phạm vi (đưa vào Limitations) / AI hiểu nhầm (bỏ qua).",
-        en: "Triage every AI critique into three buckets: Valid & Fix Now / Valid Boundary (move to Limitations) / Misunderstanding (discard).",
-        zh: "将 AI 提出的每条意见分为三类：确属硬伤立即修改 / 合理边界写入局限 / 模型误判直接忽略。",
-      },
+        vi: "Đối chiếu từng kết quả với dữ liệu đầu vào. Ghi lại lỗi và quyết định sửa của người phụ trách.",
+        en: "Check each result against the inputs. Record errors and the responsible person’s corrections.",
+        zh: "逐项核对输入，记录错误和负责人作出的修正。"
+      }
     },
     checklist: [
       {
-        vi: "Đã loại bỏ toàn bộ từ ngữ khẳng định nhân quả quá đà (overclaiming) nếu thiết kế là khảo sát cắt ngang.",
-        en: "Eliminated causal overclaiming language wherever the design is cross-sectional.",
-        zh: "横截面设计中已彻底清除过度因果断言措辞。",
+        vi: "Tách ý và gán mã",
+        en: "Split and assign IDs",
+        zh: "拆分并编号"
       },
       {
-        vi: "Thư giải trình R&R trả lời từng điểm một (Point-by-Point), trích dẫn đúng số trang/dòng đã chỉnh sửa.",
-        en: "R&R letter answers point-by-point with exact revised page/line references.",
-        zh: "返修回复信逐条回应并精确标明修改后的页码与行号。",
+        vi: "Kiểm tra bản sạch",
+        en: "Inspect the clean copy",
+        zh: "核对净稿"
       },
       {
-        vi: "Không đưa thêm trích dẫn mới do AI tự gợi ý vào thư R&R mà chưa tự đọc PDF gốc.",
-        en: "Zero unverified AI-suggested citations inserted into the rebuttal letter.",
-        zh: "回复信中未加入任何未经本人精读原 PDF 的 AI 推荐文献。",
-      },
+        vi: "Đối chiếu từng cam kết",
+        en: "Verify every commitment",
+        zh: "逐项核实承诺"
+      }
     ],
     faq: [
       {
         q: {
-          vi: "Tôi có thể dùng AI để soạn toàn bộ thư trả lời phản biện (Rebuttal Letter) không?",
-          en: "Can I let AI draft my entire R&R Rebuttal Letter?",
-          zh: "可以让 AI 代写整封审稿回复信（Rebuttal Letter）吗？",
+          vi: "Phản biện hiểu sai?",
+          en: "Misreading?",
+          zh: "遇到误解？"
         },
         a: {
-          vi: "Không nên giao phần nội dung học thuật cho AI. Tác giả phải tự đưa ra lập luận phương pháp và kết quả chạy lại mô hình; AI chỉ nên giúp kiểm tra xem giọng văn có bị gay gắt hay thiếu rõ ràng không.",
-          en: "Never outsource scientific arguments to AI. Authors must supply the exact analytical reasoning and new empirical results; use AI strictly to polish clarity and diplomatic tone.",
-          zh: "切勿外包学术论证。作者必须亲自撰写方法论回应与补充实证结果，仅用 AI 校对表达清晰度与礼貌语气。",
-        },
+          vi: "Sửa câu dễ gây nhầm và chỉ rõ vị trí.",
+          en: "Clarify the ambiguous sentence and locate it.",
+          zh: "修改歧义并标位置。"
+        }
       },
       {
         q: {
-          vi: "Một bài báo tốt có nên áp dụng 100% lời khuyên của AI Red-Team không?",
-          en: "Should authors implement 100% of an AI Red-Team's suggestions?",
-          zh: "作者应该 100% 采纳 AI 红队模拟的所有修改建议吗？",
+          vi: "Hai ý kiến trái nhau?",
+          en: "Conflicting requests?",
+          zh: "意见冲突？"
         },
         a: {
-          vi: "Không. LLM đôi khi đề xuất các kiểm định không khả thi hoặc lạc khỏi khung lý thuyết gốc. Giá trị của Red-Teaming nằm ở việc buộc tác giả suy nghĩ phản biện lại chính bài viết của mình.",
-          en: "No. LLMs occasionally suggest infeasible tests or off-paradigm additions. Red-teaming works best as a cognitive mirror prompting authors to stress-test their own logic.",
-          zh: "不需要。大模型有时会提出不可行或偏离理论范式的建议。红队测试的核心价值在于促使作者以审稿视角反向检验自身逻辑。",
-        },
+          vi: "Nêu mâu thuẫn và giải thích lựa chọn với biên tập viên.",
+          en: "Explain the conflict and choice to the editor.",
+          zh: "向编辑说明冲突和选择。"
+        }
       },
       {
         q: {
-          vi: "Làm sao giữ giọng văn học thuật tự nhiên khi nhờ AI biên tập lại câu tiếng Anh?",
-          en: "How do I preserve natural scholarly voice when polishing English prose with AI?",
-          zh: "用 AI 润色英文学术表达时如何避免出现浓重的“AI 腔”？",
+          vi: "Thiếu phân tích?",
+          en: "Pending analysis?",
+          zh: "分析未完成？"
         },
         a: {
-          vi: "Yêu cầu AI chỉ sửa lỗi ngữ pháp & độ mạch lạc (minimal edit), cấm dùng các từ sáo rỗng đặc trưng của AI (như 'delve into', 'tapestry', 'pivotal landscape', 'underscores the paramount importance') và luôn đối chiếu diff từng câu.",
-          en: "Request minimal grammar/clarity edits, explicitly ban stereotypical LLM cliches ('delve into', 'tapestry', 'pivotal landscape'), and review sentence-level diffs manually.",
-          zh: "指令要求“最小幅度修改”（仅修正语法与流畅度），明确禁用典型 AI 套词（如 delve into、tapestry、pivotal landscape），并逐句对比修订差异。",
-        },
-      },
+          vi: "Ghi đang chờ cho đến khi có kết quả.",
+          en: "Keep it pending until results exist.",
+          zh: "有结果前标为待办。"
+        }
+      }
     ],
     keyReferences: [
       {
-        apa: "Liang, W., Zhang, Y., Cao, H., Wang, B., Ding, D. Y., Yang, X., ... & Zou, J. (2024). Can large language models provide useful feedback on research papers? A large-scale empirical analysis. NEJM AI, 1(8), AIoa2400196.",
-        url: "https://doi.org/10.1056/AIoa2400196",
+        cite: "American Psychological Association, n.d.",
+        apa: "American Psychological Association. (n.d.). APA Journals policy on generative AI: Additional guidance. Retrieved December 30, 2026, from",
+        url: "https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai"
       },
+      {
+        cite: "EQUATOR Network, n.d.",
+        apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
+        url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.",
+        apa: "International Committee of Medical Journal Editors. (n.d.). Defining the role of authors and contributors. Retrieved December 30, 2026, from",
+        url: "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"
+      },
+      {
+        cite: "Liang et al., 2024",
+        apa: "Liang, W., Zhang, Y., Cao, H., Wang, B., Ding, D. Y., Yang, X., Vodrahalli, K., He, S., Smith, D. S., Yin, Y., McFarland, D. A., & Zou, J. (2024). Can large language models provide useful feedback on research papers? A large-scale empirical analysis. NEJM AI, 1(8), AIoa2400196.",
+        url: "https://doi.org/10.1056/AIoa2400196"
+      },
+      {
+        cite: "Noble, 2017",
+        apa: "Noble, W. S. (2017). Ten simple rules for writing a response to reviewers. PLOS Computational Biology, 13(10), Article e1005730.",
+        url: "https://doi.org/10.1371/journal.pcbi.1005730"
+      }
     ],
     dictionarySlugs: [
       "llm-as-a-judge",
       "ai-disclosure-statement",
       "human-in-the-loop-ai",
-      "citation-misattribution-faithfulness",
+      "citation-misattribution-faithfulness"
     ],
     actionLabHref: "/phuong-phap-nghien-cuu/soan-phuong-phap",
     actionLabLabel: {
-      vi: "Luyện Phản biện R2 tại Studio Soạn Phương pháp",
-      en: "Practice Reviewer-2 Defense in Methods Studio",
-      zh: "前往方法写作与 R2 答辩工作室实战演练",
-    },
+      vi: "Soạn phần phương pháp",
+      en: "Methods writing",
+      zh: "方法写作"
+    }
   },
-
-  /* ----------------------------------------------------------------------- */
-  /* ART 12 — Category 06: Peer Review & AI Detectors                        */
-  /* ----------------------------------------------------------------------- */
   {
     id: "ai-art-12",
     slug: "phat-hien-van-ban-ai-va-sai-so-duong-tinh-gia-o-tac-gia-esl",
     category: "ai-publishing-review",
     paradigm: "publishing",
     level: "undergrad",
-    readingTimeMin: 9,
+    readingTimeMin: 5,
     publishedAt: "2026-12-29",
     updatedAt: "2026-12-30",
     title: {
-      vi: "Bộ dò Văn bản AI (AI Detectors) & Sai số Dương tính Giả với Tác giả Không phải Bản ngữ (ESL): Cách Bảo vệ Bản thảo Minh bạch",
-      en: "AI Text Detectors & False-Positive Bias Against Non-Native English (ESL) Scholars: How to Protect Your Manuscript",
-      zh: "AI 文本检测器对非英语母语（ESL）学者的假阳性偏见及透明自证指南",
+      vi: "Khi bộ dò AI gắn cờ một bài viết tiếng Anh, cần kiểm tra điều gì?",
+      en: "What to check when an AI detector flags an English paper",
+      zh: "英文论文被人工智能检测器标记后如何核查"
+    },
+    keywords: {
+      vi: "dương tính giả, bộ dò AI, tỷ lệ nền, tiếng Anh, công bằng",
+      en: "false positives, AI detection, base rates, English, fairness",
+      zh: "假阳性, 人工智能检测, 基础率, 英语, 公平性"
+    },
+    revisionNote: {
+      vi: "Đã phân biệt hai mẫu số của sai số và giới hạn kết luận theo bộ dữ liệu đánh giá.",
+      en: "Distinguished the two error denominators and limited conclusions to evaluated datasets.",
+      zh: "区分两种误差的分母，限定证据适用范围。"
     },
     abstractSummary: {
-      vi: "Phân tích nghiên cứu của Liang et al. (2023, Patterns) chứng minh các bộ dò văn bản AI gắn cờ nhầm tới 61% bài viết tiếng Anh của tác giả không phải bản ngữ (ESL), đồng thời cung cấp bộ 4 bằng chứng quy trình (Version History & Audit Trail) giúp sinh viên và học giả tự bảo vệ mình trước hội đồng và ban biên tập.",
-      en: "Reviews Liang et al. (2023, Patterns) showing widespread AI-detector false positives against non-native English writers, paired with a 4-layer Version-History defense protocol for scholars.",
-      zh: "解读 Liang 等（2023, Patterns）揭示 AI 检测器对非英语母语作者高达 61% 误报率的实证研究，并提供四重版本轨迹自证策略，助力师生从容应对审稿与学位审查。",
+      vi: "Báo cáo hiển thị 70%. Con số này có thể mô tả tỷ lệ văn bản thuộc diện được đánh giá mà công cụ đánh dấu. Không thể tự đổi nó thành “70% khả năng tác giả gian lận” khi chưa biết định nghĩa và cách hiệu chuẩn.",
+      en: "A displayed 70% might describe the share of eligible text flagged. It cannot be read as a 70% probability of misconduct without knowing the definition and calibration.",
+      zh: "界面上的70%可能表示被标记文本占比。未了解定义与校准前，不能解读为作者有70%的概率违规。"
     },
     directAnswer: {
-      vi: "Các bộ dò văn bản AI (Turnitin AI, GPTZero, Originality.ai) dựa vào độ hỗn loạn (perplexity) và độ biến thiên câu (burstiness) nên thường xuyên gắn cờ nhầm các văn bản học thuật viết chuẩn mực của tác giả không phải bản ngữ (ESL) — tỷ lệ dương tính giả lên tới 61,3% trong thử nghiệm của Liang et al. (2023, Patterns). Do đó, cách bảo vệ bền vững nhất không phải là chạy các công cụ 'làm mờ AI', mà là lưu dấu vết soạn thảo tự nhiên (Google Docs/Word Track Changes, Git/Overleaf history, dữ liệu gốc và khai báo AI minh bạch).",
-      en: "AI text detectors rely on low perplexity and uniform burstiness, causing severe false-positive bias against non-native English (ESL) writers—flagging up to 61.3% of authentic ESL essays in Liang et al. (2023, Patterns). Rather than using sketchy 'AI humanizers,' scholars should maintain verifiable drafting trails (Google Docs/Word version history, Git/Overleaf logs, raw data, and transparent AI disclosure).",
-      zh: "AI 文本检测器依赖困惑度（perplexity）与句式突发性（burstiness），极易将非英语母语（ESL）学者工整规范的学术写作误判为 AI 生成——Liang 等（2023, Patterns）实测误报率高达 61.3%。最可靠的应对之道绝非使用劣质“降 AI 工具”，而是留存完整的写作演进轨迹（Google Docs/Word 版本历史、Git/Overleaf 提交记录、原始数据及透明 AI 披露）。",
+      vi: "Một cảnh báo cần được xem xét cùng quy định của đơn vị, bản nháp và lịch sử viết. Trước khi suy luận về tác giả, hãy tìm hiểu công cụ đo gì, được thử trên nhóm nào và có thể báo sai bao nhiêu trường hợp trong bối cảnh tương tự.",
+      en: "Review a flag alongside institutional rules, drafts and writing history. Before drawing conclusions about authorship, check what the tool measures, which groups it was tested on and how often it errs in comparable settings.",
+      zh: "结合机构规定、草稿及写作记录审查标记。判断作者身份前应查明工具测量对象、验证人群和相似场景中的误差。"
     },
     executiveTakeaways: [
       {
-        vi: "Các trường đại học hàng đầu (Vanderbilt, Northwestern, MIT) đã ngừng dựa đơn độc vào điểm số AI Detector làm bằng chứng kỷ luật vì sai số dương tính giả cao ở sinh viên quốc tế.",
-        en: "Leading universities have cautioned against treating AI-detector percentages as standalone misconduct evidence due to high ESL false-positive rates.",
-        zh: "多所世界顶尖高校已明确警示不得将 AI 检测百分比作为学术不端认定的单一证据，因其对国际学生存在显著误报偏见。",
+        vi: "Đọc định nghĩa trước khi giải thích điểm.",
+        en: "Define the score first.",
+        zh: "先明确分数定义。"
       },
       {
-        vi: "Tuyệt đối tránh các công cụ 'AI Humanizer' trôi nổi: chúng thường làm méo thuật ngữ khoa học, chèn từ đồng nghĩa ngô nghê và phá hỏng logic học thuật của bài báo.",
-        en: "Avoid commercial 'AI Humanizer' spinners: they corrupt technical terminology, distort statistical claims, and degrade scholarly readability.",
-        zh: "切勿使用市面上的“AI 降重/人性化改写器”，此类工具常篡改专业术语、扭曲统计含义并破坏学术行文逻辑。",
+        vi: "Phân biệt tỷ lệ báo nhầm với tỷ lệ sai trong nhóm cảnh báo.",
+        en: "Distinguish false-positive rate from false discovery proportion.",
+        zh: "区分假阳性率与标记中误报比例。"
       },
+      {
+        vi: "Cho người viết cơ hội giải thích bằng chứng.",
+        en: "Give writers a chance to explain.",
+        zh: "给予作者解释机会。"
+      }
     ],
     comparisonTable: {
       caption: {
-        vi: "Bảng 1. 4 Lớp Bằng chứng Bảo vệ Quyền Tác giả Minh bạch Trước Nghi vấn AI Detector",
-        en: "Table 1. Four-Layer Authorship Provenance Protocol Against False-Positive AI Flags",
-        zh: "表 1. 应对 AI 检测假阳性误报的四层原创举证体系",
+        vi: "Bảng 1. Rủi ro và cách kiểm tra",
+        en: "Table 1. Risks and checks",
+        zh: "表1 风险与核查"
       },
       headers: [
-        { vi: "Lớp Bằng chứng", en: "Provenance Layer", zh: "举证层级" },
-        { vi: "Cách lưu trữ thực tế", en: "How to Maintain It", zh: "日常留存方式" },
-        { vi: "Giá trị giải trình trước Hội đồng / NXB", en: "Evidentiary Value", zh: "对答辩委员会 / 主编的证明力" },
+        {
+          vi: "Khâu",
+          en: "Stage",
+          zh: "环节"
+        },
+        {
+          vi: "Rủi ro",
+          en: "Risk",
+          zh: "风险"
+        },
+        {
+          vi: "Cách kiểm tra",
+          en: "Check",
+          zh: "核查方法"
+        }
       ],
       rows: [
         [
-          { vi: "1. Lịch sử phiên bản (Drafting Trail)", en: "1. Drafting Version History", zh: "1. 写作版本演进轨迹" },
-          { vi: "Soạn trên Google Docs / Word OneDrive / Overleaf Git", en: "Draft in Google Docs, Word OneDrive, or Overleaf Git", zh: "在 Google Docs、Word 云端或 Overleaf Git 中写作" },
-          { vi: "Chứng minh quá trình viết tăng dần qua nhiều ngày/tuần", en: "Demonstrates organic multi-week iterative writing", zh: "直观证明跨越多周的渐进式思考与修改过程" },
+          {
+            vi: "Điểm số",
+            en: "Score",
+            zh: "分数"
+          },
+          {
+            vi: "Nhầm đơn vị đo",
+            en: "Wrong scale",
+            zh: "尺度误读"
+          },
+          {
+            vi: "Xác định mẫu số",
+            en: "Identify denominator",
+            zh: "确定分母"
+          }
         ],
         [
-          { vi: "2. Sổ tay & Thư viện Trích dẫn", en: "2. Reference & Reading Notes", zh: "2. 文献库与精读笔记" },
-          { vi: "Thư mục Zotero + Ghi chú đọc sách/PDF gốc", en: "Zotero library + annotated primary PDFs & notes", zh: "Zotero 文献库及带批注的原始 PDF 与阅读笔记" },
-          { vi: "Xác nhận tác giả đã đọc thật nguồn gốc trích dẫn", en: "Proves direct engagement with cited literature", zh: "证实作者切实研读过每条核心引文" },
+          {
+            vi: "Cảnh báo",
+            en: "Flag",
+            zh: "标记"
+          },
+          {
+            vi: "Quy kết từ một tín hiệu",
+            en: "Single-signal attribution",
+            zh: "单一信号归因"
+          },
+          {
+            vi: "Đối chiếu bằng chứng độc lập",
+            en: "Seek independent evidence",
+            zh: "查独立证据"
+          }
         ],
         [
-          { vi: "3. Mã phân tích & Dữ liệu thô", en: "3. Raw Data & Code Logs", zh: "3. 原始数据与代码日志" },
-          { vi: "Tệp R/Python/Stata + dữ liệu thô có dấu thời gian", en: "Timestamped R/Python/Stata scripts & raw datasets", zh: "带时间戳的原始数据与可复现统计脚本" },
-          { vi: "Chứng minh 100% kết quả thực nghiệm tự thực hiện", en: "Verifies 100% genuine empirical execution", zh: "证明 100% 实证结果由作者独立运行产出" },
-        ],
-        [
-          { vi: "4. Khai báo AI Minh bạch", en: "4. Transparent AI Disclosure", zh: "4. 透明 AI 披露声明" },
-          { vi: "Ghi rõ nếu có dùng AI chỉnh ngữ pháp tiếng Anh", en: "Explicitly disclose any English copy-editing use", zh: "若使用 AI 润色英语语法，在文中如实披露" },
-          { vi: "Loại bỏ nghi ngờ che giấu ngay từ vòng sơ loại", en: "Pre-empts concealment concerns at editorial triage", zh: "在初审阶段即主动化解隐瞒质疑" },
-        ],
-      ],
+          {
+            vi: "Kết luận",
+            en: "Decision",
+            zh: "结论"
+          },
+          {
+            vi: "Bỏ qua bối cảnh viết",
+            en: "Missing context",
+            zh: "忽略写作背景"
+          },
+          {
+            vi: "Ghi giới hạn và quyền giải trình",
+            en: "Document limits and right to respond",
+            zh: "记录局限及申辩机会"
+          }
+        ]
+      ]
     },
     sections: [
       {
-        id: "why-esl-flagged",
+        id: "evidence",
         heading: {
-          vi: "1. Cơ chế gây Sai số Dương tính Giả ở Tác giả Tiếng Anh Không phải Bản ngữ",
-          en: "1. Why AI Detectors Disproportionately Flag Non-Native English Writers",
-          zh: "1. 为何 AI 检测器对非英语母语学者的误报率显著偏高？",
+          vi: "Hai câu hỏi có mẫu số khác nhau",
+          en: "Two questions with different denominators",
+          zh: "两个问题的不同分母"
         },
         leadAnswer: {
-          vi: "Học giả không phải bản ngữ (ESL) thường sử dụng vốn từ vựng học thuật tiêu chuẩn và cấu trúc câu rõ ràng, ít thành ngữ hiếm — dẫn đến chỉ số Perplexity (độ bất ngờ của từ tiếp theo) thấp hơn người bản ngữ. Vì bộ dò AI đánh đồng 'Perplexity thấp = AI viết', các bài viết ESL chất lượng cao bị gắn cờ nhầm hàng loạt.",
-          en: "Non-native English scholars rely on clean, standardized academic vocabulary and clear syntactic patterns with lower next-token perplexity. Because AI detectors equate low perplexity with machine generation, well-written ESL prose is disproportionately misclassified.",
-          zh: "非英语母语学者往往习惯使用规范的学术高频词与清晰句式，其文本困惑度（Perplexity）天然低于母语者。由于检测器将“低困惑度”等同于“机器生成”，工整的 ESL 学术文章极易遭到误伤。",
+          vi: "Tỷ lệ dương tính giả lấy số văn bản do người viết bị gắn cờ chia cho tổng số văn bản do người viết. Câu hỏi “trong các bài bị gắn cờ có bao nhiêu bài do người viết” dùng mẫu số khác. Tỷ lệ nền ảnh hưởng mạnh đến câu trả lời thứ hai.",
+          en: "The false-positive rate divides flagged human texts by all human texts. The share of human texts among flags uses a different denominator and depends on prevalence.",
+          zh: "假阳性率以全部人工文本为分母。被标记文本中人工文本的比例使用另一分母，受基础率影响。"
         },
         paragraphs: [
           {
-            vi: "Nếu khóa luận hoặc bản thảo của bạn bị gắn cờ AI bất công, hãy giữ bình tĩnh và phản hồi chuyên nghiệp: (1) Trích dẫn nghiên cứu của Liang et al. (2023, Patterns) về thiên kiến ESL; (2) Gửi kèm liên kết lịch sử phiên bản Google Docs/Overleaf và gói dữ liệu/mã gốc; (3) Sẵn sàng trình bày trực tiếp nội dung và lập luận trước hội đồng.",
-            en: "If your work receives a false-positive flag, respond calmly with evidence: (1) cite Liang et al. (2023, Patterns) on ESL detector bias; (2) share your timestamped version history and raw analysis scripts; and (3) offer an oral walkthrough of your methodology.",
-            zh: "若论文遭遇不公的 AI 误报，请冷静举证应对：（1）引用 Liang 等（2023, Patterns）关于 ESL 误报偏见的实证结论；（2）提交带时间戳的云端版本历史与原始分析脚本；（3）主动提议就研究方法与核心论证进行口头质询答辩。",
+            vi: "Liang và cộng sự so sánh 91 bài TOEFL và 88 bài của học sinh lớp 8 tại Mỹ trên bảy bộ dò. Nhiều bài TOEFL do người viết bị gắn cờ. Hai nhóm khác cả nhiệm vụ viết và bối cảnh học tập, nên cần thận trọng khi quy toàn bộ chênh lệch cho tiếng mẹ đẻ (Liang et al., 2023).",
+            en: "Seven detectors were tested on 91 TOEFL essays and 88 US eighth-grade essays. Many human TOEFL essays were flagged. Task and educational context also differed, limiting attribution to native language alone (Liang et al., 2023).",
+            zh: "七个检测器测试了91篇托福作文与88篇美国八年级作文。许多人工托福作文被标记。写作任务和教育背景也不同，不能把差异全归于母语。 (Liang et al., 2023)"
           },
-        ],
+          {
+            vi: "Trong một phép đánh giá khác với 12 công cụ công khai và hai hệ thống thương mại, các tác giả cũng ghi nhận lỗi bỏ sót văn bản do AI tạo. Một bộ dò có thể gây cả hai loại lỗi. Không thể gán kết quả năm 2023 cho mọi phiên bản hiện hành (Weber-Wulff et al., 2023).",
+            en: "A separate evaluation of 12 public tools and two commercial systems also found missed generated text. Both errors matter. Findings from 2023 cannot characterize every current version (Weber-Wulff et al., 2023).",
+            zh: "另一研究测试12个公开工具和两个商业系统，也发现漏检。两种错误都重要，2023年的结果不能代表所有现行版本。 (Weber-Wulff et al., 2023)"
+          }
+        ]
       },
+      {
+        id: "example",
+        heading: {
+          vi: "Ví dụ mô phỏng",
+          en: "Worked example with simulated data",
+          zh: "模拟案例"
+        },
+        leadAnswer: {
+          vi: "Giả sử 1.000 bài gồm 950 bài người viết và 50 bài máy tạo. Với tỷ lệ báo nhầm 4% và độ nhạy 80%, sẽ có 38 cảnh báo nhầm và 40 cảnh báo đúng. Trong 78 bài bị đánh dấu, 38/78 tức khoảng 49% là bài do người viết.",
+          en: "Suppose 950 of 1,000 essays are human and 50 generated. A 4% false-positive rate and 80% sensitivity yield 38 false and 40 true flags. Human essays account for 38/78, about 49% of flags.",
+          zh: "假设1000篇中950篇人工、50篇生成。误报率4%、敏感度80%时有38次误报和40次正确标记。78篇中约49%为人工文本。"
+        },
+        paragraphs: [
+          {
+            vi: "Giữ nguyên hai tỷ lệ lỗi trên nhưng đổi cơ cấu thành 500 bài mỗi loại. Sẽ có 20 cảnh báo nhầm và 400 cảnh báo đúng. Tỷ lệ bài người viết trong nhóm cảnh báo còn 20/420, khoảng 4,8%. Công cụ không đổi, thành phần tập bài đã đổi.",
+            en: "Keep the same rates with 500 essays in each class. There are 20 false and 400 true flags. The human share among flags falls to 20/420, about 4.8%. Only prevalence changed.",
+            zh: "维持相同比率，改为两类各500篇。误报20、正确标记400，人工文本在标记中占20/420，约4.8%。变化来自基础率。"
+          }
+        ]
+      },
+      {
+        id: "application",
+        heading: {
+          vi: "Cách áp dụng và giới hạn",
+          en: "Application and limits",
+          zh: "应用与局限"
+        },
+        leadAnswer: {
+          vi: "Lưu báo cáo gốc và định nghĩa điểm. Xác định đoạn bị nghi ngờ, đối chiếu ghi chú đọc tài liệu, các bản sửa và nguồn dẫn. Mời người viết giải thích quá trình lập luận rồi ghi nhận cả bằng chứng thuận lẫn nghịch theo thủ tục của đơn vị.",
+          en: "Preserve the original report and score definition. Compare flagged passages with research notes, revisions and citations. Invite an account of the reasoning and record evidence on both sides under local procedures.",
+          zh: "保存报告和分数定义，对照阅读笔记、版本和引文，邀请作者说明论证过程，按机构程序记录正反证据。"
+        },
+        paragraphs: [
+          {
+            vi: "Ví dụ số học giả định hai nhóm tách biệt. Bản thảo người viết có dùng hỗ trợ ngôn ngữ không nhất thiết thuộc một trong hai nhóm đó. Không tải bài chưa công bố lên dịch vụ khác để thử lại khi chưa được phép.",
+            en: "The calculation assumes distinct groups. A human draft with language assistance may fit neither. Avoid unauthorized uploads of unpublished work to other services.",
+            zh: "算例假设两类分明，人工起草后使用润色工具的稿件未必符合。未经许可不要向其他服务上传未发表稿件。"
+          }
+        ]
+      },
+      {
+        id: "reporting",
+        heading: {
+          vi: "Có thể áp dụng kết quả thử nghiệm ở nơi khác không?",
+          en: "Can a detector result travel to another setting?",
+          zh: "能否跨场景套用检测结果？"
+        },
+        leadAnswer: {
+          vi: "Nghiên cứu M4 kiểm tra nhiều nguồn sinh văn bản, lĩnh vực và ngôn ngữ. Các bộ dò gặp khó khi chuyển sang lĩnh vực hoặc mô hình chưa gặp. Cần biết bộ thử có tương đồng với bài đang xét về thể loại và ngôn ngữ hay không (Wang et al., 2024).",
+          en: "M4 examined multiple generators, domains and languages. Detectors struggled on unseen domains or generators. Check whether genre and language match the evaluated setting (Wang et al., 2024).",
+          zh: "M4研究覆盖多个生成器、领域和语言。检测器在陌生领域或模型上泛化困难，应核对体裁与语言是否匹配。 (Wang et al., 2024)"
+        },
+        paragraphs: [
+          {
+            vi: "Tách hai câu hỏi trong biên bản. Công cụ có dấu hiệu gì về văn bản? Quy định áp dụng cho phép người viết dùng hỗ trợ nào? Nếu chính sách cho phép kiểm tra ngữ pháp, bằng chứng người viết đã dùng công cụ sửa lỗi chưa chứng minh họ đã giao việc lập luận cho máy (Wiley, n.d.).",
+            en: "Separate the textual signal from what the applicable rules allow. Where grammar assistance is permitted, using it does not establish automated authorship of the argument (Wiley, n.d.).",
+            zh: "区分文本信号与适用规则。若允许语法检查，使用纠错工具不能证明论证由机器完成。 (Wiley, n.d.)"
+          }
+        ]
+      },
+      {
+        id: "conclusion",
+        heading: {
+          vi: "Kết luận",
+          en: "Conclusion",
+          zh: "结论"
+        },
+        leadAnswer: {
+          vi: "Nếu chưa có chứng cứ độc lập về hành vi vi phạm, ghi rõ kết quả chưa xác định. Mục tiêu của việc xem xét là hiểu quá trình tạo văn bản và mức tuân thủ quy định áp dụng.",
+          en: "Without independent evidence of a breach, record the finding as unresolved. Assess the writing process against the applicable rules.",
+          zh: "没有独立违规证据时应记为未确定，依据适用规则审查写作过程。"
+        },
+        paragraphs: []
+      }
     ],
     samplePrompt: {
       title: {
-        vi: "Mẫu Thư Giải trình Minh bạch khi Bản thảo bị AI Detector Gắn cờ Dương tính Giả",
-        en: "Professional Provenance Response Template for False-Positive AI Flags",
-        zh: "遭遇 AI 检测假阳性误报时的专业举证说明模板",
+        vi: "Bài tập với prompt mẫu",
+        en: "Practice prompt",
+        zh: "提示词练习"
       },
-      modelParams: "Usage: Editorial / Thesis Committee Inquiry | Attach: Version History + Raw Scripts",
+      modelParams: {
+        vi: "Ghi công cụ, phiên bản, ngày chạy và thiết lập thực tế. Chỉ dùng dữ liệu được phép.",
+        en: "Record tool, version, date and actual settings. Use authorized inputs only.",
+        zh: "记录工具、版本、日期和实际设置，仅用获准数据。"
+      },
       promptText: {
-        vi: "Kính gửi Ban Biên tập / Hội đồng: Tôi xin xác nhận toàn bộ thiết kế nghiên cứu, thu thập dữ liệu, phân tích thống kê và lập luận trong bản thảo đều do tác giả tự thực hiện. Là tác giả không sử dụng tiếng Anh như tiếng mẹ đẻ (ESL), văn phong chuẩn hóa của tôi có thể gây ra sai số dương tính giả trên công cụ dò AI (Liang et al., 2023, Patterns). Đính kèm là (1) Lịch sử phiên bản soạn thảo theo ngày, (2) Bộ mã R/Stata và dữ liệu phân tích gốc, và (3) Tuyên bố khai báo minh bạch phạm vi biên tập ngôn ngữ (nếu có).",
-        en: "Dear Editor / Committee: I confirm that all research design, data collection, statistical analysis, and scholarly arguments in this manuscript are my original work. As a non-native English (ESL) writer, standardized academic phrasing can trigger false positives on automated AI detectors (Liang et al., 2023, Patterns). Attached for full transparency are: (1) timestamped drafting version history, (2) reproducible analysis code and raw data logs, and (3) our explicit language-editing disclosure statement.",
-        zh: "尊敬的主编/答辩委员会：特此确认本文的全部研究设计、数据采集、统计分析与学术论证均由本人独立完成。作为非英语母语（ESL）作者，规范化的学术表达易触发自动化 AI 检测器的假阳性误报（Liang et al., 2023, Patterns）。为充分自证，随函附上：（1）带时间戳的云端写作版本历史；（2）可复现分析代码与原始数据日志；（3）透明的语言润色披露声明。",
+        vi: "Dựa trên [định nghĩa điểm] và [bảng đếm mô phỏng], tính hai tỷ lệ với mẫu số rõ ràng. Liệt kê dữ kiện còn thiếu. Không suy đoán danh tính.",
+        en: "Using [score definition] and [simulated counts], calculate both rates with explicit denominators. List gaps without inferring identity.",
+        zh: "根据分数定义和模拟计数计算两种比例，写明分母并列出缺失信息，不推断身份。"
       },
       hitlCheck: {
-        vi: "Luôn bật lưu lịch sử phiên bản tự động ngay từ ngày đầu mở file bản thảo để sẵn sàng bằng chứng khi cần.",
-        en: "Enable automatic cloud version history from Day 1 of drafting so provenance evidence is always ready.",
-        zh: "自建档动笔第一天起即开启云端自动版本历史，确保随时可提供完整原创轨迹。",
-      },
+        vi: "Đối chiếu từng kết quả với dữ liệu đầu vào. Ghi lại lỗi và quyết định sửa của người phụ trách.",
+        en: "Check each result against the inputs. Record errors and the responsible person’s corrections.",
+        zh: "逐项核对输入，记录错误和负责人作出的修正。"
+      }
     },
     checklist: [
       {
-        vi: "Soạn thảo bản thảo trên nền tảng có lưu lịch sử phiên bản tự động (Google Docs / OneDrive / Overleaf).",
-        en: "Drafting conducted on a platform with automatic timestamped version history.",
-        zh: "在具备自动时间戳版本历史的平台上撰写论文。",
+        vi: "Xác định mẫu số",
+        en: "Identify denominator",
+        zh: "确定分母"
       },
       {
-        vi: "Không sử dụng các công cụ 'AI Humanizer / Spinner' làm sai lệch thuật ngữ chuyên ngành.",
-        en: "Zero use of 'AI humanizer' spinners that distort scholarly terminology.",
-        zh: "未使用任何扭曲专业术语的“AI 降重/改写器”。",
+        vi: "Đối chiếu bằng chứng độc lập",
+        en: "Seek independent evidence",
+        zh: "查独立证据"
       },
       {
-        vi: "Đã đính kèm AI Disclosure minh bạch nếu có dùng công cụ hỗ trợ chỉnh ngữ pháp tiếng Anh.",
-        en: "Transparent AI disclosure attached whenever AI assisted English copy-editing.",
-        zh: "若使用 AI 辅助英语语法校对，已附透明披露声明。",
-      },
+        vi: "Ghi giới hạn và quyền giải trình",
+        en: "Document limits and right to respond",
+        zh: "记录局限及申辩机会"
+      }
     ],
     faq: [
       {
         q: {
-          vi: "Turnitin AI báo 25% có nghĩa là tôi đã đạo văn 25% không?",
-          en: "Does a 25% Turnitin AI score mean 25% of my paper is plagiarized?",
-          zh: "Turnitin 显示 25% AI 率是否意味着论文抄袭了 25%？",
+          vi: "Không bị gắn cờ thì sao?",
+          en: "No flag?",
+          zh: "没有标记？"
         },
         a: {
-          vi: "Không. Điểm số AI Detector chỉ là ước lượng xác suất thống kê về phong cách diễn đạt, KHÔNG phải bằng chứng đạo văn hay gian lận, và bản thân Turnitin cũng cảnh báo không được dùng con số này để kết luận kỷ luật mà không có bằng chứng khác.",
-          en: "No. An AI score is only a probabilistic style estimate, not proof of plagiarism or misconduct—even Turnitin cautions against using it as standalone disciplinary evidence.",
-          zh: "不是。AI 检测分值仅是对行文风格的概率估计，并非抄袭或作弊实证；Turnitin 官方亦明确提醒不得将其作为单一处分依据。",
-        },
+          vi: "Vẫn có thể có lỗi bỏ sót.",
+          en: "False negatives remain possible.",
+          zh: "仍可能漏检。"
+        }
       },
       {
         q: {
-          vi: "Dùng Grammarly sửa lỗi ngữ pháp có làm tăng điểm AI Detector không?",
-          en: "Can Grammarly's rewrite suggestions raise AI-detector scores?",
-          zh: "使用 Grammarly 改写润色会推高 AI 检测分值吗？",
+          vi: "Bản nháp có đủ không?",
+          en: "Are drafts sufficient?",
+          zh: "草稿够吗？"
         },
         a: {
-          vi: "Có thể, đặc biệt với tính năng viết lại cả câu (Grammarly Generative AI) vì nó chuẩn hóa cấu trúc câu làm giảm Perplexity. Vì vậy hãy ưu tiên sửa lỗi ngữ pháp cục bộ và giữ bản nháp trước khi chỉnh sửa.",
-          en: "Yes—especially full-sentence generative rewrites, which lower perplexity. Stick to targeted grammar fixes and keep pre-edit drafts.",
-          zh: "可能会，尤其是整句生成式改写功能会降低困惑度。建议仅做局部语法纠错并留存润色前的初稿版本。",
-        },
+          vi: "Đối chiếu thêm nguồn và lịch sử sửa.",
+          en: "Check sources and revisions too.",
+          zh: "还应核对来源和修订。"
+        }
       },
       {
         q: {
-          vi: "Tạp chí Q1 có tự động loại bài chỉ vì điểm AI Detector cao không?",
-          en: "Do Q1 journals automatically reject papers based solely on AI-detector scores?",
-          zh: "Q1 期刊会仅凭 AI 检测分值偏高就自动拒稿吗？",
+          vi: "Thiếu lịch sử phiên bản?",
+          en: "Missing versions?",
+          zh: "缺版本记录？"
         },
         a: {
-          vi: "Các nhà xuất bản lớn (Elsevier, Springer Nature, COPE) nhấn mạnh biên tập viên đánh giá dựa trên tính xác thực dữ liệu, độ khớp trích dẫn và đóng góp khoa học chứ không dựa mù quáng vào AI Detectors.",
-          en: "Major publishers (Elsevier, Springer Nature, COPE) instruct editors to evaluate data integrity, citation validity, and scientific contribution rather than relying blindly on AI detectors.",
-          zh: "各大主流出版商（Elsevier、Springer Nature、COPE）均指导编辑依据数据真实性、引文核验与学术贡献作出判断，而非盲从 AI 检测分值。",
-        },
-      },
+          vi: "Xem ghi chú, dữ liệu và lời giải thích sẵn có.",
+          en: "Consider notes, data and explanations.",
+          zh: "查看笔记、数据和说明。"
+        }
+      }
     ],
     keyReferences: [
       {
+        cite: "Liang et al., 2023",
         apa: "Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., & Zou, J. (2023). GPT detectors are biased against non-native English writers. Patterns, 4(7), 100779.",
-        url: "https://doi.org/10.1016/j.patter.2023.100779",
+        url: "https://doi.org/10.1016/j.patter.2023.100779"
       },
       {
-        apa: "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib, J., Popoola, O., ... & Waddington, L. (2023). Testing of detection tools for AI-generated text. International Journal for Educational Integrity, 19(1), 26.",
-        url: "https://doi.org/10.1007/s40979-023-00146-z",
+        cite: "Wang et al., 2024",
+        apa: "Wang, Y., Mansurov, J., Ivanov, P., Su, J., Shelmanov, A., Tsvigun, A., Whitehouse, C., Mohammed Afzal, O., Mahmoud, T., Sasaki, T., Arnold, T., Aji, A. F., Habash, N., Gurevych, I., & Nakov, P. (2024). M4: Multi-generator, multi-domain, and multi-lingual black-box machine-generated text detection. In Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Vol. 1, pp. 1369–1407). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.eacl-long.83"
       },
+      {
+        cite: "Weber-Wulff et al., 2023",
+        apa: "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib, J., Popoola, O., Šigut, P., & Waddington, L. (2023). Testing of detection tools for AI-generated text. International Journal for Educational Integrity, 19(1), Article 26.",
+        url: "https://doi.org/10.1007/s40979-023-00146-z"
+      },
+      {
+        cite: "Wiley, n.d.",
+        apa: "Wiley. (n.d.). Best practice guidelines on publishing ethics. Retrieved December 30, 2026, from",
+        url: "https://authors.wiley.com/ethics-guidelines/index.html"
+      }
     ],
     dictionarySlugs: [
       "algorithmic-bias-in-research",
       "ai-disclosure-statement",
       "text-recycling-self-plagiarism",
-      "ai-governance-research",
+      "ai-governance-research"
     ],
     actionLabHref: "/ai-nghien-cuu/cam-nang",
     actionLabLabel: {
-      vi: "Đọc Cẩm nang Đạo đức AI tại /ai-nghien-cuu/cam-nang",
-      en: "Read AI Research Ethics Playbook at /ai-nghien-cuu/cam-nang",
-      zh: "前往 AI 科研伦理手册查看更多合规指南",
-    },
-  },
+      vi: "Cẩm nang AI",
+      en: "AI handbook",
+      zh: "人工智能指南"
+    }
+  }
 ];

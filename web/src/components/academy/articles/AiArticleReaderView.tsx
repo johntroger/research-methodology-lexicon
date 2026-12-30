@@ -46,6 +46,19 @@ export default function AiArticleReaderView({
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [checkedItems, setCheckedItems] = useState<number[]>([]);
 
+  // Link only the exact author–year strings declared by this article.
+  const withCitations = (value: string) => {
+    const links = new Map(article.keyReferences.map((ref, i) => [ref.cite, i + 1]));
+    const pattern = article.keyReferences.map(({ cite }) =>
+      cite.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    ).join("|");
+    if (!pattern) return value;
+    return value.split(new RegExp(`(${pattern})`, "g")).map((part, i) =>
+      links.has(part) ? (
+        <a key={i} className="underline underline-offset-4 decoration-sky-500" href={`#ref-${links.get(part)}`}>{part}</a>
+      ) : part
+    );
+  };
   const catMeta = getAiCategoryMeta(article.category);
 
   const relatedArticles = useMemo(() => {
@@ -152,6 +165,9 @@ export default function AiArticleReaderView({
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               {pickAcademyTri(lang, article.abstractSummary)}
             </p>
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <strong>{tx({ vi: "Từ khóa", en: "Keywords", zh: "关键词" })}</strong> · {pickAcademyTri(lang, article.keywords)}
+            </p>
             <Image
               src={`/article-banners/${article.slug}.webp`}
               alt=""
@@ -173,9 +189,9 @@ export default function AiArticleReaderView({
               <ShieldCheck className="w-4 h-4" />
               <span>
                 {tx({
-                  vi: "Tóm tắt Chuẩn Trực diện (Direct Answer · Chuẩn Q1 / COPE)",
-                  en: "Direct Scholarly Answer (Q1 / COPE Consensus)",
-                  zh: "核心直接解答（Q1 / COPE 权威共识）",
+                  vi: "Trả lời ngắn",
+                  en: "Short answer",
+                  zh: "简答",
                 })}
               </span>
             </div>
@@ -261,23 +277,23 @@ export default function AiArticleReaderView({
                   {pickAcademyTri(lang, sec.heading)}
                 </h2>
                 <p className="font-serif text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed bg-slate-50 dark:bg-slate-950/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                  {pickAcademyTri(lang, sec.leadAnswer)}
+                  {withCitations(pickAcademyTri(lang, sec.leadAnswer))}
                 </p>
                 {sec.paragraphs.map((p, idx) => (
                   <p
                     key={idx}
                     className="font-serif text-sm sm:text-[16px] text-slate-700 dark:text-slate-200 leading-relaxed"
                   >
-                    {pickAcademyTri(lang, p)}
+                    {withCitations(pickAcademyTri(lang, p))}
                   </p>
                 ))}
                 {sec.calloutRule && (
                   <div className="p-4 rounded-xl bg-[#0B1F3F] text-sky-100 border border-slate-800 text-xs sm:text-sm leading-relaxed">
                     <strong className="text-amber-300 block mb-1 font-sans uppercase tracking-wider text-[11px]">
                       {tx({
-                        vi: "Quy tắc Biên tập Chuẩn Q1",
-                        en: "Q1 Editorial Governance Rule",
-                        zh: "Q1 顶刊方法学铁律",
+                        vi: "Gợi ý thực hành",
+                        en: "Practice note",
+                        zh: "实践建议",
                       })}
                     </strong>
                     {pickAcademyTri(lang, sec.calloutRule)}
@@ -287,6 +303,20 @@ export default function AiArticleReaderView({
             ))}
           </div>
 
+          <aside className="border-l-2 border-sky-500 pl-4 text-sm text-slate-600 dark:text-slate-300 space-y-2">
+            <strong>{tx({ vi: "Ghi chú biên tập", en: "Editorial note", zh: "编辑说明" })} · {article.updatedAt}</strong>
+            <p>{pickAcademyTri(lang, article.revisionNote)}</p>
+            <p>{tx({
+              vi: "Ban biên tập VNEconomics · Đăng ngày",
+              en: "VNEconomics editorial board · Published",
+              zh: "VNEconomics 编辑部 · 发布于"
+            })} {article.publishedAt}</p>
+            <p>{tx({
+              vi: "Codex hỗ trợ biên tập, dịch và đối chiếu nguồn. Các ví dụ thực hành dùng dữ liệu mô phỏng. Chưa xác nhận phản biện độc lập.",
+              en: "Codex assisted editing, translation and source checks. Worked examples use simulated data. Independent peer review has not been verified.",
+              zh: "Codex 协助编辑、翻译和核对来源。练习使用模拟资料，尚未确认独立同行评审。"
+            })}</p>
+          </aside>
           {/* REPRODUCIBLE SAMPLE PROMPT BOX */}
           <section
             id="reproducible-prompt"
@@ -299,7 +329,7 @@ export default function AiArticleReaderView({
                   <span>{pickAcademyTri(lang, article.samplePrompt.title)}</span>
                 </div>
                 <p className="text-[11px] font-mono text-slate-500">
-                  {article.samplePrompt.modelParams}
+                  {pickAcademyTri(lang, article.samplePrompt.modelParams)}
                 </p>
               </div>
               <button
@@ -414,16 +444,16 @@ export default function AiArticleReaderView({
             </h2>
             <ul className="space-y-2 text-xs font-serif text-slate-700 dark:text-slate-300">
               {article.keyReferences.map((ref, idx) => (
-                <li key={idx} className="pl-5 -indent-5 leading-relaxed">
+                <li key={idx} id={`ref-${idx + 1}`} className="scroll-mt-24 pl-5 -indent-5 leading-relaxed target:bg-amber-100 dark:target:bg-amber-950">
                   <span>{ref.apa}</span>{" "}
                   {ref.url && (
                     <a
                       href={ref.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#146EBE] dark:text-sky-300 hover:underline font-sans font-semibold"
+                      className="inline-flex max-w-full indent-0 items-center gap-1 text-[#146EBE] dark:text-sky-300 hover:underline font-sans font-semibold"
                     >
-                      <span>DOI / Source</span>
+                      <span className="break-all">{ref.url}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   )}
@@ -484,7 +514,7 @@ export default function AiArticleReaderView({
                   href="#comparison-matrix"
                   className="block py-1 text-slate-600 dark:text-slate-300 hover:text-[#146EBE] font-medium"
                 >
-                  {tx({ vi: "Bảng đối chiếu chuẩn Q1", en: "Comparison Matrix", zh: "核心标准对照表" })}
+                  {tx({ vi: "Bảng đối chiếu", en: "Comparison Matrix", zh: "核心标准对照表" })}
                 </a>
               </li>
               {article.sections.map((sec) => (

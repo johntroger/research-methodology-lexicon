@@ -1,0 +1,37 @@
+# Hồ sơ rà soát 12 bài về AI trong nghiên cứu
+
+Ngày 30/12/2026 · Phiên bản 2.0 · [Tiêu chuẩn biên tập 1.0](../ho-so-bien-tap.md)
+
+Bộ bài giữ nguyên 12 đường dẫn và ngày xuất bản gốc. Mỗi phiên bản Việt, Anh và Trung giản thể có câu hỏi thực hành, bằng chứng, phần thảo luận giới hạn, ví dụ mô phỏng, hướng dẫn báo cáo, bảng kiểm, bài tập và FAQ. Chọn thể loại hướng dẫn ngắn, gộp mở đầu với tình huống và dùng phần trả lời trực tiếp làm tóm tắt. Chưa mở rộng thành chuyên khảo dài theo khoảng độ dài gợi ý. Số nguồn từng bài tính một lần cho cả ba bản dịch.
+
+| Bài | Phiếu đối chiếu | Số nguồn |
+|---|---|---:|
+| 1 | [Khai báo việc dùng AI khi nộp bài báo khoa học](chinh-sach-ai-elsevier-nature-springer-apa-cope.md) | 8 |
+| 2 | [Ai được phép đưa dữ liệu phỏng vấn vào AI?](khung-quan-tri-uy-quyen-ai-va-bao-mat-du-lieu-irb.md) | 5 |
+| 3 | [Vì sao DOI có thật mà trích dẫn vẫn sai?](ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop.md) | 4 |
+| 4 | [Dùng RAG ở bước nào của tổng quan hệ thống?](rag-va-tong-quan-he-thong-prisma-2020-bang-ai.md) | 5 |
+| 5 | [Đọc 50 bài bằng AI mà không bỏ quên bằng chứng ở giữa](hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm.md) | 4 |
+| 6 | [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md) | 5 |
+| 7 | [Khi người và AI cùng mã hóa, 90% đồng thuận có đủ không?](llm-as-a-coder-ma-hoa-dinh-tinh-va-krippendorff-alpha.md) | 4 |
+| 8 | [Từ lời phỏng vấn đến chủ đề nghiên cứu. AI có thể hỗ trợ đến đâu?](ai-trong-nghien-cuu-dinh-tinh-gioia-va-phien-am-phong-van.md) | 5 |
+| 9 | [Đáp viên ảo giúp thử bảng hỏi tới đâu?](silicon-sampling-dap-vien-ao-co-thay-the-khao-sat-nguoi-that.md) | 4 |
+| 10 | [Kiểm tra mã R, Python và Stata do AI viết trước khi tin vào kết quả](ai-ho-tro-lap-trinh-r-python-stata-va-tai-lap-khoa-hoc.md) | 4 |
+| 11 | [Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng](dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal.md) | 5 |
+| 12 | [Khi bộ dò AI gắn cờ một bài viết tiếng Anh, cần kiểm tra điều gì?](phat-hien-van-ban-ai-va-sai-so-duong-tinh-gia-o-tac-gia-esl.md) | 4 |
+
+## Đối chiếu nguồn
+
+- Bản trước có 23 lượt nguồn. Trong 17 mục có DOI hoặc mã arXiv, Scholar Sidekick trả về 16 tiêu đề khớp và một trường hợp không rõ. Kiểm tra bản ghi cho thấy [10.1002/mar.22029](https://doi.org/10.1002/mar.22029) dẫn đến nghiên cứu về hoạt động từ thiện. Ở bài 9 đã thay cả tác giả, nhan đề, số trang và DOI bằng [Sarstedt và cộng sự, 2024](https://doi.org/10.1002/mar.21982). Đối chiếu thêm với [Bisbee và cộng sự, 2024](https://doi.org/10.1017/pan.2024.5) về giới hạn suy luận.
+- Với sáu mục cũ còn lại, đã đối chiếu lại hướng dẫn ICMJE, Elsevier, NIH và UNESCO. Thay trang COPE cũ bằng các chính sách trực tiếp theo vai trò và thay sách của Braun và Clarke bằng bài phương pháp của cùng hai tác giả. Không kết luận hai nguồn bị thay là sai. Không giữ Ji và cộng sự hoặc Nosek và cộng sự khi bản sửa tập trung vào các câu hỏi cụ thể hơn.
+- Dùng bản công bố [Gilardi và cộng sự](https://pubmed.ncbi.nlm.nih.gov/37463210/) với 6.183 đơn vị thay vì số liệu trong bản thảo ban đầu. Phân biệt bài Liang về phản hồi bản thảo năm 2024 với bài Liang về phát hiện văn bản năm 2023.
+- Bản mới có 57 lượt dẫn trong danh mục, tương ứng 40 địa chỉ nguồn riêng. Đối chiếu tiêu đề và định danh qua Scholar Sidekick, Crossref khi trả được dữ liệu, trang tạp chí, kho công bố và hướng dẫn chính thức. Riêng M4, công cụ kiểm tra theo lô báo lỗi. Đã đối chiếu tiêu đề, tác giả, DOI, trang và tóm tắt trên [ACL Anthology](https://aclanthology.org/2024.eacl-long.83/).
+- Kết quả so khớp định danh không xác nhận mọi luận điểm hoặc mọi thông báo đính chính. Phiếu ghi phạm vi đọc theo từng nguồn, có nguồn chỉ đọc tóm tắt hoặc đoạn liên quan. Các dòng có chung đoạn trích dẫn nhiều nguồn phải được đọc theo từng mệnh đề. Không coi một nguồn là bằng chứng cho toàn đoạn.
+- Trạng thái biên tập do Codex thực hiện. Chưa xác nhận phản biện độc lập. Ví dụ do AI soạn để minh họa, không có dữ liệu người tham gia. Các đoạn mã R, Python và Stata ở bài 10 là hướng dẫn thực hành, chưa chạy kiểm chứng trong từng phần mềm.
+
+## Kiểm tra trước khi phát hành
+
+- Kiểm tra số học của ví dụ bằng cách tính lại từ dữ kiện. Bài 4 phân biệt độ bao phủ 8/10 với độ chính xác chưa biết. Bài 5 chênh 9/10 − 6/10 = 30 điểm phần trăm. Bài 6 cả hai phương án đúng 36/40. Bài 7 cùng 90% thỏa thuận nhưng κ lần lượt là 0 và 0,80.
+- Bài 9 dùng phương sai mẫu với mẫu số 2. Bài 10 có trung bình 30/2 hoặc 30/3 tùy quy tắc. Bài 11 còn 312 − 12 = 300 dòng. Bài 12 phân biệt 38/78 và 20/420 khi thay tỷ lệ nền.
+- Chạy trong `web/` các lệnh `npm test`, `npx tsc --noEmit` và `npm run build`. Kiểm tra bổ sung trong `scripts/test-unit.mjs` đối chiếu trích dẫn tác giả–năm với danh mục trên từng bản dịch.
+- Bản dựng cục bộ đã qua 15 kiểm thử và kiểm tra liên kết nội bộ. Đối chiếu HTML của 36 URL về tiêu đề, câu hỏi FAQ, URL của ScholarlyArticle, liên kết tới từng mục tài liệu và ảnh Open Graph. Kiểm tra kích thước và dung lượng của 24 banner đã có.
+- Mốc Git trước khi sửa là `3ada112`. Dùng lịch sử của thư mục này để tìm commit xuất bản và các lần đính chính tiếp theo.

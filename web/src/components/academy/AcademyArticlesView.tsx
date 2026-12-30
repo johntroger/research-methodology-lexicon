@@ -100,6 +100,8 @@ export default function AcademyArticlesView({
         const hay = removeVietnameseTones(
           [
             pickAcademyTri(lang, art.title),
+            pickAcademyTri(lang, art.keywords),
+            ...art.keyReferences.map((ref) => ref.cite),
             pickAcademyTri(lang, art.abstractSummary),
             pickAcademyTri(lang, art.directAnswer),
             ...art.dictionarySlugs,
@@ -125,9 +127,9 @@ export default function AcademyArticlesView({
             <Cpu className="w-3.5 h-3.5 text-amber-300" />
             <span>
               {tx({
-                vi: "Chuyên san Học thuật 100% AI trong Nghiên cứu Khoa học · Chuẩn Q1 / COPE / SEO-AEO-GEO",
-                en: "100% AI in Scientific Research Journal · Q1 / COPE / SEO-AEO-GEO Standard",
-                zh: "100% 人工智能与科学研究方法深度专刊 · Q1 / COPE 标准",
+                vi: "Phương pháp nghiên cứu",
+                en: "Research methods",
+                zh: "研究方法",
               })}
             </span>
           </div>
@@ -140,9 +142,9 @@ export default function AcademyArticlesView({
           </h2>
           <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
             {tx({
-              vi: "Hệ thống bài viết chuyên sâu chuẩn bình duyệt về ứng dụng AI có trách nhiệm và tái lập: chính sách 6 NXB lớn, chống ảo giác trích dẫn 5 lớp, RAG/PRISMA 2020, LLM-as-a-Coder, Silicon Sampling, lập trình R/Python/Stata và bảo vệ tác giả ESL trước AI Detectors.",
-              en: "Peer-checked monographs on responsible, reproducible AI across the research lifecycle: publisher policies, 5-layer citation audits, PRISMA 2020 RAG, LLM-as-a-Coder, Silicon Sampling, reproducible code, and ESL detector defense.",
-              zh: "覆盖科研全生命周期的负责任 AI 深度指南：六大出版商政策、五层引文防幻觉、PRISMA 2020 RAG、LLM 质性编码、硅基样本效度、可复现代码与 ESL 误报自证。",
+              vi: "Hướng dẫn dùng AI trong nghiên cứu, từ bảo mật dữ liệu và kiểm chứng trích dẫn đến phân tích, phản biện và khai báo khi công bố.",
+              en: "Practical guides to AI in research, from privacy and citation checks to analysis, peer review and disclosure.",
+              zh: "科研人工智能实践指南，涵盖隐私保护、引文核验、分析、同行评审与使用披露。",
             })}
           </p>
         </div>

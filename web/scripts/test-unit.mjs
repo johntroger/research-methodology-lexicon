@@ -782,6 +782,23 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
     assert.ok(art.faq.length >= 3, `AI article ${art.slug} must have >= 3 FAQ items for AEO/FAQPage`);
     assert.ok(art.dictionarySlugs.length >= 3, `AI article ${art.slug} must link >= 3 lexicon slugs`);
     assert.ok(art.comparisonTable.rows.length >= 3, `AI article ${art.slug} must include comparison table`);
+    const citations = art.keyReferences.map((ref) => ref.cite);
+    assert.ok(citations.length && new Set(citations).size === citations.length, art.slug);
+    assert.equal(new Set(art.sections.map((sec) => sec.id)).size, art.sections.length);
+    for (const lang of ["vi", "en", "zh"]) {
+      const body = art.sections.flatMap((sec) => [sec.leadAnswer, ...sec.paragraphs])
+        .map((p) => p[lang]).join("\n");
+      assert.ok(art.keywords[lang].split(",").length >= 5 && art.revisionNote[lang], art.slug);
+      for (const ref of art.keyReferences) {
+        assert.ok(ref.cite && ref.apa && ref.url?.startsWith("https://"), art.slug);
+        assert.ok(body.includes(ref.cite), `Unused citation ${ref.cite} in ${art.slug} (${lang})`);
+      }
+      for (const match of body.matchAll(/\(([^()]*, (?:\d{4}[a-z]?|n\.d\.))\)/g)) {
+        for (const citation of match[1].split("; ")) {
+          assert.ok(citations.includes(citation), `Missing reference ${citation} in ${art.slug} (${lang})`);
+        }
+      }
+    }
   }
   assert.equal(m4.Q1_PAPER_ANATOMY_TRACKS.length, 4, "Expected 4 base Q1 paper anatomy tracks");
   assert.equal(m9.EXTENDED_Q1_ANATOMY_TRACKS.length, 6, "Expected 6 extended Q1 X-Ray anatomy genres");

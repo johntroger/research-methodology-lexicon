@@ -9,6 +9,7 @@ const LAST_MODIFIED = new Date("2026-12-27T00:00:00.000Z");
 
 interface RouteDef {
   path: string;
+  lastModified?: Date;
   changeFrequency: "daily" | "weekly" | "monthly";
   priority: number;
   includeZh?: boolean;
@@ -33,9 +34,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.88,
     })),
     { path: "/hoc-vien/luyen-tap", changeFrequency: "weekly", priority: 0.93 },
-    { path: "/hoc-vien/bai-viet", changeFrequency: "weekly", priority: 0.92 },
+    {
+      path: "/hoc-vien/bai-viet",
+      lastModified: new Date(Math.max(...AI_RESEARCH_ARTICLES.map((art) => Date.parse(art.updatedAt)))),
+      changeFrequency: "weekly",
+      priority: 0.92,
+    },
     ...AI_RESEARCH_ARTICLES.map((art): RouteDef => ({
       path: `/hoc-vien/bai-viet/${art.slug}`,
+      lastModified: new Date(art.updatedAt),
       changeFrequency: "monthly",
       priority: 0.9,
     })),
@@ -104,7 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     entries.push({
       url: viUrl,
-      lastModified: LAST_MODIFIED,
+      lastModified: r.lastModified ?? LAST_MODIFIED,
       changeFrequency: r.changeFrequency,
       priority: r.priority,
       alternates: { languages },
@@ -112,7 +119,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     entries.push({
       url: enUrl,
-      lastModified: LAST_MODIFIED,
+      lastModified: r.lastModified ?? LAST_MODIFIED,
       changeFrequency: r.changeFrequency,
       priority: Math.max(0.7, Number((r.priority - 0.03).toFixed(2))),
       alternates: { languages },
@@ -121,7 +128,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (includeZh) {
       entries.push({
         url: zhUrl,
-        lastModified: LAST_MODIFIED,
+        lastModified: r.lastModified ?? LAST_MODIFIED,
         changeFrequency: r.changeFrequency,
         priority: Math.max(0.7, Number((r.priority - 0.03).toFixed(2))),
         alternates: { languages },

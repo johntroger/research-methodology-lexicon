@@ -32,9 +32,9 @@ export const AI_ARTICLE_CATEGORIES: AiArticleCategoryMeta[] = [
       zh: "01. 出版商政策、伦理治理与AI披露",
     },
     description: {
-      vi: "Chuẩn COPE, ICMJE, APA 7th, Elsevier, Nature, Springer, bảo mật dữ liệu IRB và phân ranh ủy quyền AI.",
-      en: "COPE, ICMJE, APA 7th, Elsevier, Nature & Springer rules, IRB privacy, and AI delegation boundaries.",
-      zh: "系统解读 COPE、ICMJE、APA 7th 及各大出版商政策、IRB 隐私合规与人机权责边界。",
+      vi: "Khai báo theo nhiệm vụ, bảo mật dữ liệu và phạm vi ủy quyền AI.",
+      en: "Task-specific disclosure, data protection and delegation.",
+      zh: "按任务说明披露、隐私与授权范围。",
     },
     accentClass: "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800",
   },
@@ -52,9 +52,9 @@ export const AI_ARTICLE_CATEGORIES: AiArticleCategoryMeta[] = [
       zh: "02. 系统综述 (SLR)、RAG 检索与引文审计",
     },
     description: {
-      vi: "Chống ảo giác trích dẫn 5 lớp, ứng dụng RAG chuẩn PRISMA 2020/PRISMA-S và khắc phục suy giảm ngữ cảnh.",
-      en: "5-layer hallucination audits, PRISMA 2020/PRISMA-S RAG workflows, and long-context batching strategies.",
-      zh: "五层引文防幻觉审计、PRISMA 2020/PRISMA-S RAG 工作流及长上下文分批综合策略。",
+      vi: "Chống ảo giác trích dẫn 5 lớp, phân biệt RAG với hướng dẫn báo cáo PRISMA và khắc phục suy giảm ngữ cảnh.",
+      en: "5-layer hallucination audits, RAG validation and PRISMA reporting, and long-context batching strategies.",
+      zh: "五层引文防幻觉审计、检索验证与PRISMA报告及长上下文分批综合策略。",
     },
     accentClass: "text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800",
   },
@@ -92,7 +92,7 @@ export const AI_ARTICLE_CATEGORIES: AiArticleCategoryMeta[] = [
       zh: "04. 质性研究与大语言模型辅助编码验证",
     },
     description: {
-      vi: "Xây Codebook chuẩn Gioia/Thematic, đo độ đồng thuận Cohen's Kappa & Krippendorff's Alpha giữa Người và LLM.",
+      vi: "Phân biệt độ tin cậy mã hóa, phân tích theo Gioia và phân tích chủ đề phản tư.",
       en: "Structured codebooks, human-LLM inter-coder reliability (Cohen's kappa & Krippendorff's alpha), and audit trails.",
       zh: "构建质性编码手册、计算人机编码员间信度（Cohen's Kappa / Krippendorff's Alpha）与可追溯审计链。",
     },
@@ -157,7 +157,7 @@ export interface AiArticleComparisonTable {
 
 export interface AiArticlePromptBox {
   title: TriText;
-  modelParams: string;
+  modelParams: TriText;
   promptText: TriText;
   hitlCheck: TriText;
 }
@@ -168,6 +168,7 @@ export interface AiArticleFaqItem {
 }
 
 export interface AiArticleReference {
+  cite: string;
   apa: string;
   url?: string;
 }
@@ -183,6 +184,8 @@ export interface AiResearchArticle {
   publishedAt: string;
   updatedAt: string;
   title: TriText;
+  keywords: TriText;
+  revisionNote: TriText;
   abstractSummary: TriText;
   /** AEO 40-65 word Direct Answer Box */
   directAnswer: TriText;
