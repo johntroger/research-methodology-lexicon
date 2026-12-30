@@ -30,10 +30,24 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+// Rewrites strip the locale prefix from the server pathname. Use the request
+// locale through hydration, then let usePathname drive client navigation.
+const subscribe = () => () => {};
+
+export function LanguageProvider({
+  children,
+  initialLanguage = DEFAULT_LANGUAGE,
+}: {
+  children: React.ReactNode;
+  initialLanguage?: SupportedLanguage;
+}) {
   const pathname = usePathname() || "/";
   const router = useRouter();
-  const lang = detectPathnameLanguage(pathname);
+  const lang = React.useSyncExternalStore(
+    subscribe,
+    () => detectPathnameLanguage(pathname),
+    () => initialLanguage,
+  );
 
   useEffect(() => {
     if (typeof document !== "undefined") {

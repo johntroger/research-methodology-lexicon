@@ -60,3 +60,9 @@ Ngày 30/12/2026. Các ghi chép ở trên mô tả phiên bản 2.0. Bảng dư
 | 12 | [Khi bộ dò AI gắn cờ một bài viết tiếng Anh, cần kiểm tra điều gì?](phat-hien-van-ban-ai-va-sai-so-duong-tinh-gia-o-tac-gia-esl.md) | 3614 | 26 |
 
 Codex biên tập, dịch và rà soát. Tìm chọn lọc theo câu hỏi phương pháp, ưu tiên tài liệu gốc và hướng dẫn của tổ chức ban hành. Đối chiếu định danh qua Scholar Sidekick, bản ghi thư mục, tóm tắt công khai trên Europe PMC, ACL Anthology hoặc trang của đơn vị xuất bản tùy nguồn. Có nguồn chỉ kiểm tra được tóm tắt hoặc đoạn liên quan. Chưa có thẩm định độc lập. Không suy rộng các phép thử mô phỏng thành hiệu năng thực tế. Tình trạng tác giả, tài trợ và quyền lợi giữ như phiếu 2.0.
+
+## Bản dịch 3.1
+
+30/12/2026 · Cập nhật từ 56add56. Ghi chú về bản dịch cô đọng ở mục 3.0 mô tả phiên bản trước. Đợt này thay 409 đoạn mỗi ngôn ngữ gồm tóm tắt, đoạn dẫn và phân tích trong 12 chuyên khảo, đồng thời bổ sung 19 đoạn ở các mục hướng dẫn. Google Dịch tạo bản nháp từ nội dung công khai. Codex rà soát thuật ngữ, chỉnh câu và đối chiếu các ví dụ định lượng. Chưa có hiệu đính độc lập bởi chuyên gia song ngữ.
+
+Bản Việt, thứ tự các mục và danh mục tài liệu được giữ nguyên. Kiểm thử so khớp trích dẫn theo đoạn và kiểm tra HTML lần đầu tải của 36 trang với 1.992 mục gồm tóm tắt, tiêu đề mục và đoạn văn. Đã kiểm tra 24 trang dịch trong Edge ở chiều rộng 375 và 1.440 px, chạy 15 kiểm thử, kiểm tra liên kết, TypeScript và bản dựng Next.js. Các phép kiểm kỹ thuật không đánh giá được toàn bộ sắc thái của bản dịch.

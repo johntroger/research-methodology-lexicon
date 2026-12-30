@@ -224,8 +224,8 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         },
         leadAnswer: {
           vi: "Quyết định giao việc cho mô hình cần dựa vào hậu quả của nhãn bị bỏ sót. Khi nhãn hiếm quyết định hành động, hãy kiểm tra riêng nhóm đó và giữ đường chuyển cho người đọc.",
-          en: "Base delegation on the consequences of missed labels. Audit consequential rare labels separately and retain human escalation.",
-          zh: "按漏标后果决定委托范围，单独复核重要稀有类别并保留人工处理途径。"
+          en: "Base delegation to the model on the consequences of missing a label. When a rare label determines what action follows, evaluate that group separately and retain a route to human review.",
+          zh: "应根据漏标的后果决定把哪些工作交给模型。若罕见标签决定后续行动，请单独核查这一组并保留转交人工复核的途径。"
         },
         paragraphs: []
       }
@@ -1006,8 +1006,8 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         },
         leadAnswer: {
           vi: "Khi thay đổi mô tả nhân khẩu học trong prompt, ta đang khảo sát phân phối phản hồi có điều kiện của mô hình. Khoảng cách đến phân phối của khách hàng có thể khác nhau theo nhóm tuổi, câu hỏi và thời điểm.",
-          en: "Changing persona descriptions probes the model’s conditional distribution. Its distance from customer responses can vary by age, question and date.",
-          zh: "调整人物描述是在探查模型的条件分布。它与顾客实际回答的差距可能因年龄、问题和时间而异。"
+          en: "Changing demographic descriptions in a prompt probes the model’s conditional response distribution. Its distance from the distribution of customer responses may vary by age group, question and time.",
+          zh: "在提示词中改变人口统计特征描述，是在考察模型的条件回答分布。它与顾客实际回答分布之间的差距可能因年龄组、问题和时间而异。"
         },
         paragraphs: [
           {
@@ -1077,8 +1077,8 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Hỏi “Anh chị đã nhớ lại lần mua nào khi chọn đáp án này?” trước khi nêu cách hiểu của mô hình. Nếu gợi ý ngay hai cách diễn giải, người tham gia có thể chọn một trong hai dù ban đầu nghĩ đến điều khác. Giữ cả những cách hiểu mà mô hình không dự đoán được.",
-            en: "Ask which purchase came to mind before suggesting model-generated interpretations. Offering two choices too early can suppress an unanticipated reading. Keep explanations the model missed.",
-            zh: "先问作答时想起哪次购买，再展示模型解读。过早提供选项可能遮蔽新理解，应保留模型未预测的解释。"
+            en: "Ask “Which purchase did you recall when choosing this answer?” before presenting the model’s interpretation. Offering two interpretations immediately may lead participants to choose one even though they initially had something else in mind. Retain interpretations the model did not anticipate.",
+            zh: "在介绍模型的解读之前，先问“您选择这个答案时，想起的是哪次购买？”若立即给出两种解释，参与者即使最初另有想法，也可能从中选一种。请保留模型未能预料的理解。"
           }
         ]
       },
@@ -1437,8 +1437,8 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         },
         leadAnswer: {
           vi: "Tách ba câu hỏi. Mã có chạy đến cuối không? Kết quả có khớp đặc tả đã viết không? Đặc tả đó có trả lời câu hỏi khoa học không? Nhật ký chạy giải đáp phần đầu, còn hai phần sau cần phép thử và lập luận.",
-          en: "Separate execution, fidelity to a written specification and scientific suitability. Logs address execution. The other questions need tests and substantive reasoning.",
-          zh: "区分能否执行、是否符合书面设定和能否回答科学问题。运行日志只说明执行情况，后两项需测试和论证。"
+          en: "Separate three questions. Does the code run to completion? Does the result match the written specification? Does that specification answer the scientific question? Execution logs address the first. The other two require tests and substantive reasoning.",
+          zh: "分开问三个问题。代码能运行到最后吗？结果符合书面规范吗？该规范能回答研究问题吗？运行日志回答第一个问题，后两个还需要测试与论证。"
         },
         paragraphs: [
           {
@@ -1468,8 +1468,8 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Một phép nối còn có thể giữ nguyên tổng số dòng mà vẫn làm sai mẫu. Nếu mất một mã A và nhân đôi mã B, tổng số không đổi. Hãy so tập mã trước và sau cùng số lần xuất hiện của từng mã. Với dữ liệu bảng, dùng cặp mã cá nhân và thời điểm.",
-            en: "A join can lose A and duplicate B without changing the total. Compare unique identifiers and their multiplicities. For panels use person–time keys.",
-            zh: "合并可能丢掉甲又重复乙，总行数不变。核对编号集合和频次，面板数据可用个人与时间联合键。"
+            en: "A join can distort the sample without changing the total row count. Losing one occurrence of A and duplicating B leaves the total unchanged. Compare the sets of identifiers before and after the join and the frequency of each one. For panel data use a person–time key.",
+            zh: "连接操作可能在总行数不变的情况下改变样本。若丢失一条 A 又重复一条 B，总数不变。应比较连接前后的编号集合及各编号的出现次数。面板数据应使用个人编号与时间点组成的联合键。"
           }
         ]
       },
@@ -1522,8 +1522,8 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         },
         leadAnswer: {
           vi: "Một gói tái lập hữu ích cho phép đồng nghiệp xác định bước đầu tiên tạo ra khác biệt. Kèm bảng số dòng và kết quả kỳ vọng thay vì chỉ gửi tệp mã cuối.",
-          en: "A useful package lets colleagues locate the first divergence. Include expected counts and outputs alongside scripts.",
-          zh: "复现材料应能定位首次偏差，随脚本提供预期行数和结果。"
+          en: "A useful reproduction package lets colleagues identify the first step where results diverge. Along with the final script, provide a table showing expected row counts and results.",
+          zh: "有用的复现材料能让同事定位首次产生差异的步骤。除最终脚本外，还应附上列出预期行数和结果的表格。"
         },
         paragraphs: []
       }
@@ -2385,8 +2385,8 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Tách hai câu hỏi trong biên bản. Công cụ có dấu hiệu gì về văn bản? Quy định áp dụng cho phép người viết dùng hỗ trợ nào? Nếu chính sách cho phép kiểm tra ngữ pháp, bằng chứng người viết đã dùng công cụ sửa lỗi chưa chứng minh họ đã giao việc lập luận cho máy (Wiley, n.d.).",
-            en: "Separate the textual signal from what the applicable rules allow. Where grammar assistance is permitted, using it does not establish automated authorship of the argument (Wiley, n.d.).",
-            zh: "区分文本信号与适用规则。若允许语法检查，使用纠错工具不能证明论证由机器完成。 (Wiley, n.d.)"
+            en: "Record two questions separately. What signal does the tool report about the text? What assistance do the applicable rules permit? If grammar checking is allowed, evidence that the writer used a correction tool does not establish that the machine developed the argument (Wiley, n.d.).",
+            zh: "在记录中分开回答两个问题。工具发现了哪些文本特征？适用规则允许作者接受哪些帮助？若政策允许语法检查，有证据表明作者用了纠错工具，也不能证明作者把论证工作交给了机器 (Wiley, n.d.)。"
           }
         ]
       },

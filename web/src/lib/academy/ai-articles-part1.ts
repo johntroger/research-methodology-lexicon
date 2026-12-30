@@ -170,8 +170,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Nếu X vừa dịch vừa tóm lược phát hiện, hãy chọn một câu có số liệu, đối chiếu ba bản gốc, bản dịch và bản nộp. Kiểm tra xem “có liên hệ” có bị đổi thành “gây ra” không. Ghi tên người đối chiếu và lưu phần sửa. Đây là bằng chứng cụ thể cho trách nhiệm mà nhóm nhận trong tuyên bố.",
-            en: "When X translates and summarizes, trace a quantitative sentence through source, translation and submission. Check whether association became causation. Log the checker and revision to substantiate the declaration.",
-            zh: "若工具同时翻译与概括，逐句对照原文、译文和投稿稿件，检查关联是否变成因果，并记录核查人与修改。"
+            en: "If X both translates and summarises findings, select a sentence containing numerical results and compare the original, the translation and the submitted text. Check whether “is associated with” has become “causes”. Record the reviewer’s name and keep the revision. This provides concrete evidence of the responsibility the team accepts in its disclosure.",
+            zh: "若 X 既翻译又概括研究发现，请选一句含数字的表述，对照原文、译文和投稿稿件。核查“有关联”是否变成了“导致”。记录核查者姓名并保留修改内容。这些记录能具体说明团队如何履行披露声明中承担的责任。"
           }
         ]
       },
@@ -190,8 +190,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Một tuyên bố minh bạch vẫn không cấp quyền tải dữ liệu mật. Nếu hướng dẫn giữa trang nhà xuất bản và tạp chí mâu thuẫn, giữ bản chụp hai văn bản và hỏi tòa soạn trước khi chuyển dữ liệu.",
-            en: "Disclosure does not authorize data transfer. Preserve conflicting instructions and ask the journal before transferring material.",
-            zh: "披露不能代替传输授权。若出版商与期刊要求冲突，保留两份文件，在传输前咨询编辑部。"
+            en: "Even a transparent disclosure does not authorise uploading confidential data. If the publisher’s website and the journal give conflicting instructions, retain copies of both and consult the editorial office before transferring data.",
+            zh: "即使充分披露，也不等于获准上传保密数据。若出版商网站与期刊的要求冲突，请保留两份文件的截图，在传输数据前咨询编辑部。"
           }
         ]
       },
@@ -224,8 +224,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         },
         leadAnswer: {
           vi: "Phép thử cuối cùng là người đọc có xác định được ai đã đưa ra từng quyết định nghiên cứu hay không. Nếu câu trả lời còn mơ hồ, hãy sửa mô tả công việc trước khi sửa văn phong.",
-          en: "A reader should be able to identify who made each research decision. Clarify that before polishing the wording.",
-          zh: "读者应能辨认每项研究决定由谁作出。先澄清职责，再润色文字。"
+          en: "The final test is whether readers can identify who made each research decision. If the answer remains unclear, revise the account of who did what before polishing the prose.",
+          zh: "最后要看读者能否确定每项研究决策由谁作出。若答案仍然模糊，应先修改分工说明，再润色文字。"
         },
         paragraphs: []
       }
@@ -585,8 +585,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         },
         leadAnswer: {
           vi: "Tách ba lớp quyết định. Người tham gia đồng ý điều gì, hội đồng đạo đức đã xem xét quy trình nào, và hệ thống kỹ thuật thực tế lưu những bản sao nào? Đối chiếu cả tệp gốc, bản phiên âm, câu lệnh và nhật ký đầu ra.",
-          en: "Separate participant consent, ethics review and actual storage. Trace the recording, transcript, prompt and output logs across all three layers.",
-          zh: "分别核查参与者同意、伦理审查和实际存储。追踪录音、文本、提示和输出日志。"
+          en: "Separate three levels of decision-making. What did the participants agree to? Which procedure did the ethics committee review? Which copies does the actual technical system retain? Check the original file, transcript, prompt and output logs against all three.",
+          zh: "区分三个层面的决定。参与者同意了什么？伦理委员会审查了哪套流程？技术系统实际上保留了哪些副本？逐一核对原始文件、转写稿、提示词及输出日志。"
         },
         paragraphs: [
           {
@@ -616,8 +616,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Thử một tình huống rút đồng thuận trong thời hạn đề cương cho phép. Từ mã P07, nhóm có tìm được bản ghi âm, đoạn cắt, tệp tạm, bản dịch và bản đã chuyển cho nhà cung cấp không? Chỗ nào không xác định được người phụ trách là chỗ cần làm rõ trước khi thu âm.",
-            en: "Simulate withdrawal within the protocol’s permitted period. Can P07 be traced to recordings, clips, temporary files, translations and vendor copies? Resolve unclear ownership before recording.",
-            zh: "在方案允许期限内模拟撤回同意。能否从P07追踪录音、剪辑、临时文件、译本和服务商副本？录音前明确责任人。"
+            en: "Simulate a withdrawal of consent within the period allowed by the protocol. Starting from code P07, can the team locate the recording, clips, temporary files, translation and copies sent to the provider? Identify who is responsible wherever ownership remains unclear before recording begins.",
+            zh: "在研究方案允许的期限内模拟撤回同意。团队能否从编号 P07 找到录音、片段、临时文件、译本以及已交给服务商的副本？凡是无法确定负责人的环节，都应在录音前澄清。"
           }
         ]
       },
@@ -636,8 +636,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Chạy cục bộ có thể giảm truyền dữ liệu ra ngoài nhưng thư mục đồng bộ và bản sao lưu vẫn cần kiểm tra. Khi thay nhà cung cấp, hỏi đơn vị quản lý xem có cần sửa hồ sơ trước khi triển khai.",
-            en: "Local processing may reduce transfers. Check synced folders and backups, and ask whether changing providers requires an amendment.",
-            zh: "本地处理可减少外传，仍要检查同步目录和备份。更换服务商前确认是否需修订方案。"
+            en: "Local processing may reduce transfers to outside services, but synchronised folders and backups still need checking. When switching providers, ask the responsible office whether the documentation must be amended before deployment.",
+            zh: "本地运行可能减少向外部传输数据，但仍须检查同步文件夹和备份。更换服务商时，请向管理部门确认是否须在实施前修订相关文件。"
           }
         ]
       },
@@ -656,8 +656,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Lập hai bản nhật ký. Bản nội bộ ghi mã hồ sơ, môi trường xử lý, quyền truy cập và thời điểm xóa dự kiến. Bản công khai chỉ mô tả vai trò, loại dữ liệu và bước kiểm tra. Đừng chép nguyên câu lệnh có chứa trích đoạn phỏng vấn vào phụ lục công khai chỉ để minh họa khả năng tái lập.",
-            en: "Keep a restricted log of record IDs, access, processing environment and scheduled deletion. Publish roles, data types and checks. Avoid reproducing prompts containing interview extracts in public supplements.",
-            zh: "内部日志记录编号、权限、处理环境及删除日期。公开版本只写角色、资料类型及检查步骤。勿将含访谈原话的提示词直接放入公开附录。"
+            en: "Keep two logs. The internal log records the file ID, processing environment, access permissions and planned deletion date. The public log describes only roles, data types and verification steps. Avoid reproducing a prompt containing interview excerpts in a public appendix merely to demonstrate reproducibility.",
+            zh: "保留两份日志。内部日志记录档案编号、处理环境、访问权限和预计删除日期。公开日志只描述角色、数据类型和核查步骤。不要仅为展示可复现性，就把含访谈摘录的提示词原样放入公开附录。"
           }
         ]
       },
@@ -1062,8 +1062,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Không tìm thấy sau một lượt tìm kiếm chưa đủ kết luận tài liệu bịa. Thử tên tác giả, nhan đề khác và kho lưu trữ. Nếu chỉ đọc được tóm tắt, đừng dùng nó để xác nhận một hệ số không xuất hiện ở đó.",
-            en: "A failed search is inconclusive. Try author names, title variants and repositories. An abstract cannot verify a coefficient it omits.",
-            zh: "一次未找到不能判定虚构。尝试作者、题名变体及资料库。摘要未列出的系数无法据此核实。"
+            en: "One unsuccessful search is insufficient to establish that a publication was fabricated. Try author names, alternative titles and repositories. If you can access only the abstract, do not use it to verify a coefficient that does not appear there.",
+            zh: "一次检索无果不足以认定文献系虚构。请尝试作者姓名、其他题名及存档库。若只能读到摘要，不可用它来证实摘要中没有出现的系数。"
           }
         ]
       },
@@ -2319,8 +2319,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         },
         leadAnswer: {
           vi: "Zero-shot mô tả nhiệm vụ mà không minh họa đáp án. Few-shot thêm các cặp đầu vào và nhãn. Rubric xác định ranh giới giữa các nhãn. Có thể dùng rubric với cả hai cách, vì tiêu chí và ví dụ giải quyết hai vấn đề khác nhau (Brown et al., 2020).",
-          en: "Zero-shot gives no labeled demonstrations. Few-shot adds input–label pairs. A rubric defines label boundaries and can accompany either design (Brown et al., 2020).",
-          zh: "零样本不提供标注示例，少样本增加输入和标签对。评分规则界定类别边界，两种设计都可使用。 (Brown et al., 2020)"
+          en: "Zero-shot prompting describes the task without showing an example answer. Few-shot prompting adds input–label pairs. A rubric defines the boundaries between labels. It can accompany either approach because criteria and examples address different problems (Brown et al., 2020).",
+          zh: "零样本提示描述任务而不展示示范答案。少样本提示增加输入与标签的配对示例。评分细则界定标签之间的边界。两种方式都可以配合评分细则使用，因为标准与示例解决的是不同问题 (Brown et al., 2020)。"
         },
         paragraphs: [
           {
@@ -2350,8 +2350,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Để cô lập hiệu quả của rubric, so bản A chỉ có yêu cầu với bản B thêm tiêu chí nhưng giữ nguyên ví dụ. Sau đó thử bản C thêm một ví dụ sát ngưỡng. Nếu đổi cả tiêu chí lẫn ví dụ ngay từ đầu, kết quả chỉ cho phép so hai gói hướng dẫn.",
-            en: "Compare instructions alone with added criteria while holding examples fixed. Then add a boundary example. Changing both factors together compares bundles and cannot isolate the rubric’s contribution.",
-            zh: "先固定示例只增加规则，再单独加入边界示例。若同时更换两项，只能比较整体方案。"
+            en: "To isolate the effect of a rubric, compare A, which gives only the instructions, with B, which adds criteria while holding examples fixed. Then try C, adding one borderline example. Changing both criteria and examples from the outset lets you compare only the two instruction packages.",
+            zh: "为了单独考察评分细则的作用，比较仅给出要求的 A 版和在示例不变的情况下增加标准的 B 版。再试 C 版，增加一个接近判定边界的例子。若一开始就同时修改标准和示例，结果只能用于比较两套整体指令。"
           }
         ]
       },
@@ -2390,8 +2390,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         paragraphs: [
           {
             vi: "Lưu nguyên chỉ dẫn, thứ tự ví dụ, tên mô hình hiển thị, ngày, tham số có thể điều chỉnh và hàm chấm. Đối với dịch vụ không công khai phiên bản nền, ghi rõ giới hạn đó. Khi kết quả thay đổi, chạy lại một số hồ sơ mốc trước khi kết luận lời nhắc mới tốt hơn.",
-            en: "Archive instructions, example order, displayed model, date, accessible settings and scorer. Note inaccessible backend versions. Retest anchor cases before attributing changes to the prompt.",
-            zh: "保存指令、示例顺序、模型名称、日期、可调参数和评分函数。注明无法获知的版本，重测基准案例再判断改动效果。"
+            en: "Save the exact instructions, example order, displayed model name, date, adjustable parameters and scoring function. If a service does not disclose the underlying version, state that limitation. When results change, rerun several benchmark records before concluding that the new prompt is better.",
+            zh: "保存完整指令、示例顺序、显示的模型名称、日期、可调参数和评分函数。若服务商不公开底层版本，请说明这一限制。结果变化时，应先重跑若干基准记录，再判断新提示词是否更好。"
           }
         ]
       },
@@ -2404,8 +2404,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         },
         leadAnswer: {
           vi: "Chọn prompt theo chi phí sai sót đã định trước. Báo cáo riêng số hồ sơ chuyển người đọc vì thiếu dữ kiện để tránh che giấu sai số trong nhóm chưa quyết định.",
-          en: "Choose by predefined error costs. Report unresolved referrals separately so abstention cannot conceal errors.",
-          zh: "按预设错误代价选择，单列待人工审查数量，避免弃答掩盖错误。"
+          en: "Choose the prompt according to error costs specified in advance. Report separately how many records were referred to human readers because of missing information, so that errors among undecided cases remain visible.",
+          zh: "根据事先确定的错误代价选择提示词。单独报告有多少记录因信息不足转交人工阅读，以免掩盖未决组中的错误。"
         },
         paragraphs: []
       }

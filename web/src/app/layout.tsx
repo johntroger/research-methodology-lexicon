@@ -139,7 +139,7 @@ export default async function RootLayout({
         {locale !== "zh" && <GoogleAnalytics />}
       </head>
       <body className="min-h-full flex flex-col font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-        <LanguageProvider>
+        <LanguageProvider initialLanguage={locale}>
           <AiConfigProvider>{children}</AiConfigProvider>
         </LanguageProvider>
       </body>

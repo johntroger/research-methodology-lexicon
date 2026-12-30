@@ -788,6 +788,12 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
       assert.ok(count(art.abstract.vi) >= 150 && count(art.abstract.vi) <= 250);
       for (const p of [art.abstract, ...paragraphs]) {
         assert.ok(p.vi && p.zh && p.en && !/@\w+/.test(p.vi), art.slug);
+        for (const lang of ["en", "zh"]) {
+          for (const ref of art.keyReferences) {
+            assert.equal(p[lang].includes(ref.cite), p.vi.includes(ref.cite),
+              `${art.slug} (${lang}) citation in wrong paragraph: ${ref.cite}`);
+          }
+        }
       }
       const urls = new Set(art.keyReferences.map(r => r.url));
       assert.ok(urls.size >= 20 && urls.size <= 40 && urls.size === art.keyReferences.length);
