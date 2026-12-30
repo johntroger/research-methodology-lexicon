@@ -7,7 +7,7 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     category: "ai-qualitative-coding",
     paradigm: "qualitative",
     level: "phd",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-26",
     updatedAt: "2026-12-30",
     title: {
@@ -309,9 +309,44 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "Bakeman & Goodman, 2020",
+        apa: "Bakeman, R., & Goodman, S. H. (2020). Interobserver reliability in clinical research: Current issues and discussion of how to establish best practices. Journal of Abnormal Psychology, 129(1), 5–13.",
+        url: "https://doi.org/10.1037/abn0000487"
+      },
+      {
+        cite: "Braun & Clarke, 2021",
+        apa: "Braun, V., & Clarke, V. (2021). One size fits all? What counts as quality practice in (reflexive) thematic analysis? Qualitative Research in Psychology, 18(3), 328–352.",
+        url: "https://doi.org/10.1080/14780887.2020.1769238"
+      },
+      {
+        cite: "Braun & Clarke, 2023",
+        apa: "Braun, V., & Clarke, V. (2023). Is thematic analysis used well in health psychology? A critical review of published research, with recommendations for quality practice and reporting. Health Psychology Review, 17(4), 695–718.",
+        url: "https://doi.org/10.1080/17437199.2022.2161594"
+      },
+      {
+        cite: "Chatterjee et al., 2024",
+        apa: "Chatterjee, A., Renduchintala, H. S. V. N. S. K., Bhatia, S., & Chakraborty, T. (2024). POSIX: A Prompt Sensitivity Index For Large Language Models. In Findings of the Association for Computational Linguistics: EMNLP 2024 (pp. 14550–14565). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.findings-emnlp.852"
+      },
+      {
         cite: "Cohen, 1960",
         apa: "Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46.",
         url: "https://doi.org/10.1177/001316446002000104"
+      },
+      {
+        cite: "EQUATOR Network, n.d.",
+        apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
+        url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
+      },
+      {
+        cite: "Feinstein & Cicchetti, 1990",
+        apa: "Feinstein, A. R., & Cicchetti, D. V. (1990). High agreement but low kappa: I. The problems of two paradoxes. Journal of Clinical Epidemiology, 43(6), 543–549.",
+        url: "https://doi.org/10.1016/0895-4356(90)90158-l"
+      },
+      {
+        cite: "Garfinkel, 2015",
+        apa: "Garfinkel, S. L.. (2015). De-identification of personal information (NISTIR 8053). National Institute of Standards and Technology.",
+        url: "https://csrc.nist.gov/pubs/ir/8053/final"
       },
       {
         cite: "Gilardi et al., 2023",
@@ -319,14 +354,69 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         url: "https://doi.org/10.1073/pnas.2305016120"
       },
       {
+        cite: "Gioia et al., 2013",
+        apa: "Gioia, D. A., Corley, K. G., & Hamilton, A. L. (2013). Seeking qualitative rigor in inductive research: Notes on the Gioia methodology. Organizational Research Methods, 16(1), 15–31.",
+        url: "https://doi.org/10.1177/1094428112452151"
+      },
+      {
+        cite: "Hallgren, 2012",
+        apa: "Hallgren, K. A. (2012). Computing Inter-Rater Reliability for Observational Data: An Overview and Tutorial. Tutorials in Quantitative Methods for Psychology, 8(1), 23–34.",
+        url: "https://doi.org/10.20982/tqmp.08.1.p023"
+      },
+      {
+        cite: "Jiang et al., 2023",
+        apa: "Jiang, N.-J., Tan, C., & de Marneffe, M.-C. (2023). Ecologically Valid Explanations for Label Variation in NLI. In Findings of the Association for Computational Linguistics: EMNLP 2023 (pp. 10622–10633). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.findings-emnlp.712"
+      },
+      {
         cite: "Krippendorff, 2004",
         apa: "Krippendorff, K. (2004). Reliability in content analysis: Some common misconceptions and recommendations. Human Communication Research, 30(3), 411–433.",
         url: "https://doi.org/10.1111/j.1468-2958.2004.tb00738.x"
       },
       {
+        cite: "Lu et al., 2022",
+        apa: "Lu, Y., Bartolo, M., Moore, A., Riedel, S., & Stenetorp, P. (2022). Fantastically ordered prompts and where to find them: Overcoming few-shot prompt order sensitivity. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Vol. 1, pp. 8086–8098). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.acl-long.556"
+      },
+      {
+        cite: "Mehta et al., 2025",
+        apa: "Mehta, S. D., Paul, S., Awiti, E., Young, S., Zulaika, G., Otieno, F. O., Phillips-Howard, P. A., Mason, L., & Bhaumik, R. (2025). Evaluation of large language models within GenAI in qualitative research. Scientific Reports, 15(1), 34993.",
+        url: "https://doi.org/10.1038/s41598-025-18969-w"
+      },
+      {
+        cite: "Min et al., 2022",
+        apa: "Min, S., Lyu, X., Holtzman, A., Artetxe, M., Lewis, M., Hajishirzi, H., & Zettlemoyer, L. (2022). Rethinking the Role of Demonstrations: What Makes In-Context Learning Work? In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 11048–11064). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.emnlp-main.759"
+      },
+      {
+        cite: "Mostafazadeh Davani et al., 2022",
+        apa: "Mostafazadeh Davani, A., Díaz, M., & Prabhakaran, V. (2022). Dealing with Disagreements: Looking Beyond the Majority Vote in Subjective Annotations. Transactions of the Association for Computational Linguistics, 10, 92–110.",
+        url: "https://doi.org/10.1162/tacl_a_00449"
+      },
+      {
         cite: "Plank, 2022",
         apa: "Plank, B. (2022). The “problem” of human label variation: On ground truth in data, modeling and evaluation. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 10671–10682). Association for Computational Linguistics.",
         url: "https://doi.org/10.18653/v1/2022.emnlp-main.731"
+      },
+      {
+        cite: "Ribeiro et al., 2020",
+        apa: "Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 4902–4912). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.acl-main.442"
+      },
+      {
+        cite: "Tong et al., 2007",
+        apa: "Tong, A., Sainsbury, P., & Craig, J. (2007). Consolidated criteria for reporting qualitative research (COREQ): A 32-item checklist for interviews and focus groups. International Journal for Quality in Health Care, 19(6), 349–357.",
+        url: "https://doi.org/10.1093/intqhc/mzm042"
+      },
+      {
+        cite: "UK Data Service, n.d.",
+        apa: "UK Data Service. (n.d.). Anonymisation for text data. Retrieved December 30, 2026, from",
+        url: "https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/anonymising-data-and-protecting-participants/anonymisationfortextdata/"
+      },
+      {
+        cite: "Zapf et al., 2016",
+        apa: "Zapf, A., Zapf, A., Castell, S., Morawietz, L., & Karch, A. (2016). Measuring inter-rater reliability for nominal data - which coefficients and confidence intervals are appropriate? BMC Medical Research Methodology, 16, 93.",
+        url: "https://doi.org/10.1186/s12874-016-0200-9"
       }
     ],
     dictionarySlugs: [
@@ -348,7 +438,7 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     category: "ai-qualitative-coding",
     paradigm: "qualitative",
     level: "masters",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-27",
     updatedAt: "2026-12-30",
     title: {
@@ -490,9 +580,9 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
             zh: "反思性主题分析把研究者立场视为意义建构的一部分，强求一致编码可能掩盖有价值的分歧。 (Braun & Clarke, 2021)"
           },
           {
-            vi: "Một tệp đã bỏ tên vẫn có thể lộ người nói qua chức vụ và chi nhánh. Nếu khái quát hóa làm mất quan hệ cấp bậc cần phân tích, hãy giữ bản chi tiết trong môi trường được duyệt và chỉ dùng tình huống tự dựng để thử công cụ (UK Data Service, n.d.).",
-            en: "Role and branch can identify a speaker. If redaction destroys hierarchy relevant to analysis, retain detail in the approved environment and pilot with fictional material (UK Data Service, n.d.).",
-            zh: "职位和分支机构仍可暴露身份。若脱敏破坏关键层级信息，原文仅留在获批环境，试用工具时采用虚构案例。 (UK Data Service, n.d.)"
+            vi: "Một tệp đã bỏ tên vẫn có thể lộ người nói qua chức vụ và chi nhánh. Nếu khái quát hóa làm mất quan hệ cấp bậc cần phân tích, hãy giữ bản chi tiết trong môi trường được duyệt và chỉ dùng tình huống tự dựng để thử công cụ (UK Data Service, n.d.-a).",
+            en: "Role and branch can identify a speaker. If redaction destroys hierarchy relevant to analysis, retain detail in the approved environment and pilot with fictional material (UK Data Service, n.d.-a).",
+            zh: "职位和分支机构仍可暴露身份。若脱敏破坏关键层级信息，原文仅留在获批环境，试用工具时采用虚构案例。 (UK Data Service, n.d.-a)"
           }
         ]
       },
@@ -650,9 +740,19 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "Birt et al., 2016",
+        apa: "Birt, L., Scott, S., Cavers, D., Campbell, C., & Walter, F. (2016). Member Checking: A Tool to Enhance Trustworthiness or Merely a Nod to Validation? Qualitative Health Research, 26(13), 1802–1811.",
+        url: "https://doi.org/10.1177/1049732316654870"
+      },
+      {
         cite: "Braun & Clarke, 2021",
         apa: "Braun, V., & Clarke, V. (2021). One size fits all? What counts as quality practice in (reflexive) thematic analysis? Qualitative Research in Psychology, 18(3), 328–352.",
         url: "https://doi.org/10.1080/14780887.2020.1769238"
+      },
+      {
+        cite: "Braun & Clarke, 2023",
+        apa: "Braun, V., & Clarke, V. (2023). Is thematic analysis used well in health psychology? A critical review of published research, with recommendations for quality practice and reporting. Health Psychology Review, 17(4), 695–718.",
+        url: "https://doi.org/10.1080/17437199.2022.2161594"
       },
       {
         cite: "EQUATOR Network, n.d.",
@@ -660,9 +760,74 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
       },
       {
+        cite: "Garfinkel, 2015",
+        apa: "Garfinkel, S. L.. (2015). De-identification of personal information (NISTIR 8053). National Institute of Standards and Technology.",
+        url: "https://csrc.nist.gov/pubs/ir/8053/final"
+      },
+      {
         cite: "Gioia et al., 2013",
         apa: "Gioia, D. A., Corley, K. G., & Hamilton, A. L. (2013). Seeking qualitative rigor in inductive research: Notes on the Gioia methodology. Organizational Research Methods, 16(1), 15–31.",
         url: "https://doi.org/10.1177/1094428112452151"
+      },
+      {
+        cite: "Information Commissioner’s Office, n.d.-a",
+        apa: "Information Commissioner’s Office. (n.d.-a). Principle (c): Data minimisation. Retrieved December 30, 2026, from",
+        url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/"
+      },
+      {
+        cite: "Information Commissioner’s Office, n.d.-b",
+        apa: "Information Commissioner’s Office. (n.d.-b). Principle (e): Storage limitation. Retrieved December 30, 2026, from",
+        url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.",
+        apa: "International Committee of Medical Journal Editors. (n.d.). Protection of research participants. Retrieved December 30, 2026, from",
+        url: "https://icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html"
+      },
+      {
+        cite: "Jiang et al., 2023",
+        apa: "Jiang, N.-J., Tan, C., & de Marneffe, M.-C. (2023). Ecologically Valid Explanations for Label Variation in NLI. In Findings of the Association for Computational Linguistics: EMNLP 2023 (pp. 10622–10633). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.findings-emnlp.712"
+      },
+      {
+        cite: "King, 2021",
+        apa: "King, O. (2021). Two sets of qualitative research reporting guidelines: An analysis of the shortfalls. Research in Nursing & Health, 44(4), 715–723.",
+        url: "https://doi.org/10.1002/nur.22157"
+      },
+      {
+        cite: "MacLean et al., 2004",
+        apa: "MacLean, L. M., Meyer, M., & Estable, A. (2004). Improving accuracy of transcripts in qualitative research. Qualitative Health Research, 14(1), 113–123.",
+        url: "https://doi.org/10.1177/1049732303259804"
+      },
+      {
+        cite: "Malterud et al., 2016",
+        apa: "Malterud, K., Siersma, V. D., & Guassora, A. D. (2016). Sample Size in Qualitative Interview Studies: Guided by Information Power. Qualitative Health Research, 26(13), 1753–1760.",
+        url: "https://doi.org/10.1177/1049732315617444"
+      },
+      {
+        cite: "Maynez et al., 2020",
+        apa: "Maynez, J., Narayan, S., Bohnet, B., & McDonald, R. (2020). On Faithfulness and Factuality in Abstractive Summarization. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 1906–1919). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.acl-main.173"
+      },
+      {
+        cite: "Mehta et al., 2025",
+        apa: "Mehta, S. D., Paul, S., Awiti, E., Young, S., Zulaika, G., Otieno, F. O., Phillips-Howard, P. A., Mason, L., & Bhaumik, R. (2025). Evaluation of large language models within GenAI in qualitative research. Scientific Reports, 15(1), 34993.",
+        url: "https://doi.org/10.1038/s41598-025-18969-w"
+      },
+      {
+        cite: "National Institute of Standards and Technology, 2024",
+        apa: "National Institute of Standards and Technology. (2024). Artificial intelligence risk management framework: Generative artificial intelligence profile (NIST AI 600-1).",
+        url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      },
+      {
+        cite: "O'Brien et al., 2014",
+        apa: "O'Brien, B. C., Harris, I. B., Beckman, T. J., Reed, D. A., & Cook, D. A. (2014). Standards for reporting qualitative research: a synthesis of recommendations. Academic Medicine : Journal of The Association of American Medical Colleges, 89(9), 1245–1251.",
+        url: "https://doi.org/10.1097/acm.0000000000000388"
+      },
+      {
+        cite: "Plank, 2022",
+        apa: "Plank, B. (2022). The “problem” of human label variation: On ground truth in data, modeling and evaluation. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 10671–10682). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.emnlp-main.731"
       },
       {
         cite: "Tong et al., 2007",
@@ -670,9 +835,24 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         url: "https://doi.org/10.1093/intqhc/mzm042"
       },
       {
-        cite: "UK Data Service, n.d.",
-        apa: "UK Data Service. (n.d.). Anonymisation for text data. Retrieved December 30, 2026, from",
+        cite: "UK Data Service, n.d.-a",
+        apa: "UK Data Service. (n.d.-a). Anonymisation for text data. Retrieved December 30, 2026, from",
         url: "https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/anonymising-data-and-protecting-participants/anonymisationfortextdata/"
+      },
+      {
+        cite: "UK Data Service, n.d.-b",
+        apa: "UK Data Service. (n.d.-b). Quality considerations for recorded and qualitative data. Retrieved December 30, 2026, from",
+        url: "https://ukdataservice.ac.uk/learning-hub/data-producer-support/managing-data-during-the-project/data-quality-and-integrity/qualityconsiderationsforrecordedandqualitativedata/"
+      },
+      {
+        cite: "UK Data Service, n.d.-c",
+        apa: "UK Data Service. (n.d.-c). What is the Five Safes framework? Retrieved December 30, 2026, from",
+        url: "https://ukdataservice.ac.uk/help/secure-lab/what-is-the-five-safes-framework/"
+      },
+      {
+        cite: "Willis, 2006",
+        apa: "Willis, G. (2006). Cognitive interviewing as a tool for improving the informed consent process. Journal of Empirical Research On Human Research Ethics : JERHRE, 1(1), 9–24.",
+        url: "https://doi.org/10.1525/jer.2006.1.1.9"
       }
     ],
     dictionarySlugs: [
@@ -694,7 +874,7 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     category: "ai-quantitative-code",
     paradigm: "causal",
     level: "phd",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-28",
     updatedAt: "2026-12-30",
     title: {
@@ -996,6 +1176,11 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "Aczel et al., 2021",
+        apa: "Aczel, B., Szaszi, B., Nilsonne, G., van den Akker, O. R., Albers, C. J., van Assen, M. A., Bastiaansen, J. A., Benjamin, D., Boehm, U., Botvinik-Nezer, R., Bringmann, L. F., Busch, N. A., Caruyer, E., Cataldo, A. M., Cowan, N., Delios, A., van Dongen, N. N., Donkin, C., van Doorn, J. B., . . . Wagenmakers, E. J. (2021). Consensus-based guidance for conducting and reporting multi-analyst studies. ELife, 10, e72185.",
+        url: "https://doi.org/10.7554/elife.72185"
+      },
+      {
         cite: "Argyle et al., 2023",
         apa: "Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C., & Wingate, D. (2023). Out of one, many: Using language models to simulate human samples. Political Analysis, 31(3), 337–351.",
         url: "https://doi.org/10.1017/pan.2023.2"
@@ -1006,14 +1191,99 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         url: "https://doi.org/10.1017/pan.2024.5"
       },
       {
+        cite: "Brown et al., 2020",
+        apa: "Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., . . . Amodei, D. (2020). Language models are few-shot learners. Advances in Neural Information Processing Systems, 33, 1877–1901.",
+        url: "https://arxiv.org/abs/2005.14165"
+      },
+      {
         cite: "Centers for Disease Control and Prevention, 2024",
         apa: "Centers for Disease Control and Prevention. (2024, April 16). Cognitive interviewing.",
         url: "https://www.cdc.gov/nchs/ccqder/question-evaluation/cognitive-interviewing.html"
       },
       {
+        cite: "Chatterjee et al., 2024",
+        apa: "Chatterjee, A., Renduchintala, H. S. V. N. S. K., Bhatia, S., & Chakraborty, T. (2024). POSIX: A Prompt Sensitivity Index For Large Language Models. In Findings of the Association for Computational Linguistics: EMNLP 2024 (pp. 14550–14565). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.findings-emnlp.852"
+      },
+      {
+        cite: "Coutinho-Almeida et al., 2022",
+        apa: "Coutinho-Almeida, J., Cruz-Correia, R. J., & Rodrigues, P. P. (2022). Dataset Comparison Tool: Utility and Privacy. Studies in Health Technology and Informatics, 294, 23–27.",
+        url: "https://doi.org/10.3233/shti220389"
+      },
+      {
+        cite: "EQUATOR Network, n.d.",
+        apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
+        url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
+      },
+      {
+        cite: "Gnambs & Kaspar, 2017",
+        apa: "Gnambs, T., & Kaspar, K. (2017). Socially Desirable Responding in Web-Based Questionnaires: A Meta-Analytic Review of the Candor Hypothesis. Assessment, 24(6), 746–762.",
+        url: "https://doi.org/10.1177/1073191115624547"
+      },
+      {
+        cite: "Heymans & Twisk, 2022",
+        apa: "Heymans, M. W., & Twisk, J. W. R. (2022). Handling missing data in clinical research. Journal of Clinical Epidemiology, 151, 185–188.",
+        url: "https://doi.org/10.1016/j.jclinepi.2022.08.016"
+      },
+      {
+        cite: "Information Commissioner’s Office, n.d.",
+        apa: "Information Commissioner’s Office. (n.d.). Principle (c): Data minimisation. Retrieved December 30, 2026, from",
+        url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/"
+      },
+      {
+        cite: "Krsteski et al., 2026",
+        apa: "Krsteski, S., Russo, G., Chang, S., West, R., & Gligorić, K. (2026). Valid Survey Simulations with Limited Human Data: The Roles of Prompting, Fine-Tuning, and Rectification. In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 10887–10906). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2026.acl-long.498"
+      },
+      {
+        cite: "Liu et al., 2024",
+        apa: "Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. Transactions of the Association for Computational Linguistics, 12, 157–173.",
+        url: "https://doi.org/10.1162/tacl_a_00638"
+      },
+      {
+        cite: "Lu et al., 2022",
+        apa: "Lu, Y., Bartolo, M., Moore, A., Riedel, S., & Stenetorp, P. (2022). Fantastically ordered prompts and where to find them: Overcoming few-shot prompt order sensitivity. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Vol. 1, pp. 8086–8098). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.acl-long.556"
+      },
+      {
+        cite: "Min et al., 2022",
+        apa: "Min, S., Lyu, X., Holtzman, A., Artetxe, M., Lewis, M., Hajishirzi, H., & Zettlemoyer, L. (2022). Rethinking the Role of Demonstrations: What Makes In-Context Learning Work? In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 11048–11064). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.emnlp-main.759"
+      },
+      {
+        cite: "Newton et al., 2024",
+        apa: "Newton, L. E., Predovic, M., & Wong, S. L. (2024). Systematic Review Assessing Quality of the Survey Literature in Surgery. The Journal of Surgical Research, 300, 133–140.",
+        url: "https://doi.org/10.1016/j.jss.2024.04.051"
+      },
+      {
+        cite: "Perez et al., 2026",
+        apa: "Perez, C. J., Vasquez, M. P., Jr., Giabbanelli, P., & Wu, P. Y. (2026). Simulating Social Attitudes with LLMs: Accuracy, Demographic Effects, and Refusal Behavior in the Sensitive Domain of Suicide Prevention. In Proceedings of the Seventh Workshop on Natural Language Processing and Computational Social Science (pp. 176–189). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2026.nlpcss-1.12"
+      },
+      {
+        cite: "Ribeiro et al., 2020",
+        apa: "Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 4902–4912). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.acl-main.442"
+      },
+      {
         cite: "Sarstedt et al., 2024",
         apa: "Sarstedt, M., Adler, S., Rau, L., & Schmitt, B. (2024). Using large language models to generate silicon samples in consumer and marketing research: Challenges, opportunities, and guidelines. Psychology & Marketing, 41(6), 1254–1270.",
         url: "https://doi.org/10.1002/mar.21982"
+      },
+      {
+        cite: "Willis, 2006",
+        apa: "Willis, G. (2006). Cognitive interviewing as a tool for improving the informed consent process. Journal of Empirical Research On Human Research Ethics : JERHRE, 1(1), 9–24.",
+        url: "https://doi.org/10.1525/jer.2006.1.1.9"
+      },
+      {
+        cite: "Wilson et al., 2017",
+        apa: "Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., & Teal, T. K. (2017). Good enough practices in scientific computing. PLOS Computational Biology, 13(6), Article e1005510.",
+        url: "https://doi.org/10.1371/journal.pcbi.1005510"
+      },
+      {
+        cite: "Yu et al., 2026",
+        apa: "Yu, S.-Z., Suh, J., Chang, S., & Chan, D. M. (2026). Anamnesis: An Open-Source Platform for Large-Scale Backstory-Conditioned Survey Simulation. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: System Demonstrations (pp. 456–465). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/2026.emnlp-demos.44"
       }
     ],
     dictionarySlugs: [
@@ -1035,7 +1305,7 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     category: "ai-quantitative-code",
     paradigm: "quantitative",
     level: "masters",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-28",
     updatedAt: "2026-12-30",
     title: {
@@ -1337,9 +1607,74 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "Aczel et al., 2021",
+        apa: "Aczel, B., Szaszi, B., Nilsonne, G., van den Akker, O. R., Albers, C. J., van Assen, M. A., Bastiaansen, J. A., Benjamin, D., Boehm, U., Botvinik-Nezer, R., Bringmann, L. F., Busch, N. A., Caruyer, E., Cataldo, A. M., Cowan, N., Delios, A., van Dongen, N. N., Donkin, C., van Doorn, J. B., . . . Wagenmakers, E. J. (2021). Consensus-based guidance for conducting and reporting multi-analyst studies. ELife, 10, e72185.",
+        url: "https://doi.org/10.7554/elife.72185"
+      },
+      {
+        cite: "Chatterjee et al., 2024",
+        apa: "Chatterjee, A., Renduchintala, H. S. V. N. S. K., Bhatia, S., & Chakraborty, T. (2024). POSIX: A Prompt Sensitivity Index For Large Language Models. In Findings of the Association for Computational Linguistics: EMNLP 2024 (pp. 14550–14565). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.findings-emnlp.852"
+      },
+      {
+        cite: "Crossref, n.d.",
+        apa: "Crossref. (n.d.). Crossmark: Registering updates. Retrieved December 30, 2026, from",
+        url: "https://support.crossref.org/hc/en-us/articles/115000501246-Crossmark-registering-updates"
+      },
+      {
         cite: "EQUATOR Network, n.d.",
         apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
         url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
+      },
+      {
+        cite: "Heymans & Twisk, 2022",
+        apa: "Heymans, M. W., & Twisk, J. W. R. (2022). Handling missing data in clinical research. Journal of Clinical Epidemiology, 151, 185–188.",
+        url: "https://doi.org/10.1016/j.jclinepi.2022.08.016"
+      },
+      {
+        cite: "Hopewell et al., 2025",
+        apa: "Hopewell, S., Chan, A. W., Collins, G. S., Hróbjartsson, A., Moher, D., Schulz, K. F., Tunn, R., Aggarwal, R., Berkwits, M., Berlin, J. A., Bhandari, N., Butcher, N. J., Campbell, M. K., Chidebe, R. C. W., Elbourne, D., Farmer, A., Fergusson, D. A., Golub, R. M., Goodman, S. N., . . . Boutron, I. (2025). CONSORT 2025 statement: Updated guideline for reporting randomised trials. PLoS Medicine, 22(4), e1004587.",
+        url: "https://doi.org/10.1371/journal.pmed.1004587"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.-a",
+        apa: "International Committee of Medical Journal Editors. (n.d.-a). Corrections and version control. Retrieved December 30, 2026, from",
+        url: "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/corrections-and-version-control.html"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.-b",
+        apa: "International Committee of Medical Journal Editors. (n.d.-b). Defining the role of authors and contributors. Retrieved December 30, 2026, from",
+        url: "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"
+      },
+      {
+        cite: "Lu et al., 2022",
+        apa: "Lu, Y., Bartolo, M., Moore, A., Riedel, S., & Stenetorp, P. (2022). Fantastically ordered prompts and where to find them: Overcoming few-shot prompt order sensitivity. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Vol. 1, pp. 8086–8098). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.acl-long.556"
+      },
+      {
+        cite: "Lubowitz et al., 2021",
+        apa: "Lubowitz, J. H., Brand, J. C., & Rossi, M. J. (2021). What Happens to a Published Article if a Cited Article Is Corrected? Arthroscopy : the Journal of Arthroscopic & Related Surgery : Official Publication of The Arthroscopy Association of North America and The International Arthroscopy Association, 37(2), 425–426.",
+        url: "https://doi.org/10.1016/j.arthro.2020.12.196"
+      },
+      {
+        cite: "National Institutes of Health, n.d.",
+        apa: "National Institutes of Health. (n.d.). Designating scientific data for controlled access. Retrieved December 30, 2026, from",
+        url: "https://grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/dms/privacy/designating-scientific-data-controlled-access"
+      },
+      {
+        cite: "NISO, n.d.",
+        apa: "NISO. (n.d.). CRediT: Contributor Role Taxonomy. Retrieved December 30, 2026, from",
+        url: "https://credit.niso.org/"
+      },
+      {
+        cite: "Ribeiro et al., 2020",
+        apa: "Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 4902–4912). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.acl-main.442"
+      },
+      {
+        cite: "Samuel & Mietchen, 2024",
+        apa: "Samuel, S., & Mietchen, D. (2024). Computational reproducibility of Jupyter notebooks from biomedical publications. GigaScience, 13, giad113.",
+        url: "https://doi.org/10.1093/gigascience/giad113"
       },
       {
         cite: "Sandve et al., 2013",
@@ -1352,9 +1687,34 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         url: "https://doi.org/10.1016/j.jeconom.2020.09.006"
       },
       {
+        cite: "UK Data Service, n.d.",
+        apa: "UK Data Service. (n.d.). What is the Five Safes framework? Retrieved December 30, 2026, from",
+        url: "https://ukdataservice.ac.uk/help/secure-lab/what-is-the-five-safes-framework/"
+      },
+      {
+        cite: "Vandenbroucke et al., 2014",
+        apa: "Vandenbroucke, J. P., von Elm, E., Altman, D. G., Gøtzsche, P. C., Mulrow, C. D., Pocock, S. J., Poole, C., Schlesselman, J. J., Egger, M., & STROBE Initiative (2014). Strengthening the Reporting of Observational Studies in Epidemiology (STROBE): explanation and elaboration. International Journal of Surgery (London, England), 12(12), 1500–1524.",
+        url: "https://doi.org/10.1016/j.ijsu.2014.07.014"
+      },
+      {
         cite: "Wilson et al., 2017",
         apa: "Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., & Teal, T. K. (2017). Good enough practices in scientific computing. PLOS Computational Biology, 13(6), Article e1005510.",
         url: "https://doi.org/10.1371/journal.pcbi.1005510"
+      },
+      {
+        cite: "Winberg et al., 2026",
+        apa: "Winberg, D., Tsai, E., Tang, T., Xuan, D., Marchi, N., & Shi, L. (2026). Can AI write your code? A case study of chatgpt's statistical coding capabilities for quantitative research. Health Economics Review, 16(1), 17.",
+        url: "https://doi.org/10.1186/s13561-025-00714-8"
+      },
+      {
+        cite: "Zeng et al., 2025",
+        apa: "Zeng, Q., Jin, C., Wang, X., Zheng, Y., & Li, Q. (2025). AIRepr: An Analyst-Inspector Framework for Evaluating Reproducibility of LLMs in Data Science. In Findings of the Association for Computational Linguistics: EMNLP 2025 (pp. 10170–10201). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2025.findings-emnlp.539"
+      },
+      {
+        cite: "Zenodo, n.d.",
+        apa: "Zenodo. (n.d.). What is DOI versioning? Retrieved December 30, 2026, from",
+        url: "https://support.zenodo.org/help/en-gb/1/97"
       }
     ],
     dictionarySlugs: [
@@ -1376,7 +1736,7 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     category: "ai-publishing-review",
     paradigm: "publishing",
     level: "q1-scholar",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-29",
     updatedAt: "2026-12-30",
     title: {
@@ -1572,9 +1932,9 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
           zh: "修订时新增人工智能辅助"
         },
         leadAnswer: {
-          vi: "Khi nhóm dùng công cụ để viết lại đoạn phương pháp hoặc tạo thêm phân tích, kiểm tra xem khai báo ban đầu còn đúng không. Hướng dẫn ICMJE phân biệt vai trò hỗ trợ viết và vai trò phân tích, còn GAMER gợi ý mô tả cách xác minh (EQUATOR Network, n.d.; International Committee of Medical Journal Editors, n.d.).",
-          en: "Revisit disclosure when tools revise methods prose or contribute analyses. ICMJE distinguishes writing and analysis. GAMER prompts documentation of verification (EQUATOR Network, n.d.; International Committee of Medical Journal Editors, n.d.).",
-          zh: "若工具改写方法或参与分析，应复核原声明。医学期刊指南区分写作与分析，GAMER提示记录核查过程。 (EQUATOR Network, n.d.; International Committee of Medical Journal Editors, n.d.)"
+          vi: "Khi nhóm dùng công cụ để viết lại đoạn phương pháp hoặc tạo thêm phân tích, kiểm tra xem khai báo ban đầu còn đúng không. Hướng dẫn ICMJE phân biệt vai trò hỗ trợ viết và vai trò phân tích, còn GAMER gợi ý mô tả cách xác minh (EQUATOR Network, n.d.; International Committee of Medical Journal Editors, n.d.-b).",
+          en: "Revisit disclosure when tools revise methods prose or contribute analyses. ICMJE distinguishes writing and analysis. GAMER prompts documentation of verification (EQUATOR Network, n.d.; International Committee of Medical Journal Editors, n.d.-b).",
+          zh: "若工具改写方法或参与分析，应复核原声明。医学期刊指南区分写作与分析，GAMER提示记录核查过程。 (EQUATOR Network, n.d.; International Committee of Medical Journal Editors, n.d.-b)"
         },
         paragraphs: [
           {
@@ -1678,9 +2038,34 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "Aczel et al., 2021",
+        apa: "Aczel, B., Szaszi, B., Nilsonne, G., van den Akker, O. R., Albers, C. J., van Assen, M. A., Bastiaansen, J. A., Benjamin, D., Boehm, U., Botvinik-Nezer, R., Bringmann, L. F., Busch, N. A., Caruyer, E., Cataldo, A. M., Cowan, N., Delios, A., van Dongen, N. N., Donkin, C., van Doorn, J. B., . . . Wagenmakers, E. J. (2021). Consensus-based guidance for conducting and reporting multi-analyst studies. ELife, 10, e72185.",
+        url: "https://doi.org/10.7554/elife.72185"
+      },
+      {
         cite: "American Psychological Association, n.d.",
         apa: "American Psychological Association. (n.d.). APA Journals policy on generative AI: Additional guidance. Retrieved December 30, 2026, from",
         url: "https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai"
+      },
+      {
+        cite: "Biswas et al., 2023",
+        apa: "Biswas, S., Dobaria, D., & Cohen, H. L. (2023). ChatGPT and the Future of Journal Reviews: A Feasibility Study. The Yale Journal of Biology and Medicine, 96(3), 415–420.",
+        url: "https://doi.org/10.59249/skdh9286"
+      },
+      {
+        cite: "BMJ, n.d.",
+        apa: "BMJ. (n.d.). AI use. Retrieved December 30, 2026, from",
+        url: "https://authors.bmj.com/policies/ai-use/"
+      },
+      {
+        cite: "Committee on Publication Ethics, 2025",
+        apa: "Committee on Publication Ethics. (2025). Retraction guidelines for scholarly articles.",
+        url: "https://publicationethics.org/sites/default/files/2025-09/retraction-guidelines-cope.pdf"
+      },
+      {
+        cite: "Elsevier, n.d.",
+        apa: "Elsevier. (n.d.). Generative AI policies for journals. Retrieved December 30, 2026, from",
+        url: "https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals"
       },
       {
         cite: "EQUATOR Network, n.d.",
@@ -1688,9 +2073,24 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
       },
       {
-        cite: "International Committee of Medical Journal Editors, n.d.",
-        apa: "International Committee of Medical Journal Editors. (n.d.). Defining the role of authors and contributors. Retrieved December 30, 2026, from",
+        cite: "Idahl & Ahmadi, 2025",
+        apa: "Idahl, M., & Ahmadi, Z. (2025). OpenReviewer: A Specialized Large Language Model for Generating Critical Scientific Paper Reviews. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (System Demonstrations) (pp. 550–562). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2025.naacl-demo.44"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.-a",
+        apa: "International Committee of Medical Journal Editors. (n.d.-a). Corrections and version control. Retrieved December 30, 2026, from",
+        url: "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/corrections-and-version-control.html"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.-b",
+        apa: "International Committee of Medical Journal Editors. (n.d.-b). Defining the role of authors and contributors. Retrieved December 30, 2026, from",
         url: "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.-c",
+        apa: "International Committee of Medical Journal Editors. (n.d.-c). Protection of research participants. Retrieved December 30, 2026, from",
+        url: "https://icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html"
       },
       {
         cite: "Liang et al., 2024",
@@ -1698,9 +2098,69 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         url: "https://doi.org/10.1056/AIoa2400196"
       },
       {
+        cite: "McNutt et al., 1990",
+        apa: "McNutt, R. A., Evans, A. T., Fletcher, R. H., & Fletcher, S. W. (1990). The effects of blinding on the quality of peer review. A randomized trial. JAMA, 263(10), 1371–1376.",
+        url: "https://doi.org/10.1001/jama.1990.03440100079012"
+      },
+      {
+        cite: "Min et al., 2023",
+        apa: "Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 12076–12100). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.emnlp-main.741"
+      },
+      {
+        cite: "National Institutes of Health, 2023",
+        apa: "National Institutes of Health. (2023). The use of generative artificial intelligence technologies is prohibited for the NIH peer review process (NOT-OD-23-149).",
+        url: "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-23-149.html"
+      },
+      {
+        cite: "Nature Portfolio, n.d.",
+        apa: "Nature Portfolio. (n.d.). Artificial intelligence (AI). Retrieved December 30, 2026, from",
+        url: "https://www.nature.com/nature-portfolio/editorial-policies/ai"
+      },
+      {
+        cite: "NISO, n.d.",
+        apa: "NISO. (n.d.). CRediT: Contributor Role Taxonomy. Retrieved December 30, 2026, from",
+        url: "https://credit.niso.org/"
+      },
+      {
         cite: "Noble, 2017",
         apa: "Noble, W. S. (2017). Ten simple rules for writing a response to reviewers. PLOS Computational Biology, 13(10), Article e1005730.",
         url: "https://doi.org/10.1371/journal.pcbi.1005730"
+      },
+      {
+        cite: "Office of Research Integrity, n.d.",
+        apa: "Office of Research Integrity. (n.d.). Authorship. Retrieved December 30, 2026, from",
+        url: "https://ori.hhs.gov/content/Chapter-9-Authorship-and-Publication-Authorship"
+      },
+      {
+        cite: "Rashkin et al., 2023",
+        apa: "Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring Attribution in Natural Language Generation Models. Computational Linguistics, 49(4), 777–840.",
+        url: "https://doi.org/10.1162/coli_a_00486"
+      },
+      {
+        cite: "Sandve et al., 2013",
+        apa: "Sandve, G. K., Nekrutenko, A., Taylor, J., & Hovig, E. (2013). Ten simple rules for reproducible computational research. PLOS Computational Biology, 9(10), Article e1003285.",
+        url: "https://doi.org/10.1371/journal.pcbi.1003285"
+      },
+      {
+        cite: "Springer Nature, n.d.",
+        apa: "Springer Nature. (n.d.). AI guidance for researchers, editors, reviewers. Retrieved December 30, 2026, from",
+        url: "https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers"
+      },
+      {
+        cite: "Wiley, n.d.",
+        apa: "Wiley. (n.d.). Best practice guidelines on publishing ethics. Retrieved December 30, 2026, from",
+        url: "https://authors.wiley.com/ethics-guidelines/index.html"
+      },
+      {
+        cite: "Wilson et al., 2017",
+        apa: "Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., & Teal, T. K. (2017). Good enough practices in scientific computing. PLOS Computational Biology, 13(6), Article e1005510.",
+        url: "https://doi.org/10.1371/journal.pcbi.1005510"
+      },
+      {
+        cite: "Zenodo, n.d.",
+        apa: "Zenodo. (n.d.). What is DOI versioning? Retrieved December 30, 2026, from",
+        url: "https://support.zenodo.org/help/en-gb/1/97"
       }
     ],
     dictionarySlugs: [
@@ -1722,7 +2182,7 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     category: "ai-publishing-review",
     paradigm: "publishing",
     level: "undergrad",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-29",
     updatedAt: "2026-12-30",
     title: {
@@ -2024,9 +2484,114 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "Akobeng, 2007",
+        apa: "Akobeng, A. K. (2007). Understanding diagnostic tests 1: sensitivity, specificity and predictive values. Acta Paediatrica (Oslo, Norway : 1992), 96(3), 338–341.",
+        url: "https://doi.org/10.1111/j.1651-2227.2006.00180.x"
+      },
+      {
+        cite: "American Psychological Association, n.d.",
+        apa: "American Psychological Association. (n.d.). APA Journals policy on generative AI: Additional guidance. Retrieved December 30, 2026, from",
+        url: "https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai"
+      },
+      {
+        cite: "Bossuyt et al., 2015",
+        apa: "Bossuyt, P. M., Reitsma, J. B., Bruns, D. E., Gatsonis, C. A., Glasziou, P. P., Irwig, L., Lijmer, J. G., Moher, D., Rennie, D., de Vet, H. C., Kressel, H. Y., Rifai, N., Golub, R. M., Altman, D. G., Hooft, L., Korevaar, D. A., Cohen, J. F., & STARD Group (2015). STARD 2015: An Updated List of Essential Items for Reporting Diagnostic Accuracy Studies. Radiology, 277(3), 826–832.",
+        url: "https://doi.org/10.1148/radiol.2015151516"
+      },
+      {
+        cite: "Cohen, 1960",
+        apa: "Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46.",
+        url: "https://doi.org/10.1177/001316446002000104"
+      },
+      {
+        cite: "Dugan et al., 2024",
+        apa: "Dugan, L., Hwang, A., Trhlík, F., Zhu, A., Ludan, J. M., Xu, H., Ippolito, D., & Callison-Burch, C. (2024). RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 12463–12492). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.acl-long.674"
+      },
+      {
+        cite: "EQUATOR Network, n.d.",
+        apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
+        url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
+      },
+      {
+        cite: "Feinstein & Cicchetti, 1990",
+        apa: "Feinstein, A. R., & Cicchetti, D. V. (1990). High agreement but low kappa: I. The problems of two paradoxes. Journal of Clinical Epidemiology, 43(6), 543–549.",
+        url: "https://doi.org/10.1016/0895-4356(90)90158-l"
+      },
+      {
+        cite: "Habibzadeh, 2023",
+        apa: "Habibzadeh, F. (2023). GPTZero Performance in Identifying Artificial Intelligence-Generated Medical Texts: A Preliminary Study. Journal of Korean Medical Science, 38(38), e319.",
+        url: "https://doi.org/10.3346/jkms.2023.38.e319"
+      },
+      {
+        cite: "Hallgren, 2012",
+        apa: "Hallgren, K. A. (2012). Computing Inter-Rater Reliability for Observational Data: An Overview and Tutorial. Tutorials in Quantitative Methods for Psychology, 8(1), 23–34.",
+        url: "https://doi.org/10.20982/tqmp.08.1.p023"
+      },
+      {
+        cite: "Information Commissioner’s Office, n.d.-a",
+        apa: "Information Commissioner’s Office. (n.d.-a). Principle (c): Data minimisation. Retrieved December 30, 2026, from",
+        url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/"
+      },
+      {
+        cite: "Information Commissioner’s Office, n.d.-b",
+        apa: "Information Commissioner’s Office. (n.d.-b). Principle (e): Storage limitation. Retrieved December 30, 2026, from",
+        url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.-a",
+        apa: "International Committee of Medical Journal Editors. (n.d.-a). Defining the role of authors and contributors. Retrieved December 30, 2026, from",
+        url: "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.-b",
+        apa: "International Committee of Medical Journal Editors. (n.d.-b). Protection of research participants. Retrieved December 30, 2026, from",
+        url: "https://icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html"
+      },
+      {
         cite: "Liang et al., 2023",
         apa: "Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., & Zou, J. (2023). GPT detectors are biased against non-native English writers. Patterns, 4(7), 100779.",
         url: "https://doi.org/10.1016/j.patter.2023.100779"
+      },
+      {
+        cite: "Miao & Holmes, 2023",
+        apa: "Miao, F., & Holmes, W. (2023). Guidance for generative AI in education and research. UNESCO.",
+        url: "https://unesdoc.unesco.org/ark:/48223/pf0000386693"
+      },
+      {
+        cite: "Mostafazadeh Davani et al., 2022",
+        apa: "Mostafazadeh Davani, A., Díaz, M., & Prabhakaran, V. (2022). Dealing with Disagreements: Looking Beyond the Majority Vote in Subjective Annotations. Transactions of the Association for Computational Linguistics, 10, 92–110.",
+        url: "https://doi.org/10.1162/tacl_a_00449"
+      },
+      {
+        cite: "NISO, n.d.",
+        apa: "NISO. (n.d.). CRediT: Contributor Role Taxonomy. Retrieved December 30, 2026, from",
+        url: "https://credit.niso.org/"
+      },
+      {
+        cite: "Plank, 2022",
+        apa: "Plank, B. (2022). The “problem” of human label variation: On ground truth in data, modeling and evaluation. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 10671–10682). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.emnlp-main.731"
+      },
+      {
+        cite: "Rashidi et al., 2023",
+        apa: "Rashidi, H. H., Fennell, B. D., Albahra, S., Hu, B., & Gorbett, T. (2023). The ChatGPT conundrum: Human-generated scientific manuscripts misidentified as AI creations by AI text detection tool. Journal of Pathology Informatics, 14, 100342.",
+        url: "https://doi.org/10.1016/j.jpi.2023.100342"
+      },
+      {
+        cite: "Rashkin et al., 2023",
+        apa: "Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring Attribution in Natural Language Generation Models. Computational Linguistics, 49(4), 777–840.",
+        url: "https://doi.org/10.1162/coli_a_00486"
+      },
+      {
+        cite: "UK Data Service, n.d.",
+        apa: "UK Data Service. (n.d.). What is the Five Safes framework? Retrieved December 30, 2026, from",
+        url: "https://ukdataservice.ac.uk/help/secure-lab/what-is-the-five-safes-framework/"
+      },
+      {
+        cite: "Walters & Wilder, 2023",
+        apa: "Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. Scientific Reports, 13, Article 14045.",
+        url: "https://doi.org/10.1038/s41598-023-41032-5"
       },
       {
         cite: "Wang et al., 2024",
@@ -2042,6 +2607,11 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
         cite: "Wiley, n.d.",
         apa: "Wiley. (n.d.). Best practice guidelines on publishing ethics. Retrieved December 30, 2026, from",
         url: "https://authors.wiley.com/ethics-guidelines/index.html"
+      },
+      {
+        cite: "Zhang et al., 2024",
+        apa: "Zhang, H., Zhang, Y., Yu, Y., Madeka, D., Foster, D., Xing, E., Lakkaraju, H., & Kakade, S. (2024). A Study on the Calibration of In-context Learning. In Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 6118–6136). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.naacl-long.340"
       }
     ],
     dictionarySlugs: [

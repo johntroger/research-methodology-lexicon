@@ -778,7 +778,8 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
   const { expandArticle } = await import("../src/lib/academy/monographs/index.ts");
   for (const summary of m8.AI_RESEARCH_ARTICLES) {
     const art = expandArticle(summary);
-    if (art.abstract) {
+    assert.ok(art.abstract, "Missing monograph for " + art.slug);
+    {
       const count = (s) => s.replace(/\([^()]*, (?:\d{4}[a-z]?|n\.d\.(?:-[a-z])?)\)/g, "")
         .split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
       const paragraphs = art.sections.flatMap(s => [s.leadAnswer, ...s.paragraphs]);
@@ -806,9 +807,10 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
       assert.ok(art.keywords[lang].split(",").length >= 5 && art.revisionNote[lang], art.slug);
       for (const ref of art.keyReferences) {
         assert.ok(ref.cite && ref.apa && ref.url?.startsWith("https://"), art.slug);
+        assert.ok(!/\b(?:undefined|null)\b/.test(ref.apa), ref.apa);
         assert.ok(body.includes(ref.cite), `Unused citation ${ref.cite} in ${art.slug} (${lang})`);
       }
-      for (const match of body.matchAll(/\(([^()]*, (?:\d{4}[a-z]?|n\.d\.))\)/g)) {
+      for (const match of body.matchAll(/\(([^()]*, (?:\d{4}[a-z]?|n\.d\.(?:-[a-z])?))\)/g)) {
         for (const citation of match[1].split("; ")) {
           assert.ok(citations.includes(citation), `Missing reference ${citation} in ${art.slug} (${lang})`);
         }

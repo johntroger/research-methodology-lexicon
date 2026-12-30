@@ -118,7 +118,7 @@ export default function SiteHeader({
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="whitespace-nowrap">
+          <div className="hidden min-[480px]:block whitespace-nowrap">
             <span className="text-[10px] font-mono tracking-widest text-blue-600 dark:text-blue-400 block leading-none mb-0.5 font-semibold">
               VNEconomics
             </span>

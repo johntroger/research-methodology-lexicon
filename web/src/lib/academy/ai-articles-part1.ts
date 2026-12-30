@@ -138,9 +138,9 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
           zh: "按实际任务分类"
         },
         leadAnswer: {
-          vi: "Quyền tác giả gắn với khả năng giải trình. Trong hướng dẫn y sinh, ICMJE phân biệt hỗ trợ viết ở lời cảm ơn với thu thập, phân tích dữ liệu hay tạo hình ở phần phương pháp. Chatbot không thể đứng tên để chịu trách nhiệm thay nhóm nghiên cứu (International Committee of Medical Journal Editors, n.d.).",
-          en: "Authorship entails accountability. In biomedical publishing, ICMJE distinguishes writing help in acknowledgments from data collection, analysis or figure generation in Methods. A chatbot cannot assume authorship responsibility (International Committee of Medical Journal Editors, n.d.).",
-          zh: "作者身份意味着承担责任。医学期刊编辑委员会区分致谢中的写作辅助与方法中的数据收集、分析或制图。聊天机器人无法承担作者责任。 (International Committee of Medical Journal Editors, n.d.)"
+          vi: "Quyền tác giả gắn với khả năng giải trình. Trong hướng dẫn y sinh, ICMJE phân biệt hỗ trợ viết ở lời cảm ơn với thu thập, phân tích dữ liệu hay tạo hình ở phần phương pháp. Chatbot không thể đứng tên để chịu trách nhiệm thay nhóm nghiên cứu (International Committee of Medical Journal Editors, n.d.-b).",
+          en: "Authorship entails accountability. In biomedical publishing, ICMJE distinguishes writing help in acknowledgments from data collection, analysis or figure generation in Methods. A chatbot cannot assume authorship responsibility (International Committee of Medical Journal Editors, n.d.-b).",
+          zh: "作者身份意味着承担责任。医学期刊编辑委员会区分致谢中的写作辅助与方法中的数据收集、分析或制图。聊天机器人无法承担作者责任。 (International Committee of Medical Journal Editors, n.d.-b)"
         },
         paragraphs: [
           {
@@ -349,24 +349,24 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://doi.org/10.18653/v1/2023.emnlp-main.398"
       },
       {
-        cite: "ICMJE, n.d.-a",
-        apa: "ICMJE. (n.d.-a). Corrections and version control. Retrieved December 30, 2026, from",
-        url: "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/corrections-and-version-control.html"
-      },
-      {
-        cite: "ICMJE, n.d.-b",
-        apa: "ICMJE. (n.d.-b). Protection of research participants. Retrieved December 30, 2026, from",
-        url: "https://icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html"
-      },
-      {
         cite: "IEEE, 2024",
         apa: "IEEE. (2024, April 16). Author guidelines for artificial intelligence (AI)-generated text.",
         url: "https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/"
       },
       {
-        cite: "International Committee of Medical Journal Editors, n.d.",
-        apa: "International Committee of Medical Journal Editors. (n.d.). Defining the role of authors and contributors. Retrieved December 30, 2026, from",
+        cite: "International Committee of Medical Journal Editors, n.d.-a",
+        apa: "International Committee of Medical Journal Editors. (n.d.-a). Corrections and version control. Retrieved December 30, 2026, from",
+        url: "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/corrections-and-version-control.html"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.-b",
+        apa: "International Committee of Medical Journal Editors. (n.d.-b). Defining the role of authors and contributors. Retrieved December 30, 2026, from",
         url: "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.-c",
+        apa: "International Committee of Medical Journal Editors. (n.d.-c). Protection of research participants. Retrieved December 30, 2026, from",
+        url: "https://icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html"
       },
       {
         cite: "National Institute of Standards and Technology, 2024",
@@ -590,9 +590,9 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         },
         paragraphs: [
           {
-            vi: "Hướng dẫn của UNESCO đặt bảo vệ riêng tư trong quản trị AI. UK Data Service chỉ ra rủi ro nhận diện gián tiếp qua tổ hợp thuộc tính. Hai nguồn giúp đặt câu hỏi kiểm tra nhưng không thay thế quyết định của hội đồng phụ trách đề tài (Miao & Holmes, 2023; UK Data Service, n.d.).",
-            en: "UNESCO emphasizes privacy in AI governance. UK Data Service describes indirect identification through combinations of attributes. Neither decides whether a particular protocol is approved (Miao & Holmes, 2023; UK Data Service, n.d.).",
-            zh: "联合国教科文组织强调隐私保护，英国数据服务指出属性组合可间接识别个人。两者均不能代替本项目的伦理审批。 (Miao & Holmes, 2023; UK Data Service, n.d.)"
+            vi: "Hướng dẫn của UNESCO đặt bảo vệ riêng tư trong quản trị AI. UK Data Service chỉ ra rủi ro nhận diện gián tiếp qua tổ hợp thuộc tính. Hai nguồn giúp đặt câu hỏi kiểm tra nhưng không thay thế quyết định của hội đồng phụ trách đề tài (Miao & Holmes, 2023; UK Data Service, n.d.-a).",
+            en: "UNESCO emphasizes privacy in AI governance. UK Data Service describes indirect identification through combinations of attributes. Neither decides whether a particular protocol is approved (Miao & Holmes, 2023; UK Data Service, n.d.-a).",
+            zh: "联合国教科文组织强调隐私保护，英国数据服务指出属性组合可间接识别个人。两者均不能代替本项目的伦理审批。 (Miao & Holmes, 2023; UK Data Service, n.d.-a)"
           },
           {
             vi: "Thông báo của NIH năm 2023 cấm người phản biện khoa học của NIH dùng AI tạo sinh để phân tích và soạn nhận xét hồ sơ thuộc phạm vi thông báo. Suy rộng quy định này thành lệnh cấm phiên âm cho mọi luận án sẽ nhầm vai trò và đối tượng dữ liệu (National Institutes of Health, 2023).",
@@ -775,11 +775,6 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://doi.org/10.1177/1094428112452151"
       },
       {
-        cite: "ICMJE, n.d.-b",
-        apa: "ICMJE. (n.d.-b). Protection of research participants. Retrieved December 30, 2026, from",
-        url: "https://icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html"
-      },
-      {
         cite: "Information Commissioner’s Office, 2025",
         apa: "Information Commissioner’s Office. (2025). Anonymisation.",
         url: "https://ico.org.uk/media2/aahlfdke/anonymisation-all-1-0-21.pdf"
@@ -793,6 +788,11 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         cite: "Information Commissioner’s Office, n.d.-b",
         apa: "Information Commissioner’s Office. (n.d.-b). Principle (e): Storage limitation. Retrieved December 30, 2026, from",
         url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/"
+      },
+      {
+        cite: "International Committee of Medical Journal Editors, n.d.",
+        apa: "International Committee of Medical Journal Editors. (n.d.). Protection of research participants. Retrieved December 30, 2026, from",
+        url: "https://icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html"
       },
       {
         cite: "Miao & Holmes, 2023",
@@ -840,6 +840,11 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://ukdataservice.ac.uk/app/uploads/ukds_securestorageencryption.pdf"
       },
       {
+        cite: "UK Data Service, n.d.-a",
+        apa: "UK Data Service. (n.d.-a). Anonymisation for text data. Retrieved December 30, 2026, from",
+        url: "https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/anonymising-data-and-protecting-participants/anonymisationfortextdata/"
+      },
+      {
         cite: "UK Data Service, n.d.-b",
         apa: "UK Data Service. (n.d.-b). Quality considerations for recorded and qualitative data. Retrieved December 30, 2026, from",
         url: "https://ukdataservice.ac.uk/learning-hub/data-producer-support/managing-data-during-the-project/data-quality-and-integrity/qualityconsiderationsforrecordedandqualitativedata/"
@@ -848,11 +853,6 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         cite: "UK Data Service, n.d.-c",
         apa: "UK Data Service. (n.d.-c). What is the Five Safes framework? Retrieved December 30, 2026, from",
         url: "https://ukdataservice.ac.uk/help/secure-lab/what-is-the-five-safes-framework/"
-      },
-      {
-        cite: "UK Data Service, n.d.",
-        apa: "UK Data Service. (n.d.). Anonymisation for text data. Retrieved December 30, 2026, from",
-        url: "https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/anonymising-data-and-protecting-participants/anonymisationfortextdata/"
       },
       {
         cite: "Wilson et al., 2017",
@@ -1221,8 +1221,8 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://doi.org/10.18653/v1/2023.emnlp-main.398"
       },
       {
-        cite: "ICMJE, n.d.-a",
-        apa: "ICMJE. (n.d.-a). Corrections and version control. Retrieved December 30, 2026, from",
+        cite: "International Committee of Medical Journal Editors, n.d.",
+        apa: "International Committee of Medical Journal Editors. (n.d.). Corrections and version control. Retrieved December 30, 2026, from",
         url: "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/corrections-and-version-control.html"
       },
       {
@@ -2079,7 +2079,7 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
       },
       {
         cite: "Fabbri et al., 2021",
-        apa: "Fabbri, A. R., Kry\\'sci\\'nski, W., McCann, B., Xiong, C., Socher, R., & Radev, D. (2021). SummEval: Re-evaluating Summarization Evaluation. Transactions of the Association for Computational Linguistics, 9(undefined), 391–409.",
+        apa: "Fabbri, A. R., Kryściński, W., McCann, B., Xiong, C., Socher, R., & Radev, D. (2021). SummEval: Re-evaluating Summarization Evaluation. Transactions of the Association for Computational Linguistics, 9, 391–409.",
         url: "https://doi.org/10.1162/tacl_a_00373"
       },
       {

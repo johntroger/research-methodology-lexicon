@@ -38,6 +38,10 @@ Bộ bài giữ nguyên 12 đường dẫn và ngày xuất bản gốc. Mỗi p
 
 ## Chuyên khảo 3.0
 
+Tổng cộng 43.096 từ tiếng Việt, 280 lượt tài liệu trong 12 danh mục và 125 URL nguồn riêng biệt. Đợt đầu gồm sáu bài ở commit `1318ff4`. Đợt hai bổ sung sáu bài, chuẩn hóa tên tác giả và hậu tố năm trong cả bộ.
+
+Đã chạy 15 kiểm thử, kiểm tra liên kết nội bộ, TypeScript và bản dựng Next.js. Trên bản dựng cục bộ, kiểm tra HTML của 36 trang về tóm tắt, liên kết trích dẫn, ScholarlyArticle, FAQPage và ảnh chia sẻ. Đã kiểm tra kích thước và dung lượng 24 ảnh WebP, đo tràn chiều ngang trên 12 trang tiếng Việt ở 375 và 1.440 px bằng Edge. Các bước này kiểm tra kỹ thuật. Bài 10 dùng kết quả tính tay, chưa thực thi mã trong R, Python và Stata.
+
 Ngày 30/12/2026. Các ghi chép ở trên mô tả phiên bản 2.0. Bảng dưới ghi các bài đã nâng cấp từ mốc Git 79377d7. Số từ tính theo khoảng trắng trong đoạn dẫn và thân bài tiếng Việt, bỏ trích dẫn trong ngoặc, tóm tắt, tiêu đề, bảng, bài tập, FAQ và thư mục. Bản Anh và Trung giản thể diễn đạt cô đọng theo từng đoạn, giữ cùng trích dẫn.
 
 | Bài | Hồ sơ | Từ | Nguồn riêng biệt |
@@ -48,5 +52,11 @@ Ngày 30/12/2026. Các ghi chép ở trên mô tả phiên bản 2.0. Bảng dư
 | 4 | [Dùng RAG ở bước nào của tổng quan hệ thống?](rag-va-tong-quan-he-thong-prisma-2020-bang-ai.md) | 3578 | 23 |
 | 5 | [Đọc 50 bài bằng AI mà không bỏ quên bằng chứng ở giữa](hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm.md) | 3609 | 23 |
 | 6 | [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md) | 3572 | 25 |
+| 7 | [Khi người và AI cùng mã hóa, 90% đồng thuận có đủ không?](llm-as-a-coder-ma-hoa-dinh-tinh-va-krippendorff-alpha.md) | 3577 | 22 |
+| 8 | [Từ lời phỏng vấn đến chủ đề nghiên cứu. AI có thể hỗ trợ đến đâu?](ai-trong-nghien-cuu-dinh-tinh-gioia-va-phien-am-phong-van.md) | 3523 | 23 |
+| 9 | [Đáp viên ảo giúp thử bảng hỏi tới đâu?](silicon-sampling-dap-vien-ao-co-thay-the-khao-sat-nguoi-that.md) | 3583 | 22 |
+| 10 | [Kiểm tra mã R, Python và Stata do AI viết trước khi tin vào kết quả](ai-ho-tro-lap-trinh-r-python-stata-va-tai-lap-khoa-hoc.md) | 3603 | 22 |
+| 11 | [Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng](dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal.md) | 3557 | 25 |
+| 12 | [Khi bộ dò AI gắn cờ một bài viết tiếng Anh, cần kiểm tra điều gì?](phat-hien-van-ban-ai-va-sai-so-duong-tinh-gia-o-tac-gia-esl.md) | 3614 | 26 |
 
 Codex biên tập, dịch và rà soát. Tìm chọn lọc theo câu hỏi phương pháp, ưu tiên tài liệu gốc và hướng dẫn của tổ chức ban hành. Đối chiếu định danh qua Scholar Sidekick, bản ghi thư mục, tóm tắt công khai trên Europe PMC, ACL Anthology hoặc trang của đơn vị xuất bản tùy nguồn. Có nguồn chỉ kiểm tra được tóm tắt hoặc đoạn liên quan. Chưa có thẩm định độc lập. Không suy rộng các phép thử mô phỏng thành hiệu năng thực tế. Tình trạng tác giả, tài trợ và quyền lợi giữ như phiếu 2.0.
