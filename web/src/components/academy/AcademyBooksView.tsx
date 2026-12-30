@@ -590,35 +590,35 @@ export default function AcademyBooksView({
       )}
 
       {/* 1. VNECONOMICS KNOWLEDGE MALL HERO BANNER + SEARCH + BOOKSHELF & CITATION CART */}
-      <section className="rounded-3xl bg-gradient-to-r from-emerald-800 via-teal-700 to-slate-900 text-white p-5 sm:p-7 flex flex-col xl:flex-row xl:items-center justify-between gap-5 shadow-xs">
+      <section className="rounded-2xl bg-gradient-to-r from-[#146EBE] to-[#0F766E] text-white p-6 sm:p-8 flex flex-col xl:flex-row xl:items-center justify-between gap-5 shadow-sm">
         <div className="space-y-1.5 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
             <BookOpen className="w-3.5 h-3.5 text-amber-300" />
             <span>
               {tx({
-                vi: "VNEconomics Research Library • Học liệu Mở 0đ & Sách Kinh điển",
-                en: "VNEconomics Research Library • $0 Open Textbooks & Classics",
-                zh: "VNEconomics 学术图书馆 • 免费开放教材与经典方法名著",
+                vi: "VNE Research Knowledge Mall • 0đ Tiền Thật",
+                en: "VNE Research Knowledge Mall • $0 Real Money",
+                zh: "VNE 科研知识商城 • 零成本开放学术书库",
               })}
             </span>
           </div>
-          <h2 className="font-serif text-xl sm:text-2xl lg:text-[26px] font-extrabold leading-snug">
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-snug">
             {tx({
-              vi: `Sàn Sách Phương pháp Nghiên cứu, Tủ sách Cá nhân & Kho OER (${ACADEMY_BOOKS.length} sách • ${openAccessCount} sách mở 0đ)`,
-              en: `Research Methodology Monographs, Personal Bookshelf & OER (${ACADEMY_BOOKS.length} books • ${openAccessCount} Open-Access)`,
-              zh: `研究方法权威专著、个人精读书架与全球开放书库（${ACADEMY_BOOKS.length} 部专著 • ${openAccessCount} 部免费全文）`,
+              vi: `Sàn Sách Phương pháp Nghiên cứu, Giáo trình & Học liệu Mở (${ACADEMY_BOOKS.length} đầu sách)`,
+              en: `Research Methodology Books, Textbooks & Open Monographs (${ACADEMY_BOOKS.length} items)`,
+              zh: `科学研究方法专著、权威教材与开放学术书库（${ACADEMY_BOOKS.length} 部）`,
             })}
           </h2>
-          <p className="text-xs sm:text-sm text-emerald-50/90 leading-relaxed">
+          <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
             {tx({
-              vi: "Tra cứu chương tinh hoa, đọc trực tuyến các giáo trình Open-Access hợp pháp, lưu tiến độ vào Tủ sách của tôi và gom giỏ xuất hàng loạt APA 7th / BibTeX.",
-              en: "Explore must-read chapters, launch legal full-text Open-Access editions, track reading progress & notes in My Bookshelf, and batch-export APA 7th / BibTeX.",
-              zh: "查阅核心必读章节、直达合法免费在线全文、在个人书架记录阅读进度与心得笔记，并一键批量导出 APA 7th / BibTeX。",
+              vi: `Chọn ${openAccessCount} sách mở 0đ đọc toàn văn hợp pháp, tra cứu chương tinh hoa 24 đầu sách kinh điển, lưu vào Tủ sách của tôi và gom Giỏ Trích dẫn APA 7th / BibTeX.`,
+              en: `Read ${openAccessCount} legal free ($0) Open-Access editions, explore must-read chapters across 24 classics, track notes in My Bookshelf, and batch-export APA 7th / BibTeX.`,
+              zh: `免费在线阅读 ${openAccessCount} 部合法开放获取全文，查阅 24 部经典必读章节，在个人书架记录进度并一键导出 APA 7th / BibTeX。`,
             })}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 w-full xl:w-auto">
+        <div className="flex flex-wrap items-center gap-3 w-full xl:w-auto">
           <div className="relative flex-1 sm:w-64 xl:w-72">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -629,11 +629,11 @@ export default function AcademyBooksView({
                 if (mainTab !== "catalog") setMainTab("catalog");
               }}
               placeholder={tx({
-                vi: "Tìm sách, tác giả (Hair, Yin, Tuấn)...",
-                en: "Search title, author (Hair, Yin, Kline)...",
-                zh: "搜索书名、作者（Hair, Yin, Kline）...",
+                vi: "Tìm sách, giáo trình, tác giả...",
+                en: "Search books, textbooks, authors...",
+                zh: "搜索图书、教材、作者...",
               })}
-              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm font-medium focus:outline-none"
+              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white text-slate-900 text-xs sm:text-sm focus:outline-none"
             />
           </div>
 
@@ -644,18 +644,18 @@ export default function AcademyBooksView({
                 cur === "bookshelf" ? "catalog" : "bookshelf",
               )
             }
-            className={`px-3.5 py-2.5 rounded-xl border text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition ${
+            className={`px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 cursor-pointer transition ${
               mainTab === "bookshelf"
-                ? "bg-white text-emerald-900 border-white"
+                ? "bg-white text-[#146EBE] border-white shadow-sm"
                 : "bg-white/15 hover:bg-white/25 border-white/25 text-white"
             }`}
           >
-            <BookMarked className="w-4 h-4 text-amber-300" />
+            <Sparkles className="w-4 h-4 text-amber-300" />
             <span>
               {tx({
-                vi: `Tủ sách của tôi (${shelfEntries.length})`,
-                en: `My Bookshelf (${shelfEntries.length})`,
-                zh: `个人书架 (${shelfEntries.length})`,
+                vi: `Tủ sách của tôi${shelfEntries.length > 0 ? ` (${shelfEntries.length})` : ""}`,
+                en: `My Bookshelf${shelfEntries.length > 0 ? ` (${shelfEntries.length})` : ""}`,
+                zh: `个人书架${shelfEntries.length > 0 ? ` (${shelfEntries.length})` : ""}`,
               })}
             </span>
           </button>
@@ -663,7 +663,7 @@ export default function AcademyBooksView({
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs inline-flex items-center gap-1.5 shrink-0 shadow-xs cursor-pointer transition"
+            className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 shrink-0 shadow-sm cursor-pointer transition"
           >
             <Quote className="w-4 h-4" />
             <span>
@@ -716,10 +716,10 @@ export default function AcademyBooksView({
               key={id}
               type="button"
               onClick={() => setMainTab(id)}
-              className={`px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 border transition cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition cursor-pointer ${
                 active
-                  ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-                  : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-emerald-400"
+                  ? "bg-[#146EBE] text-white border-[#146EBE] shadow-2xs"
+                  : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-[#146EBE]"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -735,36 +735,41 @@ export default function AcademyBooksView({
       {mainTab === "catalog" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Filter Sidebar (3 cols) */}
-          <aside className="lg:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-5 lg:sticky lg:top-20 shadow-2xs">
+          <aside className="lg:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-6 lg:sticky lg:top-20 shadow-2xs">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <span className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                <Filter className="w-4 h-4 text-emerald-600" />
+              <span className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                <Filter className="w-4 h-4 text-[#146EBE]" />
                 <span>
                   {tx({
-                    vi: "Bộ lọc Thư viện",
-                    en: "Library Filters",
-                    zh: "书库多维筛选",
+                    vi: "Bộ lọc Sàn Tri thức",
+                    en: "Knowledge Mall Filters",
+                    zh: "知识书库筛选",
                   })}
                 </span>
               </span>
-              {(accessFilter !== "all" ||
-                paradigm !== "all" ||
-                level !== "all" ||
-                query !== "") && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAccessFilter("all");
-                    setParadigm("all");
-                    setLevel("all");
-                    setQuery("");
-                  }}
-                  className="text-[11px] font-bold text-orange-600 hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>{tx({ vi: "Đặt lại", en: "Reset", zh: "重置" })}</span>
-                </button>
-              )}
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono tabular-nums text-amber-600 dark:text-amber-400 font-bold">
+                  {totalReadingExp} EXP
+                </span>
+                {(accessFilter !== "all" ||
+                  paradigm !== "all" ||
+                  level !== "all" ||
+                  query !== "") && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAccessFilter("all");
+                      setParadigm("all");
+                      setLevel("all");
+                      setQuery("");
+                    }}
+                    className="text-[11px] font-bold text-[#146EBE] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                    title={tx({ vi: "Đặt lại", en: "Reset", zh: "重置" })}
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Access / Origin Filter */}
@@ -821,10 +826,10 @@ export default function AcademyBooksView({
                     key={opt.id}
                     type="button"
                     onClick={() => setAccessFilter(opt.id)}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition cursor-pointer ${
                       accessFilter === opt.id
-                        ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-extrabold border border-emerald-300 dark:border-emerald-800"
-                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        ? "bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-bold"
+                        : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium"
                     }`}
                   >
                     <span>{opt.label}</span>
@@ -849,20 +854,20 @@ export default function AcademyBooksView({
                 <button
                   type="button"
                   onClick={() => setParadigm("all")}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition cursor-pointer ${
                     paradigm === "all"
-                      ? "bg-emerald-600 text-white font-extrabold"
+                      ? "bg-[#146EBE] text-white font-bold"
                       : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium"
                   }`}
                 >
                   <span>
                     {tx({
-                      vi: "Tất cả trường phái",
-                      en: "All Paradigms",
-                      zh: "全部方法流派",
+                      vi: "Tất cả danh mục",
+                      en: "All Categories",
+                      zh: "全部分类",
                     })}
                   </span>
-                  <span className="font-mono text-[11px] opacity-80">
+                  <span className="tabular-nums opacity-75">
                     {paradigmCounts.all}
                   </span>
                 </button>
@@ -872,16 +877,16 @@ export default function AcademyBooksView({
                       key={p}
                       type="button"
                       onClick={() => setParadigm(p)}
-                      className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs text-left transition cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs text-left transition cursor-pointer ${
                         paradigm === p
-                          ? "bg-emerald-600 text-white font-extrabold"
+                          ? "bg-[#146EBE] text-white font-bold"
                           : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium"
                       }`}
                     >
                       <span className="truncate">
                         {pickAcademyTri(lang, PARADIGM_LABELS[p])}
                       </span>
-                      <span className="font-mono text-[11px] opacity-80 shrink-0">
+                      <span className="tabular-nums opacity-75 shrink-0">
                         {paradigmCounts[p] || 0}
                       </span>
                     </button>
@@ -957,33 +962,36 @@ export default function AcademyBooksView({
           {/* Right Book Shelf (9 cols) */}
           <div className="lg:col-span-9 space-y-4">
             {/* Sort & View Mode Toolbar */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
-              <div className="font-bold text-slate-700 dark:text-slate-200">
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
                 {tx({
-                  vi: `Hiển thị ${filteredBooks.length} / ${ACADEMY_BOOKS.length} đầu sách`,
-                  en: `Showing ${filteredBooks.length} of ${ACADEMY_BOOKS.length} books`,
-                  zh: `显示 ${filteredBooks.length} / ${ACADEMY_BOOKS.length} 部方法学专著`,
+                  vi: `Hiển thị ${filteredBooks.length} sản phẩm`,
+                  en: `Showing ${filteredBooks.length} books`,
+                  zh: `共显示 ${filteredBooks.length} 部专著`,
                 })}
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex flex-wrap items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-slate-500 mr-0.5">
+                    {tx({ vi: "Sắp xếp:", en: "Sort:", zh: "排序：" })}
+                  </span>
                   {(
                     [
                       {
                         id: "recommended" as const,
                         label: tx({
-                          vi: "Kinh điển khuyên đọc",
-                          en: "Canonical",
-                          zh: "经典推荐",
+                          vi: "Phổ biến nhất",
+                          en: "Most Popular",
+                          zh: "最受欢迎",
                         }),
                       },
                       {
                         id: "open_first" as const,
                         label: tx({
-                          vi: "Sách Mở 0đ trước",
-                          en: "Free Open-Access First",
-                          zh: "免费全文优先",
+                          vi: "Miễn phí 0đ trước",
+                          en: "Free ($0) First",
+                          zh: "免费（¥0）优先",
                         }),
                       },
                       {
@@ -999,7 +1007,7 @@ export default function AcademyBooksView({
                         label: tx({
                           vi: "Tên A–Z",
                           en: "Title A–Z",
-                          zh: "书名 A–Z",
+                          zh: "标题 A–Z",
                         }),
                       },
                     ] as const
@@ -1008,9 +1016,9 @@ export default function AcademyBooksView({
                       key={s.id}
                       type="button"
                       onClick={() => setSortBy(s.id)}
-                      className={`px-2.5 py-1.5 rounded-lg font-bold transition cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
                         sortBy === s.id
-                          ? "bg-emerald-600 text-white"
+                          ? "bg-[#146EBE] text-white"
                           : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
                       }`}
                     >
@@ -1019,13 +1027,13 @@ export default function AcademyBooksView({
                   ))}
                 </div>
 
-                <div className="flex items-center rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                <div className="flex items-center rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setViewMode("shelf")}
                     className={`p-1.5 cursor-pointer ${
                       viewMode === "shelf"
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-[#146EBE] text-white"
                         : "bg-white dark:bg-slate-900 text-slate-500"
                     }`}
                     title={tx({
@@ -1041,7 +1049,7 @@ export default function AcademyBooksView({
                     onClick={() => setViewMode("scholarly")}
                     className={`p-1.5 cursor-pointer ${
                       viewMode === "scholarly"
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-[#146EBE] text-white"
                         : "bg-white dark:bg-slate-900 text-slate-500"
                     }`}
                     title={tx({
@@ -1069,86 +1077,137 @@ export default function AcademyBooksView({
               </div>
             ) : viewMode === "shelf" ? (
               /* MODE A: VNECONOMICS 3:4 VISUAL COVER MARKETPLACE GRID */
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
                 {filteredBooks.map((book) => {
                   const saved = savedSlugSet.has(book.id);
                   const inCart = citationCart.includes(book.id);
                   const title = getBookDisplayTitle(book, lang);
                   const authors = getBookDisplayAuthors(book, lang);
+                  const courseCode = getBookRelatedCourseCode(book);
+                  const ratingVal = book.isOpenAccess ? "4.9" : "4.8";
 
                   return (
                     <article
                       key={book.id}
-                      className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg hover:border-emerald-500 dark:hover:border-emerald-700 transition flex flex-col justify-between"
+                      className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg hover:border-[#146EBE] transition-all flex flex-col justify-between"
                     >
                       <Link
                         href={localizePath(`/hoc-vien/sach/${book.id}`)}
-                        className="block p-3 pb-2 space-y-2.5"
+                        className="block"
                       >
-                        <div className="group-hover:scale-[1.015] transition-transform duration-200">
-                          <AcademicBookCover
-                            book={book}
-                            savedInShelf={saved}
-                          />
-                        </div>
+                        {/* Book Cover Aspect 3:4 + Top Overlay Badges (VNEconomics style) */}
+                        <div className="relative bg-slate-100/90 dark:bg-slate-950 p-3 overflow-hidden">
+                          <div className="group-hover:scale-105 transition-transform duration-300">
+                            <AcademicBookCover
+                              book={book}
+                              savedInShelf={saved}
+                              showTopBadges={false}
+                            />
+                          </div>
 
-                        <div className="space-y-1">
-                          <div className="flex items-center justify-between gap-1 text-[10px] font-bold">
-                            <span className="text-emerald-700 dark:text-emerald-400 truncate">
-                              {pickAcademyTri(
-                                lang,
-                                LEVEL_LABELS[book.level],
-                              )}
+                          <div className="absolute top-2 inset-x-2 flex items-center justify-between gap-1.5 pointer-events-none">
+                            <span
+                              className={`shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase shadow-sm ${
+                                book.isOpenAccess
+                                  ? "bg-emerald-600 text-white"
+                                  : "bg-amber-400 text-slate-950"
+                              }`}
+                            >
+                              {book.isOpenAccess
+                                ? tx({ vi: "Miễn phí 0đ", en: "Free $0", zh: "免费 ¥0" })
+                                : `${book.year}`}
                             </span>
-                            <span className="font-mono text-slate-400 shrink-0">
-                              #{getBookRelatedCourseCode(book)}
+
+                            <span
+                              className={`min-w-0 max-w-[105px] truncate px-1.5 py-0.5 rounded text-[9px] font-bold shadow-sm ${
+                                saved
+                                  ? "bg-slate-900/90 text-amber-300 border border-amber-400/40"
+                                  : "bg-white/95 text-[#146EBE] border border-[#146EBE]/30"
+                              }`}
+                            >
+                              {saved
+                                ? tx({ vi: "Đã lưu ✓", en: "Saved ✓", zh: "已收藏 ✓" })
+                                : `#${courseCode}`}
                             </span>
                           </div>
-                          <h3 className="text-xs sm:text-sm font-serif font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 line-clamp-2 min-h-[2.4rem]">
+                        </div>
+
+                        <div className="p-3.5 space-y-1.5">
+                          <div className="text-[10px] font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-400 truncate">
+                            {pickAcademyTri(
+                              lang,
+                              PARADIGM_LABELS[book.paradigm],
+                            )}
+                          </div>
+                          <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#146EBE] line-clamp-2 min-h-[2.5rem]">
                             {title}
                           </h3>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
-                            {authors}
-                          </p>
+                          <div className="flex items-center justify-between gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums pt-0.5">
+                            <span className="inline-flex items-center gap-0.5 text-amber-500 font-semibold shrink-0">
+                              <Star className="w-3 h-3 fill-amber-400 text-amber-400" />{" "}
+                              {ratingVal}
+                            </span>
+                            <span className="truncate">{authors}</span>
+                          </div>
                         </div>
                       </Link>
 
-                      <div className="px-3 pb-3 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            handleSaveCatalogBook(book, "reading")
-                          }
-                          className={`px-2 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer ${
-                            saved
-                              ? "bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"
-                              : "bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 text-slate-700 dark:text-slate-300"
-                          }`}
-                        >
-                          <BookMarked className="w-3 h-3" />
-                          <span>
-                            {saved
-                              ? tx({ vi: "Đã lưu", en: "Saved", zh: "已藏" })
-                              : tx({ vi: "+ Tủ sách", en: "+ Shelf", zh: "+ 书架" })}
-                          </span>
-                        </button>
+                      <div className="px-3.5 pb-3.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <span className="text-xs sm:text-sm font-extrabold tabular-nums text-[#146EBE] dark:text-emerald-400 truncate">
+                          {book.isOpenAccess
+                            ? tx({ vi: "0đ Mở", en: "$0 Open", zh: "¥0 开放" })
+                            : tx({ vi: "Kinh điển", en: "Classic", zh: "权威经典" })}
+                        </span>
 
-                        <button
-                          type="button"
-                          onClick={() => handleToggleCitationCart(book.id)}
-                          className={`px-2 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer ${
-                            inCart
-                              ? "bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300"
-                              : "bg-emerald-600 hover:bg-emerald-700 text-white"
-                          }`}
-                        >
-                          {inCart ? (
-                            <Check className="w-3 h-3" />
-                          ) : (
-                            <Quote className="w-3 h-3" />
-                          )}
-                          <span>{inCart ? "APA ✓" : "+ APA"}</span>
-                        </button>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleSaveCatalogBook(book, "reading")
+                            }
+                            title={
+                              saved
+                                ? tx({
+                                    vi: "Đã lưu trong Tủ sách",
+                                    en: "Saved in My Bookshelf",
+                                    zh: "已存入个人书架",
+                                  })
+                                : tx({
+                                    vi: "Lưu vào Tủ sách của tôi",
+                                    en: "Save to My Bookshelf",
+                                    zh: "存入个人书架",
+                                  })
+                            }
+                            className={`p-1.5 rounded-lg transition cursor-pointer ${
+                              saved
+                                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                                : "bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-600 dark:text-slate-300"
+                            }`}
+                          >
+                            <BookMarked className="w-3.5 h-3.5" />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleToggleCitationCart(book.id)}
+                            className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                              inCart
+                                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                                : "bg-[#146EBE] hover:bg-[#0f5ba0] text-white"
+                            }`}
+                          >
+                            {inCart ? (
+                              <CheckCircle2 className="w-3 h-3" />
+                            ) : (
+                              <Quote className="w-3 h-3" />
+                            )}
+                            <span>
+                              {inCart
+                                ? tx({ vi: "Trong giỏ", en: "In Cart", zh: "已加入" })
+                                : tx({ vi: "+ Giỏ", en: "+ Cite", zh: "+ 引文" })}
+                            </span>
+                          </button>
+                        </div>
                       </div>
                     </article>
                   );

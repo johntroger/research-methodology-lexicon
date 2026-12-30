@@ -71,6 +71,7 @@ interface AcademicBookCoverProps {
   book: AcademyBook;
   savedInShelf?: boolean;
   size?: "sm" | "lg";
+  showTopBadges?: boolean;
   className?: string;
 }
 
@@ -78,6 +79,7 @@ export default function AcademicBookCover({
   book,
   savedInShelf = false,
   size = "sm",
+  showTopBadges = true,
   className = "",
 }: AcademicBookCoverProps) {
   const { lang, tx } = useLanguage();
@@ -108,33 +110,37 @@ export default function AcademicBookCover({
         />
 
         {/* Top Row Badges */}
-        <div className="relative z-10 flex items-start justify-between gap-1.5">
-          {book.isOpenAccess ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-2xs">
-              <Unlock className="w-2.5 h-2.5" />
-              <span>{tx({ vi: "SÁCH MỞ 0Đ", en: "OPEN ACCESS", zh: "免费全文" })}</span>
-            </span>
-          ) : (
-            <span
-              className={`px-2 py-0.5 rounded border text-[9px] sm:text-[10px] font-mono font-bold ${palette.badge}`}
-            >
-              {book.year} · {book.edition.replace(/\s*\(.*\)/, "")}
-            </span>
-          )}
+        {showTopBadges ? (
+          <div className="relative z-10 flex items-start justify-between gap-1.5">
+            {book.isOpenAccess ? (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-400 text-slate-950 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider shadow-2xs">
+                <Unlock className="w-2.5 h-2.5" />
+                <span>{tx({ vi: "SÁCH MỞ 0Đ", en: "OPEN ACCESS", zh: "免费全文" })}</span>
+              </span>
+            ) : (
+              <span
+                className={`px-2 py-0.5 rounded border text-[9px] sm:text-[10px] font-mono font-bold ${palette.badge}`}
+              >
+                {book.year} · {book.edition.replace(/\s*\(.*\)/, "")}
+              </span>
+            )}
 
-          {savedInShelf && (
-            <span
-              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-extrabold shadow-2xs"
-              title={tx({
-                vi: "Đã lưu trong Tủ sách",
-                en: "Saved in My Bookshelf",
-                zh: "已存入个人书架",
-              })}
-            >
-              <CheckCircle2 className="w-2.5 h-2.5" />
-            </span>
-          )}
-        </div>
+            {savedInShelf && (
+              <span
+                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[9px] font-extrabold shadow-2xs"
+                title={tx({
+                  vi: "Đã lưu trong Tủ sách",
+                  en: "Saved in My Bookshelf",
+                  zh: "已存入个人书架",
+                })}
+              >
+                <CheckCircle2 className="w-2.5 h-2.5" />
+              </span>
+            )}
+          </div>
+        ) : (
+          <div className="relative z-10 h-5" aria-hidden="true" />
+        )}
 
         {/* Center Monograph Title & Decorative Crest */}
         <div className="relative z-10 my-auto py-2 space-y-2">

@@ -116,7 +116,7 @@ export default function AcademyBookDetailView({
     () =>
       ACADEMY_BOOKS.filter(
         (b) => b.paradigm === book.paradigm && b.id !== book.id,
-      ).slice(0, 4),
+      ).slice(0, 5),
     [book],
   );
 
@@ -763,7 +763,7 @@ export default function AcademyBookDetailView({
         </div>
       </div>
 
-      {/* Related Books Shelf (VNEconomics PDP Carousel Grid) */}
+      {/* Related Books Shelf (VNEconomics 5-Col PDP Carousel Grid) */}
       {relatedBooks.length > 0 && (
         <section className="space-y-4">
           <h2 className="font-serif text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
@@ -773,23 +773,27 @@ export default function AcademyBookDetailView({
               zh: "同方法学流派推荐专著",
             })}
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
             {relatedBooks.map((rb) => (
               <Link
                 key={rb.id}
                 href={localizePath(`/hoc-vien/sach/${rb.id}`)}
-                className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 hover:border-emerald-500 hover:shadow-md transition flex flex-col justify-between gap-2.5"
+                className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:border-[#146EBE] hover:shadow-md transition flex flex-col justify-between"
               >
-                <AcademicBookCover
-                  book={rb}
-                  savedInShelf={shelfEntries.some((e) => e.bookSlug === rb.id)}
-                />
-                <div className="space-y-1">
-                  <div className="text-xs font-serif font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 line-clamp-2">
+                <div className="bg-slate-100/90 dark:bg-slate-950 p-2.5">
+                  <AcademicBookCover
+                    book={rb}
+                    savedInShelf={shelfEntries.some((e) => e.bookSlug === rb.id)}
+                  />
+                </div>
+                <div className="p-3 space-y-1.5">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#146EBE] line-clamp-2">
                     {getBookDisplayTitle(rb, lang)}
                   </div>
-                  <div className="text-[11px] text-slate-500 truncate">
-                    {getBookDisplayAuthors(rb, lang)} ({rb.year})
+                  <div className="text-[11px] font-bold text-[#146EBE] dark:text-emerald-400 truncate">
+                    {rb.isOpenAccess
+                      ? tx({ vi: "Miễn phí 0đ", en: "Free $0", zh: "免费 ¥0" })
+                      : `${rb.year}`}
                   </div>
                 </div>
               </Link>
