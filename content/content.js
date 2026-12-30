@@ -8,11 +8,6 @@
   if (window.__RESEARCH_LEXICON_LOADED__) return;
   window.__RESEARCH_LEXICON_LOADED__ = true;
 
-  // Local storage cached data
-  let cachedTerms = [];
-  let cachedAcronyms = {};
-  let cachedAWL = {};
-  let cachedSearchIndex = [];
   let userSettings = {
     trigger_mode: 'pin',
     font_size: 'normal'
@@ -25,35 +20,22 @@
   let activeCard = null;
   let currentSelectionText = '';
   let pinDismissTimer = null;
+  let lookupRequestId = 0;
 
-  // Initialize data from extension storage
-  function loadData() {
-    chrome.storage.local.get(
-      ['cached_methodology_terms', 'cached_acronyms', 'cached_awl', 'cached_search_index', 'trigger_mode'],
-      (res) => {
-        if (res.cached_methodology_terms) cachedTerms = res.cached_methodology_terms;
-        if (res.cached_acronyms) cachedAcronyms = res.cached_acronyms;
-        if (res.cached_awl) cachedAWL = res.cached_awl;
-        if (res.cached_search_index) cachedSearchIndex = res.cached_search_index;
-        if (res.trigger_mode) userSettings.trigger_mode = res.trigger_mode;
-      }
-    );
-  }
+  // Load user settings from extension storage
+  chrome.storage.local.get(['trigger_mode'], (res) => {
+    if (res.trigger_mode) userSettings.trigger_mode = res.trigger_mode;
+  });
 
-  loadData();
-
-  // Listen for storage changes in real-time
+  // Listen for setting changes in real-time
   chrome.storage.onChanged.addListener((changes) => {
-    if (changes.cached_methodology_terms) cachedTerms = changes.cached_methodology_terms.newValue || [];
-    if (changes.cached_acronyms) cachedAcronyms = changes.cached_acronyms.newValue || {};
-    if (changes.cached_awl) cachedAWL = changes.cached_awl.newValue || {};
-    if (changes.cached_search_index) cachedSearchIndex = changes.cached_search_index.newValue || [];
-    if (changes.trigger_mode) userSettings.trigger_mode = changes.trigger_mode.newValue;
+    if (changes.trigger_mode) userSettings.trigger_mode = changes.trigger_mode.newValue || 'pin';
   });
-    if (changes.cached_acronyms) cachedAcronyms = changes.cached_acronyms.newValue || {};
-    if (changes.cached_awl) cachedAWL = changes.cached_awl.newValue || {};
-    if (changes.trigger_mode) userSettings.trigger_mode = changes.trigger_mode.newValue;
-  });
+
+  // Escape text before placing it in card HTML (selected text such as "a<b" is not markup)
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
+  }
 
   // Ensure Shadow DOM host is present
   function ensureShadowDOM() {
@@ -98,6 +80,7 @@
 
   // Clear pin and card
   function dismissAll() {
+    lookupRequestId++;
     if (pinDismissTimer) {
       clearTimeout(pinDismissTimer);
       pinDismissTimer = null;
@@ -202,66 +185,30 @@
     }, 4500);
   }
 
-  // Lookup data in multiple tiers
-  function lookup(query) {
-    const qLower = query.toLowerCase();
-    const qUpper = query.toUpperCase();
-
-    // Tier 1: Acronyms (PLS-SEM, AVE, HTMT, VIF, CMB...)
-    if (cachedAcronyms[qUpper]) {
-      return { type: 'acronym', data: { acronym: qUpper, ...cachedAcronyms[qUpper] } };
+  // Ask the service worker, which holds the dictionary, to look the text up
+  async function lookup(query) {
+    const response = await chrome.runtime.sendMessage({ type: 'lexicon-lookup', query });
+    if (!response || !response.result) {
+      throw new Error((response && response.error) || 'No response from service worker');
     }
-
-    // Tier 2: Methodology Terms (Core Creswell / OECD / Hair)
-    const exactTerm = cachedTerms.find(
-      (t) => t.term.toLowerCase() === qLower || t.id === qLower || (t.vietnamese && t.vietnamese.toLowerCase() === qLower)
-    );
-    if (exactTerm) {
-      return { type: 'methodology', data: exactTerm };
-    }
-
-    // Partial / Stem search in methodology terms
-    const partialTerm = cachedTerms.find((t) => {
-      const termLower = t.term.toLowerCase();
-      return termLower.includes(qLower) || qLower.includes(termLower);
-    });
-    if (partialTerm && Math.abs(partialTerm.term.length - qLower.length) <= 5) {
-      return { type: 'methodology', data: partialTerm };
-    }
-
-    // Tier 3: Academic Word List (AWL)
-    if (cachedAWL[qLower]) {
-      return { type: 'awl', data: { word: query, ...cachedAWL[qLower] } };
-    }
-
-    // Tier 3b: Master Search Index (550+ terms from all 18 scanned methodology works)
-    const indexMatch = cachedSearchIndex.find(
-      (t) => t.term.toLowerCase() === qLower || (t.vietnamese && t.vietnamese.toLowerCase().includes(qLower))
-    );
-    if (indexMatch) {
-      return { type: 'search_index', data: indexMatch };
-    }
-
-    // Tier 4: Sentence / Clause (> 4 words) -> Sentence Translation
-    if (query.split(/\s+/).length >= 5) {
-      return { type: 'sentence', data: { original: query } };
-    }
-
-    // Default: Fallback
-    return {
-      type: 'fallback',
-      data: {
-        query: query,
-        message: 'Khái niệm này chưa có trong bộ dữ liệu hạt nhân. Bạn có thể tra nhanh bản dịch bên dưới.'
-      }
-    };
+    return response.result;
   }
 
   // Render & show Lexicon Card
-  function showLexiconCard(text, x, y) {
+  async function showLexiconCard(text, x, y) {
     dismissAll();
 
-    const result = lookup(text);
+    const requestId = ++lookupRequestId;
+    let result;
+    try {
+      result = await lookup(text);
+    } catch (err) {
+      console.error('[Research Lexicon] Lookup failed:', err);
+      result = { type: 'fallback', data: { query: text } };
+    }
+    // The user dismissed the lookup or started another one while waiting
+    if (requestId !== lookupRequestId) return;
+
     const card = document.createElement('div');
     card.className = 'lexicon-card';
 
@@ -311,7 +258,7 @@
             </div>
             <div class="lexicon-term-row">
               <h3 class="lexicon-term-title">${d.acronym}</h3>
-              <button class="lexicon-audio-btn" data-pronounce="${d.full_name}" title="Phát âm tiếng Anh">
+              <button class="lexicon-audio-btn" data-pronounce="${escapeHTML(d.full_name)}" title="Phát âm tiếng Anh">
                 <svg viewBox="0 0 24 24"><path d="M14 3.23V5.29C16.89 6.15 19 8.83 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.72 18.01 4.14 14 3.23M16.5 12C16.5 10.23 15.5 8.71 14 7.97V16.03C15.5 15.29 16.5 13.77 16.5 12M3 9V15H7L12 20V4L7 9H3Z"/></svg>
               </button>
             </div>
@@ -336,7 +283,7 @@
         </div>
         <div class="lexicon-footer">
           <span class="lexicon-source-tag">Nguồn: Chuẩn Scopus / Hair et al.</span>
-          <button class="lexicon-copy-btn" data-copy="${d.acronym} - ${d.full_name}: ${d.vietnamese}">
+          <button class="lexicon-copy-btn" data-copy="${escapeHTML(d.acronym)} - ${escapeHTML(d.full_name)}: ${escapeHTML(d.vietnamese)}">
             <svg viewBox="0 0 24 24"><path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/></svg>
             Sao chép
           </button>
@@ -359,7 +306,7 @@
             <div class="lexicon-term-row">
               <h3 class="lexicon-term-title">${d.term}</h3>
               <span class="lexicon-ipa">${d.ipa || ''}</span>
-              <button class="lexicon-audio-btn" data-pronounce="${d.term}" title="Phát âm">
+              <button class="lexicon-audio-btn" data-pronounce="${escapeHTML(d.term)}" title="Phát âm">
                 <svg viewBox="0 0 24 24"><path d="M14 3.23V5.29C16.89 6.15 19 8.83 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.72 18.01 4.14 14 3.23M16.5 12C16.5 10.23 15.5 8.71 14 7.97V16.03C15.5 15.29 16.5 13.77 16.5 12M3 9V15H7L12 20V4L7 9H3Z"/></svg>
               </button>
             </div>
@@ -403,8 +350,8 @@
           }
         </div>
         <div class="lexicon-footer">
-          <span class="lexicon-source-tag" title="${d.apa_reference}">Nguồn: Creswell (2023)</span>
-          <button class="lexicon-copy-btn" data-copy-apa="${d.apa_reference}" title="Sao chép trích dẫn APA 7th">
+          <span class="lexicon-source-tag" title="${escapeHTML(d.apa_reference)}">Nguồn: Creswell (2023)</span>
+          <button class="lexicon-copy-btn" data-copy-apa="${escapeHTML(d.apa_reference)}" title="Sao chép trích dẫn APA 7th">
             <svg viewBox="0 0 24 24"><path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/></svg>
             Copy APA 7th
           </button>
@@ -424,7 +371,7 @@
             <div class="lexicon-term-row">
               <h3 class="lexicon-term-title">${d.word}</h3>
               <span class="lexicon-ipa">${d.ipa || ''}</span>
-              <button class="lexicon-audio-btn" data-pronounce="${d.word}" title="Phát âm">
+              <button class="lexicon-audio-btn" data-pronounce="${escapeHTML(d.word)}" title="Phát âm">
                 <svg viewBox="0 0 24 24"><path d="M14 3.23V5.29C16.89 6.15 19 8.83 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.72 18.01 4.14 14 3.23M16.5 12C16.5 10.23 15.5 8.71 14 7.97V16.03C15.5 15.29 16.5 13.77 16.5 12M3 9V15H7L12 20V4L7 9H3Z"/></svg>
               </button>
             </div>
@@ -448,7 +395,7 @@
         </div>
         <div class="lexicon-footer">
           <span class="lexicon-source-tag">Academic Word List (Coxhead)</span>
-          <button class="lexicon-copy-btn" data-copy="${d.word}: ${d.vietnamese}">
+          <button class="lexicon-copy-btn" data-copy="${escapeHTML(d.word)}: ${escapeHTML(d.vietnamese)}">
             <svg viewBox="0 0 24 24"><path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/></svg>
             Sao chép
           </button>
@@ -467,7 +414,7 @@
             </div>
             <div class="lexicon-term-row">
               <h3 class="lexicon-term-title">${d.term}</h3>
-              <button class="lexicon-audio-btn" data-pronounce="${d.term}" title="Phát âm tiếng Anh">
+              <button class="lexicon-audio-btn" data-pronounce="${escapeHTML(d.term)}" title="Phát âm tiếng Anh">
                 <svg viewBox="0 0 24 24"><path d="M14 3.23V5.29C16.89 6.15 19 8.83 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.72 18.01 4.14 14 3.23M16.5 12C16.5 10.23 15.5 8.71 14 7.97V16.03C15.5 15.29 16.5 13.77 16.5 12M3 9V15H7L12 20V4L7 9H3Z"/></svg>
               </button>
             </div>
@@ -481,7 +428,7 @@
         </div>
         <div class="lexicon-footer">
           <span class="lexicon-source-tag">${d.source ? ('Nguồn: ' + d.source) : 'Nguồn: 18 Tài liệu NCKH'}</span>
-          <button class="lexicon-copy-btn" data-copy="${d.term}: ${d.vietnamese}">
+          <button class="lexicon-copy-btn" data-copy="${escapeHTML(d.term)}: ${escapeHTML(d.vietnamese)}">
             <svg viewBox="0 0 24 24"><path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/></svg>
             Sao chép
           </button>
@@ -505,7 +452,7 @@
         <div class="lexicon-body">
           <div class="lexicon-section">
             <span class="lexicon-section-title">Đoạn văn gốc:</span>
-            <div class="lexicon-section-desc" style="font-style: italic; color: #64748b;">"${queryText}"</div>
+            <div class="lexicon-section-desc" style="font-style: italic; color: #64748b;">"${escapeHTML(queryText)}"</div>
           </div>
           <div class="lexicon-section">
             <span class="lexicon-section-title">Bản dịch tiếng Việt:</span>
@@ -532,8 +479,8 @@
             <span class="lexicon-badge badge-translation">Tra cứu nhanh</span>
           </div>
           <div class="lexicon-term-row">
-            <h3 class="lexicon-term-title">${queryText}</h3>
-            <button class="lexicon-audio-btn" data-pronounce="${queryText}" title="Phát âm">
+            <h3 class="lexicon-term-title">${escapeHTML(queryText)}</h3>
+            <button class="lexicon-audio-btn" data-pronounce="${escapeHTML(queryText)}" title="Phát âm">
               <svg viewBox="0 0 24 24"><path d="M14 3.23V5.29C16.89 6.15 19 8.83 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.72 18.01 4.14 14 3.23M16.5 12C16.5 10.23 15.5 8.71 14 7.97V16.03C15.5 15.29 16.5 13.77 16.5 12M3 9V15H7L12 20V4L7 9H3Z"/></svg>
             </button>
           </div>
