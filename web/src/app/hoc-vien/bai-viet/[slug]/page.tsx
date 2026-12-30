@@ -1,3 +1,4 @@
+import { expandArticle } from "@/lib/academy/monographs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AcademyHub from "@/components/academy/AcademyHub";
@@ -59,8 +60,9 @@ export default async function HocVienBaiVietDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = getAiArticleBySlug(slug);
-  if (!article) notFound();
+  const summary = getAiArticleBySlug(slug);
+  if (!summary) notFound();
+  const article = expandArticle(summary);
 
   const lang = await getRequestLang();
   const articleUrl = SITE_URL + getLocalizedPath(`/hoc-vien/bai-viet/${article.slug}`, lang);
@@ -75,7 +77,7 @@ export default async function HocVienBaiVietDetailPage({
         image: `${SITE_URL}/article-banners/${article.slug}.webp`,
         headline: article.title[lang],
         keywords: article.keywords[lang],
-        abstract: article.directAnswer[lang],
+        abstract: (article.abstract ?? article.directAnswer)[lang],
         description: article.abstractSummary[lang],
         url: articleUrl,
         datePublished: article.publishedAt,
@@ -151,7 +153,7 @@ export default async function HocVienBaiVietDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <AcademyHub initialSection="articles" initialArticleSlug={article.slug} />
+      <AcademyHub initialSection="articles" initialArticle={article} />
     </>
   );
 }

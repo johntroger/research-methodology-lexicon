@@ -1,5 +1,7 @@
 "use client";
 
+import type { AiResearchArticle } from "@/lib/academy";
+
 import React, { useState, useEffect, useCallback, Suspense } from "react";
 import Link from "next/link";
 import {
@@ -85,7 +87,7 @@ interface AcademyHubProps {
   showOverviewGrid?: boolean;
   initialCourseCode?: string;
   initialBookSlug?: string;
-  initialArticleSlug?: string;
+  initialArticle?: AiResearchArticle;
 }
 
 export default function AcademyHub({
@@ -93,7 +95,7 @@ export default function AcademyHub({
   showOverviewGrid = false,
   initialCourseCode,
   initialBookSlug,
-  initialArticleSlug,
+  initialArticle,
 }: AcademyHubProps) {
   const { lang, setLanguage, tx, localizePath } = useLanguage();
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -470,7 +472,7 @@ export default function AcademyHub({
 
             {initialSection === "articles" && (
               <AcademyArticlesView
-                initialArticleSlug={initialArticleSlug}
+                initialArticle={initialArticle}
                 readArticleIds={progress.readArticleIds}
                 onToggleReadArticle={(id) =>
                   toggleIdInList("readArticleIds", id)

@@ -187,6 +187,7 @@ export interface AiResearchArticle {
   keywords: TriText;
   revisionNote: TriText;
   abstractSummary: TriText;
+  abstract?: TriText;
   /** AEO 40-65 word Direct Answer Box */
   directAnswer: TriText;
   /** GEO Quotable Executive Takeaways */

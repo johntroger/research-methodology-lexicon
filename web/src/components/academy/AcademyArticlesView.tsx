@@ -1,5 +1,7 @@
 "use client";
 
+import type { AiResearchArticle } from "@/lib/academy";
+
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,7 +21,6 @@ import {
   AI_ARTICLE_CATEGORIES,
   AI_RESEARCH_ARTICLES,
   LEVEL_LABELS,
-  getAiArticleBySlug,
   getAiCategoryMeta,
   pickAcademyTri,
   type AcademyLevel,
@@ -28,13 +29,13 @@ import {
 import AiArticleReaderView from "./articles/AiArticleReaderView";
 
 interface AcademyArticlesViewProps {
-  initialArticleSlug?: string;
+  initialArticle?: AiResearchArticle;
   readArticleIds: string[];
   onToggleReadArticle: (id: string) => void;
 }
 
 export default function AcademyArticlesView({
-  initialArticleSlug,
+  initialArticle,
   readArticleIds,
   onToggleReadArticle,
 }: AcademyArticlesViewProps) {
@@ -45,33 +46,8 @@ export default function AcademyArticlesView({
   >("all");
   const [levelFilter, setLevelFilter] = useState<"all" | AcademyLevel>("all");
 
-  // If rendering an individual monograph route (/hoc-vien/bai-viet/[slug])
-  if (initialArticleSlug) {
-    const activeArticle = getAiArticleBySlug(initialArticleSlug);
-    if (!activeArticle) {
-      return (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center space-y-3">
-          <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
-            {tx({
-              vi: "Không tìm thấy bài viết chuyên khảo yêu cầu.",
-              en: "Requested monograph not found.",
-              zh: "未找到所请求的学术专刊文章。",
-            })}
-          </p>
-          <Link
-            href={localizePath("/hoc-vien/bai-viet")}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-bold"
-          >
-            {tx({
-              vi: "Quay lại Chuyên san AI Nghiên cứu",
-              en: "Back to AI Research Journal",
-              zh: "返回 AI 科研方法专刊",
-            })}
-          </Link>
-        </div>
-      );
-    }
-
+  if (initialArticle) {
+    const activeArticle = initialArticle;
     return (
       <AiArticleReaderView
         article={activeArticle}

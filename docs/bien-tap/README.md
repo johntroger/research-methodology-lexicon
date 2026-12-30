@@ -35,3 +35,18 @@ Bộ bài giữ nguyên 12 đường dẫn và ngày xuất bản gốc. Mỗi p
 - Chạy trong `web/` các lệnh `npm test`, `npx tsc --noEmit` và `npm run build`. Kiểm tra bổ sung trong `scripts/test-unit.mjs` đối chiếu trích dẫn tác giả–năm với danh mục trên từng bản dịch.
 - Bản dựng cục bộ đã qua 15 kiểm thử và kiểm tra liên kết nội bộ. Đối chiếu HTML của 36 URL về tiêu đề, câu hỏi FAQ, URL của ScholarlyArticle, liên kết tới từng mục tài liệu và ảnh Open Graph. Kiểm tra kích thước và dung lượng của 24 banner đã có.
 - Mốc Git trước khi sửa là `3ada112`. Dùng lịch sử của thư mục này để tìm commit xuất bản và các lần đính chính tiếp theo.
+
+## Chuyên khảo 3.0
+
+Ngày 30/12/2026. Các ghi chép ở trên mô tả phiên bản 2.0. Bảng dưới ghi các bài đã nâng cấp từ mốc Git 79377d7. Số từ tính theo khoảng trắng trong đoạn dẫn và thân bài tiếng Việt, bỏ trích dẫn trong ngoặc, tóm tắt, tiêu đề, bảng, bài tập, FAQ và thư mục. Bản Anh và Trung giản thể diễn đạt cô đọng theo từng đoạn, giữ cùng trích dẫn.
+
+| Bài | Hồ sơ | Từ | Nguồn riêng biệt |
+|---|---|---:|---:|
+| 1 | [Khai báo việc dùng AI khi nộp bài báo khoa học](chinh-sach-ai-elsevier-nature-springer-apa-cope.md) | 3606 | 25 |
+| 2 | [Ai được phép đưa dữ liệu phỏng vấn vào AI?](khung-quan-tri-uy-quyen-ai-va-bao-mat-du-lieu-irb.md) | 3624 | 21 |
+| 3 | [Vì sao DOI có thật mà trích dẫn vẫn sai?](ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop.md) | 3650 | 23 |
+| 4 | [Dùng RAG ở bước nào của tổng quan hệ thống?](rag-va-tong-quan-he-thong-prisma-2020-bang-ai.md) | 3578 | 23 |
+| 5 | [Đọc 50 bài bằng AI mà không bỏ quên bằng chứng ở giữa](hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm.md) | 3609 | 23 |
+| 6 | [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md) | 3572 | 25 |
+
+Codex biên tập, dịch và rà soát. Tìm chọn lọc theo câu hỏi phương pháp, ưu tiên tài liệu gốc và hướng dẫn của tổ chức ban hành. Đối chiếu định danh qua Scholar Sidekick, bản ghi thư mục, tóm tắt công khai trên Europe PMC, ACL Anthology hoặc trang của đơn vị xuất bản tùy nguồn. Có nguồn chỉ kiểm tra được tóm tắt hoặc đoạn liên quan. Chưa có thẩm định độc lập. Không suy rộng các phép thử mô phỏng thành hiệu năng thực tế. Tình trạng tác giả, tài trợ và quyền lợi giữ như phiếu 2.0.

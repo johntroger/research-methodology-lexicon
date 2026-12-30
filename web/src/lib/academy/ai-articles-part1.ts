@@ -7,7 +7,7 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     category: "ai-governance",
     paradigm: "publishing",
     level: "q1-scholar",
-    readingTimeMin: 6,
+    readingTimeMin: 20,
     publishedAt: "2026-12-20",
     updatedAt: "2026-12-30",
     title: {
@@ -309,9 +309,29 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "ACM RESPECT, 2026",
+        apa: "ACM RESPECT. (2026). Policies on generative AI, LLMs, and related tools.",
+        url: "https://respect.acm.org/2026/index.php/policies-on-generative-ai-llms-and-related-tools/"
+      },
+      {
         cite: "American Psychological Association, n.d.",
         apa: "American Psychological Association. (n.d.). APA Journals policy on generative AI: Additional guidance. Retrieved December 30, 2026, from",
         url: "https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai"
+      },
+      {
+        cite: "BMJ, n.d.",
+        apa: "BMJ. (n.d.). AI use. Retrieved December 30, 2026, from",
+        url: "https://authors.bmj.com/policies/ai-use/"
+      },
+      {
+        cite: "Committee on Publication Ethics, 2025",
+        apa: "Committee on Publication Ethics. (2025). Retraction guidelines for scholarly articles.",
+        url: "https://publicationethics.org/sites/default/files/2025-09/retraction-guidelines-cope.pdf"
+      },
+      {
+        cite: "Crossref, n.d.",
+        apa: "Crossref. (n.d.). Crossmark: Registering updates. Retrieved December 30, 2026, from",
+        url: "https://support.crossref.org/hc/en-us/articles/115000501246-Crossmark-registering-updates"
       },
       {
         cite: "Elsevier, n.d.",
@@ -324,6 +344,21 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
       },
       {
+        cite: "Gao et al., 2023",
+        apa: "Gao, T., Yen, H., Yu, J., & Chen, D. (2023). Enabling large language models to generate text with citations. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 6465–6488). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.emnlp-main.398"
+      },
+      {
+        cite: "ICMJE, n.d.-a",
+        apa: "ICMJE. (n.d.-a). Corrections and version control. Retrieved December 30, 2026, from",
+        url: "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/corrections-and-version-control.html"
+      },
+      {
+        cite: "ICMJE, n.d.-b",
+        apa: "ICMJE. (n.d.-b). Protection of research participants. Retrieved December 30, 2026, from",
+        url: "https://icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html"
+      },
+      {
         cite: "IEEE, 2024",
         apa: "IEEE. (2024, April 16). Author guidelines for artificial intelligence (AI)-generated text.",
         url: "https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/"
@@ -334,9 +369,39 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html"
       },
       {
+        cite: "National Institute of Standards and Technology, 2024",
+        apa: "National Institute of Standards and Technology. (2024). Artificial intelligence risk management framework: Generative artificial intelligence profile (NIST AI 600-1).",
+        url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      },
+      {
+        cite: "National Institutes of Health, 2023",
+        apa: "National Institutes of Health. (2023). The use of generative artificial intelligence technologies is prohibited for the NIH peer review process (NOT-OD-23-149).",
+        url: "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-23-149.html"
+      },
+      {
         cite: "Nature Portfolio, n.d.",
         apa: "Nature Portfolio. (n.d.). Artificial intelligence (AI). Retrieved December 30, 2026, from",
         url: "https://www.nature.com/nature-portfolio/editorial-policies/ai"
+      },
+      {
+        cite: "NISO, n.d.",
+        apa: "NISO. (n.d.). CRediT: Contributor Role Taxonomy. Retrieved December 30, 2026, from",
+        url: "https://credit.niso.org/"
+      },
+      {
+        cite: "Office of Research Integrity, n.d.",
+        apa: "Office of Research Integrity. (n.d.). Authorship. Retrieved December 30, 2026, from",
+        url: "https://ori.hhs.gov/content/Chapter-9-Authorship-and-Publication-Authorship"
+      },
+      {
+        cite: "Page et al., 2021",
+        apa: "Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T., Loder, E. W., Mayo-Wilson, E., McDonald, S., . . . Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71.",
+        url: "https://doi.org/10.1136/bmj.n71"
+      },
+      {
+        cite: "Sandve et al., 2013",
+        apa: "Sandve, G. K., Nekrutenko, A., Taylor, J., & Hovig, E. (2013). Ten simple rules for reproducible computational research. PLOS Computational Biology, 9(10), Article e1003285.",
+        url: "https://doi.org/10.1371/journal.pcbi.1003285"
       },
       {
         cite: "Springer Nature, n.d.",
@@ -344,9 +409,29 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers"
       },
       {
+        cite: "van de Schoot et al., 2021",
+        apa: "van de Schoot, R., de Bruin, J., Schram, R., Zahedi, P., de Boer, J., Weijdema, F., Kramer, B., Huijts, M., Hoogerwerf, M., Ferdinands, G., Harkema, A., Willemsen, J., Ma, Y., Fang, Q., Hindriks, S., Tummers, L., & Oberski, D. L. (2021). An open source machine learning framework for efficient and transparent systematic reviews. Nature Machine Intelligence, 3(2), 125–133.",
+        url: "https://doi.org/10.1038/s42256-020-00287-7"
+      },
+      {
+        cite: "Walters & Wilder, 2023",
+        apa: "Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. Scientific Reports, 13, Article 14045.",
+        url: "https://doi.org/10.1038/s41598-023-41032-5"
+      },
+      {
         cite: "Wiley, n.d.",
         apa: "Wiley. (n.d.). Best practice guidelines on publishing ethics. Retrieved December 30, 2026, from",
         url: "https://authors.wiley.com/ethics-guidelines/index.html"
+      },
+      {
+        cite: "Wilson et al., 2017",
+        apa: "Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., & Teal, T. K. (2017). Good enough practices in scientific computing. PLOS Computational Biology, 13(6), Article e1005510.",
+        url: "https://doi.org/10.1371/journal.pcbi.1005510"
+      },
+      {
+        cite: "Zenodo, n.d.",
+        apa: "Zenodo. (n.d.). What is DOI versioning? Retrieved December 30, 2026, from",
+        url: "https://support.zenodo.org/help/en-gb/1/97"
       }
     ],
     dictionarySlugs: [
@@ -368,7 +453,7 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     category: "ai-governance",
     paradigm: "publishing",
     level: "phd",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-21",
     updatedAt: "2026-12-30",
     title: {
@@ -670,9 +755,44 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "Braun & Clarke, 2021",
+        apa: "Braun, V., & Clarke, V. (2021). One size fits all? What counts as quality practice in (reflexive) thematic analysis? Qualitative Research in Psychology, 18(3), 328–352.",
+        url: "https://doi.org/10.1080/14780887.2020.1769238"
+      },
+      {
         cite: "EQUATOR Network, n.d.",
         apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
         url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
+      },
+      {
+        cite: "Garfinkel, 2015",
+        apa: "Garfinkel, S. L.. (2015). De-identification of personal information (NISTIR 8053). National Institute of Standards and Technology.",
+        url: "https://csrc.nist.gov/pubs/ir/8053/final"
+      },
+      {
+        cite: "Gioia et al., 2013",
+        apa: "Gioia, D. A., Corley, K. G., & Hamilton, A. L. (2013). Seeking qualitative rigor in inductive research: Notes on the Gioia methodology. Organizational Research Methods, 16(1), 15–31.",
+        url: "https://doi.org/10.1177/1094428112452151"
+      },
+      {
+        cite: "ICMJE, n.d.-b",
+        apa: "ICMJE. (n.d.-b). Protection of research participants. Retrieved December 30, 2026, from",
+        url: "https://icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html"
+      },
+      {
+        cite: "Information Commissioner’s Office, 2025",
+        apa: "Information Commissioner’s Office. (2025). Anonymisation.",
+        url: "https://ico.org.uk/media2/aahlfdke/anonymisation-all-1-0-21.pdf"
+      },
+      {
+        cite: "Information Commissioner’s Office, n.d.-a",
+        apa: "Information Commissioner’s Office. (n.d.-a). Principle (c): Data minimisation. Retrieved December 30, 2026, from",
+        url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/"
+      },
+      {
+        cite: "Information Commissioner’s Office, n.d.-b",
+        apa: "Information Commissioner’s Office. (n.d.-b). Principle (e): Storage limitation. Retrieved December 30, 2026, from",
+        url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/"
       },
       {
         cite: "Miao & Holmes, 2023",
@@ -680,9 +800,29 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://unesdoc.unesco.org/ark:/48223/pf0000386693"
       },
       {
+        cite: "National Institute of Standards and Technology, 2024",
+        apa: "National Institute of Standards and Technology. (2024). Artificial intelligence risk management framework: Generative artificial intelligence profile (NIST AI 600-1).",
+        url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+      },
+      {
         cite: "National Institutes of Health, 2023",
         apa: "National Institutes of Health. (2023). The use of generative artificial intelligence technologies is prohibited for the NIH peer review process (NOT-OD-23-149).",
         url: "https://grants.nih.gov/grants/guide/notice-files/NOT-OD-23-149.html"
+      },
+      {
+        cite: "National Institutes of Health, n.d.",
+        apa: "National Institutes of Health. (n.d.). Designating scientific data for controlled access. Retrieved December 30, 2026, from",
+        url: "https://grants.nih.gov/policy-and-compliance/policy-topics/sharing-policies/dms/privacy/designating-scientific-data-controlled-access"
+      },
+      {
+        cite: "Office for Human Research Protections, 2008",
+        apa: "Office for Human Research Protections. (2008). Guidance on research involving coded private information or biological specimens.",
+        url: "https://www.hhs.gov/ohrp/regulations-and-policy/guidance/research-involving-coded-private-information/index.html"
+      },
+      {
+        cite: "Office for Human Research Protections, n.d.",
+        apa: "Office for Human Research Protections. (n.d.). Assurance training. Retrieved December 30, 2026, from",
+        url: "https://www.hhs.gov/ohrp/education-and-outreach/assurance-training/index.html"
       },
       {
         cite: "Tong et al., 2007",
@@ -690,9 +830,34 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://doi.org/10.1093/intqhc/mzm042"
       },
       {
+        cite: "UK Data Service, 2017",
+        apa: "UK Data Service. (2017). UK Data Service perspectives: Research data management.",
+        url: "https://ukdataservice.ac.uk/app/uploads/ukds_perspective_-whiterose_ss_5nov17.pdf"
+      },
+      {
+        cite: "UK Data Service, 2018",
+        apa: "UK Data Service. (2018). Secure storage and encryption of data.",
+        url: "https://ukdataservice.ac.uk/app/uploads/ukds_securestorageencryption.pdf"
+      },
+      {
+        cite: "UK Data Service, n.d.-b",
+        apa: "UK Data Service. (n.d.-b). Quality considerations for recorded and qualitative data. Retrieved December 30, 2026, from",
+        url: "https://ukdataservice.ac.uk/learning-hub/data-producer-support/managing-data-during-the-project/data-quality-and-integrity/qualityconsiderationsforrecordedandqualitativedata/"
+      },
+      {
+        cite: "UK Data Service, n.d.-c",
+        apa: "UK Data Service. (n.d.-c). What is the Five Safes framework? Retrieved December 30, 2026, from",
+        url: "https://ukdataservice.ac.uk/help/secure-lab/what-is-the-five-safes-framework/"
+      },
+      {
         cite: "UK Data Service, n.d.",
         apa: "UK Data Service. (n.d.). Anonymisation for text data. Retrieved December 30, 2026, from",
         url: "https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/anonymising-data-and-protecting-participants/anonymisationfortextdata/"
+      },
+      {
+        cite: "Wilson et al., 2017",
+        apa: "Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., & Teal, T. K. (2017). Good enough practices in scientific computing. PLOS Computational Biology, 13(6), Article e1005510.",
+        url: "https://doi.org/10.1371/journal.pcbi.1005510"
       }
     ],
     dictionarySlugs: [
@@ -714,7 +879,7 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     category: "ai-literature-rag",
     paradigm: "synthesis",
     level: "undergrad",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-22",
     updatedAt: "2026-12-30",
     title: {
@@ -1016,14 +1181,104 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "Bhattacharyya et al., 2023",
+        apa: "Bhattacharyya, M., Miller, V. M., Bhattacharyya, D., & Miller, L. E. (2023). High Rates of Fabricated and Inaccurate References in ChatGPT-Generated Medical Content. Cureus, 15(5), e39238.",
+        url: "https://doi.org/10.7759/cureus.39238"
+      },
+      {
+        cite: "Bramer et al., 2017",
+        apa: "Bramer, W. M., Rethlefsen, M. L., Kleijnen, J., & Franco, O. H. (2017). Optimal database combinations for literature searches in systematic reviews: a prospective exploratory study. Systematic Reviews, 6(1), 245.",
+        url: "https://doi.org/10.1186/s13643-017-0644-y"
+      },
+      {
+        cite: "Cheng et al., 2025",
+        apa: "Cheng, A., Nagesh, V., Eller, S., Grant, V., & Lin, Y. (2025). Exploring AI Hallucinations of ChatGPT: Reference Accuracy and Citation Relevance of ChatGPT Models and Training Conditions. Simulation in Healthcare : Journal of The Society for Simulation in Healthcare, 20(6), 413–418.",
+        url: "https://doi.org/10.1097/sih.0000000000000877"
+      },
+      {
+        cite: "Committee on Publication Ethics, 2025",
+        apa: "Committee on Publication Ethics. (2025). Retraction guidelines for scholarly articles.",
+        url: "https://publicationethics.org/sites/default/files/2025-09/retraction-guidelines-cope.pdf"
+      },
+      {
+        cite: "Crossref, n.d.",
+        apa: "Crossref. (n.d.). Crossmark: Registering updates. Retrieved December 30, 2026, from",
+        url: "https://support.crossref.org/hc/en-us/articles/115000501246-Crossmark-registering-updates"
+      },
+      {
+        cite: "Duyx et al., 2017",
+        apa: "Duyx, B., Urlings, M. J. E., Swaen, G. M. H., Bouter, L. M., & Zeegers, M. P. (2017). Scientific citations favor positive results: a systematic review and meta-analysis. Journal of Clinical Epidemiology, 88, 92–101.",
+        url: "https://doi.org/10.1016/j.jclinepi.2017.06.002"
+      },
+      {
+        cite: "Es et al., 2024",
+        apa: "Es, S., James, J., Espinosa Anke, L., & Schockaert, S. (2024). RAGAs: Automated Evaluation of Retrieval Augmented Generation. In Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations (pp. 150–158). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.eacl-demo.16"
+      },
+      {
         cite: "Gao et al., 2023",
         apa: "Gao, T., Yen, H., Yu, J., & Chen, D. (2023). Enabling large language models to generate text with citations. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 6465–6488). Association for Computational Linguistics.",
         url: "https://doi.org/10.18653/v1/2023.emnlp-main.398"
       },
       {
+        cite: "ICMJE, n.d.-a",
+        apa: "ICMJE. (n.d.-a). Corrections and version control. Retrieved December 30, 2026, from",
+        url: "https://www.icmje.org/recommendations/browse/publishing-and-editorial-issues/corrections-and-version-control.html"
+      },
+      {
+        cite: "Jergas & Baethge, 2015",
+        apa: "Jergas, H., & Baethge, C. (2015). Quotation accuracy in medical journal articles-a systematic review and meta-analysis. PeerJ, 3, e1364.",
+        url: "https://doi.org/10.7717/peerj.1364"
+      },
+      {
+        cite: "Karpukhin et al., 2020",
+        apa: "Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W.-t. (2020). Dense Passage Retrieval for Open-Domain Question Answering. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP) (pp. 6769–6781). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.emnlp-main.550"
+      },
+      {
         cite: "Lewis et al., 2020",
         apa: "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems, 33, 9459–9474.",
         url: "https://arxiv.org/abs/2005.11401"
+      },
+      {
+        cite: "Liu et al., 2024",
+        apa: "Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. Transactions of the Association for Computational Linguistics, 12, 157–173.",
+        url: "https://doi.org/10.1162/tacl_a_00638"
+      },
+      {
+        cite: "Liu et al., 2023",
+        apa: "Liu, N., Zhang, T., & Liang, P. (2023). Evaluating Verifiability in Generative Search Engines. In Findings of the Association for Computational Linguistics: EMNLP 2023 (pp. 7001–7025). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.findings-emnlp.467"
+      },
+      {
+        cite: "Lubowitz et al., 2021",
+        apa: "Lubowitz, J. H., Brand, J. C., & Rossi, M. J. (2021). What Happens to a Published Article if a Cited Article Is Corrected? Arthroscopy : the Journal of Arthroscopic & Related Surgery : Official Publication of The Arthroscopy Association of North America and The International Arthroscopy Association, 37(2), 425–426.",
+        url: "https://doi.org/10.1016/j.arthro.2020.12.196"
+      },
+      {
+        cite: "Maynez et al., 2020",
+        apa: "Maynez, J., Narayan, S., Bohnet, B., & McDonald, R. (2020). On Faithfulness and Factuality in Abstractive Summarization. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 1906–1919). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.acl-main.173"
+      },
+      {
+        cite: "Min et al., 2023",
+        apa: "Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 12076–12100). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.emnlp-main.741"
+      },
+      {
+        cite: "Niu et al., 2024",
+        apa: "Niu, C., Wu, Y., Zhu, J., Xu, S., Shum, K., Zhong, R., Song, J., & Zhang, T. (2024). RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 10862–10878). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.acl-long.585"
+      },
+      {
+        cite: "Rashkin et al., 2023",
+        apa: "Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring Attribution in Natural Language Generation Models. Computational Linguistics, 49(4), 777–840.",
+        url: "https://doi.org/10.1162/coli_a_00486"
+      },
+      {
+        cite: "Rethlefsen et al., 2021",
+        apa: "Rethlefsen, M. L., Kirtley, S., Waffenschmidt, S., Ayala, A. P., Moher, D., Page, M. J., Koffel, J. B., & PRISMA-S Group. (2021). PRISMA-S: An extension to the PRISMA statement for reporting literature searches in systematic reviews. Systematic Reviews, 10, Article 39.",
+        url: "https://doi.org/10.1186/s13643-020-01542-z"
       },
       {
         cite: "Sarstedt et al., 2024",
@@ -1034,6 +1289,11 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         cite: "Walters & Wilder, 2023",
         apa: "Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. Scientific Reports, 13, Article 14045.",
         url: "https://doi.org/10.1038/s41598-023-41032-5"
+      },
+      {
+        cite: "Zenodo, n.d.",
+        apa: "Zenodo. (n.d.). What is DOI versioning? Retrieved December 30, 2026, from",
+        url: "https://support.zenodo.org/help/en-gb/1/97"
       }
     ],
     dictionarySlugs: [
@@ -1055,7 +1315,7 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     category: "ai-literature-rag",
     paradigm: "synthesis",
     level: "masters",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-23",
     updatedAt: "2026-12-30",
     title: {
@@ -1357,9 +1617,39 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "Bramer et al., 2017",
+        apa: "Bramer, W. M., Rethlefsen, M. L., Kleijnen, J., & Franco, O. H. (2017). Optimal database combinations for literature searches in systematic reviews: a prospective exploratory study. Systematic Reviews, 6(1), 245.",
+        url: "https://doi.org/10.1186/s13643-017-0644-y"
+      },
+      {
+        cite: "Duyx et al., 2017",
+        apa: "Duyx, B., Urlings, M. J. E., Swaen, G. M. H., Bouter, L. M., & Zeegers, M. P. (2017). Scientific citations favor positive results: a systematic review and meta-analysis. Journal of Clinical Epidemiology, 88, 92–101.",
+        url: "https://doi.org/10.1016/j.jclinepi.2017.06.002"
+      },
+      {
+        cite: "EQUATOR Network, n.d.",
+        apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
+        url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
+      },
+      {
+        cite: "Es et al., 2024",
+        apa: "Es, S., James, J., Espinosa Anke, L., & Schockaert, S. (2024). RAGAs: Automated Evaluation of Retrieval Augmented Generation. In Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations (pp. 150–158). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.eacl-demo.16"
+      },
+      {
         cite: "Gao et al., 2023",
         apa: "Gao, T., Yen, H., Yu, J., & Chen, D. (2023). Enabling large language models to generate text with citations. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 6465–6488). Association for Computational Linguistics.",
         url: "https://doi.org/10.18653/v1/2023.emnlp-main.398"
+      },
+      {
+        cite: "Karpukhin et al., 2020",
+        apa: "Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W.-t. (2020). Dense Passage Retrieval for Open-Domain Question Answering. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP) (pp. 6769–6781). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.emnlp-main.550"
+      },
+      {
+        cite: "Khraisha et al., 2024",
+        apa: "Khraisha, Q., Put, S., Kappenberg, J., Warraitch, A., & Hadfield, K. (2024). Can large language models replace humans in systematic reviews? Evaluating GPT-4's efficacy in screening and extracting data from peer-reviewed and grey literature in multiple languages. Research Synthesis Methods, 15(4), 616–626.",
+        url: "https://doi.org/10.1002/jrsm.1715"
       },
       {
         cite: "Lewis et al., 2020",
@@ -1367,9 +1657,44 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://arxiv.org/abs/2005.11401"
       },
       {
+        cite: "Liu et al., 2023",
+        apa: "Liu, N., Zhang, T., & Liang, P. (2023). Evaluating Verifiability in Generative Search Engines. In Findings of the Association for Computational Linguistics: EMNLP 2023 (pp. 7001–7025). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.findings-emnlp.467"
+      },
+      {
+        cite: "McGowan et al., 2016",
+        apa: "McGowan, J., Sampson, M., Salzwedel, D. M., Cogo, E., Foerster, V., & Lefebvre, C. (2016). PRESS Peer Review of Electronic Search Strategies: 2015 Guideline Statement. Journal of Clinical Epidemiology, 75, 40–46.",
+        url: "https://doi.org/10.1016/j.jclinepi.2016.01.021"
+      },
+      {
+        cite: "Min et al., 2023",
+        apa: "Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 12076–12100). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.emnlp-main.741"
+      },
+      {
+        cite: "Moher et al., 2015",
+        apa: "Moher, D., Shamseer, L., Clarke, M., Ghersi, D., Liberati, A., Petticrew, M., Shekelle, P., Stewart, L. A., & PRISMA-P Group (2015). Preferred reporting items for systematic review and meta-analysis protocols (PRISMA-P) 2015 statement. Systematic Reviews, 4, 1.",
+        url: "https://doi.org/10.1186/2046-4053-4-1"
+      },
+      {
+        cite: "Niu et al., 2024",
+        apa: "Niu, C., Wu, Y., Zhu, J., Xu, S., Shum, K., Zhong, R., Song, J., & Zhang, T. (2024). RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 10862–10878). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.acl-long.585"
+      },
+      {
+        cite: "Ouzzani et al., 2016",
+        apa: "Ouzzani, M., Hammady, H., Fedorowicz, Z., & Elmagarmid, A. (2016). Rayyan-a web and mobile app for systematic reviews. Systematic Reviews, 5(1), 210.",
+        url: "https://doi.org/10.1186/s13643-016-0384-4"
+      },
+      {
         cite: "Page et al., 2021",
         apa: "Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T., Loder, E. W., Mayo-Wilson, E., McDonald, S., . . . Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71.",
         url: "https://doi.org/10.1136/bmj.n71"
+      },
+      {
+        cite: "Rashkin et al., 2023",
+        apa: "Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring Attribution in Natural Language Generation Models. Computational Linguistics, 49(4), 777–840.",
+        url: "https://doi.org/10.1162/coli_a_00486"
       },
       {
         cite: "Rethlefsen et al., 2021",
@@ -1377,9 +1702,34 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://doi.org/10.1186/s13643-020-01542-z"
       },
       {
+        cite: "Sandve et al., 2013",
+        apa: "Sandve, G. K., Nekrutenko, A., Taylor, J., & Hovig, E. (2013). Ten simple rules for reproducible computational research. PLOS Computational Biology, 9(10), Article e1003285.",
+        url: "https://doi.org/10.1371/journal.pcbi.1003285"
+      },
+      {
+        cite: "Swab, 2026",
+        apa: "Swab, M. (2026). Comparing the performance of narrow vs. broad search strategies when using machine learning-based software for title/abstract screening. Journal of The Medical Library Association : JMLA, 114(2), 105–115.",
+        url: "https://doi.org/10.5195/jmla.2026.2286"
+      },
+      {
         cite: "van de Schoot et al., 2021",
         apa: "van de Schoot, R., de Bruin, J., Schram, R., Zahedi, P., de Boer, J., Weijdema, F., Kramer, B., Huijts, M., Hoogerwerf, M., Ferdinands, G., Harkema, A., Willemsen, J., Ma, Y., Fang, Q., Hindriks, S., Tummers, L., & Oberski, D. L. (2021). An open source machine learning framework for efficient and transparent systematic reviews. Nature Machine Intelligence, 3(2), 125–133.",
         url: "https://doi.org/10.1038/s42256-020-00287-7"
+      },
+      {
+        cite: "Wei et al., 2026",
+        apa: "Wei, Z., Ngongoma, L., Cols, J., Bogdan, A. L., Lin, A., Zhang, C., Su, Y., de Jesus Ximenes, N., Zhu, C., Ackerman, Y., Bullock, H. L., Hu, J., & Su, Y. (2026). Artificial Intelligence (AI) Readiness to Support Evidence Synthesis by Workflow: Findings From a Review of Reviews. Campbell Systematic Reviews, 22(2), 18911803261454702.",
+        url: "https://doi.org/10.1177/18911803261454702"
+      },
+      {
+        cite: "Wilson et al., 2017",
+        apa: "Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., & Teal, T. K. (2017). Good enough practices in scientific computing. PLOS Computational Biology, 13(6), Article e1005510.",
+        url: "https://doi.org/10.1371/journal.pcbi.1005510"
+      },
+      {
+        cite: "Zenodo, n.d.",
+        apa: "Zenodo. (n.d.). What is DOI versioning? Retrieved December 30, 2026, from",
+        url: "https://support.zenodo.org/help/en-gb/1/97"
       }
     ],
     dictionarySlugs: [
@@ -1401,7 +1751,7 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     category: "ai-prompt-design",
     paradigm: "foundations",
     level: "masters",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-24",
     updatedAt: "2026-12-30",
     title: {
@@ -1703,9 +2053,44 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     ],
     keyReferences: [
       {
+        cite: "Bai et al., 2024",
+        apa: "Bai, Y., Lv, X., Zhang, J., Lyu, H., Tang, J., Huang, Z., Du, Z., Liu, X., Zeng, A., Hou, L., Dong, Y., Tang, J., & Li, J. (2024). LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 3119–3137). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.acl-long.172"
+      },
+      {
+        cite: "Banerjee et al., 2026",
+        apa: "Banerjee, D., Aijaz, O., Tabassum, A., Xie, Z., Nakov, P., & Stoyanov, V. (2026). The Bottleneck Is Retrieval, Not Reading: Diagnosing Evidence-Based Generation with RAG for Long Context Question Answering. In Findings of the Association for Computational Linguistics: EMNLP 2026 (pp. 47578–47613). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/2026.findings-emnlp.2222"
+      },
+      {
+        cite: "Chatterjee et al., 2024",
+        apa: "Chatterjee, A., Renduchintala, H. S. V. N. S. K., Bhatia, S., & Chakraborty, T. (2024). POSIX: A Prompt Sensitivity Index For Large Language Models. In Findings of the Association for Computational Linguistics: EMNLP 2024 (pp. 14550–14565). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.findings-emnlp.852"
+      },
+      {
+        cite: "EQUATOR Network, n.d.",
+        apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
+        url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
+      },
+      {
+        cite: "Es et al., 2024",
+        apa: "Es, S., James, J., Espinosa Anke, L., & Schockaert, S. (2024). RAGAs: Automated Evaluation of Retrieval Augmented Generation. In Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations (pp. 150–158). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.eacl-demo.16"
+      },
+      {
+        cite: "Fabbri et al., 2021",
+        apa: "Fabbri, A. R., Kry\\'sci\\'nski, W., McCann, B., Xiong, C., Socher, R., & Radev, D. (2021). SummEval: Re-evaluating Summarization Evaluation. Transactions of the Association for Computational Linguistics, 9(undefined), 391–409.",
+        url: "https://doi.org/10.1162/tacl_a_00373"
+      },
+      {
         cite: "Gao et al., 2023",
         apa: "Gao, T., Yen, H., Yu, J., & Chen, D. (2023). Enabling large language models to generate text with citations. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 6465–6488). Association for Computational Linguistics.",
         url: "https://doi.org/10.18653/v1/2023.emnlp-main.398"
+      },
+      {
+        cite: "Karpukhin et al., 2020",
+        apa: "Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W.-t. (2020). Dense Passage Retrieval for Open-Domain Question Answering. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP) (pp. 6769–6781). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.emnlp-main.550"
       },
       {
         cite: "Lewis et al., 2020",
@@ -1721,6 +2106,66 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         cite: "Lu et al., 2022",
         apa: "Lu, Y., Bartolo, M., Moore, A., Riedel, S., & Stenetorp, P. (2022). Fantastically ordered prompts and where to find them: Overcoming few-shot prompt order sensitivity. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Vol. 1, pp. 8086–8098). Association for Computational Linguistics.",
         url: "https://doi.org/10.18653/v1/2022.acl-long.556"
+      },
+      {
+        cite: "Maynez et al., 2020",
+        apa: "Maynez, J., Narayan, S., Bohnet, B., & McDonald, R. (2020). On Faithfulness and Factuality in Abstractive Summarization. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 1906–1919). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.acl-main.173"
+      },
+      {
+        cite: "Min et al., 2023",
+        apa: "Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 12076–12100). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.emnlp-main.741"
+      },
+      {
+        cite: "Min et al., 2022",
+        apa: "Min, S., Lyu, X., Holtzman, A., Artetxe, M., Lewis, M., Hajishirzi, H., & Zettlemoyer, L. (2022). Rethinking the Role of Demonstrations: What Makes In-Context Learning Work? In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 11048–11064). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.emnlp-main.759"
+      },
+      {
+        cite: "Page et al., 2021",
+        apa: "Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T., Loder, E. W., Mayo-Wilson, E., McDonald, S., . . . Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71.",
+        url: "https://doi.org/10.1136/bmj.n71"
+      },
+      {
+        cite: "Pandia & Ettinger, 2021",
+        apa: "Pandia, L., & Ettinger, A. (2021). Sorting through the noise: Testing robustness of information processing in pre-trained language models. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (pp. 1583–1596). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2021.emnlp-main.119"
+      },
+      {
+        cite: "Plank, 2022",
+        apa: "Plank, B. (2022). The “problem” of human label variation: On ground truth in data, modeling and evaluation. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 10671–10682). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.emnlp-main.731"
+      },
+      {
+        cite: "Rahimi et al., 2025",
+        apa: "Rahimi, E., Sajjad, H., Rosati, D., Badawi, A., Dolatabadi, E., & Rudzicz, F. (2025). Not Lost After All: How Cross-Encoder Attribution Challenges Position Bias Assumptions in LLM Summarization. In Findings of the Association for Computational Linguistics: EMNLP 2025 (pp. 15625–15641). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2025.findings-emnlp.846"
+      },
+      {
+        cite: "Rashkin et al., 2023",
+        apa: "Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring Attribution in Natural Language Generation Models. Computational Linguistics, 49(4), 777–840.",
+        url: "https://doi.org/10.1162/coli_a_00486"
+      },
+      {
+        cite: "Ribeiro et al., 2020",
+        apa: "Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 4902–4912). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.acl-main.442"
+      },
+      {
+        cite: "Sandve et al., 2013",
+        apa: "Sandve, G. K., Nekrutenko, A., Taylor, J., & Hovig, E. (2013). Ten simple rules for reproducible computational research. PLOS Computational Biology, 9(10), Article e1003285.",
+        url: "https://doi.org/10.1371/journal.pcbi.1003285"
+      },
+      {
+        cite: "Wilson et al., 2017",
+        apa: "Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., & Teal, T. K. (2017). Good enough practices in scientific computing. PLOS Computational Biology, 13(6), Article e1005510.",
+        url: "https://doi.org/10.1371/journal.pcbi.1005510"
+      },
+      {
+        cite: "Zenodo, n.d.",
+        apa: "Zenodo. (n.d.). What is DOI versioning? Retrieved December 30, 2026, from",
+        url: "https://support.zenodo.org/help/en-gb/1/97"
       }
     ],
     dictionarySlugs: [
@@ -1742,7 +2187,7 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     category: "ai-prompt-design",
     paradigm: "foundations",
     level: "undergrad",
-    readingTimeMin: 5,
+    readingTimeMin: 20,
     publishedAt: "2026-12-25",
     updatedAt: "2026-12-30",
     title: {
@@ -2049,14 +2494,99 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         url: "https://arxiv.org/abs/2005.14165"
       },
       {
+        cite: "Chatterjee et al., 2024",
+        apa: "Chatterjee, A., Renduchintala, H. S. V. N. S. K., Bhatia, S., & Chakraborty, T. (2024). POSIX: A Prompt Sensitivity Index For Large Language Models. In Findings of the Association for Computational Linguistics: EMNLP 2024 (pp. 14550–14565). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.findings-emnlp.852"
+      },
+      {
+        cite: "Cohen, 1960",
+        apa: "Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46.",
+        url: "https://doi.org/10.1177/001316446002000104"
+      },
+      {
         cite: "EQUATOR Network, n.d.",
         apa: "EQUATOR Network. (n.d.). GAMER checklist. Retrieved December 30, 2026, from",
         url: "https://equator-network.org/reporting-guidelines/gamer/gamer-checklist.html"
       },
       {
+        cite: "Feinstein & Cicchetti, 1990",
+        apa: "Feinstein, A. R., & Cicchetti, D. V. (1990). High agreement but low kappa: I. The problems of two paradoxes. Journal of Clinical Epidemiology, 43(6), 543–549.",
+        url: "https://doi.org/10.1016/0895-4356(90)90158-l"
+      },
+      {
+        cite: "Gilardi et al., 2023",
+        apa: "Gilardi, F., Alizadeh, M., & Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. Proceedings of the National Academy of Sciences, 120(30), e2305016120.",
+        url: "https://doi.org/10.1073/pnas.2305016120"
+      },
+      {
+        cite: "Hallgren, 2012",
+        apa: "Hallgren, K. A. (2012). Computing Inter-Rater Reliability for Observational Data: An Overview and Tutorial. Tutorials in Quantitative Methods for Psychology, 8(1), 23–34.",
+        url: "https://doi.org/10.20982/tqmp.08.1.p023"
+      },
+      {
+        cite: "Jiang et al., 2023",
+        apa: "Jiang, N.-J., Tan, C., & de Marneffe, M.-C. (2023). Ecologically Valid Explanations for Label Variation in NLI. In Findings of the Association for Computational Linguistics: EMNLP 2023 (pp. 10622–10633). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.findings-emnlp.712"
+      },
+      {
+        cite: "Khraisha et al., 2024",
+        apa: "Khraisha, Q., Put, S., Kappenberg, J., Warraitch, A., & Hadfield, K. (2024). Can large language models replace humans in systematic reviews? Evaluating GPT-4's efficacy in screening and extracting data from peer-reviewed and grey literature in multiple languages. Research Synthesis Methods, 15(4), 616–626.",
+        url: "https://doi.org/10.1002/jrsm.1715"
+      },
+      {
+        cite: "Liu et al., 2025",
+        apa: "Liu, H., Wang, W., Sun, H., Tian, C. X., Kong, C., Dong, X., & Li, H. (2025). Unraveling the Mechanics of Learning-Based Demonstration Selection for In-Context Learning. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 2623–2641). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2025.acl-long.132"
+      },
+      {
+        cite: "Liu et al., 2024",
+        apa: "Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. Transactions of the Association for Computational Linguistics, 12, 157–173.",
+        url: "https://doi.org/10.1162/tacl_a_00638"
+      },
+      {
         cite: "Lu et al., 2022",
         apa: "Lu, Y., Bartolo, M., Moore, A., Riedel, S., & Stenetorp, P. (2022). Fantastically ordered prompts and where to find them: Overcoming few-shot prompt order sensitivity. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Vol. 1, pp. 8086–8098). Association for Computational Linguistics.",
         url: "https://doi.org/10.18653/v1/2022.acl-long.556"
+      },
+      {
+        cite: "Min et al., 2023",
+        apa: "Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 12076–12100). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2023.emnlp-main.741"
+      },
+      {
+        cite: "Min et al., 2022",
+        apa: "Min, S., Lyu, X., Holtzman, A., Artetxe, M., Lewis, M., Hajishirzi, H., & Zettlemoyer, L. (2022). Rethinking the Role of Demonstrations: What Makes In-Context Learning Work? In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 11048–11064). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.emnlp-main.759"
+      },
+      {
+        cite: "Moher et al., 2015",
+        apa: "Moher, D., Shamseer, L., Clarke, M., Ghersi, D., Liberati, A., Petticrew, M., Shekelle, P., Stewart, L. A., & PRISMA-P Group (2015). Preferred reporting items for systematic review and meta-analysis protocols (PRISMA-P) 2015 statement. Systematic Reviews, 4, 1.",
+        url: "https://doi.org/10.1186/2046-4053-4-1"
+      },
+      {
+        cite: "Page et al., 2021",
+        apa: "Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T., Loder, E. W., Mayo-Wilson, E., McDonald, S., . . . Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71.",
+        url: "https://doi.org/10.1136/bmj.n71"
+      },
+      {
+        cite: "Pandia & Ettinger, 2021",
+        apa: "Pandia, L., & Ettinger, A. (2021). Sorting through the noise: Testing robustness of information processing in pre-trained language models. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (pp. 1583–1596). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2021.emnlp-main.119"
+      },
+      {
+        cite: "Plank, 2022",
+        apa: "Plank, B. (2022). The “problem” of human label variation: On ground truth in data, modeling and evaluation. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 10671–10682). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2022.emnlp-main.731"
+      },
+      {
+        cite: "Rashkin et al., 2023",
+        apa: "Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring Attribution in Natural Language Generation Models. Computational Linguistics, 49(4), 777–840.",
+        url: "https://doi.org/10.1162/coli_a_00486"
+      },
+      {
+        cite: "Ribeiro et al., 2020",
+        apa: "Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 4902–4912). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2020.acl-main.442"
       },
       {
         cite: "Sandve et al., 2013",
@@ -2067,6 +2597,21 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
         cite: "Wei et al., 2022",
         apa: "Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q. V., & Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. Advances in Neural Information Processing Systems, 35, 24824–24837.",
         url: "https://arxiv.org/abs/2201.11903"
+      },
+      {
+        cite: "Wilson et al., 2017",
+        apa: "Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., & Teal, T. K. (2017). Good enough practices in scientific computing. PLOS Computational Biology, 13(6), Article e1005510.",
+        url: "https://doi.org/10.1371/journal.pcbi.1005510"
+      },
+      {
+        cite: "Zenodo, n.d.",
+        apa: "Zenodo. (n.d.). What is DOI versioning? Retrieved December 30, 2026, from",
+        url: "https://support.zenodo.org/help/en-gb/1/97"
+      },
+      {
+        cite: "Zhang et al., 2024",
+        apa: "Zhang, H., Zhang, Y., Yu, Y., Madeka, D., Foster, D., Xing, E., Lakkaraju, H., & Kakade, S. (2024). A Study on the Calibration of In-context Learning. In Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 6118–6136). Association for Computational Linguistics.",
+        url: "https://doi.org/10.18653/v1/2024.naacl-long.340"
       }
     ],
     dictionarySlugs: [

@@ -775,7 +775,22 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
     const inCat = m8.AI_RESEARCH_ARTICLES.filter((a) => a.category === cat.id);
     assert.ok(inCat.length >= 2, `Category ${cat.id} must have >= 2 monographs`);
   }
-  for (const art of m8.AI_RESEARCH_ARTICLES) {
+  const { expandArticle } = await import("../src/lib/academy/monographs/index.ts");
+  for (const summary of m8.AI_RESEARCH_ARTICLES) {
+    const art = expandArticle(summary);
+    if (art.abstract) {
+      const count = (s) => s.replace(/\([^()]*, (?:\d{4}[a-z]?|n\.d\.(?:-[a-z])?)\)/g, "")
+        .split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+      const paragraphs = art.sections.flatMap(s => [s.leadAnswer, ...s.paragraphs]);
+      const words = paragraphs.reduce((sum, p) => sum + count(p.vi), 0);
+      assert.ok(words >= 3500 && words <= 6000, art.slug + " body " + words);
+      assert.ok(count(art.abstract.vi) >= 150 && count(art.abstract.vi) <= 250);
+      for (const p of [art.abstract, ...paragraphs]) {
+        assert.ok(p.vi && p.zh && p.en && !/@\w+/.test(p.vi), art.slug);
+      }
+      const urls = new Set(art.keyReferences.map(r => r.url));
+      assert.ok(urls.size >= 20 && urls.size <= 40 && urls.size === art.keyReferences.length);
+    }
     assert.ok(!artSlugs.has(art.slug), `Duplicate AI article slug: ${art.slug}`);
     artSlugs.add(art.slug);
     assert.equal(m8.getAiArticleBySlug(art.slug)?.id, art.id);

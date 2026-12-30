@@ -180,6 +180,12 @@ export default function AiArticleReaderView({
             />
           </header>
 
+          {article.abstract && (
+            <section id="abstract" className="space-y-2 leading-relaxed text-slate-700 dark:text-slate-200">
+              <h2 className="font-serif text-xl font-bold">{tx({ vi: "Tóm tắt", en: "Abstract", zh: "摘要" })}</h2>
+              <p>{pickAcademyTri(lang, article.abstract)}</p>
+            </section>
+          )}
           {/* AEO DIRECT ANSWER / TL;DR BOX (40-65 words Answer-First) */}
           <section
             id="direct-answer"
