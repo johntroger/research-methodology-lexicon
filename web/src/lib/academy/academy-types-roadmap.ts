@@ -194,19 +194,19 @@ export const ACADEMY_SECTIONS: AcademySectionMeta[] = [
       zh: "07. 模板与答辩",
     },
     title: {
-      vi: "Bộ Mẫu biểu Đề cương, Rubric Tự Kiểm toán & Hỏi đáp Bảo vệ Hội đồng",
-      en: "Proposal Templates, Pre-Submission Rubric & Viva Defense Q&A",
-      zh: "开题与投稿模板、自查评分量表与学位答辩模拟问答",
+      vi: "Xưởng 9 Mẫu biểu Cá nhân hóa, Rubric Tự Kiểm toán & Tập Bảo vệ 90 Giây",
+      en: "9 Customizable Research Templates, Readiness Rubric & 90s Mock Viva Studio",
+      zh: "9 套可定制科研模板、自查量表与 90 秒限时答辩模拟工作室",
     },
     subtitle: {
-      vi: "5 mẫu tài liệu học thuật tải về 1 chạm, bảng kiểm 12 tiêu chí chống Desk-Reject và 10 câu hỏi phản biện hội đồng hóc búa nhất",
-      en: "5 downloadable Markdown templates, a 12-item readiness rubric, and 10 high-stakes thesis defense questions with model answers",
-      zh: "5 套一键导出学术模板、12 项投稿/送审自查清单及 10 道高频高难度答辩委员会质询应答策略",
+      vi: "9 mẫu chuẩn tự động điền thông tin (Đề cương, OSF PAP, IRB, CRediT + AI Disclosure, R&R, 12 Slide), Rubric 12 mục xuất báo cáo & 14 câu hỏi bảo vệ tính giờ 90s",
+      en: "9 auto-fill Markdown templates (Proposal, OSF PAP, IRB, CRediT + AI Disclosure, R&R, 12-Slide Deck), exportable 12-item Rubric & 14-question 90s Mock Viva",
+      zh: "9 套可在线填充模板（含 OSF 预注册、IRB、CRediT 与 AI 披露、12 页答辩脚本）、可导出 12 项自查量表与 14 题 90 秒模拟答辩",
     },
     metricBadge: {
-      vi: "5 Mẫu chuẩn · 12 Rubric · 10 Viva Q&A",
-      en: "5 Templates · 12 Rubric · 10 Viva Q&A",
-      zh: "5 套模板 · 12 项自查 · 10 题答辩",
+      vi: "9 Mẫu · Rubric 100đ · 14 Viva 90s",
+      en: "9 Templates · Rubric · 14 Viva 90s",
+      zh: "9 套模板 · 自查量表 · 14 题 90s 答辩",
     },
   },
 ];

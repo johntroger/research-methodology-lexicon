@@ -19,4 +19,5 @@ export {
   type AiResearchArticle,
 } from "./ai-articles-data.ts";
 export * from "./q1-anatomy-enrichment.ts";
+export * from "./templates-viva-enrichment.ts";
 export * from "./academy-articles-anatomy-templates.ts";

@@ -721,6 +721,7 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
   const m7 = await import("../src/lib/academy/practice-arena-engine.ts");
   const m8 = await import("../src/lib/academy/ai-articles-data.ts");
   const m9 = await import("../src/lib/academy/q1-anatomy-enrichment.ts");
+  const m10 = await import("../src/lib/academy/templates-viva-enrichment.ts");
   const { LMS_COURSE_JOIN_CODES } = await import("../src/lib/lms/courseCatalog.ts");
 
   assert.equal(m1.ACADEMY_SECTIONS.length, 7, "Must define 7 Academy subpages");
@@ -797,6 +798,17 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
   assert.equal(m5.calculateScholarReaderRank(250).level, 3);
   assert.equal(m5.calculateScholarReaderRank(500).level, 4);
 
+  assert.equal(m10.ALL_ACADEMY_TEMPLATES.length, 9, "Expected 9 customizable research templates");
+  assert.equal(m10.ALL_VIVA_DEFENSE_QA.length, 14, "Expected 14 Viva defense Q&As");
+  assert.ok(
+    m10.applyTemplatePlaceholders("Title: {{TITLE}} by {{AUTHOR}}", {
+      title: "AI Trust",
+      author: "Tung",
+      target: "JBR",
+      method: "SEM",
+    }).includes("Title: AI Trust by Tung"),
+    "Template placeholder interpolation must work",
+  );
   const rubricSum = m4.PRE_SUBMISSION_RUBRIC.reduce((acc, r) => acc + r.weight, 0);
   assert.equal(rubricSum, 100, `Pre-submission rubric weights must total 100, got ${rubricSum}`);
 
@@ -870,7 +882,7 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
     }
   };
 
-  verifyNode({ m1, m2, m3, m4, m6: m6.RESEARCH_PROBLEM_TEMPLATES, m7: { evidence: m7.PRACTICE_EVIDENCE, faq: m7.PRACTICE_ARENA_FAQ, conf: m7.CONFIDENCE_LABELS }, m8: { categories: m8.AI_ARTICLE_CATEGORIES, articles: m8.AI_RESEARCH_ARTICLES }, m9: { tracks: m9.EXTENDED_Q1_ANATOMY_TRACKS, triage: m9.EDITOR_15MIN_TRIAGE_STEPS }, ranks: [0, 80, 250, 500].map(m5.calculateScholarReaderRank), statusLabels: m5.BOOK_STATUS_LABELS, tagLabels: m5.BOOK_NOTE_TAG_LABELS }, "ACADEMY");
+  verifyNode({ m1, m2, m3, m4, m6: m6.RESEARCH_PROBLEM_TEMPLATES, m7: { evidence: m7.PRACTICE_EVIDENCE, faq: m7.PRACTICE_ARENA_FAQ, conf: m7.CONFIDENCE_LABELS }, m8: { categories: m8.AI_ARTICLE_CATEGORIES, articles: m8.AI_RESEARCH_ARTICLES }, m9: { tracks: m9.EXTENDED_Q1_ANATOMY_TRACKS, triage: m9.EDITOR_15MIN_TRIAGE_STEPS }, m10: { templates: m10.EXTRA_ACADEMY_TEMPLATES, viva: m10.EXTRA_VIVA_DEFENSE_QA }, ranks: [0, 80, 250, 500].map(m5.calculateScholarReaderRank), statusLabels: m5.BOOK_STATUS_LABELS, tagLabels: m5.BOOK_NOTE_TAG_LABELS }, "ACADEMY");
 });
 
 test("vneconomics-lms-v2.2 (/hoc-vien/khoa-hoc): 12 open courses, rich parser, grading & trilingual purity", async () => {

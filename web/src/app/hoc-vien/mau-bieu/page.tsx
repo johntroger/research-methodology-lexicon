@@ -5,19 +5,19 @@ import { buildLocalizedMetadata } from "@/lib/seo-metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildLocalizedMetadata("/hoc-vien/mau-bieu", {
     vi: {
-      title: "07. Bộ Mẫu biểu Đề cương, Rubric Chống Desk-Reject & Hỏi đáp Bảo vệ Hội đồng | Học viện",
+      title: "07. Xưởng 9 Mẫu biểu Nghiên cứu, Rubric 100 Điểm & Phòng Tập Bảo vệ 90s | Học viện",
       description:
-        "Tải miễn phí 5 mẫu tài liệu nghiên cứu (Đề cương, Dàn ý IMRaD Q1, Ma trận TCCM, Cover Letter, Ma trận R&R), chấm điểm sẵn sàng bằng Rubric 12 tiêu chí và luyện 10 câu hỏi bảo vệ khóa luận/luận văn/luận án.",
+        "Điền nhanh thông tin và tải miễn phí 9 mẫu chuẩn (Đề cương, IMRaD Q1, TCCM, Cover Letter, R&R, OSF PAP, IRB, CRediT + AI Disclosure, 12 Slide Bảo vệ), chấm điểm Rubric 12 tiêu chí và luyện 14 câu hỏi bảo vệ tính giờ 90 giây.",
     },
     en: {
-      title: "07. Proposal Templates, 12-Point Readiness Rubric & Viva Defense Q&A | Research Academy",
+      title: "07. 9 Customizable Research Templates, 100-Pt Rubric & 90s Mock Viva Studio | Academy",
       description:
-        "Download 5 Markdown templates (Research Proposal, Q1 IMRaD Skeleton, TCCM Matrix, Editor Cover Letter, Rebuttal Matrix), score manuscript readiness on a 12-item rubric, and rehearse 10 Viva defense questions.",
+        "Auto-fill and download 9 Markdown templates (Proposal, Q1 IMRaD, TCCM, Cover Letter, R&R, OSF PAP, IRB, CRediT + AI Disclosure, 12-Slide Deck), export a 12-item Readiness Audit, and rehearse 14 Viva questions under a 90s timer.",
     },
     zh: {
-      title: "07. 开题与投稿模板、12 项防拒稿自查量表与学位答辩模拟问答 | 科学研究方法学院",
+      title: "07. 9 套可定制科研模板、100 分自查量表与 90 秒答辩模拟工作室 | 科学研究方法学院",
       description:
-        "一键导出 5 套标准化科研模板（开题报告、IMRaD 大纲、TCCM 矩阵、主编投稿信、R&R 回复信），使用 12 项自查量表评估完备度，并演练 10 道高频学位答辩评委质询。",
+        "在线填充并一键导出 9 套标准科研模板（开题、IMRaD、TCCM、投稿信、R&R、OSF 预注册、IRB、CRediT 与 AI 披露、12 页答辩大纲），导出 12 项自查报告并演练 14 道 90 秒限时答辩质询。",
     },
   });
 }
