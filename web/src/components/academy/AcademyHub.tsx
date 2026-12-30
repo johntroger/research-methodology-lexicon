@@ -84,12 +84,14 @@ interface AcademyHubProps {
   initialSection?: AcademySectionId;
   showOverviewGrid?: boolean;
   initialCourseCode?: string;
+  initialBookSlug?: string;
 }
 
 export default function AcademyHub({
   initialSection = "roadmap",
   showOverviewGrid = false,
   initialCourseCode,
+  initialBookSlug,
 }: AcademyHubProps) {
   const { lang, setLanguage, tx, localizePath } = useLanguage();
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -225,9 +227,9 @@ export default function AcademyHub({
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {showOverviewGrid
                     ? tx({
-                        vi: "Không gian đào tạo bài bản kết nối 7 trụ cột: Lộ trình 4 cấp độ, Khóa học mở 24 bài giảng, 16 Sách kinh điển, Ngân hàng Luyện tập Câu hỏi & Reviewer 2, Chuyên san Bài viết Học thuật, Giải phẫu X-Ray Bài báo Q1 và Bộ Mẫu biểu Bảo vệ Hội đồng.",
-                        en: "Integrated scholarly training across 7 pillars: 4-tier Learning Paths, 6 Open Courses (24 lessons), 16 Seminal Books, Diagnostic MCQ & Flaw-Spotting Practice, Full-Text Method Essays, Q1 Paper X-Ray Anatomy, and Viva Defense Templates.",
-                        zh: "一站式打通七大科研训练支柱：四阶学习路线、6 门交互课程（24 讲）、16 部经典方法专著、选择题与审稿挑错题库、方法论深度专栏、Q1 论文逐段解剖及开题答辩模板。",
+                        vi: "Không gian đào tạo bài bản kết nối 7 trụ cột: Lộ trình 4 cấp độ, 12 Khóa học mở LMS v2.2 (249 hoạt động), Thư viện 24 Sách kinh điển & Tủ sách Cá nhân, Ngân hàng Luyện tập Câu hỏi & Reviewer 2, Chuyên san Bài viết Học thuật, Giải phẫu X-Ray Bài báo Q1 và Bộ Mẫu biểu Bảo vệ Hội đồng.",
+                        en: "Integrated scholarly training across 7 pillars: 4-tier Learning Paths, 12 Open LMS Courses (249 activities), 24 Seminal Books & Personal Bookshelf, Diagnostic MCQ & Flaw-Spotting Practice, Full-Text Method Essays, Q1 Paper X-Ray Anatomy, and Viva Defense Templates.",
+                        zh: "一站式打通七大科研训练支柱：四阶学习路线、12 门 LMS 开放课程（249 项活动）、24 部经典专著与个人书架、选择题与审稿挑错题库、方法论深度专栏、Q1 论文逐段解剖及开题答辩模板。",
                       })
                     : pickAcademyTri(lang, activeMeta.subtitle)}
                 </p>
@@ -447,7 +449,9 @@ export default function AcademyHub({
               </Suspense>
             )}
 
-            {initialSection === "books" && <AcademyBooksView />}
+            {initialSection === "books" && (
+              <AcademyBooksView initialBookSlug={initialBookSlug} />
+            )}
 
             {initialSection === "practice" && (
               <AcademyPracticeView

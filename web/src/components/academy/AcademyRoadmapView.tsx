@@ -22,6 +22,8 @@ import {
   COMPETENCY_DIAGNOSTIC_QUESTIONS,
   ACADEMY_COURSES,
   ACADEMY_BOOKS,
+  getBookDisplayTitle,
+  getBookDisplayAuthors,
   pickAcademyTri,
   type AcademyLevel,
 } from "@/lib/academy";
@@ -440,12 +442,12 @@ export default function AcademyRoadmapView() {
               {matchedBooks.map((b) => (
                 <Link
                   key={b.id}
-                  href={localizePath("/hoc-vien/sach")}
+                  href={localizePath(`/hoc-vien/sach/${b.id}`)}
                   className="block p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950/80 hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30 border border-slate-200/80 dark:border-slate-800 transition"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                      {b.title}
+                      {getBookDisplayTitle(b, lang)}
                     </span>
                     {b.isOpenAccess && (
                       <span className="shrink-0 px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
@@ -454,7 +456,7 @@ export default function AcademyRoadmapView() {
                     )}
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                    {b.authors} ({b.year}, {b.edition})
+                    {getBookDisplayAuthors(b, lang)} ({b.year}, {b.edition})
                   </p>
                 </Link>
               ))}

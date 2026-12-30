@@ -5,19 +5,22 @@ import { buildLocalizedMetadata } from "@/lib/seo-metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildLocalizedMetadata("/hoc-vien/sach", {
     vi: {
-      title: "03. Sách Phương pháp Nghiên cứu Khoa học & Giáo trình Mở Kinh điển | Học viện Nghiên cứu",
+      title:
+        "03. Sàn Sách Phương pháp Nghiên cứu, Tủ sách Cá nhân & Kho OER (24 Sách) | Học viện Nghiên cứu",
       description:
-        "Tuyển tập 16 đầu sách kinh điển và sách mở (Open-Access) về phương pháp nghiên cứu của Creswell, Saunders, Hair, Kline, Angrist, Cunningham, Yin, Braun & Clarke kèm chương trọng tâm và trích dẫn APA 7th / BibTeX.",
+        "Thư viện 24 đầu sách kinh điển & giáo trình mở 0đ (Creswell, Saunders, Hair, Kline, Angrist, Cunningham, Yin, Nguyễn Văn Tuấn, Vũ Cao Đàm, R4DS, OpenStax), Tủ sách cá nhân, Nhiệm vụ đọc hằng ngày, Giỏ trích dẫn APA/BibTeX và 12 kho OER toàn cầu.",
     },
     en: {
-      title: "03. Canonical Research Methodology Textbooks & Open-Access Monographs | Research Academy",
+      title:
+        "03. Research Methodology Book Library, Personal Bookshelf & OER Directory (24 Books) | Research Academy",
       description:
-        "Curated library of 16 seminal textbooks and legal open-access monographs (Creswell, Saunders, Hair, Kline, Angrist, Cunningham, Huntington-Klein, Yin, Braun & Clarke) with must-read chapters and 1-click APA 7th / BibTeX.",
+        "Curated library of 24 seminal textbooks & legal open-access monographs (Creswell, Hair, Kline, Angrist, Cunningham, Yin, Wickham, OpenStax), Personal Bookshelf with Daily Reading Quests, batch APA 7th / BibTeX Cart, and 12 global OER repositories.",
     },
     zh: {
-      title: "03. 科学研究方法经典教材与免费开放获取学术专著书库 | 科学研究方法学院",
+      title:
+        "03. 科学研究方法专著书库、个人精读书架与开放教材目录（24 部）| 科学研究方法学院",
       description:
-        "精选横跨六大流派的 16 部方法学经典名著与合法免费开放获取专著（Creswell、Hair、Kline、Angrist、Cunningham、Yin 等），附必读章节导读与一键 APA 7th / BibTeX 引用。",
+        "精选 24 部方法学经典专著与合法免费开放教材（Creswell、Hair、Kline、Angrist、Cunningham、Yin、R4DS、OpenStax 等），内置个人书架、每日阅读打卡、批量 APA 7th / BibTeX 引文清单与 12 大全球 OER 书库。",
     },
   });
 }

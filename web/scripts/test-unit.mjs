@@ -711,21 +711,30 @@ test("internal-link-engine (Suite 4): Future content automatically receives >= m
   assert.equal(graph.stats.orphanCount, 0, "Adding future content must keep orphanCount === 0");
 });
 
-test("research-academy (/hoc-vien): 7 modules, rubric=100, verified lexicon slugs & trilingual purity", async () => {
+test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, verified lexicon slugs & trilingual purity", async () => {
   const m1 = await import("../src/lib/academy/academy-types-roadmap.ts");
   const m2 = await import("../src/lib/academy/academy-books-data.ts");
   const m3 = await import("../src/lib/academy/academy-practice-data.ts");
   const m4 = await import("../src/lib/academy/academy-articles-anatomy-templates.ts");
+  const m5 = await import("../src/lib/academy/bookshelf-storage.ts");
+  const { LMS_COURSE_JOIN_CODES } = await import("../src/lib/lms/courseCatalog.ts");
 
   assert.equal(m1.ACADEMY_SECTIONS.length, 7, "Must define 7 Academy subpages");
   assert.equal(m1.LEARNING_PATHS.length, 4, "Must define 4 staged learning paths");
   assert.ok(m1.ACADEMY_COURSES.length >= 6, "Expected >= 6 open interactive courses");
-  assert.ok(m2.ACADEMY_BOOKS.length >= 16, "Expected >= 16 canonical books");
+  assert.equal(m2.ACADEMY_BOOKS.length, 24, "Expected 24 canonical & open-access books");
+  assert.equal(m2.OPEN_BOOK_REPOSITORIES.length, 12, "Expected 12 verified OER book repositories");
   assert.equal(m3.PRACTICE_MCQ_BANK.length, 20, "Expected 20 diagnostic MCQs");
   assert.equal(m3.REVIEWER2_FLAW_CASES.length, 8, "Expected 8 Reviewer-2 flaw cases");
   assert.equal(m3.METHODOLOGY_FLASHCARDS.length, 16, "Expected 16 flashcards");
   assert.equal(m4.ACADEMY_ARTICLES.length, 8, "Expected 8 scholarly methodology articles");
   assert.equal(m4.Q1_PAPER_ANATOMY_TRACKS.length, 4, "Expected 4 Q1 paper anatomy tracks");
+
+  // Verify VNEconomics-inspired Personal Bookshelf Scholar Reader Rank tiers
+  assert.equal(m5.calculateScholarReaderRank(0).level, 1);
+  assert.equal(m5.calculateScholarReaderRank(80).level, 2);
+  assert.equal(m5.calculateScholarReaderRank(250).level, 3);
+  assert.equal(m5.calculateScholarReaderRank(500).level, 4);
 
   const rubricSum = m4.PRE_SUBMISSION_RUBRIC.reduce((acc, r) => acc + r.weight, 0);
   assert.equal(rubricSum, 100, `Pre-submission rubric weights must total 100, got ${rubricSum}`);
@@ -743,9 +752,42 @@ test("research-academy (/hoc-vien): 7 modules, rubric=100, verified lexicon slug
   const indexIds = new Set(
     JSON.parse(fs.readFileSync(litePath, "utf8")).terms.map((t) => t.id)
   );
+  const joinCodeSet = new Set(LMS_COURSE_JOIN_CODES);
   const vnRe =
     /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
   const cjkRe = /[\u4e00-\u9fff]/;
+
+  // Verify every book slug lookup, LMS course bridge, Lab bridge, and localized title/author/publisher purity
+  const bookIds = new Set();
+  for (const book of m2.ACADEMY_BOOKS) {
+    assert.ok(!bookIds.has(book.id), `Duplicate book slug: ${book.id}`);
+    bookIds.add(book.id);
+    assert.equal(m2.getAcademyBookBySlug(book.id)?.id, book.id);
+    const courseCode = m2.getBookRelatedCourseCode(book);
+    assert.ok(joinCodeSet.has(courseCode), `Unknown relatedCourseCode ${courseCode} on ${book.id}`);
+    const labHref = m2.getBookRelatedLabHref(book);
+    assert.ok(labHref.startsWith("/"), `Invalid relatedLabHref ${labHref} on ${book.id}`);
+
+    for (const lang of ["vi", "en", "zh"]) {
+      const t = m2.getBookDisplayTitle(book, lang);
+      const a = m2.getBookDisplayAuthors(book, lang);
+      const p = m2.getBookDisplayPublisher(book, lang);
+      assert.ok(t.length > 3 && a.length > 2 && p.length > 2, `Empty localized display string on ${book.id} (${lang})`);
+      if (lang === "vi") {
+        assert.ok(!cjkRe.test(t) && !cjkRe.test(a) && !cjkRe.test(p), `VI contains CJK on book ${book.id}`);
+      } else if (lang === "en") {
+        assert.ok(!vnRe.test(t) && !cjkRe.test(t), `EN book title impure on ${book.id}: ${t}`);
+        assert.ok(!vnRe.test(a) && !cjkRe.test(a), `EN book authors impure on ${book.id}: ${a}`);
+        assert.ok(!vnRe.test(p) && !cjkRe.test(p), `EN book publisher impure on ${book.id}: ${p}`);
+      } else if (lang === "zh") {
+        assert.ok(!vnRe.test(t), `ZH book title contains VN on ${book.id}: ${t}`);
+        assert.ok(!vnRe.test(a), `ZH book authors contains VN on ${book.id}: ${a}`);
+        assert.ok(!vnRe.test(p), `ZH book publisher contains VN on ${book.id}: ${p}`);
+      }
+    }
+    assert.ok(!vnRe.test(book.apaCitation) && !cjkRe.test(book.apaCitation), `APA citation must be pure ASCII/international on ${book.id}`);
+    assert.ok(!vnRe.test(book.bibtex) && !cjkRe.test(book.bibtex), `BibTeX must be pure ASCII/international on ${book.id}`);
+  }
 
   const verifyNode = (node, label) => {
     if (!node || typeof node !== "object") return;
@@ -767,7 +809,7 @@ test("research-academy (/hoc-vien): 7 modules, rubric=100, verified lexicon slug
     }
   };
 
-  verifyNode({ m1, m2, m3, m4 }, "ACADEMY");
+  verifyNode({ m1, m2, m3, m4, ranks: [0, 80, 250, 500].map(m5.calculateScholarReaderRank), statusLabels: m5.BOOK_STATUS_LABELS, tagLabels: m5.BOOK_NOTE_TAG_LABELS }, "ACADEMY");
 });
 
 test("vneconomics-lms-v2.2 (/hoc-vien/khoa-hoc): 12 open courses, rich parser, grading & trilingual purity", async () => {
