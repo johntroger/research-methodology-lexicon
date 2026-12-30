@@ -719,6 +719,7 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
   const m5 = await import("../src/lib/academy/bookshelf-storage.ts");
   const m6 = await import("../src/lib/academy/practice-problems-data.ts");
   const m7 = await import("../src/lib/academy/practice-arena-engine.ts");
+  const m8 = await import("../src/lib/academy/ai-articles-data.ts");
   const { LMS_COURSE_JOIN_CODES } = await import("../src/lib/lms/courseCatalog.ts");
 
   assert.equal(m1.ACADEMY_SECTIONS.length, 7, "Must define 7 Academy subpages");
@@ -764,7 +765,22 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
       assert.ok(built.steps.length >= 2);
     }
   }
-  assert.equal(m4.ACADEMY_ARTICLES.length, 8, "Expected 8 scholarly methodology articles");
+  assert.equal(m4.ACADEMY_ARTICLES.length, 8, "Expected 8 legacy methodology articles");
+  assert.equal(m8.AI_ARTICLE_CATEGORIES.length, 6, "Expected 6 extensible AI research article categories");
+  assert.equal(m8.AI_RESEARCH_ARTICLES.length, 12, "Expected 12 AI-in-scientific-research pillar monographs");
+  const artSlugs = new Set();
+  for (const cat of m8.AI_ARTICLE_CATEGORIES) {
+    const inCat = m8.AI_RESEARCH_ARTICLES.filter((a) => a.category === cat.id);
+    assert.ok(inCat.length >= 2, `Category ${cat.id} must have >= 2 monographs`);
+  }
+  for (const art of m8.AI_RESEARCH_ARTICLES) {
+    assert.ok(!artSlugs.has(art.slug), `Duplicate AI article slug: ${art.slug}`);
+    artSlugs.add(art.slug);
+    assert.equal(m8.getAiArticleBySlug(art.slug)?.id, art.id);
+    assert.ok(art.faq.length >= 3, `AI article ${art.slug} must have >= 3 FAQ items for AEO/FAQPage`);
+    assert.ok(art.dictionarySlugs.length >= 3, `AI article ${art.slug} must link >= 3 lexicon slugs`);
+    assert.ok(art.comparisonTable.rows.length >= 3, `AI article ${art.slug} must include comparison table`);
+  }
   assert.equal(m4.Q1_PAPER_ANATOMY_TRACKS.length, 4, "Expected 4 Q1 paper anatomy tracks");
 
   // Verify VNEconomics-inspired Personal Bookshelf Scholar Reader Rank tiers
@@ -846,7 +862,7 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
     }
   };
 
-  verifyNode({ m1, m2, m3, m4, m6: m6.RESEARCH_PROBLEM_TEMPLATES, m7: { evidence: m7.PRACTICE_EVIDENCE, faq: m7.PRACTICE_ARENA_FAQ, conf: m7.CONFIDENCE_LABELS }, ranks: [0, 80, 250, 500].map(m5.calculateScholarReaderRank), statusLabels: m5.BOOK_STATUS_LABELS, tagLabels: m5.BOOK_NOTE_TAG_LABELS }, "ACADEMY");
+  verifyNode({ m1, m2, m3, m4, m6: m6.RESEARCH_PROBLEM_TEMPLATES, m7: { evidence: m7.PRACTICE_EVIDENCE, faq: m7.PRACTICE_ARENA_FAQ, conf: m7.CONFIDENCE_LABELS }, m8: { categories: m8.AI_ARTICLE_CATEGORIES, articles: m8.AI_RESEARCH_ARTICLES }, ranks: [0, 80, 250, 500].map(m5.calculateScholarReaderRank), statusLabels: m5.BOOK_STATUS_LABELS, tagLabels: m5.BOOK_NOTE_TAG_LABELS }, "ACADEMY");
 });
 
 test("vneconomics-lms-v2.2 (/hoc-vien/khoa-hoc): 12 open courses, rich parser, grading & trilingual purity", async () => {

@@ -5,19 +5,19 @@ import { buildLocalizedMetadata } from "@/lib/seo-metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildLocalizedMetadata("/hoc-vien/bai-viet", {
     vi: {
-      title: "05. Chuyên san Bài viết Học thuật về Phương pháp Nghiên cứu Khoa học | Học viện",
+      title: "05. Chuyên san AI trong Nghiên cứu Khoa học (12 Chuyên khảo · 6 Chuyên mục) | Học viện",
       description:
-        "Đọc toàn văn 8 chuyên khảo phương pháp luận thực chiến: xác lập Research Gap chuẩn Q1, phân biệt Trung gian vs Điều tiết, CB-SEM vs PLS-SEM, xử lý Nội sinh, kiểm soát CMB, Định tính Gioia và trả lời phản biện R&R.",
+        "Chuyên san 100% về AI trong nghiên cứu khoa học chuẩn Q1, COPE & APA 7th: chính sách 6 NXB lớn, chống ảo giác trích dẫn 5 lớp, RAG/PRISMA 2020, Prompt tái lập, LLM-as-a-Coder, Silicon Sampling, code R/Python/Stata và bảo vệ tác giả ESL.",
     },
     en: {
-      title: "05. Scholarly Articles & Practical Guides on Research Methodology | Research Academy",
+      title: "05. AI in Scientific Research Journal (12 Monographs · 6 Categories) | Research Academy",
       description:
-        "Read 8 full-text methodological essays covering Q1 Research Gaps, Mediation vs. Moderation, CB-SEM vs. PLS-SEM, Endogeneity Remedies, Common Method Bias, Qualitative Templates, R&R Strategy, and APA JARS-Quant.",
+        "100% focused journal on responsible AI in scientific research: 6-publisher policy matrix, 5-layer citation faithfulness audits, PRISMA 2020 RAG, reproducible prompting, LLM-as-a-Coder, Silicon Sampling, R/Python code, and ESL AI-detector defense.",
     },
     zh: {
-      title: "05. 科学研究方法论深度专栏与 Q1 实证写作指南 | 科学研究方法学院",
+      title: "05. AI 科学研究方法深度专刊（12 篇专著 · 6 大专栏）| 科学研究方法学院",
       description:
-        "全站直读 8 篇方法论深度长文：涵盖 Q1 研究空白构建、中介与调节辨析、CB-SEM 与 PLS-SEM 选择、内生性治理、共同方法偏差控制、质性三大范式与审稿回复艺术。",
+        "专注人工智能与科学研究方法的深度专刊：六大出版商 AI 政策、五层引文防幻觉审计、PRISMA 2020 RAG、可复现提示词、LLM 质性编码、硅基样本效度、可复现计量编程与 ESL 误报应对。",
     },
   });
 }

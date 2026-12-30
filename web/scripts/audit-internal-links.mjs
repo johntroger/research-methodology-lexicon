@@ -23,6 +23,7 @@ import { RESEARCH_METHODS } from "../src/lib/research-methods-data.ts";
 import { SITE_HUB_NODES } from "../src/lib/site-hub-registry.ts";
 import { LMS_COURSE_JOIN_CODES } from "../src/lib/lms/courseCatalog.ts";
 import { ACADEMY_BOOKS } from "../src/lib/academy/academy-books-data.ts";
+import { AI_RESEARCH_ARTICLES } from "../src/lib/academy/ai-articles-data.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(__dirname, "..");
@@ -59,6 +60,7 @@ const validCanonicalPaths = new Set([
   ...ACADEMY_BOOKS.map((b) => `/hoc-vien/sach/${b.id}`),
   "/hoc-vien/luyen-tap",
   "/hoc-vien/bai-viet",
+  ...AI_RESEARCH_ARTICLES.map((a) => `/hoc-vien/bai-viet/${a.slug}`),
   "/hoc-vien/giai-phau-q1",
   "/hoc-vien/mau-bieu",
   "/founder",

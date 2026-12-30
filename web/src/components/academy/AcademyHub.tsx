@@ -33,10 +33,10 @@ import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import {
   ACADEMY_SECTIONS,
   ACADEMY_BOOKS,
+  AI_RESEARCH_ARTICLES,
   PRACTICE_MCQ_BANK,
   REVIEWER2_FLAW_CASES,
   METHODOLOGY_FLASHCARDS,
-  ACADEMY_ARTICLES,
   PRE_SUBMISSION_RUBRIC,
   pickAcademyTri,
 } from "@/lib/academy";
@@ -85,6 +85,7 @@ interface AcademyHubProps {
   showOverviewGrid?: boolean;
   initialCourseCode?: string;
   initialBookSlug?: string;
+  initialArticleSlug?: string;
 }
 
 export default function AcademyHub({
@@ -92,6 +93,7 @@ export default function AcademyHub({
   showOverviewGrid = false,
   initialCourseCode,
   initialBookSlug,
+  initialArticleSlug,
 }: AcademyHubProps) {
   const { lang, setLanguage, tx, localizePath } = useLanguage();
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -402,11 +404,11 @@ export default function AcademyHub({
                         <li className="flex items-center gap-1.5">
                           <CheckCircle2 size={13} />
                           <span>
-                            {ACADEMY_ARTICLES.length}{" "}
+                            {AI_RESEARCH_ARTICLES.length}{" "}
                             {tx({
-                              vi: "Bài chuyên khảo phương pháp toàn văn",
-                              en: "Full-Text Methodological Essays",
-                              zh: "篇方法论深度全文专栏",
+                              vi: "Chuyên khảo AI trong Nghiên cứu Khoa học",
+                              en: "AI in Scientific Research Monographs",
+                              zh: "篇 AI 科学研究方法深度专著",
                             })}
                           </span>
                         </li>
@@ -468,6 +470,7 @@ export default function AcademyHub({
 
             {initialSection === "articles" && (
               <AcademyArticlesView
+                initialArticleSlug={initialArticleSlug}
                 readArticleIds={progress.readArticleIds}
                 onToggleReadArticle={(id) =>
                   toggleIdInList("readArticleIds", id)

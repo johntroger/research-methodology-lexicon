@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { RESEARCH_METHODS } from "@/lib/research-methods-data";
 import { getAllTerms } from "@/lib/data-loader";
 import { LMS_COURSE_JOIN_CODES } from "@/lib/lms";
-import { ACADEMY_BOOKS } from "@/lib/academy";
+import { ACADEMY_BOOKS, AI_RESEARCH_ARTICLES } from "@/lib/academy";
 import { SITE_URL } from "@/lib/seo-metadata";
 
 const LAST_MODIFIED = new Date("2026-12-27T00:00:00.000Z");
@@ -34,6 +34,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { path: "/hoc-vien/luyen-tap", changeFrequency: "weekly", priority: 0.93 },
     { path: "/hoc-vien/bai-viet", changeFrequency: "weekly", priority: 0.92 },
+    ...AI_RESEARCH_ARTICLES.map((art): RouteDef => ({
+      path: `/hoc-vien/bai-viet/${art.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    })),
     { path: "/hoc-vien/giai-phau-q1", changeFrequency: "weekly", priority: 0.92 },
     { path: "/hoc-vien/mau-bieu", changeFrequency: "weekly", priority: 0.91 },
     { path: "/tap-chi", changeFrequency: "daily", priority: 0.94 },
