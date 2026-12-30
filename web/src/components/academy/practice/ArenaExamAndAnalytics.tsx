@@ -448,7 +448,7 @@ export const ArenaExamPanel: React.FC<ArenaExamPanelProps> = ({
     : null;
 
   return (
-    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-5 max-w-3xl">
+    <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-5 w-full">
       <div className="space-y-1">
         <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
           {tx({

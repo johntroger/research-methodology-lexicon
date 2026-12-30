@@ -199,10 +199,10 @@ export default function AcademyHub({
         />
 
         {/* Hero & Live Progress Telemetry */}
-        <section className="border-b border-slate-200 dark:border-slate-800/80 bg-[radial-gradient(ellipse_85%_75%_at_50%_-25%,rgba(16,185,129,0.16),rgba(255,255,255,0))] dark:bg-[radial-gradient(ellipse_85%_85%_at_50%_-25%,rgba(6,95,70,0.38),rgba(7,11,20,0))] px-4 sm:px-6 xl:px-10 pt-6 pb-5">
-          <div className="max-w-7xl mx-auto space-y-5">
+        <section className="border-b border-slate-200 dark:border-slate-800/80 bg-[radial-gradient(ellipse_85%_75%_at_50%_-25%,rgba(16,185,129,0.16),rgba(255,255,255,0))] dark:bg-[radial-gradient(ellipse_85%_85%_at_50%_-25%,rgba(6,95,70,0.38),rgba(7,11,20,0))] px-4 sm:px-6 lg:px-8 pt-6 pb-5">
+          <div className="w-full space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="space-y-2 max-w-3xl">
+              <div className="space-y-2 max-w-4xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800/80 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">
                   <GraduationCap size={14} />
                   <span>
@@ -322,8 +322,8 @@ export default function AcademyHub({
         </section>
 
         {/* Main Content Workspace */}
-        <main className="flex-1 px-4 sm:px-6 xl:px-10 py-6 sm:py-8">
-          <div className="max-w-7xl mx-auto space-y-6">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6">
+          <div className="w-full space-y-6">
             {/* Optional 7-Card Overview Cockpit on /hoc-vien root */}
             {showOverviewGrid && (
               <section className="space-y-4">
@@ -491,8 +491,8 @@ export default function AcademyHub({
           </div>
         </main>
 
-        <footer className="border-t border-slate-200 dark:border-slate-800/80 px-4 sm:px-6 xl:px-10 py-6 bg-white/70 dark:bg-slate-950/70">
-          <div className="max-w-7xl mx-auto">
+        <footer className="border-t border-slate-200 dark:border-slate-800/80 px-4 sm:px-6 lg:px-8 py-6 bg-white/70 dark:bg-slate-950/70">
+          <div className="w-full">
             <CcByLicenseNotice languageMode={lang} />
           </div>
         </footer>

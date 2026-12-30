@@ -765,7 +765,7 @@ export default function AcademyPracticeView({
               </section>
 
               {/* Collapsible FAQ */}
-              <section className="space-y-3 max-w-3xl">
+              <section className="space-y-3 w-full">
                 <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
                   {tx({ vi: "Câu hỏi thường gặp", en: "Frequently Asked Questions", zh: "常见问题" })}
                 </h3>
@@ -877,7 +877,7 @@ export default function AcademyPracticeView({
 
           {/* TAB 3: CONFIDENCE-RATED QUIZ & 60S BLITZ SPRINT */}
           {tab === "quiz" && (
-            <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5 max-w-3xl">
+            <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5 w-full">
               <div className="space-y-1">
                 <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
                   {tx({
