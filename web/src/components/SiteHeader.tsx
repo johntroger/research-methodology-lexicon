@@ -1,13 +1,29 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Sun, Moon, KeyRound, Cpu } from "lucide-react";
+import dynamic from "next/dynamic";
+import {
+  Sun,
+  Moon,
+  KeyRound,
+  Cpu,
+  LogIn,
+  LogOut,
+  FileText,
+  ShieldCheck,
+} from "lucide-react";
+import type { User } from "firebase/auth";
 import SiteNavTabs, { MobileSiteNavBar } from "@/components/SiteNavTabs";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import { useAiConfig } from "@/lib/ai-config";
 import { getProviderDisplayName } from "@/lib/ai-provider-client";
+import { subscribeToAuth, logoutUser } from "@/lib/firebase-service";
+
+const LoginModal = dynamic(() => import("@/components/LoginModal"), {
+  ssr: false,
+});
 
 interface SiteHeaderProps {
   languageMode?: SupportedLanguage;
@@ -35,6 +51,45 @@ export default function SiteHeader({
   const isVi = activeLang === "vi";
   const isEn = activeLang === "en";
   const isZh = activeLang === "zh";
+
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const unsubscribe = subscribeToAuth((user) => {
+      setCurrentUser(user);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!isAccountMenuOpen) return;
+    const onOutsideClick = (e: MouseEvent) => {
+      if (
+        accountMenuRef.current &&
+        !accountMenuRef.current.contains(e.target as Node)
+      ) {
+        setIsAccountMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsAccountMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onOutsideClick);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onOutsideClick);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isAccountMenuOpen]);
+
+  const handleLogout = async () => {
+    setIsAccountMenuOpen(false);
+    await logoutUser();
+    setCurrentUser(null);
+  };
 
   const tBrand = (viText: string, enText: string, zhText: string) =>
     isZh ? zhText : isEn ? enText : viText;
@@ -187,9 +242,108 @@ export default function SiteHeader({
               )}
             </button>
           )}
+
+          {/* Far-Right Scholar Auth Icon / Avatar */}
+          <div
+            ref={accountMenuRef}
+            className="relative border-l border-slate-200 dark:border-slate-800 pl-2 ml-0.5 shrink-0"
+          >
+            {currentUser ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setIsAccountMenuOpen((prev) => !prev)}
+                  aria-haspopup="menu"
+                  aria-expanded={isAccountMenuOpen}
+                  aria-label={tBrand("Tài khoản học thuật", "Scholar account", "学者账户")}
+                  title={currentUser.displayName || currentUser.email || tBrand("Tài khoản", "Account", "账户")}
+                  className="w-8 h-8 rounded-full ring-2 ring-blue-500 hover:ring-blue-600 overflow-hidden flex items-center justify-center bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-200 font-bold text-xs shadow-xs transition cursor-pointer"
+                >
+                  {currentUser.photoURL ? (
+                    <img
+                      src={currentUser.photoURL}
+                      alt={currentUser.displayName || "User"}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span>
+                      {(currentUser.displayName || currentUser.email || "U")[0].toUpperCase()}
+                    </span>
+                  )}
+                </button>
+
+                {isAccountMenuOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 top-full mt-2 w-56 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/10 dark:shadow-black/40 p-1.5 z-50"
+                  >
+                    <div className="px-2.5 py-2 border-b border-slate-100 dark:border-slate-800 mb-1">
+                      <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                        {currentUser.displayName || tBrand("Học giả", "Scholar", "学者")}
+                      </p>
+                      {currentUser.email && (
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                          {currentUser.email}
+                        </p>
+                      )}
+                    </div>
+                    <Link
+                      href={ctx.localizePath("/my-contributions")}
+                      role="menuitem"
+                      onClick={() => setIsAccountMenuOpen(false)}
+                      className="flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                    >
+                      <FileText size={14} className="text-blue-600 dark:text-blue-400 shrink-0" />
+                      <span>
+                        {tBrand("Đóng góp của tôi", "My Contributions", "我的学术贡献")}
+                      </span>
+                    </Link>
+                    <Link
+                      href={ctx.localizePath("/moderation")}
+                      role="menuitem"
+                      onClick={() => setIsAccountMenuOpen(false)}
+                      className="flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                    >
+                      <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <span>
+                        {tBrand("Kiểm duyệt Học thuật", "Moderation Panel", "学术审核面板")}
+                      </span>
+                    </Link>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition cursor-pointer mt-0.5"
+                    >
+                      <LogOut size={14} className="shrink-0" />
+                      <span>{tBrand("Đăng xuất", "Sign out", "退出登录")}</span>
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsLoginModalOpen(true)}
+                aria-label={tBrand("Đăng nhập tài khoản học thuật", "Sign in", "登录")}
+                title={tBrand("Đăng nhập Google", "Sign in with Google", "使用 Google 登录")}
+                className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 dark:hover:border-blue-400 dark:hover:text-blue-400 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 flex items-center justify-center shadow-2xs transition cursor-pointer"
+              >
+                <LogIn size={15} />
+              </button>
+            )}
+          </div>
         </div>
       </header>
       <MobileSiteNavBar languageMode={activeLang} />
+      {isLoginModalOpen && (
+        <LoginModal
+          isOpen={isLoginModalOpen}
+          onClose={() => setIsLoginModalOpen(false)}
+          onSuccess={(user) => setCurrentUser(user)}
+          languageMode={isVi ? "vi" : "en"}
+        />
+      )}
     </>
   );
 }
