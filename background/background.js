@@ -1,6 +1,13 @@
 // Background Service Worker for Research Methodology Lexicon
+importScripts('lexicon-store.js');
+
+// Bản sao từ điển mà các phiên bản cũ từng ghi vào storage; không còn được dùng.
+const LEGACY_CACHE_KEYS = ['cached_methodology_terms', 'cached_acronyms', 'cached_awl', 'cached_search_index'];
+
 chrome.runtime.onInstalled.addListener(async (details) => {
   console.log('[Research Lexicon] Extension installed/updated:', details.reason);
+
+  await chrome.storage.local.remove(LEGACY_CACHE_KEYS);
 
   // Initialize default user settings if not present
   const defaults = {
@@ -10,49 +17,22 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     data_version: '1.0.0',
     last_sync_time: new Date().toISOString()
   };
-
-  chrome.storage.local.get(Object.keys(defaults), async (current) => {
-    const toSet = {};
-    for (const key of Object.keys(defaults)) {
-      if (current[key] === undefined) {
-        toSet[key] = defaults[key];
-      }
-    }
-    if (Object.keys(toSet).length > 0) {
-      await chrome.storage.local.set(toSet);
-    }
-  });
-
-  // Preload and cache local dictionaries into storage for ultra-fast access
-  try {
-    const termsUrl = chrome.runtime.getURL('data/methodology_terms.json');
-    const acronymsUrl = chrome.runtime.getURL('data/acronyms.json');
-    const awlUrl = chrome.runtime.getURL('data/awl_vocabulary.json');
-    const searchIndexUrl = chrome.runtime.getURL('data/search_index.json');
-
-    const [termsRes, acronymsRes, awlRes, searchIndexRes] = await Promise.all([
-      fetch(termsUrl),
-      fetch(acronymsUrl),
-      fetch(awlUrl),
-      fetch(searchIndexUrl)
-    ]);
-
-    const [termsData, acronymsData, awlData, searchIndexData] = await Promise.all([
-      termsRes.json(),
-      acronymsRes.json(),
-      awlRes.json(),
-      searchIndexRes.json()
-    ]);
-
-    await chrome.storage.local.set({
-      cached_methodology_terms: termsData.terms || [],
-      cached_acronyms: acronymsData.acronyms || {},
-      cached_awl: awlData.words || {},
-      cached_search_index: searchIndexData.terms || []
-    });
-
-    console.log('[Research Lexicon] Successfully initialized local dictionary cache.');
-  } catch (err) {
-    console.error('[Research Lexicon] Error preloading dictionary data:', err);
+  const current = await chrome.storage.local.get(Object.keys(defaults));
+  const missing = Object.fromEntries(Object.entries(defaults).filter(([key]) => current[key] === undefined));
+  if (Object.keys(missing).length > 0) {
+    await chrome.storage.local.set(missing);
   }
+});
+
+// Content script chạy trên mọi trang nên chỉ gửi truy vấn sang đây, không tự nạp kho 13 MB.
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  if (!message || message.type !== 'lexicon-lookup' || typeof message.query !== 'string') return false;
+
+  ResearchLexicon.loadLexicon()
+    .then((lexicon) => sendResponse({ result: ResearchLexicon.lookup(lexicon, message.query) }))
+    .catch((err) => {
+      console.error('[Research Lexicon] Lookup failed:', err);
+      sendResponse({ error: String(err) });
+    });
+  return true; // trả lời bất đồng bộ
 });

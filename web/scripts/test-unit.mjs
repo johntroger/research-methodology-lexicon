@@ -90,6 +90,16 @@ test("lexicon_index.json exists and is >75% smaller than methodology_terms.json"
   assert.equal(parsed.terms[0]._lite, true);
 });
 
+test("every dictionary entry has a display name, a Vietnamese name and a definition", () => {
+  for (const file of ["methodology_terms.json", "lexicon_index.json"]) {
+    const { terms } = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, "public", "data", file), "utf8"));
+    const incomplete = terms
+      .filter((t) => ["id", "term", "vietnamese", "core_definition"].some((key) => !t[key]?.trim()))
+      .map((t) => t.id);
+    assert.deepEqual(incomplete, [], `${file}: entries missing a required field: ${incomplete.join(", ")}`);
+  }
+});
+
 test("dictionary-links.ts & inline GlossaryLink: 100% of linked slugs exist in lexicon_index.json", () => {
   const litePath = path.join(WEB_ROOT, "public", "data", "lexicon_index.json");
   const linksPath = path.join(WEB_ROOT, "src", "lib", "dictionary-links.ts");

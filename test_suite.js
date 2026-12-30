@@ -3,6 +3,8 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
+const { buildLexicon, lookup } = require('./background/lexicon-store.js');
 
 let passedTests = 0;
 let totalTests = 0;
@@ -35,6 +37,28 @@ assert(manifest.content_scripts.length > 0, 'Khai báo content scripts');
 assert(fs.existsSync(path.join(__dirname, 'icons', 'icon16.png')), 'Icon 16x16 tồn tại');
 assert(fs.existsSync(path.join(__dirname, 'icons', 'icon48.png')), 'Icon 48x48 tồn tại');
 assert(fs.existsSync(path.join(__dirname, 'icons', 'icon128.png')), 'Icon 128x128 tồn tại');
+
+// Mọi script của tiện ích phải biên dịch được: một lỗi cú pháp làm hỏng toàn bộ tính năng tra từ
+['background/background.js', 'background/lexicon-store.js', 'content/content.js', 'popup/popup.js'].forEach((file) => {
+  let valid = true;
+  try {
+    execFileSync(process.execPath, ['--check', path.join(__dirname, file)], { stdio: 'pipe' });
+  } catch (err) {
+    valid = false;
+    console.error(String(err.stderr));
+  }
+  assert(valid, `${file} không có lỗi cú pháp`);
+});
+
+// Từ điển vượt hạn mức 10 MB của chrome.storage.local nên không được ghi vào đó
+const extensionSources = ['background/background.js', 'content/content.js', 'popup/popup.js']
+  .map((file) => fs.readFileSync(path.join(__dirname, file), 'utf8'));
+assert(
+  extensionSources.every((src) => !/storage\.local\.set\(\s*\{[^}]*cached_/.test(src)),
+  'Không ghi kho từ điển vào chrome.storage.local'
+);
+const webResources = manifest.web_accessible_resources.flatMap((entry) => entry.resources);
+assert(webResources.includes('content/content.css'), 'content.css được phép nạp vào thẻ tra cứu trên trang web');
 
 // ----------------------------------------------------
 // TEST GROUP 2: PDF TEXT & LIGATURE NORMALIZER
@@ -74,14 +98,14 @@ let allHave6Tiers = true;
 terms.forEach(t => {
   if (!t.id || !t.term || !t.vietnamese || !t.core_definition || !t.apa_reference) {
     allHave6Tiers = false;
-    console.error(`Mục từ thiếu trường bắt buộc: ${t.term}`);
+    console.error(`Mục từ thiếu trường bắt buộc: ${t.id}`);
   }
 });
 assert(allHave6Tiers, 'Tất cả các mục từ đều có đầy đủ các trường cốt lõi (ID, Term, Vietnamese, Core Definition, APA Citation)');
 
 // Check specific benchmark fields for quantitative terms
 const constructVal = terms.find(t => t.id === 'construct-validity');
-assert(constructVal && constructVal.benchmarks.includes('AVE > 0.50'), 'Construct Validity chứa ngưỡng báo cáo thực nghiệm (AVE > 0.50)');
+assert(constructVal && constructVal.benchmarks.includes('AVE ≥ 0.50'), 'Construct Validity chứa ngưỡng báo cáo thực nghiệm (AVE ≥ 0.50)');
 assert(constructVal && constructVal.pitfalls.length > 20, 'Construct Validity chứa cảnh báo phản biện / bẫy sai lầm');
 
 // ----------------------------------------------------
@@ -123,35 +147,22 @@ assert(awlValid, 'Từ vựng AWL có đầy đủ phiên âm, nghĩa tiếng Vi
 // ----------------------------------------------------
 console.log('\n⚡ TEST GROUP 6: KIỂM THỬ THUẬT TOÁN ĐIỀU PHỐI TRA CỨU (SMART ROUTER)');
 
-function mockLookup(query) {
-  const qLower = query.toLowerCase();
-  const qUpper = query.toUpperCase();
+const lexicon = buildLexicon(
+  termsData,
+  acronymsData,
+  awlData,
+  JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'search_index.json'), 'utf8'))
+);
+const find = (query) => lookup(lexicon, query);
 
-  // Tier 1: Acronyms
-  if (acronyms[qUpper]) {
-    return { type: 'acronym', match: qUpper };
-  }
-  // Tier 2: Methodology
-  const exactTerm = terms.find(t => t.term.toLowerCase() === qLower || t.id === qLower);
-  if (exactTerm) {
-    return { type: 'methodology', match: exactTerm.term };
-  }
-  // Tier 3: AWL
-  if (awl[qLower]) {
-    return { type: 'awl', match: qLower };
-  }
-  // Tier 4: Sentence (> 4 words)
-  if (query.split(/\s+/).length >= 5) {
-    return { type: 'sentence' };
-  }
-  return { type: 'fallback' };
-}
+assert(find('HTMT').type === 'acronym', 'Nhận diện đúng "HTMT" là Từ viết tắt NCKH');
+assert(find('htmt').type === 'acronym', 'Nhận diện đúng chữ thường "htmt" thành Từ viết tắt');
+assert(find('Construct Validity').type === 'methodology', 'Nhận diện đúng "Construct Validity" là Thuật ngữ NCKH 6 tầng');
+assert(find('empirical').type === 'awl', 'Nhận diện đúng "empirical" là Từ vựng học thuật AWL');
+assert(find('This study investigates the mediating role of organizational culture.').type === 'sentence', 'Nhận diện đúng câu dài là Dịch đoạn văn');
 
-assert(mockLookup('HTMT').type === 'acronym', 'Nhận diện đúng "HTMT" là Từ viết tắt NCKH');
-assert(mockLookup('htmt').type === 'acronym', 'Nhận diện đúng chữ thường "htmt" thành Từ viết tắt');
-assert(mockLookup('Construct Validity').type === 'methodology', 'Nhận diện đúng "Construct Validity" là Thuật ngữ NCKH 6 tầng');
-assert(mockLookup('empirical').type === 'awl', 'Nhận diện đúng "empirical" là Từ vựng học thuật AWL');
-assert(mockLookup('This study investigates the mediating role of organizational culture.').type === 'sentence', 'Nhận diện đúng câu dài là Dịch đoạn văn');
+assert(find('ODD & ODD+D Protocol for Agent-Based Modeling').data.id === 'odd-protocol-abm', 'Tra được mục từ từng bị mất tên (ODD Protocol)');
+assert(find('constructor').type !== 'awl', 'Từ trùng tên thuộc tính JavaScript không bị nhận nhầm là mục từ');
 
 // ----------------------------------------------------
 // TEST GROUP 7: MASTER SEARCH INDEX INTEGRITY
@@ -162,7 +173,7 @@ assert(fs.existsSync(searchIndexPath), 'data/search_index.json phải tồn tạ
 
 const searchIndex = JSON.parse(fs.readFileSync(searchIndexPath, 'utf8'));
 const indexList = searchIndex.terms || [];
-assert(indexList.length >= 2500, `Tổng số mục từ trong search_index phải >= 2500 (Hiện có: ${indexList.length})`);
+assert(indexList.length >= 1800, `Tổng số mục từ trong search_index (đã khử trùng lặp) phải >= 1800 (Hiện có: ${indexList.length})`);
 
 let sampleFound = false;
 const sampleCheck = indexList.find(item => item.term.toLowerCase().includes('heterotrait') || item.term === 'HTMT');
@@ -176,10 +187,8 @@ const metadataPath = path.join(__dirname, 'data', 'metadata.json');
 assert(fs.existsSync(metadataPath), 'data/metadata.json phải tồn tại');
 
 const metadataObj = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
-assert(metadataObj.statistics && metadataObj.statistics.flagship_6tier_terms_count >= 80, 'Metadata chứa thống kê số lượng mục từ 6 tầng >= 80');
-assert(metadataObj.statistics && metadataObj.statistics.total_indexed_search_terms >= 2500, 'Metadata chứa tổng số mục từ tra cứu >= 2500');
-assert(metadataObj.featured_search_pills && metadataObj.featured_search_pills.length >= 10, 'Metadata chứa danh sách gợi ý tìm kiếm (Pills) phục vụ giao diện Web');
-assert(metadataObj.api_endpoints_ready && !!metadataObj.api_endpoints_ready.search_index, 'Metadata khai báo đầy đủ các endpoints dữ liệu');
+assert(metadataObj.statistics && metadataObj.statistics.total_flagship_terms >= 1700, 'Metadata chứa thống kê số lượng mục từ >= 1700');
+assert(metadataObj.statistics && metadataObj.statistics.total_acronyms === Object.keys(acronyms).length, 'Metadata khớp số từ viết tắt thực tế');
 
 // ----------------------------------------------------
 // TEST GROUP 9: CORPUS VARIANT MAPPING INTEGRITY

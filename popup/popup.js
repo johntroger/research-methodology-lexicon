@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   let allTerms = [];
   let allAcronyms = {};
   let allAWL = {};
-  let allSearchIndex = [];
+  let extraIndexItems = [];
+  let isLoaded = false;
   let currentFilter = 'all';
 
   // DOM Elements
@@ -20,33 +21,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   const modalContentBody = document.getElementById('modal-content-body');
   const modalCloseBtn = document.getElementById('modal-close-btn');
 
-  // Load Data from Chrome Storage
+  // Load dictionary from the JSON files bundled with the extension
+  ResearchLexicon.loadLexicon()
+    .then((lexicon) => {
+      allTerms = lexicon.terms;
+      allAcronyms = lexicon.acronyms;
+      allAWL = lexicon.awl;
+      // Search index entries not already covered by the richer sources above
+      const termNames = new Set(allTerms.map((t) => t.term.toLowerCase()));
+      extraIndexItems = lexicon.searchIndex.filter((item) => {
+        const tLower = item.term.toLowerCase();
+        return !termNames.has(tLower) && !allAcronyms[item.term.toUpperCase()] && !allAWL[tLower];
+      });
+      isLoaded = true;
+      renderResults();
+    })
+    .catch((err) => {
+      console.error('[Research Lexicon] Dictionary load failed:', err);
+      resultsCount.textContent = 'Không nạp được từ điển. Vui lòng đóng và mở lại cửa sổ này.';
+    });
+
+  // Load settings from Chrome Storage
   chrome.storage.local.get(
-    ['cached_methodology_terms', 'cached_acronyms', 'cached_awl', 'cached_search_index', 'trigger_mode', 'data_version'],
+    ['trigger_mode', 'data_version'],
     (data) => {
-      allTerms = data.cached_methodology_terms || [];
-      allAcronyms = data.cached_acronyms || {};
-      allAWL = data.cached_awl || {};
-      allSearchIndex = data.cached_search_index || [];
-
-      // If data is empty in storage, fetch from json directly
-      if (allTerms.length === 0) {
-        Promise.all([
-          fetch(chrome.runtime.getURL('data/methodology_terms.json')).then((r) => r.json()),
-          fetch(chrome.runtime.getURL('data/acronyms.json')).then((r) => r.json()),
-          fetch(chrome.runtime.getURL('data/awl_vocabulary.json')).then((r) => r.json()),
-          fetch(chrome.runtime.getURL('data/search_index.json')).then((r) => r.json())
-        ]).then(([t, a, w, s]) => {
-          allTerms = t.terms || [];
-          allAcronyms = a.acronyms || {};
-          allAWL = w.words || {};
-          allSearchIndex = s.terms || [];
-          renderResults();
-        });
-      } else {
-        renderResults();
-      }
-
       // Settings: set active radio button
       const triggerMode = data.trigger_mode || 'pin';
       const radio = document.querySelector(`input[name="trigger_mode"][value="${triggerMode}"]`);
@@ -133,6 +131,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Render Search Results
   function renderResults() {
+    if (!isLoaded) return;
     const query = searchInput.value.toLowerCase().trim();
     resultsContainer.innerHTML = '';
 
@@ -202,12 +201,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 4. Master Search Index (550+ entries from 18 scanned sources)
     if (currentFilter === 'all' || currentFilter === 'index') {
-      allSearchIndex.forEach((item) => {
-        const tLower = item.term.toLowerCase();
-        if (allTerms.some(t => t.term.toLowerCase() === tLower)) return;
-        if (allAcronyms[item.term.toUpperCase()]) return;
-        if (allAWL[tLower]) return;
-
+      extraIndexItems.forEach((item) => {
         const matchTitle = item.term.toLowerCase().includes(query);
         const matchVn = (item.vietnamese || '').toLowerCase().includes(query);
         const matchDomain = (item.domain || '').toLowerCase().includes(query);
