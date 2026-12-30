@@ -769,3 +769,122 @@ test("research-academy (/hoc-vien): 7 modules, rubric=100, verified lexicon slug
 
   verifyNode({ m1, m2, m3, m4 }, "ACADEMY");
 });
+
+test("vneconomics-lms-v2.2 (/hoc-vien/khoa-hoc): 12 open courses, rich parser, grading & trilingual purity", async () => {
+  const {
+    LMS_COURSE_JOIN_CODES,
+    FOUNDATION_JOIN_CODES,
+    getLmsCatalogCourses,
+    getLmsCourseBundleSync,
+    resolveJoinCode,
+  } = await import("../src/lib/lms/courseCatalog.ts");
+  const { parseRichBlocks, parseRichInline } = await import(
+    "../src/lib/lms/lmsRichContentParser.ts"
+  );
+  const { computeWeightedCourseGrade, buildLmsCertificateCode } = await import(
+    "../src/lib/lms/lmsHelpers.ts"
+  );
+
+  assert.equal(LMS_COURSE_JOIN_CODES.length, 12, "Must expose 12 LMS v2.2 open courses");
+  assert.equal(resolveJoinCode("resm01"), "RESM01");
+  assert.equal(resolveJoinCode("course-survey-pls-sem"), "Q1SEM1");
+
+  // Rich Markdown Parser check
+  const blocks = parseRichBlocks(
+    "## 1. Heading\n\n> [!EXAMPLE] Worked Case\n> Value $R^2 = 0.64$\n\n| A | B |\n| --- | --- |\n| 1 | 2 |"
+  );
+  assert.equal(blocks.length, 3);
+  assert.equal(blocks[0].type, "heading");
+  assert.equal(blocks[1].type, "callout");
+  assert.equal(blocks[2].type, "table");
+
+  const inlines = parseRichInline("Test **bold** and $\\beta_1 \\ge 0$ link [Lab](/mo-phong)");
+  assert.ok(inlines.some((n) => n.type === "bold"));
+  assert.ok(inlines.some((n) => n.type === "math"));
+  assert.ok(inlines.some((n) => n.type === "link"));
+
+  // Certificate & Grade calculation check
+  const certId = buildLmsCertificateCode("RESM01", "RV-2026", "u1");
+  assert.match(certId, /^VNE-RESM01-[A-Z0-9]{6}$/);
+
+  const litePath = path.join(WEB_ROOT, "public", "data", "lexicon_index.json");
+  const indexIds = new Set(
+    JSON.parse(fs.readFileSync(litePath, "utf8")).terms.map((t) => t.id)
+  );
+  const vnRe =
+    /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
+  const cjkRe = /[\u4e00-\u9fff]/;
+
+  for (const lang of ["vi", "en", "zh"]) {
+    const cat = getLmsCatalogCourses(lang);
+    assert.equal(cat.length, 12);
+  }
+
+  for (const code of LMS_COURSE_JOIN_CODES) {
+    for (const lang of ["vi", "en", "zh"]) {
+      let dict = null;
+      if (lang !== "vi" && FOUNDATION_JOIN_CODES.has(code)) {
+        const p = path.join(WEB_ROOT, "public", "data", "lms-i18n", `${code}.${lang}.json`);
+        assert.ok(fs.existsSync(p), `Missing translation JSON: ${p}`);
+        dict = JSON.parse(fs.readFileSync(p, "utf8"));
+      }
+      const bundle = getLmsCourseBundleSync(code, lang, dict);
+      assert.ok(bundle, `Bundle must exist for ${code} (${lang})`);
+      assert.ok(bundle.modules.length >= 5, `${code} must have >= 5 modules`);
+      assert.ok(bundle.items.length >= 8, `${code} must have >= 8 activities`);
+
+      if (lang === "vi") {
+        for (const s of bundle.lmsClass.dictionarySlugs || []) {
+          assert.ok(indexIds.has(s), `Unknown class dictionary slug ${s} in ${code}`);
+        }
+        for (const it of bundle.items) {
+          for (const s of it.dictionarySlugs || []) {
+            assert.ok(indexIds.has(s), `Unknown item dictionary slug ${s} in ${code}/${it.id}`);
+          }
+        }
+        // Verify full completion + passing quiz/assignment unlocks certificate
+        const pmap = {};
+        for (const it of bundle.items) {
+          pmap[it.id] = {
+            id: it.id,
+            classId: bundle.lmsClass.id,
+            itemId: it.id,
+            studentId: "s1",
+            status: "COMPLETED",
+            score: 9,
+            bestScore: 9,
+            maxScore: 10,
+            attemptsCount: 1,
+            payload: {},
+            completedAt: "2026-01-01",
+            updatedAt: "2026-01-01",
+          };
+        }
+        const g = computeWeightedCourseGrade(bundle.items, pmap, bundle.lmsClass.syllabus);
+        assert.equal(g.certificateEligible, true, `${code} should grant certificate at 9/10 & 100%`);
+        assert.equal(g.letterGrade, "A");
+      }
+
+      const scan = (obj, p = "") => {
+        if (typeof obj === "string") {
+          if (p.endsWith(".vi") && lang !== "vi") return;
+          if (p.endsWith(".en") && lang !== "en") return;
+          if (p.endsWith(".zh") && lang !== "zh") return;
+          if (lang === "vi") {
+            assert.ok(!cjkRe.test(obj), `[${code}.vi] CJK leak at ${p}`);
+          } else if (lang === "en") {
+            assert.ok(!vnRe.test(obj), `[${code}.en] VN leak at ${p}: ${obj.slice(0, 60)}`);
+            assert.ok(!cjkRe.test(obj), `[${code}.en] CJK leak at ${p}: ${obj.slice(0, 60)}`);
+          } else if (lang === "zh") {
+            assert.ok(!vnRe.test(obj), `[${code}.zh] VN leak at ${p}: ${obj.slice(0, 60)}`);
+          }
+        } else if (Array.isArray(obj)) {
+          obj.forEach((v, i) => scan(v, `${p}[${i}]`));
+        } else if (obj && typeof obj === "object") {
+          for (const [k, v] of Object.entries(obj)) scan(v, p ? `${p}.${k}` : k);
+        }
+      };
+      scan(bundle);
+    }
+  }
+});

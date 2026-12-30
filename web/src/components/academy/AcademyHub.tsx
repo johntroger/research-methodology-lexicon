@@ -32,7 +32,6 @@ import {
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
 import {
   ACADEMY_SECTIONS,
-  ACADEMY_COURSES,
   ACADEMY_BOOKS,
   PRACTICE_MCQ_BANK,
   REVIEWER2_FLAW_CASES,
@@ -41,6 +40,7 @@ import {
   PRE_SUBMISSION_RUBRIC,
   pickAcademyTri,
 } from "@/lib/academy";
+import { getLmsCatalogCourses, loadAllLmsProgress } from "@/lib/lms";
 
 const STORAGE_KEY = "rv_academy_progress_v1";
 
@@ -75,27 +75,42 @@ const SECTION_ICONS: Record<
   templates: ClipboardCheck,
 };
 
-const TOTAL_LESSONS = ACADEMY_COURSES.reduce(
-  (acc, c) => acc + c.modules.length,
+const TOTAL_LMS_ITEMS = getLmsCatalogCourses("vi").reduce(
+  (acc, c) => acc + c.itemsCount,
   0,
 );
 
 interface AcademyHubProps {
   initialSection?: AcademySectionId;
   showOverviewGrid?: boolean;
+  initialCourseCode?: string;
 }
 
 export default function AcademyHub({
   initialSection = "roadmap",
   showOverviewGrid = false,
+  initialCourseCode,
 }: AcademyHubProps) {
   const { lang, setLanguage, tx, localizePath } = useLanguage();
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [progress, setProgress] =
     useState<AcademyPersistedProgress>(DEFAULT_PROGRESS);
+  const [lmsCompletedCount, setLmsCompletedCount] = useState<number>(0);
+
+  const refreshLmsTelemetry = useCallback(() => {
+    const all = loadAllLmsProgress();
+    let count = 0;
+    for (const classMap of Object.values(all)) {
+      for (const rec of Object.values(classMap)) {
+        if (rec.status === "COMPLETED") count++;
+      }
+    }
+    setLmsCompletedCount(count);
+  }, []);
 
   useEffect(() => {
     setIsDarkMode(initDocumentTheme());
+    refreshLmsTelemetry();
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -107,7 +122,7 @@ export default function AcademyHub({
     } catch {
       // Ignore malformed storage
     }
-  }, []);
+  }, [refreshLmsTelemetry]);
 
   const persistProgress = useCallback(
     (updater: (prev: AcademyPersistedProgress) => AcademyPersistedProgress) => {
@@ -222,10 +237,10 @@ export default function AcademyHub({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
                 <div className="px-3 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
                   <span className="text-[10px] font-mono uppercase text-slate-500 block">
-                    {tx({ vi: "Bài giảng", en: "Lessons", zh: "已完成课程" })}
+                    {tx({ vi: "Hoạt động LMS", en: "LMS Items", zh: "LMS 进度" })}
                   </span>
                   <span className="font-mono text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
-                    {progress.completedLessons.length}/{TOTAL_LESSONS}
+                    {lmsCompletedCount}/{TOTAL_LMS_ITEMS}
                   </span>
                 </div>
                 <div className="px-3 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
@@ -396,14 +411,14 @@ export default function AcademyHub({
                       </ul>
                     </div>
                     <Link
-                      href={localizePath("/hoc-vien/khoa-hoc")}
+                      href={localizePath("/hoc-vien/khoa-hoc/RESM01")}
                       className="px-3.5 py-2 rounded-xl bg-white text-emerald-800 text-xs font-bold inline-flex items-center justify-between hover:bg-emerald-50 transition"
                     >
                       <span>
                         {tx({
-                          vi: "Bắt đầu Khóa RM-101 Ngay",
-                          en: "Start RM-101 Course Now",
-                          zh: "立即开启 RM-101 核心课",
+                          vi: "Bắt đầu Khóa #RESM01 Ngay",
+                          en: "Start #RESM01 Course Now",
+                          zh: "立即开启 #RESM01 核心课",
                         })}
                       </span>
                       <ArrowRight size={14} />
@@ -426,10 +441,8 @@ export default function AcademyHub({
             {initialSection === "courses" && (
               <Suspense fallback={null}>
                 <AcademyCoursesView
-                  completedLessons={progress.completedLessons}
-                  onToggleLessonComplete={(id) =>
-                    toggleIdInList("completedLessons", id)
-                  }
+                  initialCourseCode={initialCourseCode}
+                  onLmsProgressChanged={refreshLmsTelemetry}
                 />
               </Suspense>
             )}

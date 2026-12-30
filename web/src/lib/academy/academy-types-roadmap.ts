@@ -69,19 +69,19 @@ export const ACADEMY_SECTIONS: AcademySectionMeta[] = [
       zh: "02. 方法课程",
     },
     title: {
-      vi: "Các Khóa học Mở về Phương pháp Nghiên cứu Khoa học",
-      en: "Open Interactive Courses in Scientific Research Methodology",
-      zh: "科学研究方法开放式交互课程与国际名校资源",
+      vi: "Các Khóa học Mở về Phương pháp Nghiên cứu Khoa học (LMS v2.2)",
+      en: "Open Interactive Courses in Scientific Research Methodology (LMS v2.2)",
+      zh: "科学研究方法开放式学术课程体系 (VNEconomics LMS v2.2)",
     },
     subtitle: {
-      vi: "6 khóa tự học tương tác nhiều học phần ngay trên web (lưu tiến độ) kèm 8 khóa học mở quốc tế từ MIT OCW, Stanford, Harvard & SAGE",
-      en: "6 multi-module interactive courses on-platform with local progress tracking plus 8 vetted open courses from MIT OCW, Stanford & Harvard",
-      zh: "内置 6 门多模块交互自修课程（支持本地进度追踪），精选 MIT、Stanford、Harvard 等 8 门国际公开课",
+      vi: "12 khóa học mở chuẩn VNEconomics LMS v2.2 (78 chủ đề, 249 hoạt động, Quiz tính giờ, Flashcards, Rubric & Chứng nhận PDF) kèm 8 khóa MIT/Stanford/Harvard",
+      en: "12 open courses on VNEconomics LMS v2.2 (78 topics, 249 activities, timed quizzes, flashcards, rubrics & PDF certificates) plus 8 MIT/Stanford/Harvard MOOCs",
+      zh: "12 门 VNEconomics LMS v2.2 开放课程（78 个主题、249 项活动、计时测验、闪卡、量表实训与 PDF 证书）及 8 门国际公开课",
     },
     metricBadge: {
-      vi: "6 Khóa nội bộ · 24 Bài · 8 MOOC",
-      en: "6 Core Courses · 24 Lessons · 8 MOOCs",
-      zh: "6 门核心课 · 24 讲 · 8 门公开课",
+      vi: "12 Khóa LMS · 249 Mục · Chứng chỉ",
+      en: "12 LMS Courses · 249 Items · Cert",
+      zh: "12 门公开课 · 249 项 · 结业证书",
     },
   },
   {

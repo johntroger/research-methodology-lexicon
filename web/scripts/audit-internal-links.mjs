@@ -21,6 +21,7 @@ import {
 } from "../src/lib/internal-link-engine.ts";
 import { RESEARCH_METHODS } from "../src/lib/research-methods-data.ts";
 import { SITE_HUB_NODES } from "../src/lib/site-hub-registry.ts";
+import { LMS_COURSE_JOIN_CODES } from "../src/lib/lms/courseCatalog.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(__dirname, "..");
@@ -52,6 +53,7 @@ const validCanonicalPaths = new Set([
   "/hoc-vien",
   "/hoc-vien/lo-trinh",
   "/hoc-vien/khoa-hoc",
+  ...LMS_COURSE_JOIN_CODES.map((code) => `/hoc-vien/khoa-hoc/${code}`),
   "/hoc-vien/sach",
   "/hoc-vien/luyen-tap",
   "/hoc-vien/bai-viet",

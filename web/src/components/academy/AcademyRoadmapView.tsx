@@ -25,6 +25,7 @@ import {
   pickAcademyTri,
   type AcademyLevel,
 } from "@/lib/academy";
+import { LEGACY_COURSE_ID_TO_JOIN_CODE } from "@/lib/lms";
 
 export default function AcademyRoadmapView() {
   const { lang, tx, localizePath } = useLanguage();
@@ -398,20 +399,23 @@ export default function AcademyRoadmapView() {
               </Link>
             </div>
             <div className="space-y-2">
-              {matchedCourses.map((c) => (
-                <Link
-                  key={c.id}
-                  href={localizePath(`/hoc-vien/khoa-hoc?course=${c.id}`)}
-                  className="block p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950/80 hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30 border border-slate-200/80 dark:border-slate-800 transition"
-                >
-                  <span className="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
-                    {c.code} · {c.estimatedHours}h
-                  </span>
-                  <p className="text-xs font-bold text-slate-900 dark:text-white mt-0.5">
-                    {pickAcademyTri(lang, c.title)}
-                  </p>
-                </Link>
-              ))}
+              {matchedCourses.map((c) => {
+                const joinCode = LEGACY_COURSE_ID_TO_JOIN_CODE[c.id] || "RESM01";
+                return (
+                  <Link
+                    key={c.id}
+                    href={localizePath(`/hoc-vien/khoa-hoc/${joinCode}`)}
+                    className="block p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950/80 hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30 border border-slate-200/80 dark:border-slate-800 transition"
+                  >
+                    <span className="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                      #{joinCode} · {c.code}
+                    </span>
+                    <p className="text-xs font-bold text-slate-900 dark:text-white mt-0.5">
+                      {pickAcademyTri(lang, c.title)}
+                    </p>
+                  </Link>
+                );
+              })}
             </div>
           </div>
 

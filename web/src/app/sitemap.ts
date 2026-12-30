@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { RESEARCH_METHODS } from "@/lib/research-methods-data";
 import { getAllTerms } from "@/lib/data-loader";
+import { LMS_COURSE_JOIN_CODES } from "@/lib/lms";
 import { SITE_URL } from "@/lib/seo-metadata";
 
 const LAST_MODIFIED = new Date("2026-12-27T00:00:00.000Z");
@@ -19,6 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/hoc-vien", changeFrequency: "weekly", priority: 0.95 },
     { path: "/hoc-vien/lo-trinh", changeFrequency: "weekly", priority: 0.92 },
     { path: "/hoc-vien/khoa-hoc", changeFrequency: "weekly", priority: 0.93 },
+    ...LMS_COURSE_JOIN_CODES.map((code): RouteDef => ({
+      path: `/hoc-vien/khoa-hoc/${code}`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    })),
     { path: "/hoc-vien/sach", changeFrequency: "weekly", priority: 0.92 },
     { path: "/hoc-vien/luyen-tap", changeFrequency: "weekly", priority: 0.93 },
     { path: "/hoc-vien/bai-viet", changeFrequency: "weekly", priority: 0.92 },
