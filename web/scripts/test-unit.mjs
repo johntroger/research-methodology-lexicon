@@ -717,6 +717,8 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
   const m3 = await import("../src/lib/academy/academy-practice-data.ts");
   const m4 = await import("../src/lib/academy/academy-articles-anatomy-templates.ts");
   const m5 = await import("../src/lib/academy/bookshelf-storage.ts");
+  const m6 = await import("../src/lib/academy/practice-problems-data.ts");
+  const m7 = await import("../src/lib/academy/practice-arena-engine.ts");
   const { LMS_COURSE_JOIN_CODES } = await import("../src/lib/lms/courseCatalog.ts");
 
   assert.equal(m1.ACADEMY_SECTIONS.length, 7, "Must define 7 Academy subpages");
@@ -727,6 +729,41 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
   assert.equal(m3.PRACTICE_MCQ_BANK.length, 20, "Expected 20 diagnostic MCQs");
   assert.equal(m3.REVIEWER2_FLAW_CASES.length, 8, "Expected 8 Reviewer-2 flaw cases");
   assert.equal(m3.METHODOLOGY_FLASHCARDS.length, 16, "Expected 16 flashcards");
+  assert.equal(m6.RESEARCH_PROBLEM_TEMPLATES.length, 8, "Expected 8 seeded calculation problem templates");
+
+  // Verify VNEconomics Practice Arena math: FSRS-6, Brier calibration, Wilson 95% CI, numeric parser, Mistake Vault & Term Matching
+  const s1 = m7.fsrsNext(null, 3, 0);
+  const s2 = m7.fsrsNext(s1, 3, 3);
+  assert.ok(s2.stability > s1.stability, "FSRS-6 stability must grow after successful recall");
+  assert.ok(m7.intervalFor(s2.stability) >= 1, "FSRS-6 interval must be >= 1 day");
+
+  const cal = m7.computeCalibration([
+    { qId: "q1", paradigm: "quantitative", kind: "mcq", ok: true, confidence: "sure", at: 1 },
+    { qId: "q2", paradigm: "quantitative", kind: "mcq", ok: false, confidence: "sure", at: 2 },
+  ]);
+  assert.equal(cal.n, 2);
+  assert.ok(cal.brier > 0 && cal.gap > 0, "Overconfident miss must yield positive Brier & gap");
+
+  const ci = m7.wilsonInterval(8, 10);
+  assert.ok(ci.lo > 0.45 && ci.hi < 0.96, "Wilson 95% CI for 8/10 must be well-formed");
+
+  assert.equal(m7.numericCorrect(m7.parseNumberInput("0,625", true), 0.625, 3), true);
+  assert.equal(m7.termMatches("cronbachs alpha", "Cronbach's Alpha"), true);
+  assert.ok(m7.maskTerm("Check HTMT threshold < 0.85", "HTMT").includes("____"));
+
+  const mk1 = m7.mistakeNext(0, true, 1000);
+  assert.equal(mk1.resolved, false);
+  assert.equal(mk1.stage, 1);
+  const mk2 = m7.mistakeNext(1, true, 1000 + 4 * 86_400_000);
+  assert.equal(mk2.resolved, true);
+
+  for (const tpl of m6.RESEARCH_PROBLEM_TEMPLATES) {
+    for (const lang of ["vi", "en", "zh"]) {
+      const built = m6.buildResearchProblem(tpl.id, 123456, lang);
+      assert.ok(built && Number.isFinite(built.answer) && built.prompt.length > 20);
+      assert.ok(built.steps.length >= 2);
+    }
+  }
   assert.equal(m4.ACADEMY_ARTICLES.length, 8, "Expected 8 scholarly methodology articles");
   assert.equal(m4.Q1_PAPER_ANATOMY_TRACKS.length, 4, "Expected 4 Q1 paper anatomy tracks");
 
@@ -809,7 +846,7 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
     }
   };
 
-  verifyNode({ m1, m2, m3, m4, ranks: [0, 80, 250, 500].map(m5.calculateScholarReaderRank), statusLabels: m5.BOOK_STATUS_LABELS, tagLabels: m5.BOOK_NOTE_TAG_LABELS }, "ACADEMY");
+  verifyNode({ m1, m2, m3, m4, m6: m6.RESEARCH_PROBLEM_TEMPLATES, m7: { evidence: m7.PRACTICE_EVIDENCE, faq: m7.PRACTICE_ARENA_FAQ, conf: m7.CONFIDENCE_LABELS }, ranks: [0, 80, 250, 500].map(m5.calculateScholarReaderRank), statusLabels: m5.BOOK_STATUS_LABELS, tagLabels: m5.BOOK_NOTE_TAG_LABELS }, "ACADEMY");
 });
 
 test("vneconomics-lms-v2.2 (/hoc-vien/khoa-hoc): 12 open courses, rich parser, grading & trilingual purity", async () => {
