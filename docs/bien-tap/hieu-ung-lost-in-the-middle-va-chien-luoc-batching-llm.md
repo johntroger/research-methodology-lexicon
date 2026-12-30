@@ -94,3 +94,7 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 - [Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gamer-checklist) (mới)
 
 Ba bài liên quan được chọn theo chủ đề gồm [Dùng RAG ở bước nào của tổng quan hệ thống?](rag-va-tong-quan-he-thong-prisma-2020-bang-ai.md), [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md), [Vì sao DOI có thật mà trích dẫn vẫn sai?](ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).
+
+**Liên kết ngược · 31/12/2026**
+
+Đã đối chiếu HTML trên bản dựng cục bộ. Các mục từ liệt kê ở trên đều dẫn về đúng chuyên khảo này với tiêu đề và đường dẫn cùng ngôn ngữ. Tiếng Việt đạt 9/9, tiếng Anh đạt 9/9, tiếng Trung đạt 9/9. Đây là kiểm thử kỹ thuật.

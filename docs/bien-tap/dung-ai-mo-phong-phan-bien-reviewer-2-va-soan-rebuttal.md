@@ -95,3 +95,7 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 - [Biến nhiễu trong suy luận nhân quả](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/confounder)
 
 Ba bài liên quan được chọn theo chủ đề gồm [Khai báo việc dùng AI khi nộp bài báo khoa học](chinh-sach-ai-elsevier-nature-springer-apa-cope.md), [Vì sao DOI có thật mà trích dẫn vẫn sai?](ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop.md), [Kiểm tra mã R, Python và Stata do AI viết trước khi tin vào kết quả](ai-ho-tro-lap-trinh-r-python-stata-va-tai-lap-khoa-hoc.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).
+
+**Liên kết ngược · 31/12/2026**
+
+Đã đối chiếu HTML trên bản dựng cục bộ. Các mục từ liệt kê ở trên đều dẫn về đúng chuyên khảo này với tiêu đề và đường dẫn cùng ngôn ngữ. Tiếng Việt đạt 7/7, tiếng Anh đạt 7/7, tiếng Trung đạt 7/7. Đây là kiểm thử kỹ thuật.

@@ -19,6 +19,10 @@ export const AI_RESEARCH_ARTICLES: AiResearchArticle[] = [
   ...AI_ARTICLES_PART_2,
 ];
 
+export function getArticlesForTerm(termId: string) {
+  return AI_RESEARCH_ARTICLES.filter(article => article.dictionarySlugs.includes(termId));
+}
+
 export function getAiArticleBySlug(slug?: string): AiResearchArticle | undefined {
   if (!slug) return undefined;
   return AI_RESEARCH_ARTICLES.find((a) => a.slug === slug || a.id === slug);

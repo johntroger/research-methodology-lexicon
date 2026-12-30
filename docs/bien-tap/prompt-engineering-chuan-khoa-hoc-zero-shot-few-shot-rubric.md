@@ -98,3 +98,7 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 - [Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gamer-checklist) (mới)
 
 Ba bài liên quan được chọn theo chủ đề gồm [Đọc 50 bài bằng AI mà không bỏ quên bằng chứng ở giữa](hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm.md), [Khi người và AI cùng mã hóa, 90% đồng thuận có đủ không?](llm-as-a-coder-ma-hoa-dinh-tinh-va-krippendorff-alpha.md), [Dùng RAG ở bước nào của tổng quan hệ thống?](rag-va-tong-quan-he-thong-prisma-2020-bang-ai.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).
+
+**Liên kết ngược · 31/12/2026**
+
+Đã đối chiếu HTML trên bản dựng cục bộ. Các mục từ liệt kê ở trên đều dẫn về đúng chuyên khảo này với tiêu đề và đường dẫn cùng ngôn ngữ. Tiếng Việt đạt 10/10, tiếng Anh đạt 10/10, tiếng Trung đạt 10/10. Đây là kiểm thử kỹ thuật.

@@ -100,3 +100,7 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 - [Tỷ lệ nền](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/base-rate) (mới)
 
 Ba bài liên quan được chọn theo chủ đề gồm [Khi người và AI cùng mã hóa, 90% đồng thuận có đủ không?](llm-as-a-coder-ma-hoa-dinh-tinh-va-krippendorff-alpha.md), [Khai báo việc dùng AI khi nộp bài báo khoa học](chinh-sach-ai-elsevier-nature-springer-apa-cope.md), [Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng](dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).
+
+**Liên kết ngược · 31/12/2026**
+
+Đã đối chiếu HTML trên bản dựng cục bộ. Các mục từ liệt kê ở trên đều dẫn về đúng chuyên khảo này với tiêu đề và đường dẫn cùng ngôn ngữ. Tiếng Việt đạt 12/12, tiếng Anh đạt 12/12, tiếng Trung đạt 12/12. Đây là kiểm thử kỹ thuật.

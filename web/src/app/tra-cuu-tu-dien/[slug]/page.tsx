@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { getTermById } from "@/lib/data-loader";
+import { getArticlesForTerm } from "@/lib/academy/ai-articles-data";
 import {
   buildLocalizedMetadata,
   getLocalizedPath,
@@ -124,6 +125,7 @@ export default async function TermDetailSsrPage({
     .map((id) => getTermById(id))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
   const crossSiloBridges = getTermCrossSiloBridges(term.id);
+  const articles = getArticlesForTerm(term.id);
 
   const workbenchHref = `${getLocalizedPath("/tra-cuu-tu-dien", locale)}?term=${encodeURIComponent(term.id)}`;
   const homeHref = getLocalizedPath("/", locale);
@@ -287,6 +289,30 @@ export default async function TermDetailSsrPage({
             </Link>
           </div>
         </article>
+
+        {articles.length > 0 && (
+          <section aria-labelledby="term-articles" className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-xs space-y-3">
+            <h2 id="term-articles" className="flex items-center gap-2 font-bold">
+              <BookOpen size={16} aria-hidden="true" className="text-blue-600 dark:text-blue-400" />
+              {isZh ? "相关专题文章" : isVi ? "Chuyên khảo liên quan" : "Related monographs"}
+            </h2>
+            <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+              {articles.map(article => (
+                <li key={article.id}>
+                  <Link
+                    href={getLocalizedPath(`/hoc-vien/bai-viet/${article.slug}`, locale)}
+                    data-internal-link="true"
+                    data-target-kind="article"
+                    className="flex items-center justify-between gap-3 py-3 text-sm font-semibold text-blue-700 dark:text-blue-300 hover:underline underline-offset-4"
+                  >
+                    {article.title[locale]}
+                    <ArrowUpRight size={16} aria-hidden="true" className="shrink-0" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Layer 2: Cross-Silo Bridges (Research Methods & Interactive Labs) */}
         {crossSiloBridges.length > 0 && (

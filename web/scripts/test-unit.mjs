@@ -711,6 +711,25 @@ test("internal-link-engine (Suite 4): Future content automatically receives >= m
   assert.equal(graph.stats.orphanCount, 0, "Adding future content must keep orphanCount === 0");
 });
 
+test("Dictionary backlinks exactly match the articles using each term", async () => {
+  const { AI_RESEARCH_ARTICLES: articles, getArticlesForTerm } = await import("../src/lib/academy/ai-articles-data.ts");
+  const { terms } = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, "public/data/lexicon_index.json"), "utf8"));
+  const expected = new Map();
+  for (const article of articles) {
+    for (const id of article.dictionarySlugs) {
+      if (!expected.has(id)) expected.set(id, new Set());
+      expected.get(id).add(article.slug);
+    }
+  }
+  for (const { id } of terms) {
+    const links = getArticlesForTerm(id);
+    assert.deepEqual(links.map(a => a.slug), [...(expected.get(id) ?? [])], id);
+    for (const a of links) {
+      for (const lang of ["vi", "en", "zh"]) assert.ok(a.title[lang].trim(), a.slug + "/" + lang);
+    }
+  }
+});
+
 test("Academy articles: inline glossary coverage, link density, citation safety and related reading", async () => {
   const { AI_RESEARCH_ARTICLES: articles } = await import("../src/lib/academy/ai-articles-data.ts");
   const { expandArticle } = await import("../src/lib/academy/monographs/index.ts");

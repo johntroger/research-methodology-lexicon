@@ -98,3 +98,7 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 - [Bảng kiểm GAMER về báo cáo sử dụng AI tạo sinh](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/gamer-checklist) (mới)
 
 Ba bài liên quan được chọn theo chủ đề gồm [Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng](dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal.md), [Ai được phép đưa dữ liệu phỏng vấn vào AI?](khung-quan-tri-uy-quyen-ai-va-bao-mat-du-lieu-irb.md), [Vì sao DOI có thật mà trích dẫn vẫn sai?](ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).
+
+**Liên kết ngược · 31/12/2026**
+
+Đã đối chiếu HTML trên bản dựng cục bộ. Các mục từ liệt kê ở trên đều dẫn về đúng chuyên khảo này với tiêu đề và đường dẫn cùng ngôn ngữ. Tiếng Việt đạt 7/7, tiếng Anh đạt 7/7, tiếng Trung đạt 7/7. Đây là kiểm thử kỹ thuật.

@@ -96,3 +96,7 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 - [Đánh giá câu trả lời có trích dẫn bằng ALCE](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/alce-citations) (mới)
 
 Ba bài liên quan được chọn theo chủ đề gồm [Dùng RAG ở bước nào của tổng quan hệ thống?](rag-va-tong-quan-he-thong-prisma-2020-bang-ai.md), [Đọc 50 bài bằng AI mà không bỏ quên bằng chứng ở giữa](hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm.md), [Dùng AI phản biện thử và viết thư giải trình có thể kiểm chứng](dung-ai-mo-phong-phan-bien-reviewer-2-va-soan-rebuttal.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).
+
+**Liên kết ngược · 31/12/2026**
+
+Đã đối chiếu HTML trên bản dựng cục bộ. Các mục từ liệt kê ở trên đều dẫn về đúng chuyên khảo này với tiêu đề và đường dẫn cùng ngôn ngữ. Tiếng Việt đạt 11/11, tiếng Anh đạt 11/11, tiếng Trung đạt 11/11. Đây là kiểm thử kỹ thuật.

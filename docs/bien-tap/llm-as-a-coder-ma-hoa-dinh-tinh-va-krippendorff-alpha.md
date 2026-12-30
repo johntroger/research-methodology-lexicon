@@ -90,3 +90,7 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 - [Danh mục kiểm tra COREQ cho Phỏng vấn và Thảo luận nhóm](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/coreq-checklist)
 
 Ba bài liên quan được chọn theo chủ đề gồm [Từ lời phỏng vấn đến chủ đề nghiên cứu. AI có thể hỗ trợ đến đâu?](ai-trong-nghien-cuu-dinh-tinh-gioia-va-phien-am-phong-van.md), [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md), [Khi bộ dò AI gắn cờ một bài viết tiếng Anh, cần kiểm tra điều gì?](phat-hien-van-ban-ai-va-sai-so-duong-tinh-gia-o-tac-gia-esl.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).
+
+**Liên kết ngược · 31/12/2026**
+
+Đã đối chiếu HTML trên bản dựng cục bộ. Các mục từ liệt kê ở trên đều dẫn về đúng chuyên khảo này với tiêu đề và đường dẫn cùng ngôn ngữ. Tiếng Việt đạt 6/6, tiếng Anh đạt 6/6, tiếng Trung đạt 6/6. Đây là kiểm thử kỹ thuật.

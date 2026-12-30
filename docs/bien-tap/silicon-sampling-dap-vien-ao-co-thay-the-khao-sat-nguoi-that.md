@@ -92,3 +92,7 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 - [Khoảng tin cậy](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/confidence-interval)
 
 Ba bài liên quan được chọn theo chủ đề gồm [Từ lời phỏng vấn đến chủ đề nghiên cứu. AI có thể hỗ trợ đến đâu?](ai-trong-nghien-cuu-dinh-tinh-gioia-va-phien-am-phong-van.md), [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md), [Kiểm tra mã R, Python và Stata do AI viết trước khi tin vào kết quả](ai-ho-tro-lap-trinh-r-python-stata-va-tai-lap-khoa-hoc.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).
+
+**Liên kết ngược · 31/12/2026**
+
+Đã đối chiếu HTML trên bản dựng cục bộ. Các mục từ liệt kê ở trên đều dẫn về đúng chuyên khảo này với tiêu đề và đường dẫn cùng ngôn ngữ. Tiếng Việt đạt 8/8, tiếng Anh đạt 8/8, tiếng Trung đạt 8/8. Đây là kiểm thử kỹ thuật.

@@ -56,7 +56,9 @@ Mỗi bài mới và mỗi lần cập nhật phải có đủ bản tiếng Vi�
 2. Nếu thiếu khái niệm, thêm mục từ vào `data/methodology_terms.json` với mã duy nhất, tên, định nghĩa, cơ chế, mốc đối chiếu, cạm bẫy và thẻ lĩnh vực bằng cả ba ngôn ngữ. Đặt `tier` là `flagship`, `is_flagship` là `true`. Ghi nguồn gốc, tài liệu APA, DOI hoặc URL và mục liên quan. Chạy `npm run sync:data` trong `web/` trước khi sử dụng.
 3. Chọn các mục từ thực sự giúp đọc bài trong `dictionarySlugs`. Ghi các cách diễn đạt tương ứng vào `web/src/lib/academy/article-terms.ts`. Mỗi phiên bản phải liên kết cùng tập mục từ. Dùng `GlossaryLink` tại lần xuất hiện phù hợp đầu tiên trong thân bài, mở tab mới và giữ vị trí đọc. Tối đa hai liên kết từ điển trong một đoạn và một lần cho mỗi mục từ trong thân bài. Nếu đã đủ hai, chuyển sang lần xuất hiện phù hợp tiếp theo. Không chèn vào trích dẫn, mã, tiêu đề hay tài liệu tham khảo.
 4. Cuối bài hiển thị tên mục từ theo ngôn ngữ đang đọc. Chọn ba bài đọc tiếp có liên hệ cụ thể về vấn đề hoặc phương pháp trong `relatedArticleIds`. Tránh tự liên kết hoặc trùng đích. Kiểm tra đường dẫn hoạt động thực hành và bảo đảm bài mới có liên kết từ một bài khác.
-5. Chạy `npm test` (gồm `test:i18n`, `test:unit` và `audit:links`), `npx tsc --noEmit` và `npm run build`. Kiểm tra HTML, tên hiển thị, liên kết đúng ngữ cảnh và trang đích Việt, Anh, Trung trên bản công khai. Kiểm thử tự động không thay thế việc đọc lại ý nghĩa của cụm từ được liên kết.
+5. Duy trì liên kết hai chiều. Trang chi tiết mục từ tự lấy danh sách “Chuyên khảo liên quan” từ `dictionarySlugs` của các bài đã xuất bản qua `getArticlesForTerm`. Mỗi bài dùng mục từ phải xuất hiện đúng một lần với tiêu đề và đường dẫn cùng ngôn ngữ. Hiển thị đủ các bài phù hợp và ẩn cả mục khi danh sách rỗng. Không nhập danh sách ngược riêng trong dữ liệu từ điển.
+6. Khi thêm, đổi hoặc gỡ mục từ hay chuyên khảo, kiểm tra cả hai chiều ở tiếng Việt, Anh và Trung. Đối chiếu từng liên kết trong thân bài với liên kết ngược từ mục từ, kể cả những mục dùng chung nhiều bài. Xác nhận liên kết cũ đã biến mất khi quan hệ bị gỡ. Ghi kết quả vào phiếu từng bài.
+7. Chạy `npm test` (gồm `test:i18n`, `test:unit` và `audit:links`), `npx tsc --noEmit` và `npm run build`. Kiểm tra HTML, tên hiển thị, liên kết đúng ngữ cảnh và trang đích Việt, Anh, Trung trên bản công khai. Kiểm thử tự động không thay thế việc đọc lại ý nghĩa của cụm từ được liên kết.
 
 ## 3. Kiểm chứng từng luận điểm
 
@@ -134,6 +136,6 @@ Sao chép mẫu dưới đây khi bắt đầu bài mới hoặc sửa bài cũ.
 | Đối chiếu APA 7 và trích dẫn theo từng luận điểm | |
 | Đối chiếu Việt, Anh, Trung giản thể theo mục 2 | Ghi phạm vi đã đối chiếu, chênh lệch đã sửa và điểm còn chờ xác minh. |
 | Banner, hình, liên kết, metadata và kiểm thử | |
-| Lexicon-First | Ghi mục từ đã đối chiếu, mục bổ sung, số liên kết trong thân bài mỗi ngôn ngữ, ba bài đọc tiếp và kết quả kiểm tra đích đến. |
+| Lexicon-First | Ghi mục từ đã đối chiếu, mục bổ sung, số liên kết trong thân bài và số liên kết ngược về bài theo từng ngôn ngữ, ba bài đọc tiếp và kết quả kiểm tra đích đến hai chiều. |
 | Quyết định biên tập và điểm còn chờ xác minh | |
 | Lịch sử đính chính, commit và URL đã kiểm tra | |

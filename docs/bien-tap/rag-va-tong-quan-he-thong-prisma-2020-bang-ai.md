@@ -101,3 +101,7 @@ Mỗi hàng dẫn tới một nguồn và đoạn áp dụng đầu tiên. Với
 - [Sàng lọc Tài liệu bằng Học máy Chủ động (TF-IDF & Cosine)](https://vnresearch-dictionary.vercel.app/tra-cuu-tu-dien/active-learning-screening-tfidf)
 
 Ba bài liên quan được chọn theo chủ đề gồm [Vì sao DOI có thật mà trích dẫn vẫn sai?](ao-giac-ai-va-quy-trinh-kiem-toan-trich-dan-5-lop.md), [Đọc 50 bài bằng AI mà không bỏ quên bằng chứng ở giữa](hieu-ung-lost-in-the-middle-va-chien-luoc-batching-llm.md), [Kiểm thử prompt học thuật bằng những trường hợp dễ phân loại sai](prompt-engineering-chuan-khoa-hoc-zero-shot-few-shot-rubric.md). Xem [phạm vi kiểm tra](README.md#lexicon-first--31122026).
+
+**Liên kết ngược · 31/12/2026**
+
+Đã đối chiếu HTML trên bản dựng cục bộ. Các mục từ liệt kê ở trên đều dẫn về đúng chuyên khảo này với tiêu đề và đường dẫn cùng ngôn ngữ. Tiếng Việt đạt 15/15, tiếng Anh đạt 15/15, tiếng Trung đạt 15/15. Đây là kiểm thử kỹ thuật.
