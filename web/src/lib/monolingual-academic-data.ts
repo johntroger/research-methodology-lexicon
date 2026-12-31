@@ -1891,7 +1891,7 @@ export const MONOLINGUAL_ACRONYMS_EN: Record<string, {
   "PRISMA": {
     "full_name": "Preferred Reporting Items for Systematic Reviews and Meta-Analyses",
     "purpose": "The international evidence-based minimum reporting guideline (PRISMA 2020) designed to ensure transparency, completeness, and reproducibility in systematic reviews and meta-analyses.",
-    "benchmark": "Mandates reporting the 27-item PRISMA checklist and the 4-phase flow diagram (Identification, Screening, Eligibility, Included) with explicit exclusion reasons.",
+    "benchmark": "Mandates reporting the 27-item PRISMA checklist and the 3-phase flow diagram (Identification, Screening, Included) with explicit exclusion reasons.",
     "domain": "Systematic Reviews & Meta-Analysis"
   },
   "SLR": {
