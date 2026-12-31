@@ -2282,7 +2282,8 @@
         "PLS-SEM",
         "CB-SEM",
         "心理测量与量表"
-      ]
+      ],
+      "operational_mechanism_en": "Operates under the Fornell & Larcker (1981) criterion: For any two constructs i and j, the necessary condition is AVE_i > r_ij² and AVE_j > r_ij² (where r_ij is the correlation between the two constructs). In CB-SEM (Amos, LISREL, Mplus), a stricter test of discriminant validity is the χ² difference test between the unconstrained model and the model with the correlation fixed at 1 (H₀: ρ = 1); if Δχ² (df = 1) > 3.84 (p < 0.05), discriminant validity is supported."
     },
     {
       "id": "convergent-validity-ave",
@@ -2538,7 +2539,8 @@
         "因果建模",
         "中介与调节效应",
         "高级统计学"
-      ]
+      ],
+      "operational_mechanism_en": "1. Set up the system of linear regression equations: (1) M = a_0 + a_1 · X + a_2 · W + a_3 · X × W + e_1; (2) Y = c'_0 + c'_1 · X + b_1 · M + b_2 · W + b_3 · M × W + e_2. 2. Conditional Indirect Effect: ω = (a_1 + a_3 · W) · b_1 (or a more complex form depending on where the moderator sits). 3. Estimate the BCa Bootstrap confidence interval (5,000 to 10,000 resamples) for the indirect effect at specific values of W (mean - 1 SD, mean, mean + 1 SD). 4. Test the Index of Moderated Mediation."
     },
     {
       "id": "johnson-neyman-technique",
@@ -2686,7 +2688,8 @@
         "因果推断",
         "流行病学",
         "计量经济学"
-      ]
+      ],
+      "operational_mechanism_en": "DAGs use the d-separation criterion to encode assumptions of conditional independence between variables. The graph identifies 3 basic causal structures: (1) Chains (X → M → Y); (2) Forks / Confounders (X ← Z → Y); (3) Colliders (X → C ← Y). Under the backdoor criterion, a DAG indicates which set of covariates must be controlled to remove confounding and warns against controlling for colliders (collider stratification bias)."
     },
     {
       "id": "classical-test-theory-vs-irt",
@@ -3301,7 +3304,8 @@
         "研究设计",
         "管理学研究",
         "学位论文方法论"
-      ]
+      ],
+      "operational_mechanism_en": "The five sequential levels of Cooper & Schindler's question hierarchy:\n1. Level 1: Management Question:\n The practical dilemma facing the manager (for example: 'How can we reduce software engineer turnover at the southern branch?').\n2. Level 2: Research Question:\n Converts the management question into a scholarly aim by identifying potential causes from theory: 'Which factors (compensation, leadership culture, work pressure) have a statistically significant effect on engineers' Turnover Intention?'.\n3. Level 3: Investigative Questions:\n Detailed questions the researcher must answer in order to resolve the research question: 'What is the current level of satisfaction with pay? Is the team leaders' leadership style authentic?'.\n4. Level 4: Measurement Questions:\n The specific questions that actually appear on the interview schedule or questionnaire and that respondents see and answer directly (using Likert scales or nominal scales).\n5. Level 5: Management Action Questions after the study:\n Use the results of the data analysis to answer level 1: 'Should the board adjust the allowance policy or retrain team leaders in leadership skills?'."
     },
     {
       "id": "total-survey-error-tse",
@@ -6698,7 +6702,10 @@
       "domain_tags_zh": [
         "PLS-SEM",
         "区分效度"
-      ]
+      ],
+      "operational_mechanism_en": "1. HTMT formula: HTMT_ij = [ (1/(K_i · K_j)) * ∑ ∑ r_ih,jg ] / √( [ (2/(K_i · (K_i-1))) * ∑ ∑ r_ih,ih' ] * [ (2/(K_j · (K_j-1))) * ∑ ∑ r_jg,jg' ] ). 2. Compare each pair of constructs i and j: HTMT_ij < 0.85. 3. This addresses the blind spot of the traditional Fornell-Larcker criterion and Cross-loadings, which cannot reliably detect a lack of discriminant validity when indicator loadings range from 0.60 to 0.80.",
+      "benchmarks_en": "The 0.85 threshold is the stricter, widely used cut-off, applied when two constructs in the model are clearly different in their theoretical definitions (distinct concepts such as Loyalty and Satisfaction). If HTMT < 0.85: discriminant validity is supported.",
+      "pitfalls_en": "Reviewer trap: If the HTMT value lies between 0.85 and 0.90, authors cannot automatically claim to meet the standard when theory defines the two constructs as distinct; Q1 reviewers may then ask them to merge the two variables or run the bootstrap-based HTMT inference test."
     },
     {
       "id": "htmt-090-criterion",
@@ -6746,7 +6753,10 @@
       "domain_tags_zh": [
         "PLS-SEM",
         "区分效度"
-      ]
+      ],
+      "operational_mechanism_en": "1. Estimate the HTMT matrix for all pairs of latent variables. 2. For construct pairs that overlap closely in theory (such as Perceived Usefulness and Perceived Ease of Use in TAM, or organisational citizenship behaviour towards individuals OCBI and towards the organisation OCBO), the comparison threshold is relaxed to 0.90. 3. If HTMT_ij < 0.90, discriminant validity is still considered acceptable.",
+      "benchmarks_en": "If HTMT_ij < 0.90: Accept discriminant validity for conceptually similar constructs. If HTMT_ij ≥ 0.90: Discriminant validity is seriously in doubt; the two constructs may be measuring the same psychological attribute, which raises the risk of severe multicollinearity in the structural model.",
+      "pitfalls_en": "Reviewer trap: Using the 0.90 threshold for every pair of variables without a supporting theoretical argument; leading Q1 journals (JM, JAMS, MISQ) often question authors closely when they invoke 0.90 for variables with fully independent theoretical definitions."
     },
     {
       "id": "htmt-inference-test",
@@ -6793,7 +6803,10 @@
       "domain_tags_zh": [
         "PLS-SEM",
         "区分效度"
-      ]
+      ],
+      "operational_mechanism_en": "1. Set the hypotheses: H0: HTMT_population = 1.0 (the two constructs have no discriminant validity). H1: HTMT_population < 1.0. 2. Run Bootstrap resampling (at least 5,000 or 10,000 resamples). 3. Build the 95% confidence interval (or 90% for a one-sided test), Bias-Corrected and Accelerated (BCa bootstrap confidence interval). 4. Check whether the 95% BCa interval contains 1.0.",
+      "benchmarks_en": "Following Franke & Sarstedt (2019) and Hair et al. (2022), the HTMT inference test with the Percentile Bootstrap (10,000 resamples, one-sided test at the 95% level) requires the upper bound of the 95% CI to be below 0.85 (or < 0.90 for closely related constructs), or at the very least below 1.0 to reject the hypothesis that the two constructs are identical.",
+      "pitfalls_en": "Reviewer trap: Reporting only the percentile confidence interval without considering the BCa Bootstrap. When the sample data are skewed or the sample is moderate in size, the percentile bootstrap can have distorted coverage; state which method was used and check it against the BCa bootstrap confidence interval."
     },
     {
       "id": "1-1-1-multilevel-mediation-model",
@@ -8406,7 +8419,8 @@
         "研究设计"
       ],
       "benchmarks_en": "Decision rule: (1) if alpha_(-j) > α_total AND CITC < 0.30 (or < 0.40), item j weakens the reliability of the scale and must be considered for removal; (2) if alpha_(-j) is approximately equal to or smaller than α_total, item j contributes to internal consistency and should be kept.",
-      "pitfalls_en": "Reviewer trap: 'blind item trimming', that is, mechanically removing an item only to raise alpha slightly (for example, from 0.88 to 0.89) when that item carries a core facet of the construct's meaning. Excessive removal narrows the content coverage of the scale (content validity compression)."
+      "pitfalls_en": "Reviewer trap: 'blind item trimming', that is, mechanically removing an item only to raise alpha slightly (for example, from 0.88 to 0.89) when that item carries a core facet of the construct's meaning. Excessive removal narrows the content coverage of the scale (content validity compression).",
+      "operational_mechanism_en": "1. Compute the overall Cronbach's α, α_total, for all k items. 2. For each item j, recompute alpha_(-j) on the remaining (k - 1) items. 3. Compare alpha_(-j) with α_total together with the Corrected Item-Total Correlation (CITC)."
     },
     {
       "id": "alternative-hypothesis",
@@ -8882,7 +8896,10 @@
       "pitfalls_zh": "审稿常见陷阱：位次逆转现象（Rank Reversal）。当决策问题中新增或删除某一备选方案时，由于权重向量归一化函数的依赖性，原有方案之间的相对优先排序可能发生反直觉的逆转（可通过改进型AHP或ANP方法予以缓解）。",
       "domain_tags_zh": [
         "决策科学"
-      ]
+      ],
+      "operational_mechanism_en": "1. Build the hierarchical structure of the problem. 2. Collect the pairwise comparison matrix A = [a_ij] (with a_ij = 1/a_ji and a_ii = 1) on the Saaty scale (1: Equally important; 3: Slightly more important; 5: More important; 7: Very important; 9: Extremely important). 3. Compute the priority weight vector w with the Eigenvector method for the largest eigenvalue λ_max: A · w = λ_max · w. 4. Assess the logical consistency of the experts through the Consistency Ratio (CR).",
+      "benchmarks_en": "Consistency index CI = (λ_max - n) / (n - 1). Consistency ratio CR = CI / RI (where RI is Saaty's standard random index). Required standard: CR ≤ 0.10 (acceptable logical consistency). If CR > 0.10, the pairwise comparisons are logically inconsistent and the decision-maker must reassess them.",
+      "pitfalls_en": "Reviewer trap: Rank Reversal: When a new alternative is added or an old one removed, the priority order of the existing alternatives can be reversed irrationally because the weight vector normalisation is interdependent (addressed with improved AHP models or ANP)."
     },
     {
       "id": "analytic-induction",
@@ -10686,7 +10703,9 @@
       "domain_tags_zh": [
         "偏最小二乘结构方程模型",
         "区分效度"
-      ]
+      ],
+      "benchmarks_en": "Fornell & Larcker (1981) standard: AVE must be ≥ 0.50. Statistical meaning: When AVE ≥ 0.50, the latent variable explains 50% or more of the variance of its indicators (that is, true variance exceeds measurement error variance). The Fornell-Larcker exception: If AVE lies in [0.40, 0.50) but Composite Reliability (CR) ≥ 0.70, the convergent validity of the scale may still be provisionally accepted.",
+      "pitfalls_en": "The trap of keeping items with very low loadings (Outer loading < 0.40 or < 0.50), which pulls the construct's AVE below the 0.50 threshold; confusing AVE with the percentage of variance extracted in EFA (Total Variance Explained)."
     },
     {
       "id": "axial-coding",
@@ -10945,7 +10964,10 @@
       "pitfalls_zh": "审稿陷阱：“碰撞分层偏倚”（Collider stratification bias）——误将碰撞节点（collider：被两个箭头同时指向的变量 -> C <- ）纳入控制变量集Z。控制碰撞节点会人为打开一条原本关闭的虚假后门路径，制造伪相关并彻底扭曲因果推断结论。",
       "domain_tags_zh": [
         "因果推断"
-      ]
+      ],
+      "operational_mechanism_en": "A set of variables Z satisfies the back-door criterion for the pair (X, Y) if: 1. No variable in Z is a descendant of X (not a mediator or a consequence of the intervention). 2. Z blocks (d-separates) every back-door path between X and Y, that is, every path from X that begins with an arrow pointing into X ( ← X ... → Y).",
+      "benchmarks_en": "If Z satisfies the back-door criterion, the interventional distribution P(Y | do(X)) is identified from observational data through the Back-door Adjustment Formula: P(Y | do(X = x)) = sum_z P(Y | X = x, Z = z) · P(Z = z). In OLS regression, including Z in the equation gives an unbiased estimate of the causal effect, provided the functional form is correct.",
+      "pitfalls_en": "Reviewer trap: 'Collider stratification bias': including a collider (a variable with two arrows pointing into it → C ← ) in the control set Z. Controlling for a collider opens a spurious path that was previously closed, creates a false correlation and can badly distort the causal conclusion."
     },
     {
       "id": "bai-perron-test",
@@ -11100,7 +11122,10 @@
       "domain_tags_zh": [
         "偏最小二乘结构方程模型",
         "区分效度"
-      ]
+      ],
+      "operational_mechanism_en": "Uncovering the essence of an experience requires the method of imaginative variation (imaginative variation / eidetic reduction): The researcher repeatedly varies the constituent features of the phenomenon in thought to determine which feature, if removed, would make the phenomenon collapse or become a different one. The researcher then combines the Textural description (what is experienced) with the Structural description (how the experience takes place) to write the Composite Description of the Essence of the phenomenon.",
+      "benchmarks_en": "• Complete essence description: It should be a continuous text (usually 1 - 3 pages) that conveys 'what it is really like to experience this phenomenon' and that anyone who has lived through it would recognise.\n• Invariance: The distilled essence must pass the 'imaginative variation' test, that is, it is not altered by accidental variation in outward circumstances.\n• Combining Noema and Noesis: The description must fuse the objective side of the experience (its content) with the subjective side (how consciousness constitutes that experience).",
+      "pitfalls_en": "• Mistaking the essence for a mechanical summary: Writing the essence as a bulleted summary of the themes instead of a deeply integrated ontological picture.\n• Overgeneralising into an eternal truth: Turning the phenomenological essence into a rigid universal law detached from the historical human condition.\n• Lacking empathy and phenomenological resonance: The essence description is too abstract and full of empty jargon, so insiders do not recognise their own lived experience."
     },
     {
       "id": "bandwidth-smoothing-parameter-h",
@@ -11294,7 +11319,9 @@
       "pitfalls_zh": "在第一步不显著时便草率断定不存在中介关系；在向Q1期刊投稿时仍单独使用Baron & Kenny四步法，而未通过Hayes的PROCESS宏程序报告Bootstrap置信区间检验结果。",
       "domain_tags_zh": [
         "中介效应分析"
-      ]
+      ],
+      "benchmarks_en": "Modern critique in the international literature (Zhao et al. 2010; Hayes 2018): The Baron & Kenny procedure is now considered outdated and is often rejected by leading journals for 2 main reasons: (1) Step 1 is unnecessary (the indirect effect ab can exist even when the total effect c equals 0, because opposing effects cancel out - Competitive mediation); (2) The Causal steps approach has very low statistical power. The modern standard replaces it with a Bootstrap resampling test of the product a · b.",
+      "pitfalls_en": "Hastily concluding that there is no mediation when step 1 is not statistically significant; using Baron & Kenny in papers submitted to Q1 journals without a Bootstrap analysis through Hayes's PROCESS."
     },
     {
       "id": "bartletts-test-of-sphericity",
@@ -11347,7 +11374,10 @@
       "pitfalls_zh": "审稿陷阱：未进行Bartlett球形度检验便直接运行EFA，或在Bartlett检验 p > 0.05 的情况下仍继续开展因子分析。此时数据缺乏共同相关结构，所提取出的任何因子均为随机噪声，不具备实质意义。",
       "domain_tags_zh": [
         "多元数据分析"
-      ]
+      ],
+      "operational_mechanism_en": "1. Hypothesis H0: R = I (the correlation matrix is an identity matrix, the observed variables are completely uncorrelated, r_ij = 0 for all i ≠ j). Hypothesis H1: R ≠ I (meaningful correlations exist among the variables). 2. Test statistic: χ² = - [N - 1 - (2p + 5)/6] * ln(|R|), where N is the sample size, p is the number of observed variables, and |R| is the determinant of the correlation matrix. 3. The statistic follows a Chi-square distribution with degrees of freedom df = p · (p - 1)/2.",
+      "benchmarks_en": "Required standard: p-value < 0.05 (p < 0.001 is often expected). Rejecting H0 is a precondition for running EFA/PCA. Always report it together with the Kaiser-Meyer-Olkin measure (KMO ≥ 0.70) in Q1-level work.",
+      "pitfalls_en": "Reviewer trap: Running EFA without checking Bartlett's test, or continuing the factor analysis when Bartlett's p-value > 0.05. In that case there is no evidence of a common correlation structure in the data, and any factors extracted are likely to be random and meaningless."
     },
     {
       "id": "baseline-model-specification",
@@ -11500,7 +11530,10 @@
       "domain_tags_zh": [
         "PLS-SEM",
         "区分效度"
-      ]
+      ],
+      "operational_mechanism_en": "1. Export the Cross-Loadings Matrix:\n Build a matrix whose rows are all the observed items and whose columns are all the latent constructs in the model.\n2. Check the Row-wise Dominance Rule:\n For each row (each item), compare the outer loading on its own construct with all the other columns. The value on its own construct must be clearly the largest.\n3. Assess the Loading Difference Gap:\n Compute the difference between the outer loading and the next largest cross-loading: Δ λ = λ_own - λ_cross.\n4. Handle Problematic Cross-loading Items:\n - If an item has λ_own < λ_cross: The item measures another concept rather than the intended one; it should be removed.\n - If Δ λ < 0.10 - 0.20: The item shares too much variance; consider removing it to clean up the measurement model.\n5. Cross-check with the construct-level HTMT (Heterotrait-Monotrait Ratio) criterion.",
+      "benchmarks_en": "1. Rule of Chin (1998) & Hair et al. (2022): An item's outer loading on its own construct must exceed all its cross-loadings on other constructs by at least **Δ λ ≥ 0.10** (ideally ≥ 0.20).\n2. Minimum outer loading: λ_own ≥ 0.708 is recommended (so that the construct explains at least 50% of the item's variance: 0.708² ≈ 0.50).\n3. Maximum cross-loading: Cross-loadings on other constructs should ideally be < 0.40 - 0.50.",
+      "pitfalls_en": "1. Checking only cross-loadings and ignoring HTMT: Henseler, Ringle, & Sarstedt (2015) showed that the cross-loadings criterion is very insensitive and often misses violations of discriminant validity when two constructs are highly correlated (r > 0.85). Always report the HTMT criterion < 0.85 / 0.90 alongside the cross-loadings table.\n2. Deleting items without checking conceptual content: Rushing to remove items with slightly high cross-loadings without realising that this may distort the Content Validity of the construct.\n3. Applying the cross-loadings criterion to Formative Models: In a formative model, indicators need not correlate highly with the construct and the notion of cross-loading does not apply; mechanical use would damage the formative scale."
     },
     {
       "id": "bay-fornell-larcker",
@@ -11560,7 +11593,10 @@
       "domain_tags_zh": [
         "PLS-SEM",
         "区分效度"
-      ]
+      ],
+      "operational_mechanism_en": "1. Compute the Average Variance Extracted (AVE) for each latent construct:\n AVE = [∑_(k=1)^K λ_k²] / [∑_(k=1)^K λ_k² + ∑_(k=1)^K Var(e_k)].\n2. Take the square root of the AVE for each construct: √(AVE).\n3. Build the Fornell-Larcker comparison matrix:\n - Enter the √(AVE) values in the cells on the Main diagonal of the correlation matrix.\n - Enter the correlations between construct pairs (r_ij) in the triangle below the diagonal.\n4. Assess validity:\n Check each row and column; if the diagonal value is larger than all the correlations in the same row and column, the Fornell-Larcker criterion is met.\n5. Add the modern HTMT test (Henseler et al., 2015) as a more sensitive cross-check.",
+      "benchmarks_en": "1. Minimum AVE: AVE must be ≥ 0.50 (the construct explains 50% or more of the variance of its items) before Fornell-Larcker is checked.\n2. Diagonal rule: √(AVE) > r at every point of comparison.\n3. Warning level of correlation: If the correlation between two constructs exceeds r > 0.85 (or r² > 0.72), the risk of violating Fornell-Larcker is very high, which signals multicollinearity or conceptual overlap.",
+      "pitfalls_en": "1. Serious weakness in detecting violations (Henseler et al., 2015 Critique): The Monte Carlo simulation by Jörg Henseler and colleagues showed that the Fornell-Larcker criterion performs very poorly when the outer loadings differ only slightly (for example, from 0.65 to 0.85); it misses violations of discriminant validity in many situations. Q1 journals now usually expect the HTMT (Heterotrait-Monotrait Ratio) as well.\n2. Entering the raw AVE instead of √(AVE) on the diagonal: A basic error is to compare the AVE (for example, 0.55) directly with a correlation of r = 0.65 and conclude that there is a violation, when in fact the square root √(0.55) = 0.74 > 0.65 still meets the criterion.\n3. Applying it to Higher-order Constructs without separating levels: When discriminant validity is checked between a second-order construct and its own first-order components, mechanical use of Fornell-Larcker will almost always report a violation because their correlations are naturally very high."
     },
     {
       "id": "bayes-factor-bf10-bf01",
@@ -11764,7 +11800,10 @@
       "pitfalls_zh": "审稿陷阱：在中小样本的短期样本外预测（out-of-sample prediction）研究中使用BIC。在此类场景下，BIC过重的惩罚往往会剔除具有真实解释力但效应量较小的变量，导致模型欠拟合（此时AIC通常具备更优的实际预测表现）。",
       "domain_tags_zh": [
         "科研缩略语"
-      ]
+      ],
+      "operational_mechanism_en": "1. Formula: BIC = k · ln(n) - 2 · ln(L), where k is the number of estimated parameters, n is the number of observations, and L is the maximum likelihood value. 2. When n ≥ 8 (ln(n) > 2), the BIC penalty is always larger than the AIC penalty. 3. Compute the difference Delta_BIC_i = BIC_i - min(BIC) and approximate the Bayes Factor (BF is approximately exp(-ΔBIC / 2)).",
+      "benchmarks_en": "Kass & Raftery (1995) rules: (1) ΔBIC 0 to 2: Evidence barely worth mentioning; (2) ΔBIC 2 to 6: Positive evidence; (3) ΔBIC 6 to 10: Strong evidence; (4) ΔBIC > 10: Very strong evidence. BIC is asymptotically consistent (the probability of choosing the true model tends to 1 as n tends to infinity, if that model is among the candidates).",
+      "pitfalls_en": "Reviewer trap: Using BIC for short-term out-of-sample prediction with small to moderate samples. In this setting, BIC's heavy penalty often removes variables with real but small effects, which leaves the model underspecified (AIC usually gives better practical predictive performance than BIC)."
     },
     {
       "id": "bealls-list-of-predatory-publishers",
@@ -12239,7 +12278,10 @@
       "domain_tags_zh": [
         "PLS-SEM",
         "区分效度"
-      ]
+      ],
+      "operational_mechanism_en": "1. Resample with replacement B times (usually B ≥ 5,000 to 10,000) to obtain the bootstrap distribution of the parameter estimate θ*_b. 2. Compute the bias-correction parameter z_0 from the proportion of bootstrap estimates below the original sample estimate: z_0 = Phi⁻¹( ∑(I(θ*_b < θ_hat)) / B ). 3. Compute the acceleration parameter a from the skewness of the Jackknife influence values. 4. Determine the adjusted percentiles α_1 and α_2 that cut the 95% confidence interval.",
+      "benchmarks_en": "Widely expected by Q1 journals (JAP, JOM, JM) when testing Mediation indirect effects and the HTMT discriminant ratio in SEM. The 95% BCa interval has actual coverage close to the nominal 95% even when the sampling distribution is strongly skewed.",
+      "pitfalls_en": "Reviewer trap: Running the BCa bootstrap with too few resamples (B < 1,000). The BCa algorithm needs at least 5,000 to 10,000 resamples for the percentile points in both tails to be numerically stable; fewer resamples can make the conclusion change at random between software runs."
     },
     {
       "id": "bias-variance-tradeoff",
@@ -12421,7 +12463,10 @@
       "domain_tags_zh": [
         "CB-SEM",
         "因果推断"
-      ]
+      ],
+      "operational_mechanism_en": "1. Model constraints: All factors (G and the S factors) are set to be fully orthogonal (covariances = 0). Each item loads on the G factor and on only one S factor. 2. Variance decomposition: Compute Omega Hierarchical (Ω_H), the proportion of total score variance explained by the G factor. 3. Compute the hierarchical omega for the subscales (Ω_HS), the proportion of variance of each facet that is independent of the G factor. 4. Compute the Explained Common Variance (ECV).",
+      "benchmarks_en": "Standards of Reise et al. (2013) & Rodriguez et al. (2016): (1) If Ω_H > 0.80 and ECV > 0.60-0.70: The scale is essentially unidimensional and a single total score should be used (unit-weighted composite score); (2) If a subfactor's Ω_HS < 0.50: That subfactor carries little unique information beyond the G factor, and a separate score for that dimension should not be reported.",
+      "pitfalls_en": "Reviewer trap: Overfitting bias: The Bifactor model almost always has higher CFI and TLI and lower RMSEA than the second-order model or the correlated first-order (1) model because it has more free, flexible parameters; authors must demonstrate theoretical validity and rely on Ω_H / ECV rather than on global fit alone to claim a bifactor structure."
     },
     {
       "id": "big-five-personality-traits-ocean",
@@ -12615,7 +12660,9 @@
       "pitfalls_zh": "误将盲折法用于形成型潜变量（Q² 指标仅适用于反映型测量模型）；所选遗漏距离 d 能够整除样本量 N（d 应与 N 互质，通常在 5 至 10 之间选取）；错误地认为 Q² 衡量的是样本外预测能力（盲折法的 Q² 本质上仍属于样本内插值指标，真正的样本外预测必须使用 PLSpredict）。",
       "domain_tags_zh": [
         "PLS-SEM"
-      ]
+      ],
+      "benchmarks_en": "Traditional Stone–Geisser threshold Q² > 0 (0.02 small, 0.15 medium, 0.35 large). Methodological update for PLS-SEM (Shmueli et al., 2019; Hair et al., 2022): The Blindfolding procedure only omits individual data points at distance D and re-estimates on the same sample, so it is not true out-of-sample prediction. Hair et al. (2022) now recommend the PLSpredict procedure (Shmueli et al., 2019) and the CVPAT test (Liengaard et al., 2021) to assess out-of-sample predictive power.",
+      "pitfalls_en": "Running blindfolding for formative latent variables (Q² applies only to reflective measurement models); choosing an omission distance d that divides the sample size N exactly (N must not be a multiple of d, and d is usually chosen from 5 to 10); assuming that Q² measures out-of-sample prediction (blindfolding Q² is in fact still an in-sample measure, and out-of-sample prediction requires PLSpredict)."
     },
     {
       "id": "blindfolding-procedure",
@@ -12663,7 +12710,10 @@
       "domain_tags_zh": [
         "PLS-SEM",
         "区分效度"
-      ]
+      ],
+      "operational_mechanism_en": "1. Set the Omission Distance D: Usually choose D as a prime number from 5 to 10 (for example D = 7) such that the sample size N divided by D is not an integer. 2. Repeat D times: In each round d (d = 1...D), remove the observations at positions d, d+D, d+2D... and use the remaining data to estimate the parameters. 3. Compute the sum of squared prediction errors (Sum of Squared Errors - SSE) and the sum of squared deviations from the mean (Sum of Squares Total - SSO). 4. Q² = 1 - (SSE / SSO).",
+      "benchmarks_en": "Thresholds from Hair et al. (2019): (1) Q² > 0: The model has predictive relevance; (2) Q² = 0.02 - 0.15: Weak predictive relevance; (3) Q² = 0.15 - 0.35: Moderate predictive relevance; (4) Q² > 0.35: Strong predictive relevance. It applies only to endogenous reflective constructs. Current caveat (Shmueli et al., 2019; Hair et al., 2022): Blindfolding only omits individual data cells and does not separate training data from an independent holdout sample, so true out-of-sample predictive power in PLS-SEM should be assessed with PLSpredict.",
+      "pitfalls_en": "Reviewer trap: Confusing in-sample predictive relevance (Q² from Blindfolding) with true Out-of-sample prediction. To test out-of-sample predictive power to the current Q1 standard, Shmueli et al. (2016, 2019) recommend moving to the PLSpredict procedure (comparing RMSE/MAE between PLS-SEM and the LM benchmark)."
     },
     {
       "id": "blinding",
@@ -12869,7 +12919,10 @@
       "pitfalls_zh": "1. 仅报告 CFI 而隐瞒 RMSEA 或 SRMR：当基准模型 M₀ 的 χ₀² 极高（变量间天然高度相关）时，CFI 可能被虚假抬高至 0.96，而绝对误差指标 RMSEA 却高达 0.12。因此必须同时完整报告两类指标。\n2. 滥用修正指数（Modification Indices, MI）强行拉高 CFI：缺乏理论依据地随意添加观测变量误差项之间的相关路径，仅为了将 CFI 从 0.92 提升至 0.95，会导致模型沦为迎合偶然误差的过拟合产物（Capitalization on chance）。\n3. 在国际顶刊投稿中仍仅以 CFI > 0.90 作为达标依据：自 Hu & Bentler（1999）发表后，0.90 的阈值已被主流审稿界视为过时标准，当前通常要求达到 CFI ≥ 0.95。",
       "domain_tags_zh": [
         "多元数据分析"
-      ]
+      ],
+      "operational_mechanism_en": "1. Mathematical formulas of the core incremental indices:\n - NFI = (χ₀² - χ_t²)/(χ₀²) (measures the proportional reduction in chi-square, but its main drawbacks are that it is penalised in small samples and ignores degrees of freedom).\n - CFI = 1 - (max(χ_t² - df_t, 0))/(max(χ₀² - df₀, χ_t² - df_t, 0)) (the most commonly recommended index, which uses the Non-centrality parameter λ = χ² - df and is less affected by sample size).\n - TLI = [(χ₀² / df₀) - (χ_t² / df_t)] / [(χ₀² / df₀) - 1] (penalises complex models that lack parsimony; the value can exceed 1.0 because it is not bounded).\n2. Fit assessment with the combination rules of Hu & Bentler (1999):\n Never judge a model on a single index; always combine one incremental index (CFI or TLI) with one absolute index (SRMR or RMSEA).\n3. Check sensitivity to skewed distributions or small samples.",
+      "benchmarks_en": "1. Hu & Bentler (1999 Cutoff Criteria):\n - **CFI ≥ 0.95** AND **TLI ≥ 0.95**: Indicates Excellent fit.\n - 0.90 ≤ CFI, TLI < 0.95: Acceptable fit by traditional standards.\n - CFI < 0.90: The model does not fit and needs to be respecified.\n2. Two-index Presentation Strategy:\n A model is regarded as meeting the standard when it satisfies both: **CFI ≥ 0.95 AND SRMR ≤ 0.08** (or RMSEA ≤ 0.06).\n3. Unbounded TLI: A TLI value > 1.00 sometimes appears and is read as a sign of very good fit (or possibly of overfitting).",
+      "pitfalls_en": "1. Reporting only CFI and hiding RMSEA or SRMR: A model can reach an artificial CFI = 0.96 merely because the baseline model M₀ has a huge χ₀² (when the variables are naturally highly correlated), while the absolute error index RMSEA = 0.12 is very poor. Always report both groups of indices.\n2. Overusing Modification Indices (MI) to force CFI up: Adding residual correlations between items simply to pull CFI from 0.92 to 0.95 without theoretical grounds turns the model into an artificially overfitted product (Capitalization on chance).\n3. Claiming good fit at a leading journal with only CFI > 0.90: Many reviewers have regarded the 0.90 threshold as too lenient since Hu & Bentler (1999); CFI ≥ 0.95 is now the commonly expected level."
     },
     {
       "id": "bo-chi-so-do-phu-hop-tuyet-doi-absolute-fit-indices",
@@ -12913,7 +12966,10 @@
       "pitfalls_zh": "1. 小自由度（df < 10）或小样本（N < 100）下的 RMSEA 失真危机：Kenny, Kaniskan, & McCoach（2015）证明，当 df 较小时，即便模型设定完全正确，RMSEA 也会被虚假放大至很高水平（如 > 0.15）。此时 SRMR 是最可靠的绝对拟合指标。\n2. 滥用已过时的 GFI 和 AGFI：GFI 与 AGFI 严重受样本量影响且常高估拟合优度；当前国际 Q1 期刊已不再将其作为主要拟合证据。\n3. 忽略标准化残差协方差矩阵（Standardized Residual Covariances）诊断：模型整体可能达到 SRMR = 0.06 的标准，但某对具体变量之间的标准化残差可能 > 2.58（对应 p < 0.01），这提示模型遗漏了该对变量之间的关键局部关系。",
       "domain_tags_zh": [
         "多元数据分析"
-      ]
+      ],
+      "operational_mechanism_en": "1. Mathematical formulas of the central absolute indices:\n - Chi-square test: χ² = (N - 1) F_ML. Null hypothesis H₀: Σ(θ) = S (the model-implied covariance matrix equals the sample matrix exactly). Ideally, H₀ is NOT rejected (p > 0.05).\n - RMSEA: Measures the discrepancy per degree of freedom in the population:\n RMSEA = √(max((χ² - df)/((N - 1)df), 0).\n Reported with the 90% confidence interval of RMSEA and the Test of Close Fit (P_close = P(RMSEA ≤ 0.05) > 0.05).\n - SRMR: The root mean square of the standardised residuals between the elements of the sample and model-implied correlation matrices:\n SRMR = √[(2 / (p(p + 1))) · ∑_(i=1)^p ∑_(j=1)^i ((s_ij - σ̂_ij) / √(s_ii · s_jj))²].\n2. Hu & Bentler (1999) combination strategy: Combine SRMR with RMSEA or CFI to minimise both Type I and Type II errors.",
+      "benchmarks_en": "1. RMSEA standards (Browne & Cudeck, 1993; Hu & Bentler, 1999):\n - **RMSEA ≤ 0.05 - 0.06**: Close fit.\n - 0.06 < RMSEA ≤ 0.08: Reasonable fit.\n - 0.08 < RMSEA ≤ 0.10: Mediocre fit / warning.\n - RMSEA > 0.10: The model does not fit and is rejected.\n - The Upper bound of 90% CI for RMSEA should be < 0.08 - 0.10.\n2. SRMR standards:\n - **SRMR ≤ 0.08**: The usual requirement, showing that the residual correlations are small enough.\n - SRMR ≤ 0.05: Excellent fit.\n3. The chi-square test paradox (p < 0.05): The χ² statistic is directly proportional to the sample size N. When N > 400, the χ² test is almost always rejected (p < 0.001) even when the model fits very well. Researchers therefore use the ratio of chi-square to degrees of freedom: **(χ²)/(df) ≤ 2.0 - 3.0** (or < 5.0).",
+      "pitfalls_en": "1. The RMSEA problem when the model has few degrees of freedom (df < 10) or the sample is small (N < 100): Kenny, Kaniskan, & McCoach (2015) showed that with small df, RMSEA is often artificially inflated (RMSEA > 0.15) even when the model is correct. In that case, SRMR is a more dependable absolute index.\n2. Overusing the outdated GFI and AGFI: GFI and AGFI are strongly affected by sample size and often overestimate fit; Q1 journals today rarely accept GFI as the main evidence.\n3. Skipping the analysis of Standardized Residual Covariances: A model can have an acceptable overall SRMR = 0.06 while one specific pair of variables has a standardised residual > 2.58 (equivalent to p < 0.01). This signals a serious local relationship between those two variables that the model has missed."
     },
     {
       "id": "bond",
@@ -13107,7 +13163,10 @@
       "domain_tags_zh": [
         "中介效应",
         "调节效应（PROCESS）"
-      ]
+      ],
+      "operational_mechanism_en": "1. Bootstrap Resampling with Replacement:\n From the original dataset of N observations, the computer draws at random, with replacement, a new sample of the same size N.\n2. Repeated estimation of the indirect effect:\n Run the regressions and compute the product a* · b* in that bootstrap sample. Repeat this B = 5,000 or 10,000 times to obtain an empirical distribution of, for example, 5,000 values (a* · b*)₁, ..., (a* · b*)_B.\n3. Two main methods for building the Bootstrap confidence interval:\n - Percentile Bootstrap CI: Cuts off 2.5% of the values in each tail of the distribution.\n - Bias-Corrected and Accelerated Bootstrap (BCa CI): Corrects for the shift of the bootstrap distribution relative to the original sample estimate and adjusts for skewness. This interval is often more accurate when the distribution is skewed.\n4. Draw a statistical conclusion about the mediation effect:\n Examine the 95% Bootstrap confidence interval ([LLCI, ULCI]). If the interval **DOES NOT CONTAIN 0** (Zero is not included between LLCI and ULCI), the indirect effect is statistically significant at the p < 0.05 level.",
+      "benchmarks_en": "1. Number of Bootstrap resamples (B):\n - Minimum standard: **B = 5,000 resamples** (Preacher & Hayes, 2008; Hayes, 2022).\n - Strong sensitivity check: B = 10,000 resamples.\n2. Decision rule for mediation:\n - If the 95% CI is [0.024, 0.158]: The mediation effect is statistically significant.\n - If the interval is [-0.015, 0.098]: The mediation effect is NOT statistically significant (because it contains 0).\n3. Dropping the 4-step Baron & Kenny (1986) procedure: Hayes (2009, 2022) argues that Baron & Kenny's precondition 'step 1: X must have a total effect on Y' is unnecessary (because compensating or opposing mediation, Suppression Effects, can occur). A Bootstrap confidence interval for ab that excludes 0 is enough to support mediation.",
+      "pitfalls_en": "1. Still reporting the Sobel test and Baron & Kenny: Reporting the Sobel test or citing Baron & Kenny's 4-step procedure from 1986 in current papers will often draw criticism from Q1 reviewers as methodological knowledge that is 20 years out of date.\n2. Running the Bootstrap with too few resamples (B = 500 or 1,000): A small number of resamples makes the interval limits fluctuate at random between runs, so the results are unstable.\n3. Claiming one-way causality without a temporal design: The Bootstrap only computes a nonparametric confidence interval for the product ab; it cannot turn Cross-sectional data into a causal relationship if the design suffers from Ambiguous Temporal Precedence."
     },
     {
       "id": "bootstrapped-indirect-effect",
@@ -14501,7 +14560,10 @@
       "pitfalls_zh": "1. “按键即出研究”谬误（Push-button Qualitative Fallacy）：天真地认为将数据导入 NVivo 点击词云（Word Cloud）即可得到科研成果。简陋的词云并非质性研究，极易被直接拒稿。\n2. 过度碎片化编码陷阱（Coding Trap / Hyper-coding）：沉迷软件功能而生成成千上万个琐碎无意义的编码，导致丢失研究案例的叙事完整性。\n3. 脱离原始语境（Decontextualization）：将孤立的编码片段抽离出整场访谈的语境，极易使研究者彻底误读受访者的反讽、调侃或情感意味。",
       "domain_tags_zh": [
         "质性研究方法"
-      ]
+      ],
+      "operational_mechanism_en": "A professional CAQDAS workflow, following Silver & Lewins (2014):\n1. Project Preparation:\n Import multimedia data and assign Attributes/Demographics/Metadata (such as age, gender, region) to the Cases.\n2. Two-cycle Coding Workflow:\n - Open/First-cycle Coding: Create initial descriptive codes that stay close to the wording (In-vivo codes).\n - Pattern/Axial Coding: Group the codes into a hierarchical tree (Parent/Child Nodes) and into Themes.\n3. Advanced Analytic Queries:\n - Matrix Coding Query: Cross themes with demographic attributes to find behavior patterns that differ between subgroups.\n - Co-occurrence Query: Find concepts that often appear together in the same passage.\n4. Visual Mind Mapping:\n Draw network diagrams that show causal relationships and the structure of the theory.\n5. Audit Trail Export: Export the Codebook and Memos for review.",
+      "benchmarks_en": "1. The principle 'Software assists, Human thinks': CAQDAS never analyzes or understands the meaning of the data by itself; interpretation and coding decisions must be made by human judgment.\n2. Transparency Audit Trail: A manuscript for a Q1 journal must state the software (NVivo 14, MAXQDA 2024), its version, and the detailed coding process.\n3. Inter-coder Reliability in CAQDAS: Two researchers who code the same project independently should reach a Cohen's κ of κ ≥ 0.80 before the final results are exported.",
+      "pitfalls_en": "1. Push-button Qualitative Fallacy: Naively believing that putting data into NVivo and clicking Word Cloud produces a research result. A crude word cloud is not qualitative research and will be rejected.\n2. Coding Trap / Hyper-coding: Being carried away by the software's features and creating thousands of small, meaningless codes, so that the whole story of the case is lost.\n3. Decontextualization: Extracting coded segments from the context of the full interview can make the researcher completely misread the speaker's irony, sarcasm or emotion."
     },
     {
       "id": "carhart-four-factor-model-momentum",
@@ -14692,7 +14754,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "Criteria for judging that a category is saturated: (1) The category is clearly defined and distinguished from neighboring categories; (2) Its properties are supported by many varied quotations; (3) The ends of its dimensions have been identified (for example, from 'very low' to 'very high'); (4) Its links with other categories have been clarified.",
+      "benchmarks_en": "• Judge each category separately: Do not make a general claim; state that category A and category B have each reached saturation.\n• Evidence Density: Each core category must be supported by evidence from the majority of participants in the sample.\n• Conceptual Convincingness: Readers and reviewers should find the analytic depth of the category convincing.",
+      "pitfalls_en": "• Claiming saturation when the category has only 1-2 thin properties: Bringing a category into the theoretical model before its dimensions are fully developed.\n• Overlapping categories: Two categories with almost the same meaning are given different names because constant comparison was not thorough.\n• Ignoring divergent dimensions: Not looking for contrasting evidence to test the limits of the category."
     },
     {
       "id": "category-selection-probes",
@@ -14740,7 +14805,10 @@
       "domain_tags_zh": [
         "问卷设计",
         "总调查误差"
-      ]
+      ],
+      "operational_mechanism_en": "1. Two ways to use probes:\n - Concurrent Probing: Ask the probe right after the participant chooses an option (this captures fresh thinking but may interrupt the flow).\n - Retrospective Probing: Let the participant complete the whole questionnaire, then return to each question with probes (closer to the real survey situation).\n2. Tourangeau's four cognitive stages examined through probes:\n - Comprehension: Does the participant understand the definition of each category correctly?\n - Retrieval: What actual evidence did the participant recall in order to choose it?\n - Judgment: How was the memory matched to the scale points?\n - Response: Did the participant hesitate between two adjacent categories?\n3. Analyze the recorded cognitive interviews:\n Identify gaps in the boundaries between categories (for example, 'Sometimes' means 1 time/week to respondents, while the researcher assumed 1 time/month).\n4. Category Relabeling: Replace vague words with specific quantities.",
+      "benchmarks_en": "1. Non-leading Probing: Probes must be neutral (for example, 'What made you choose that box?') and must not suggest an answer (never ask 'Did you choose that box because the service was too slow?').\n2. Sample size: Usually 15 to 30 in-depth cognitive interviews, divided into 2 to 3 testing Rounds.\n3. Cognitive Mismatch criterion: If > 20% of participants give reasons that contradict the theoretical definition of the category they chose, the question must be revised.",
+      "pitfalls_en": "1. Leading Probe Trap: The interviewer unintentionally explains the question instead of listening to the respondent's own explanation, which destroys the objectivity of the test.\n2. Overanalyzing isolated cases: One person may have an unusual interpretation; revise the questionnaire only when a systematic misunderstanding is repeated across many participants.\n3. Confusing cognitive interviewing with in-depth qualitative interviewing: Probes test the quality of the questionnaire; they do not collect content data to answer the research question."
     },
     {
       "id": "cau-truc-ly-thuyet-khoa-hoc-theory-architecture",
@@ -15915,7 +15983,10 @@
       "pitfalls_zh": "- 混入 Strauss 式主轴编码：套用被 Glaser 批评为“强迫数据”（forcing）的僵化因果轴向框架。\n- 迷失于海量代码而无法提炼核心变量：陷于数百个开放编码之中，难以收敛至唯一的核心关切。\n- 学位论文答辩遇阻：坚持纯正 Glaser 范式的博士生在传统答辩委员会面前，往往因第 2 章文献综述过于单薄而遭遇质疑。",
       "domain_tags_zh": [
         "扎根理论"
-      ]
+      ],
+      "operational_mechanism_en": "The Glaserian process has 2 coding stages: (1) Substantive Coding (Open Coding without restricted questions to find the Core Variable, followed by Selective Coding focused only on it); (2) Theoretical Coding (use theoretical relationship models - Coding Families - to weave the substantive categories together). Free and continuous Memo writing runs alongside, and a priori hypothesis testing is ruled out.",
+      "benchmarks_en": "• No early literature review in the substantive area: Researchers read the literature only after the theory has clearly emerged, so that their thinking is not framed in advance.\n• Identify the Core Variable: Show that it explains most of the variation in how participants resolve their main concern.\n• Use Glaser's (1978) Coding Families flexibly, such as the 6 Cs (Causes, Contexts, Contingencies, Consequences, Covariances, Conditions).",
+      "pitfalls_en": "• Doing Strauss-style axial coding: Applying a compulsory causal diagram, which Glaser calls 'forcing' the data.\n• Failing to find the Core Variable: Drowning in hundreds of open codes without converging on one main concern.\n• Difficulty in the thesis defense: Doctoral students who follow the original Glaserian approach are often questioned by traditional committees because the Literature Review in Chapter 2 was very thin before data collection."
     },
     {
       "id": "classical-delphi-method",
@@ -17571,7 +17642,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "1. Non-contradiction principle: When quantitative and qualitative data disagree (for example, a survey shows high satisfaction but in-depth interviews reveal frustration), the researcher may not ignore it and must explain it through context or measurement bias. 2. Interpretive authenticity: Do not distort qualitative results to fit a quantitative hypothesis.",
+      "benchmarks_en": "Judged with the Integrative Legitimation framework. The standard is met when the paper has a subsection that analyzes the points of disagreement in depth (Divergent findings).",
+      "pitfalls_en": "Reviewer trap: 'Confirmation bias synthesis'. Deliberately quoting only the interview passages that support the regression coefficients and ignoring all critical comments from participants."
     },
     {
       "id": "cointegration",
@@ -19392,7 +19466,10 @@
       "pitfalls_zh": "• 将矩阵当作静态装饰图：图绘得十分精美，但正文中完全未剖析各层级之间的互动关联。\n• 忽视宏观情境：过度聚焦微观互动中心，遗漏了外层的制度、文化与法律约束。\n• 机械单向因果归因：假定宏观因素总是单向强加于微观行为，忽视了人的能动性（agency）与反抗作用。",
       "domain_tags_zh": [
         "扎根理论"
-      ]
+      ],
+      "operational_mechanism_en": "The concentric circles, from outside to inside: (1) International/Global; (2) National; (3) Community/Organizational; (4) Subcultural/Group; (5) Interactional; (6) The Action/Interaction central phenomenon. The researcher traces causal paths across these levels to explain why a macro policy affects individual decisions and how individual behavior in turn feeds back on the social structure.",
+      "benchmarks_en": "• Show the concentric matrix in the report: The matrix must display clear multi-level causal arrows.\n• Cross-level connectivity: Never leave the levels unconnected; explain how conditions pass from the outer levels to the inner ones.\n• Particularly valuable for public policy, strategic management and organizational sociology.",
+      "pitfalls_en": "• Drawing the matrix as static decoration: A beautiful diagram, but the text never analyzes the links between the levels.\n• Ignoring the macro context: Focusing so much on micro interaction that institutional, cultural and legal constraints at the outer levels are forgotten.\n• One-way mechanical causality: Assuming that macro forces always impose themselves on micro behavior and ignoring human agency and resistance."
     },
     {
       "id": "confidence-interval",
@@ -21577,7 +21654,10 @@
       "pitfalls_zh": "• 将方便抽样伪装为概率抽样：通过社交媒体随意收集数据，却在论文中声称采用“简单随机抽样”。\n• 志愿者偏差：愿意参与作答的个体在态度或空闲时间上往往与一般人群存在显著差异。\n• 宣称研究结果具有高度外推性：这是导致稿件在初审阶段即被桌面拒稿（Desk Reject）的致命错误。",
       "domain_tags_zh": [
         "非概率抽样"
-      ]
+      ],
+      "operational_mechanism_en": "How it works: Choose people who are immediately available (for example, students in a class, passers-by, friends on social media). When the method cannot be avoided (as in a pilot study), limit its weaknesses as follows: (1) Measure and report the sample's demographics transparently against the population; (2) Run a sensitivity analysis; (3) State the limitations clearly.",
+      "benchmarks_en": "• Acceptable only at an early stage: Suitable for testing instruments (pilot test, questionnaire pre-test) or initial exploratory topics.\n• Bias disclosure: Compare the sample with national survey parameters so that readers can see how far it deviates.\n• No statistical inference to the population: Do not use parametric tests to generalize the results to the whole society.",
+      "pitfalls_en": "• Presenting a convenience sample as a probability sample: Collecting data conveniently on social media but writing 'simple random sampling' in the paper.\n• Volunteer bias: People willing to answer often have very different attitudes or free time from ordinary people.\n• Claiming high generalizability: This is a critical error that can lead to rejection before peer review (Desk reject)."
     },
     {
       "id": "convergent-design-565",
@@ -22149,7 +22229,10 @@
       "pitfalls_zh": "常见审稿陷阱：“无整合的平行运作”（Parallel play without integration）——虽然同时收集了定量和定性两类数据，但在同一篇论文中却将其作为两份彼此独立的报告平行呈现，缺乏实质性的数据整合；此时审稿人将直接质疑采用混合方法研究的附加价值。",
       "domain_tags_zh": [
         "研究设计（Creswell框架）"
-      ]
+      ],
+      "operational_mechanism_en": "1. Convergent design: Collect quantitative and qualitative data independently in the same period, analyze them separately, then integrate them at the interpretation stage with a Joint Display. 2. Explanatory sequential design: Phase 1 collects large-scale quantitative data; Phase 2 uses in-depth interviews to explain hidden mechanisms or unusual quantitative results. 3. Exploratory sequential design: Phase 1 uses interviews to develop concepts and a scale; Phase 2 uses a broad survey to test the new scale.",
+      "benchmarks_en": "The standard is met when the paper shows clearly: (1) The Point of Interface (connecting, merging or transforming); (2) The Priority (QUAN, QUAL, or EQUAL); (3) A visual diagram of the procedure using Creswell's uppercase/lowercase notation.",
+      "pitfalls_en": "Reviewer trap: 'Parallel play without integration'. Collecting both types of data but presenting them as two separate reports in one paper with no real integration; reviewers will then question the added value of the mixed methods design."
     },
     {
       "id": "coreq-checklist",
@@ -23384,7 +23467,10 @@
       "pitfalls_zh": "- 误判个案的关键性：将普通个案夸大渲染为关键个案，却缺乏扎实的现实与理论依据。\n- 超出杠杆逻辑边界的过度推论：将推论推广至结构上毫不相关的情境。\n- 缺乏多源核验证据：仅访谈少数个体便仓促宣称推翻了一项重要的科学理论。",
       "domain_tags_zh": [
         "质性抽样"
-      ]
+      ],
+      "operational_mechanism_en": "Steps: (1) Analyze the theoretical nature of the phenomenon in depth; (2) Identify the decisive setting that provides a crucial test; (3) Collect comprehensive multi-source data at that critical case; (4) Use Modus Tollens or Modus Ponens reasoning to support or reject the general proposition.",
+      "benchmarks_en": "• Convincing criticality justification: State in writing why this case is considered 'critical'.\n• Maximum information leverage: It saves cost and resources while still producing wide theoretical impact.\n• Independent audit: Because the conclusion rests on only 1-2 decisive cases, the field evidence must be highly reliable and transparent.",
+      "pitfalls_en": "• Misjudging criticality: Choosing an ordinary case and exaggerating it into a critical one without real grounds.\n• Reasoning beyond the logic of leverage: Generalizing to contexts that have no structural connection.\n• Lack of multi-source evidence: Interviewing a few individuals and rushing to declare a major theory refuted."
     },
     {
       "id": "critical-incident-technique-cit",
@@ -23724,7 +23810,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "Technique, following Yin (2018) and Miles, Huberman & Saldaña (2020): (1) Complete a within-case narrative for each case; (2) Build cross-case word tables / meta-matrices that summarize the key variables or propositions; (3) Look for patterns: see whether the cases behave alike (Literal replication) or differ in the predicted way (Theoretical replication); (4) Analyze exceptions and contradictions to adjust the theoretical proposition.",
+      "benchmarks_en": "• Precondition: 100% of the detailed Within-Case analysis must be finished before Cross-Case Synthesis begins.\n• Use Cross-Case Word Tables: Present the comparison between cases transparently, by event or research theme.\n• Rigorous counter-checking: At least 2 rival explanations must be considered and tested with cross-case data.",
+      "pitfalls_en": "• Pooling raw data as in statistics: Mixing all cases together from the start destroys the whole context of each one.\n• Superficial cross-case comparison: Listing formal similarities and differences without linking them to a causal mechanism.\n• Ignoring cases that do not fit: Deliberately passing over a case with contrary findings to create a false consensus."
     },
     {
       "id": "cross-lagged-latent-curve-model-with-structured-residuals",
@@ -25015,7 +25104,10 @@
       "pitfalls_zh": "1. 随意混用术语：对并未构建扎根理论的常规质性访谈研究误用“理论饱和”一词。\n2. 仅达数据饱和便宣称实现理论饱和：误以为受访者开始重复叙述即意味着理论已臻完善，而实际上理论模型的内在逻辑链条依然松散。\n3. 缺乏佐证证据：因仅口头宣称已达饱和而未展示通向饱和的分析路径，在 Q1 期刊同行评审中遭到拒稿。",
       "domain_tags_zh": [
         "质性研究严谨性"
-      ]
+      ],
+      "operational_mechanism_en": "Comparison: (1) Level of analysis: Data saturation concerns the surface of the information collected (text/words); Theoretical saturation concerns the structure of concepts and their relationships; (2) Approach: Data saturation applies to thematic analysis and descriptive case studies; Theoretical saturation is specific to Grounded Theory (GTM) and tied to theoretical sampling; (3) Signs: Data saturation shows when answers repeat; Theoretical saturation shows when the model can fully explain even extreme and deviant cases.",
+      "benchmarks_en": "• Make the distinction in a doctoral dissertation: State precisely whether the study reached 'Data saturation' (for Thematic Analysis) or 'Theoretical saturation' (for Grounded Theory).\n• Meaning Saturation (Hennink et al., 2017): It requires not only identifying the codes but also deeply understanding every nuance of the participants' experience.\n• Audit table: Present the saturation matrix that matches the methodological level chosen.",
+      "pitfalls_en": "• Using the terms interchangeably: Writing 'Theoretical saturation' for an ordinary qualitative study that does not build a grounded theory.\n• Claiming Theoretical Saturation when only Data Saturation has been reached: Assuming that the theory is complete because interviewees repeat the same story, while the links in the model are still loose.\n• Lack of evidence: Q1 reviewers reject papers that merely assert saturation without showing how it was reached."
     },
     {
       "id": "data-sharing-fair-principles",
@@ -25594,7 +25686,10 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "The analysis moves through 3 successive layers: (1) Manifest textual analysis, which reviews explicit statements, syntax and the subjective intention of the author or participant; (2) Scenic understanding/symptomatic reading, which locates contradictions and breaks in language: unconscious interruptions, stammering, compulsive repetition, displacement or denial; (3) Reconstruction of latent socio-psychological structures, which links the individual's unconscious reactions to class conflict, structural power and wider social and historical change.",
+      "benchmarks_en": "It meets academic standards when: (1) The study establishes 'scenic understanding' with specific interactional evidence instead of pure speculation; (2) It includes rigorous self-reflexivity about the researcher's own countertransference; (3) It follows interpretive triangulation, where the deep-structure reading is compared with biographical history and socio-political institutions.",
+      "pitfalls_en": "A common trap is 'wild psychoanalysis', guessing at participants' unconscious motives without specific textual evidence; another is 'hermeneutic tyranny', where critics place themselves above participants and judge their false consciousness without methodological transparency."
     },
     {
       "id": "default-effect-in-behavioral-interventions",
@@ -25904,7 +25999,10 @@
       "domain_tags_zh": [
         "三角互证",
         "社会学方法"
-      ]
+      ],
+      "operational_mechanism_en": "In deductive design, definitive concepts provide a fixed framework: the researcher sets strict conceptual boundaries, turns them into measurable independent/dependent variables, and collects data to test whether the observed entities have the predefined properties.",
+      "benchmarks_en": "Methodological standards: (1) High measurement consistency (construct validity, high discriminant validity); (2) Exclusion criteria and inclusion criteria that are explicit and repeatable; (3) Best suited to quantitative designs, large surveys and regression analysis.",
+      "pitfalls_en": "Forcing definitive concepts onto exploratory qualitative research, so that rich, new or non-standard aspects of the social world that fixed variables cannot capture are missed."
     },
     {
       "id": "degenerating-vs-progressive-research-programme",
@@ -26128,7 +26226,10 @@
       "pitfalls_zh": "中途修改共识标准以强行让数据“达成共识”；将各轮意见的稳定性（stability）误等同于真正的共识（consensus）；在反馈汇总中制造心理压力，迫使少数派专家向多数派观点妥协。",
       "domain_tags_zh": [
         "共识方法论"
-      ]
+      ],
+      "operational_mechanism_en": "It uses statistics of dispersion and central tendency: (1) Percentage agreement (for example, ≥ 70% or ≥ 80% of experts give a rating of 7 or more on a 9-point Likert scale); (2) Interquartile Range (IQR ≤ 1.0 or ≤ 1.5 indicates a narrow spread of opinion); (3) Standard deviation (SD) or coefficient of variation (CV ≤ 0.30); (4) Kendall's W coefficient of concordance (W ≥ 0.70) for priority ranking tasks.",
+      "benchmarks_en": "Standards for an excellent Delphi study: (1) All consensus criteria must be set before round 1 (a priori specification), so that the survey is not stopped arbitrarily; (2) Report both central tendency (Median/Mean) and dispersion (IQR/SD) for each item in each round; (3) Report the panel attrition rate across rounds (a retention rate > 70-80% is expected).",
+      "pitfalls_en": "Changing the consensus criteria midway to make the data 'reach consensus'; confusing the stability of opinions across rounds with genuine consensus; putting pressure on minority experts to follow the majority in the feedback summary."
     },
     {
       "id": "demarcation-problem",
@@ -26220,7 +26321,10 @@
       "pitfalls_zh": "将可依从性等同于在不同情境下精确重复相同结果（在定性研究中因情境独特性而不可能实现）；缺乏对编码修改决策的留痕记录，导致审稿人无法重演分析逻辑。",
       "domain_tags_zh": [
         "定性研究可信度"
-      ]
+      ],
+      "operational_mechanism_en": "It works mainly through an Audit Trail and an Inquiry Audit: The researcher systematically keeps (1) Raw data (recordings, transcripts, field diaries); (2) Coding and analysis records (codebooks, concept maps); (3) Synthesis and reconstruction notes (theoretical reflections, team meeting minutes); (4) A methodological process log (every decision to change the design or the questions). An external auditor reviews this file and confirms that the conclusions follow consistently from the data.",
+      "benchmarks_en": "Standards for qualitative papers in Q1 journals: (1) Describe the audit trail in detail, with transparent data processing steps; (2) Use independent coding by several researchers (inter-coder agreement) or peer debriefing; (3) Provide coded quotations for comparison in the appendix.",
+      "pitfalls_en": "Equating Dependability with exactly repeating the results in another context (impossible in qualitative research because contexts are specific); not recording changes to the coding, so that reviewers cannot reconstruct the logic of the analysis."
     },
     {
       "id": "dependent-variable",
@@ -26449,7 +26553,10 @@
       "pitfalls_zh": "• 混淆描述性编码与深度分析：误以为贴上名词性主题标签即完成了研究，使定性报告沦为枯燥的物品清点清单。\n• 标签过于模糊：使用诸如“意见”、“困难”、“一般信息”等缺乏具体识别度的宽泛代码。\n• 始终未能超越表层描述：无法将描述性标签提炼升华为抽象的分析性概念。",
       "domain_tags_zh": [
         "定性编码"
-      ]
+      ],
+      "operational_mechanism_en": "Steps: (1) Read a passage of field data; (2) Ask: 'What is this passage about?'; (3) Assign a short noun label (for example, 'Technical infrastructure', 'Pay policy', 'Generational conflict'); (4) Build a Descriptive Code Index; (5) Use the index to reorganize the data before moving on to deeper second-cycle techniques.",
+      "benchmarks_en": "• Short and precise: A code label usually has 1 to 3 words that state the topic as a noun.\n• Basic classification value: Extremely useful for a first map of varied data (field diaries, policy documents, meeting minutes, administrative texts).\n• A step towards the second cycle: Do not stop at descriptive coding; move on to Pattern Coding or Thematic Analysis to reach academic depth.",
+      "pitfalls_en": "• Confusing descriptive coding with in-depth analysis: Thinking that attaching topic labels completes the research, which turns the qualitative report into a dull inventory.\n• Vague labels: Using general codes such as 'Opinions', 'Difficulties' or 'General information' without any specific identity.\n• Never going beyond surface description: Failing to raise the descriptive labels to abstract analytic concepts."
     },
     {
       "id": "descriptive-method",
@@ -26666,7 +26773,10 @@
       "pitfalls_zh": "忽略或刻意剔除偏差案例，将其视为“噪音”以美化研究结果；或走向另一极端，仅凭单一偏差案例就推翻并重构整个理论，而未核查其究竟是个别情境例外还是普遍存在的社会机制。",
       "domain_tags_zh": [
         "定性研究严谨性"
-      ]
+      ],
+      "operational_mechanism_en": "Procedure, using the constant comparative method: (1) Build a preliminary pattern or model from the majority of typical cases; (2) Identify a deviant case (for example, a startup that succeeds brilliantly without capital or connections, when theory says that capital and networks are preconditions); (3) Investigate it in depth to find compensating mechanisms or hidden variables; (4) Revise the general theoretical model so that it covers and explains both the typical and the exceptional cases.",
+      "benchmarks_en": "Standards for excellent qualitative research: (1) Make the search for deviant cases fully transparent (negative case / disconfirming evidence search); (2) Use it as a rigor/validity check against confirmation bias; (3) Argue clearly how the new model has wider coverage and better predictive power than the original one.",
+      "pitfalls_en": "Ignoring or deliberately removing deviant cases as 'noise' to make the results look better; or, at the other extreme, changing the whole theory because of one deviant case without checking whether it is a contextual exception or a real social mechanism."
     },
     {
       "id": "dfbetas-diagnostic",
@@ -27453,7 +27563,10 @@
       "pitfalls_zh": "在看到分析结果之后再事后（post hoc）设定方向性预期以“美化”解的形式；提出彼此矛盾的预期，导致算法无法收敛或产生逻辑冲突。",
       "domain_tags_zh": [
         "组态方法"
-      ]
+      ],
+      "operational_mechanism_en": "In Ragin's truth table minimization: (1) The algorithm produces the Complex Solution, which uses no logical remainders; (2) It produces the Parsimonious Solution, which accepts any logical remainder, whatever its theoretical direction, to maximize simplicity; (3) It produces the Intermediate Solution, which includes only the remainders that agree with directional expectations supported by theory and in-depth knowledge.",
+      "benchmarks_en": "Leading QCA standards (Schneider & Wagemann, 2012): (1) State and justify each directional expectation explicitly in an appendix table; (2) The intermediate solution must always be a subset of the parsimonious solution and a superset of the complex solution; (3) Compare the core conditions (present in both the parsimonious and intermediate solutions) with the peripheral conditions.",
+      "pitfalls_en": "Setting directional expectations post hoc, after seeing the results, to 'beautify' the solution; giving contradictory expectations, which makes the solution incoherent."
     },
     {
       "id": "directional-hypothesis",
@@ -27673,7 +27786,10 @@
       "domain_tags_zh": [
         "研究洋葱模型",
         "研究策略"
-      ]
+      ],
+      "operational_mechanism_en": "It includes many schools: from micro approaches such as Conversation Analysis (turn-taking structure and sequential interaction) to macro approaches such as Critical Discourse Analysis (CDA, following Fairclough and Foucault: how ideology and class power permeate texts). The analysis decodes grammar, rhetorical vocabulary and metaphor, and especially what is 'left unsaid' (silences/exclusions), to expose the discourses that shape worldviews.",
+      "benchmarks_en": "Standards for Q1 qualitative research: (1) State which school of DA is applied (structural linguistics, Foucault, or CDA); (2) Provide original text excerpts with a detailed analysis of intertextuality; (3) Ensure rigorous reflexivity about the researcher's own position of power.",
+      "pitfalls_en": "Reducing discourse analysis to ordinary quantitative content analysis by counting keywords; imposing the researcher's ideological inferences without specific textual evidence; separating language from the social and historical context that produced it."
     },
     {
       "id": "discrete-event-simulation-des",
@@ -29605,7 +29721,10 @@
       "pitfalls_zh": "被精英受访者自我美化的叙事所俘获（going native / elite seduction）；缺乏深厚的专业知识准备导致访谈流于表面问答；违反关于披露商业机密或国家安全信息的伦理准则。",
       "domain_tags_zh": [
         "质性数据收集"
-      ]
+      ],
+      "operational_mechanism_en": "Strategy: (1) Approach the gatekeepers and build initial trust by showing deep knowledge of the interviewee's institution; (2) Use an open, flexible semi-structured guide that lets the interviewee help frame the discussion instead of imposing rigid questions; (3) Use subtle probing and cross-checking to get past diplomatic answers, PR speak or self-justification.",
+      "benchmarks_en": "Standards for Q1 qualitative research: (1) Report the access strategy and the acceptance rate transparently; (2) Apply strict triangulation with archives or internal minutes to check the interviewee's account; (3) Guarantee confidentiality under the Chatham House Rule.",
+      "pitfalls_en": "Being carried away by the elite's self-praise (going native / elite seduction); lacking the expertise needed, so that the interview becomes a superficial question-and-answer session; violating ethical rules on trade secrets or national security."
     },
     {
       "id": "embedded-mixed-methods-design",
@@ -29784,7 +29903,10 @@
       "pitfalls_zh": "将主位视角绝对化，导致研究沦为缺乏理论解释力的零碎记录；或者相反，盲目强加客位视角（imposed etic），导致量表扭曲并丧失内容效度。",
       "domain_tags_zh": [
         "民族志"
-      ]
+      ],
+      "operational_mechanism_en": "The two are combined dialectically in ethnography and international business research: (1) Emic phase: The researcher uses ethnographic immersion, participant observation and in-depth interviews to grasp the native's point of view without imposing preconceptions; (2) Etic phase: Specific observations are abstracted into scientific concepts that can be compared across cultures (for example, turning the East Asian idea of 'face' into a psychosocial construct of self-esteem and reputation).",
+      "benchmarks_en": "Standards for qualitative and cross-cultural papers (JMS, JIBS): (1) Show the researcher's reflexivity when moving between the two positions; (2) Avoid 'academic colonialism' (imposing Western Etic scales on developing countries without adapting them); (3) Use Emic methods to discover new constructs and Etic methods to test generalizability.",
+      "pitfalls_en": "Making the Emic view absolute, so that the study becomes a collection of small notes with no theoretical explanatory power; or blindly imposing the Etic view (imposed etic), which distorts the scale and destroys its content validity."
     },
     {
       "id": "emotion-coding",
@@ -29827,7 +29949,10 @@
       "pitfalls_zh": "研究者将自身的主观情绪投射到受访者的叙述之中；将复杂的心理状态简单化为肤浅的二元标签（积极/消极），而忽视多层次的情感细微差别。",
       "domain_tags_zh": [
         "质性编码"
-      ]
+      ],
+      "operational_mechanism_en": "The researcher reads interviews, diaries or field observations closely (line-by-line coding): (1) Identify explicit emotion words (for example, 'I felt exhausted and betrayed'); (2) Decode nonverbal expressions or emotional metaphors recorded in the field diary; (3) Link these emotion codes to specific behaviors, decisions and institutional contexts to find the chain: Context → Emotion → Reaction.",
+      "benchmarks_en": "Standards for modern qualitative research: (1) Build an emotion codebook with a clear definition of each emotional state to ensure consistency; (2) Check Inter-coder reliability; (3) Well suited to organizational psychology, occupational stress, consumer behavior in crises, and health care.",
+      "pitfalls_en": "The researcher projects personal emotions onto the participants' stories; complex psychological states are reduced to superficial binary labels (positive/negative), ignoring layered nuances."
     },
     {
       "id": "emotional-intelligence-model-salovey-mayer",
@@ -29956,7 +30081,10 @@
       "pitfalls_zh": "提出高深抽象的理论范畴，却缺乏任何实际数据引述作为支撑（纯思辨理论）；选取孤立、脱离语境的引文，生搬硬套以迎合作者的先入之见。",
       "domain_tags_zh": [
         "研究严谨性"
-      ]
+      ],
+      "operational_mechanism_en": "It is established through the constant comparative method and inductive coding: (1) Raw data are broken into specific incidents and indicators; (2) Incidents are compared with incidents to form conceptual codes; (3) Codes are compared with codes to form theoretical categories; (4) A data display table quotes participants directly (verbatim quotes) as evidence for each property of a category.",
+      "benchmarks_en": "Evaluation criteria of Strauss & Corbin (1998) and Charmaz (2014): (1) Theoretical saturation - no new properties appear when more data are collected; (2) Conceptual density - concepts must be rich and closely linked; (3) Explanatory power and fit (fit and resonance) recognized by the participants.",
+      "pitfalls_en": "Presenting lofty abstract categories with no quotations from the data to support them (pure speculation); quoting isolated sentences out of context and forcing them to fit the author's preconceived idea."
     },
     {
       "id": "empirical-science-paradigm",
@@ -30313,7 +30441,10 @@
       "domain_tags_zh": [
         "三角互证",
         "社会学方法"
-      ]
+      ],
+      "operational_mechanism_en": "Denzin distinguishes 4 types of epiphany: (1) Major epiphany - an event that shakes a whole life (a narrow escape from death, the loss of a loved one, a broken marriage); (2) Cumulative epiphany - the result of many small conflicts that build up over time and finally erupt; (3) Illuminative / minor epiphany - an event that looks trivial but suddenly reveals the nature of a whole relationship; (4) Relived epiphany - the insight comes when the narrator remembers and reinterprets the past.",
+      "benchmarks_en": "Standards for academic narrative research: (1) Thick description that vividly recreates the space, time and bodily feelings at the moment of the event; (2) Link the individual's micro epiphany with macro structures of power and culture (connecting 'personal biography' with 'social history' in the sense of C. Wright Mills); (3) Ensure authenticity and emotional resonance with readers.",
+      "pitfalls_en": "Romanticizing or dramatizing the story so much that it becomes fiction instead of serious social science; lacking theoretical reflection on the institutional meaning of the event."
     },
     {
       "id": "episodic-interview-flick",
@@ -30372,7 +30503,10 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "The interviewer alternates between two kinds of question: (1) Questions that trigger episodic narrative ('Tell me about a specific recent situation in which you...'): they draw on vivid memories tied to a place, time and behavior; (2) Semantic definition questions ('What does an ideal workplace mean to you?'): they draw on abstract definitions, beliefs and social representations. Comparing the stories with the definitions reveals deep cognitive contradictions.",
+      "benchmarks_en": "Standards for qualitative research: (1) Provide an interview guide with matching pairs of questions (episodic vs. semantic); (2) Very effective for studying the spread of new technology, institutional change and social representations; (3) Analyze the data with thematic coding or narrative structure analysis.",
+      "pitfalls_en": "Letting the interviewee drift into general philosophy without describing specific situations (no episodic data); or, conversely, letting them tell only small stories without expressing their general views."
     },
     {
       "id": "epistemic-fallacy",
@@ -30460,7 +30594,10 @@
       "pitfalls_zh": "将反思性异化为自恋式反思（narcissistic reflexivity）——花费大量篇幅抒发个人感受，却对提升研究方法的严谨性与纯净度毫无实质贡献。",
       "domain_tags_zh": [
         "科学社会学"
-      ]
+      ],
+      "operational_mechanism_en": "Bourdieu identifies 3 kinds of bias to reflect on and control: (1) Bias from personal social position (the researcher's class origin, gender, ethnicity); (2) Bias from the position in the academic field (the author's power in the university, competition for titles, dependence on research funds); (3) Scholastic bias (Scholastic fallacy / Skholè - the illusion of standing apart from practical pressures, and attributing the scientist's scholarly rational thinking to ordinary agents who act on a practical sense, the habitus).",
+      "benchmarks_en": "Standards for Q1 qualitative research and sociology: (1) The reflexivity statement is not a mere emotional confession but a systematic sociological analysis of the author's academic position; (2) Show how symbolic capital shapes the way the author asks research questions; (3) Ensure the objectification of objectification.",
+      "pitfalls_en": "Turning reflexivity into narcissistic reflexivity: spending many pages on personal feelings without improving the research method at all."
     },
     {
       "id": "epistemological-anarchism",
@@ -30634,7 +30771,9 @@
       "pitfalls_zh": "误以为人类可以100%清空个人偏见（Martin Heidegger指出人类始终嵌于“此在”Dasein的语境之中，因此Heidegger的解释现象学主张持续反思，而非如Husserl般试图彻底抽离）；在方法论章节中缺失对Epoche实践过程的报告。",
       "domain_tags_zh": [
         "现象学方法"
-      ]
+      ],
+      "benchmarks_en": "Three-stage (3) practice: (1) Write an Epoché statement: List in detail your personal experiences, beliefs and prior assumptions about the topic; (2) Suspend judgment during interviews: Listen without judging and without leading; (3) Horizonalization: Treat every statement by participants as having equal initial value before extracting meaning units.",
+      "pitfalls_en": "Believing that people can erase 100% of their preconceptions (Martin Heidegger showed that human beings are always embedded in their context of being, Dasein, so his Hermeneutic Phenomenology calls for continual reflection instead of Husserl's full separation); not reporting the Epoché in the methodology chapter."
     },
     {
       "id": "equifinality-in-social-systems",
@@ -30902,7 +31041,10 @@
       "pitfalls_zh": "仅依赖自陈式问卷调查（self-report survey）来研究领导行为——此时研究者收集到的往往只是宣称理论，而永远无法触及真实的使用理论。",
       "domain_tags_zh": [
         "行动科学"
-      ]
+      ],
+      "operational_mechanism_en": "Empirical procedure: (1) Collect the 'Espoused theory' from mission statements, formal interviews or survey answers; (2) Collect the 'Theory-in-use' through micro-level participant observation, recordings of tense meetings and the Left-Hand Column technique (writing down what participants really thought but did not dare to say); (3) Compare the two data streams to expose incongruence and defensive mechanisms.",
+      "benchmarks_en": "Standards for qualitative and organizational research: (1) The researcher does not naively accept management's official statements; (2) Identify Model I behavior (unilateral control, self-protection), which governs the theory-in-use of most organizations; (3) Help participants see the gap and so trigger Double-loop learning.",
+      "pitfalls_en": "Relying only on a self-report survey to study leadership behavior (the researcher then captures only the espoused theory and never reaches the actual theory-in-use)."
     },
     {
       "id": "essential-tau-equivalence",
@@ -30993,7 +31135,10 @@
       "pitfalls_zh": "• 闪电式民族志（blitzkrieg / hit-and-run ethnography）：仅在田野停留数日、访谈寥寥数人便宣称完成了民族志研究。\n• “本土化陷阱”（Going native trap）：研究者完全认同并同化于被研究群体，丧失客观分析能力与科学报告写作能力。\n• 止步于表层描述而未触及文化结构：仅记录表面行为，未能解释塑造这些行为的深层隐性信念与价值观。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "Core practices: (1) Enter the field and negotiate with gatekeepers; (2) Stay for a long time (Prolonged immersion); (3) Write Thick fieldnotes on 3 levels: raw Jottings, Expanded notes and Analytic memos; (4) Combine the insider's view (Emic - insider) with the outsider's scientific analysis (Etic - outsider); (5) Build a complete Cultural portrait.",
+      "benchmarks_en": "• Time in the field: Usually from several months to a year or more, to observe the community's natural cycles.\n• Richness of fieldnotes: Keep an archive of hundreds of pages with dates, times, places and reflections.\n• Emic - Etic balance: The expert's view must not silence the local voice, but the researcher must not 'go native' and lose critical scientific thinking either.",
+      "pitfalls_en": "• Blitzkrieg / hit-and-run ethnography: Spending a few days in the field, interviewing a few people and claiming to have completed an ethnography.\n• The Going native trap: The researcher identifies completely with the group and loses the ability to analyze objectively and write a scientific report.\n• Describing only the outside without reaching the cultural structure: Recording surface behavior without explaining the beliefs and implicit values that shape it."
     },
     {
       "id": "european-social-survey-ess",
@@ -31254,7 +31399,10 @@
       "pitfalls_zh": "滑向毫无学术价值的自我陶醉与自恋叙事（self-indulgence / narcissistic storytelling），未能为科学共同体提供任何知识增量；或者在强行塞入生硬理论术语时破坏了体验叙事本身的真实性与生命力。",
       "domain_tags_zh": [
         "质性研究"
-      ]
+      ],
+      "operational_mechanism_en": "Anderson (2006) proposes 5 strict criteria for analytic autoethnography: (1) The author is a full member of the group studied (Complete Member Researcher - CMR); (2) Analytic reflexivity; (3) Narrative visibility of the researcher's self; (4) Dialogue with informants beyond the self; (5) Commitment to theoretical analysis.",
+      "benchmarks_en": "Standards for qualitative papers in Q1 journals: (1) State clearly in the epistemology section which school the study follows; (2) If analytic, the author must not stop at personal storytelling but must keep coding and linking personal experience to theoretical concepts; (3) Respect relational ethics towards the people mentioned in the story.",
+      "pitfalls_en": "Falling into self-indulgence / narcissistic storytelling that contributes no knowledge to the field; or destroying the vividness of the experience by forcing dry theoretical terms into the text."
     },
     {
       "id": "exclusion-restriction",
@@ -31527,7 +31675,10 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "Bogner & Menz distinguish 3 types of expert interview with different epistemological aims: (1) Exploratory expert interview: used early to orient the problem, learn the field's vocabulary and develop hypotheses; (2) Systematizing expert interview: draws on contextual knowledge, technical data and objective operating procedures; (3) Theory-generating expert interview: decodes tacit knowledge, habits of judgment and the ideologies that guide professional decisions.",
+      "benchmarks_en": "Standards for Q1 qualitative and public policy research: (1) Define explicit criteria for selecting experts (who counts as an expert in this study); (2) Recognize and manage the power dynamics between interviewer and expert; (3) Compare expert data with policy documents and legal rules.",
+      "pitfalls_en": "Passively accepting the expert's statements as absolute truth without criticism; being lost when the expert uses heavy jargon, so that the interview loses direction."
     },
     {
       "id": "explainable-artificial-intelligence",
@@ -31661,7 +31812,10 @@
       "pitfalls_zh": "研究者发生目标漂移（target drift）——过度沉迷于按零碎细节不断修改理论，导致偏离最初的研究问题；陷入确认偏误（仅搜集支持自身偏好解释的证据）。",
       "domain_tags_zh": [
         "案例研究严谨性"
-      ]
+      ],
+      "operational_mechanism_en": "A 5-step inductive-deductive cycle: (1) State an initial theoretical proposition; (2) Compare the findings of the first case with it; (3) Refine the proposition in light of the evidence just found; (4) Compare the revised proposition with the evidence from a second case or from other aspects of the same case; (5) Repeat until you reach the most solid and satisfactory explanation.",
+      "benchmarks_en": "Standards for Q1 case study papers (Yin, Eisenhardt): (1) High Internal validity through continuous testing of rival explanations; (2) Make each round of theoretical revision transparent; (3) Use causal network diagrams to show the logical chain.",
+      "pitfalls_en": "Target drift: the researcher is so busy adjusting the theory to small details that the original research question is forgotten; confirmation bias (looking only for evidence that supports a favorite explanation)."
     },
     {
       "id": "explanatory-design",
@@ -31883,7 +32037,10 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "It is highly flexible and open: (1) Use in-depth qualitative methods such as open semi-structured interviews, participant observation and focus groups; (2) Use purposive or snowball sampling to reach people who know the new phenomenon well; (3) Analyze inductively (inductive thematic analysis) to draw out preliminary conceptual models.",
+      "benchmarks_en": "Academic standards: (1) Do not impose rigid scales from other contexts; (2) Provide a new conceptual vocabulary and operational definitions; (3) Lay a solid foundation for scale development or a later confirmatory design.",
+      "pitfalls_en": "Drawing confirmatory conclusions about the whole population from a small exploratory study; weak rigor in the analysis, which makes the results subjective."
     },
     {
       "id": "exploratory-factor-analysis",
@@ -32152,7 +32309,10 @@
       "pitfalls_zh": "• 将极端案例当作典型代表：混淆极端案例的例外本质与大多数群体的普遍行为规律。\n• 忽视随机运气因素：将完全由偶然外生冲击导致的极端成败全部归因于内部能力。\n• 研究者情感偏误：对极度成功案例过度仰慕或对失败案例抱持偏见，损害分析客观性。",
       "domain_tags_zh": [
         "定性抽样"
-      ]
+      ],
+      "operational_mechanism_en": "Steps: (1) Measure or scan the population to find the distribution of the phenomenon; (2) Select units at the very high end (for example, top 1%) and the very low end (for example, bottom 1%); (3) Analyze each polar case in depth; (4) Make a stark contrast comparison between the two poles to isolate the mechanisms that create the divergence.",
+      "benchmarks_en": "• Clear evidence of extremeness: Provide data showing that the chosen cases really lie at the extremes.\n• Paired Polar Types: Usually arranged in directly contrasting pairs (great success vs. complete failure) in the same macro environment to control for extraneous variables.\n• Theory-building value: It highlights processes and dynamics that typical cases usually hide.",
+      "pitfalls_en": "• Treating an extreme case as typical: Mistaking the exceptional nature of the case for the normal behavior of the majority.\n• Forgetting luck: Ignoring random external events that produced the extreme success or failure and attributing everything to internal ability.\n• The researcher's emotional bias: Too much admiration for the success or too much prejudice against the failure distorts the analysis."
     },
     {
       "id": "extreme-case-sampling",
@@ -32200,7 +32360,10 @@
       "domain_tags_zh": [
         "研究洋葱模型",
         "研究策略"
-      ]
+      ],
+      "operational_mechanism_en": "1. Examine the overall distribution to locate its two ends (the top 1% or bottom 1% of a performance indicator). 2. Select the most striking cases for In-depth case studies. 3. Compare the extreme success with the extreme failure (Cross-case comparison) to identify the core causal conditions.",
+      "benchmarks_en": "Regarded as a powerful theory-building method in research on organizational crises, unicorn startups (Unicorns) and breakthrough performance. It should be supported by a thick description of the special context of the case.",
+      "pitfalls_en": "Reviewer trap: Statistically generalizing findings from extreme cases to ordinary ones. Authors must limit their contribution to Analytical Generalization (finding a new theoretical mechanism) and cannot claim that ordinary organizations can simply copy the case."
     },
     {
       "id": "extreme-response-style-ers",
@@ -32345,7 +32508,10 @@
       "domain_tags_zh": [
         "概率论",
         "概率分布"
-      ]
+      ],
+      "operational_mechanism_en": "Mathematical definition: If U ~ χ²(d₁) and V ~ χ²(d₂) are independent, the random variable X = (U / d₁)/(V / d₂) follows an F distribution with two degrees-of-freedom parameters: d₁ (numerator) and d₂ (denominator), written X ~ F(d₁, d₂). It takes only non-negative values (x ≥ 0). As the denominator degrees of freedom d₂ go to infinity, d₁ · F converges to a χ² distribution with d₁ degrees of freedom; and if d₁ = 1, F(1, d₂) is the square of a Student's t variable (F = t²).",
+      "benchmarks_en": "Uses in hypothesis testing: (1) Test the equality of two sample variances (Fisher's F-test); (2) Test the overall significance of a multiple regression (H₀: β₁ = β₂ = ... = β_k = 0); (3) Test joint linear restrictions (Wald F-test) and weak instruments (Weak Instruments First-Stage F > 10 or > 104.7).",
+      "pitfalls_en": "The F test for equal variances is very sensitive to non-normality of the original variables; confusing the numerator degrees of freedom (number of variables or groups compared) with the denominator degrees of freedom (sample size minus the number of parameters)."
     },
     {
       "id": "face-validity",
@@ -33755,7 +33921,10 @@
       "pitfalls_zh": "• 群体思维（Groupthink）或主导参与者（Dominant participant）现象：少数个性强势的成员主导整场讨论，导致其余成员沉默附和。\n• 主持人过度干预：提出诱导性问题、强加个人观点或把讨论变成主持人的个人演讲。\n• 将结果报告成逐一进行的个体访谈：罗列每位参与者的发言，却忽略对成员间交叉互动动态的分析。",
       "domain_tags_zh": [
         "质性数据收集"
-      ]
+      ],
+      "operational_mechanism_en": "Standard organization: (1) Best group size: 6 to 8 participants (too many dilutes the discussion, too few puts pressure on people); (2) Design a Discussion Guide / Question Route that moves from opening questions to transition questions, key questions and closing questions; (3) Moderator's role: Keep time, encourage shy people and restrain dominant ones; (4) Multi-layer data: Audio, video, and an assistant who notes body language and group dynamics.",
+      "benchmarks_en": "• Number of groups: Usually 3 to 6 focus groups for each segment to reach saturation (Krueger & Casey, 2015).\n• Homogeneous within, different between: Members of 1 group should be similar in background/status to avoid power inhibition, while different groups should represent diverse segments.\n• Unit of analysis: The analysis must reflect both individual views and the agreement or division that arises from group interaction.",
+      "pitfalls_en": "• Groupthink or a Dominant participant: A few strong personalities control the discussion while the others silently agree.\n• The moderator interferes too much: Asking leading questions, imposing personal views or turning the discussion into a lecture.\n• Reporting it like a series of individual interviews: Listing each person's answers without analyzing the interaction between members."
     },
     {
       "id": "focus-group-topic-guide",
@@ -33798,7 +33967,10 @@
       "pitfalls_zh": "主持人过于僵化地照本宣科，把讨论变成逐个受访者的问卷式盘问，从而窒息成员间的自然互动；未能有效控制主导型发言者（dominant voices），导致内向成员的观点被淹没。",
       "domain_tags_zh": [
         "质性数据收集"
-      ]
+      ],
+      "operational_mechanism_en": "A 5-part Funnel structure: (1) Introduction: State the purpose and the rules of respect and confidentiality, and break the ice (ice-breaker); (2) Introductory/Transition questions: Lead participants naturally into the topic; (3) Key questions: Take up 60-70% of the time and address the core research questions directly; (4) Probing & Interaction prompts: Encourage debate and comparison between members ('Does anyone see A's point differently?'); (5) Ending questions: Summarize the main themes and ask whether anything has been missed.",
+      "benchmarks_en": "Standards for qualitative research (Krueger & Casey, Morgan): (1) The guide should contain only 10 to 12 short open questions for a 90-minute session; (2) Avoid closed Yes/No questions; (3) Pilot test the guide to check its length and the sensitivity of the questions.",
+      "pitfalls_en": "The moderator follows the script too rigidly, as if interviewing one person at a time, which stifles natural interaction; dominant voices are not controlled, so the views of shy members are lost."
     },
     {
       "id": "forced-ranking-scale",
@@ -34072,7 +34244,9 @@
       "pitfalls_zh": "将 FDA 简化为单纯的结构主义语言学分析（词频统计或句法分析）；将权力误解为单向的负面压迫（福柯强调权力具有生产性 productive power，它同时生产知识与欲望）。",
       "domain_tags_zh": [
         "话语分析"
-      ]
+      ],
+      "benchmarks_en": "Standards for qualitative papers in Q1 journals: (1) Collect varied institutional texts (laws, treatment guidelines, policy minutes, spatial architecture); (2) Analyze in depth the link between 'power and knowledge' (knowledge is never neutral and always serves power structures); (3) Show rigorous epistemological reflexivity about the author's own discursive position.",
+      "pitfalls_en": "Reducing FDA to structural linguistic analysis (counting words or analyzing syntax); seeing power only as one-sided repression (Foucault insists that power is productive power, which generates knowledge and desire)."
     },
     {
       "id": "framework-analysis-ritchie-spencer",
@@ -34117,7 +34291,9 @@
       "pitfalls_zh": "过度僵化地死守先验框架而错失田野中自然涌现的新主题；在将数据填入矩阵时过度缩写概括，导致丧失语境深度与受访者叙述的情感细微差别。",
       "domain_tags_zh": [
         "应用质性研究"
-      ]
+      ],
+      "benchmarks_en": "Standards for applied qualitative papers: (1) The Charting matrix provides transparency and lets any expert trace a conclusion back to each participant's original words (a clear audit trail); (2) It supports effective teamwork between several coders; (3) It gives specific, well-grounded policy recommendations.",
+      "pitfalls_en": "Clinging to the a priori framework and ignoring new themes from the field; summarizing data in the matrix so briefly that contextual depth and emotional nuance are lost."
     },
     {
       "id": "framing-effect-in-behavioral-experiments",
@@ -34415,7 +34591,9 @@
       "pitfalls_zh": "仅观察到前台空间便仓促断定那就是组织的全部现实；或研究者身份暴露导致后台空间瞬间异化为新的前台表演场地。",
       "domain_tags_zh": [
         "社会学方法论"
-      ]
+      ],
+      "benchmarks_en": "Standards for Q1 organizational ethnography and sociology: (1) Thick description that brings out the dramatic contrast between the two spaces; (2) Analyze how the backstage boundary is protected from outsiders; (3) Strict ethical confidentiality (do not reveal the identity of backstage actors in a way that harms their work).",
+      "pitfalls_en": "Observing only the frontstage but rushing to conclude that it is the whole reality of the organization; or being recognized as a researcher, so that the backstage immediately becomes a new frontstage performance."
     },
     {
       "id": "full-information-maximum-likelihood-fiml",
@@ -37723,7 +37901,9 @@
       "pitfalls_zh": "将三角互证滥用为多种方法的机械堆砌，缺乏贯穿始终的理论主线；误以为三角互证能够自动消除研究中的所有误差。",
       "domain_tags_zh": [
         "定性方法论"
-      ]
+      ],
+      "benchmarks_en": "Flick's 4-level integration system: (1) Triangulation of Data and Context; (2) Triangulation of data collection methods; (3) Triangulation of interpretive Theories; (4) Epistemological triangulation. You must explain the added value (Epistemic surplus) of the combination compared with a single method.",
+      "pitfalls_en": "Using triangulation as a mechanical pile of methods with no theoretical thread to connect them; believing that triangulation will automatically remove every error in the study."
     },
     {
       "id": "he-thong-toan-dien-cac-nguy-co-de-doa-threats-to-validity",
@@ -39048,7 +39228,10 @@
       "pitfalls_zh": "• 预设性挑选（cherry-picking）：研究者仅挑出符合个人预期或假设的话语而忽视其他陈述。\n• 过早删减数据：在尚未全面理解参与者语境的情况下，于首遍阅读时便仓促合并或裁剪数据。\n• 将水平化与定量编码混淆：去统计词语出现频次，而非评估陈述的现象学意义价值。",
       "domain_tags_zh": [
         "现象学方法"
-      ]
+      ],
+      "operational_mechanism_en": "Horizonalization has 4 technical steps: (1) Review the whole text and extract every statement related to the experience of the phenomenon; (2) Place all statements on one plane with equal weight (treat every statement as having equal value); (3) Apply 2 tests to find the invariant constituents: (a) Does the statement contain a moment of the experience that is necessary for understanding it? (b) Can it be abstracted and labeled without losing its original meaning?; (4) Remove statements that repeat, are vague or fall outside the phenomenon, and keep the final list of horizons of meaning.",
+      "benchmarks_en": "• Full coverage: Do not leave out any statement at the initial stage, before Moustakas's 2 tests are applied.\n• Audit evidence: Keep a Horizonalization Matrix that shows the original statement, the reason for keeping or removing it, and the corresponding meaning unit.\n• No initial hierarchy: Do not divide statements into 'main' and 'minor' ideas by frequency at this step.",
+      "pitfalls_en": "• Cherry-picking: The researcher selects only statements that match personal expectations or hypotheses and ignores the rest.\n• Removing data too early: Hastily merging or trimming the data at the first reading, before the participant's context is fully understood.\n• Confusing Horizonalization with quantitative coding: Counting words instead of judging the phenomenological meaning of a statement."
     },
     {
       "id": "hot-paper-esi-top-01",
@@ -39748,7 +39931,10 @@
       "domain_tags_zh": [
         "科研诚信",
         "认识论"
-      ]
+      ],
+      "operational_mechanism_en": "1. Discovery versus testing: In exploratory research, generating hypotheses from data is entirely legitimate and encouraged (Induction/Abduction). 2. Where misconduct begins: When authors present that exploration as formal deductive testing and so mislead readers about the significance level of the tests. 3. Verification through the Audit trail and the timeline of data collection.",
+      "benchmarks_en": "Leading journals (JAP, SMJ) ask authors to separate clearly in the paper the formal a priori tests (Confirmatory / Planned analyses) from the additional exploratory analyses (Exploratory / Post-hoc analyses).",
+      "pitfalls_en": "Reviewer trap: Presenting exploratory results found after the regression as if they were the original research aims; reviewers will question the inflated risk of type I error and ask for cross-validation on an independent data set."
     },
     {
       "id": "hypothetico-deductive-method",
@@ -40500,7 +40686,10 @@
       "pitfalls_zh": "• 滥用导致编码变成冗长引文：整段截取复杂长句作为编码，而非提炼最精辟的 1 至 3 个关键词。\n• 停留在字面表层而未概念化：堆砌数百个零散的原话编码，却未能剖析其背后的隐喻意义与理论结构。\n• 不当模仿受访者语言：脱离文化语境生硬使用原话编码，导致分析显得冒犯或不尊重参与者。",
       "domain_tags_zh": [
         "质性编码"
-      ]
+      ],
+      "operational_mechanism_en": "Steps: (1) Read the interview transcript or fieldnotes closely; (2) Mark striking, vivid or emotional expressions, or insider terms (indigenous terms / insider jargon) that participants use to describe their world; (3) Put the expression in quotation marks and use it as the code name (for example, 'just getting through the day', 'completely burned out', 'gritting my teeth and bearing it'); (4) Use these In-Vivo codes as seeds for theoretical analysis in later cycles.",
+      "benchmarks_en": "• Clear quotation marks: All In-Vivo codes must be in quotation marks to distinguish them from the researcher's own codes.\n• Preferred for particular groups: Extremely suitable for children, teenagers, subcultures, disadvantaged communities or occupational groups with their own slang.\n• A bridge to theoretical concepts: In-Vivo codes from cycle 1 must be developed and linked to more abstract categories in cycle 2.",
+      "pitfalls_en": "• Turning codes into long quotations: Using a whole complex sentence as a code instead of distilling the 1-3 most telling words.\n• Staying on the surface of the words: Leaving hundreds of separate In-Vivo codes without analyzing their metaphorical meaning and theoretical structure.\n• Awkward imitation of participants' language: Using In-Vivo codes in the wrong cultural context makes the analysis offensive or disrespectful to participants."
     },
     {
       "id": "incidence-vs-prevalence",
@@ -42346,7 +42535,10 @@
       "pitfalls_zh": "审稿陷阱：在两个完全独立的章节中分别汇报两种方法的结果，而缺乏任何解释层面的整合部分；审稿人往往会质疑为何不将其拆分为两篇独立的论文。",
       "domain_tags_zh": [
         "混合方法整合"
-      ]
+      ],
+      "operational_mechanism_en": "1. Weaving approach: Present quantitative and qualitative findings together, theme by theme or hypothesis by hypothesis. 2. Joint Display: A visual matrix with 3 main columns: Column 1 has the quantitative statistics (beta coefficients, p-values); Column 2 has the matching qualitative evidence (verbatim quotations); Column 3 has the integrated Metainference.",
+      "benchmarks_en": "Recognized as Best practice in the Annals of Family Medicine and JMMR. A Joint Display lets readers and reviewers see the link between the two methods on a single page.",
+      "pitfalls_en": "Reviewer trap: Presenting the two methods in entirely separate chapters with no integrated interpretation; reviewers will ask why they were not published as two independent papers."
     },
     {
       "id": "integration-at-the-level-of-methods",
@@ -44118,7 +44310,9 @@
       "pitfalls_zh": "仅由一人完成全部数据编码，再交由第二人草草浏览并签字确认；未报告编码员间一致性指标。",
       "domain_tags_zh": [
         "研究严谨性"
-      ]
+      ],
+      "benchmarks_en": "Standard procedure: (1) Independent coding: At least 2 researchers separately code a sample of the data (usually 10–20% of the transcripts); (2) Agreement: Compute Cohen's κ or the Holsti Index (κ ≥ 0.70 or % agreement ≥ 80%); (3) Hold a Consensus meeting to resolve disagreements and settle the final coding tree.",
+      "pitfalls_en": "One person codes all the data and a second person skims it and signs in agreement; Inter-coder agreement is not reported."
     },
     {
       "id": "ipd",
@@ -49758,7 +49952,10 @@
       "pitfalls_zh": "• 无控制的盲目差异：未依据有意义的理论维度，而是随意挑选彼此不同的案例。\n• 忽视共同发现：仅聚焦于描述案例之间的差异，未能提炼出跨案例的贯穿性主题（cross-cutting themes）。\n• 样本量过小无法填满矩阵单元格：设定了 5 个差异维度却仅访谈 6 人，导致各极端类型未能得到充分考察。",
       "domain_tags_zh": [
         "质性抽样"
-      ]
+      ],
+      "operational_mechanism_en": "Steps: (1) Define in advance the most important dimensions of variation for the research question; (2) Set up a Sampling Grid that covers the different extremes; (3) Recruit at least one case for each extreme cell of the grid; (4) Collect and analyze the data to look for two layers of findings: (a) Rich, detailed descriptions that are unique to each case; (b) Core themes that run through all cases.",
+      "benchmarks_en": "• Build a Variation Matrix: Show the dimensions of variation that were used to select participants.\n• Value of converging patterns: Themes that appear across all the diverse cases are regarded as the strongest evidence about the nature of the phenomenon.\n• Sample size: Usually larger than in other qualitative sampling (often 15 to 30 participants or 6 to 10 cases) to cover the extremes.",
+      "pitfalls_en": "• Uncontrolled variation: Choosing different cases at random without theoretically meaningful dimensions.\n• Forgetting common findings: Describing only the differences between cases and failing to distill cross-cutting themes.\n• A sample too small to fill the grid: Setting 5 dimensions of variation but interviewing only 6 people, so that the extremes are not properly covered."
     },
     {
       "id": "mccrary-density-test",
@@ -50834,7 +51031,10 @@
       "pitfalls_zh": "• 怠于撰写备忘录：仅在软件（如 NVivo、ATLAS.ti）中进行机械编码而不写备忘录，导致分析停留在对数据的整齐归档层面，无法升华出理论。\n• 将备忘录混同于访谈摘要：将备忘录写成对受访者原话的内容摘要，而非剖析其言论背后的理论意涵。\n• 事后补写备忘录（retrospective memoing）：在全部研究结束后才为了应付评审而“补写”备忘录，丧失了研究的真实性以及关键认知转折的痕迹。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "Glaser's (1978) principles for writing Memos: (1) Priority of Memos: When a theoretical idea flashes up, stop coding and write a Memo immediately; (2) Freedom of form: Write freely without worrying about grammar or style; (3) Growth: Memos develop from initial Memos (describing codes) to advanced Memos (comparing categories) and integrative theoretical Memos (building the model); (4) Sorting Memos before writing the report.",
+      "benchmarks_en": "• A separate Memo archive: Keep a file of dozens to hundreds of dated Memos with links to their codes.\n• Essential audit evidence: Thesis committees and Q1 reviewers may ask to see Memo excerpts to judge the originality of the theory.\n• Rising abstraction: Memos must show the leap from describing participants' behavior to conceptualizing the nature of the phenomenon.",
+      "pitfalls_en": "• Neglecting Memos: Coding mechanically in software (NVivo, ATLAS.ti) without writing Memos, so that the analysis stops at tidy data and no theory ever emerges.\n• Confusing Memos with interview summaries: Writing a summary of what the participant said instead of analyzing its theoretical meaning.\n• Retrospective memoing: Writing Memos 'after the fact' to satisfy the committee, which loses the authenticity and turning points of the research."
     },
     {
       "id": "mental-accounting-theory",
@@ -50973,7 +51173,10 @@
       "pitfalls_zh": "审稿常见陷阱：“肤浅的主题汇总”（Superficial thematic aggregation）——仅重新罗列各原始论文的主题而未开展实质性的转译分析；此类论文常被批评为单纯的文献摘要，而非真正意义上的元民族志研究。",
       "domain_tags_zh": [
         "质性综合"
-      ]
+      ],
+      "operational_mechanism_en": "1. Noblit & Hare's seven steps: (1) Getting started; (2) Deciding what is relevant; (3) Reading the studies; (4) Determining how the studies are related; (5) Translating studies into one another; (6) Synthesizing translations; (7) Expressing the synthesis. 2. Three forms of translation: (A) Reciprocal translation (the studies have similar findings); (B) Refutational translation (the studies contradict each other); (C) Lines-of-argument synthesis (creates a new overarching theory).",
+      "benchmarks_en": "Follow the eMERGe reporting guidance for meta-ethnography (France et al., 2019). Distinguish clearly between First-order constructs (level 1: participants' words), Second-order constructs (level 2: the original authors' interpretation) and Third-order constructs (level 3: new theory created by the meta-ethnography).",
+      "pitfalls_en": "Reviewer trap: 'Superficial thematic aggregation'. Merely listing the themes of the original papers without real translation; the paper will be criticized as a simple summary and not a true Meta-Ethnography."
     },
     {
       "id": "meta-ethnography-noblit-hare",
@@ -51018,7 +51221,10 @@
       "pitfalls_zh": "审稿常见陷阱：忽略包含矛盾发现的研究（Refutational findings）。仅筛选结论一致的研究会削弱批判性价值，并降低综合结论的可信度。",
       "domain_tags_zh": [
         "质性综合"
-      ]
+      ],
+      "operational_mechanism_en": "1. Make a matrix that extracts the Key metaphors and concepts of each paper. 2. Compare the studies pair by pair (Constant comparative translation): Place the findings of study 1 beside study 2 to see how one concept explains the other. 3. Develop a Lines-of-argument model that explains the whole picture.",
+      "benchmarks_en": "One of the most cited methods of qualitative synthesis in the world. Evaluation criteria: The coherence and depth of the Third-order conceptual model (level 3).",
+      "pitfalls_en": "Reviewer trap: Leaving out studies with contradictory findings (Refutational findings). Selecting only studies that agree removes the critical value of the synthesis and weakens its credibility."
     },
     {
       "id": "meta-regression",
@@ -51111,7 +51317,10 @@
       "pitfalls_zh": "审稿常见陷阱：“缺乏整合”（Lack of integration）——定量与质性部分各自独立报告，最后仅给出笼统结论，未专设元推论讨论以剖析两股数据的互补机制或消解二者之间的矛盾。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "1. Producing metainferences: (A) Draw independent quantitative inferences; (B) Draw independent qualitative inferences; (C) Integrate them in a Joint Display to see whether the two sources show Confirmation, Expansion, or Discordance / Divergence. 2. Judge the quality of the metainferences with the Inference Quality Framework (Design Quality and Interpretive Rigor).",
+      "benchmarks_en": "The main measure of the added value of a mixed methods paper in international Q1 journals (such as the Journal of Mixed Methods Research - JMMR). Without real metainferences, the work is judged to be 'two half studies joined together'.",
+      "pitfalls_en": "Reviewer trap: 'Lack of integration'. Reporting the quantitative part, the qualitative part and a general conclusion separately, with no discussion of Metainferences that explains how the two data streams support or contradict each other."
     },
     {
       "id": "method-of-data-collection",
@@ -54251,7 +54460,10 @@
       "pitfalls_zh": "• 沦为天真的故事抄录：仅原封不动地照搬受访者口述内容，缺乏对话语结构或背后社会学意义的深度分析。\n• 忽视时间与空间维度：将完整故事拆解成零碎的主题标签，破坏人生历程的整体性。\n• 操纵受访者故事的风险：研究者按个人成见进行“再叙事”（restorying），从而扭曲参与者的核心信息。",
       "domain_tags_zh": [
         "研究设计 (Creswell)"
-      ]
+      ],
+      "operational_mechanism_en": "The Three-Dimensional Narrative Inquiry Space (Clandinin & Connelly, 2000), with 3 dimensions: (1) Interaction (personal and social): Consider inner feelings and hopes together with social relationships; (2) Continuity (past, present, future): Trace the movement from past to present and towards the future; (3) Situation (place): Locate the story in a specific place. Riessman's (2008) four methods of narrative analysis: Thematic, Structural, Dialogic/Performative, and Visual.",
+      "benchmarks_en": "• Restorying Protocol: The researcher collects separate stories and reconstructs them into a coherent chronological order.\n• Use all 3 dimensions of the narrative space (Interaction, Continuity, Situation).\n• An intensive sample: Usually 1 to 5 individuals with a life story or a profound turning point (epiphanies / turning points).",
+      "pitfalls_en": "• A naive copy of the story: Reproducing the participant's words without analyzing the discourse structure or the social meaning behind them.\n• Forgetting time and place: Cutting the story into small themes and losing the wholeness of the life course.\n• The risk of manipulating the story: The researcher's restorying follows personal bias and distorts the participant's core message."
     },
     {
       "id": "natural-direct-effect-nde",
@@ -54583,7 +54795,9 @@
       "pitfalls_zh": "仅因持相反观点的访谈案例会让原本看似工整漂亮的模型变得复杂，便将其隐瞒或剔除；这是严重违背质性研究诚信原则的行为。",
       "domain_tags_zh": [
         "质性研究严谨性"
-      ]
+      ],
+      "benchmarks_en": "Procedure of Kidder (1981) and Lincoln & Guba (1985): When a deviant case does not fit the initial hypothesis, the author MUST adjust the definition of the concept or revise the theoretical model, then check the new model against all previous cases. Repeat until no negative case remains.",
+      "pitfalls_en": "Hiding or removing interviews with opposing views only because they complicate the author's neat model; this seriously violates research integrity in qualitative work."
     },
     {
       "id": "netnography",
@@ -54631,7 +54845,10 @@
       "pitfalls_zh": "• 将网络民族志与大数据爬取混为一谈：用软件扫描数千条帖子只做词频统计却毫无文化沉浸，完全丧失民族志本质。\n• 严重伦理违规：在敏感群体中直接公开截图，导致真实用户身份暴露。\n• 忽视虚拟文化语境：将玩笑、反讽（sarcasm）或模因文化机械地按字面意思解读。",
       "domain_tags_zh": [
         "数字质性方法"
-      ]
+      ],
+      "operational_mechanism_en": "Kozinets's (2020) 6-stage process: (1) Initiation: Define the question and a suitable online community; (2) Investigation: Enter the online community and define your role; (3) Immersion & Data collection: Combine 3 data sources: public Archival data (posts, comments, images/videos), Elicited data (direct online conversation with members), and the researcher's digital Fieldnotes; (4) Analysis & Interpretation: Combine manual coding with text analysis tools; (5) Ethics: Ask permission, protect privacy and anonymize posts; (6) Representation (writing the report).",
+      "benchmarks_en": "• Follow Kozinets's digital ethics strictly: Announce the researcher's presence in the community, or fully anonymize usernames and wording so that they cannot be traced through search engines.\n• Netnographic Immersion: A reflexive diary must show that the researcher took part in community life and did not merely use a bot for data scraping.\n• Multimodal Data: Analyze text, emojis, memes and short videos.",
+      "pitfalls_en": "• Confusing Netnography with big data scraping: Using software to collect thousands of posts and count words without cultural immersion loses its ethnographic nature.\n• Serious ethical violations: Publishing screenshots from sensitive groups and exposing users' real identities.\n• Ignoring the online culture: Reading jokes, sarcasm or memes literally."
     },
     {
       "id": "network-homophily-birds-of-a-feather",
@@ -56690,7 +56907,10 @@
       "pitfalls_zh": "• 宏观过度编码：给整整一页文本仅赋予一个笼统的大标签，导致大量微观细节流失。\n• 过度碎片化编码（只拆不合）：为每个单词机械生成成百上千个零碎代码，却无力将其归类整合为有意义的范畴。\n• 过早套用既定理论框架：仅读数行便急于使用知名学术概念贴标签，而非让数据本身发声。",
       "domain_tags_zh": [
         "定性方法论"
-      ]
+      ],
+      "operational_mechanism_en": "Three levels of open coding: (1) Line-by-line analysis - the most detailed; (2) Sentence/Paragraph analysis; (3) Whole-document analysis. For each passage the researcher keeps asking: 'What is this data about?' and 'What does this phenomenon represent?'. Similar codes are then grouped into initial Categories, with their Properties and Dimensions identified.",
+      "benchmarks_en": "• Fully open: Not bound by any existing code list (no pre-existing codebook).\n• Close-to-data: Open codes must faithfully reflect the original words and context.\n• Open Coding Codebook: Record a detailed definition of each open code to keep later interviews consistent.",
+      "pitfalls_en": "• Macro-coding: Attaching one huge code to a whole page, so that all micro detail is lost.\n• Hyper-coding without synthesis: Producing thousands of tiny codes for single words but being unable to sort them into meaningful categories.\n• Framing too early: Reading a few lines and rushing to label them with famous academic concepts instead of letting the data speak."
     },
     {
       "id": "open-peer-review",
@@ -58300,7 +58520,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "The two data streams are collected independently, and neither depends on the results of the other. Integration takes place mainly at the interpretation stage through a joint display that sets each qualitative theme directly against the corresponding statistical result.",
+      "benchmarks_en": "The quantitative and qualitative samples must come from the same target population or be clearly linked; use a Joint Display to classify the results as convergence, complementarity or dissonance; follow the mixed methods reporting standards (MMARS).",
+      "pitfalls_en": "Collecting two data sets in parallel but reporting them as two separate small studies without real integration; avoiding discordant findings, or not explaining them properly, instead of using the divergence to extend the theory; using a qualitative sample too small to reach saturation."
     },
     {
       "id": "parallel-multiple-mediation",
@@ -58539,7 +58762,10 @@
       "pitfalls_zh": "仅报告简约解而忽略中间解，导致接受不合常理的反事实假设（untenable counterfactuals）；将核心条件与必要条件（necessary condition，须在构建真值表前独立检验且满足一致性 >= 0.90）混为一谈。",
       "domain_tags_zh": [
         "组态分析"
-      ]
+      ],
+      "operational_mechanism_en": "The parsimonious solution isolates the core causal conditions, those that cannot be removed from any configuration leading to the outcome. Comparing the Parsimonious Solution with the Intermediate Solution is the required step for separating core conditions (in both solutions) from peripheral conditions (only in the intermediate solution).",
+      "benchmarks_en": "Solution coverage > 0.25 - 0.50; solution consistency >= 0.80 or 0.85; present the parsimonious solution alongside the intermediate one in a Fiss (2011) configuration table, with large circles for core conditions and small circles for peripheral conditions.",
+      "pitfalls_en": "Reporting only the parsimonious solution and omitting the intermediate one, and so accepting untenable counterfactuals; confusing core conditions with necessary conditions (which must be tested separately, with consistency >= 0.90, before the truth table is built)."
     },
     {
       "id": "parsimony-occams-razor",
@@ -58870,7 +59096,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "Its forms are: (1) Transcript checking; (2) Synthesized member checking - participants read a summary of the thematic analysis and comment on it; (3) A focus group after the study. Participants may correct misunderstood statements, add missing context, or withdraw sensitive statements.",
+      "benchmarks_en": "Regarded as a leading technique for establishing credibility under Lincoln & Guba (1985); record the response rate of participants (at least 30-50% should give thoughtful feedback); report transparently where participants and researchers disagreed and how this was resolved in the final report.",
+      "pitfalls_en": "Sending a full manuscript packed with academic terms that participants cannot assess; assuming that participants always fully understand the wider social structures analyzed in the study (researchers must keep their critical analytic view); participants changing their statements because they fear social consequences or because their views have changed over time."
     },
     {
       "id": "participants-perceptions",
@@ -58918,7 +59147,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "They are collected through open questions in in-depth interviews, narratives or reflexive diaries. During analysis, the researcher uses bracketing / epoché to set personal preconceptions aside and In Vivo coding (the participants' own words) to preserve the insider's view before raising it to analytic concepts (etic categories).",
+      "benchmarks_en": "Verbatim quotations must be thick and rich and take a fair share of the results section; show consistency between participants' words and the generalized themes; distinguish clearly between how participants perceive the phenomenon and how academic theory explains it.",
+      "pitfalls_en": "Imposing the researcher's framework or predefined codes (etic imposition) and crushing the participants' own voice; quoting isolated sentences outside their cultural and conversational context (decontextualization); treating participants' perceptions as the only objective truth instead of a subjective structure of meaning."
     },
     {
       "id": "participants-perceptions-1883",
@@ -58967,7 +59199,10 @@
       "domain_tags_zh": [
         "商业研究",
         "实验研究"
-      ]
+      ],
+      "operational_mechanism_en": "The researcher enters the deep layer of experience by analyzing the metaphors, emotional rhythm and meaningful silences in personal narratives. The hermeneutic circle is used to move continually between the details of each statement and the overall meaning of the lived experience.",
+      "benchmarks_en": "Achieve a 'thick phenomenological description'; show the basic existential dimensions: lived space (spatiality), lived body (corporeality), lived time (temporality) and lived human relation (relationality); report the co-construction of meaning.",
+      "pitfalls_en": "Turning an account of lived experience into a dry experimental psychology report; ignoring how the researcher's presence (reflexivity) influences the way participants interpret their stories; staying on the surface of the words without reaching the essence of the phenomenon."
     },
     {
       "id": "participatory-action-research-par",
@@ -59013,7 +59248,10 @@
       "pitfalls_zh": "流于形式主义的象征性参与（tokenistic participation）——学术研究者仍牢牢掌控主导权，仅将社区作为获取数据的工具；未能预见社区内部不同利益群体之间可能爆发的权力冲突；方法论严谨性不足，致使研究被批评为社会运动而非科学研究。",
       "domain_tags_zh": [
         "行动研究"
-      ]
+      ],
+      "operational_mechanism_en": "It follows an iterative cyclical spiral: Plan -> Act -> Observe -> Reflect. PAR stresses the democratization of knowledge and the empowerment of disadvantaged or forgotten groups.",
+      "benchmarks_en": "The degree of community co-ownership; clear evidence of practical impact and specific local social change; an ethical agreement on shared benefits and authorship (equitable authorship / community protocols) that meets the standards of participatory research.",
+      "pitfalls_en": "Tokenistic participation - the academic researcher keeps full control and uses the community only for data; unexpected power conflicts between interest groups within the community; weak methodological rigor, so that the work is criticized as a social movement and not research."
     },
     {
       "id": "participatory-worldview",
@@ -59301,7 +59539,10 @@
       "pitfalls_zh": "• 数据尚未成熟时强行归类：在缺乏坚实联系证据的情况下将一轮编码硬塞入人为的模式组别。\n• 流失异质性细节：过度沉迷于寻找共性模式而舍弃蕴含重要价值的异常/偏离编码（deviant codes）。\n• 过早固化模式框架：当新访谈数据出现与预期规律相悖的证据时，拒绝修正既有模式编码。",
       "domain_tags_zh": [
         "质性编码"
-      ]
+      ],
+      "operational_mechanism_en": "Pattern codes usually fall into 4 groups: (1) Causes/Explanations - why something happens; (2) Relationships among people; (3) Theoretical constructs; (4) Broad patterns of action. The researcher reviews all cycle 1 codes, looks for functional similarity and assigns a Pattern code with a memo that explains the linking pattern.",
+      "benchmarks_en": "• Strong condensation: Reduce hundreds of first-cycle codes to about 10 to 25 core Pattern codes.\n• Explanatory power: A pattern code must explain not only 'what' but also 'why' and 'following which pattern'.\n• A direct basis for Data Displays and Network Models.",
+      "pitfalls_en": "• Forced grouping before the data are ready: Pushing first-cycle codes into artificial patterns without close supporting evidence.\n• Losing divergent nuances: Being so eager to find common patterns that valuable deviant codes are thrown away.\n• Freezing patterns too early: Refusing to revise a Pattern code when new interviews contradict the expected pattern."
     },
     {
       "id": "pattern-matching",
@@ -59582,7 +59823,9 @@
       "pitfalls_zh": "选择只会附和称赞的同事（使复盘流于形式、沦为无效社交）；未留存书面工作纪要，无法在评审与答辩中提供可验证的审计证据。",
       "domain_tags_zh": [
         "质性研究严谨性"
-      ]
+      ],
+      "benchmarks_en": "Procedure: (1) Choose a peer who can criticize objectively; (2) Hold regular meetings throughout data collection, coding and model building; (3) Write Peer Debriefing Notes that record the questions, contradictions and changes to the analysis, and add them to the audit file.",
+      "pitfalls_en": "Choosing a colleague who only nods and praises (so the debriefing becomes an empty courtesy); keeping no notes to show the committee."
     },
     {
       "id": "per-protocol-analysis",
@@ -59770,7 +60013,9 @@
       "pitfalls_zh": "过早闭合的认知陷阱（Premature closure）：受初始成见驱动，仓促将观察聚焦于少数细枝末节，而忽视田野中新涌现的意外现象。",
       "domain_tags_zh": [
         "质性研究严谨性"
-      ]
+      ],
+      "benchmarks_en": "Fieldnotes must show the move from (1) initial Descriptive observation to (2) Focused observation and finally (3) Selective observation, which clarifies the key structural relationships.",
+      "pitfalls_en": "Premature closure: Focusing too soon on a few small details because of initial preconceptions and ignoring new, unexpected phenomena in the field."
     },
     {
       "id": "person",
@@ -59818,7 +60063,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "Instead of collecting from one homogeneous group, the researcher collects across levels: (1) Interview individuals; (2) Observe interaction in focus groups; (3) Examine collective decisions or policies at the organizational/community level, to offset the self-interested bias of any single group.",
+      "benchmarks_en": "Show clearly that at least 2 to 3 different levels of people are present in the sampling matrix; compare findings across levels to analyze convergence or conflict; improve the credibility and transferability of qualitative research.",
+      "pitfalls_en": "Collecting data from people at different levels but analyzing them as one homogeneous data set without separating levels of power and context; focusing only on leaders/managers and ignoring the voice of front-line staff (elite bias)."
     },
     {
       "id": "pesaran-cross-sectional-dependence-test-cd-test",
@@ -60260,7 +60508,10 @@
       "pitfalls_zh": "研究者越俎代庖地替参与者挑选照片或拟定标题（剥夺社区发声权）；未取得书面知情同意即拍摄并公开敏感场景身份信息（违背研究伦理）；将Photovoice沦为表面化的摄影活动而缺乏严谨的质性主题分析。",
       "domain_tags_zh": [
         "参与式质性研究"
-      ]
+      ],
+      "operational_mechanism_en": "Steps: Training in photography and ethics -> Taking photos on the research topic -> Reflective group discussion with the standard SHOwED questions: (1) What do you See?; (2) What is really Happening?; (3) How does it relate to Our lives?; (4) Why does this problem exist?; (5) What can we Do to improve it (Empower/Do)?; then a public photo exhibition with policymakers.",
+      "benchmarks_en": "Ensure 100% active participation of community members in choosing and captioning the photos; follow strict visual ethics on privacy and the consent of people who appear in the photos; achieve specific community advocacy impact.",
+      "pitfalls_en": "The researcher chooses or titles photos for participants (taking away the community's voice); photographing sensitive situations without written consent to disclose identity; turning Photovoice into a superficial photography activity without rigorous qualitative thematic analysis."
     },
     {
       "id": "physical-access",
@@ -60309,7 +60560,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "It is achieved through multi-level negotiation: prepare an official letter from the university or institute, a non-threatening summary of the proposal, a data confidentiality agreement (NDA), and a promise to share a useful management report with the organization. Physical access must come before deeper cognitive access.",
+      "benchmarks_en": "A formal institutional access agreement / gatekeeper consent; trust built with local gatekeepers; compliance with safety rules and the organizational culture at the site.",
+      "pitfalls_en": "Confusing physical access (getting into the company) with cognitive access (employees openly sharing the truth) - being present but isolated or closely watched yields worthless surface data; being steered by the gatekeeper to areas or people 'prepared in advance' (showcase bias)."
     },
     {
       "id": "physical-traces-vet-tich-vat-ly",
@@ -60357,7 +60611,10 @@
       "domain_tags_zh": [
         "三角互证",
         "社会学研究方法"
-      ]
+      ],
+      "operational_mechanism_en": "There are two main groups of physical indicators: (1) Erosion measures - the wear on museum floor tiles shows visitors' interest in each painting, or the wear on the pages of library books; (2) Accretion measures - the build-up of litter, fingerprints on display glass, or paint marks.",
+      "benchmarks_en": "Reactive bias is largely avoided (zero Hawthorne effect / no reactive bias) because people do not know that their behavior is being measured; often used as an independent source of triangulation to cross-check interviews or self-report surveys; ethically acceptable because only public traces are observed.",
+      "pitfalls_en": "Misreading the cause of a trace (for example, tiles worn by repeated cleaning and not by crowds of visitors); weather and natural decay distort the traces; inference is limited without other methods of data collection."
     },
     {
       "id": "pick-a-point-approach-spotlight-analysis",
@@ -61458,7 +61715,10 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "In qualitative research, postmodernism deconstructs claims to absolute truth and power, listens to marginalized voices, uses critical discourse analysis, and promotes hyper-reflexivity about the researcher's role in imposing structure on participants' stories.",
+      "benchmarks_en": "Deconstruction of power and discourse is present; the researcher's social position is clearly recognized (positionality and reflexivity); contradictions, gaps and multiple meanings in the data are accepted and not forced into one unified framework.",
+      "pitfalls_en": "Falling into epistemic nihilism / extreme relativism, which denies objective reality altogether and robs the research of practical use; using obscure abstract language to hide a lack of methodological rigor; turning the research into a purely literary essay."
     },
     {
       "id": "postpositivist-perspective",
@@ -61847,7 +62107,10 @@
       "domain_tags_zh": [
         "商业研究",
         "实验研究"
-      ]
+      ],
+      "operational_mechanism_en": "The flaw in the One-Group Pretest-Posttest: The change O2 - O1 is threatened by: (a) History (outside events between O1 and O2); (b) Natural maturation of participants; (c) The testing effect (participants remember the questions from O1 and do better at O2); (d) Instrument decay. Use it only for pilot exploration to check whether the intervention procedure is feasible.",
+      "benchmarks_en": "• Acceptable only in small Feasibility / Pilot studies.\n• State the limitations honestly: Authors must acknowledge the pre-experimental nature of the design and must not make firm causal claims.\n• A stepping stone to funding for a full RCT or Quasi-experiment.",
+      "pitfalls_en": "• Claiming that a drug or training program works on the basis of a One-Group Pretest-Posttest: Asserting effectiveness without a control group is a serious methodological error.\n• Presenting a pre-experiment as a true experiment: Using a misleading title to hide the lack of a randomized control group.\n• Ignoring the Testing effect and the placebo effect."
     },
     {
       "id": "pre-registration-of-research-plans",
@@ -62182,7 +62445,10 @@
       "pitfalls_zh": "将“preference”误解为说话人的个人心理偏好而非规范性的语言结构特征；转写粗糙而忽略作为非偏好行为核心标识的迟疑停顿；脱离序列互动语境（sequential context）孤立地解读话语意义。",
       "domain_tags_zh": [
         "质性研究严谨性"
-      ]
+      ],
+      "operational_mechanism_en": "It does not reflect personal psychological wishes but the formal structure of talk: Preferred actions (such as accepting an invitation or agreeing) have a simple structure and come at once without a gap; dispreferred actions (such as declining or disagreeing) have a complex structure, with pauses, fillers (well, uhm), apologies and explanations (accounts).",
+      "benchmarks_en": "Use the Jefferson Transcription System (recording silences in tenths of a second, rising and falling intonation, breathing); identify the micro-structure of dispreferred turns accurately; show how speakers protect social face (facework) through the structure of talk.",
+      "pitfalls_en": "Misunderstanding 'preference' as the speaker's personal liking instead of a normative structural feature of talk; careless transcription that omits the hesitant pauses that are the key sign of dispreferred action; interpreting an utterance outside its sequential context."
     },
     {
       "id": "preferred-reporting-items-for-systematic-reviews-and-meta-analyses",
@@ -62747,7 +63013,10 @@
       "pitfalls_zh": "提出带有引导或暗示倾向的问题（leading probes，如“您当时是不是感到非常愤怒？”）；过早打断受访者导致自然叙事中断；过度反复追问“为什么”（Why），使受访者产生被审讯感或心理防御。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "Probes fall into specialised types: (1) Clarification probes ('Could you say more about what you mean by the phrase...?'); (2) Detail probes ('Who was present at the time?', 'What happened next?'); (3) Elaboration probes for feelings and meaning ('How did that make you feel?'); (4) Silent probes (staying silent and listening for 3-5 seconds so that the participant continues the narrative).",
+      "benchmarks_en": "Keep probes neutral (non-leading probes); do not impose views or show a judgemental attitude towards the participant's responses; use probes to turn short, surface-level answers into rich descriptive data ('thick descriptions') that support in-depth thematic analysis.",
+      "pitfalls_en": "Using leading probes that suggest an answer (for example: 'You must have felt very upset, didn't you?'); interrupting the participant too early and breaking the natural flow; overusing 'Why' questions, which can make participants feel interrogated or psychologically defensive."
     },
     {
       "id": "process-coding",
@@ -62795,7 +63064,10 @@
       "pitfalls_zh": "• 静态名词化（Nominalization）：将生动动态的行为转化为抽象僵化的名词（如使用“焦虑感”而非“与恐惧抗争”）。\n• 忽略时间维度与序列逻辑：零散罗列孤立动作，未梳理先后次序与时间轴上的相互作用。\n• 仅编码表面动作而遗漏潜藏的策略性意图：只记录外显举止，未能洞察被试背后的行为博弈逻辑。",
       "domain_tags_zh": [
         "质性编码"
-      ]
+      ],
+      "operational_mechanism_en": "Technique: review each line of speech or behavioural observation notes, identify the action the participant is performing (both physical actions and psychological or strategic ones) and assign a label that begins with a gerund: for example, 'Adapting to new tech', 'Negotiating informal power', 'Postponing conflict'. The process codes are then linked into the phases/stages or feedback loops of an overall process.",
+      "benchmarks_en": "• 100% gerund rule: All process codes must begin with a verb that denotes an ongoing action.\n• Capture flow and dynamism: The analysis must answer the questions 'How does this action lead to the next one?' and 'How does this process change over time?'.\n• Well suited to studies of organisational change, psychological recovery processes, or social life-course transitions.",
+      "pitfalls_en": "• Static nominalization: Turning a living action into a lifeless abstract noun (for example, using 'Anxiety' instead of 'Struggling with fear').\n• Ignoring temporal context: Listing isolated actions without showing their before-and-after order or how the actions interact along the timeline.\n• Coding surface actions while missing implicit strategic ones: Recording only simple gestures without seeing the strategic calculations behind the participant's behaviour."
     },
     {
       "id": "process-macro-andrew-f-hayes",
@@ -62935,7 +63207,9 @@
       "pitfalls_zh": "“本土化/同化陷阱”（Going Native）：研究者在田野停留过久而完全认同并融入被研究群体的文化，从而丧失了应有的反思性视角和批判性学术分析能力。",
       "domain_tags_zh": [
         "质性研究严谨性"
-      ]
+      ],
+      "benchmarks_en": "Time standard: It depends on the method: from a few weeks to a few months for organisational case studies, and from 6 months to 1 year or more for ethnographic fieldwork. Report clearly in the methodology section: total hours present in the field, the number of events observed, and how the relationship between researcher and participants changed.",
+      "pitfalls_en": "The 'going native' trap: The researcher stays too long and identifies completely with the culture of the group under study, losing the reflexive perspective and the capacity for critical scholarly analysis."
     },
     {
       "id": "propensity-score-matching-2033",
@@ -63697,7 +63971,10 @@
       "pitfalls_zh": "将随意的便利抽样（convenience sampling）包装为目的性抽样；在尚未实现意义饱和之前过早停止采集样本；强行将定量研究的样本量计算公式套用于定性目的性抽样设计。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "Comprises more than 16 specialised sampling strategies: (1) Extreme/deviant case sampling; (2) Maximum variation sampling; (3) Homogeneous sampling; (4) Typical case sampling; (5) Critical case sampling; (6) Criterion sampling; (7) Theoretical sampling.",
+      "benchmarks_en": "Justify clearly the criteria for choosing a sampling strategy that fits the qualitative research question; reach data saturation / theoretical saturation; report the characteristics of the participants transparently.",
+      "pitfalls_en": "Disguising careless convenience sampling as purposeful sampling; stopping sampling too early, before saturation of meaning is reached; trying to apply quantitative sample size formulas to a qualitative purposeful sampling design."
     },
     {
       "id": "qmle",
@@ -63844,7 +64121,10 @@
       "pitfalls_zh": "套用线性回归思维解读 QCA 结果（如将组态条件误解为具有独立边际效应的自变量）；忽略针对非结果（~Y）的因果非对称性分析；在小样本中引入过多前因条件，引发严重的有限多样性陷阱（limited diversity）。",
       "domain_tags_zh": [
         "组态方法"
-      ]
+      ],
+      "operational_mechanism_en": "Comprises 3 main variants: Crisp-Set QCA (csQCA), Fuzzy-Set QCA (fsQCA), and Multi-Value QCA (mvQCA). It rests on 3 premises of complex, non-linear causation: Equifinality (many different configurational paths lead to the same outcome), Conjunctural causation (a condition takes effect only in combination with other conditions), and Asymmetry (the causes of the outcome's presence are not simply the reverse of the causes of its absence).",
+      "benchmarks_en": "Assess Necessary Conditions with Consistency >= 0.90; build a Truth Table with a frequency cutoff >= 1 or 2 and a raw consistency cutoff >= 0.80; report all 3 solutions: the Complex, Parsimonious and Intermediate Solutions, following Fiss (2011).",
+      "pitfalls_en": "Interpreting QCA results with linear regression thinking (for example, mistaking configurational conditions for independent variables with marginal effects); skipping the asymmetric analysis for the negated outcome (~Y); using too many input conditions on a small sample, which causes a serious limited diversity problem."
     },
     {
       "id": "qualitative-content-analysis-philipp-mayring",
@@ -63892,7 +64172,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "The inductive procedure runs through a cycle: Define the units of analysis -> Paraphrase the text -> Generalise to the level of abstraction -> Reduce and merge categories -> Check back against the original text after coding 10-50% of the data. The deductive procedure requires a Coding Guide with 4 columns: Category name, explicit Definition, typical Anchor examples, and Decision/coding rules for the boundaries.",
+      "benchmarks_en": "Assess inter-coder reliability with Cohen's Kappa >= 0.80 or Krippendorff's Alpha >= 0.80 on a check sample; follow Mayring's 8-stage step model; distinguish clearly between the coding unit, the context unit, and the recording unit.",
+      "pitfalls_en": "Mixing inductive and deductive analysis without clear procedural boundaries; failing to set decision rules between similar categories, which confuses coders; reducing Mayring's method to a mere keyword frequency count."
     },
     {
       "id": "qualitative-documents",
@@ -63940,7 +64223,10 @@
       "pitfalls_zh": "• 天真采信档案内容：将官方文件视作绝对真理，忽视组织档案常被修饰以美化业绩或掩盖失误。\n• 选择性偏倚采集：仅搜集支持自身观点的文献而回避存在矛盾的反例档案。\n• 脱离生成语境解读：脱离历史与制度背景直接引用文本，导致对文本原意的曲解。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "The 5-step document analysis procedure following Bowen (2009): (1) Locate and select relevant documents; (2) Appraise their origin and authenticity using the 4 criteria of John Scott (1990): Authenticity (is the document genuine?), Credibility (is it accurate and undistorted?), Representativeness (does it reflect the context fairly?), and Meaning (is the content clear and comprehensible?); (3) Skimming / Super-reading; (4) Thorough examination through close reading; (5) Coding and integrating the documentary data with interview and observation sources.",
+      "benchmarks_en": "• Document Appraisal Matrix: The research report must include an inventory table of all documents analysed, with date of issue, source, and results against Scott's 4 criteria.\n• Separate surface content from the context of production: Document analysis looks not only at 'what the text says' but also at 'who wrote it, for whom, and for what political or organisational purpose' (Prior, 2003).\n• Triangulate with interview data: Use official documents to check whether what participants say matches legal provisions or archived minutes.",
+      "pitfalls_en": "• Naive trust in documents: Treating official documents as absolute truth without recognising that organisational documents are often written to embellish achievements or conceal mistakes.\n• Biased document selection: Collecting only documents that support the research position while ignoring contradictory ones.\n• Missing information about the context of issue: Citing a text without knowing the historical circumstances in which it was issued, which leads to misinterpretation."
     },
     {
       "id": "qualitative-generalization",
@@ -64034,7 +64320,10 @@
       "pitfalls_zh": "将定性访谈异化为口头宣读的定量问卷调查（过度使用封闭式“是/否”提问）；访谈者发言过多或将个人先入之见强加于受访者；转录粗疏遗漏关键语气、情绪变化或具有意义的停顿。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "Uses an open and highly flexible Interview Guide. The interview unfolds as a 'conversation with a purpose', combining main open questions, probes, and active listening. Interviews are audio-recorded and transcribed verbatim to support thematic analysis.",
+      "benchmarks_en": "Follow the principle of data saturation (no new themes arise over 2-3 consecutive interviews); carry out member checking / participant validation; comply with research ethics standards on informed consent.",
+      "pitfalls_en": "Turning a qualitative interview into a quantitative survey questionnaire read aloud (asking closed Yes/No questions); the interviewer talking too much or imposing personal prejudice on the participant's answers; careless transcription that omits intonation, emotion or meaningful pauses."
     },
     {
       "id": "qualitative-observation",
@@ -64082,7 +64371,10 @@
       "pitfalls_zh": "• 霍桑效应（Hawthorne Effect）：观察者的在场本身导致研究对象改变其自然行为。\n• 选择性观察偏倚：研究者仅留意契合自身预设期望的现象，而忽视与之相悖的事件。\n• 记录延迟引发记忆衰退：时隔数日才补写观察笔记，致使鲜活细节褪色或发生扭曲。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "Spradley's (1980) 5 levels of participation: (1) Non-participation; (2) Passive participation (only standing by and observing); (3) Moderate participation (keeping the role of a recognised observer); (4) Active participation (learning and performing the community's behaviours); (5) Complete participation (becoming a genuine member). Spradley's nine dimensions of social observation: Space, Actor, Activity, Object, Act, Event, Time, Goal, and Feeling.",
+      "benchmarks_en": "• Observation Protocol: Design a two-column table: Column 1 for objective Descriptive notes, Column 2 for Reflective notes.\n• Record promptly: Preliminary field notes must be written during the observation or at most within 24 hours of leaving the site.\n• Cover all 9 of Spradley's social dimensions to ensure thick description.",
+      "pitfalls_en": "• Hawthorne Effect: The observer's presence changes the natural behaviour of those being studied.\n• Biased selective observation: The researcher notices only what fits initial expectations and ignores contrary events.\n• Late note-taking and memory decay: Waiting several days before writing up observations lets vivid details fade or become distorted."
     },
     {
       "id": "qualitative-purpose-statements",
@@ -64129,7 +64421,10 @@
       "pitfalls_zh": "使用暗含正向或负向结果倾向的措辞（例如“证明某政策的失败……”）；缺失对核心概念的初步工作性定义；表述过于抽象空泛，未能识别具体的参与群体。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "Follow the standard sentence template: 'The purpose of this [type of qualitative design] study is to [explore/understand/describe] the [central phenomenon] of [participants] at [research site/context], where the [central phenomenon] is understood as [preliminary working definition]'.",
+      "benchmarks_en": "Always use non-directional action verbs (such as explore, understand, illuminate); avoid wording that implies quantitative causal testing (such as measure, test, impact); specify the research site and context transparently.",
+      "pitfalls_en": "Using words that hint at a positive or negative result (for example: 'prove the failure of the policy...'); lacking an initial working definition of the central concept; writing a purpose statement so abstract that the specific participants cannot be identified."
     },
     {
       "id": "qualitative-reliability",
@@ -64223,7 +64518,10 @@
       "pitfalls_zh": "将定性研究视为“尚未完成的定量研究”，或机械套用定量测量标准评价定性资料；缺乏方法学严谨性，使文章沦为表浅的新闻式描述；编码与分析过程缺乏透明度。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "The researcher is the 'key instrument' of data collection (researcher as key instrument). The process is flexible and follows an emergent design, with 5 main traditions: Narrative research, Phenomenology, Grounded Theory, Ethnography, and Case Study.",
+      "benchmarks_en": "Meet the standards of Trustworthiness (Credibility, Transferability, Dependability, Confirmability); reach data saturation; practise reflexivity and state the researcher's positionality.",
+      "pitfalls_en": "Viewing qualitative research as 'unfinished quantitative research' or imposing mechanical measurement standards on qualitative data; lacking methodological rigour, so that the paper stops at journalistic surface description; not being transparent about the coding and analysis process."
     },
     {
       "id": "qualitative-sub-questions",
@@ -64270,7 +64568,10 @@
       "pitfalls_zh": "设置过多子问题（超过 7 个）导致研究碎片化与失焦；以定量假设检验方式提出子问题（如“X 是否显著影响 Y？”）；使用封闭式“是/否”问句，扼杀新归纳洞见的涌现空间。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "Divided into two main types: (1) Issue sub-questions (which separate the layers of meaning or the component factors of the phenomenon); (2) Procedural sub-questions (which follow the steps of the experience as it unfolds over time).",
+      "benchmarks_en": "Make sure all sub-questions begin with 'How' or 'What'; link them directly to the central question and cover its aspects exhaustively; let them serve as the grouping frame for the major themes in the results chapter.",
+      "pitfalls_en": "Asking too many sub-questions (more than 7), which fragments the study and blurs its focus; phrasing sub-questions quantitatively to test a relationship ('Does X affect Y?'); asking closed Yes/No questions that remove the chance of discovering new inductive data."
     },
     {
       "id": "qualitative-validity",
@@ -64688,7 +64989,10 @@
       "pitfalls_zh": "误将某个词语的出现频次等同于观念的实际重要性（一句仅出现一次的深刻陈述其理论价值可能远高于反复出现的空泛套话）；对同一受访者统计多个编码时违背统计独立性假设；造成定性情境丰富度的流失。",
       "domain_tags_zh": [
         "混合方法整合"
-      ]
+      ],
+      "operational_mechanism_en": "Carried out in 3 main ways: (1) Dichotomization of theme presence (1 if the theme appears, 0 if not); (2) Frequency counting of codes in each interview; (3) Intensity effect sizes. The quantitized data are then used in regression analysis, cluster analysis, or displayed in a Joint Display matrix.",
+      "benchmarks_en": "Ensure clear coding rules and assess inter-coder reliability (Cohen's Kappa >= 0.80) before numerical conversion; compute qualitative effect sizes (manifest effect sizes); report the degree of integration transparently following MMARS.",
+      "pitfalls_en": "Equating how often a word appears with the real importance of the idea (a profound statement made once can have more theoretical value than a cliché repeated many times); violating the assumption of statistical independence when counting many codes from the same participant; losing the contextual richness of the qualitative data."
     },
     {
       "id": "quartile-rankings-q1-q2-q3-q4",
@@ -65866,7 +66170,10 @@
       "pitfalls_zh": "将覆盖率（Coverage，对应经验解释力度）与一致性（Consistency，对应统计显著性）相混淆：某构型即使一致性极高，若原始覆盖率过低（< 0.05），也仅能解释极少数个案，缺乏实质性的现实意义。",
       "domain_tags_zh": [
         "构型分析指标"
-      ]
+      ],
+      "operational_mechanism_en": "Calculated with the set-theoretic formula: Raw Coverage(X, Y) = ∑ min(X_i, Y_i) / ∑ Y_i. Loosely similar to the coefficient of determination R^2 in econometrics but asymmetric and fuzzy-set in nature, it reflects the size of the overlap between configuration X and outcome Y divided by the total membership in Y.",
+      "benchmarks_en": "The raw coverage of each configuration usually ranges from 0.15 to 0.40; it must be reported alongside Unique Coverage (the part of the outcome explained only by that configuration); Solution Coverage should ideally be between 0.25 and 0.65; the configuration's Consistency must reach at least >= 0.80 before coverage is considered.",
+      "pitfalls_en": "Confusing Coverage (analogous to empirical strength) with Consistency (analogous to statistical significance): a configuration with very high consistency but very low raw coverage (< 0.05) has little practical relevance because it explains only a few exceptional cases."
     },
     {
       "id": "re",
@@ -66151,7 +66458,10 @@
       "pitfalls_zh": "将互译分析误用于本质上相互冲突对抗的研究（此类情境必须采用反驳式翻译分析 Refutational Translation Analysis）；将互译简化为机械的词频统计或缺少解释创造性的引文汇总表。",
       "domain_tags_zh": [
         "定性综合"
-      ]
+      ],
+      "operational_mechanism_en": "The researcher builds a matrix comparing the second-order concepts (the original authors' interpretations). Pairs of studies are then compared to see how concept A in Study 1 may subsume or correspond to concept B in Study 2. This iterative process produces third-order interpretations of a theoretical nature that cover the whole set of studies.",
+      "benchmarks_en": "Follow the eMERGe guidance (Meta-ethnography Reporting Guidance, France et al., 2019); preserve the contextual integrity of each original study during translation; demonstrate the conceptual advance from second-order to third-order interpretation.",
+      "pitfalls_en": "Applying reciprocal translation to studies that contradict each other in substance (contradictory cases require Refutational Translation Analysis); reducing translation to a word-count summary table or mechanical quotation that lacks interpretive creativity."
     },
     {
       "id": "refinitiv-datastream-eikon",
@@ -66296,7 +66606,9 @@
       "pitfalls_zh": "怠于反思，仅记录客观事件而忽视情绪与偏见审视；在访谈结束多日后才补记日志，导致记忆褪色与信息失真。",
       "domain_tags_zh": [
         "定性研究严谨性"
-      ]
+      ],
+      "benchmarks_en": "Keep field notes in 3 separate parts: (1) Descriptive fieldnotes (words, gestures, specific events); (2) Methodological notes (why interview questions were changed, technical problems); (3) Reflexive notes (personal feelings, emerging biases, theoretical reflections). This journal is an essential component of the Audit Trail.",
+      "pitfalls_en": "Recording only factual events and neglecting to note feelings and biases reflexively; waiting several days after an interview to write the journal, so that memories fade and become distorted."
     },
     {
       "id": "reflexive-thematic-analysis-braun-clarke-2019",
@@ -66343,7 +66655,10 @@
       "pitfalls_zh": "使用“主题从数据中自然浮现”（themes emerged from data）的表述（Q1 期刊审稿人常严格批评的术语错误）；将实证主义认识论（测量编码一致性）混入 Braun & Clarke 的反思性范式；将主题写成了访谈议题摘要（topic summaries），缺乏深层意义解析。",
       "domain_tags_zh": [
         "主题分析"
-      ]
+      ],
+      "operational_mechanism_en": "Follows an iterative 6-phase process: (1) Familiarisation with the data; (2) Generating codes; (3) Constructing themes; (4) Reviewing potential themes; (5) Defining and naming themes; (6) Producing the report. The researcher's subjectivity is treated as the most valuable analytic resource rather than a threat to be controlled.",
+      "benchmarks_en": "Do not use a rigid Codebook or test Inter-coder reliability / Cohen's Kappa (Braun & Clarke argue that these tools conflict with the epistemology of Reflexive TA); themes must have a clear central organizing concept rather than simply grouping answers by interview question.",
+      "pitfalls_en": "Using the phrase 'themes emerged from data' (a serious terminological error that Q1 reviewers criticise); mixing a positivist epistemology (measuring coding agreement) into Braun & Clarke's reflexive approach; turning themes into interview question headings (topic summaries) instead of analysing deeper layers of meaning."
     },
     {
       "id": "refutational-translation-analysis",
@@ -66390,7 +66705,10 @@
       "pitfalls_zh": "刻意剔除或隐瞒结论相悖的研究，以制造虚假的综合共识；草率将结果分歧归咎于研究质量低劣，而非深入挖掘这种分化背后的理论价值。",
       "domain_tags_zh": [
         "定性综合"
-      ]
+      ],
+      "operational_mechanism_en": "The researcher examines competing explanations across contradictory studies, analysing in depth the organisational context, the participants' positions of power, or differences in the authors' theoretical standpoints to uncover the source of the disagreement. The aim is not to reconcile the contradictions into a smooth picture, but to build a new overarching theory that explains why the phenomenon goes in direction X under circumstances A, yet in the opposite direction Y under circumstances B.",
+      "benchmarks_en": "Establish clearly the points of theoretical or empirical conflict between the component studies; apply an explanatory model of the contradiction that is grounded in context; contribute to extending the boundary conditions of existing theory.",
+      "pitfalls_en": "Deliberately dismissing or hiding studies with contrary results to create a falsely consensual synthesis; hastily attributing divergent results to poor study quality instead of exploring the theoretical depth of the divergence."
     },
     {
       "id": "registered-report-protocol-review",
@@ -66620,7 +66938,9 @@
       "pitfalls_zh": "将自民族志视作个人特权，在未经同意的情况下揭露他人隐私或批评他人；错误地以“这是我自己的故事”为借口而绕过伦理审查委员会（IRB）批准。在敏感议题中暴露第三方身份将导致稿件被直接拒稿。",
       "domain_tags_zh": [
         "研究伦理"
-      ]
+      ],
+      "benchmarks_en": "Evaluation standards: The researcher must practise 'process consent' (seeking consent through ongoing feedback across several stages of writing), give those involved the right to read the manuscript before publication (member checking of narratives), and be willing to conceal identities or omit sensitive details that could damage real-life relationships.",
+      "pitfalls_en": "Critical academic trap: Treating autoethnography as a personal privilege to reveal secrets or criticise others without their consent; arguing that because it is 'my story' no ethics board (IRB) approval is needed. A paper risks immediate rejection if it exposes a third party's identity in sensitive situations."
     },
     {
       "id": "relative-indirect-effect",
@@ -68872,7 +69192,9 @@
       "domain_tags_zh": [
         "定性综合",
         "方法论"
-      ]
+      ],
+      "benchmarks_en": "Search sensitivity and specificity: The SPIDER framework has considerably higher specificity than PICO when filtering studies of behaviour, social experience and deep perceptions, which helps reduce the number of irrelevant papers in the initial screening stage.",
+      "pitfalls_en": "Critical academic trap: Applying the PICO framework rigidly to purely qualitative review questions about user experience or cultural perceptions; setting the 'Research type' keywords too narrowly in the search string, which misses high-quality papers that do not state their method clearly in the title."
     },
     {
       "id": "sampling-error",
@@ -69171,7 +69493,9 @@
       "pitfalls_zh": "学术致命陷阱：在过小样本量（如 N = 6）处草率停止访谈并在缺乏分析证据的情况下宣称已饱和；将“表层数据饱和”（反复听到相似故事）误认为“深层理论饱和”（理论类属的各个维度均已得到充分发展）。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "benchmarks_en": "Q1 standards for demonstrating saturation: A study must not merely declare that 'the data reached saturation'. Report clearly: the code saturation matrix, the number of additional interviews after no new codes appeared (run-length / stopping criterion, for example 3 consecutive interviews with no new codes), and a table tracking the saturation process following Guest et al. (2006).",
+      "pitfalls_en": "Critical academic trap: Stopping interviews at a very small sample size (for example, N = 6) and claiming saturation without analytic evidence; confusing 'surface data saturation' (hearing familiar stories repeated) with 'deep theoretical saturation' (theoretical categories fully developed in every aspect)."
     },
     {
       "id": "scalar-invariance-strong-invariance",
@@ -69913,7 +70237,9 @@
       "pitfalls_zh": "学术致命陷阱：擅自润色、改写受访者措辞，导致原有情感色彩与真实语境流失；缺乏追问脚本（probing script），使得访谈流于表面、仅收集到单维简短的回答。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "benchmarks_en": "Transcript reliability: Transcripts must meet the standard of verbatim transcription; carry out 'member checking' (returning the transcript to participants to check its accuracy); and anonymise identities in the text itself before sharing it within the research team.",
+      "pitfalls_en": "Critical academic trap: Editing or polishing interviewees' wording on one's own initiative, which strips away emotional nuance and authentic context; lacking a probing script, so that interviews remain superficial and yield only short, one-way answers."
     },
     {
       "id": "seci-model-of-knowledge-creation",
@@ -70088,7 +70414,10 @@
       "pitfalls_zh": "• 选择多个核心范畴：试图同时保留2-3个平行中心概念，导致研究焦点分散，削弱单一理论的收敛性与解释锋芒。\n• 选择过于狭窄或纯粹描述性的范畴：将次级主题误设为核心范畴，使其无法统摄其他复杂动态机制。\n• 止步于主轴编码而跳过选择性编码：仅汇报若干彼此割裂的主轴关系图，未能将其整合为统一的整体理论模型。",
       "domain_tags_zh": [
         "质性研究方法"
-      ]
+      ],
+      "operational_mechanism_en": "5 integration techniques following Strauss & Corbin (1998): (1) Writing the Storyline that describes the overall picture; (2) Moving from a descriptive story to an abstract theoretical one and identifying the Core Category; (3) Linking subsidiary categories to the core category through the paradigm model; (4) Checking the robustness of the relationships against the data (validating relationships against data); (5) Filling in poorly developed categories that need further work.",
+      "benchmarks_en": "• Criteria for identifying the Core Category: It should meet Strauss's 6 criteria: (1) It is central and can be related to all major categories; (2) It appears frequently in the data; (3) The links form easily and are not forced; (4) Its name is sufficiently abstract; (5) It can explain deviant cases as well; (6) It has strong potential for theoretical generalisation.\n• Complete the Integrated Theoretical Model: Always present an overall theoretical diagram that ties the whole study together.\n• Reach full theoretical saturation around the core category.",
+      "pitfalls_en": "• Choosing more than one core category: Trying to keep 2-3 parallel central concepts disperses the study and loses the convergence and sharpness of a single theory.\n• Choosing a category that is too narrow or purely descriptive: Making a minor theme the core category leaves it unable to encompass the other complex dynamics.\n• Stopping at axial coding and skipping selective coding: Reporting many separate axial diagrams without integrating them into one unified theoretical model."
     },
     {
       "id": "self-determination-theory-sdt",
@@ -70216,7 +70545,9 @@
       "domain_tags_zh": [
         "社会学",
         "质性理论"
-      ]
+      ],
+      "benchmarks_en": "Application in the digital age: It is a leading theoretical framework for explaining displays of achievement, selfies, personal branding and information sharing on social media (Facebook, TikTok, LinkedIn); it distinguishes Authentic self-presentation from Idealized self-presentation.",
+      "pitfalls_en": "Critical academic trap: Applying the theory to social media surveys but measuring only surface behaviour without explaining the deeper psychological motives behind impression control; lacking cultural contextualisation (for example, East Asian cultures that value 'face' versus Western cultures that emphasise independent individuality)."
     },
     {
       "id": "sem-pls",
@@ -70401,7 +70732,9 @@
       "domain_tags_zh": [
         "研究洋葱模型",
         "研究策略"
-      ]
+      ],
+      "benchmarks_en": "Standards for interview guide design: The guide has 5 to 10 key open questions with supporting probes ('Why?', 'Could you give a specific example?'); the ideal interview lasts 45 to 90 minutes; record with consent and transcribe verbatim (verbatim transcription).",
+      "pitfalls_en": "Critical academic trap: Turning the interview into a rigid questionnaire (reading out each question without interaction); or, conversely, letting participants drift far from the research question; asking leading questions that distort the original data."
     },
     {
       "id": "semi-structured-interview-protocol",
@@ -70449,7 +70782,10 @@
       "pitfalls_zh": "• 像口试一样照本宣科：机械僵硬地宣读提纲，使受访者产生被审讯的压迫感。\n• 提出封闭式或诱导性问题（leading questions）：问题预设倾向严重污染访谈数据。\n• 缺乏倾听与深挖能力（failure to probe）：忽略受访者流露的关键措辞或迟疑表情，未能顺势追问。",
       "domain_tags_zh": [
         "质性数据收集"
-      ]
+      ],
+      "operational_mechanism_en": "Seven stages of interviewing following Kvale (2009): (1) Thematizing: Clarify the 'why' and the 'what' of the inquiry; (2) Designing: Build an interview guide with different question types: introducing questions, follow-up questions, probing questions ('Could you say more about...?'), specifying questions, and interpreting questions; (3) Interviewing: Establish rapport and listen actively in the field; (4) Transcribing: Convert speech faithfully into text; (5) Analyzing; (6) Verifying; (7) Reporting.",
+      "benchmarks_en": "• Run a Pilot Interview: Always pilot the guide with 1-2 participants to refine the questions before the main study.\n• Standard length and depth: Interviews usually last 45 to 90 minutes so that participants can open up and share deep experiences.\n• Audit documentation: Keep high-quality audio recordings, verbatim transcripts and field notes made immediately after the interview.",
+      "pitfalls_en": "• Reading the guide like an oral exam: Reading questions mechanically and rigidly makes participants feel they are being interrogated.\n• Asking closed or leading questions: Questions that steer the answer seriously contaminate the data.\n• Failure to probe: Passing over interesting words or hesitant expressions without asking a follow-up question."
     },
     {
       "id": "sensemaking-in-organizations-karl-weick",
@@ -70665,7 +71001,9 @@
       "domain_tags_zh": [
         "三角互证",
         "社会学方法"
-      ]
+      ],
+      "benchmarks_en": "Standard coding strategy: Begin by listing the sensitizing concepts and prompting questions in the research notebook; during open coding, the researcher must check whether codes taken from participants' own words (in vivo codes) challenge, enrich or refute these initial concepts.",
+      "pitfalls_en": "Critical academic trap: Reading the data only to find quotations that match predefined sensitizing concepts (confirmation bias); ignoring contradictory findings or deviant cases that fall outside the initial theoretical expectations."
     },
     {
       "id": "sequential-legitimation",
@@ -71577,7 +71915,9 @@
       "pitfalls_zh": "常见学术陷阱：机械地将访谈问题直接转化为主题（将主题概括等同于分析性主题，即 topic summaries 替代 analytical themes）；在反思性主题分析中计算评分者间信度 Cohen's Kappa（Braun & Clarke 认为计算 Kappa 完全误解了定性解释主义的哲学本质）。",
       "domain_tags_zh": [
         "主题分析"
-      ]
+      ],
+      "benchmarks_en": "Reflexive TA standard: Braun & Clarke (2019, 2021) stress that themes do not passively emerge but are actively constructed by the researcher through reflexivity. A Q1-level study should present a Thematic Map and a table of verbatim quotations as evidence for each theme.",
+      "pitfalls_en": "Critical academic trap: Mechanically turning interview questions into themes (topic summaries instead of analytical themes); calculating inter-rater reliability with Cohen's Kappa in Reflexive TA (Braun & Clarke regard this as a fundamental misunderstanding of the interpretive philosophy of qualitative research)."
     },
     {
       "id": "sjr",
@@ -71800,7 +72140,10 @@
       "domain_tags_zh": [
         "研究洋葱模型",
         "研究策略"
-      ]
+      ],
+      "operational_mechanism_en": "Procedure: (1) Identify and recruit initial 'seeds' with diverse social networks; (2) Collect data by interviewing participants; (3) Ask participants to refer 1-3 other individuals who meet the criteria; (4) Check the independence and diversity of the links to avoid circling within one closed group of friends (homophily bias); (5) Repeat until information saturation is reached.",
+      "benchmarks_en": "• Diversity of initial seeds (Multiple Seeds Diversity): Start from at least 3-5 independent seeds who do not know each other to avoid network bias.\n• Referral Chain Tracking: Keep a referral genealogy (sociogram / referral tree) that shows the depth of each chain.\n• Confidentiality and voluntariness: The person referred should make contact themselves, or the referrer must ask permission before passing on contact details.",
+      "pitfalls_en": "• Network homogeneity bias (Homophily / Bubble bias): The sample reflects only one group of like-minded friends or colleagues and misses other segments of the population.\n• Single-seed trap: The whole sample originates from 1 person, which seriously distorts the perspective of the data.\n• Misuse for accessible populations: Using snowball sampling for ordinary students or office workers out of convenience rather than because the population is hidden."
     },
     {
       "id": "sobel-test-for-indirect-effects",
@@ -72781,7 +73124,9 @@
       "domain_tags_zh": [
         "定性综合",
         "方法论"
-      ]
+      ],
+      "benchmarks_en": "Build a standard search string: Combine MeSH/Subject Headings and free-text keywords in the Title/Abstract for each component; use the AND operator to connect the S, PI, D, E and R blocks; this reduces the number of irrelevant papers (increases search specificity) compared with the traditional PICO framework.",
+      "pitfalls_en": "Critical academic trap: Making the 'Design' or 'Research type' block too narrow in the search string, which misses high-quality papers without method keywords in the title or abstract; failing to keep a full search history following PRISMA-S."
     },
     {
       "id": "spirit-2013-statement",
@@ -73094,7 +73439,9 @@
       "pitfalls_zh": "常见学术陷阱：在 SRQR 核查清单上勾选“已遵循”，但在正文中完全略去研究者反思性（Researcher reflexivity）部分，或未交代研究者在数据共同建构中的角色。",
       "domain_tags_zh": [
         "定性研究标准"
-      ]
+      ],
+      "benchmarks_en": "Broad coverage: SRQR is designed to apply flexibly to every qualitative tradition (Phenomenology, Ethnography, Grounded Theory, Discourse Analysis, Case Study). Many reputable Q1 journals require a completed SRQR checklist with the submission.",
+      "pitfalls_en": "Critical academic trap: Ticking 'complied' on the SRQR checklist while the manuscript omits Researcher reflexivity altogether or does not explain the researcher's role in co-constructing the data."
     },
     {
       "id": "srqr-checklist",
@@ -73135,7 +73482,9 @@
       "pitfalls_zh": "常见学术陷阱：为应付审查在核查清单中填入页码，但实际正文仅一笔带过；未描述数据编码流程（一级编码、二级编码及主题形成过程）。",
       "domain_tags_zh": [
         "定性报告规范"
-      ]
+      ],
+      "benchmarks_en": "Ensure Trustworthiness (following Lincoln & Guba): Item 13 must describe in detail at least 2 verification techniques, for example Data triangulation and Reflexive journaling.",
+      "pitfalls_en": "Critical academic trap: Filling page numbers into the checklist as a formality while the text mentions the item in only one perfunctory sentence; not describing the coding process (first-order codes, second-order codes, theme development)."
     },
     {
       "id": "stable-unit-treatment-value-sutva",
@@ -73182,7 +73531,9 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "Role in the identification of causal parameters: Without SUTVA, with N units under a binary treatment, each unit would have up to 2^N different potential outcomes depending on the treatment status of everyone around it, which makes the causal inference problem unidentifiable. SUTVA reduces the potential outcomes of each unit to exactly 2 states: Y_i(1) and Y_i(0).",
+      "pitfalls_en": "Critical academic trap: Violating the No Interference assumption in studies of social networks, financial markets or vaccination while still applying the usual ATE formula; an intervention whose quality varies across groups in practice (a violation of No hidden variations)."
     },
     {
       "id": "staggered-difference-in-differences",
@@ -73796,7 +74147,9 @@
       "pitfalls_zh": "学术致命误区：仅因质性研究或案例研究样本量小（N = 1 或 N = 3）且无法向全国进行统计外推而批评其“缺乏价值”；相反，案例研究作者亦不应妄称其结论可直接进行全行业统计推论。",
       "domain_tags_zh": [
         "案例研究"
-      ]
+      ],
+      "benchmarks_en": "Use in appraising case studies: Case studies cannot achieve, and do not aim at, statistical generalisation; their scholarly value lies in testing, extending, challenging or enriching existing theory (Analytic Generalization).",
+      "pitfalls_en": "Critical academic trap: Criticising a qualitative or case study as 'worthless' merely because its sample is small (N = 1 or N = 3) and cannot be generalised statistically to a whole country; conversely, case study authors wrongly claiming that their results generalise statistically to an entire industry."
     },
     {
       "id": "statistical-power-type-ii-error-rate",
@@ -74318,7 +74671,9 @@
       "pitfalls_zh": "学术致命误区：将故事线写成传记式摘要或平铺直叙的生活故事（descriptive storytelling），未能提升至理论概念化层级（theoretical conceptualization）；随意选取次要范畴作为核心现象，导致理论模型缺乏内在凝聚力。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "benchmarks_en": "Building the Storyline: (1) Write an initial general descriptive story; (2) Identify the Core phenomenon; (3) Diagram the conditions - actions - consequences model (Conditional/Consequential Matrix); and (4) Compare it again with the raw data to check that it fits and to fill theoretical gaps.",
+      "pitfalls_en": "Critical academic trap: Writing the storyline as a biographical summary or everyday narrative (descriptive storytelling) without raising it to the level of theoretical conceptualization; picking a secondary category as the core phenomenon, which leaves the theoretical model without coherence."
     },
     {
       "id": "straightlining-in-online-surveys",
@@ -74450,7 +74805,10 @@
       "pitfalls_zh": "• 流程机械化（mechanical over-structuring）：将轴心编码视作刻板的填空程序，扼杀质性研究的创造力与直觉洞察。\n• 编码层级断裂：轴心编码未能与开放式编码有效衔接，导致最终理论模型脱离原始数据现实。\n• 可能受到 Glaser 经典学派关于“扭曲扎根理论本质”的批评：须在论文中明确阐释选择斯特劳斯学派的理由，以回应审稿人。",
       "domain_tags_zh": [
         "扎根理论"
-      ]
+      ],
+      "operational_mechanism_en": "A structured 3-stage coding framework: (1) Open Coding: Break the data down, examine, compare, conceptualise and categorise them into properties and dimensions; (2) Axial Coding: Reconnect the data around a category axis with the Paradigm Model: Causal conditions → Phenomenon → Context → Intervening conditions → Action/Interaction strategies → Consequences; (3) Selective Coding: Choose a core category, integrate the whole theoretical story and complete the Conditional/Consequential Matrix.",
+      "benchmarks_en": "• Apply the Paradigm Model in full: The analysis must show each link clearly: Antecedent conditions, Context, Strategies and Consequences.\n• Identify Properties and Dimensions: Each category must be analysed in depth along continuous dimensions of variation.\n• Audit trail across the 3 coding steps: Keep the full table of Open codes, the Axial coding diagrams and the integrated storyline from Selective coding.",
+      "pitfalls_en": "• Mechanical over-structuring: Carrying out axial coding as a rigid fill-in-the-blank procedure, which stifles creativity and qualitative intuition.\n• Broken links between coding levels: Axial coding does not connect to open coding, so the final theoretical model is detached from the data.\n• Glaser's criticism that it distorts the nature of Grounded Theory: Explain in the thesis why the Straussian school was chosen, so that you can engage with reviewers from the classic school."
     },
     {
       "id": "strength-of-weak-ties-granovetter",
@@ -75265,7 +75623,9 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "Structural character: Substantive theory is deeply grounded in its local context, has high practical value for insiders, and serves as an essential stepping stone for raising the conceptualisation to broader formal theories.",
+      "pitfalls_en": "Critical academic trap: Claiming that a substantive grounded theory built from one narrow context applies universally to all of humanity (which exceeds the limits of substantive theory); lacking the Constant Comparative Method across groups within the data."
     },
     {
       "id": "substantive-theory-vs-formal-theory",
@@ -75307,7 +75667,9 @@
       "pitfalls_zh": "学术常见误区：仅仅将若干实质研究简单拼凑在一起便称之为形式理论，却未能提炼出核心社会机制；或者幻想仅凭单一情境数据集即可构建出形式理论。",
       "domain_tags_zh": [
         "扎根理论"
-      ]
+      ],
+      "benchmarks_en": "Transition process: To develop a Substantive Theory into a Formal Theory, the researcher must carry out Theoretical Sampling across diverse substantive fields and constantly compare conceptual properties at the highest level of abstraction.",
+      "pitfalls_en": "Critical academic trap: Simply pooling substantive studies and calling the result a formal theory without generalising the core social mechanism; believing that a formal theory can be built from a single-context dataset."
     },
     {
       "id": "substantive-validity-coefficient-csv",
@@ -75833,7 +76195,9 @@
       "pitfalls_zh": "学术常见误区：仅依靠算法批量抓取文本数据（web scraping）便自称为网络民族志，却缺乏研究者实质性的文化沉浸与参与式观察（被动抓取并非网络民族志）；或者侵犯网络私密群组的隐私权。",
       "domain_tags_zh": [
         "定性数字方法"
-      ]
+      ],
+      "benchmarks_en": "Digital data collection and analysis: Combine (1) Archival data (posts, comments and images produced without researcher involvement), (2) Co-created data from online interaction, and (3) Reflexive fieldnotes recording the researcher's own impressions. Always comply with internet research ethics (Kozinets, 2020: protect online identities and seek permission from closed communities).",
+      "pitfalls_en": "Critical academic trap: Mass-scraping text with an algorithm and calling it Netnography without genuine cultural immersion and participant observation by the researcher (passive scraping is not netnography); violating the privacy of closed online groups."
     },
     {
       "id": "synthesis-without-meta-analysis-swim",
@@ -76224,7 +76588,10 @@
       "pitfalls_zh": "1. 量化幻觉谬误（Quantitizing Fallacy）：在极小定性样本上滥用数字与百分比（如样本仅 N=3 时声称“66.7% 的受访者表示同意”）。这会制造伪科学观感并违背现象学研究本质。\n2. 频次等同于重要性（Frequency-Importance Equivalence）：某项突破性观点可能仅由一位专家提及一次，而陈词滥调式的偏见却被多数人反复重复。机械计数可能抹杀边缘处的独特发现。\n3. 去语境化（Decontextualization）：将代码简化为冰冷的数字，忽略了受访者在对话过程中的情感语境、语调及内在矛盾。",
       "domain_tags_zh": [
         "定性研究严谨性"
-      ]
+      ],
+      "operational_mechanism_en": "1. Code the qualitative data systematically: All text data are coded (first-cycle coding and pattern coding) with a consistent coding frame.\n2. Set up Matrix Displays: Build a two-way table in which rows represent themes / codes and columns represent cases, time points or classification groups.\n3. Tabulation: Record how many times a theme is mentioned, or dichotomise its presence (0/1) in each interview/setting.\n4. Cross-case comparison: Compare unusually dense cells with completely empty ones to look for paradoxes, extreme variation or shared tendencies.\n5. Contextual anchoring: Every number in the table must be tied to representative verbatim quotes to preserve the vividness and semantic depth of the phenomenon.",
+      "benchmarks_en": "1. Data transparency: State the Unit of Analysis clearly when counting: the number of participants who mention a theme (for example 18/20 people, 90%) or the total number of mentions across all the text.\n2. Avoid the language of quantitative inference: Do not use phrases that suggest statistical inference, such as 'statistically significant', 'causal correlation' or 'representative of the population'.\n3. Inter-coder reliability: Cohen's κ or Miles-Huberman agreement between two independent coders should reach ≥ 80% before the formal tabulation.",
+      "pitfalls_en": "1. Illusion of quantitative objectivity (Quantitizing Fallacy): Overusing numbers and percentages on small qualitative samples (for example, '66.7% of participants agreed' when the sample is only N=3). This creates a false sense of science and goes against the nature of phenomenological research.\n2. Equating frequency with theoretical importance (Frequency-Importance Equivalence): A breakthrough idea may be mentioned only once by a single expert, while a clichéd prejudice is repeated many times by the majority. Mechanical counting risks erasing distinctive findings at the margins.\n3. Decontextualization: Turning codes into lifeless numbers and forgetting the respondent's emotional context, intonation and inner conflict during the conversation."
     },
     {
       "id": "tacit-knowledge-vs-explicit-knowledge-polanyi",
@@ -76482,7 +76849,9 @@
       "domain_tags_zh": [
         "研究洋葱模型",
         "研究策略"
-      ]
+      ],
+      "benchmarks_en": "Flexibility and balance: Template Analysis occupies a useful middle ground between methods that are too closed (rigid Content Analysis) and too open (Grounded Theory). It fits best when the sample is large or the research team has several members.",
+      "pitfalls_en": "Critical academic trap: Holding the a priori template too rigidly, so that the study misses new and unexpected findings in the data; developing too many hierarchical levels (more than 4), which makes the template tangled and hard to generalise from."
     },
     {
       "id": "temporal-order",
@@ -76870,7 +77239,9 @@
       "pitfalls_zh": "常见方法学陷阱：未经同义词清洗（thesaurus cleaning）便直接解读 Callon 战略坐标图，导致同一概念分散为多个碎片化关键词，从而扭曲主题中心度与密度坐标。",
       "domain_tags_zh": [
         "科学计量学"
-      ]
+      ],
+      "benchmarks_en": "Four strategic quadrants: (1) Quadrant I (high Centrality, high Density): Motor themes (well developed and central to the field); (2) Quadrant II (low Centrality, high Density): Niche / Specialized themes (internally well developed but isolated); (3) Quadrant III (low Centrality, low Density): Emerging or Declining themes; (4) Quadrant IV (high Centrality, low Density): Basic and Transversal themes.",
+      "pitfalls_en": "Critical academic trap: Reading the Callon matrix without cleaning synonyms (thesaurus cleaning), so that one concept is scattered across several junk keywords and the centrality coordinates are distorted."
     },
     {
       "id": "theoretical-density",
@@ -76912,7 +77283,9 @@
       "pitfalls_zh": "常见方法学陷阱：止步于浅层编码分类，导致核心范畴单薄（under-developed thin categories）；各范畴之间孤立并列，缺乏揭示内在因果与作用机制的关联脉络。",
       "domain_tags_zh": [
         "扎根理论"
-      ]
+      ],
+      "benchmarks_en": "Achieving theoretical density: It is built by continuously writing theoretical memos, constantly comparing patterns, and integrating contextual conditions, action strategies and consequences (Paradigm model).",
+      "pitfalls_en": "Critical academic trap: Stopping the study at surface-level categorisation (under-developed thin categories); leaving categories standing alone without arrows showing the mechanisms that link them."
     },
     {
       "id": "theoretical-end-point",
@@ -76954,7 +77327,9 @@
       "pitfalls_zh": "常见方法学陷阱：仅因经费耗尽或研究者疲惫而擅自停止采样，却宣称已达“理论终点”；未保留记录新编码出现轨迹的审计日志以佐证停止决策。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "benchmarks_en": "Rules for checking the stopping point (Stopping rules of Francis et al., 2010): Set in advance: (1) A minimum initial sample size (usually N = 10 - 12 interviews); (2) A Stopping criterion (for example, 3 further consecutive interviews with no new codes).",
+      "pitfalls_en": "Critical academic trap: Stopping data collection simply because funds have run out or the team is tired while claiming to have reached the 'theoretical end point'; not keeping a log of when new codes appeared to justify the stopping point."
     },
     {
       "id": "theoretical-replication-tai-lap-ly-thuyet",
@@ -76996,7 +77371,9 @@
       "pitfalls_zh": "常见方法学陷阱：先随机或便利选取案例，事后才贴上“理论复制”的标签；无法阐明究竟是何种先验理论机制预测了案例间的差异。",
       "domain_tags_zh": [
         "案例研究"
-      ]
+      ],
+      "benchmarks_en": "Use in theory building: For example, select one highly successful firm and one that failed badly in the same industry to test whether the presence or absence of a strategic variable produces opposite results as the theory predicts.",
+      "pitfalls_en": "Critical academic trap: Choosing cases at random or for convenience and labelling them 'theoretical replication'; failing to explain which a priori theoretical mechanism predicts the difference between the cases."
     },
     {
       "id": "theoretical-sampling-in-qualitative-research",
@@ -77038,7 +77415,9 @@
       "pitfalls_zh": "常见方法学陷阱：声称采用“理论抽样”，实则进行便利抽样（访谈熟人）或单纯按年龄、性别等人口学特征做配额抽样，完全未与填补概念缺口挂钩。",
       "domain_tags_zh": [
         "扎根理论"
-      ]
+      ],
+      "benchmarks_en": "Continuous adaptation: The sample size and list of participants cannot be fixed rigidly in the proposal; the researcher follows conceptual leads until theoretical saturation is reached.",
+      "pitfalls_en": "Critical academic trap: Claiming to use 'theoretical sampling' while actually using convenience sampling (asking acquaintances) or demographic quota sampling (age, gender) that is not tied to filling conceptual gaps."
     },
     {
       "id": "theoretical-sampling-strategy",
@@ -77080,7 +77459,9 @@
       "pitfalls_zh": "常见方法学陷阱：忽视或刻意剔除与预设观点相悖的矛盾案例（确认偏误）；无法清晰展示各轮次数据收集之间的理论逻辑递进关系。",
       "domain_tags_zh": [
         "扎根理论"
-      ]
+      ],
+      "benchmarks_en": "Sampling audit record: Always keep a Theoretical Sampling Log that states: Which dimension is the theory missing? -> Who will be interviewed next to check it? -> What was newly found?",
+      "pitfalls_en": "Critical academic trap: Ignoring or removing contradictory cases (confirmation bias); failing to demonstrate the logical transition between successive rounds of data collection."
     },
     {
       "id": "theoretical-saturation",
@@ -77128,7 +77509,10 @@
       "pitfalls_zh": "• 流于形式的饱和声明：在论文中仅宣称“第 12 位受访者后数据已达饱和”，却不提供任何统计表格或具体判据作为支撑。\n• 混淆编码饱和（Code saturation）与理论饱和：仅仅是听不到新词汇，却尚未厘清核心范畴间的结构关系便草率终止采样。\n• 缺乏耐心或因预算紧张过早收尾：在理论范畴尚显单薄时便终止研究，并误称为已达饱和。",
       "domain_tags_zh": [
         "质性研究方法论"
-      ]
+      ],
+      "operational_mechanism_en": "Criteria for assessing theoretical saturation following Glaser & Strauss: (1) No new data relevant to a category appear; (2) The category is well developed in its properties and dimensions of variation; (3) The relationships among categories are well established and validated in practice; (4) Deviant cases have all been integrated and satisfactorily explained within the theoretical framework.",
+      "benchmarks_en": "• Rule of 3 consecutive interviews with no new codes: Many qualitative scholars use an empirical threshold: 2-3 further consecutive interviews that produce no new codes are taken as reaching saturation (Guest et al., 2006; Francis et al., 2010).\n• Report the Saturation Curve / Matrix transparently: Publish a table showing how the number of new codes falls across rounds of interviews until it approaches 0.\n• Saturation at the theoretical level, not merely at the surface of the words (Data/Code saturation).",
+      "pitfalls_en": "• Perfunctory claims of saturation: Stating in the paper that 'the data reached saturation at the 12th participant' without any supporting table or specific measurement criterion.\n• Confusing Code saturation with theoretical saturation: Hearing no new words but stopping sampling before the structural relationships among theoretical categories have been clarified.\n• Impatience and early stopping because the budget has run out: Ending the study while categories are still thin and wrongly justifying it as saturation."
     },
     {
       "id": "theoretical-saturation-assessment",
@@ -77169,7 +77553,9 @@
       "pitfalls_zh": "常见方法学陷阱：仅凭一句空洞的“经 12 次访谈后数据已达理论饱和”，既无数据表格也无饱和曲线图予以佐证。",
       "domain_tags_zh": [
         "扎根理论"
-      ]
+      ],
+      "benchmarks_en": "Standard evidence tools: Always present (1) A table or curve of new codes accumulated by interview (Cumulative code saturation curve); (2) The code saturation rate (for example, 92% of new codes reached in the first 10 interviews); and (3) A complete matrix of theoretical categories.",
+      "pitfalls_en": "Critical academic trap: Merely stating 'The data reached theoretical saturation after 12 interviews' without a table or chart demonstrating the saturation process."
     },
     {
       "id": "theoretical-sensitivity",
@@ -77217,7 +77603,10 @@
       "pitfalls_zh": "• 将理论敏感性混同于强加先验偏见：预设个人理论框架并执意迫使数据去迎合证明。\n• 敏感性不足导致描述肤浅：缺乏理论功底使研究者只能停留在字面表象，无法识别潜藏的深层作用机制。\n• 刻意与学术文献隔离：担心丧失客观性而拒绝阅读专业文献，结果削弱了将自身发现与既有知识体系对话的能力。",
       "domain_tags_zh": [
         "扎根理论"
-      ]
+      ],
+      "operational_mechanism_en": "Four sources of theoretical sensitivity following Strauss & Corbin (1990): (1) Wide and deep reading of interdisciplinary theoretical literature; (2) In-depth professional experience in the field under study; (3) Personal experience accumulated through everyday life; (4) Continuous analytic interaction with the field data themselves (asking questions, turning problems around, the flip-flop technique).",
+      "benchmarks_en": "• A fine balance between sensitivity and imposition: Have enough theoretical knowledge to see the issue without letting theory obscure or be imposed on the data.\n• Techniques for activating sensitivity: Make skilled use of Corbin & Strauss's thinking tools: the Flip-flop technique, Extreme comparisons, and Waving the red flag.\n• Evidence in Memos: Theoretical sensitivity must show clearly in the depth of analysis and the growing level of abstraction in the Memos.",
+      "pitfalls_en": "• Confusing theoretical sensitivity with imposing preconceptions: Bringing in a personal theoretical framework and insisting that the data prove it.\n• Low sensitivity leading to shallow description: Without theoretical grounding, the researcher sees only what is explicit in the words and does not recognise implicit mechanisms.\n• Isolating oneself from the scholarly literature: Refusing to read specialised literature for fear of losing objectivity, which stunts the ability to connect one's findings with existing knowledge."
     },
     {
       "id": "theoretical-standpoint",
@@ -77259,7 +77648,9 @@
       "pitfalls_zh": "常见方法学陷阱：将位置性声明写成与研究问题毫无关联的个人情绪化自传；或相反，完全忽视自身立场，导致研究结论在不知不觉中遭受潜意识偏见影响。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "benchmarks_en": "Practise Reflexivity: The researcher does not pretend to be an invisible neutral machine; instead, they turn the relationship between researcher and researched into a data source with scholarly analytic value.",
+      "pitfalls_en": "Critical academic trap: Writing the positionality statement as a sentimental personal narrative unrelated to the research question; or, conversely, completely ignoring one's own position, so that results are biased without the researcher realising it."
     },
     {
       "id": "theoretical-underpinning",
@@ -77428,7 +77819,9 @@
       "domain_tags_zh": [
         "三角互证",
         "社会学研究方法"
-      ]
+      ],
+      "benchmarks_en": "Reporting standards: Build Rival explanations derived from different theories. Argue clearly which theory the data support more strongly, or show that combining two complementary theories produces a new and more complete explanatory framework.",
+      "pitfalls_en": "Forcing together theories whose Ontology assumptions cancel each other out without an argument that reconciles them; using theory as a rigid frame imposed on the data instead of letting the data challenge the theory."
     },
     {
       "id": "theory-laden-observation",
@@ -79381,7 +79774,9 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "Comprehensive appraisal standards: (1) Credibility: Use at least 3 of these techniques: Triangulation, Member Checking, Prolonged Engagement, and Negative Case Analysis; (2) Transferability: Provide a Thick Description of the context, culture and participants; (3) Dependability & Confirmability: Set up a transparent Audit Trail of the entire coding log and analytic decisions.",
+      "pitfalls_en": "Using quantitative positivist terms ('statistically representative sample', 'test-retest reliability') to judge qualitative research; claiming that the study is trustworthy without concrete evidence of an audit trail or member checking."
     },
     {
       "id": "truth-table-algorithm-in-fsqca",
@@ -79859,7 +80254,10 @@
       "pitfalls_zh": "1. 过度抽象化（high level of abstractness）：分析停留在过于笼统的层面，未能捕捉到现象的具体互动细节。\n2. 缺乏子单元约束导致研究问题漂移：当现象呈现出内部矛盾时，研究者因未预先设定分支分析单元而难以应对。\n3. 案例失败风险（case failure）：将整个研究完全押注于单一组织；若研究对象中途退出或管理层更迭后拒绝配合，研究将面临全面中断的风险。",
       "domain_tags_zh": [
         "案例研究"
-      ]
+      ],
+      "operational_mechanism_en": "Yin's rationales for choosing a single-case design comprise 5 main situations: (1) A Critical case that tests a well-formulated theory; (2) An Extreme or unique case that is rare in practice; (3) A Representative or typical case that reflects common conditions; (4) A Revelatory case that gives access to a phenomenon previously out of reach; (5) A Longitudinal case that studies the same subject at several points in time. The whole analysis focuses on the overall picture of the organisation.",
+      "benchmarks_en": "• The design must satisfy at least 1 of Yin's 5 rationales (Critical, Unique, Typical, Revelatory, Longitudinal).\n• Keep a holistic view at the macro level: Do not dissect internal departments as separate units of analysis.\n• Depth of field engagement: A large body of interview data and archival documents is needed to cover the whole organisation.",
+      "pitfalls_en": "• Excessive abstraction (high level of abstractness): The analysis stays too general and does not capture specific interactions of the phenomenon.\n• Drift in the research question with no subunits as a check: When the phenomenon reveals internal contradictions, the researcher is at a loss because no embedded units of analysis were set up.\n• Risk of case failure: The whole project depends on 1 organisation; if it withdraws or new leadership refuses to cooperate, the study can collapse entirely."
     },
     {
       "id": "type-2-single-case-embedded-design",
@@ -79907,7 +80305,10 @@
       "pitfalls_zh": "1. 陷入子单元陷阱（subunits trap）：研究者过度沉溺于个别子部门的细节，而忽略了回归并回答主案例的总体研究问题。\n2. 误认为是多案例研究（multiple cases）：将调查同一公司内的 3 个部门误判为 3 个独立案例，导致复制逻辑（replication logic）发生偏差。\n3. 数据分布不均衡：在某一子单元收集海量数据，而对其他子单元的调查流于形式，从而削弱案例内部的代表性。",
       "domain_tags_zh": [
         "案例研究"
-      ]
+      ],
+      "operational_mechanism_en": "Procedure: (1) Define the boundary of the main case (Main case / Context level); (2) Specify the Embedded subunits to be examined and the data collection method for each; (3) Analyse the data within each subunit first; (4) Integrate the subunit data back up to explain the overall phenomenon of the main case.",
+      "benchmarks_en": "• Transparent levels of analysis: Include a structural diagram showing the boundary between the Primary Case and the embedded Subunits.\n• Consistent measurement across subunits: Subunits should be examined with the same set of criteria/instruments so that they can be compared.\n• Dual contribution: Provide deep findings at the micro level of each subunit while also explaining the dynamics of the macro system.",
+      "pitfalls_en": "• Getting stuck at the subunit level (subunits trap): The researcher concentrates on the details of each department and forgets to return to the overall question about the main case.\n• Mistaking it for multiple cases: Assuming that examining 3 departments in 1 company amounts to studying 3 independent cases, which breaks the replication logic.\n• Unbalanced data: Collecting too much data in one subunit and too little in another, which weakens the case's internal representation."
     },
     {
       "id": "type-3-multiple-case-holistic-design",
@@ -79955,7 +80356,10 @@
       "pitfalls_zh": "1. 误用调查抽样逻辑（sampling logic）：声称选取 6 家企业“是为了代表整个经济体”，严重违背定性研究的本质。\n2. 跨案例分析过于仓促：跳过深入的案例内分析（within-case analysis）而急于横向对比，导致结论片面且肤浅。\n3. 研究资源与管理能力不足：缺乏足够的时间和人力对多个案例展开深度田野调查，致使各案例数据单薄、信度不足。",
       "domain_tags_zh": [
         "案例研究"
-      ]
+      ],
+      "operational_mechanism_en": "Operating framework following Yin (2018): (1) Develop an initial theoretical framework; (2) Select cases by replication logic: Literal Replication (cases expected to give similar results) or Theoretical Replication (cases expected to give contrasting results for reasons that the theory can anticipate); (3) Write a detailed individual case report for each case; (4) Conduct a cross-case synthesis to refine the theory.",
+      "benchmarks_en": "• Recommended number of cases: Usually 4 to 10 cases to reach theoretical saturation and replication strength (Eisenhardt, 1989; Yin, 2018).\n• Apply Replication Logic: The method section must justify the choice of each case on the basis of Literal Replication or Theoretical Replication.\n• Protocol consistency: All cases must strictly follow the same standardised Case Study Protocol.",
+      "pitfalls_en": "• Applying survey sampling logic: Claiming that 6 firms were chosen 'to represent the economy' seriously violates the nature of qualitative research.\n• Rushing cross-case analysis: Skipping thorough within-case analysis and jumping to cross-case comparison leads to one-sided, superficial conclusions.\n• Insufficient research management resources: Without the time and people to engage deeply with many cases, the data for each case are thin and unreliable."
     },
     {
       "id": "type-4-multiple-case-embedded-design",
@@ -80003,7 +80407,10 @@
       "pitfalls_zh": "1. 数据过载灾难（data overload catastrophe）：来自多个案例及众多子单元的海量数据使研究者不堪重负，导致分析拖延甚至中断。\n2. 复杂度失控：无法维持清晰的报告结构，致使读者在主案例数据与子案例分析之间迷失方向。\n3. 偏离核心理论目标：过度沉迷于描述子单元间的细微差异，从而冲淡了对核心研究问题的回应。",
       "domain_tags_zh": [
         "案例研究"
-      ]
+      ],
+      "operational_mechanism_en": "Two-dimensional matrix analysis: (1) Horizontal dimension: Cross-case comparison between the main cases; (2) Vertical dimension: In-depth subunit analysis within each case; (3) Matrix integration: Comparison of equivalent subunits across cases (Cross-subunit cross-case synthesis - for example, comparing how the finance boards operate at 4 different corporations).",
+      "benchmarks_en": "• Strictly layered data structure: Keep separate files for macro case-level data and micro subunit-level data.\n• Multidimensional cross-comparison matrix: The results must include a summary table that integrates both the subunit level and the whole-case level.\n• Strong theoretical generalisation: The conclusions are generally the most robust, in reliability and internal/external validity, among case study designs.",
+      "pitfalls_en": "• Data overload catastrophe: The huge volume of data from many cases and subunits swamps the researcher, causing slow analysis or abandonment.\n• Uncontrolled complexity: Failing to maintain a coherent report structure, so that readers get lost between the main case data and the analyses of each subunit.\n• Forgetting the core theoretical goal: Dwelling on the differences between subunits until the answer to the central research question is obscured."
     },
     {
       "id": "type-i-construct-superordinate-construct",
@@ -83007,7 +83414,10 @@
       "pitfalls_zh": "• 草率跳过直接比较：仅撰写寥寥数段的肤浅案例摘要便急于进行跨案例对比。\n• 陷入描述性数据窒息（data asphyxiation）：案例内报告沦为缺乏分析焦点的冗长叙事小说，脱离与理论概念的对话。\n• 各案例报告结构不一致：每个案例采用随意且互不相同的框架进行分析，导致后续跨案例综合无从下手。",
       "domain_tags_zh": [
         "案例研究严谨性"
-      ]
+      ],
+      "operational_mechanism_en": "Procedure following Eisenhardt (1989): (1) Collect all the evidence relating to a specific case; (2) Write a comprehensive Case Write-Up, usually a purely descriptive and detailed account of the sequence of events, context, people and decisions; (3) Identify the patterns and operating mechanisms unique to the case; (4) Consolidate a deep understanding of that case before opening the data for the next one.",
+      "benchmarks_en": "• Depth of the case report: Each case write-up usually runs to 10 to 30 pages of internal analytic documentation that faithfully reflects the field setting.\n• Independence in the initial analysis: Do not let findings or impressions from the first case bias how the second is coded and viewed.\n• Create an Event Timeline/Chronology: Always map the sequence of important events within the case to clarify causal mechanisms.",
+      "pitfalls_en": "• Cutting corners to jump to comparison: Writing a superficial case summary of only a few paragraphs and then rushing into cross-case comparison.\n• Drowning in descriptive data (data asphyxiation): The within-case report becomes a long narrative novel with no analytic focus and no connection to theoretical concepts.\n• Inconsistent structure across write-ups: Each case is analysed with a different improvised framework, which makes the later cross-case synthesis impossible."
     },
     {
       "id": "within-case-and-cross-case-design",
@@ -83099,7 +83509,9 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "Assess internal consistency: Check whether the findings remain stable when the question format or interview format changes. If answers change between one-to-one (1-1) and group interviews, the author must analyse the effect of peer pressure (Social desirability / Group conformity).",
+      "pitfalls_en": "Confusing within-method triangulation with Between-method triangulation (which is stronger because it overcomes the limits of a single instrument)."
     },
     {
       "id": "wooldridge-test-for-panel-autocorrelation",
