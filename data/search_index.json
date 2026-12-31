@@ -63,9 +63,9 @@
       "slug": "moderating-variable",
       "vietnamese": "Biến điều tiết",
       "domain": "Econometrics & Causal Inference",
-      "source": "Baron, R. M., & Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research. Journal of Personality and Social Psychology, 51(6), 1173–1182.",
+      "source": "Baron, R. M., & Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research. Journal of Personality and Social Psychology, 51(6), 1173–1182. https://doi.org/10.1037/0022-3514.51.6.1173",
       "tier": "flagship",
-      "citation": "Baron, R. M., & Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research. Journal of Personality and Social Psychology, 51(6), 1173–1182."
+      "citation": "Baron, R. M., & Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research. Journal of Personality and Social Psychology, 51(6), 1173–1182. https://doi.org/10.1037/0022-3514.51.6.1173"
     },
     {
       "term": "Mediating Variable",
@@ -216,9 +216,9 @@
       "slug": "reflective-vs-formative",
       "vietnamese": "Mô hình đo lường phản ánh (Reflective) và Mô hình đo lường cấu thành (Formative)",
       "domain": "SEM & Multivariate Analysis",
-      "source": "Jarvis, C. B., MacKenzie, S. B., & Podsakoff, P. M. (2003). A critical review of construct indicators and measurement model misspecification within the marketing and consumer research disciplines. Journal of Consumer Research, 30(2), 199–218.",
+      "source": "Jarvis, C. B., MacKenzie, S. B., & Podsakoff, P. M. (2003). A critical review of construct indicators and measurement model misspecification in marketing and consumer research. Journal of Consumer Research, 30(2), 199–218. https://doi.org/10.1086/376806",
       "tier": "flagship",
-      "citation": "Jarvis, C. B., MacKenzie, S. B., & Podsakoff, P. M. (2003). A critical review of construct indicators and measurement model misspecification within the marketing and consumer research disciplines. Journal of Consumer Research, 30(2), 199–218."
+      "citation": "Jarvis, C. B., MacKenzie, S. B., & Podsakoff, P. M. (2003). A critical review of construct indicators and measurement model misspecification in marketing and consumer research. Journal of Consumer Research, 30(2), 199–218. https://doi.org/10.1086/376806"
     },
     {
       "term": "Multicollinearity & Variance Inflation Factor (VIF)",
@@ -234,9 +234,9 @@
       "slug": "conditional-process-analysis",
       "vietnamese": "Phân tích quá trình có điều kiện (Trung gian bị điều tiết)",
       "domain": "SEM & Multivariate Analysis",
-      "source": "Hayes, A. F. (2015). An index and test of linear moderated mediation. Multivariate Behavioral Research, 50(1), 1–22.",
+      "source": "Hayes, A. F. (2015). An index and test of linear moderated mediation. Multivariate Behavioral Research, 50(1), 1–22. https://doi.org/10.1080/00273171.2014.962683",
       "tier": "flagship",
-      "citation": "Hayes, A. F. (2015). An index and test of linear moderated mediation. Multivariate Behavioral Research, 50(1), 1–22."
+      "citation": "Hayes, A. F. (2015). An index and test of linear moderated mediation. Multivariate Behavioral Research, 50(1), 1–22. https://doi.org/10.1080/00273171.2014.962683"
     },
     {
       "term": "Johnson-Neyman Technique (Floodlight Analysis)",
@@ -288,9 +288,9 @@
       "slug": "resource-advantage-theory",
       "vietnamese": "Lý thuyết Lợi thế - Nguồn lực (Lý thuyết R-A của Hunt)",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "Hunt, S. D., & Morgan, R. M. (1995). The comparative advantage theory of competition. Journal of Marketing, 59(2), 1–15.",
+      "source": "Hunt, S. D., & Morgan, R. M. (1995). The comparative advantage theory of competition. Journal of Marketing, 59(2), 1–15. https://doi.org/10.1177/002224299505900201",
       "tier": "flagship",
-      "citation": "Hunt, S. D., & Morgan, R. M. (1995). The comparative advantage theory of competition. Journal of Marketing, 59(2), 1–15."
+      "citation": "Hunt, S. D., & Morgan, R. M. (1995). The comparative advantage theory of competition. Journal of Marketing, 59(2), 1–15. https://doi.org/10.1177/002224299505900201"
     },
     {
       "term": "Objective Hermeneutics & Sequential Analysis",
@@ -324,9 +324,9 @@
       "slug": "regression-discontinuity-design-rdd",
       "vietnamese": "Thiết kế hồi quy gián đoạn (RDD)",
       "domain": "Econometrics & Causal Inference",
-      "source": "Thistlethwaite, D. L., & Campbell, D. T. (1960). Regression-discontinuity analysis: An alternative to the ex post facto experiment. Journal of Educational Psychology, 51(6), 309–317.",
+      "source": "Thistlethwaite, D. L., & Campbell, D. T. (1960). Regression-discontinuity analysis: An alternative to the ex post facto experiment. Journal of Educational Psychology, 51(6), 309–317. https://doi.org/10.1037/h0044319",
       "tier": "flagship",
-      "citation": "Thistlethwaite, D. L., & Campbell, D. T. (1960). Regression-discontinuity analysis: An alternative to the ex post facto experiment. Journal of Educational Psychology, 51(6), 309–317."
+      "citation": "Thistlethwaite, D. L., & Campbell, D. T. (1960). Regression-discontinuity analysis: An alternative to the ex post facto experiment. Journal of Educational Psychology, 51(6), 309–317. https://doi.org/10.1037/h0044319"
     },
     {
       "term": "Management-Research Question Hierarchy",
@@ -342,9 +342,9 @@
       "slug": "total-survey-error-tse",
       "vietnamese": "Tổng sai số khảo sát (Khung lý thuyết TSE)",
       "domain": "Sampling & Data Collection",
-      "source": "Groves, R. M., & Lyberg, L. (2010). Total survey error: Past, present, and future. Public Opinion Quarterly, 74(5), 849–879.",
+      "source": "Groves, R. M., & Lyberg, L. (2010). Total survey error: Past, present, and future. Public Opinion Quarterly, 74(5), 849–879. https://doi.org/10.1093/poq/nfq065",
       "tier": "flagship",
-      "citation": "Groves, R. M., & Lyberg, L. (2010). Total survey error: Past, present, and future. Public Opinion Quarterly, 74(5), 849–879."
+      "citation": "Groves, R. M., & Lyberg, L. (2010). Total survey error: Past, present, and future. Public Opinion Quarterly, 74(5), 849–879. https://doi.org/10.1093/poq/nfq065"
     },
     {
       "term": "Measurement Invariance (Measurement Equivalence - Vandenberg & Lance)",
@@ -486,9 +486,9 @@
       "slug": "delphi-technique",
       "vietnamese": "Phương pháp chuyên gia Delphi / Quy trình đồng thuận ẩn danh",
       "domain": "Mixed Methods Research",
-      "source": "Dalkey, N., & Helmer, O. (1963). An experimental application of the DELPHI method to the use of experts. Management Science, 9(3), 458-467; Linstone, H. A., & Turoff, M. (Eds.). (1975). The Delphi Method: Techniques and Applications. Addison-Wesley.",
+      "source": "Dalkey, N., & Helmer, O. (1963). An experimental application of the DELPHI method to the use of experts. Management Science, 9(3), 458-467. https://doi.org/10.1287/mnsc.9.3.458; Linstone, H. A., & Turoff, M. (Eds.). (1975). The Delphi Method: Techniques and Applications. Addison-Wesley.",
       "tier": "flagship",
-      "citation": "Dalkey, N., & Helmer, O. (1963). An experimental application of the DELPHI method to the use of experts. Management Science, 9(3), 458-467; Linstone, H. A., & Turoff, M. (Eds.). (1975). The Delphi Method: Techniques and Applications. Addison-Wesley."
+      "citation": "Dalkey, N., & Helmer, O. (1963). An experimental application of the DELPHI method to the use of experts. Management Science, 9(3), 458-467. https://doi.org/10.1287/mnsc.9.3.458; Linstone, H. A., & Turoff, M. (Eds.). (1975). The Delphi Method: Techniques and Applications. Addison-Wesley."
     },
     {
       "term": "Critical Realism (Roy Bhaskar)",
@@ -594,9 +594,9 @@
       "slug": "bootstrapping",
       "vietnamese": "Kỹ thuật Tái chọn mẫu Bootstrapping (Kiểm định Suy luận Phi tham số)",
       "domain": "SEM & Multivariate Analysis",
-      "source": "Efron, B. (1979). Bootstrap methods: Another look at the jackknife. The Annals of Statistics, 7(1), 1–26; Efron, B., & Tibshirani, R. J. (1994). An introduction to the bootstrap. Chapman & Hall/CRC.",
+      "source": "Efron, B. (1979). Bootstrap methods: Another look at the jackknife. The Annals of Statistics, 7(1), 1–26. https://doi.org/10.1214/aos/1176344552; Efron, B., & Tibshirani, R. J. (1994). An introduction to the bootstrap. Chapman & Hall/CRC.",
       "tier": "flagship",
-      "citation": "Efron, B. (1979). Bootstrap methods: Another look at the jackknife. The Annals of Statistics, 7(1), 1–26; Efron, B., & Tibshirani, R. J. (1994). An introduction to the bootstrap. Chapman & Hall/CRC."
+      "citation": "Efron, B. (1979). Bootstrap methods: Another look at the jackknife. The Annals of Statistics, 7(1), 1–26. https://doi.org/10.1214/aos/1176344552; Efron, B., & Tibshirani, R. J. (1994). An introduction to the bootstrap. Chapman & Hall/CRC."
     },
     {
       "term": "Constant Comparative Method (Glaser & Strauss)",
@@ -981,9 +981,9 @@
       "slug": "adjusted-goodness-of-fit-index",
       "vietnamese": "Chỉ số Độ phù hợp Hiệu chỉnh AGFI (Chỉ số Jöreskog & Sörbom)",
       "domain": "SEM & Multivariate Analysis",
-      "source": "Jöreskog, K. G., & Sörbom, D. (1986). LISREL VI: Analysis of linear structural relationships by maximum likelihood, instrumental variables, and least squares methods. Scientific Software International; Sharma, S., Mukherjee, S., Kumar, A., & Dillon, W. R. (2005). A simulation study to investigate the use of cutoff values for assessing model fit in covariance structure models. Journal of Business Research, 58(7), 935–943.",
+      "source": "Jöreskog, K. G., & Sörbom, D. (1986). LISREL VI: Analysis of linear structural relationships by maximum likelihood, instrumental variables, and least squares methods. Scientific Software International; Sharma, S., Mukherjee, S., Kumar, A., & Dillon, W. R. (2005). A simulation study to investigate the use of cutoff values for assessing model fit in covariance structure models. Journal of Business Research, 58(7), 935–943. https://doi.org/10.1016/j.jbusres.2003.10.007",
       "tier": "flagship",
-      "citation": "Jöreskog, K. G., & Sörbom, D. (1986). LISREL VI: Analysis of linear structural relationships by maximum likelihood, instrumental variables, and least squares methods. Scientific Software International; Sharma, S., Mukherjee, S., Kumar, A., & Dillon, W. R. (2005). A simulation study to investigate the use of cutoff values for assessing model fit in covariance structure models. Journal of Business Research, 58(7), 935–943."
+      "citation": "Jöreskog, K. G., & Sörbom, D. (1986). LISREL VI: Analysis of linear structural relationships by maximum likelihood, instrumental variables, and least squares methods. Scientific Software International; Sharma, S., Mukherjee, S., Kumar, A., & Dillon, W. R. (2005). A simulation study to investigate the use of cutoff values for assessing model fit in covariance structure models. Journal of Business Research, 58(7), 935–943. https://doi.org/10.1016/j.jbusres.2003.10.007"
     },
     {
       "term": "Adjusted R-squared (R̄²)",
@@ -1125,9 +1125,9 @@
       "slug": "analytic-generalization-tong-quat-hoa-phan-tich",
       "vietnamese": "Khái quát hóa phân tích / Khái quát hóa lý thuyết",
       "domain": "Qualitative Methodology",
-      "source": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Firestone, W. A. (1993). Alternative arguments for generalizing from data as applied to qualitative research. Educational Researcher, 22(4), 16-23.",
+      "source": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Firestone, W. A. (1993). Alternative arguments for generalizing from data as applied to qualitative research. Educational Researcher, 22(4), 16-23. https://doi.org/10.3102/0013189x022004016",
       "tier": "flagship",
-      "citation": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Firestone, W. A. (1993). Alternative arguments for generalizing from data as applied to qualitative research. Educational Researcher, 22(4), 16-23."
+      "citation": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Firestone, W. A. (1993). Alternative arguments for generalizing from data as applied to qualitative research. Educational Researcher, 22(4), 16-23. https://doi.org/10.3102/0013189x022004016"
     },
     {
       "term": "Analytic Hierarchy Process (AHP)",
@@ -1314,9 +1314,9 @@
       "slug": "arts-and-humanities-citation-index-ahci",
       "vietnamese": "Chỉ mục trích dẫn nghệ thuật và nhân văn",
       "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Garfield, E. (1980). The new Arts & Humanities Citation Index covers what's in a name. Current Contents, 6, 5-10.",
+      "source": "Garfield, E. (1980). Is information retrieval in the arts and humanities inherently different from that in science? The effect that ISI's citation index for the arts and humanities is expected to have on future scholarship. The Library Quarterly, 50(1), 40–57. https://doi.org/10.1086/629874",
       "tier": "flagship",
-      "citation": "Garfield, E. (1980). The new Arts & Humanities Citation Index covers what's in a name. Current Contents, 6, 5-10."
+      "citation": "Garfield, E. (1980). Is information retrieval in the arts and humanities inherently different from that in science? The effect that ISI's citation index for the arts and humanities is expected to have on future scholarship. The Library Quarterly, 50(1), 40–57. https://doi.org/10.1086/629874"
     },
     {
       "term": "Ask-the-Same-Question vs. Ask-Different-Questions",
@@ -1332,9 +1332,9 @@
       "slug": "assent-vs-consent",
       "vietnamese": "Sự tán thành của vị thành niên vs. Sự đồng thuận tự nguyện",
       "domain": "Qualitative Methodology",
-      "source": "Belmont Report (1979); Unguru (2011) — Unguru, Y. (2011). Informed consent and assent in pediatric research. In P. A. Offit (Ed.), Ethical issues in pediatric research (pp. 45–62). Springer.",
+      "source": "Belmont Report (1979); Unguru (2011) — Unguru, Y. (2011). Pediatric decision-making: Informed consent, parental permission, and child assent. In D. S. Diekema, M. R. Mercurio, & M. B. Adam (Eds.), Clinical ethics in pediatrics (pp. 1–6). Cambridge University Press. https://doi.org/10.1017/CBO9780511740336.002",
       "tier": "flagship",
-      "citation": "Belmont Report (1979); Unguru (2011) — Unguru, Y. (2011). Informed consent and assent in pediatric research. In P. A. Offit (Ed.), Ethical issues in pediatric research (pp. 45–62). Springer."
+      "citation": "Belmont Report (1979); Unguru (2011) — Unguru, Y. (2011). Pediatric decision-making: Informed consent, parental permission, and child assent. In D. S. Diekema, M. R. Mercurio, & M. B. Adam (Eds.), Clinical ethics in pediatrics (pp. 1–6). Cambridge University Press. https://doi.org/10.1017/CBO9780511740336.002"
     },
     {
       "term": "Atomistic Fallacy (Individualistic Fallacy)",
@@ -1467,9 +1467,9 @@
       "slug": "average-treatment-effect-on-treated-att",
       "vietnamese": "Tác động Can thiệp Trung bình trên Nhóm Được Can thiệp (Chỉ số ATT)",
       "domain": "Econometrics & Causal Inference",
-      "source": "Heckman, J. J., Ichimura, H., & Todd, P. E. (1997). Matching as an econometric evaluation estimator: Evidence from evaluating a job training programme. The Review of Economic Studies, 64(4), 605–654.",
+      "source": "Heckman, J. J., Ichimura, H., & Todd, P. E. (1997). Matching as an econometric evaluation estimator: Evidence from evaluating a job training programme. The Review of Economic Studies, 64(4), 605–654. https://doi.org/10.2307/2971733",
       "tier": "flagship",
-      "citation": "Heckman, J. J., Ichimura, H., & Todd, P. E. (1997). Matching as an econometric evaluation estimator: Evidence from evaluating a job training programme. The Review of Economic Studies, 64(4), 605–654."
+      "citation": "Heckman, J. J., Ichimura, H., & Todd, P. E. (1997). Matching as an econometric evaluation estimator: Evidence from evaluating a job training programme. The Review of Economic Studies, 64(4), 605–654. https://doi.org/10.2307/2971733"
     },
     {
       "term": "Average Variance Extracted (AVE)",
@@ -1890,9 +1890,9 @@
       "slug": "bond",
       "vietnamese": "Thuyết Liên kết Xã hội & Vốn Xã hội Gắn kết",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "Hirschi, T. (1969). Causes of delinquency. University of California Press; Coleman, J. S. (1988). Social capital in the creation of human capital. American Journal of Sociology, 94, S95–S120.",
+      "source": "Hirschi, T. (1969). Causes of delinquency. University of California Press; Coleman, J. S. (1988). Social capital in the creation of human capital. American Journal of Sociology, 94, S95–S120. https://doi.org/10.1086/228943",
       "tier": "flagship",
-      "citation": "Hirschi, T. (1969). Causes of delinquency. University of California Press; Coleman, J. S. (1988). Social capital in the creation of human capital. American Journal of Sociology, 94, S95–S120."
+      "citation": "Hirschi, T. (1969). Causes of delinquency. University of California Press; Coleman, J. S. (1988). Social capital in the creation of human capital. American Journal of Sociology, 94, S95–S120. https://doi.org/10.1086/228943"
     },
     {
       "term": "Bonferroni Correction (FWER Control)",
@@ -2070,9 +2070,9 @@
       "slug": "breusch-godfrey-lm-test",
       "vietnamese": "Kiểm định Nhân tử Lagrange Tự tương quan Breusch-Godfrey",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "Breusch, T. S. (1978). Testing for autocorrelation in dynamic linear models. Australian Economic Papers, 17(31), 334–355; Godfrey, L. G. (1978). Testing against general autoregressive and moving average error models when the regressors include lagged dependent variables. Econometrica, 46(6), 1293–1301.",
+      "source": "Breusch, T. S. (1978). Testing for autocorrelation in dynamic linear models. Australian Economic Papers, 17(31), 334–355. https://doi.org/10.1111/j.1467-8454.1978.tb00635.x; Godfrey, L. G. (1978). Testing against general autoregressive and moving average error models when the regressors include lagged dependent variables. Econometrica, 46(6), 1293–1301.",
       "tier": "flagship",
-      "citation": "Breusch, T. S. (1978). Testing for autocorrelation in dynamic linear models. Australian Economic Papers, 17(31), 334–355; Godfrey, L. G. (1978). Testing against general autoregressive and moving average error models when the regressors include lagged dependent variables. Econometrica, 46(6), 1293–1301."
+      "citation": "Breusch, T. S. (1978). Testing for autocorrelation in dynamic linear models. Australian Economic Papers, 17(31), 334–355. https://doi.org/10.1111/j.1467-8454.1978.tb00635.x; Godfrey, L. G. (1978). Testing against general autoregressive and moving average error models when the regressors include lagged dependent variables. Econometrica, 46(6), 1293–1301."
     },
     {
       "term": "Breusch-Godfrey LM Test for Serial Correlation",
@@ -2421,9 +2421,9 @@
       "slug": "citescore-scopus",
       "vietnamese": "Chỉ số trích dẫn CiteScore (Scopus)",
       "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Zijlstra, R., & McCullough, R. (2016). CiteScore metrics: A new standard of measuring journal citation impact. Research Trends, 47, 24-26.",
+      "source": "Zijlstra, H., & McCullough, R. (2016, December 7). CiteScore: A new metric to help you track journal performance and make decisions. Elsevier Connect. https://www.elsevier.com/connect/citescore-a-new-metric-to-help-you-choose-the-right-journal",
       "tier": "flagship",
-      "citation": "Zijlstra, R., & McCullough, R. (2016). CiteScore metrics: A new standard of measuring journal citation impact. Research Trends, 47, 24-26."
+      "citation": "Zijlstra, H., & McCullough, R. (2016, December 7). CiteScore: A new metric to help you track journal performance and make decisions. Elsevier Connect. https://www.elsevier.com/connect/citescore-a-new-metric-to-help-you-choose-the-right-journal"
     },
     {
       "term": "CiteSpace Software",
@@ -2736,9 +2736,9 @@
       "slug": "cohens-d",
       "vietnamese": "Kích thước Hiệu ứng Cohen d (Độ lệch Chuẩn hóa Giữa hai Nhóm)",
       "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Lawrence Erlbaum Associates; Hedges, L. V. (1981). Distribution theory for Glass's estimator of effect size and related estimators. Journal of Educational Statistics, 6(2), 107–128.",
+      "source": "Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Lawrence Erlbaum Associates; Hedges, L. V. (1981). Distribution theory for Glass's estimator of effect size and related estimators. Journal of Educational Statistics, 6(2), 107–128. https://doi.org/10.3102/10769986006002107",
       "tier": "flagship",
-      "citation": "Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Lawrence Erlbaum Associates; Hedges, L. V. (1981). Distribution theory for Glass's estimator of effect size and related estimators. Journal of Educational Statistics, 6(2), 107–128."
+      "citation": "Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Lawrence Erlbaum Associates; Hedges, L. V. (1981). Distribution theory for Glass's estimator of effect size and related estimators. Journal of Educational Statistics, 6(2), 107–128. https://doi.org/10.3102/10769986006002107"
     },
     {
       "term": "Cohen's κ Coefficient",
@@ -3078,9 +3078,9 @@
       "slug": "concurrent-triangulation-design",
       "vietnamese": "Thiết kế tam giác hóa đồng thời",
       "domain": "Qualitative Methodology",
-      "source": "Morse, J. M. (1991). Approaches to qualitative-quantitative methodological triangulation. Nursing Research, 40(2), 120-123.",
+      "source": "Morse, J. M. (1991). Approaches to qualitative-quantitative methodological triangulation. Nursing Research, 40(2), 120-123. https://doi.org/10.1097/00006199-199103000-00014",
       "tier": "flagship",
-      "citation": "Morse, J. M. (1991). Approaches to qualitative-quantitative methodological triangulation. Nursing Research, 40(2), 120-123."
+      "citation": "Morse, J. M. (1991). Approaches to qualitative-quantitative methodological triangulation. Nursing Research, 40(2), 120-123. https://doi.org/10.1097/00006199-199103000-00014"
     },
     {
       "term": "Concurrent Validity (Cross-Sectional Criterion Alignment)",
@@ -4473,9 +4473,9 @@
       "slug": "desk-rejection-desk-reject",
       "vietnamese": "Từ chối bản thảo ngay từ bàn biên tập",
       "domain": "Research Ethics, Open Science & Publishing",
-      "source": "Bergh, D. D. (2002). Deriving acceptable formats from desk rejections: A reviewer's perspective. In Academy of Management Review (Vol. 27, Issue 4).",
+      "source": "Bergh, D. D. (2002). From the editors: Deriving greater benefit from the reviewing process. Academy of Management Journal, 45(4), 633–636. https://doi.org/10.5465/amj.2002.17460770",
       "tier": "flagship",
-      "citation": "Bergh, D. D. (2002). Deriving acceptable formats from desk rejections: A reviewer's perspective. In Academy of Management Review (Vol. 27, Issue 4)."
+      "citation": "Bergh, D. D. (2002). From the editors: Deriving greater benefit from the reviewing process. Academy of Management Journal, 45(4), 633–636. https://doi.org/10.5465/amj.2002.17460770"
     },
     {
       "term": "Deviant Case Analysis",
@@ -4842,9 +4842,9 @@
       "slug": "durbin-watson-test",
       "vietnamese": "Kiểm định Tự tương quan Bậc một Durbin-Watson",
       "domain": "Econometrics & Causal Inference",
-      "source": "Durbin, J., & Watson, G. S. (1950). Testing for serial correlation in least squares regression: I. Biometrika, 37(3/4), 409–428; Durbin, J., & Watson, G. S. (1951). Testing for serial correlation in least squares regression: II. Biometrika, 38(1/2), 159–178.",
+      "source": "Durbin, J., & Watson, G. S. (1950). Testing for serial correlation in least squares regression: I. Biometrika, 37(3/4), 409–428. https://doi.org/10.1093/biomet/37.3-4.409; Durbin, J., & Watson, G. S. (1951). Testing for serial correlation in least squares regression: II. Biometrika, 38(1/2), 159–178.",
       "tier": "flagship",
-      "citation": "Durbin, J., & Watson, G. S. (1950). Testing for serial correlation in least squares regression: I. Biometrika, 37(3/4), 409–428; Durbin, J., & Watson, G. S. (1951). Testing for serial correlation in least squares regression: II. Biometrika, 38(1/2), 159–178."
+      "citation": "Durbin, J., & Watson, G. S. (1950). Testing for serial correlation in least squares regression: I. Biometrika, 37(3/4), 409–428. https://doi.org/10.1093/biomet/37.3-4.409; Durbin, J., & Watson, G. S. (1951). Testing for serial correlation in least squares regression: II. Biometrika, 38(1/2), 159–178."
     },
     {
       "term": "Durbin-Wu-Hausman Specification Test",
@@ -4932,9 +4932,9 @@
       "slug": "ecological-validity",
       "vietnamese": "Giá trị sinh thái / Tính chân thực trong bối cảnh đời sống thực",
       "domain": "Measurement & Psychometrics",
-      "source": "Brunswik, E. (1955). Representative design and probabilistic theory in a functional psychology. Psychological Review, 62(3), 193-217; Bronfenbrenner, U. (1979). The Ecology of Human Development: Experiments by Nature and Design. Harvard University Press.",
+      "source": "Brunswik, E. (1955). Representative design and probabilistic theory in a functional psychology. Psychological Review, 62(3), 193-217. https://doi.org/10.1037/h0047470; Bronfenbrenner, U. (1979). The Ecology of Human Development: Experiments by Nature and Design. Harvard University Press.",
       "tier": "flagship",
-      "citation": "Brunswik, E. (1955). Representative design and probabilistic theory in a functional psychology. Psychological Review, 62(3), 193-217; Bronfenbrenner, U. (1979). The Ecology of Human Development: Experiments by Nature and Design. Harvard University Press."
+      "citation": "Brunswik, E. (1955). Representative design and probabilistic theory in a functional psychology. Psychological Review, 62(3), 193-217. https://doi.org/10.1037/h0047470; Bronfenbrenner, U. (1979). The Ecology of Human Development: Experiments by Nature and Design. Harvard University Press."
     },
     {
       "term": "Effect Coding (-1, 0, 1)",
@@ -5382,9 +5382,9 @@
       "slug": "evidence-gap-map-egm",
       "vietnamese": "Bản đồ khoảng trống bằng chứng (EGM)",
       "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "S цит, H., & Waddington, H. (2019). 3ie evidence gap maps: A starting point for evidence-informed policy and strategic research agendas. Journal of Clinical Epidemiology, 114, 122-132.",
+      "source": "Snilstveit, B., Bhatia, R., Rankin, K., & Leach, B. (2017). 3ie evidence gap maps: A starting point for strategic evidence production and use. International Initiative for Impact Evaluation (3ie). https://doi.org/10.23846/wp0028",
       "tier": "flagship",
-      "citation": "S цит, H., & Waddington, H. (2019). 3ie evidence gap maps: A starting point for evidence-informed policy and strategic research agendas. Journal of Clinical Epidemiology, 114, 122-132."
+      "citation": "Snilstveit, B., Bhatia, R., Rankin, K., & Leach, B. (2017). 3ie evidence gap maps: A starting point for strategic evidence production and use. International Initiative for Impact Evaluation (3ie). https://doi.org/10.23846/wp0028"
     },
     {
       "term": "Evidence-Based Management (EBMgt)",
@@ -5859,9 +5859,9 @@
       "slug": "fixed-effects-model-fem",
       "vietnamese": "Mô hình Tác động Cố định (Ước lượng Within-Estimator FEM)",
       "domain": "Econometrics & Causal Inference",
-      "source": "Mundlak, Y. (1978). On the pooling of time series and cross section data. Econometrica, 46(1), 69–85; Wooldridge, J. M. (2010). Econometric analysis of cross section and panel data (2nd ed.). MIT Press.",
+      "source": "Mundlak, Y. (1978). On the pooling of time series and cross section data. Econometrica, 46(1), 69–85. https://doi.org/10.2307/1913646; Wooldridge, J. M. (2010). Econometric analysis of cross section and panel data (2nd ed.). MIT Press.",
       "tier": "flagship",
-      "citation": "Mundlak, Y. (1978). On the pooling of time series and cross section data. Econometrica, 46(1), 69–85; Wooldridge, J. M. (2010). Econometric analysis of cross section and panel data (2nd ed.). MIT Press."
+      "citation": "Mundlak, Y. (1978). On the pooling of time series and cross section data. Econometrica, 46(1), 69–85. https://doi.org/10.2307/1913646; Wooldridge, J. M. (2010). Econometric analysis of cross section and panel data (2nd ed.). MIT Press."
     },
     {
       "term": "Fixed-Effect vs. Random-Effects Meta-Analysis Models",
@@ -6075,9 +6075,9 @@
       "slug": "fuzzy-regression-discontinuity",
       "vietnamese": "Thiết kế Hồi quy Gián đoạn Mờ (Fuzzy RDD)",
       "domain": "Econometrics & Causal Inference",
-      "source": "Imbens, G. W., & Lemieux, T. (2008). Regression discontinuity designs: A guide to practice. Journal of Econometrics, 142(2), 615–635; Lee, D. S., & Lemieux, T. (2010). Regression discontinuity designs in economics. Journal of Economic Literature, 48(2), 281–355.",
+      "source": "Imbens, G. W., & Lemieux, T. (2008). Regression discontinuity designs: A guide to practice. Journal of Econometrics, 142(2), 615–635. https://doi.org/10.1016/j.jeconom.2007.05.001; Lee, D. S., & Lemieux, T. (2010). Regression discontinuity designs in economics. Journal of Economic Literature, 48(2), 281–355.",
       "tier": "flagship",
-      "citation": "Imbens, G. W., & Lemieux, T. (2008). Regression discontinuity designs: A guide to practice. Journal of Econometrics, 142(2), 615–635; Lee, D. S., & Lemieux, T. (2010). Regression discontinuity designs in economics. Journal of Economic Literature, 48(2), 281–355."
+      "citation": "Imbens, G. W., & Lemieux, T. (2008). Regression discontinuity designs: A guide to practice. Journal of Econometrics, 142(2), 615–635. https://doi.org/10.1016/j.jeconom.2007.05.001; Lee, D. S., & Lemieux, T. (2010). Regression discontinuity designs in economics. Journal of Economic Literature, 48(2), 281–355."
     },
     {
       "term": "Fuzzy-Set Qualitative Comparative Analysis (fsQCA)",
@@ -6642,9 +6642,9 @@
       "slug": "healthy-worker-effect",
       "vietnamese": "Hiệu ứng người lao động khỏe mạnh",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "McMichael, A. J. (1976). Standardized mortality ratios by the method of observed versus expected deaths: Occupational mortality and the 'healthy worker effect'. Journal of Occupational Medicine, 18(3), 165-168.",
+      "source": "McMichael, A. J. (1976). Standardized mortality ratios and the \"healthy worker effect\": Scratching beneath the surface. Journal of Occupational Medicine, 18(3), 165–168. https://doi.org/10.1097/00043764-197603000-00009",
       "tier": "flagship",
-      "citation": "McMichael, A. J. (1976). Standardized mortality ratios by the method of observed versus expected deaths: Occupational mortality and the 'healthy worker effect'. Journal of Occupational Medicine, 18(3), 165-168."
+      "citation": "McMichael, A. J. (1976). Standardized mortality ratios and the \"healthy worker effect\": Scratching beneath the surface. Journal of Occupational Medicine, 18(3), 165–168. https://doi.org/10.1097/00043764-197603000-00009"
     },
     {
       "term": "Heckman Two-Step Selection Model",
@@ -6993,9 +6993,9 @@
       "slug": "hypothesizing-after-the-results-are-known",
       "vietnamese": "Ngụy tạo giả thuyết hậu nghiệm trong quản trị khoa học",
       "domain": "Qualitative Methodology",
-      "source": "Kerr (1998); Gelman & Loken (2014) — Gelman, A., & Loken, E. (2014). The statistical crisis in science: How array of data analysis choices leads to questionable research practices. American Scientist, 102(6), 460–465.",
+      "source": "Kerr (1998); Gelman & Loken (2014) — Gelman, A., & Loken, E. (2014). The statistical crisis in science. American Scientist, 102(6), 460–465. https://doi.org/10.1511/2014.111.460",
       "tier": "flagship",
-      "citation": "Kerr (1998); Gelman & Loken (2014) — Gelman, A., & Loken, E. (2014). The statistical crisis in science: How array of data analysis choices leads to questionable research practices. American Scientist, 102(6), 460–465."
+      "citation": "Kerr (1998); Gelman & Loken (2014) — Gelman, A., & Loken, E. (2014). The statistical crisis in science. American Scientist, 102(6), 460–465. https://doi.org/10.1511/2014.111.460"
     },
     {
       "term": "Hypothetico-Deductive Method",
@@ -7416,9 +7416,9 @@
       "slug": "instrumental-variable-relevance",
       "vietnamese": "Tính Thích hợp của Biến Công cụ (Kiểm định Biến Công cụ Mạnh)",
       "domain": "Econometrics & Causal Inference",
-      "source": "Stock, J. H., & Yogo, M. (2005). Testing for weak instruments in linear IV regression. In D. W. K. Andrews & J. H. Stock (Eds.), Identification and inference for econometric models (pp. 80–108). Cambridge University Press; Lee, D. S., McCrary, J., Moreira, M. J., & Porter, J. (2022). Valid t-ratio inference for IV. Journal of Econometrics.",
+      "source": "Stock, J. H., & Yogo, M. (2005). Testing for weak instruments in linear IV regression. In D. W. K. Andrews & J. H. Stock (Eds.), Identification and inference for econometric models (pp. 80–108). Cambridge University Press. https://doi.org/10.1017/cbo9780511614491.006; Lee, D. S., McCrary, J., Moreira, M. J., & Porter, J. (2022). Valid t-ratio inference for IV. American Economic Review, 112(10), 3260–3290. https://doi.org/10.1257/aer.20211063",
       "tier": "flagship",
-      "citation": "Stock, J. H., & Yogo, M. (2005). Testing for weak instruments in linear IV regression. In D. W. K. Andrews & J. H. Stock (Eds.), Identification and inference for econometric models (pp. 80–108). Cambridge University Press; Lee, D. S., McCrary, J., Moreira, M. J., & Porter, J. (2022). Valid t-ratio inference for IV. Journal of Econometrics."
+      "citation": "Stock, J. H., & Yogo, M. (2005). Testing for weak instruments in linear IV regression. In D. W. K. Andrews & J. H. Stock (Eds.), Identification and inference for econometric models (pp. 80–108). Cambridge University Press. https://doi.org/10.1017/cbo9780511614491.006; Lee, D. S., McCrary, J., Moreira, M. J., & Porter, J. (2022). Valid t-ratio inference for IV. American Economic Review, 112(10), 3260–3290. https://doi.org/10.1257/aer.20211063"
     },
     {
       "term": "Instrumentation Threat to Internal Validity",
@@ -7533,9 +7533,9 @@
       "slug": "intercoder-agreement",
       "vietnamese": "Độ tin cậy liên mã hóa viên / Độ thỏa thuận giữa các người mã hóa độc lập",
       "domain": "Measurement & Psychometrics",
-      "source": "Miles, M. B., Huberman, A. M., & Saldaña, J. (2020). Qualitative Data Analysis: A Methods Sourcebook (4th ed.). SAGE Publications; Krippendorff, K. (2019). Content Analysis: An Introduction to Its Methodology (4th ed.). SAGE Publications; Lombard, M., Snyder-Duch, J., & Bracken, C. C. (2002). Content analysis in mass communication: Assessment and reporting of intercoder reliability. Human Communication Research, 28(4), 587-604.",
+      "source": "Miles, M. B., Huberman, A. M., & Saldaña, J. (2020). Qualitative Data Analysis: A Methods Sourcebook (4th ed.). SAGE Publications; Krippendorff, K. (2019). Content Analysis: An Introduction to Its Methodology (4th ed.). SAGE Publications; Lombard, M., Snyder-Duch, J., & Bracken, C. C. (2002). Content analysis in mass communication: Assessment and reporting of intercoder reliability. Human Communication Research, 28(4), 587-604. https://doi.org/10.1111/j.1468-2958.2002.tb00826.x",
       "tier": "flagship",
-      "citation": "Miles, M. B., Huberman, A. M., & Saldaña, J. (2020). Qualitative Data Analysis: A Methods Sourcebook (4th ed.). SAGE Publications; Krippendorff, K. (2019). Content Analysis: An Introduction to Its Methodology (4th ed.). SAGE Publications; Lombard, M., Snyder-Duch, J., & Bracken, C. C. (2002). Content analysis in mass communication: Assessment and reporting of intercoder reliability. Human Communication Research, 28(4), 587-604."
+      "citation": "Miles, M. B., Huberman, A. M., & Saldaña, J. (2020). Qualitative Data Analysis: A Methods Sourcebook (4th ed.). SAGE Publications; Krippendorff, K. (2019). Content Analysis: An Introduction to Its Methodology (4th ed.). SAGE Publications; Lombard, M., Snyder-Duch, J., & Bracken, C. C. (2002). Content analysis in mass communication: Assessment and reporting of intercoder reliability. Human Communication Research, 28(4), 587-604. https://doi.org/10.1111/j.1468-2958.2002.tb00826.x"
     },
     {
       "term": "Interim Analysis & Stopping Rules (O'Brien-Fleming & Pocock Boundaries)",
@@ -7767,9 +7767,9 @@
       "slug": "investigator-triangulation-protocol",
       "vietnamese": "Quy trình Tam giác đạc Nhà nghiên cứu (Mã hóa Độc lập Nhiều Người)",
       "domain": "Qualitative Methodology",
-      "source": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods (2nd ed.). McGraw-Hill; Armstrong, D., Gosling, A., Weinman, J., & Marteau, T. (1997). The place of inter-rater reliability in qualitative research: An empirical study. Sociology, 31(3), 597–606.",
+      "source": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods (2nd ed.). McGraw-Hill; Armstrong, D., Gosling, A., Weinman, J., & Marteau, T. (1997). The place of inter-rater reliability in qualitative research: An empirical study. Sociology, 31(3), 597–606. https://doi.org/10.1177/0038038597031003015",
       "tier": "flagship",
-      "citation": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods (2nd ed.). McGraw-Hill; Armstrong, D., Gosling, A., Weinman, J., & Marteau, T. (1997). The place of inter-rater reliability in qualitative research: An empirical study. Sociology, 31(3), 597–606."
+      "citation": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods (2nd ed.). McGraw-Hill; Armstrong, D., Gosling, A., Weinman, J., & Marteau, T. (1997). The place of inter-rater reliability in qualitative research: An empirical study. Sociology, 31(3), 597–606. https://doi.org/10.1177/0038038597031003015"
     },
     {
       "term": "Individual Participant Data Meta-Analysis (IPD Meta-Analysis)",
@@ -7839,9 +7839,9 @@
       "slug": "jackknife-resampling",
       "vietnamese": "Kỹ thuật tái lấy mẫu Jackknife",
       "domain": "Sampling & Data Collection",
-      "source": "Quenouille (1949, 1956); Tukey (1958) — Tukey, J. W. (1958). Bias and confidence in not-quite large samples. The Annals of Mathematical Statistics, 29(2), 614–623.",
+      "source": "Quenouille (1949, 1956); Tukey (1958) — Tukey, J. W. (1958). Bias and confidence in not-quite large samples [Abstract]. The Annals of Mathematical Statistics, 29(2), 614.",
       "tier": "flagship",
-      "citation": "Quenouille (1949, 1956); Tukey (1958) — Tukey, J. W. (1958). Bias and confidence in not-quite large samples. The Annals of Mathematical Statistics, 29(2), 614–623."
+      "citation": "Quenouille (1949, 1956); Tukey (1958) — Tukey, J. W. (1958). Bias and confidence in not-quite large samples [Abstract]. The Annals of Mathematical Statistics, 29(2), 614."
     },
     {
       "term": "Jarque-Bera Test for Normality",
@@ -7884,9 +7884,9 @@
       "slug": "johansen-cointegration-test",
       "vietnamese": "Kiểm định Đồng liên kết Johansen (Kiểm định Trace và Max-Eigenvalue)",
       "domain": "Econometrics & Causal Inference",
-      "source": "Johansen, S. (1988). Statistical analysis of cointegration vectors. Journal of Economic Dynamics and Control, 12(2–3), 231–254; Johansen, S., & Juselius, K. (1990). Maximum likelihood estimation and inference on cointegration—with applications to the demand for money. Oxford Bulletin of Economics and Statistics, 52(2), 169–210.",
+      "source": "Johansen, S. (1988). Statistical analysis of cointegration vectors. Journal of Economic Dynamics and Control, 12(2–3), 231–254. https://doi.org/10.1016/0165-1889(88)90041-3; Johansen, S., & Juselius, K. (1990). Maximum likelihood estimation and inference on cointegration—with applications to the demand for money. Oxford Bulletin of Economics and Statistics, 52(2), 169–210.",
       "tier": "flagship",
-      "citation": "Johansen, S. (1988). Statistical analysis of cointegration vectors. Journal of Economic Dynamics and Control, 12(2–3), 231–254; Johansen, S., & Juselius, K. (1990). Maximum likelihood estimation and inference on cointegration—with applications to the demand for money. Oxford Bulletin of Economics and Statistics, 52(2), 169–210."
+      "citation": "Johansen, S. (1988). Statistical analysis of cointegration vectors. Journal of Economic Dynamics and Control, 12(2–3), 231–254. https://doi.org/10.1016/0165-1889(88)90041-3; Johansen, S., & Juselius, K. (1990). Maximum likelihood estimation and inference on cointegration—with applications to the demand for money. Oxford Bulletin of Economics and Statistics, 52(2), 169–210."
     },
     {
       "term": "Joint Display in Mixed Methods Research",
@@ -7938,9 +7938,9 @@
       "slug": "jstor-digital-archive",
       "vietnamese": "Kho lưu trữ số học thuật JSTOR",
       "domain": "Research Ethics, Open Science & Publishing",
-      "source": "Bowen, W. G. (1995). JSTOR and the academic library of the future. Information Technology and Libraries, 14(4), 238-243.",
+      "source": "Bowen, W. G. (1999). JSTOR and the economics of scholarly communication. Journal of Library Administration, 26(1-2), 27–44. https://doi.org/10.1300/J111v26n01_05",
       "tier": "flagship",
-      "citation": "Bowen, W. G. (1995). JSTOR and the academic library of the future. Information Technology and Libraries, 14(4), 238-243."
+      "citation": "Bowen, W. G. (1999). JSTOR and the economics of scholarly communication. Journal of Library Administration, 26(1-2), 27–44. https://doi.org/10.1300/J111v26n01_05"
     },
     {
       "term": "K-Fold Stratified Cross-Validation",
@@ -8793,9 +8793,9 @@
       "slug": "maximum-variation-sampling",
       "vietnamese": "Chọn mẫu độ biến thiên tối đa / Chọn mẫu đa dạng hóa tối đa",
       "domain": "Qualitative Methodology",
-      "source": "Patton, M. Q. (2015). Qualitative Research & Evaluation Methods: Integrating Theory and Practice (4th ed.). SAGE Publications; Sandelowski, M. (1995). Sample size in qualitative research. Research in Nursing & Health, 18(2), 179-183.",
+      "source": "Patton, M. Q. (2015). Qualitative Research & Evaluation Methods: Integrating Theory and Practice (4th ed.). SAGE Publications; Sandelowski, M. (1995). Sample size in qualitative research. Research in Nursing & Health, 18(2), 179-183. https://doi.org/10.1002/nur.4770180211",
       "tier": "flagship",
-      "citation": "Patton, M. Q. (2015). Qualitative Research & Evaluation Methods: Integrating Theory and Practice (4th ed.). SAGE Publications; Sandelowski, M. (1995). Sample size in qualitative research. Research in Nursing & Health, 18(2), 179-183."
+      "citation": "Patton, M. Q. (2015). Qualitative Research & Evaluation Methods: Integrating Theory and Practice (4th ed.). SAGE Publications; Sandelowski, M. (1995). Sample size in qualitative research. Research in Nursing & Health, 18(2), 179-183. https://doi.org/10.1002/nur.4770180211"
     },
     {
       "term": "McCrary Density Test",
@@ -9081,9 +9081,9 @@
       "slug": "methodological-triangulation",
       "vietnamese": "Tam giác đạc Phương pháp Luận (Kết hợp Đa Phương pháp Thu thập)",
       "domain": "Qualitative Methodology",
-      "source": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods (2nd ed.). McGraw-Hill; Jick, T. D. (1979). Mixing qualitative and quantitative methods: Triangulation in action. Administrative Science Quarterly, 24(4), 602–611.",
+      "source": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods (2nd ed.). McGraw-Hill; Jick, T. D. (1979). Mixing qualitative and quantitative methods: Triangulation in action. Administrative Science Quarterly, 24(4), 602–611. https://doi.org/10.2307/2392366",
       "tier": "flagship",
-      "citation": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods (2nd ed.). McGraw-Hill; Jick, T. D. (1979). Mixing qualitative and quantitative methods: Triangulation in action. Administrative Science Quarterly, 24(4), 602–611."
+      "citation": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods (2nd ed.). McGraw-Hill; Jick, T. D. (1979). Mixing qualitative and quantitative methods: Triangulation in action. Administrative Science Quarterly, 24(4), 602–611. https://doi.org/10.2307/2392366"
     },
     {
       "term": "Methodological Triangulation Strategy",
@@ -9720,9 +9720,9 @@
       "slug": "newcastle-ottawa-scale-nos",
       "vietnamese": "Thang đo Newcastle-Ottawa (Thẩm định chất lượng nghiên cứu đoàn hệ & bệnh chứng)",
       "domain": "Measurement & Psychometrics",
-      "source": "Wells, G. A., Shea, B., O’Connell, D., Peterson, J., Welch, V., Losos, M., & Tugwell, P. (2000). The Newcastle-Ottawa Scale (NOS) for assessing the quality of nonrandomised studies in meta-analyses. Ottawa Hospital Research Institute; Stang, A. (2010). Critical evaluation of the Newcastle-Ottawa scale for the assessment of the quality of nonrandomized studies in meta-analyses. European Journal of Epidemiology, 25(9), 603-605.",
+      "source": "Wells, G. A., Shea, B., O’Connell, D., Peterson, J., Welch, V., Losos, M., & Tugwell, P. (2000). The Newcastle-Ottawa Scale (NOS) for assessing the quality of nonrandomised studies in meta-analyses. Ottawa Hospital Research Institute; Stang, A. (2010). Critical evaluation of the Newcastle-Ottawa scale for the assessment of the quality of nonrandomized studies in meta-analyses. European Journal of Epidemiology, 25(9), 603-605. https://doi.org/10.1007/s10654-010-9491-z",
       "tier": "flagship",
-      "citation": "Wells, G. A., Shea, B., O’Connell, D., Peterson, J., Welch, V., Losos, M., & Tugwell, P. (2000). The Newcastle-Ottawa Scale (NOS) for assessing the quality of nonrandomised studies in meta-analyses. Ottawa Hospital Research Institute; Stang, A. (2010). Critical evaluation of the Newcastle-Ottawa scale for the assessment of the quality of nonrandomized studies in meta-analyses. European Journal of Epidemiology, 25(9), 603-605."
+      "citation": "Wells, G. A., Shea, B., O’Connell, D., Peterson, J., Welch, V., Losos, M., & Tugwell, P. (2000). The Newcastle-Ottawa Scale (NOS) for assessing the quality of nonrandomised studies in meta-analyses. Ottawa Hospital Research Institute; Stang, A. (2010). Critical evaluation of the Newcastle-Ottawa scale for the assessment of the quality of nonrandomized studies in meta-analyses. European Journal of Epidemiology, 25(9), 603-605. https://doi.org/10.1007/s10654-010-9491-z"
     },
     {
       "term": "Nominal Group Technique (NGT)",
@@ -10584,9 +10584,9 @@
       "slug": "peer-debriefing",
       "vietnamese": "Tham vấn Phản biện Ngang hàng (Kỹ thuật Đối chất Đồng nghiệp)",
       "domain": "Qualitative Methodology",
-      "source": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications; Spall, S. (1998). Peer debriefing in qualitative research: Emerging operational models. Qualitative Inquiry, 4(2), 280–292.",
+      "source": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications; Spall, S. (1998). Peer debriefing in qualitative research: Emerging operational models. Qualitative Inquiry, 4(2), 280–292. https://doi.org/10.1177/107780049800400208",
       "tier": "flagship",
-      "citation": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications; Spall, S. (1998). Peer debriefing in qualitative research: Emerging operational models. Qualitative Inquiry, 4(2), 280–292."
+      "citation": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications; Spall, S. (1998). Peer debriefing in qualitative research: Emerging operational models. Qualitative Inquiry, 4(2), 280–292. https://doi.org/10.1177/107780049800400208"
     },
     {
       "term": "Per-Protocol Analysis (PP Analysis)",
@@ -11052,9 +11052,9 @@
       "slug": "predictive-validity",
       "vietnamese": "Giá trị dự báo / Tính dự đoán tiêu chí tương lai",
       "domain": "Measurement & Psychometrics",
-      "source": "Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests. Psychological Bulletin, 52(4), 281-302; American Educational Research Association, APA, & NCME. (2014). Standards for Educational and Psychological Testing. AERA.",
+      "source": "Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests. Psychological Bulletin, 52(4), 281-302. https://doi.org/10.1037/h0040957; American Educational Research Association, APA, & NCME. (2014). Standards for Educational and Psychological Testing. AERA.",
       "tier": "flagship",
-      "citation": "Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests. Psychological Bulletin, 52(4), 281-302; American Educational Research Association, APA, & NCME. (2014). Standards for Educational and Psychological Testing. AERA."
+      "citation": "Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests. Psychological Bulletin, 52(4), 281-302. https://doi.org/10.1037/h0040957; American Educational Research Association, APA, & NCME. (2014). Standards for Educational and Psychological Testing. AERA."
     },
     {
       "term": "Predictor Variables (Independent Variables in Modeling)",
@@ -11268,9 +11268,9 @@
       "slug": "prospective-meta-analysis",
       "vietnamese": "Phân tích tổng hợp tiến cứu",
       "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Bero, L., Chartres, N., Diong, J., Fabbri, A., Ghersi, D., Lam, J., ... & Woloshin, S. (2015). The prospective meta-analysis: An introduction to a method for systematic reviews. Cochrane Database of Systematic Reviews, (10), ED000106.",
+      "source": "Seidler, A. L., Hunter, K. E., Cheyne, S., Ghersi, D., Berlin, J. A., & Askie, L. (2019). A guide to prospective meta-analysis. BMJ, 367, l5342. https://doi.org/10.1136/bmj.l5342",
       "tier": "flagship",
-      "citation": "Bero, L., Chartres, N., Diong, J., Fabbri, A., Ghersi, D., Lam, J., ... & Woloshin, S. (2015). The prospective meta-analysis: An introduction to a method for systematic reviews. Cochrane Database of Systematic Reviews, (10), ED000106."
+      "citation": "Seidler, A. L., Hunter, K. E., Cheyne, S., Ghersi, D., Berlin, J. A., & Askie, L. (2019). A guide to prospective meta-analysis. BMJ, 367, l5342. https://doi.org/10.1136/bmj.l5342"
     },
     {
       "term": "PROSPERO Protocol Registration Process",
@@ -11322,9 +11322,9 @@
       "slug": "pubmed-central-pmc",
       "vietnamese": "Kho lưu trữ mở toàn văn PubMed Central (PMC)",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "Lipman, D. J. (2000). PubMed Central: A free online archive of the life science journal literature. Science, 287(5451), 251-251.",
+      "source": "Roberts, R. J. (2001). PubMed Central: The GenBank of the published literature. Proceedings of the National Academy of Sciences, 98(2), 381–382. https://doi.org/10.1073/pnas.98.2.381",
       "tier": "flagship",
-      "citation": "Lipman, D. J. (2000). PubMed Central: A free online archive of the life science journal literature. Science, 287(5451), 251-251."
+      "citation": "Roberts, R. J. (2001). PubMed Central: The GenBank of the published literature. Proceedings of the National Academy of Sciences, 98(2), 381–382. https://doi.org/10.1073/pnas.98.2.381"
     },
     {
       "term": "Punctuated Equilibrium Theory in Policy and Organizations",
@@ -12168,9 +12168,9 @@
       "slug": "revise-and-resubmit-rr",
       "vietnamese": "Quyết định sửa chữa và nộp lại bài báo (R&R)",
       "domain": "Research Ethics, Open Science & Publishing",
-      "source": "Kumar, M. (2014). Effective response to reviewer comments: The 'do's and 'don't's. Journal of Young Pharmacists, 6(4), 1–2; Mudrak, B. (2015). Peer review: How to respond to reviewers. Nature.",
+      "source": "Noble, W. S. (2017). Ten simple rules for writing a response to reviewers. PLOS Computational Biology, 13(10), e1005730. https://doi.org/10.1371/journal.pcbi.1005730",
       "tier": "flagship",
-      "citation": "Kumar, M. (2014). Effective response to reviewer comments: The 'do's and 'don't's. Journal of Young Pharmacists, 6(4), 1–2; Mudrak, B. (2015). Peer review: How to respond to reviewers. Nature."
+      "citation": "Noble, W. S. (2017). Ten simple rules for writing a response to reviewers. PLOS Computational Biology, 13(10), e1005730. https://doi.org/10.1371/journal.pcbi.1005730"
     },
     {
       "term": "Rhetorical Structure in Academic Writing (CARS Model)",
@@ -12798,9 +12798,9 @@
       "slug": "shap-values-shapley-additive-explanations",
       "vietnamese": "Giá trị SHAP và giải thích cục bộ cấp độ cá thể",
       "domain": "Computational, Bayesian & AI Methods",
-      "source": "Shapley, L. S. (1953). A value for n-person games. In Contributions to the Theory of Games (Vol. 2, pp. 307–317). Princeton University Press; Lundberg, S. M., & Lee, S. I. (2017). A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems, 30, 4765–4774.",
+      "source": "Shapley, L. S. (1953). A value for n-person games. In Contributions to the Theory of Games (Vol. 2, pp. 307–317). Princeton University Press. https://doi.org/10.1515/9781400881970-018; Lundberg, S. M., & Lee, S. I. (2017). A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems, 30, 4765–4774.",
       "tier": "flagship",
-      "citation": "Shapley, L. S. (1953). A value for n-person games. In Contributions to the Theory of Games (Vol. 2, pp. 307–317). Princeton University Press; Lundberg, S. M., & Lee, S. I. (2017). A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems, 30, 4765–4774."
+      "citation": "Shapley, L. S. (1953). A value for n-person games. In Contributions to the Theory of Games (Vol. 2, pp. 307–317). Princeton University Press. https://doi.org/10.1515/9781400881970-018; Lundberg, S. M., & Lee, S. I. (2017). A unified approach to interpreting model predictions. Advances in Neural Information Processing Systems, 30, 4765–4774."
     },
     {
       "term": "Shapiro-Wilk Test of Normality",
@@ -13068,9 +13068,9 @@
       "slug": "social-sciences-citation-index-ssci",
       "vietnamese": "Chỉ mục Trích dẫn Khoa học Xã hội (Cơ sở dữ liệu SSCI - Clarivate)",
       "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Garfield, E. (1973). Social Sciences Citation Index: A new tool for study of behavioral and social sciences. Current Contents, 2, 5–8; Testat, C. (2020). The Web of Science Core Collection Journal Selection Process. Clarivate Analytics.",
+      "source": "Garfield, E. (1972). The new Social Sciences Citation Index (SSCI) will add a new dimension to research on man and society. Current Contents, 21, May 31. (Reprinted in Essays of an information scientist, Vol. 1, p. 317)",
       "tier": "flagship",
-      "citation": "Garfield, E. (1973). Social Sciences Citation Index: A new tool for study of behavioral and social sciences. Current Contents, 2, 5–8; Testat, C. (2020). The Web of Science Core Collection Journal Selection Process. Clarivate Analytics."
+      "citation": "Garfield, E. (1972). The new Social Sciences Citation Index (SSCI) will add a new dimension to research on man and society. Current Contents, 21, May 31. (Reprinted in Essays of an information scientist, Vol. 1, p. 317)"
     },
     {
       "term": "Solomon Four-Group Design (Controlling Pretest Sensitization Effect)",
@@ -13194,9 +13194,9 @@
       "slug": "split-ballot-experiment",
       "vietnamese": "Thực nghiệm phân chia phiếu câu hỏi trong khảo sát (Howard Schuman & Stanley Presser)",
       "domain": "Sampling & Data Collection",
-      "source": "Schuman, H., & Presser, S. (1981). Questions and Answers in Attitude Surveys: Experiments on Question Form, Wording, and Context. Academic Press; Tourangeau, R., & Rasinski, K. A. (1988). Cognitive processes underlying context effects in attitude measurement. Psychological Bulletin, 103(3), 299-314.",
+      "source": "Schuman, H., & Presser, S. (1981). Questions and Answers in Attitude Surveys: Experiments on Question Form, Wording, and Context. Academic Press; Tourangeau, R., & Rasinski, K. A. (1988). Cognitive processes underlying context effects in attitude measurement. Psychological Bulletin, 103(3), 299-314. https://doi.org/10.1037/0033-2909.103.3.299",
       "tier": "flagship",
-      "citation": "Schuman, H., & Presser, S. (1981). Questions and Answers in Attitude Surveys: Experiments on Question Form, Wording, and Context. Academic Press; Tourangeau, R., & Rasinski, K. A. (1988). Cognitive processes underlying context effects in attitude measurement. Psychological Bulletin, 103(3), 299-314."
+      "citation": "Schuman, H., & Presser, S. (1981). Questions and Answers in Attitude Surveys: Experiments on Question Form, Wording, and Context. Academic Press; Tourangeau, R., & Rasinski, K. A. (1988). Cognitive processes underlying context effects in attitude measurement. Psychological Bulletin, 103(3), 299-314. https://doi.org/10.1037/0033-2909.103.3.299"
     },
     {
       "term": "Split-Half Reliability & Spearman-Brown Prophecy Formula",
@@ -13437,9 +13437,9 @@
       "slug": "statistically-significant-relationship",
       "vietnamese": "Mối quan hệ có ý nghĩa thống kê (Tương quan và Liên hiệp biến số)",
       "domain": "Statistical Foundations & Data Analysis",
-      "source": "Pearson, K. (1895). Note on regression and inheritance in the case of two parents. Proceedings of the Royal Society of London, 58, 240–242; Mill, J. S. (1843). A System of Logic, Ratiocinative and Inductive. John W. Parker.",
+      "source": "Pearson, K. (1895). Note on regression and inheritance in the case of two parents. Proceedings of the Royal Society of London, 58, 240–242. https://doi.org/10.1098/rspl.1895.0041; Mill, J. S. (1843). A System of Logic, Ratiocinative and Inductive. John W. Parker.",
       "tier": "flagship",
-      "citation": "Pearson, K. (1895). Note on regression and inheritance in the case of two parents. Proceedings of the Royal Society of London, 58, 240–242; Mill, J. S. (1843). A System of Logic, Ratiocinative and Inductive. John W. Parker."
+      "citation": "Pearson, K. (1895). Note on regression and inheritance in the case of two parents. Proceedings of the Royal Society of London, 58, 240–242. https://doi.org/10.1098/rspl.1895.0041; Mill, J. S. (1843). A System of Logic, Ratiocinative and Inductive. John W. Parker."
     },
     {
       "term": "Stem-and-Leaf Display (John Tukey's Exploratory Data Analysis)",
@@ -13698,9 +13698,9 @@
       "slug": "substantive-theory-vs-formal-theory",
       "vietnamese": "Lý thuyết thực chất so với Lý thuyết hình thức (Phân cấp trừu tượng trong Grounded Theory)",
       "domain": "Qualitative Methodology",
-      "source": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Kearney, M. H. (1998). Ready-to-wear: Discovering formal grounded theory. Research in Nursing & Health, 21(2), 179–186.",
+      "source": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Kearney, M. H. (1998). Ready-to-wear: Discovering grounded formal theory. Research in Nursing & Health, 21(2), 179–186.",
       "tier": "flagship",
-      "citation": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Kearney, M. H. (1998). Ready-to-wear: Discovering formal grounded theory. Research in Nursing & Health, 21(2), 179–186."
+      "citation": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Kearney, M. H. (1998). Ready-to-wear: Discovering grounded formal theory. Research in Nursing & Health, 21(2), 179–186."
     },
     {
       "term": "Substantive Validity Coefficient (Csv & Csa - Anderson & Gerbing)",
@@ -13806,9 +13806,9 @@
       "slug": "symbolic-netnography",
       "vietnamese": "Dân tộc học mạng biểu trưng (Phương pháp Symbolic Netnography của Kozinets)",
       "domain": "Qualitative Methodology",
-      "source": "Kozinets, R. V. (2010). Netnography: Doing Ethnographic Research Online. SAGE Publications; Kozinets, R. V. (2020). Management Netnography: The Art and Craft of Digital Qualitative Research. SAGE Publications.",
+      "source": "Kozinets, R. V. (2010). Netnography: Doing Ethnographic Research Online. SAGE Publications; Kozinets, R. V. (2020). Netnography: The essential guide to qualitative social media research (3rd ed.). SAGE Publications.",
       "tier": "flagship",
-      "citation": "Kozinets, R. V. (2010). Netnography: Doing Ethnographic Research Online. SAGE Publications; Kozinets, R. V. (2020). Management Netnography: The Art and Craft of Digital Qualitative Research. SAGE Publications."
+      "citation": "Kozinets, R. V. (2010). Netnography: Doing Ethnographic Research Online. SAGE Publications; Kozinets, R. V. (2020). Netnography: The essential guide to qualitative social media research (3rd ed.). SAGE Publications."
     },
     {
       "term": "Synthesis Without Meta-Analysis (SWiM Reporting Guideline)",
@@ -14049,18 +14049,18 @@
       "slug": "theoretical-replication-tai-lap-ly-thuyet",
       "vietnamese": "Tái lập lý thuyết trong nghiên cứu đa tình huống (Robert K. Yin)",
       "domain": "Qualitative Methodology",
-      "source": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Eisenhardt, K. M. (1989). Building theories from case study research. Academy of Management Review, 14(4), 532–550.",
+      "source": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Eisenhardt, K. M. (1989). Building theories from case study research. Academy of Management Review, 14(4), 532–550. https://doi.org/10.2307/258557",
       "tier": "flagship",
-      "citation": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Eisenhardt, K. M. (1989). Building theories from case study research. Academy of Management Review, 14(4), 532–550."
+      "citation": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Eisenhardt, K. M. (1989). Building theories from case study research. Academy of Management Review, 14(4), 532–550. https://doi.org/10.2307/258557"
     },
     {
       "term": "Theoretical Sampling in Qualitative Research (Glaser & Strauss)",
       "slug": "theoretical-sampling-in-qualitative-research",
       "vietnamese": "Chọn mẫu lý thuyết trong nghiên cứu định tính (Glaser & Strauss)",
       "domain": "Qualitative Methodology",
-      "source": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Draucker, C. B., Martsolf, D. S., Ross, R., & Rusk, T. B. (2007). Theoretical sampling and category development in grounded theory. Qualitative Health Research, 17(8), 1137–1148.",
+      "source": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Draucker, C. B., Martsolf, D. S., Ross, R., & Rusk, T. B. (2007). Theoretical sampling and category development in grounded theory. Qualitative Health Research, 17(8), 1137–1148. https://doi.org/10.1177/1049732307308450",
       "tier": "flagship",
-      "citation": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Draucker, C. B., Martsolf, D. S., Ross, R., & Rusk, T. B. (2007). Theoretical sampling and category development in grounded theory. Qualitative Health Research, 17(8), 1137–1148."
+      "citation": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Draucker, C. B., Martsolf, D. S., Ross, R., & Rusk, T. B. (2007). Theoretical sampling and category development in grounded theory. Qualitative Health Research, 17(8), 1137–1148. https://doi.org/10.1177/1049732307308450"
     },
     {
       "term": "Theoretical Sampling Strategy (Tactical Execution & Negative Cases)",
@@ -14103,9 +14103,9 @@
       "slug": "theoretical-standpoint",
       "vietnamese": "Lập trường lý thuyết và Vị thế nhận thức luận của nhà nghiên cứu",
       "domain": "Qualitative Methodology",
-      "source": "Holmes, A. G. D. (2020). Researcher positionality: A consideration of its influence and place in qualitative research. International Journal of Education, 8(2), 1–10; Bourke, B. (2014). Positionality: Reflecting on the research process. The Qualitative Report, 19(33), 1–9.",
+      "source": "Holmes, A. G. D. (2020). Researcher positionality: A consideration of its influence and place in qualitative research. International Journal of Education, 8(4), 1–10. https://doi.org/10.34293/education.v8i4.3232; Bourke, B. (2014). Positionality: Reflecting on the research process. The Qualitative Report, 19(33), 1–9. https://doi.org/10.46743/2160-3715/2014.1026",
       "tier": "flagship",
-      "citation": "Holmes, A. G. D. (2020). Researcher positionality: A consideration of its influence and place in qualitative research. International Journal of Education, 8(2), 1–10; Bourke, B. (2014). Positionality: Reflecting on the research process. The Qualitative Report, 19(33), 1–9."
+      "citation": "Holmes, A. G. D. (2020). Researcher positionality: A consideration of its influence and place in qualitative research. International Journal of Education, 8(4), 1–10. https://doi.org/10.34293/education.v8i4.3232; Bourke, B. (2014). Positionality: Reflecting on the research process. The Qualitative Report, 19(33), 1–9. https://doi.org/10.46743/2160-3715/2014.1026"
     },
     {
       "term": "Theoretical Underpinning (Theoretical Foundation of Research)",
@@ -14499,9 +14499,9 @@
       "slug": "trustworthiness",
       "vietnamese": "Tính Đáng Tin cậy trong Nghiên cứu Định tính (Khung Lincoln & Guba 1985)",
       "domain": "Qualitative Methodology",
-      "source": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications; Guba, E. G. (1981). Criteria for assessing the trustworthiness of naturalistic inquiries. Educational Communication and Technology, 29(2), 75–91.",
+      "source": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications; Guba, E. G. (1981). Criteria for assessing the trustworthiness of naturalistic inquiries. Educational Communication and Technology, 29(2), 75–91. https://doi.org/10.1007/bf02766777",
       "tier": "flagship",
-      "citation": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications; Guba, E. G. (1981). Criteria for assessing the trustworthiness of naturalistic inquiries. Educational Communication and Technology, 29(2), 75–91."
+      "citation": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications; Guba, E. G. (1981). Criteria for assessing the trustworthiness of naturalistic inquiries. Educational Communication and Technology, 29(2), 75–91. https://doi.org/10.1007/bf02766777"
     },
     {
       "term": "Truth Table Algorithm in fsQCA",
@@ -14562,9 +14562,9 @@
       "slug": "two-stage-least-squares",
       "vietnamese": "Phương pháp Bình phương Tối thiểu Hai giai đoạn",
       "domain": "Econometrics & Causal Inference",
-      "source": "Theil, H. (1953). Repeated least squares applied to systems of simultaneous equations. Central Planning Bureau; Basmann, R. L. (1957). A generalized classical linear estimator of functions of generalized linear parameters. Econometrica, 25(1), 77–83; Angrist, J. D., & Imbens, G. W. (1995). Two-stage least squares estimation of average causal effects in models with variable treatment intensity. Journal of the American Statistical Association, 90(430), 431–442.",
+      "source": "Theil, H. (1953). Repeated least squares applied to systems of simultaneous equations. Central Planning Bureau; Basmann, R. L. (1957). A generalized classical method of linear estimation of coefficients in a structural equation. Econometrica, 25(1), 77–83. https://doi.org/10.2307/1907743; Angrist, J. D., & Imbens, G. W. (1995). Two-stage least squares estimation of average causal effects in models with variable treatment intensity. Journal of the American Statistical Association, 90(430), 431–442.",
       "tier": "flagship",
-      "citation": "Theil, H. (1953). Repeated least squares applied to systems of simultaneous equations. Central Planning Bureau; Basmann, R. L. (1957). A generalized classical linear estimator of functions of generalized linear parameters. Econometrica, 25(1), 77–83; Angrist, J. D., & Imbens, G. W. (1995). Two-stage least squares estimation of average causal effects in models with variable treatment intensity. Journal of the American Statistical Association, 90(430), 431–442."
+      "citation": "Theil, H. (1953). Repeated least squares applied to systems of simultaneous equations. Central Planning Bureau; Basmann, R. L. (1957). A generalized classical method of linear estimation of coefficients in a structural equation. Econometrica, 25(1), 77–83. https://doi.org/10.2307/1907743; Angrist, J. D., & Imbens, G. W. (1995). Two-stage least squares estimation of average causal effects in models with variable treatment intensity. Journal of the American Statistical Association, 90(430), 431–442."
     },
     {
       "term": "Two-Tailed vs One-Tailed Hypothesis Testing",
