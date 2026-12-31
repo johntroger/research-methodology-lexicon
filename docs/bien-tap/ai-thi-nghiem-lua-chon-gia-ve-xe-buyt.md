@@ -17,7 +17,7 @@
 | Lexicon-First | Mỗi bản vi, en, zh có 12 liên kết trong bài và 12 liên kết ngược. Đã kiểm đích, tên và tính duy nhất của liên kết về bài trên máy. Bổ sung nội dung Trung và hiệu chỉnh mốc đối chiếu ở hai mục AME và kỳ vọng người làm thí nghiệm. |
 | Đọc tiếp và thực hành | ai-art-09, ai-art-21, ai-art-25 · /thi-nghiem. Đã kiểm các đích trên ba bản. |
 | Quyết định | Xuất bản với nhãn hỗ trợ AI và giới hạn mô phỏng. Chưa có đính chính sau đăng. |
-| GitHub và Vercel | Chờ kiểm sau khi đẩy. |
+| GitHub và Vercel | [Bản xuất bản](https://github.com/johntroger/research-methodology-lexicon/commit/bc9ca2e258eed1209ab948e2730a1ee556cc5587). Đã kiểm ba URL công khai, WebP khớp tệp, hai cỡ màn hình, metadata, đích từ điển, liên kết về bài, đọc tiếp và thực hành. |
 
 [Việt](https://vnresearch-dictionary.vercel.app/hoc-vien/bai-viet/ai-thi-nghiem-lua-chon-gia-ve-xe-buyt) · [English](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/ai-thi-nghiem-lua-chon-gia-ve-xe-buyt) · [简体中文](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/ai-thi-nghiem-lua-chon-gia-ve-xe-buyt)
 
