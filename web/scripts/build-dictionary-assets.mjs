@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Syncs canonical JSON files from repo root `data/` into `web/public/data/`
+ * Syncs canonical JSON files from repo root `data/` into `web/public/data/` and `extensions/data/`
  * and generates a lightweight `web/public/data/lexicon_index.json` (~1 MB vs 9.5 MB)
  * so the browser never has to download or parse 9.5 MB upfront.
  */
@@ -13,6 +13,7 @@ const WEB_ROOT = path.resolve(__dirname, "..");
 const REPO_ROOT = path.resolve(WEB_ROOT, "..");
 const ROOT_DATA_DIR = path.join(REPO_ROOT, "data");
 const PUBLIC_DATA_DIR = path.join(WEB_ROOT, "public", "data");
+const EXTENSION_DIR = path.join(REPO_ROOT, "extensions");
 
 fs.mkdirSync(PUBLIC_DATA_DIR, { recursive: true });
 
@@ -25,19 +26,30 @@ const SYNC_FILES = [
   "metadata.json",
 ];
 
-if (fs.existsSync(ROOT_DATA_DIR)) {
-  for (const file of SYNC_FILES) {
+// The browser extension can only read files inside its own folder, so it needs its own copy.
+const EXTENSION_FILES = [
+  "methodology_terms.json",
+  "acronyms.json",
+  "awl_vocabulary.json",
+  "search_index.json",
+];
+
+function syncFiles(files, targetDir) {
+  for (const file of files) {
     const src = path.join(ROOT_DATA_DIR, file);
-    const dst = path.join(PUBLIC_DATA_DIR, file);
-    if (fs.existsSync(src)) {
-      const srcBuf = fs.readFileSync(src);
-      const dstBuf = fs.existsSync(dst) ? fs.readFileSync(dst) : null;
-      if (!dstBuf || !srcBuf.equals(dstBuf)) {
-        fs.writeFileSync(dst, srcBuf);
-        console.log(`[sync] Updated web/public/data/${file}`);
-      }
-    }
+    const dst = path.join(targetDir, file);
+    if (!fs.existsSync(src)) continue;
+    const srcBuf = fs.readFileSync(src);
+    if (fs.existsSync(dst) && srcBuf.equals(fs.readFileSync(dst))) continue;
+    fs.mkdirSync(targetDir, { recursive: true });
+    fs.writeFileSync(dst, srcBuf);
+    console.log(`[sync] Updated ${path.relative(REPO_ROOT, dst)}`);
   }
+}
+
+if (fs.existsSync(ROOT_DATA_DIR)) {
+  syncFiles(SYNC_FILES, PUBLIC_DATA_DIR);
+  if (fs.existsSync(EXTENSION_DIR)) syncFiles(EXTENSION_FILES, path.join(EXTENSION_DIR, "data"));
 }
 
 // 2. Build lightweight lexicon_index.json from methodology_terms.json

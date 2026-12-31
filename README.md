@@ -14,7 +14,7 @@ Tiện ích mở rộng chuyên biệt dành cho giảng viên, nghiên cứu si
    ```
 2. Bật công tắc **"Chế độ dành cho nhà phát triển" (Developer mode)** ở góc dưới bên trái màn hình.
 3. Bấm vào nút **"Tải phần mở rộng đã giải nén" (Load unpacked)** ở góc trên.
-4. Chọn thư mục dự án này: `C:\Projects\Research Vocabulary`.
+4. Chọn thư mục dự án này: `C:\Projects\Research Vocabulary\extensions`.
 5. **Quan trọng để đọc PDF lưu trên máy tính:**
    * Sau khi cài xong, tìm tiện ích **Research Methodology Lexicon**, bấm vào **Chi tiết (Details)**.
    * Tìm và gạt bật công tắc: **"Cho phép truy cập vào các URL của tệp" (Allow access to file URLs)**.
@@ -28,7 +28,7 @@ Tiện ích mở rộng chuyên biệt dành cho giảng viên, nghiên cứu si
    ```
 2. Bật công tắc **"Chế độ dành cho nhà phát triển" (Developer mode)** ở góc trên bên phải.
 3. Bấm nút **"Tải tiện ích đã giải nén" (Load unpacked)**.
-4. Chọn thư mục: `C:\Projects\Research Vocabulary`.
+4. Chọn thư mục: `C:\Projects\Research Vocabulary\extensions`.
 5. Bấm vào nút **Chi tiết (Details)** của tiện ích $\rightarrow$ Bật **"Cho phép truy cập vào các URL của tệp" (Allow access to file URLs)**.
 
 ---

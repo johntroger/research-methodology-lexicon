@@ -4,7 +4,9 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { buildLexicon, lookup, sourceLabel, newTerms } = require('./background/lexicon-store.js');
+const { buildLexicon, lookup, sourceLabel, newTerms } = require('./extensions/background/lexicon-store.js');
+
+const EXTENSION_DIR = path.join(__dirname, 'extensions');
 
 let passedTests = 0;
 let totalTests = 0;
@@ -27,22 +29,22 @@ console.log('====================================================\n');
 // TEST GROUP 1: MANIFEST V3 & FILE STRUCTURE INTEGRITY
 // ----------------------------------------------------
 console.log('📦 TEST GROUP 1: KIỂM TRA TÍNH HỢP LỆ MANIFEST V3 & TỆP TIN');
-const manifestPath = path.join(__dirname, 'manifest.json');
+const manifestPath = path.join(EXTENSION_DIR, 'manifest.json');
 assert(fs.existsSync(manifestPath), 'manifest.json phải tồn tại');
 
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 assert(manifest.manifest_version === 3, 'Manifest Version phải là 3 (Manifest V3)');
 assert(manifest.permissions.includes('storage'), 'Khai báo quyền "storage"');
 assert(manifest.content_scripts.length > 0, 'Khai báo content scripts');
-assert(fs.existsSync(path.join(__dirname, 'icons', 'icon16.png')), 'Icon 16x16 tồn tại');
-assert(fs.existsSync(path.join(__dirname, 'icons', 'icon48.png')), 'Icon 48x48 tồn tại');
-assert(fs.existsSync(path.join(__dirname, 'icons', 'icon128.png')), 'Icon 128x128 tồn tại');
+assert(fs.existsSync(path.join(EXTENSION_DIR, 'icons', 'icon16.png')), 'Icon 16x16 tồn tại');
+assert(fs.existsSync(path.join(EXTENSION_DIR, 'icons', 'icon48.png')), 'Icon 48x48 tồn tại');
+assert(fs.existsSync(path.join(EXTENSION_DIR, 'icons', 'icon128.png')), 'Icon 128x128 tồn tại');
 
 // Mọi script của tiện ích phải biên dịch được: một lỗi cú pháp làm hỏng toàn bộ tính năng tra từ
 ['background/background.js', 'background/lexicon-store.js', 'content/content.js', 'popup/popup.js'].forEach((file) => {
   let valid = true;
   try {
-    execFileSync(process.execPath, ['--check', path.join(__dirname, file)], { stdio: 'pipe' });
+    execFileSync(process.execPath, ['--check', path.join(EXTENSION_DIR, file)], { stdio: 'pipe' });
   } catch (err) {
     valid = false;
     console.error(String(err.stderr));
@@ -50,9 +52,18 @@ assert(fs.existsSync(path.join(__dirname, 'icons', 'icon128.png')), 'Icon 128x12
   assert(valid, `${file} không có lỗi cú pháp`);
 });
 
+// Trình duyệt chỉ cho tiện ích đọc tệp trong thư mục của nó: bản dữ liệu ở đó phải khớp với data/
+['methodology_terms.json', 'acronyms.json', 'awl_vocabulary.json', 'search_index.json'].forEach((file) => {
+  const copy = path.join(EXTENSION_DIR, 'data', file);
+  assert(
+    fs.existsSync(copy) && fs.readFileSync(copy).equals(fs.readFileSync(path.join(__dirname, 'data', file))),
+    `extensions/data/${file} khớp với data/ (nếu lệch: cd web && npm run sync:data)`
+  );
+});
+
 // Từ điển vượt hạn mức 10 MB của chrome.storage.local nên không được ghi vào đó
 const extensionSources = ['background/background.js', 'content/content.js', 'popup/popup.js']
-  .map((file) => fs.readFileSync(path.join(__dirname, file), 'utf8'));
+  .map((file) => fs.readFileSync(path.join(EXTENSION_DIR, file), 'utf8'));
 assert(
   extensionSources.every((src) => !/storage\.local\.set\(\s*\{[^}]*cached_/.test(src)),
   'Không ghi kho từ điển vào chrome.storage.local'
