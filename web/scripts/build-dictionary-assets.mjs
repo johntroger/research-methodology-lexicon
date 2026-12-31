@@ -34,22 +34,28 @@ const EXTENSION_FILES = [
   "search_index.json",
 ];
 
-function syncFiles(files, targetDir) {
+function syncFiles(files, targetDir, { minifyJson = false } = {}) {
   for (const file of files) {
     const src = path.join(ROOT_DATA_DIR, file);
     const dst = path.join(targetDir, file);
     if (!fs.existsSync(src)) continue;
-    const srcBuf = fs.readFileSync(src);
-    if (fs.existsSync(dst) && srcBuf.equals(fs.readFileSync(dst))) continue;
+    let outBuf;
+    if (minifyJson && file.endsWith(".json")) {
+      const parsed = JSON.parse(fs.readFileSync(src, "utf8"));
+      outBuf = Buffer.from(JSON.stringify(parsed), "utf8");
+    } else {
+      outBuf = fs.readFileSync(src);
+    }
+    if (fs.existsSync(dst) && outBuf.equals(fs.readFileSync(dst))) continue;
     fs.mkdirSync(targetDir, { recursive: true });
-    fs.writeFileSync(dst, srcBuf);
-    console.log(`[sync] Updated ${path.relative(REPO_ROOT, dst)}`);
+    fs.writeFileSync(dst, outBuf);
+    console.log(`[sync] Updated ${path.relative(REPO_ROOT, dst)} (${(outBuf.length / 1024).toFixed(1)} KB)`);
   }
 }
 
 if (fs.existsSync(ROOT_DATA_DIR)) {
-  syncFiles(SYNC_FILES, PUBLIC_DATA_DIR);
-  if (fs.existsSync(EXTENSION_DIR)) syncFiles(EXTENSION_FILES, path.join(EXTENSION_DIR, "data"));
+  syncFiles(SYNC_FILES, PUBLIC_DATA_DIR, { minifyJson: true });
+  if (fs.existsSync(EXTENSION_DIR)) syncFiles(EXTENSION_FILES, path.join(EXTENSION_DIR, "data"), { minifyJson: true });
 }
 
 // 2. Build lightweight lexicon_index.json from methodology_terms.json
