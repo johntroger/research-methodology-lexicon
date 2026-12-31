@@ -17,7 +17,7 @@
 | Lexicon-First | Mỗi bản vi, en, zh có 10 liên kết trong bài và 10 liên kết ngược. Đã kiểm đích, tên và tính duy nhất của liên kết về bài trên máy. Toàn bộ mục đã có, không đổi dữ liệu từ điển. |
 | Đọc tiếp và thực hành | ai-art-07, ai-art-21, ai-art-30 · /research-lab. Đã kiểm đích cả ba bản. Liên kết chéo giữa ba bài để so cách diễn giải mẫu, nhãn và phép đo. |
 | Quyết định | Xuất bản với nhãn hỗ trợ AI và giới hạn mô phỏng. Chưa có đính chính sau đăng. |
-| GitHub và Vercel | Chờ kiểm sau khi đẩy. |
+| GitHub và Vercel | [Bản xuất bản](https://github.com/johntroger/research-methodology-lexicon/commit/1b689cb018d1096a29d7ce6275be49b7f23f29f6). Đã kiểm ba URL công khai, WebP khớp tệp, hai cỡ màn hình, metadata, đích từ điển, liên kết về bài, đọc tiếp và thực hành. |
 
 [Việt](https://vnresearch-dictionary.vercel.app/hoc-vien/bai-viet/ai-gan-nhan-uoc-luong-ty-le-khieu-nai-dsl) · [English](https://vnresearch-dictionary.vercel.app/en/hoc-vien/bai-viet/ai-gan-nhan-uoc-luong-ty-le-khieu-nai-dsl) · [简体中文](https://vnresearch-dictionary.vercel.app/zh/hoc-vien/bai-viet/ai-gan-nhan-uoc-luong-ty-le-khieu-nai-dsl)
 
