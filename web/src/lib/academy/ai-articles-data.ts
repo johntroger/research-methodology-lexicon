@@ -8,6 +8,7 @@ import { AI_ARTICLES_PART_1 } from "./ai-articles-part1.ts";
 import { AI_ARTICLES_PART_2 } from "./ai-articles-part2.ts";
 import { AI_ARTICLES_PART_3 } from "./ai-articles-part3.ts";
 import { AI_ARTICLES_PART_4 } from "./ai-articles-part4.ts";
+import { AI_ARTICLES_PART_5 } from "./ai-articles-part5.ts";
 
 export * from "./ai-articles-types.ts";
 
@@ -21,6 +22,7 @@ export const AI_RESEARCH_ARTICLES: AiResearchArticle[] = [
   ...AI_ARTICLES_PART_2,
   ...AI_ARTICLES_PART_3,
   ...AI_ARTICLES_PART_4,
+  ...AI_ARTICLES_PART_5,
 ];
 
 export function getArticlesForTerm(termId: string) {
