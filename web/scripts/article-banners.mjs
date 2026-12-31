@@ -111,6 +111,21 @@ function illustration({category,id,slug}) {
       repeat(5,i=>rect(196+i*44,57,12,32,ink,6))+
       repeat(3,j=>repeat(5,i=>rect(190+i*45,104+j*45,37,34,i>j+1?sun:tone,4)))+
       line("M276 98V143H321V188H366V228",ink,5),
+    "ai-art-28":()=>repeat(5,i=>repeat(3-Math.abs(i-2),j=>{
+      const x=188+46*i,y=120-27*(2-Math.abs(i-2))+54*j;
+      return rect(x+3,y+4,40,48,ink,5)+rect(x,y,40,48,i===4?sun:paper,5)+
+        circle(x+10,y+11,4,i===4?ink:tone)+repeat(3,r=>rect(x+6,y+21+r*7,r===2?17:28,3,ink,1));
+    }))+line("M195 194H260M336 194H401M392 185L401 194L392 203",paper,4),
+    "ai-art-29":()=>rect(194,72,201,167,ink,14)+rect(189,66,201,167,paper,14)+
+      repeat(6,j=>repeat(8,i=>circle(207+i*23,88+j*24,7,(i===6&&j===4)||(j===0&&i!==2)?sun:tone)))+
+      line("M371 193L414 236",ink,19)+line("M371 193L414 236",sun,9)+
+      circle(345,184,38,ink)+circle(345,184,31,paper)+circle(345,184,18,sun)+line("M336 184L343 191L355 176",ink,5),
+    "ai-art-30":()=>repeat(2,i=>group(`translate(0 ${i*104})`,
+      repeat(3,j=>line(`M248 102L354 ${70+j*32}`,ink,5)+
+        group(`translate(301 ${86+j*16}) rotate(${(j-1)*17+i*180})`,path("M10 0L-6 -8V8Z",ink))+
+        rect(351,58+j*32,44,25,ink,5)+rect(355,62+j*32,36,17,paper,2))+
+      circle(232,102,35,ink)+circle(232,102,28,i?sun:paper)+
+      (i?line("M220 102H244M232 90V114",ink,5):circle(232,102,12,tone)))),
     "ai-art-25":()=>rect(212,68,157,181,ink,9)+rect(206,62,157,181,paper,9)+
       rect(219,77,87,9,ink,4)+repeat(4,j=>repeat(4,i=>rect(220+i*33,101+j*32,26,25,(i+j)%3?tone:sun,4)))+
       line("M353 191L406 244",ink,19)+line("M353 191L406 244",sun,10)+

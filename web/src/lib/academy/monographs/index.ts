@@ -27,6 +27,9 @@ import m24 from "./24.ts";
 import m25 from "./25.ts";
 import m26 from "./26.ts";
 import m27 from "./27.ts";
+import m28 from "./28.ts";
+import m29 from "./29.ts";
+import m30 from "./30.ts";
 
 // Imported by the article route only. Keep long-form text out of the shared Academy bundle.
 const monographs: Record<string, { abstract: TriText; sections: AiArticleSectionBlock[]; words: number }> = {
@@ -57,6 +60,9 @@ const monographs: Record<string, { abstract: TriText; sections: AiArticleSection
   "ai-art-25": m25,
   "ai-art-26": m26,
   "ai-art-27": m27,
+  "ai-art-28": m28,
+  "ai-art-29": m29,
+  "ai-art-30": m30,
 };
 
 export function expandArticle(article: AiResearchArticle): AiResearchArticle {
