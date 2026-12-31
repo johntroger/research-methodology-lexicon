@@ -7294,7 +7294,8 @@
         "战略管理"
       ],
       "benchmarks_en": "Serves mainly as a moderator or mediator in models linking open innovation and technology transfer to product innovation outcomes and firm financial performance. Efficiency factor = RACAP / PACAP (realized over potential absorptive capacity).",
-      "pitfalls_en": "Reviewer trap: measuring ACAP solely by R&D expenditure as a share of revenue (R&D intensity) in service industries or small and medium-sized enterprises (SMEs). R&D intensity captures only a small part of input effort and does not reflect the internal organizational processes that transform knowledge; a validated multidimensional scale is required."
+      "pitfalls_en": "Reviewer trap: measuring ACAP solely by R&D expenditure as a share of revenue (R&D intensity) in service industries or small and medium-sized enterprises (SMEs). R&D intensity captures only a small part of input effort and does not reflect the internal organizational processes that transform knowledge; a validated multidimensional scale is required.",
+      "operational_mechanism_en": "1. The reconceptualised framework of Zahra & George (2002): Splits ACAP into 2 higher-order components and 4 dynamic dimensions: (A) Potential absorptive capacity (Potential ACAP - PACAP: Acquisition and Assimilation of knowledge); (B) Realised absorptive capacity (Realized ACAP - RACAP: Transformation and Exploitation). 2. Quantitative measurement: Through R&D spending (econometric studies) or a second-order multi-indicator Likert survey scale (SEM studies)."
     },
     {
       "id": "accidental-generalizations",
@@ -7802,7 +7803,8 @@
         "研究策略"
       ],
       "benchmarks_en": "Expectations of Q1 journals: business surveys typically achieve response rates of 15% to 25%; face-to-face consumer surveys are usually expected to exceed 50–60%. When the response rate is low (< 30%), authors must conduct and report the Armstrong & Overton (1977) test for nonresponse bias.",
-      "pitfalls_en": "Reviewer trap: calculating the response rate by dividing returned questionnaires by the number of people who 'agreed to open the survey link' instead of the total number of invitations sent. This misleading calculation inflates the response rate to 80–90% and reviewers will expose it immediately."
+      "pitfalls_en": "Reviewer trap: calculating the response rate by dividing returned questionnaires by the number of people who 'agreed to open the survey link' instead of the total number of invitations sent. This misleading calculation inflates the response rate to 80–90% and reviewers will expose it immediately.",
+      "operational_mechanism_en": "1. Classify the contact outcomes: I = Complete interview; P = Partial interview; R = Refusal; NC = Non-contact; O = Other; U = Unknown eligibility. 2. Formula AAPOR RR1 (Minimum): RR1 = I / [ (I + P) + (R + NC + O) + U ]. 3. Formula AAPOR RR3 (adjusted by the estimated eligibility rate e): RR3 = I / [ (I + P) + (R + NC + O) + e · U ]."
     },
     {
       "id": "actor-network-theory-ant---latour-callon",
@@ -7900,7 +7902,8 @@
         "临床试验方法学"
       ],
       "benchmarks_en": "Standardized in official guidance from the US Food and Drug Administration (FDA) and international biostatistics bodies. Improves research ethics (participants avoid exposure to harmful or ineffective arms) while reducing trial cost and duration by up to 30–40%.",
-      "pitfalls_en": "Reviewer trap: 'ad hoc modifications', that is, changing the trial midway without adaptation rules prespecified in the protocol. Any arbitrary change inflates Type I error (detecting spurious effects) and destroys the regulatory and scientific validity of the trial."
+      "pitfalls_en": "Reviewer trap: 'ad hoc modifications', that is, changing the trial midway without adaptation rules prespecified in the protocol. Any arbitrary change inflates Type I error (detecting spurious effects) and destroys the regulatory and scientific validity of the trial.",
+      "operational_mechanism_en": "1. Pre-specification: All adaptation rules and interim Stopping boundaries (O'Brien-Fleming or Pocock alpha-spending functions) must be set out in detail in the protocol before data collection. 2. An independent Data Safety Monitoring Board (DSMB) carries out the interim analyses. 3. Apply adaptation rules that preserve the overall alpha (α = 0.05)."
     },
     {
       "id": "adf",
@@ -8477,7 +8480,8 @@
         "研究设计（Creswell）"
       ],
       "benchmarks_en": "1. Statistical power (1 - β): the study should be designed for at least **1 - β ≥ 0.80** (at least an 80% chance of detecting H₁ when it is actually true).\n2. When to use a one-tailed hypothesis: Q1 journals advise one-tailed tests only when an effect in the opposite direction is theoretically impossible or of no practical interest; otherwise, use a two-tailed test as the conservative choice.\n3. Cohen's d thresholds for H₁: small (d = 0.2), medium (d = 0.5), large (d = 0.8).",
-      "pitfalls_en": "1. Confusing 'rejecting H0' with 'proving H1 100% true': a statistical test never proves a hypothesis absolutely; it only indicates that the observed data would be unlikely if H₀ were true (p < 0.05).\n2. Switching from a two-tailed to a one-tailed test after seeing the data (post-hoc directional tampering): finding p = 0.08 in a two-tailed test and then switching to one tail to halve it to p = 0.04 and claim 'statistical significance' is serious methodological misconduct.\n3. Equating statistical with practical significance: with a very large sample (N = 1,000,000), a tiny and practically meaningless effect still gives p < 0.001. The effect size must be reported."
+      "pitfalls_en": "1. Confusing 'rejecting H0' with 'proving H1 100% true': a statistical test never proves a hypothesis absolutely; it only indicates that the observed data would be unlikely if H₀ were true (p < 0.05).\n2. Switching from a two-tailed to a one-tailed test after seeing the data (post-hoc directional tampering): finding p = 0.08 in a two-tailed test and then switching to one tail to halve it to p = 0.04 and claim 'statistical significance' is serious methodological misconduct.\n3. Equating statistical with practical significance: with a very large sample (N = 1,000,000), a tiny and practically meaningless effect still gives p < 0.001. The effect size must be reported.",
+      "operational_mechanism_en": "1. State the alternative hypothesis on the basis of a solid theoretical argument:\n - Two-tailed / Non-directional hypothesis: H₁: μ₁ ≠ μ₂ (predicts only that there is a difference, without stating its direction).\n - One-tailed / Directional hypothesis: H₁: μ₁ > μ₂ or H₁: μ₁ < μ₂ (predicts a clear direction from previous literature).\n2. Set the statistical testing standards:\n Fix the nominal Type I error level α = 0.05 and the Type II error level β = 0.20 to compute the required sample size before data collection (A priori Power Analysis via G*Power).\n3. Compute the actual test statistic and p-value:\n Compare the test value with the critical threshold.\n4. Make the statistical decision by the Neyman-Pearson standard:\n If p < α, reject H₀ in favour of the alternative hypothesis H₁.\n5. Report the Effect Size and Confidence Intervals as well, to assess the Practical Significance of H₁ instead of relying only on the p-value."
     },
     {
       "id": "alternative-model-specifications",
@@ -8760,7 +8764,9 @@
       "pitfalls_zh": "将本身受实验干预影响的变量作为协变量纳入模型（这会错误地抵消掉部分真实干预效应）；在回归斜率同质性假设已遭违背的情况下依然强行运行并解释标准ANCOVA结果。",
       "domain_tags_zh": [
         "实验统计学"
-      ]
+      ],
+      "benchmarks_en": "Vital assumption: Homogeneity of Regression Slopes: The relationship between the covariate and the outcome must be the same across all intervention groups (that is, no interaction between the grouping variable · covariate, p > 0.05). If this assumption is violated, standard ANCOVA is not appropriate; switch to the Johnson-Neyman technique. The covariate must be measured BEFORE the intervention takes place.",
+      "pitfalls_en": "Including a covariate that is itself affected by the experimental intervention (which removes part of the intervention's real effect); violating the homogeneity of slopes but still insisting on running ANCOVA."
     },
     {
       "id": "analytic-framework",
@@ -9003,7 +9009,10 @@
       "pitfalls_zh": "审稿常见陷阱：成对比较题量“组合爆炸”（combinatorial explosion）。在结构复杂的网络中，成对比较矩阵数量可能骤增至上百个，极易引发受访专家严重的认知疲劳，进而导致判断一致性大幅下降。",
       "domain_tags_zh": [
         "决策科学"
-      ]
+      ],
+      "operational_mechanism_en": "1. Build a network of clusters and nodes with feedback arrows and two-way interactions. 2. Run pairwise comparisons to build the Unweighted Supermatrix. 3. Multiply by the matrix of cluster weights to obtain the Weighted Supermatrix (a column-stochastic matrix). 4. Raise the weighted supermatrix to a very large limiting power W^∞ until the columns converge to stable values (Limit Supermatrix), and extract the vector of global weights.",
+      "benchmarks_en": "Usually implemented in the Super Decisions software. The consistency ratio CR of each pairwise comparison matrix must still satisfy CR ≤ 0.10. ANP is well suited to strategic decision systems with multidimensional interdependence (such as sustainable supply chain management or systemic financial risk assessment).",
+      "pitfalls_en": "Reviewer trap: The number of pairwise comparison questions explodes (combinatorial explosion). In a complex network there may be hundreds of comparison matrices, which exhausts the experts cognitively and seriously lowers the logical consistency of their answers."
     },
     {
       "id": "analytical-generalization-vs-statistical-generalization",
@@ -9714,7 +9723,8 @@
         "报告规范"
       ],
       "benchmarks_en": "1. Essential 10 compliance: in vivo studies submitted to journals such as Nature, Cell, The Lancet or PLOS are expected to report all 10 essential items.\n2. Compliance with the 3Rs of Russell & Burch (1959):\n - Replacement: show that animals cannot be replaced by cell culture or in silico models.\n - Reduction: use the minimum number of animals by optimizing statistical power.\n - Refinement: use the best available analgesia and care to minimize suffering.\n3. Experimental unit: state clearly whether the unit is the individual animal or the cage, to avoid inflating the degrees of freedom.",
-      "pitfalls_en": "1. Pseudoreplication fallacy: measuring 10 tissue slices from the same mouse but reporting a sample size of N=10 in the analysis. This serious error violates the assumption of independent observations.\n2. Failing to report the sex of the animals (sex bias): using only male mice to avoid hormonal variation leads to medical conclusions that cannot be generalized to women, half of the human population.\n3. Tick-box compliance: authors tick 'Yes' on the ARRIVE checklist sent to the journal while the paper itself says nothing about blinding or random allocation."
+      "pitfalls_en": "1. Pseudoreplication fallacy: measuring 10 tissue slices from the same mouse but reporting a sample size of N=10 in the analysis. This serious error violates the assumption of independent observations.\n2. Failing to report the sex of the animals (sex bias): using only male mice to avoid hormonal variation leads to medical conclusions that cannot be generalized to women, half of the human population.\n3. Tick-box compliance: authors tick 'Yes' on the ARRIVE checklist sent to the journal while the paper itself says nothing about blinding or random allocation.",
+      "operational_mechanism_en": "1. Apply the 10 core items (The ARRIVE Essential 10):\n - Study design: Number of intervention and control groups, and the Experimental unit.\n - Sample size: Explain the sample size formula and the statistical Power analysis.\n - Inclusion/Exclusion criteria: Objective exclusion criteria set in advance.\n - Randomisation: The method used to allocate animals to groups at random.\n - Blinding: Blinding of the people who give the drugs, care for the animals and measure the outcomes.\n - Outcome measures: State clearly the Primary outcome and the secondary outcomes.\n - Statistical methods: Details of the tests and of how missing data are handled.\n - Experimental animals: Species, strain, sex, age, weight, genetic status.\n - Experimental procedures: Drug doses, route of administration, anaesthetics, pain relief.\n - Results: Report the data honestly with a measure of uncertainty (95% confidence interval).\n2. Complete the ARRIVE Checklist (Compliance Checklist) and submit it to the journal with the manuscript."
     },
     {
       "id": "article-influence-score-ais",
@@ -10003,7 +10013,8 @@
         "方法论谬误"
       ],
       "benchmarks_en": "1. Intraclass correlation coefficient (ICC):\n - If ICC > 0.05 (more than 5% of total variance lies at the group level), a multilevel model (HLM) is required; ordinary pooled OLS violates the independence assumption and leads to the atomistic fallacy.\n2. Balanced multilevel sampling: at least 30 to 50 level-2 clusters with at least 10 to 30 observations each (the 30/30 or 50/20 rule of Hox, 2010).\n3. Separate within and between coefficients: the individual-level (β_W) and group-level (β_B) coefficients can differ in size and even have opposite signs (Simpson's paradox).",
-      "pitfalls_en": "1. Mechanical simplification of social phenomena (sociological reductionism): claiming that 'society is nothing but the sum of individuals'. This view erases the role of organizational culture, law, network structure and emergent properties.\n2. Running pooled OLS on hierarchical data: ignoring nesting (for example, students within classes or branches within banks) seriously underestimates standard errors and spuriously inflates statistical significance.\n3. Equating the atomistic fallacy with the ecological fallacy: the ecological fallacy draws inferences about individuals from group data; the atomistic fallacy draws inferences about groups from individual data. Both fail because they do not separate the levels of analysis."
+      "pitfalls_en": "1. Mechanical simplification of social phenomena (sociological reductionism): claiming that 'society is nothing but the sum of individuals'. This view erases the role of organizational culture, law, network structure and emergent properties.\n2. Running pooled OLS on hierarchical data: ignoring nesting (for example, students within classes or branches within banks) seriously underestimates standard errors and spuriously inflates statistical significance.\n3. Equating the atomistic fallacy with the ecological fallacy: the ecological fallacy draws inferences about individuals from group data; the atomistic fallacy draws inferences about groups from individual data. Both fail because they do not separate the levels of analysis.",
+      "operational_mechanism_en": "1. Identify the unit of analysis (Unit of Analysis Discrepancy):\n Be clear about two things: At which level were the data collected (individual students, employees)? Which level does the research question really address (schools, firms, countries)?\n2. Move to a multilevel regression model (Multilevel Modeling - MLM / Hierarchical Linear Modeling - HLM):\n Split the variance of the outcome into two independent components:\n - Within-group variance (Level 1): Y_ij = β_0j + β_1j X_ij + e_ij.\n - Between-group variance (Level 2): β_0j = γ_00 + γ_01 Z_j + u_0j.\n3. Compute the Intraclass Correlation Coefficient (ICC):\n ICC = σ_u0² / (σ_u0² + σ_e²).\n4. Test the Pure Contextual Effect:\n Enter both the individual value X_ij (Group-mean centered) and the group mean X̄_.j in the same multilevel regression equation."
     },
     {
       "id": "audiovisual-materials",
@@ -12239,7 +12250,10 @@
       "pitfalls_zh": "1. 最短路径假设局限（Geodesic Assumption）：Freeman中介中心性假设信息总是沿最短路径传递；但在现实社会中，谣言或病毒往往沿着迂回的随机路径扩散。此时随机游走中介中心性（Random Walk Betweenness，Newman, 2005）更为适用。\n2. 忽略节点承载负荷：中介中心性极高的节点若处理能力超载，极易演变为制约全网运行的“瓶颈”（Bottleneck）。\n3. 混淆高连接度（High Degree）与桥梁地位（High Betweenness）：某节点可能仅拥有2条连边，却是两大集团之间唯一的连接纽带，因而掌握着度中心性无法识别的核心经纪权力。",
       "domain_tags_zh": [
         "网络科学"
-      ]
+      ],
+      "operational_mechanism_en": "1. Brandes' algorithm (Ulrik Brandes, 2001): Optimises the calculation of betweenness centrality for large graphs with a backward accumulation algorithm, which cuts complexity from O(V³) to O(V · E) for unweighted graphs.\n2. Normalise the index (Normalized Betweenness Centrality C_B'(v)):\n Divide C_B(v) by the maximum number of node pairs that exclude v, so that networks of different sizes can be compared:\n - Undirected graph: C_B'(v) = (2 C_B(v))/((n-1)(n-2)).\n - Directed graph: C_B'(v) = (C_B(v))/((n-1)(n-2)).\n3. Identify Structural Holes (Ronald Burt, 1992):\n People with high Betweenness Centrality are often bridges that connect isolated cliques; they hold superior social capital and an advantage in access to asymmetric information.\n4. Vulnerability Analysis: Remove the nodes with the highest Betweenness to test how far the network breaks apart (transport networks, interbank networks, the Internet).",
+      "benchmarks_en": "1. Range of normalised values: C_B'(v) ∈ [0, 1].\n - C_B' = 0: The node lies at the periphery (Dead-end) and is not on the shortest path between any other nodes.\n - C_B' = 1.0: The absolute centre of a Star Graph, which controls all flow in the network.\n2. Long-tailed distribution: In real scale-free networks, Betweenness Centrality tends to follow a Power Law: only a very small number of individuals have a huge betweenness score.\n3. Correlation with organisational power: Management studies have found that employees with a high C_B often have notably higher promotion and innovation rates.",
+      "pitfalls_en": "1. Assuming that information travels only along shortest paths (Geodesic Assumption): Freeman Betweenness assumes that information always takes the shortest path; in real social life, rumours or viruses spread along random, winding paths. In that case, Random Walk Betweenness (Newman, 2005) is far more suitable.\n2. Ignoring node capacity: A node with very high Betweenness can become a Bottleneck that blocks the whole system if its processing capacity is overloaded.\n3. Confusing someone with many ties (High Degree) with someone in a bridging position (High Betweenness): A person may have only 2 ties but be the only bridge between two large corporations, and so hold great brokerage power that Degree cannot detect."
     },
     {
       "id": "bias-corrected-and-accelerated-bootstrap-bca",
@@ -12335,7 +12349,10 @@
       "pitfalls_zh": "审稿陷阱：一味追求最大化样本内拟合优度 R²（in-sample R²），却忽视样本外交叉验证。一个样本内 R² = 0.99 的模型往往伴随着极大方差，一旦应用于新数据预测便会彻底失效。",
       "domain_tags_zh": [
         "统计学习"
-      ]
+      ],
+      "operational_mechanism_en": "1. Decomposition of the mean squared error: E[(y - f_hat(x))²] = [Bias(f_hat(x))]² + Var(f_hat(x)) + σ². 2. Bias is the systematic error that comes from the model's simplifying assumptions (it causes underfitting). 3. Variance is the model's sensitivity to random fluctuations in the training data (it causes overfitting). 4. Find the best balance through Regularization (Ridge, Lasso, Elastic Net) and cross-validation (k-fold Cross-Validation).",
+      "benchmarks_en": "As model complexity grows (more variables, a higher polynomial degree), Bias generally falls while Variance rises sharply. The aim is to find the optimal complexity k* at the minimum of the out-of-sample error curve (Test Error Curve).",
+      "pitfalls_en": "Reviewer trap: Trying to maximise in-sample R² without out-of-sample cross-validation. A model with R² = 0.99 in the sample often has a very large variance and fails completely when it forecasts new real-world data."
     },
     {
       "id": "bibliographic-coupling",
@@ -12581,7 +12598,10 @@
       "domain_tags_zh": [
         "概率论",
         "概率分布"
-      ]
+      ],
+      "operational_mechanism_en": "1. Four prerequisites of a Bernoulli process (BINS Criteria):\n - Binary: Each trial has only 2 possible outcomes (Success/Failure, Pass/Fail, Buy/Not buy).\n - Independent: The outcome of one trial does not affect the probability of another.\n - Number fixed: The number of trials n is set in advance.\n - Success probability constant: The value of p does not change from trial to trial.\n2. Characteristics of the distribution:\n - Expected value (Mean): E(X) = μ = n p.\n - Variance: Var(X) = σ² = n p (1 - p) = n p q.\n - Standard Deviation: σ = √(n p (1 - p)).\n - Skewness: γ₁ = (1 - 2p)/(√(n p (1 - p))) (the distribution is perfectly symmetric when p = 0.5).\n3. Limiting Approximations:\n - Poisson approximation: When n is very large (n → ∞) and p is very small (p → 0) so that λ = np stays fixed (n ≥ 100, np ≤ 10).\n - Normal approximation (De Moivre-Laplace theorem): When n is large enough that both np ≥ 10 and n(1 - p) ≥ 10, the standardised variable Z = (X - np)/(√(np(1-p))) →(d) N(0, 1), with a Continuity Correction of ± 0.5.",
+      "benchmarks_en": "1. Condition for the Normal approximation: n p ≥ 10 AND n(1 - p) ≥ 10. If this holds, the Z-test is a good substitute for the complex binomial factorial calculation.\n2. Exact Binomial Test: When the sample is small (n < 30), compute exact probabilities from the binomial PMF instead of using the normal approximation.\n3. Independence rule for sampling without replacement (10% Condition): When sampling without replacement from a finite population N, trials can be treated as approximately independent only if the sample size n does not exceed 10% of the population (n ≤ 0.10 N).",
+      "pitfalls_en": "1. Violating independence (Sampling Without Replacement in Small Populations): Sampling without replacement from a small population changes the probability p after each draw. The actual distribution is then the Hypergeometric Distribution, not the Binomial Distribution.\n2. Ignoring the Continuity Correction: When a discrete binomial variable is approximated by a continuous normal variable, forgetting to add/subtract 0.5 at the boundary creates a noticeable probability error for moderate n (n ≈ 20 - 50).\n3. Overdispersion in Grouped Binomial Data: When the success rate p varies randomly across groups (violating the assumption of a fixed p), the actual variance exceeds np(1-p); use the Beta-Binomial distribution or a Quasi-Binomial GLM."
     },
     {
       "id": "bivariate-vs-partial-correlation",
@@ -12771,7 +12791,10 @@
       "pitfalls_zh": "1. 混淆分配隐藏与盲法：误认为做到了随机分配隐藏就等同于“双盲设计”。\n2. 特征性不良反应导致破盲（Unblinding through side effects）：真实药物引发口干或尿色改变等明显副作用，使受试者与医生迅速猜出干预组别。\n3. 在行为干预或外科手术试验中缺乏匹配的假干预对照组（Sham intervention），却仍不当地宣称采用了双盲设计。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "How Allocation Concealment differs from Blinding: (1) Allocation Concealment takes place BEFORE AND AT THE TIME of allocation (it prevents interference with the random draw); (2) Blinding continues THROUGHOUT THE TRIAL after allocation (it prevents people from knowing who receives what). Assess the success of blinding by asking participants and clinicians at the end of the study to guess which group they were in (the Blinding Index of James or Bang).",
+      "benchmarks_en": "• Use an Identical Placebo/Sham: The placebo must match the real drug in size, colour, taste, feel and route of administration.\n• Emergency unblinding protocol: There must be a secure procedure that allows immediate unblinding when a patient has a life-threatening event.\n• Report clearly who was blinded in each group, following CONSORT.",
+      "pitfalls_en": "• Confusing Allocation Concealment with Blinding: Believing that a study with a concealed draw is already 'double-blind'.\n• Unblinding through side effects: The real drug causes a dry mouth or changes the colour of urine, so participants and clinicians immediately guess the treatment arm.\n• Claiming double blinding in a behavioural or surgical trial without a matching Sham intervention."
     },
     {
       "id": "blundell-bond-system-gmm",
@@ -13029,7 +13052,9 @@
       "pitfalls_zh": "误认为“粘合型社会资本”（Bonding Social Capital）必然带来正向效应。Putnam 警示称，内部联结过于紧密而缺乏桥接型资本（bridging）可能导致小团体主义、封闭的群体思维（groupthink）以及对外群体的排斥。",
       "domain_tags_zh": [
         "学术词汇（AWL）"
-      ]
+      ],
+      "benchmarks_en": "In quantitative research on organisational or customer attachment: Scales of psychological bonding (Emotional/Affective Bond) need internal consistency of Cronbach's α ≥ 0.70 and Composite Reliability ≥ 0.70.",
+      "pitfalls_en": "Believing that 'Bonding Social Capital' always has positive effects. Putnam warns that internal bonding that is too tight and lacks bridging capital can lead to parochialism, closed groupthink and the exclusion of outsiders."
     },
     {
       "id": "bonferroni-correction",
@@ -13269,7 +13294,10 @@
       "pitfalls_zh": "1. 混淆必要条件与充分条件：误认为达到了瓶颈表中的最低阈值就必然能实现目标结果 Y。实际上，满足必要条件仅意味着结果“有可能发生”，并不保证结果必定成功。\n2. 忽视空白区域中的异常值（Outliers in Empty Space）：因数据录入错误而落入左上角空白区的单个极端值会严重压低上限线，从而抹杀真实必要条件的效应量 d。\n3. 超出样本观测范围进行外推：将瓶颈分析结论推广至实证数据量表区间之外，会导致缺乏现实依据的误导性建议。",
       "domain_tags_zh": [
         "必要条件分析"
-      ]
+      ],
+      "operational_mechanism_en": "1. Rescale the data to percentages [0, 100%]:\n Convert all input and outcome variables from the lowest observed value (0%) to the highest (100%).\n2. Ceiling Line Estimation:\n Use CE-FDH (Ceiling Envelopment with Free Disposal Hull) for non-parametric/stepwise data or CR-FDH (Ceiling Regression FDH) for continuous data to draw the boundary between the empty zone without data (Empty space in the upper-left corner) and the zone with data.\n3. Compute the necessary condition Effect Size d:\n d = (C)/(S), where C is the area of the empty zone above the ceiling line, and S is the total area of the potential space. Test the statistical significance of d with a random permutation procedure (Permutation Test p-value).\n4. Bottleneck Table Generation:\n Build a table that shows levels of the outcome Y rising from 10%, 20%, ..., 100% and compute the corresponding minimum threshold of X from the ceiling line equation: X_min = f⁻¹(Y).\n5. Use in strategy consulting: Firms check which of their resources lie below the minimum threshold, so that they can remove that bottleneck first.",
+      "benchmarks_en": "1. Jan Dul's (2016) scale for the effect size d:\n - 0 < d < 0.10: Small effect of the necessary condition.\n - 0.10 ≤ d < 0.30: Medium effect.\n - 0.30 ≤ d < 0.50: Large effect.\n - d ≥ 0.50: Very large effect (a dominant condition).\n2. Statistical significance: The permutation p-value must be p < 0.05 (tested with the R package `NCA` using at least 10,000 permutations).\n3. Ceiling Accuracy: The share of observations on or below the ceiling line should be ≥ 95% (for CR-FDH) and is 100% (for CE-FDH).",
+      "pitfalls_en": "1. Confusing Necessary and Sufficient Conditions: Researchers often believe that once the bottleneck threshold is met, the outcome Y will certainly occur. In fact, satisfying a necessary condition only makes the outcome possible; it does not guarantee success.\n2. Ignoring outliers in the empty zone (Outliers in Empty Space): A single outlier caused by a data entry error that falls in the upper-left empty zone can pull the ceiling line up and shrink the effect size d of a genuine necessary condition.\n3. Extrapolating beyond the actual scale range: Applying the bottleneck table outside the range observed in the sample leads to unrealistic recommendations."
     },
     {
       "id": "bottleneck-table-in-nca",
@@ -13364,7 +13392,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "1. Identify the implicit assumptions of the underlying theory (for example, the theory assumes efficient markets and high transparency). 2. Identify contexts in which these assumptions are violated (for example, emerging markets with weak institutions, economic crises, high technological complexity). 3. Enter the boundary condition variable W in a multiplicative interaction model (Interaction term X × W). 4. Use Simple slope analysis and the Johnson-Neyman region of significance to show the threshold at which the effect of X on Y disappears or reverses.",
+      "benchmarks_en": "According to Whetten (1989, theory-building criteria in AMR), a work makes a real theoretical contribution only when it goes beyond showing that 'X affects Y' (What and How) and discovers new boundary conditions (Who, Where, When) that deepen our understanding of the limits of the theory.",
+      "pitfalls_en": "Reviewer trap: Choosing a moderator at random without a theoretical basis (atheoretical moderation / p-hacking). Q1 reviewers are likely to reject a paper that includes a moderator only because it gives p < 0.05, without explaining how that variable changes the assumptions of the theory."
     },
     {
       "id": "boundary-objects-star-griesemer",
@@ -13574,7 +13605,10 @@
       "domain_tags_zh": [
         "研究洋葱模型",
         "研究策略"
-      ]
+      ],
+      "operational_mechanism_en": "1. Compute the Five-Number Summary from the ordered sample:\n - Sort the values: x_(1) ≤ x_(2) ≤ ... ≤ x_(n).\n - Find the Median (Mdn = Q₂), the lower quartile (Q₁) and the upper quartile (Q₃).\n - Compute the Interquartile Range: IQR = Q₃ - Q₁.\n2. Set the outlier fences (Tukey's Fences):\n - Inner Lower Fence: IF_L = Q₁ - 1.5 × IQR.\n - Inner Upper Fence: IF_U = Q₃ + 1.5 × IQR.\n - Outer Lower Fence: OF_L = Q₁ - 3.0 × IQR.\n - Outer Upper Fence: OF_U = Q₃ + 3.0 × IQR.\n3. Draw the geometric parts of the plot:\n - Box: Runs from Q₁ to Q₃, with a bold line inside that marks the Median Q₂.\n - Whiskers: Run from both ends of the box to the farthest actual observation that is still INSIDE the inner fences ([IF_L, IF_U]).\n - Mild Outliers: Data points between the inner and outer fences (drawn as circles ○).\n - Extreme Outliers: Data points beyond the outer fences (drawn as stars *).\n4. Compare several groups side by side (Side-by-Side Boxplots): Place box plots next to each other to compare distributions across treatment groups visually.",
+      "benchmarks_en": "1. Assessing symmetry:\n - If the median line lies in the middle of the box and the whiskers are equally long: Symmetric distribution.\n - If the median line lies near the bottom of the box and the upper whisker is much longer: Positively/Right-skewed distribution.\n - If the median line lies near the top of the box and the lower whisker is long: Negatively/Left-skewed distribution.\n2. The 1.5 × IQR rule: Any observation more than 1.5 × IQR beyond the quartiles is flagged by software as a possible outlier whose data entry should be checked.\n3. Normal reference: For a normal distribution N(μ, σ²), the IQR ≈ 1.349 σ, and the probability that a random observation is flagged as an outlier by the 1.5 × IQR rule is only about 0.7% (p ≈ 0.007).",
+      "pitfalls_en": "1. Hiding multimodal distributions (Multimodal Blindness): A box plot cannot distinguish a regular unimodal distribution from a Bimodal Distribution with the same median and quartiles. For data with several clusters, a Violin Plot with a kernel density curve is far better.\n2. Confusing the whiskers with the absolute Min/Max: Many people assume that the ends of the whiskers are always the smallest and largest values in the dataset; in fact they only reach the farthest value that is not an outlier.\n3. Automatically deleting outliers shown on a boxplot: An outlier may be a breakthrough finding (for example, unicorn companies with exceptional growth); mechanically removing points only to 'make the plot look nicer' is unscientific."
     },
     {
       "id": "box-and-whisker-plot-boxplot",
@@ -13629,7 +13663,10 @@
       "pitfalls_zh": "1. 缺口翻转（Notch Inversion）：当样本量 n 过小且 IQR 较大时，缺口边界 ±1.58 × (IQR / √n) 可能超出 Q₁ 或 Q₃ 范围，导致箱体图形扭曲折叠；当 n < 20 时通常不宜使用缺口箱线图。\n2. 使用“炸药棒图”（Mean ± SE 柱状图）替代盒须图：这类图彻底掩盖了异常值、偏态与样本分布形状，已受到国际统计学界广泛批评。\n3. 误将单个异常值圆点看作单一观测：一个圆点可能对应多个取值完全相同的异常观测点；样本量较大时应辅以微幅抖动（jittering）展示真实密度。",
       "domain_tags_zh": [
         "探索性数据分析"
-      ]
+      ],
+      "operational_mechanism_en": "1. Compute and draw the standard geometric components:\n - Axis: A continuous number line that reflects the variable's scale.\n - Box: Fixed width (or proportional to the square root of the sample size √(n) in Variable Width Boxplots).\n - Notch Calculation: Compute the notch interval: [Mdn - 1.58 (IQR)/(√(n)), Mdn + 1.58 (IQR)/(√(n))].\n - Arithmetic Mean Marker: Add a plus sign (+) or a small diamond inside the box to compare the Median and the Mean visually (if the + is far from the median line, the data are heavily skewed).\n2. Clustered Box-and-Whisker Plots:\n Group the box plots by two classification factors (for example, compare the income of men and women across education levels).\n3. Check ANOVA assumptions: Use side-by-side boxplots for a visual check of Homoscedasticity and normality before running a linear model.",
+      "benchmarks_en": "1. Notch Comparison Rule:\n If the notches of two box plots do not overlap (non-overlapping notches), the two medians differ significantly at about α ≈ 0.05 (approximately 95% confidence).\n2. Whisker length: The maximum whisker length never exceeds 1.5 × IQR. Any point beyond the end of a whisker is flagged as an outlier.\n3. International graphics standards: Leading journals in the natural sciences and economics increasingly prefer side-by-side boxplots to outdated bar charts with error bars (Dynamite plunger plots).",
+      "pitfalls_en": "1. Notches that fold outside the box (Overlapping Notches Inversion): When the sample size n is too small and the IQR is large, the notch interval ± 1.58 (IQR)/(√(n)) can extend beyond Q₁ and Q₃ and distort the shape of the box; avoid notched boxplots when n < 20.\n2. Using Dynamite Plunger Plots instead of a Boxplot: Bar charts with one error bar for the standard error (Mean ± SE) are strongly criticised by statisticians because they completely hide outliers and skewness.\n3. Reading an outlier dot as a single observation: One dot on the plot may stand for several observations with the same outlying value; use jittering (slight random scatter) when there are many observations."
     },
     {
       "id": "box-cox-power-transformation",
@@ -13722,7 +13759,10 @@
       "pitfalls_zh": "1. 对非正态分布过度敏感（Extreme Sensitivity to Non-Normality）：Box's M 对数据偏度与峰度的敏感度甚至超过了对协方差矩阵不等本身的敏感度。即便组间协方差矩阵完全相等，轻微偏离正态也可能导致 p < 0.001。\n2. 见到 p < 0.001 便盲目放弃 MANOVA：许多研究者未核查各组样本量是否均衡便草率舍弃模型；实际上在均衡样本设计下，MANOVA 结论依然非常稳健。\n3. 样本量不均衡时的严重风险：若小样本组同时具有大得多的方差，Wilks' Lambda 的假阳性率（第 I 类错误）会急剧膨胀；此时必须改用 Pillai's Trace 或调整样本设计。",
       "domain_tags_zh": [
         "多元统计"
-      ]
+      ],
+      "operational_mechanism_en": "1. Declare the multivariate dependent variables and the grouping variable in MANOVA:\n Collect data on p continuous dependent variables for k independent groups.\n2. Compute the covariance matrix of each group (S_i) and its determinant |S_i|.\n3. Compute the Box's M statistic and the correction factor C (Box, 1949):\n C = [ ∑_(i=1)ᵏ (1)/(n_i - 1) - (1)/(N - k) ] × (2p² + 3p - 1)/(6(p + 1)(k - 1)).\n Transform it into a statistic that approximately follows an F distribution with the relevant degrees of freedom.\n4. Make the decision with a cautious significance level α = 0.001:\n Because Box's M is extremely sensitive to violations of normality, the convention is to use the strict threshold α = 0.001 instead of the usual 0.05:\n - If p > 0.001: Do not reject H₀; the assumption of homogeneous covariance matrices is retained.\n - If p < 0.001: Reject H₀; the covariance matrices differ seriously across groups.\n5. What to do when the test is rejected (p < 0.001):\n - If the group sizes are balanced (Equal group sizes: n₁ ≈ n₂ ≈ ... ≈ n_k), MANOVA tests (such as Pillai's Trace) remain quite robust to this violation.\n - Report Pillai's Trace instead of Wilks' Lambda.\n - Or use non-parametric MANOVA (Permutational MANOVA / PERMANOVA).",
+      "benchmarks_en": "1. Nominal significance level: Use the threshold **α = 0.001** (not α = 0.05). Declare a violation of homogeneous covariance matrices only when p < 0.001 (Tabachnick & Fidell, 2019; Hair et al., 2019).\n2. Robustness of Pillai's Trace: When the largest group is no more than 1.5 times the smallest group, Pillai's Trace is largely robust to a Box's M violation.\n3. Distributional precondition: Always check multivariate normality (Mardia's test) before running Box's M.",
+      "pitfalls_en": "1. Extreme Sensitivity to Non-Normality: The greatest weakness of Box's M is that it reacts to Skewness & Kurtosis in the data even more than to unequal covariance matrices. With only slight skewness, Box's M may report p < 0.001 even when the true covariance matrices are homogeneous.\n2. Panicking and dropping MANOVA when Box's M has p < 0.001: Many researchers rush to abandon MANOVA when Box's M is rejected, without checking whether the group sizes are balanced. With balanced groups (n₁ = n₂), MANOVA is still quite robust.\n3. Serious danger with unbalanced groups: If the smaller group has a much larger variance than the larger group, the p-value of Wilks' Lambda will be too small (inflated Type I error); use Pillai's Trace or adjust the sample in this case."
     },
     {
       "id": "boxs-m-test-for-equality-of-covariance-matrices",
@@ -13861,7 +13901,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "1. Two main branching structures in questionnaire design:\n - Substantive Branching: Asks about topics that apply only to a specific subgroup.\n - Cognitive Unfolding / Two-step branching: Turns one complex multi-level question into two simple steps (for example, Step 1: 'Which party do you support? Democrat or Republican?' → Step 2: 'Is your support strong or moderate?'). Krosnick & Berent (1993) showed that this technique clearly improves scale reliability.\n2. Design the physical and digital interface (UI/UX Survey Design):\n - Online/Web surveys: Survey software (Qualtrics, SurveyMonkey) hides irrelevant questions automatically, and respondents move between pages smoothly without noticing that they have skipped any.\n - Paper surveys: Use clear visual instructions (graphic arrows, frames, bold instructions: 'If No, please go to Question 15').\n3. Logic Flow Pretesting:\n Test every branching path (Paths) to make sure there are no Dead-ends or Infinite loops.",
+      "benchmarks_en": "1. Lower Cognitive Burden: Branching questions can shorten completion time by about 25% to 40% for groups outside the target population.\n2. Lower Break-off Rate: Keeps respondents from giving up the survey because they meet questions that do not concern them.\n3. Reliability of Two-step Branching: Krosnick & Berent (1993) found that splitting a 7-point scale into 2 branching questions gives higher test-retest reliability (reported here as about 15% higher) than presenting the 7-point scale in one step.",
+      "pitfalls_en": "1. Confusing arrows on paper questionnaires (The Paper Skip-pattern Nightmare): On printed surveys, complex branching instructions are often missed or misread, which causes large-scale data loss or answers to questions that should have been skipped.\n2. Obvious branching that encourages dishonest answers (Screener Gaming): If respondents realise that answering 'Yes' means 20 more tiring questions while 'No' ends the survey early, they tend to lie and choose 'No' to avoid the work.\n3. Programming errors in survey software: Setting the wrong branching condition (using 'AND' logic instead of 'OR') leaves a subgroup stuck or unable to see an important question, which causes systematic missing data that cannot be recovered."
     },
     {
       "id": "brand-public-vs-brand-community",
@@ -14009,7 +14052,9 @@
       "pitfalls_zh": "滞后阶数 p 选得过小（遗漏高阶季节性自相关）或过大（削弱检验功效）；在检出存在自相关后仍忘记报告 Newey-West 稳健标准误。",
       "domain_tags_zh": [
         "回归诊断"
-      ]
+      ],
+      "benchmarks_en": "Regress the residuals e_t on the original independent variables and the lagged residuals e_{t-1}, e_{t-2}, ..., e_{t-p}. Test statistic: LM = (n - p) · R^2_{aux} ~ χ²(p). Null hypothesis H0: No autocorrelation up to order p. Reject H0 when p-value < 0.05. Remedy: Use Newey-West HAC standard errors (Heteroskedasticity and Autocorrelation Consistent).",
+      "pitfalls_en": "Choosing a lag order p that is too small (missing higher-order seasonal autocorrelation) or too large, which weakens the power of the test; forgetting to report Newey-West standard errors after autocorrelation has been detected."
     },
     {
       "id": "breusch-godfrey-test",
@@ -14341,7 +14386,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "1. Identify pairs of questions at high risk of context effects:\n - Specific and general questions (Part-Whole contrast).\n - Questions about ethical behaviour and social evaluation (Social desirability priming).\n - Questions that measure the independent and the dependent variable in the same questionnaire (risk of common method variance, CMV).\n2. Design standard buffer questions:\n - The content must be neutral, easy to answer and free of emotional stress (for example, questions about checking the weather, music preferences, or common leisure activities).\n - The topic must be fully separate from the two main questions and share no keywords with them.\n3. Separation in space and time (Psychological & Temporal Separation - Podsakoff et al., 2003, 2012):\n - Insert 3 to 5 buffer questions between the independent and dependent variables.\n - Use Page breaks and change the response format (from a Likert scale to a categorical choice) to break the response habit.\n4. Assess how well the bias is reduced: Compare the correlation matrix of the group with buffer questions with that of a control group without them.",
+      "benchmarks_en": "1. Best number of buffer questions: **3 to 5 neutral questions** is a common rule of thumb for letting short-term memory activation fade (Short-term cognitive priming decay).\n2. Lower common method variance: Podsakoff et al. (2012) recommend psychological separation between the independent and dependent variables as a way to reduce spurious correlations caused by CMV (reductions of 30% to 50% are cited here).\n3. Respondent retention: Buffer questions must be short and add no more than 30 seconds to completion time, to avoid raising the Break-off rate.",
+      "pitfalls_en": "1. Buffer questions that arouse new emotions: Using a question on 'controversial political views' as a buffer backfires, because it agitates respondents and contaminates the next sections even more.\n2. Too many buffer questions that dilute the questionnaire: Adding dozens of meaningless questions only for separation makes the questionnaire too long, causes cognitive fatigue and encourages Straightlining.\n3. Confusing buffer questions with filter/branching questions: Buffer questions are not used to route respondents but to settle their cognitive and psychological state."
     },
     {
       "id": "calibration-of-fuzzy-sets",
@@ -14481,7 +14529,10 @@
       "pitfalls_zh": "1. 依据原始典型权重（Canonical Weights）而非结构载荷（Canonical Loadings）进行解释：当组内变量存在相关时，典型权重 a 与 b 极易扭曲失稳（类似多重共线性下的回归 beta）。务必使用结构载荷解释各维度含义。\n2. 忽略冗余度指数谬误（Redundancy Index Fallacy）：一对典型变量可能拥有极高相关性（R_c = 0.90），但该典型变量或许仅代表原始变量 5% 的方差。仅凭 R_c = 0.90 就宣称两组变量高度关联属于严重误判。\n3. 小样本下的渐近不稳定性：当样本量不足（N < 100）时，第二对及之后的典型函数在新样本中几乎无法独立复现（丧失可推广性）。",
       "domain_tags_zh": [
         "多元统计分析"
-      ]
+      ],
+      "operational_mechanism_en": "1. Declare the two sets of variables and standardise the data: Make sure the data satisfy multivariate normality and have no severe multicollinearity.\n2. Partition the pooled correlation matrix (R):\n R = [R_XX, R_XY; R_YX, R_YY].\n3. Solve the generalised Eigenvalue Problem:\n Find the canonical weight vectors a and b that solve the eigenvalue equation:\n (R_{XX}⁻¹ R_{XY} R_{YY}⁻¹ R_{YX} - λ² I) a = 0.\n The eigenvalue λ_i² = R_c² is the squared canonical correlation of the i-th function.\n4. Test the statistical significance of the canonical functions:\n Use Wilks' Lambda (Λ = ∏_(i=1)^m (1 - R_ci²)) and convert it to Rao's F approximation. Remove functions step by step to determine how many canonical functions are statistically significant (p < 0.05).\n5. Interpret the results through Canonical Loadings (Structure Coefficients, the correlation between an original variable and its canonical variate) and the Redundancy Index (Stewart & Love, 1968).",
+      "benchmarks_en": "1. Canonical correlation coefficient (R_c):\n - R_c ≥ 0.50 (that is, R_c² ≥ 0.25): A strong canonical relationship with practical meaning.\n - R_c < 0.30: A weak relationship with little practical value.\n2. Redundancy Index:\n Measures the percentage of variance in the Y set explained by the canonical variate U (usually from 10% to 40%).\n3. Minimum sample size (Hair et al., 2019):\n At least **10 to 20 observations per variable** in the analysis (for example, if the X set has 5 variables and the Y set has 3, the minimum sample is N ≥ 80 - 160).",
+      "pitfalls_en": "1. Interpreting raw Canonical Weights instead of Canonical Loadings: The canonical weights a and b are easily distorted and unstable when variables within a set are correlated (like regression betas under multicollinearity). Always use Canonical Structure Loadings to interpret the meaning of the dimensions.\n2. Ignoring the Redundancy Index (Redundancy Index Fallacy): A pair of canonical variates can be very highly correlated (R_c = 0.90) while the variate represents only 5% of the variance of the original variables. Claiming a very strong link between the two sets from R_c = 0.90 alone is a serious misreading.\n3. Instability in small samples: When the sample is not large enough (N < 100), canonical functions from the second onwards can rarely be replicated on a new sample (loss of generalisability)."
     },
     {
       "id": "capital-asset-pricing-model-capm",
@@ -15771,7 +15822,10 @@
       "domain_tags_zh": [
         "商业研究",
         "实验设计"
-      ]
+      ],
+      "operational_mechanism_en": "1. Examine the structure: Descriptive statistics table (Mean, SD, Median, IQR, Skewness, Kurtosis). 2. Handle missing values: Little's MCAR test; use Multiple Imputation (MI) or Full Information Maximum Likelihood (FIML) instead of crude listwise deletion. 3. Identify outliers: Boxplot, Z-score (> 3.0), multivariate Mahalanobis distance (D² with p < 0.001). 4. Visualise the data: Histograms and a scatter plot matrix.",
+      "benchmarks_en": "Follow the principle 'Garbage In, Garbage Out'. Q1 standards call for a separate subsection in the Methodology that describes the data cleaning procedure in detail and shows that the OLS / SEM assumptions are not seriously violated.",
+      "pitfalls_en": "Reviewer trap: Deleting outliers only because they move the regression results in an unwanted direction. Valid outliers often carry the most important economic information; remove them only when they are shown to be data entry errors or technical measurement errors."
     },
     {
       "id": "cimo-logic-context-intervention-mechanism-outcome",
@@ -16389,7 +16443,10 @@
       "pitfalls_zh": "审稿陷阱：即便数据完全是随机噪声，聚类算法也总会强行划分出簇。因此必须先执行聚类趋势检验（Hopkins统计量 > 0.50），并通过交叉验证检验聚类结果的稳定性。",
       "domain_tags_zh": [
         "多变量数据分析"
-      ]
+      ],
+      "operational_mechanism_en": "1. Choose a distance/similarity measure (Euclidean, Manhattan, Mahalanobis, Gower). 2. Choose a clustering algorithm: Hierarchical (Ward's minimum variance, Complete linkage) or Partitioning (K-Means, K-Medoids / PAM). 3. Assess cluster quality with the Silhouette Coefficient, the Davies-Bouldin index or the Calinski-Harabasz index.",
+      "benchmarks_en": "Used strategically in Market segmentation, in classifying strategic groups of firms, and in identifying disease subgroups. Average Silhouette: > 0.70 (strong cluster structure); 0.51 - 0.70 (reasonable structure); 0.26 - 0.50 (weak structure); < 0.25 (no substantial cluster structure).",
+      "pitfalls_en": "Reviewer trap: Always finding clusters even when the data are pure random noise. Clustering algorithms form groups whether or not the data contain real clusters; always test the clustering tendency (Hopkins statistic well above 0.50) and check cluster stability through cross-validation."
     },
     {
       "id": "cluster-analysis-k-means-hierarchical",
@@ -17100,7 +17157,10 @@
       "pitfalls_zh": "审稿陷阱：在等距量表（如无绝对零点的摄氏温度或李克特量表）上，或者当均值x_bar趋近于0或为负值时强行计算CV。CV仅在具有真实绝对零点的比率尺度上才具备严格的数学意义。",
       "domain_tags_zh": [
         "描述性统计"
-      ]
+      ],
+      "operational_mechanism_en": "1. Formula: CV = (s / x_bar) · 100%, where s is the sample standard deviation and x_bar is the sample mean (x_bar > 0). 2. Correction for small samples (Sokal & Rohlf, 1995): CV* = CV · (1 + 1 / (4n)). 3. Widely used in finance (risk per unit of expected return), in assessing the reliability of laboratory methods, and in measuring economic inequality.",
+      "benchmarks_en": "Empirical guide: (1) CV < 10%: Very low dispersion, very homogeneous data; (2) 10% ≤ CV ≤ 30%: Moderate variation (common in behavioural research and microeconomics); (3) CV > 30%: High dispersion, a warning of strong variation or outliers.",
+      "pitfalls_en": "Reviewer trap: Computing the CV on interval scales (such as Celsius temperature or a Likert scale without an absolute 0), or when the mean x_bar is close to 0 or negative. The CV is strictly meaningful only on ratio scales with a true 0 origin."
     },
     {
       "id": "coefficient-omega-mcdonald-s",
@@ -18121,7 +18181,10 @@
       "pitfalls_zh": "• 将 CMV 等同于随机误差：误以为方法变异会随着样本量增大而自动抵消；实际上 CMV 属于系统性误差，增大样本量无法消除 CMV。\n• 极端认为所有自陈问卷皆无价值：不区分具体研究情境便全盘否定（Spector, 2006 明确指出 CMV 并不总是摧毁研究结论）。\n• 过度控制 CMV 损及实质性方差（Over-controlling）：在应用过于复杂的统计技术时，误将潜变量的真实解释方差一并剔除。",
       "domain_tags_zh": [
         "科研缩写术语"
-      ]
+      ],
+      "operational_mechanism_en": "Mathematical variance decomposition model: The observed variance of a variable (Var_obs) is split into 3 components: Var_obs = Var_trait (true trait variance) + Var_method (common method variance, CMV) + Var_random_error (random error variance). CMV techniques aim to measure Var_method and isolate it from the structural model.",
+      "benchmarks_en": "• Size of CMV: Meta-analytic studies indicate that CMV accounts for about 18% to 35% of total variance on average in behavioural research (Cote & Buckley, 1987; Doty & Glick, 1998).\n• Threshold for affecting path coefficients: If common method variance exceeds 40%, most regression relationships are likely to be artificially inflated.\n• Always run a Sensitivity analysis: Assess whether the path coefficients remain statistically significant after CMV is controlled.",
+      "pitfalls_en": "• Equating CMV with random error: Assuming that method variance cancels out as the sample grows; in fact CMV is systematic error, and a larger sample does not reduce it.\n• The extreme view that all self-report surveys are worthless: Rejecting a study outright without considering its context (Spector, 2006, argues that CMV does not always destroy results).\n• Over-controlling CMV and losing true variance: Mistakenly removing genuine explanatory variance of the latent variable by applying overly complex statistical techniques."
     },
     {
       "id": "common-support-condition-check",
@@ -19124,7 +19187,10 @@
       "pitfalls_zh": "审稿陷阱：在存在结构变迁的金融时间序列数据上采用随机训练-测试集划分（Random train-test split）。这种做法会将未来信息泄露至过去（前视偏差），并彻底掩盖概念漂移现象。",
       "domain_tags_zh": [
         "数据科学方法论"
-      ]
+      ],
+      "operational_mechanism_en": "1. Detect Covariate Shift: Use a Two-sample test to compare P_train(X) with P_test(X), or Adversarial Validation (train a model to tell training data from test data; an AUC clearly > 0.50 signals a shift). 2. Detect Concept Drift: Monitor the forecast error over time (Drift Detection Methods: DDM, EDDM) or check the decay of model performance over sliding windows. 3. Correct it: Use density ratio weights (Importance Weighting: P_test(x)/P_train(x)) or retrain the model adaptively (online continual learning).",
+      "benchmarks_en": "An important validation requirement in applied econometrics with artificial intelligence and in machine learning for financial prediction (FinTech, Credit Scoring, Fraud Detection). Report a test of predictive stability outside the training period (Out-of-Time - OOT validation).",
+      "pitfalls_en": "Reviewer trap: Using a Random train-test split on financial time series with structural change. This leaks future data into the past (look-ahead bias) and completely hides Concept Drift."
     },
     {
       "id": "concept-validity",
@@ -20529,7 +20595,10 @@
       "pitfalls_zh": "审稿陷阱：在没有专家实际参与修订的情况下，利用数学自动优化算法强行压低CR值。对成对比较矩阵进行人为“美化”会彻底抹杀该方法反映真实专业判断的实质价值。",
       "domain_tags_zh": [
         "决策科学"
-      ]
+      ],
+      "operational_mechanism_en": "1. Compute the largest eigenvalue λ_max of the n × n pairwise comparison matrix. When the matrix is fully consistent, λ_max = n; when judgements conflict, λ_max > n. 2. Compute the Consistency Index: CI = (λ_max - n) / (n - 1). 3. Look up the Random Index (RI) for matrix size n in Saaty's standard simulation table. 4. Compute the Consistency Ratio: CR = CI / RI.",
+      "benchmarks_en": "Saaty's thresholds: (1) For a matrix with n = 3: CR < 0.05; (2) For a matrix with n = 4: CR < 0.08; (3) For a matrix with n ≥ 5: CR ≤ 0.10 (acceptable consistency). If CR > 0.10, the judgements are considered too inconsistent, and reviewers are likely to object unless the experts are asked to revise the comparison matrix.",
+      "pitfalls_en": "Reviewer trap: Forcing CR down with automatic mathematical optimisation without the experts' own revision. Artificially 'polishing' the pairwise comparison matrix removes the real professional judgement on which the method rests."
     },
     {
       "id": "consistent-pls-plsc",
@@ -25043,7 +25112,10 @@
       "domain_tags_zh": [
         "运筹学",
         "效率分析"
-      ]
+      ],
+      "operational_mechanism_en": "1. Define the set of DMUs and the variables: Choose homogeneous units and define the multiple inputs X = (x₁, ..., x_m) and multiple outputs Y = (y₁, ..., y_s).\n2. Choose the orientation of the model:\n - Input-oriented: Minimise the inputs used to reach the current fixed level of output.\n - Output-oriented: Maximise the output that can be produced from the fixed inputs available.\n3. Set up the linear programme (CCR model - Charnes et al., 1978):\n For DMU₀, solve the optimisation problem:\n max_μ, ν θ = ∑_(r=1)^s μ_r y_r0 subject to ∑_(i=1)ᵐ ν_i x_i0 = 1, ∑_(r=1)^s μ_r y_rj - ∑_(i=1)ᵐ ν_i x_ij ≤ 0, ∀ j, and μ_r, ν_i ≥ ε > 0.\n4. Compute the Technical Efficiency (TE) score:\n The score θ always lies in 0 < θ ≤ 1. A DMU is fully efficient if θ = 1 and there are no slacks (slacks = 0).\n5. Identify the reference set (Peers / Benchmark set) and compute improvement Targets: For inefficient DMUs (θ < 1), DEA identifies the model units on the frontier and the amount of input to cut or output to add.",
+      "benchmarks_en": "1. Technical efficiency score (TE Score): θ = 1.0 (or 100%) means the unit lies on the efficient frontier; θ < 1.0 means technical inefficiency.\n2. Sample size rules of thumb (Dyson et al., 2001; Cooper et al., 2007):\n - The number of DMUs n should at least satisfy: n ≥ 3 × (m + s), where m is the number of inputs and s is the number of outputs.\n - Or n ≥ max{m × s, 3 × (m + s)}. Otherwise most DMUs will be pushed to an artificial score of 1.0 for lack of degrees of freedom.",
+      "pitfalls_en": "1. High sensitivity to outliers and measurement error (Outlier Sensitivity): As a deterministic non-parametric method, DEA treats every deviation from the frontier as inefficiency. One odd point caused by a typing error can push the frontier unusually high and distort the scores of the whole system.\n2. Too many inputs/outputs in a small sample (Curse of Dimensionality): The more indicators the model has relative to the number of DMUs, the larger the dimension of the data space, so most DMUs become 'one of a kind' and score 1.0 without reflecting their real capability.\n3. Careless use of two-stage Tobit regression on DEA scores: DEA scores are serially correlated in a complex way because they all depend on a common frontier. Simar & Wilson (2007) showed that conventional second-stage regression gives invalid inference; use truncated regression with an iterated bootstrap (Double Bootstrap Truncated Regression)."
     },
     {
       "id": "data-management-plan-dmp",
@@ -25379,7 +25451,10 @@
       "pitfalls_zh": "审稿陷阱：将 DBSCAN 应用于簇间密度差异悬殊的数据集（varying densities）。由于采用全局固定的半径 eps，DBSCAN 无法同时准确识别高密度簇与低密度簇（此时必须升级采用 Campello et al., 2013 提出的 HDBSCAN 算法）。",
       "domain_tags_zh": [
         "无监督学习"
-      ]
+      ],
+      "operational_mechanism_en": "1. Two core hyperparameters: Epsilon (eps, the radius of the spatial neighbourhood) and MinPts (the minimum number of points in the eps neighbourhood). 2. Three types of points: (A) Core point: at least MinPts points lie within radius eps; (B) Border point: lies within eps of a core point but has fewer than MinPts neighbours; (C) Noise point: neither core nor border. 3. Grow clusters by connecting density-reachable points.",
+      "benchmarks_en": "Received the SIGKDD Test of Time Award. Tune eps with the k-nearest neighbour distance plot (k-distance graph: find the elbow with the sharpest bend). A strong standard tool for geospatial data (GIS), mobility data and the detection of unusual fraud.",
+      "pitfalls_en": "Reviewer trap: Applying DBSCAN to data whose clusters have very different densities (varying densities). With one global radius eps, DBSCAN cannot detect dense and sparse clusters at the same time (in this case, use HDBSCAN by Campello et al., 2013)."
     },
     {
       "id": "de-identification-anonymization",
@@ -25859,7 +25934,10 @@
       "pitfalls_zh": "陷入“贬低前人”（disparaging past scholars）的陷阱，使用缺乏尊重的语气而非建设性的学术批评；或者仅指出笼统模糊的空白（例如“目前某国关于该主题的研究较少”），而未阐明该空白在理论或方法论层面究竟意味着何种缺憾。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "Follows the logic of creating a research space (CARS model - Swales, Creswell) in 4 steps of argument: (1) Briefly summarise the main achievements of earlier works; (2) Point out specific deficiencies (for example, studied only in developed countries, used only a single cross-sectional design, ignored an important moderator, or used unreliable scales); (3) Explain the scientific consequences of these deficiencies (for example, biased estimates, limited generalisability); (4) Propose how the present study directly overcomes them.",
+      "benchmarks_en": "Meets the standard when: (1) The deficiency is supported by direct citation of reputable Q1 papers from the last 3-5 years that acknowledge their own limitations; (2) There is a clear distinction between 'nobody has done it' (novelty fallacy) and 'it needs to be done for an important theoretical/practical reason' (theoretical/substantive necessity); (3) It connects directly to the research questions (RQs) and Hypotheses.",
+      "pitfalls_en": "Falling into the trap of disparaging past scholars in a disrespectful tone instead of offering constructive academic criticism; or pointing out a vague, general gap ('there are few studies on this topic in Vietnam') without explaining what theoretical or methodological shortcoming the gap contains."
     },
     {
       "id": "deficiencies-model",
@@ -25905,7 +25983,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "operational_mechanism_en": "Five sequential parts: (1) The Research Problem: highlights a practical phenomenon or theoretical debate and creates a sense of urgency; (2) Studies that Have Addressed the Problem: a brief review of what is known; (3) Deficiencies in Past Literature: states clearly what is not known or what earlier studies got wrong or left incomplete; (4) Significance of the Study for Audiences: states the contribution to scholars, practitioners and policymakers; (5) The Purpose Statement and Research Questions.",
+      "benchmarks_en": "Standards for Q1 papers: (1) The opening paragraph attracts attention within the first 2-3 sentences (hook); (2) The deficiencies section is pivotal and comes just before the purpose statement; (3) Every deficiency raised has a matching answer in the paper's purpose and methods.",
+      "pitfalls_en": "Spending too much space on summarising earlier studies and forgetting to point out the deficiencies; listing deficiencies that the study does not address; a purpose statement that does not match the gap that has been argued."
     },
     {
       "id": "deficiencies-model-of-introduction",
@@ -25948,7 +26029,10 @@
       "pitfalls_zh": "过度聚焦于地理空白（“尚未在X国进行研究”）而未能带来新的理论启示；夸大前人同行的失误致使文章呈现人身攻击色彩；缺陷论证与后续章节的实证研究设计之间缺乏逻辑衔接。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "The writing process moves the argument from a practical tension to a theoretical puzzle. The writer uses contrastive connectors (however, nonetheless, yet, past studies fail to address) to highlight the shortcomings of existing models, and then presents the 'purpose statement' as the bridge that closes the gap logically.",
+      "benchmarks_en": "Rated excellent when: (1) The text moves smoothly from the broad picture to the specific deficiency (funnel structure); (2) At least two separate types of deficiency are stated (for example, a missing mediating mechanism and a lack of cultural representativeness); (3) The audiences are identified specifically, together with the academic/practical benefit they receive.",
+      "pitfalls_en": "Focusing too much on a geographical deficiency ('not yet studied in country X') that brings no new theoretical implication; exaggerating the mistakes of earlier colleagues so that the paper sounds like a personal attack; no logical link between the deficiency and the empirical research design in the next chapter."
     },
     {
       "id": "defiers",
@@ -26037,7 +26121,10 @@
       "pitfalls_zh": "出现循环定义（tautology），即用术语本身来解释自己；照搬泛泛的通用定义而未结合研究情境具体化；所宣称的概念性定义与问卷中实际使用的量表之间存在矛盾。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "operational_mechanism_en": "Definitions are built on 2 levels: (1) Conceptual definition: links the term to the underlying theory in reputable literature and sets out the scope (extension) and content (intension) of the concept; (2) Operational definition: describes exactly how the concept is observed, manipulated or measured in the specific study (for example, a measuring instrument, a Likert scale, an accounting ratio, or qualitative classification criteria).",
+      "benchmarks_en": "Doctoral / Q1 standards: (1) Every measured concept in the research model has a matching operational definition; (2) Cite the original academic source of the definition instead of a general dictionary or encyclopaedia (such as Oxford or Wikipedia); (3) Keep the meaning consistent from the theory section through to the questionnaire items.",
+      "pitfalls_en": "Circular definitions (tautology) that use the term to explain itself; copying a general definition word for word without adapting it to the research context; a contradiction between the stated conceptual definition and the scale actually used in the questionnaire."
     },
     {
       "id": "definitive-concepts-khai-niem-dinh-nghia-cung",
@@ -26221,7 +26308,10 @@
       "domain_tags_zh": [
         "商业研究",
         "实验研究"
-      ]
+      ],
+      "operational_mechanism_en": "1. Exploratory study: Used when knowledge of the phenomenon is still at an early stage; relies on expert interviews, focus groups, secondary data analysis and pilot case studies. 2. Formal study: Used when concepts and variables are fully defined; relies on standardised questionnaires, representative random samples and regression / SEM models to test hypotheses by statistical inference.",
+      "benchmarks_en": "Helps the author position the aim of the paper accurately in the Introduction. Doctoral students need to understand the degree of crystallisation so that they do not apply inferential quantitative methods to a problem that has not been clearly defined conceptually.",
+      "pitfalls_en": "Reviewer trap: 'Premature quantification': rushing to design a Likert survey and run a complex quantitative regression model on a brand-new topic whose theoretical foundation has not yet crystallised, which leads to mismeasured concepts and meaningless results."
     },
     {
       "id": "delivery-and-collection-questionnaire",
@@ -26775,7 +26865,10 @@
       "domain_tags_zh": [
         "信息系统",
         "管理学"
-      ]
+      ],
+      "operational_mechanism_en": "The standard DSR process (Peffers et al., 2007) runs through 6 iterative stages: (1) Problem identification and motivation; (2) Define objectives for a solution; (3) Design and development of the artefact; (4) Demonstration of the solution in a specific context; (5) Evaluation of the artefact against scientific criteria; (6) Communication of the research results.",
+      "benchmarks_en": "Follow the 7 guidelines of Hevner et al. (2004): (1) Design as an artefact; (2) Problem relevance; (3) Rigorous design evaluation; (4) Clear research contributions; (5) Research rigour; (6) Design as a search process; (7) Communication of research to both academics and practitioners.",
+      "pitfalls_en": "Weak evaluation (a loose Evaluation step that checks only whether the tool runs, without showing that it is better than the status quo); confusing everyday commercial product development with academic research."
     },
     {
       "id": "desk-rejection-desk-reject",
@@ -27754,7 +27847,10 @@
       "pitfalls_zh": "忽视将残障人士生命价值赋值低于健康人士所引发的伦理争议；未能及时更新 GBD 方法学演变（例如近年来的 GBD 版本已取消时间贴现与年龄权重）。",
       "domain_tags_zh": [
         "全球健康"
-      ]
+      ],
+      "operational_mechanism_en": "Formula: DALY = YLL + YLD, where: (1) YLL (Years of Life Lost) is the number of potential years of life lost through premature death, computed as the number of deaths multiplied by the standard life expectancy at the age of death (YLL = N × L); (2) YLD (Years Lived with Disability) is the number of years lived with a disability/disease, computed as the number of incident cases multiplied by the average duration and the disability weight (YLD = I × DW × L, with DW ranging from 0, full health, to 1, equivalent to death).",
+      "benchmarks_en": "Standards for health cost-effectiveness analysis (CEA/CUA): (1) Assess the Cost per DALY averted; (2) Compare it with a willingness-to-pay threshold (traditionally 1 to 3 times GDP per capita per DALY, although WHO no longer recommends this as a decision rule on its own); (3) Use the standard disability weights from the Global Burden of Disease Study (GBD Study, IHME).",
+      "pitfalls_en": "Ignoring the ethical debate about valuing the lives of people with disabilities below those of healthy people; failing to keep up with methodological changes in the GBD (for example, recent GBD versions have dropped time discounting and age weighting)."
     },
     {
       "id": "disattenuated-correlation",
@@ -28345,7 +28441,10 @@
       "pitfalls_zh": "将运营流程的持续改进（如主要属于单环学习的精益改善 Kaizen 或六西格玛 Six Sigma）误等同于核心心智模式的变革（双环学习）；忽视核心价值观受挑战时管理层所产生的心理惰性与失权焦虑。",
       "domain_tags_zh": [
         "组织学习"
-      ]
+      ],
+      "operational_mechanism_en": "Works as a model of behavioural intervention: (1) Single loop: Detect a gap between goals and actual results → Adjust tactics/technical procedures → Bring results back on track (like the thermostat of an air conditioner); (2) Double loop: When single-loop adjustments keep failing → Question whether the implicit 'theories-in-use' are right → Change the governing variables → Set up entirely new norms and a new strategic philosophy.",
+      "benchmarks_en": "Standards for management and organisational research: (1) Distinguish clearly between the 'espoused theory' (what leaders say) and the 'theory-in-use' (what actually happens); (2) Identify the organizational defensive routines that block double-loop learning; (3) Apply it in research on digital transformation, business model innovation and crisis management.",
+      "pitfalls_en": "Confusing continuous improvement of operating processes (Kaizen/Six Sigma, mostly single-loop) with a change in core mental models (double-loop); ignoring psychological inertia and managers' fear of losing power when core values are challenged."
     },
     {
       "id": "doubly-robust-estimation",
@@ -28882,7 +28981,10 @@
       "pitfalls_zh": "陷入同义反复的定义陷阱（tautological trap）——即断言企业成功是因为具备动态能力，同时又将动态能力定义为能带来成功的能力；研究中必须将动态能力与企业绩效分开独立测量。",
       "domain_tags_zh": [
         "战略管理"
-      ]
+      ],
+      "operational_mechanism_en": "The Microfoundations of Dynamic Capabilities work through a cluster of 3 core capabilities: (1) Sensing: identifying technological/market opportunities and threats through R&D and listening to customers; (2) Seizing: mobilising resources, designing business models and committing finance to exploit opportunities; (3) Transforming/Reconfiguring: continuously adjusting and reorganising tangible and intangible assets to fit new contexts.",
+      "benchmarks_en": "Standards for Q1 strategy papers (SMJ, AMR, JOM): (1) Distinguish clearly between ordinary/operational capabilities (doing things right) and dynamic capabilities (doing the right things for the future); (2) Operationalise dynamic capabilities with a multidimensional second-order scale (second-order reflective-formative construct); (3) Test the moderating role of environmental dynamism/turbulence.",
+      "pitfalls_en": "Circular definitions (tautological trap: claiming that firms succeed because they have dynamic capabilities, and defining dynamic capabilities as the capabilities that create success); measure dynamic capabilities independently of business performance."
     },
     {
       "id": "dynamic-grid-design",
@@ -29109,7 +29211,10 @@
       "pitfalls_zh": "直接将各州选民投票率与州人均收入数据进行关联，进而推断高收入个体倾向于投票给哪个政党；此类结论可能与个体选民的实际投票行为截然相反。",
       "domain_tags_zh": [
         "方法论谬误"
-      ]
+      ],
+      "operational_mechanism_en": "Robinson (1950) showed mathematically that the correlation between two variables at the regional/population level (r_region) can be strongly positive while the correlation between the same two variables at the individual level (r_individual) is 0 or negative. The difference arises from non-random grouping effects and from macro-level confounders that drive the aggregated data.",
+      "benchmarks_en": "Standards for inference in social science and epidemiology: (1) Never use provincial, state or national data to make claims about individual psychological motives; (2) When working with multilevel data, use Multilevel Modeling (HLM) to separate level 1 effects (individuals) from level 2 effects (groups/regions); (3) Use Gary King's ecological inference method (King's EI) when micro-level parameters must be estimated from macro-level data.",
+      "pitfalls_en": "Combining state-level voting shares with average state income to conclude which party rich people prefer; that conclusion can be the exact opposite of how individual voters actually behave."
     },
     {
       "id": "ecological-validity",
@@ -29749,7 +29854,10 @@
       "domain_tags_zh": [
         "传播学",
         "心理学"
-      ]
+      ],
+      "operational_mechanism_en": "The likelihood of elaboration (Elaboration Likelihood) depends on Motivation (level of personal involvement) and Ability to process information (background knowledge, no distraction): (1) If both Motivation and Ability are high → the central route is activated: The receiver analyses the logic and argument quality in depth, which produces a lasting attitude change that resists counter-arguments; (2) If Motivation or Ability is lacking → the peripheral route is activated: The receiver relies on surface signals (peripheral cues such as an attractive spokesperson, the number of arguments, music), which produces a temporary attitude that changes easily.",
+      "benchmarks_en": "Standards for Q1 papers (JCR, JMR, JCP): (1) Use a 2 × 2 factorial experiment (High/Low involvement × Strong/Weak argument quality); (2) Always run a manipulation check for both the level of elaboration and argument strength; (3) Measure both positive and negative thoughts with the thought-listing technique.",
+      "pitfalls_en": "Treating the two routes as mutually exclusive instead of as a continuum; confusing peripheral cues with central arguments (in some contexts, such as cosmetics advertising, the model's beauty serves as direct evidence of product quality)."
     },
     {
       "id": "elastic-net-regularization",
@@ -30160,7 +30268,10 @@
       "pitfalls_zh": "单纯重复结果表格中的数字而缺乏理论阐释；进行超出实证数据允许范围的过度推断（overclaiming）；刻意回避与既有文献相矛盾的研究发现。",
       "domain_tags_zh": [
         "学术写作"
-      ]
+      ],
+      "operational_mechanism_en": "Structure of a standard paragraph of empirical justification: (1) Restate the hypothesis and state its status clearly: Supported, Partially supported, or Not supported; (2) Cite the exact quantitative evidence (path coefficient β, standard error SE, t value, p-value, 95% CI and effect size); (3) Compare the finding with the key works cited in the theory section (consistent or contradictory); (4) Explain the theoretical mechanism behind the result in the specific research context.",
+      "benchmarks_en": "Standards for Q1 papers: (1) Never write 'proved'; use standard cautious wording such as 'provides strong empirical support for', 'is consistent with', 'substantiates'; (2) Deal with rejected hypotheses scientifically and in depth instead of trying to hide them; (3) Distinguish clearly between statistical and practical significance.",
+      "pitfalls_en": "Simply repeating the numbers in the results table without a theoretical interpretation; inferring more than the empirical data allow (overclaiming); ignoring findings that contradict earlier literature."
     },
     {
       "id": "empirical-grounding",
@@ -30429,7 +30540,10 @@
       "pitfalls_zh": "若被企业主导研究问题而丧失独立性与理论深度，研究将沦为纯粹的企业咨询服务（咨询陷阱，consultancy trap）；反之，若仅形式化地征询企业意见以使课题合法化，则无法实现真正的共创。",
       "domain_tags_zh": [
         "管理学研究方法"
-      ]
+      ],
+      "operational_mechanism_en": "The model runs through 4 interactive stages in a diamond shape (Diamond Model): (1) Problem Formulation: working with managers to identify thorny practical problems; (2) Theory Building: approaching the problem through several competing theoretical lenses; (3) Research Design: planning feasible and rigorous data collection with the involvement of the field; (4) Problem Solving: interpreting the results together with practitioners, both to check their usefulness and to raise the academic contribution.",
+      "benchmarks_en": "Standards for leading management papers (AMR, AMJ): (1) Go beyond the trade-off between rigor and relevance; (2) Report in detail the knowledge co-creation meetings and the multi-party dialogue mechanism; (3) Produce knowledge that can address 'wicked problems' in public administration and business transformation.",
+      "pitfalls_en": "Turning the research into a pure consulting service (consultancy trap) when the firm controls the research question, and losing independence and theoretical depth; or, conversely, consulting the firm only as a formality to legitimise the project."
     },
     {
       "id": "entropy-balancing",
@@ -30944,7 +31058,10 @@
       "pitfalls_zh": "将数据强行塞入单一OLS回归模型，并据此武断得出某些差异化因素“不显著/无意义”的结论；忽视同一因素在某一特定组态中可能有利、而在另一组态中却可能有害的复杂现实。",
       "domain_tags_zh": [
         "复杂性理论"
-      ]
+      ],
+      "operational_mechanism_en": "Stands in direct contrast to the linear single-cause assumption (unifinality) of traditional OLS regression (where one independent variable always affects the outcome in one fixed direction). In configurational analysis (fsQCA), equifinality is expressed with the Boolean operator OR (+): Y = A × B + C × ¬D + E × F. The model shows that at least 3 separate configurations (3 different strategic recipes) lead to the same success Y, which reflects the richness of management practice.",
+      "benchmarks_en": "Standards for Q1 configurational and strategy papers (AMJ, SMJ, JMS): (1) Report the Unique coverage and the Raw coverage of each equifinal configuration; (2) Reach an Overall Solution Consistency ≥ 0.80; (3) Discuss in depth the strategic trade-offs and the substitution between configurations.",
+      "pitfalls_en": "Forcing the data into one OLS regression and concluding that the different factors are 'meaningless'; overlooking the fact that a factor may help in one configuration but harm in another."
     },
     {
       "id": "equivalence-trial",
@@ -31493,7 +31610,10 @@
       "pitfalls_zh": "轻视组织内部数据与一线管理者的实战判断；误以为可以不顾伦理约束与员工权益而机械照搬学术研究结论。",
       "domain_tags_zh": [
         "管理学研究方法"
-      ]
+      ],
+      "operational_mechanism_en": "An integrated 6-step process (6As: Ask → Acquire → Appraise → Aggregate → Apply → Assess) based on 4 pillars of evidence: (1) Best available scientific literature (from empirical studies and Q1 meta-analyses); (2) Organizational data (internal figures on finance, people and performance); (3) Professional managerial expertise (experience and judgement); (4) Stakeholder values and ethical concerns.",
+      "benchmarks_en": "Standards for applied management research: (1) Challenge passing management fads and advice based on shallow personal experience; (2) Rank the strength of scientific evidence (Hierarchy of evidence: meta-analyses/RCTs at the top, single expert opinion at the bottom); (3) Assess whether international evidence transfers to the specific cultural and institutional context.",
+      "pitfalls_en": "Looking down on internal data and the judgement of practising managers; believing that academic findings can be applied mechanically without regard to ethical constraints and employees' interests."
     },
     {
       "id": "evocative-autoethnography-vs-analytic-autoethnography",
@@ -33764,7 +33884,10 @@
       "pitfalls_zh": "仅停留在罗列表面症状而未追溯至根本原因；缺乏一线流程操作人员的参与，使鱼骨图流于单向形式主义。",
       "domain_tags_zh": [
         "质量管理"
-      ]
+      ],
+      "operational_mechanism_en": "The diagram imitates the skeleton of a fish: The head shows the central problem to be solved (Effect/Problem Statement); the main spine connects to large bones that stand for the main groups of causes, usually standardised by the 6M rule in manufacturing (Manpower, Machine, Material, Method, Measurement, Milieu/Mother Nature), or the 4S/8P rule in services. The team uses the '5 Whys' technique to dig into the smaller bones and reach the root cause.",
+      "benchmarks_en": "Standards for process improvement: (1) Carry it out as cross-functional group brainstorming to avoid professional blind spots; (2) Verify each cause placed on the diagram with actual quantitative data (a Pareto chart or regression analysis); (3) It is a pivotal step in the Analyze phase of the Six Sigma DMAIC process.",
+      "pitfalls_en": "Stopping at a list of surface symptoms instead of tracing the root cause; drawing a fishbone diagram as a one-sided formality without the people who actually run the process."
     },
     {
       "id": "fishers-exact-test",
@@ -33807,7 +33930,10 @@
       "pitfalls_zh": "当样本量较大时，手工计算变得不切实际（此时采用χ²近似或Yates连续性校正即可）；由于离散分布的特性，Fisher检验略显保守（conservative，即实际p值往往略高于名义显著性水平）。",
       "domain_tags_zh": [
         "分类数据分析"
-      ]
+      ],
+      "operational_mechanism_en": "With the row and column margins of the 2 × 2 table fixed, the probability of observing a specific configuration with cells a, b, c, d and total n is: P = [C(a+b, a) × C(c+d, c)] / C(n, a+c) = ((a+b)! (c+d)! (a+c)! (b+d)!)/(n! a! b! c! d!). For the two-sided p-value, the test adds the probability of the observed table to the probabilities of all other possible tables whose probability is less than or equal to that of the observed table.",
+      "benchmarks_en": "Standard rule of use (Cochran's rule): (1) Replace the χ² test with Fisher's Exact Test when any cell has an expected frequency below 1 or when more than 20% of cells have an expected frequency below 5 (E_ij < 5); (2) It gives an exact p-value without assuming a large sample.",
+      "pitfalls_en": "Manual calculation becomes infeasible for large samples (where the χ² approximation or Yates' continuity correction is sufficient); Fisher's test is somewhat conservative (its actual Type I error rate tends to fall below the nominal significance level because the distribution is discrete)."
     },
     {
       "id": "fixed-effects-estimator-within-estimator",
@@ -34035,7 +34161,10 @@
       "pitfalls_zh": "将心流状态等同于被动的享乐愉悦感（心流要求积极的认知努力并克服挑战性障碍）；使用单维横截面量表无法捕捉体验随时间变化的动态特征。",
       "domain_tags_zh": [
         "积极心理学"
-      ]
+      ],
+      "operational_mechanism_en": "A dynamic balance model on two perceived axes: the Challenge Level of the task and the Skill Level of the individual: (1) If Challenge exceeds Skill → the person falls into Anxiety; (2) If Skill exceeds Challenge → the person falls into Boredom; (3) The Flow Channel appears only where Challenge and Skill are balanced and both are high, together with these preconditions: Clear goals, Immediate feedback, A sense of control, and intrinsic motivation (Autotelic experience).",
+      "benchmarks_en": "Operationalisation in experimental research and human-computer interaction (HCI, Game Design, online consumer behaviour): (1) Real-time measurement with the Experience Sampling Method (ESM); (2) The standardised multidimensional Flow State Scale (FSS, Jackson & Marsh); (3) Test the mediating role of Flow for customer engagement and creative work performance.",
+      "pitfalls_en": "Equating flow with passive enjoyment (Flow requires active cognitive effort and overcoming challenges); using a one-dimensional cross-sectional scale that cannot capture how the experience varies over time."
     },
     {
       "id": "focus-group-discussion-fgd",
@@ -49475,7 +49604,10 @@
       "pitfalls_zh": "1. 混合时期 DEA 线性规划无解（Infeasibility）：当技术出现衰退或数据剧烈波动时，在 VRS 模型下求解跨期距离 d0^t(x^(t+1), y^(t+1)) 常会出现无可行解的情况；可通过采用全局 Malmquist 指数或共同前沿 Malmquist 指数解决。\n2. 将产出增加等同于生产率提升：若企业通过投入三倍的资本和劳动才使产出翻倍，其 MPI 将小于 1（规模扩张但生产率下降）。\n3. 忽视指数的统计显著性检验：研究者常直接将 MPI = 1.02 解读为生产率提升，却未通过 Bootstrap 程序（Simar & Wilson, 1999）检验 1.02 是否在统计上显著异于 1.0，抑或仅为随机抽样噪声。",
       "domain_tags_zh": [
         "效率分析"
-      ]
+      ],
+      "operational_mechanism_en": "1. Collect panel data: Gather inputs and outputs for N units over T consecutive periods (t = 1, ..., T).\n2. Compute 4 DEA distance functions for each pair of periods (t, t+1):\n - d₀ᵗ(xᵗ, yᵗ): Efficiency of period t relative to the technology of period t.\n - d₀ᵗ⁺¹(xᵗ⁺¹, yᵗ⁺¹): Efficiency of period t+1 relative to the technology of period t+1.\n - d₀ᵗ(xᵗ⁺¹, yᵗ⁺¹): Efficiency of period t+1 relative to the technology of period t (a mixed-period distance).\n - d₀ᵗ⁺¹(xᵗ, yᵗ): Efficiency of period t relative to the technology of period t+1.\n3. Apply the decomposition of Färe et al.:\n MPI = EC × TC = [d₀ᵗ⁺¹(xᵗ⁺¹, yᵗ⁺¹) / d₀ᵗ(xᵗ, yᵗ)] × [[d₀ᵗ(xᵗ⁺¹, yᵗ⁺¹) / d₀ᵗ⁺¹(xᵗ⁺¹, yᵗ⁺¹)] × [d₀ᵗ(xᵗ, yᵗ) / d₀ᵗ⁺¹(xᵗ, yᵗ)]]^(1/2).\n4. Advanced second-stage decomposition: Split EC further under VRS into Pure Technical Efficiency Change (PEC) and Scale Efficiency Change (SEC): MPI = PEC × SEC × TC.\n5. Build the cumulative index: Multiply the MPI series over the years to trace the long-term path of productivity growth.",
+      "benchmarks_en": "1. Interpreting the index:\n - MPI > 1: TFP grows / productivity improves.\n - MPI = 1: Productivity does not change.\n - MPI < 1: Productivity declines / regresses.\n2. Component analysis:\n - EC > 1: The unit is catching up with the technology frontier (positive Catch-up effect).\n - TC > 1: The industry's technology frontier shifts outwards (innovation / technical progress drives growth).\n3. Transitivity: The basic Malmquist index is not transitive; for long multi-period comparisons, use the Biennial Malmquist Index or the Global Malmquist Index (Pastor & Lovell, 2005) to avoid infeasible linear programmes.",
+      "pitfalls_en": "1. Infeasible linear programmes (Infeasibility in Mixed-period DEA): When technology regresses or the data change suddenly, the cross-period distance d₀ᵗ(xᵗ⁺¹, yᵗ⁺¹) under VRS often has no feasible solution. The remedy is the Global Malmquist Index or the Metafrontier Malmquist.\n2. Equating output growth with productivity growth: A firm that doubles its output by tripling its capital and labour will have MPI < 1 (productivity falls even though the scale grows).\n3. Skipping the statistical test of the index: Researchers often read MPI = 1.02 as a productivity gain without running a Bootstrap procedure (Simar & Wilson, 1999) to check whether 1.02 differs significantly from 1.0 or is only random sampling noise."
     },
     {
       "id": "management-question",
@@ -53940,7 +54072,10 @@
       "pitfalls_zh": "1. 对纯序数数据应用度量 MDS：假设第 1 名与第 2 名的间距等于第 2 名与第 3 名的间距，会扭曲感知空间并产生虚假的高 Stress 值。\n2. 忽视非度量 MDS 的退化现象：初学者常因看到 Stress = 0 而欣喜，却未检查散点图。当一部分点被极度拉离其余点以空洞地满足数学顺序时，就会出现退化。\n3. 直接比较度量与非度量 MDS 的 Stress 值：在同一数据集上，由于非度量 MDS 拥有单调变换函数的额外自由度，其 Stress 值总是小于或等于度量 MDS，不能仅凭原始 Stress 数值就断定非度量模型“解释得更好”。",
       "domain_tags_zh": [
         "多元可视化"
-      ]
+      ],
+      "operational_mechanism_en": "1. Examine the scale of the input matrix:\n - If distances have real physical units or are exact statistical distances (Euclidean, Mahalanobis): Choose Metric MDS.\n - If distances come from ranking questionnaires, Likert scales or ordinal perception ratings: Choose Non-Metric MDS.\n2. Procedure for Kruskal's Non-Metric MDS:\n - Step 1: Start from a random configuration of coordinates or from an initial Metric MDS solution.\n - Step 2: Compute the current matrix of Euclidean distances d_ij.\n - Step 3: Run a monotone regression (Isotonic Regression) with the Pool Adjacent Violators Algorithm (PAVA) to find the values d̂_ij that preserve the rank order of δ_ij.\n - Step 4: Compute Stress-1: S = √[[∑ (d_ij - d̂_ij)²] / [∑ d_ij²]].\n - Step 5: Update the point coordinates by gradient descent (Method of steepest descent) until the Stress function converges (Δ S < 10⁻⁶).\n3. Analyse the Shepard Diagram:\n Plot the original rank order against the reproduced distances; a Monotonic step-function reflects a perfect non-parametric fit.",
+      "benchmarks_en": "1. Rule for choosing the model:\n When the data are only Rankings or contain many subjective answers, Non-Metric MDS is the better standard choice because it does not impose an artificial assumption of linear distances.\n2. Degeneracy Warning: If Non-Metric MDS gives an unusual Stress = 0.000 but all points on the map collapse into one circle or two clusters, the algorithm has produced a Degenerate solution; switch to Metric MDS or re-examine the data matrix.\n3. Minimum number of objects: At least n ≥ 4p objects are needed (for example, at least 8 objects for a 2-dimensional map, ideally n ≥ 12 - 15) so that the matrix has more degrees of freedom than the coordinates to be estimated.",
+      "pitfalls_en": "1. Applying Metric MDS to purely ordinal data: Assuming that the distance from rank 1 to rank 2 equals that from rank 2 to rank 3 distorts the perceptual space and artificially raises Stress.\n2. Ignoring degeneracy (Degeneracy in Non-metric MDS): Beginners are often pleased to see Stress = 0 but do not check the scatter of the points. A degenerate solution occurs when one set of points is pulled away from the rest to satisfy the mathematical order in an empty way.\n3. Comparing Stress directly between Metric and Non-Metric MDS: The Stress of Non-Metric MDS is always less than or equal to that of Metric MDS on the same dataset, because Non-Metric MDS has the extra freedom of a monotone transformation. Do not conclude that Non-Metric MDS 'explains better' from raw Stress alone."
     },
     {
       "id": "multidimensional-scaling-mds",
@@ -53985,7 +54120,10 @@
       "pitfalls_zh": "1. 主观随意地命名空间轴：由于 MDS 坐标轴可以以任意角度自由旋转而不改变点间相对距离，若不使用客观属性向量回归而草率给横纵轴贴标签，会导致完全错误的解释。\n2. 陷入局部最优陷阱（Local Minima Trap）：非线性 Stress 优化算法若初始点选择不当，极易落入局部极小值；必须采用多个不同随机起点（Multiple random starts）运行算法。\n3. 为强行降低 Stress 而选择过高维度：将维度增至 4 维或 5 维虽会使 Stress 趋近 0，但会彻底丧失可视化能力，并违背科学简约性原则（Parsimony）。",
       "domain_tags_zh": [
         "多元统计"
-      ]
+      ],
+      "operational_mechanism_en": "1. Collect the dissimilarity matrix (Proximity Matrix Δ):\n - Direct data: Respondents rate the similarity of each pair of objects on a scale from 1 to 9.\n - Indirect data: Compute a Euclidean or Manhattan distance matrix from a set of objective attributes.\n2. Choose the number of dimensions p:\n Usually p = 2, so that the map is easy to draw on paper, and sometimes p = 3.\n3. Estimate the configuration of coordinates with an iterative optimisation algorithm (ALSCAL or SMACOF - Scaling by Majorizing a Complicated Function):\n The algorithm keeps moving the points in space to minimise the Stress loss.\n4. Assess goodness of fit with Kruskal's Stress-1:\n Stress = √[[∑_(i < j) (d_ij - d̂_ij)²] / [∑_(i < j) d_ij²]], where d̂_ij are the target monotone distances (disparities).\n5. Dimension Interpretation:\n Because the axes of an MDS map are purely geometric and invariant under rotation and translation, researchers need in-depth interviews or attribute regression (Property fitting regression) to give the axes an economic/psychological meaning.",
+      "benchmarks_en": "1. Rating scale for Kruskal's Stress-1:\n - Stress > 0.20: Poor fit (the map distorts the data seriously and cannot be trusted).\n - 0.10 - 0.20: Fair fit.\n - 0.05 - 0.10: Good fit.\n - 0.025 - 0.05: Excellent fit.\n - < 0.025: Nearly perfect fit (Perfect fit).\n2. Shepard Diagram: A scatter plot of the original distances δ_ij against the geometric distances d_ij; the closer the points follow the monotone line, the more reliable the map.\n3. Choosing the number of dimensions (Scree Plot of Stress vs. Dimensions): Choose the number of dimensions at the Elbow point, where the fall in Stress clearly slows down.",
+      "pitfalls_en": "1. Labelling the axes subjectively: Because MDS axes can be rotated freely to any angle without changing the relative distances between points, rushing to label the horizontal or vertical axis without objective property vector regression leads to seriously wrong interpretations.\n2. Local Minima Trap: The algorithm that optimises the nonlinear Stress function easily falls into a local minimum if the starting configuration is poor; always run it with several different random starts (Multiple random starts).\n3. Using too many dimensions to force Stress down: Raising the number of dimensions to 4 or 5 brings Stress close to 0 but destroys the ability to visualise and violates scientific Parsimony."
     },
     {
       "id": "multifinality-in-organizational-systems",
@@ -58000,7 +58138,10 @@
       "pitfalls_zh": "混淆过度诊断偏倚与假阳性结果（false positive）——在过度诊断中，病变在细胞学层面真实存在，只是在临床意义上无害；忽视过度诊断偏倚与领先时间偏倚（lead-time bias），错误地将 5 年生存率的表观提升解读为筛查项目有效的证据。",
       "domain_tags_zh": [
         "流行病学偏倚"
-      ]
+      ],
+      "operational_mechanism_en": "Appears mainly in cancer screening programmes (prostate, thyroid, breast) or with sensitive biomarkers. The detection of microscopic or extremely slow-growing lesions (indolent lesions) artificially raises incidence (incidence inflation) and encourages unnecessary treatment (overtreatment: surgery, chemotherapy, radiotherapy), which harms health and adds cost without reducing disease-specific mortality.",
+      "benchmarks_en": "Assess the overdiagnosis rate through long-term randomised controlled trials (RCTs): compare the cumulative incidence in the screened group and the control group after at least 10-15 years of follow-up; Estimation formula: Excess Cases divided by the total number of Screen-detected Cases, with a 95% CI.",
+      "pitfalls_en": "Confusing overdiagnosis bias with a false positive result (in overdiagnosis, the pathological lesion really exists at the cellular level but is clinically harmless); misreading an improved 5-year survival rate (5-year survival artifact) as evidence that a screening programme works, while ignoring overdiagnosis bias and lead-time bias."
     },
     {
       "id": "overidentifying-restrictions-test",
@@ -58396,7 +58537,10 @@
       "pitfalls_zh": "误对两组原始数据分别进行正态性检验，而非针对差值序列 d 进行检验；在配对数据上误用独立样本 t 检验导致检验敏感度受损（或反之）；在前后测干预研究中未控制回归均值效应（regression to the mean）或天花板/地板效应（ceiling/floor effects）。",
       "domain_tags_zh": [
         "参数统计"
-      ]
+      ],
+      "operational_mechanism_en": "Converts two sets of data into a single series of differences d_i = x_{1i} - x_{2i}, then tests the null hypothesis H0: μ_d = 0 with the statistic t = (d̄ - 0) / (s_d / √n) and df = n - 1 degrees of freedom. Subtracting within each pair removes between-subject variance, which considerably raises statistical power compared with the independent samples t-test when the pairs are positively correlated.",
+      "benchmarks_en": "The differences d must follow a normal distribution (Shapiro-Wilk test p > 0.05, or |Skewness| < 2 and |Kurtosis| < 7); Standardised effect size Cohen's d_z = d̄ / s_d (small: 0.20, medium: 0.50, large: 0.80); Report in full APA 7th style t(df) = ..., p = ..., mean difference with the 95% CI of the mean difference.",
+      "pitfalls_en": "Testing the normality assumption on each group separately instead of on the series of differences d; using the independent samples t-test for paired data, which loses statistical sensitivity, or the reverse; not controlling for regression to the mean or ceiling/floor effects in pre-post intervention studies."
     },
     {
       "id": "pairwise-deletion-available-case-analysis",
@@ -59131,7 +59275,10 @@
       "pitfalls_zh": "混淆偏相关（partial correlation，同时从 X 和 Y 中控制 Z）与半偏相关/部分相关（semi-partial / part correlation，仅从 X 中控制 Z）；误以为通过偏相关进行统计控制即可证明因果关系（仍无法排除未观测混杂因素或非线性关系）；在数据严重违背多元正态分布假设时直接套用。",
       "domain_tags_zh": [
         "多元统计"
-      ]
+      ],
+      "operational_mechanism_en": "Mathematically, the partial correlation r_xy.z equals the Pearson correlation between the residuals of the regression of X on Z and the residuals of the regression of Y on Z. If the original correlation r_xy disappears after Z is controlled (r_xy.z ≈ 0), the original relationship may be a spurious correlation driven by Z (or Z may mediate it).",
+      "benchmarks_en": "The coefficient lies within [-1.0, +1.0]; Test statistical significance with the t distribution and df = n - k - 2 degrees of freedom (k is the number of control variables); The squared partial correlation (partial r^2) shows the share of the variance in Y left unexplained by Z that X accounts for.",
+      "pitfalls_en": "Confusing partial correlation (Z is removed from both X and Y) with semi-partial / part correlation (Z is removed only from X); believing that statistical control through partial correlation proves causality (it still cannot control for unobserved confounders or nonlinear relationships); applying it when the data violate multivariate normality."
     },
     {
       "id": "partial-credit-model-pcm",
@@ -59728,7 +59875,10 @@
       "pitfalls_zh": "宽泛而随意地使用路径依赖概念，将其仅仅当作“历史会影响现在”（mere history matters）的修辞表达，而未证明自我强化机制与锁定状态；混淆一般的组织惯性（inertia）与结构性路径依赖。",
       "domain_tags_zh": [
         "制度经济学"
-      ]
+      ],
+      "operational_mechanism_en": "The model runs through 3 phases: Phase 1 (Pre-formation phase) is highly flexible; Phase 2 (Path formation phase) is driven by 4 self-reinforcing mechanisms: economies of scale, learning effects, coordination effects and complementarity effects; Phase 3 (Lock-in phase) occurs when flexibility has disappeared and the organisation loses its ability to adapt.",
+      "benchmarks_en": "Requires a longitudinal historical case study over many years/decades; Identify clearly the initial 'triggering event' (critical juncture / trigger event); Show the presence of positive feedback loops and of an inefficient lock-in.",
+      "pitfalls_en": "Using path dependence loosely as a rhetorical phrase for 'the past affects the present' (mere history matters) without showing self-reinforcing mechanisms and lock-in; confusing ordinary organisational inertia with structural path dependence."
     },
     {
       "id": "patient-reported-outcome-measures-proms",
@@ -60272,7 +60422,10 @@
       "pitfalls_zh": "• 计算组合爆炸：当样本量较大（如N = 100）时，总置换数达到天文数字，必须改用蒙特卡洛近似算法而非穷举计算。\n• 违背可交换性假设（Exchangeability assumption）：数据存在聚类结构或时间自相关时，各观测值无法自由互换。\n• 混淆置换检验（在H0下进行无放回重排）与自助法Bootstrap（在H1下有放回重抽样以估计标准误）。",
       "domain_tags_zh": [
         "非参数检验"
-      ]
+      ],
+      "operational_mechanism_en": "Mathematical procedure: (1) Compute the observed statistic in the actual sample (for example, the mean difference T_obs = Mean_treatment - Mean_control); (2) Set the null hypothesis H0: The intervention has no effect and group labels are arbitrary; (3) Generate all possible permutations (Total permutations = N! / [n1! * n2!]) or a random sample of 10,000 to 100,000 permutations (Monte Carlo permutation); (4) Recompute the statistic T_perm for each permutation; (5) Compute the exact p-value: p = (Number of permutations with |T_perm| ≥ |T_obs|) / (Total number of permutations).",
+      "benchmarks_en": "• Number of Monte Carlo permutations (Resampling iterations): Run at least B = 5,000 to 10,000 permutations to obtain a stable p-value.\n• Particularly useful for Small samples or severely skewed data.\n• Exact test: With full enumeration, the actual Type I error rate does not exceed the nominal significance level alpha, with no approximation error.",
+      "pitfalls_en": "• Combinatorial explosion: With a large sample (N = 100), the number of permutations is astronomical, so the Monte Carlo approximation is needed instead of full enumeration.\n• Violating the Exchangeability assumption: Clustered or serially correlated data mean that observations cannot be freely exchanged.\n• Confusing the Permutation test (sampling without replacement under H0) with the Bootstrap (sampling with replacement to estimate the standard error, without assuming H0)."
     },
     {
       "id": "persistent-observation",
@@ -61070,7 +61223,10 @@
       "pitfalls_zh": "当Box's M检验遭到严重拒绝时仍盲目使用Wilks Lambda而非Pillai迹；误认为Pillai迹在所有情形下均具有最高的统计检验力（若因变量的组间差异仅集中在单一维度，Roy最大根会更加敏感）。",
       "domain_tags_zh": [
         "多元统计分析"
-      ]
+      ],
+      "operational_mechanism_en": "Defined mathematically as the trace (the sum of the main diagonal) of the matrix H(H + E)^(-1), which equals a sum over the eigenvalues: V = ∑ [λ_i / (1 + λ_i)], where H is the between-group matrix of sums of squares and cross-products (Hypothesis matrix), E is the within-group matrix (Error matrix), and λ_i are the eigenvalues of HE^(-1). V is converted to an approximate F distribution to test statistical significance.",
+      "benchmarks_en": "Pillai's Trace ranges within [0, s] (with s = min(p, k - 1)); The closer the value is to s, the stronger the effect; Pillai's Trace is generally regarded as the MOST ROBUST of the 4 MANOVA test statistics (the others being Wilks' Lambda, Hotelling-Lawley and Roy's Largest Root) when the data violate the homogeneity of covariance matrices (Box's M test violated, p < 0.001) or when group sizes are unequal.",
+      "pitfalls_en": "Using Wilks' Lambda instead of Pillai's Trace when Box's M is clearly rejected; believing that Pillai's Trace has the highest statistical power in every case (if group differences are concentrated in a single dimension, Roy's Largest Root is more sensitive)."
     },
     {
       "id": "pillais-trace-pillai-bartlett-trace",
@@ -61117,7 +61273,10 @@
       "pitfalls_zh": "在选择Pillai-Bartlett迹与Wilks Lambda之前未先行检验假设违背情况；报告时遗漏与V值配套的多元偏Eta平方（partial eta-squared）效应量指标；在组样本量小于因变量数量时强行应用（触发负自由度违背）。",
       "domain_tags_zh": [
         "多元统计分析"
-      ]
+      ],
+      "operational_mechanism_en": "Approximate F conversion: F = [(2N + s + 1) / (2m + s + 1)] × [V / (s - V)], where s = min(p, v_h), m = (|p - v_h| - 1)/2, and N = (v_e - p - 1)/2. The degrees of freedom are df1 = s(2m + s + 1) and df2 = s(2N + s + 1). This formula gives a good approximation to the p-value even for complex datasets with many groups.",
+      "benchmarks_en": "The usually recommended criterion in SPSS, SAS and R output when reporting MANOVA with heterogeneous variance-covariance matrices; Report in full APA format: Pillai's Trace V = ..., F(df1, df2) = ..., p = ..., partial eta squared = ...",
+      "pitfalls_en": "Not checking for violations before choosing between Pillai-Bartlett and Wilks' Lambda; forgetting to report the multivariate effect size partial eta-squared with V; applying it when a group is smaller than the number of dependent variables (not enough degrees of freedom)."
     },
     {
       "id": "pilot-study-feasibility-study",
@@ -61310,7 +61469,10 @@
       "domain_tags_zh": [
         "概率论",
         "概率分布"
-      ]
+      ],
+      "operational_mechanism_en": "1. Assumptions of the Poisson Process:\n - Stationarity: The probability of an event in a sub-interval depends only on the length of the interval, not on its position in time.\n - Independent increments: The numbers of events in non-overlapping intervals are fully independent.\n - Orderliness (No simultaneous events): The probability of two or more events in a very small interval Δ t tends to 0 faster than Δ t.\n2. Estimate the parameter λ: The maximum likelihood estimate of the rate parameter λ is the sample mean: λ̂ = x̄ = (1)/(n) ∑_(i=1)ⁿ x_i.\n3. Properties of the distribution:\n - Expected value: E(X) = λ.\n - Variance: Var(X) = λ (Equidispersion).\n - Moment generating function: M_X(t) = exp(λ(eᵗ - 1)).\n - Skewness: γ₁ = (1)/(√(λ)) (always right-skewed, converging to the normal distribution as λ → ∞).",
+      "benchmarks_en": "1. Conditions for approximating the Binomial distribution: When n ≥ 20 and p ≤ 0.05 (or n ≥ 100 and np ≤ 10), the Poisson distribution approximates the binomial very well.\n2. Conditions for the Normal approximation: When λ > 20 (or λ ≥ 30), the Poisson distribution is well approximated by the normal distribution N(λ, λ) with a continuity correction.\n3. Index of Dispersion: D = s²/x̄. If D ≈ 1, the data are consistent with a Poisson distribution; if D > 1, there is Overdispersion; if D < 1, there is Underdispersion.",
+      "pitfalls_en": "1. Applying the Poisson law to chained / contagious events (Contagion / Clustering): The independence assumption is seriously violated when one event raises the probability of the next (for example, disease transmission, chain accidents, systemic bank failures). In this case, use the negative binomial distribution or a Hawkes Process model.\n2. Ignoring variation in the rate λ: Assuming a constant λ over time is often unrealistic (for example, web traffic is higher by day than by night). If λ varies randomly with a Gamma distribution, the resulting mixture is the Negative Binomial distribution, not a pure Poisson.\n3. Equating an empirical count distribution with the Poisson without testing the fit: Skipping the Chi-square goodness-of-fit test leads to the wrong basic model for the data."
     },
     {
       "id": "poisson-regression",
@@ -61889,7 +62051,10 @@
       "pitfalls_zh": "在方差齐性假设严重违背时仍使用 Tukey's HSD（此时应改用 Games-Howell）；将 Tukey's HSD 与 Tukey's b（一种不能完全控制 FWER 的折中方法）混淆；将其用于需要采用 Scheffe 检验的多组复合对比（complex contrasts）。",
       "domain_tags_zh": [
         "事后检验统计学"
-      ]
+      ],
+      "operational_mechanism_en": "Computes the minimum difference that is statistically significant: HSD = q_crit * √(MS_within / n), where q_crit comes from the Studentized range table for k groups, the within-group degrees of freedom df and the alpha level; MS_within is the within-group variance from the ANOVA table, and n is the number of observations per group. Every pair of means with an absolute difference |X̄_i - X̄_j| >= HSD is declared significantly different.",
+      "benchmarks_en": "Ideal when the data are normally distributed, group variances are homogeneous (Levene's test p > 0.05) and group sizes are equal (or approximately equal with the Tukey-Kramer adjustment); It has much higher statistical power than the conservative Scheffé procedure when only simple pairwise comparisons are of interest.",
+      "pitfalls_en": "Applying Tukey's HSD when homogeneity of variance is seriously violated (switch to Games-Howell in this case); confusing Tukey's HSD with Tukey's b (an intermediate procedure that does not fully control the FWER); applying it to complex contrasts that combine several groups, which require the Scheffé test."
     },
     {
       "id": "post-publication-peer-review",
@@ -62230,7 +62395,10 @@
       "pitfalls_zh": "在真实临床环境下干预依从性差或组间交叉比例过高会削弱统计检验力；误将“实用性”理解为放松临床试验伦理与规范（GCP）要求；未能充分控制各参与医疗中心之间的异质性。",
       "domain_tags_zh": [
         "临床试验方法论"
-      ]
+      ],
+      "operational_mechanism_en": "Differs clearly from Explanatory trials, which take place in strictly controlled settings with ideal patients (assessing efficacy). A PCT recruits diverse patients with several comorbidities, tracks outcomes through electronic health records (EHR), and compares the new intervention with usual care.",
+      "benchmarks_en": "Assess how pragmatic the trial is with the PRECIS-2 wheel (PRagmatic Explanatory Continuum Indicator Summary), which has 9 domains: Eligibility, Recruitment, Setting, Organisation, Flexibility of delivery, Flexibility of adherence, Follow-up, Primary outcome, and Primary analysis (ITT analysis is expected); Reach high PRECIS-2 scores on most domains.",
+      "pitfalls_en": "Poor adherence or a high crossover rate under real-world clinical conditions, which lowers statistical power; believing that being pragmatic means relaxing the ethical standards of clinical research (GCP); not controlling adequately for heterogeneity across the participating centres."
     },
     {
       "id": "pragmatic-perspective",
@@ -62913,7 +63081,10 @@
       "pitfalls_zh": "将预印本服务器上的研究发现当作已经验证的临床或实证定论进行引用，而未向读者提示其尚未经过同行评审；基于未经严格审定的预印本结果仓促向大众媒体发布新闻通稿。",
       "domain_tags_zh": [
         "学术传播"
-      ]
+      ],
+      "operational_mechanism_en": "Works through basic screening within about 24-48 hours to exclude spam, clear plagiarism or statements that could harm public health before a permanent identifier (often a DOI) is assigned. It establishes priority of discovery, gathers early feedback from the global community, and speeds up the spread of knowledge ahead of the long review times of traditional journals.",
+      "benchmarks_en": "Can be linked to Google Scholar, ORCID and Web of Science profiles; Serves as an important source of grey literature in systematic reviews, which reduces publication bias; Supports open access and FAIR principles.",
+      "pitfalls_en": "Citing findings from a preprint server as verified clinical or empirical truth without telling readers that the document has not been peer-reviewed; rushing out press releases based on preprint results that have not been properly appraised."
     },
     {
       "id": "preregistered-analysis-plan-pap",
@@ -63054,7 +63225,10 @@
       "pitfalls_zh": "将 PCA（解释全部观测方差的数学降维技术）与探索性因子分析（EFA，仅分析共同方差的潜变量测量模型）混为一谈；将 PCA 得分直接解释为真实的潜在心理构念；忽略数据标准化，导致方差量级大的变量主导全部主成分。",
       "domain_tags_zh": [
         "降维方法"
-      ]
+      ],
+      "operational_mechanism_en": "Based on the spectral decomposition or the Singular Value Decomposition (SVD) of the data's covariance or correlation matrix. The first principal component (PC1) maximises the variance of the projected data; PC2 is orthogonal to PC1 and explains the second largest share of variance; and so on up to PCk. If all components are kept, the total variance of the original data is preserved.",
+      "benchmarks_en": "Criteria for the number of components: the Kaiser-Guttman criterion (keep only components with an Eigenvalue > 1.0); the Scree Plot (elbow point); and the Cumulative Variance Explained >= 60% to 80%; Always standardise the data (z-score scaling) before the analysis if the variables have different units.",
+      "pitfalls_en": "Confusing PCA (a mathematical dimension reduction technique that explains the total variance of the observed variables) with Exploratory Factor Analysis (EFA, a latent variable measurement model that analyses only common variance); interpreting PCA scores as real latent psychological constructs; forgetting to standardise the data, so that variables with a large variance dominate all principal components."
     },
     {
       "id": "prior-distribution-priors",
@@ -63731,7 +63905,10 @@
       "pitfalls_zh": "仅检索商业出版期刊而遗漏 PQDT 数据库，导致元分析中过度集中于 p < 0.05 的已发表研究，从而高估真实效应量；在合并数据前未对未经独立期刊同行评审的学位论文进行方法学质量评估。",
       "domain_tags_zh": [
         "学术仓储"
-      ]
+      ],
+      "operational_mechanism_en": "Holds millions of research works that were often never published in journals (many have non-significant results or small effects, that is, null results). Searching PQDT helps researchers find unpublished empirical data and so reduces publication bias (the file-drawer problem) when the average effect size is estimated.",
+      "benchmarks_en": "Recommended by the Cochrane Handbook and Campbell Collaboration guidance for grey literature searches; Use the advanced filters for university, discipline, year of defence and supervisor; Report the number of PQDT records screened in the PRISMA flow diagram.",
+      "pitfalls_en": "Searching only commercially published journals and ignoring PQDT, so that the meta-analysis overstates the true effect because it contains mainly papers with p < 0.05; not assessing the methodological quality of theses, which have not had independent journal peer review, before pooling the data."
     },
     {
       "id": "prospect-theory-kahneman-tversky",
@@ -63870,7 +64047,10 @@
       "pitfalls_zh": "填报信息流于形式或留空关键统计分析字段导致多次退修；未透明说明最终发表论文与 PROSPERO 注册方案之间的任何偏离或修改；在缺乏明确范围差异的情况下重复注册已有多个团队开展的同一选题。",
       "domain_tags_zh": [
         "循证研究严谨性"
-      ]
+      ],
+      "operational_mechanism_en": "Consists of a structured set of required and optional fields: Review title, Expected start and end dates, Detailed PICO question, Full search strategy for at least 1 major database, Inclusion/exclusion criteria, Risk of Bias assessment method, Data synthesis criteria, and Subgroup analysis plan.",
+      "benchmarks_en": "Submit the record before screening results against the eligibility criteria, and in any case before data extraction begins; Report the PROSPERO registration number in the Abstract and Methods of the final paper; Update the progress status on the system regularly.",
+      "pitfalls_en": "Filling in the information superficially or leaving the statistical analysis fields blank, so that the record is returned several times; not explaining the differences between the protocol registered on PROSPERO and the final paper; registering a topic that other teams have already registered without any difference in scope."
     },
     {
       "id": "protopathic-bias",
@@ -64017,7 +64197,10 @@
       "pitfalls_zh": "将个体层面的心理契约等同于组织文化或一般性期望；仅从员工单方视角测量契约违背而忽视管理者视角（缺乏配对研究 dyadic design）；未控制基础人格特质（如神经质倾向 neuroticism）的混杂影响。",
       "domain_tags_zh": [
         "组织行为学"
-      ]
+      ],
+      "operational_mechanism_en": "Two main forms of contract are distinguished: Transactional contracts (short-term, economically specific) and Relational contracts (long-term, with emotional attachment and career development). The central analytical model concerns 'Psychological contract breach/violation', which leads to lower commitment, higher turnover intention and negative behaviour.",
+      "benchmarks_en": "Measure with multidimensional scales (such as those of Robinson & Morrison, 2000, or Raja et al., 2004); Distinguish clearly between two concepts: Breach (the cognition that the company has not kept its promises) and Violation (the emotional state of anger and disappointment); Scale reliability alpha >= 0.80.",
+      "pitfalls_en": "Equating an individual psychological contract with organisational culture or general expectations; measuring contract breach only from the employee's side and ignoring the manager's view (no dyadic design); not controlling for basic personality factors (such as neuroticism or cynicism)."
     },
     {
       "id": "psychological-safety-in-research-teams",
@@ -64114,7 +64297,10 @@
       "pitfalls_zh": "混淆 PubMed（包含摘要与引文的书目索引数据库）与 PubMed Central（免费全文数字档案库）；仅依赖自由关键词检索而未结合标准化主题词表 MeSH，导致关键文献漏检。",
       "domain_tags_zh": [
         "学术知识库"
-      ]
+      ],
+      "operational_mechanism_en": "Each article in PMC has a unique identifier called a PMCID (for example, PMC1234567), which is different from the PMID of the PubMed bibliographic database. Full texts are indexed in the standard JATS XML format (Journal Article Tag Suite), which allows automated text and data mining on a large scale.",
+      "benchmarks_en": "Comply with the NIH Public Access Policy (manuscripts accepted from July 2025 must be made available in PMC without embargo at the official date of publication; the earlier policy allowed up to 12 months); PMC is a legal source of free full texts for the eligibility assessment in systematic reviews in evidence-based medicine.",
+      "pitfalls_en": "Confusing PubMed (a bibliographic index of abstracts and citations) with PubMed Central (a free full-text archive); incomplete searching that relies only on free-text keywords without the standardised MeSH vocabulary tree."
     },
     {
       "id": "punctuated-equilibrium-theory",
@@ -64163,7 +64349,10 @@
       "domain_tags_zh": [
         "政策研究",
         "演化生物学"
-      ]
+      ],
+      "operational_mechanism_en": "The mechanism rests on the interaction between two elements: the policy image (how the issue is framed in the media) and the policy venues (the institutional arenas). When public attention surges, positive feedback breaks up the current policy monopoly and produces sudden policy jumps, so policy changes follow heavy-tailed distributions (leptokurtic / fat-tailed distributions).",
+      "benchmarks_en": "Requires a large longitudinal macro time-series design over several decades; Use a test for a leptokurtic distribution (Kurtosis > 3 indicates punctuated jumps compared with the normal distribution); Report budget and legislative data in full from the Policy Agendas Project.",
+      "pitfalls_en": "Applying punctuated equilibrium theory to a time series that is too short (under 5-10 years), which makes it impossible to separate random yearly fluctuations from real systemic punctuations; believing that all policy change is incremental; not measuring the agenda-framing role of the media."
     },
     {
       "id": "purpose-of-study",
@@ -65060,7 +65249,10 @@
       "pitfalls_zh": "涉及生命定价的伦理争议以及对残障人士或老年人的潜在歧视（因其最大效用权重通常低于健康群体）；未经过文化校准便直接将西方国家的效用权重表（utility tariffs）套用于发展中国家情境。",
       "domain_tags_zh": [
         "卫生经济学"
-      ]
+      ],
+      "operational_mechanism_en": "Formula: QALY = Years of Life × Health Utility Weight U. The weight U ranges from 0.0 (equivalent to death) to 1.0 (perfect health), although some instruments allow negative values, and is measured with standardised instruments such as EQ-5D and SF-6D or direct valuation techniques (Time Trade-Off - TTO, Standard Gamble).",
+      "benchmarks_en": "Serves as the denominator of the Incremental Cost-Effectiveness Ratio (ICER = ΔC / ΔQALY); Acceptable willingness-to-pay threshold (for example, £20,000 - £30,000/QALY as long used by NICE in the UK, or USD 50,000 - USD 100,000/QALY in the United States).",
+      "pitfalls_en": "The ethical issue of valuing lives and discriminating against people with disabilities or older people (whose maximum utility weight is lower than that of healthy people); applying utility tariffs from Western countries to developing countries without cultural adjustment."
     },
     {
       "id": "quantile-regression",
@@ -66641,7 +66833,10 @@
       "pitfalls_zh": "仅关注临床有效性（Effectiveness），而忽视机构采纳率（Adoption）与实施成本；在经过高度筛选的理想群体中报告干预效果，导致研究丧失真实世界的推广可行性。",
       "domain_tags_zh": [
         "实施科学"
-      ]
+      ],
+      "operational_mechanism_en": "Quantifies overall impact as a product: Impact = Reach × Efficacy at the individual level, combined with Adoption and Implementation at the organisational/health facility level, and Maintenance at both the individual and institutional levels. It helps to narrow the often-cited 17-year gap between ideal experimental research and real-world practice.",
+      "benchmarks_en": "Measure the percentage and representativeness of participants (Reach: number of participants / total number of eligible people); Assess Implementation fidelity (>= 80%); Report maintenance of the intervention at least 6 to 12 months after project funding ends.",
+      "pitfalls_en": "Measuring only clinical Effectiveness and ignoring Adoption by health facilities and implementation costs; reporting results from a very carefully selected group, which weakens transferability to real life."
     },
     {
       "id": "realist-review-realist-synthesis",
@@ -67270,7 +67465,10 @@
       "pitfalls_zh": "误认为拒绝 H0 等同于 100% 证实研究假设 H1（p 值仅衡量数据与 H0 的相容度，而不衡量 H1 为真的概率）；在未进行 α 校正的情况下同时运行多重检验，忽视第一类错误的膨胀（FWER 急剧上升）；将“未能拒绝 H0”混淆为“证实 H0 为真”（缺乏证据不等同于不存在证据）。",
       "domain_tags_zh": [
         "推断统计"
-      ]
+      ],
+      "operational_mechanism_en": "Based on the logic of probabilistic falsification: If the null hypothesis H0 were true, a dataset as extreme as this one or more so would be very rare (probability below 5%). Rejecting H0 lets the researcher favour the alternative hypothesis H1 as a more plausible explanation, while accepting a long-run Type I error risk equal to alpha.",
+      "benchmarks_en": "Report in full APA 7th style: The test statistic with its degrees of freedom (for example, t(df) = ..., F(df1, df2) = ...), the exact p-value, the 95% CI, and a standardised effect size (Cohen's d, R^2, partial eta-squared); The statement must be accompanied by an assessment of practical significance.",
+      "pitfalls_en": "Believing that rejecting H0 proves the research hypothesis H1 with 100% certainty (the p-value measures only how compatible the data are with H0, not the probability that H1 is true); underestimating Type I error when many tests are run together without an alpha correction (inflated FWER); confusing 'failing to reject H0' with 'proving H0 true' (absence of evidence is not evidence of absence)."
     },
     {
       "id": "relational-ethics-in-autoethnography",
@@ -67534,7 +67732,9 @@
       "pitfalls_zh": "常见学术误区：在违背球形假设的情况下仍直接报告未校正的 F 检验结果，导致第一类错误膨胀；未通过随机平衡法（如拉丁方设计）控制实验顺序效应或延滞效应。",
       "domain_tags_zh": [
         "参数统计"
-      ]
+      ],
+      "benchmarks_en": "Key assumption: Sphericity, tested with Mauchly's test of sphericity (p > 0.05). If p < 0.05 (sphericity violated), always correct the degrees of freedom with the Greenhouse-Geisser estimate (if ε < 0.75) or the Huynh-Feldt estimate (if ε ≥ 0.75). Report the effect size as Partial Eta Squared (η²p: 0.01 small, 0.06 medium, 0.14 large).",
+      "pitfalls_en": "Critical academic trap: Violating sphericity but still reporting the uncorrected F-test, which inflates the Type I error; not controlling carryover/order effects through counterbalancing / Latin square designs."
     },
     {
       "id": "replication-crisis",
@@ -67625,7 +67825,9 @@
       "pitfalls_zh": "常见学术误区：在设计实验情境问卷时，研究者无意中植入过于具象的刻板印象描述，诱导受访者产生偏差判断；或研究者自身陷入该误区，误以为小规模方便抽样能够完美代表结构复杂的总体。",
       "domain_tags_zh": [
         "认知心理学"
-      ]
+      ],
+      "benchmarks_en": "Methodological consequence: This heuristic leads to serious reasoning errors in behavioural research and opinion surveys: (1) Base-rate neglect, (2) the Conjunction fallacy (Linda problem), and (3) Belief in the law of small numbers (Insensitivity to sample size).",
+      "pitfalls_en": "Critical academic trap: When designing experimental vignettes, researchers accidentally include overly detailed stereotypical descriptions that lead respondents to misjudge; or researchers fall into the trap themselves by believing that a small convenience sample can perfectly represent a complex population."
     },
     {
       "id": "reproducible-research-workflow",
@@ -67880,7 +68082,9 @@
       "domain_tags_zh": [
         "研究洋葱模型",
         "研究策略"
-      ]
+      ],
+      "benchmarks_en": "Requirement for coherence (Methodological alignment): Every choice in the inner layers must be compatible with the outer layers (for example: Positivism -> Deduction -> Quantitative survey -> Cross-sectional -> Regression; or Interpretivism -> Induction -> Case study/Ethnography -> Mono-method qualitative -> Thematic analysis).",
+      "pitfalls_en": "Critical academic trap: Copying the research onion figure into a thesis as decoration without analysing the logical links between the layers; choosing positivism while using only in-depth interviews as the strategy, with no methodological justification."
     },
     {
       "id": "research-problem",
@@ -68140,7 +68344,9 @@
       "pitfalls_zh": "常见学术误区：为片面压低 RSS 而盲目堆砌大量解释变量，引发严重过拟合；在因变量经过不同量纲变换（如 y 与 ln(y)）的两个模型之间直接比较 RSS 数值大小。",
       "domain_tags_zh": [
         "回归分析"
-      ]
+      ],
+      "benchmarks_en": "Analysis of variance relationship: Total sum of squares (TSS) = Explained sum of squares (ESS) + Residual sum of squares (RSS). Coefficient of determination R² = 1 - (RSS / TSS). Standard Error of Regression (SER) = √(RSS / (N - k)). The smaller the RSS, the better the model fits the sample data.",
+      "pitfalls_en": "Critical academic trap: Deliberately adding many independent variables only to force RSS down, which leads to overfitting; comparing RSS directly between two models whose dependent variables are on different scales (for example, y versus ln(y))."
     },
     {
       "id": "resource-advantage-r-a-theory",
@@ -68236,7 +68442,9 @@
       "pitfalls_zh": "常见学术误区：陷入 Priem & Butler（2001）所批判的同义反复陷阱——将成功企业拥有的资源定义为创造竞争优势的资源，又反过来用竞争优势证明该资源的价值；忽视动态变迁的外部环境可能导致原有核心资源迅速过时。",
       "domain_tags_zh": [
         "战略管理"
-      ]
+      ],
+      "benchmarks_en": "Methodological application: When applying the RBV in empirical research, operationalize resources as specific measurable constructs (for example, human capital, innovation culture, digital capability) and show the mechanism that leads to firm performance through regression, SEM or fsQCA.",
+      "pitfalls_en": "Critical academic trap: Falling into the circular reasoning (tautological trap) criticised by Priem & Butler (2001): defining valuable resources as those that create competitive advantage, and then using competitive advantage to prove that the resources are valuable; not controlling for a changing environment that makes resources obsolete."
     },
     {
       "id": "response-bias",
@@ -68620,7 +68828,9 @@
       "pitfalls_zh": "学术常见误区：将引言写得像散漫的描述性随笔，未能清晰定位“研究生态位”（缺失语步2）；一味拔高自身研究价值，却未引证前人研究的局限性。",
       "domain_tags_zh": [
         "学术写作"
-      ]
+      ],
+      "benchmarks_en": "Standards for the rhetorical moves: Move 1 stresses the importance of the topic and reviews the background literature; Move 2 uses negative or contrastive markers (However, Despite, Little is known, Remains elusive) to highlight the knowledge gap; Move 3 announces the aims, the research questions and the new contribution.",
+      "pitfalls_en": "Critical academic trap: Writing a rambling, descriptive introduction that does not establish the 'Research Niche' (no Move 2); praising one's own work without citing the limitations of earlier studies."
     },
     {
       "id": "ridge-regression-l2-regularization",
@@ -68704,7 +68914,9 @@
       "pitfalls_zh": "学术常见误区：将右删失观测样本直接从分析中剔除并运行常规OLS回归，从而导致严重的偏误（选择偏差/幸存者偏差）；在失访率较高时未检验无信息删失假设。",
       "domain_tags_zh": [
         "生存分析"
-      ]
+      ],
+      "benchmarks_en": "Model handling: The basic assumption is non-informative censoring (the time of censoring is independent of the probability of the event). The Kaplan-Meier and Cox Proportional Hazards models are designed specifically to handle Right Censoring without biasing the estimate of the survival function S(t).",
+      "pitfalls_en": "Critical academic trap: Dropping right-censored observations from the analysis and then running ordinary OLS regression, which causes serious bias (selection/survivorship bias); not examining the non-informative censoring assumption when the dropout rate is high."
     },
     {
       "id": "risk-of-bias-in-non-randomized-studies---of-interventions",
@@ -68968,7 +69180,9 @@
       "pitfalls_zh": "学术常见误区：在严重不平衡数据集（例如仅含1%欺诈样本）上依赖AUC-ROC得出模型性能优异的结论；此类情境下真阴性样本数量过于庞大，会导致ROC曲线产生虚假乐观，必须采用精确率-召回率曲线（PR AUC）。",
       "domain_tags_zh": [
         "诊断指标"
-      ]
+      ],
+      "benchmarks_en": "AUC-ROC thresholds: AUC = 0.50 equals random guessing (no discriminating value); 0.70 ≤ AUC < 0.80: acceptable; 0.80 ≤ AUC < 0.90: excellent; AUC ≥ 0.90: outstanding. The optimal cutoff is often determined with Youden's Index J = Sensitivity + Specificity - 1.",
+      "pitfalls_en": "Critical academic trap: Using AUC-ROC to claim high performance on severely imbalanced datasets (for example, only 1% fraud); the Precision-Recall curve (PR AUC) should also be reported, because ROC tends to look too optimistic when true negatives dominate."
     },
     {
       "id": "root-cause-analysis-5-whys-technique",
@@ -69010,7 +69224,9 @@
       "pitfalls_zh": "学术常见误区：过早停留在外部表层症状；仅仅追踪单一线性因果链，而忽视了复杂组织问题通常由多维度原因交互作用所致；缺少验证每一个“为什么”步骤的客观证据。",
       "domain_tags_zh": [
         "质量管理"
-      ]
+      ],
+      "benchmarks_en": "Principles of use: Focus on operating processes and system mechanisms, not on blaming individuals; each answer to a 'Why' must be a verified cause supported by factual evidence, not subjective speculation; combine it with the Ishikawa fishbone diagram so that no other branch of causes is missed.",
+      "pitfalls_en": "Critical academic trap: Stopping too early at external symptoms; following one single linear path of causes when complex organisational problems usually arise from several interacting causes; lacking objective evidence to verify each 'Why' step."
     },
     {
       "id": "root-mean-square-error",
@@ -69053,7 +69269,9 @@
       "domain_tags_zh": [
         "模型评估",
         "预测统计"
-      ]
+      ],
+      "benchmarks_en": "Comparative properties: RMSE is always greater than or equal to the Mean Absolute Error (MAE), because squaring penalises large errors/outliers more heavily. The closer RMSE is to 0, the more accurate the forecasting model. It is often compared with the standard deviation of the dependent variable SD(y); a good model often has RMSE < 0.5 * SD(y).",
+      "pitfalls_en": "Critical academic trap: Comparing RMSE directly between two datasets with different scales without normalising it (NRMSE); using RMSE on data with extreme noisy outliers, which distorts the overall performance assessment."
     },
     {
       "id": "root-mean-square-error-of-approximation",
@@ -69181,7 +69399,9 @@
       "pitfalls_zh": "学术常见误区：在严重违背多元正态分布假设或协方差矩阵齐性假设（Box's M检验 p < 0.001）时仍使用罗伊最大根；在此类情形下，Pillai迹（Pillai's Trace）是唯一推荐使用的指标。",
       "domain_tags_zh": [
         "多元统计"
-      ]
+      ],
+      "benchmarks_en": "Statistical Power: Roy's Largest Root is the most powerful MANOVA criterion when group differences on the dependent variables lie on a single discriminant dimension (collinear differences). If the differences are spread over several dimensions, however, Wilks' Lambda or Pillai's Trace is more dependable.",
+      "pitfalls_en": "Critical academic trap: Using Roy's Largest Root when multivariate normality or the Homogeneity of covariance matrices is seriously violated (Box's M test p < 0.001); in this case, Pillai's Trace is the recommended statistic."
     },
     {
       "id": "rra",
@@ -69708,7 +69928,9 @@
       "pitfalls_zh": "学术致命陷阱：未经内容同行评议便默认发表在高 IF 期刊上的论文在方法论上必然完美无缺；用人单位将 JIF 作为唯一刚性前置门槛，直接违背 DORA 与《莱顿宣言》（Leiden Manifesto）的科学评价改革精神。",
       "domain_tags_zh": [
         "科研评价"
-      ]
+      ],
+      "benchmarks_en": "Core recommendations of DORA: (1) Assess a paper on the scientific merit of its own content, not on the name or JIF of the journal; (2) Recognise the variety of scholarly outputs (open datasets, open-source software, patents, influence on policy); (3) Encourage data transparency and citation of the primary literature.",
+      "pitfalls_en": "Critical academic trap: Assuming that a paper in a high-IF journal has perfect methodology without critically reading its content; employers using JIF as the only precondition, which directly violates the spirit of DORA and the Leiden Manifesto."
     },
     {
       "id": "sargan-test-of-overidentifying-restrictions",
@@ -70074,7 +70296,9 @@
       "pitfalls_zh": "学术致命陷阱：按好/中/差（乐观/悲观/基准）的简单方式划分情景，丧失环境变量的多维对比张力；构建缺乏实证数据或专家论证支撑的空想式情景。",
       "domain_tags_zh": [
         "未来学研究"
-      ]
+      ],
+      "benchmarks_en": "Classic 2x2 matrix procedure: Identify the critical uncertainties with the strongest impact; choose 2 independent, polarised axes of uncertainty to form a matrix of 4 scenario quadrants; write a detailed narrative with early warning indicators for each scenario.",
+      "pitfalls_en": "Critical academic trap: Building scenarios as good/bad/average (optimistic / pessimistic / base-case), which loses the multidimensional contrast between environmental variables; inventing fanciful scenarios with no empirical data or expert support."
     },
     {
       "id": "scheffes-test",
@@ -70116,7 +70340,9 @@
       "pitfalls_zh": "学术致命陷阱：在样本量平衡时仍将 Scheffe 检验用于简单的两两比较——由于其过度保守（统计功效低于 Tukey HSD），容易导致第二类错误（遗漏真实存在的显著差异）；在初始 ANOVA 的 F 检验未达统计显著（p > 0.05）时强行执行 Scheffe 检验。",
       "domain_tags_zh": [
         "事后统计检验"
-      ]
+      ],
+      "benchmarks_en": "When to use it: Preferred when: (1) Group sizes differ widely (unbalanced group sizes), and (2) The researcher wants to test complex contrasts (for example, the mean of groups 1 and 2 against group 3) instead of only pairwise comparisons.",
+      "pitfalls_en": "Critical academic trap: Using the Scheffé test for simple pairwise comparisons with balanced samples: because it is very conservative (lower statistical power than Tukey's HSD), Scheffé easily leads to Type II error (missing real differences); running Scheffé when the overall F-test is not significant (p > 0.05)."
     },
     {
       "id": "science-citation-index-expanded-scie",
@@ -70242,7 +70468,9 @@
       "pitfalls_zh": "学术致命陷阱：科研机构缺乏透明的举报处理机制，或出现包庇高职位学者的情况；RIO 在正式结论出台前泄露调查信息，严重损害无辜研究者的个人声誉。",
       "domain_tags_zh": [
         "科研治理"
-      ]
+      ],
+      "benchmarks_en": "Standard investigation procedure: The RIO must protect the confidentiality of both the whistleblower and the respondent; secure and preserve the original data (evidence sequestration); set up an independent expert panel with no conflicts of interest; and issue a formal investigation report to the institution's leadership.",
+      "pitfalls_en": "Critical academic trap: The institution has no transparent procedure for handling allegations, or shields senior scientists; the RIO leaks information before a formal conclusion, which damages the reputation of an innocent researcher."
     },
     {
       "id": "scientific-realism",
@@ -70680,7 +70908,9 @@
       "pitfalls_zh": "学术致命陷阱：将 SECI 模型机械地视为封闭的单向线性流程，而非不断扩展的演化螺旋（expanding spiral）；忽视支撑知识共享互动的情境要素（即 Nonaka & Konno 提出的“场 / Ba”概念）。",
       "domain_tags_zh": [
         "知识管理"
-      ]
+      ],
+      "benchmarks_en": "Use in quantitative/qualitative research: Serves as a theoretical foundation for studies of organisational innovation, organisational learning and digital transformation. The model is usually operationalised through Likert scales that measure the 4 conversion modes, or through in-depth case studies of the shared space (Ba).",
+      "pitfalls_en": "Critical academic trap: Treating the SECI model as a closed one-way mechanical process instead of an ever-expanding spiral; ignoring the shared context in which knowledge is exchanged (the concept of 'Ba' from Nonaka & Konno)."
     },
     {
       "id": "seemingly-unrelated-regressions-sur",
@@ -70860,7 +71090,9 @@
       "pitfalls_zh": "学术陷阱：将理论过度简化为粗糙的“内在动机 vs. 外在动机”二元对立，而忽视自我调节的连续谱系（外部调节、内摄调节、认同调节、整合调节）；引用SDT框架却未检验三大基本心理需求满足的中介或核心作用。",
       "domain_tags_zh": [
         "心理学理论"
-      ]
+      ],
+      "benchmarks_en": "Use in modelling: The BPNS scale (Basic Psychological Need Satisfaction) and the Self-Regulation Questionnaire are often used as antecedents or mediators that predict work engagement, innovation or mental health. The Relative Autonomy Index (RAI) quantifies a person's degree of autonomy.",
+      "pitfalls_en": "Critical academic trap: Reducing the theory to a crude dichotomy between 'intrinsic' and 'extrinsic' and ignoring the continuum of regulation (external, introjected, identified, integrated regulation); citing SDT without testing the role of satisfying the 3 basic psychological needs."
     },
     {
       "id": "self-efficacy-theory-albert-bandura",
@@ -70902,7 +71134,9 @@
       "pitfalls_zh": "学术陷阱：将自我效能信念等同于自尊（self-esteem——自尊是对自身价值的评价，而自我效能是对特定行动能力的判断）；在特定实证情境中套用与研究背景不匹配的通用自我效能感量表。",
       "domain_tags_zh": [
         "心理学理论"
-      ]
+      ],
+      "benchmarks_en": "Measurement and operationalisation: Bandura recommends that self-efficacy scales be domain-specific (for example, Entrepreneurial Self-Efficacy, Computer Self-Efficacy) instead of general; distinguish clearly between efficacy expectation and outcome expectation.",
+      "pitfalls_en": "Critical academic trap: Equating self-efficacy with self-esteem (self-esteem is a judgement of one's own worth, self-efficacy is a judgement of one's ability to perform a specific action); using a general self-efficacy scale that does not measure the empirical context."
     },
     {
       "id": "self-presentation-theory-goffman-spt",
@@ -71233,7 +71467,9 @@
       "pitfalls_zh": "学术陷阱：将意义建构简单等同于对信息的被动解读（interpretation）；忽视“制演性”（Enactment）特征（即人类在建构意义的同时，也通过自身行动塑造着所处的环境）。",
       "domain_tags_zh": [
         "组织行为学"
-      ]
+      ],
+      "benchmarks_en": "Methodological application: Usually studied through narrative analysis and in-depth case studies of organisational crises (for example, the Mann Gulch disaster, the Challenger space shuttle accident) to understand how people respond when meaning collapses (cosmology episode).",
+      "pitfalls_en": "Critical academic trap: Equating Sensemaking with the passive interpretation of information; ignoring 'Enactment' (people create meaning and, through their actions, also shape the environment they face)."
     },
     {
       "id": "sensitivity-statistical-power",
@@ -71321,7 +71557,9 @@
       "pitfalls_zh": "学术陷阱：宣称研究结果稳健不变，却仅汇报单一参数设定下的结果；隐瞒系数转向或失去统计显著性的情景；未能在敏感性拐点处解释背后的经济或社会机制。",
       "domain_tags_zh": [
         "方法论报告"
-      ]
+      ],
+      "benchmarks_en": "Reporting standards for Rosenbaum Bounds (Gamma Γ): Γ (Gamma) measures by what factor an unobserved confounder would have to change the odds of receiving treatment to remove the statistically significant causal effect. A value of Γ ≥ 2.0 (or ≥ 3.0) suggests that the result is quite robust to hidden bias.",
+      "pitfalls_en": "Critical academic trap: Claiming that the results are robust while running only one specification; hiding the scenarios in which the coefficient changes sign or loses significance; not explaining the economic/social mechanism at the points where the result breaks down."
     },
     {
       "id": "sensitizing-concepts-blumer",
@@ -71588,7 +71826,9 @@
       "pitfalls_zh": "学术陷阱：将仆人式领导视作抽象的宗教或道德品质而未能操作化为具体的管理行为；将其与变革型领导（Transformational Leadership）混淆——变革型领导聚焦于实现组织愿景，而仆人式领导优先关注员工个体发展。",
       "domain_tags_zh": [
         "领导力研究"
-      ]
+      ],
+      "benchmarks_en": "Operationalisation: Measured with standard multidimensional scales such as the Servant Leadership Survey of van Dierendonck & Nuijten (SLS, 8 dimensions: Empowerment, Accountability, Standing back, Humility, Authenticity, Courage, Forgiveness/interpersonal acceptance, and Stewardship) or the 7-dimension scale of Liden et al. (2008).",
+      "pitfalls_en": "Critical academic trap: Treating servant leadership as an abstract religious/moral quality without operationalising it as specific managerial behaviour; confusing it with Transformational Leadership (which focuses on achieving the organisation's vision rather than putting employees' own development first)."
     },
     {
       "id": "shap",
@@ -71989,7 +72229,9 @@
       "domain_tags_zh": [
         "经济学",
         "管理学"
-      ]
+      ],
+      "benchmarks_en": "Use in management research: Explains why firms pay for CSR certification, a Big 4 audit or a foreign stock listing, or stress a founder's doctorate to attract venture capital; the model has 4 elements: Signaler -> Signal -> Receiver -> Feedback loop.",
+      "pitfalls_en": "Critical academic trap: Using very cheap or costless actions as a proxy for a signal (cheap talk), which has no guaranteeing value in signalling theory; not measuring how far the receiver notices and decodes the signal."
     },
     {
       "id": "significance-of-the-study",
@@ -72073,7 +72315,9 @@
       "pitfalls_zh": "学术陷阱：将基于欧氏距离的轮廓系数直接应用于具有复杂非线性形状或密度差异悬殊的簇结构（如 DBSCAN 聚类结果），导致对真实聚类质量的误判。",
       "domain_tags_zh": [
         "聚类评估"
-      ]
+      ],
+      "benchmarks_en": "Scale and rules of Kaufman & Rousseeuw (1990): The coefficient ranges from -1.0 to +1.0: (1) 0.71 - 1.00: Strong structure; (2) 0.51 - 0.70: Reasonable structure; (3) 0.26 - 0.50: Weak structure; (4) ≤ 0.25: No substantial cluster structure. Often used with the Elbow method to find the optimal number of clusters k.",
+      "pitfalls_en": "Critical academic trap: Applying the Silhouette Score (usually computed with Euclidean distance) to clusters with complex nonlinear shapes or very different densities (as in the DBSCAN algorithm), which misjudges the real quality of the clustering."
     },
     {
       "id": "simple-random-sampling",
@@ -72202,7 +72446,9 @@
       "pitfalls_zh": "学术陷阱：未核查辛普森悖论即直接依据粗糙的汇总数据提出政策建议或因果推论；解读回归模型时不进行分群敏感性检验。",
       "domain_tags_zh": [
         "统计方法论"
-      ]
+      ],
+      "benchmarks_en": "Causal resolution principle (Judea Pearl, Causal DAGs): Statistics alone cannot decide whether to pool or split the groups. Always rely on a causal graph (DAG): If the third variable is a confounder, stratify on it or control for it under the Backdoor Criterion; if the third variable is a mediator or a collider, controlling for it will bias the total effect estimate.",
+      "pitfalls_en": "Critical academic trap: Making policy recommendations or causal claims from raw pooled data without checking for Simpson's paradox; interpreting regression models without checking how sensitive they are to subgroup analysis."
     },
     {
       "id": "simultaneity-bias",
@@ -72459,7 +72705,9 @@
       "pitfalls_zh": "常见学术陷阱：将小世界网络（Watts-Strogatz）与无标度网络（Barabasi-Albert 的 Scale-Free Network，其特征为幂律度分布和超级连接中心节点 Hubs）混为一谈；在具有高度网络自相关的小世界网络数据上直接应用假定观测值独立同分布（i.i.d.）的普通回归分析。",
       "domain_tags_zh": [
         "网络科学"
-      ]
+      ],
+      "benchmarks_en": "Construction and applications: Created by starting from a regular ring lattice and randomly rewiring a small share of the edges (probability p ≈ 0.01 - 0.1). Widely used to model the spread of fake news, epidemics, technological innovation and scientific collaboration networks.",
+      "pitfalls_en": "Critical academic trap: Confusing small-world networks (Watts-Strogatz) with Barabási-Albert Scale-Free Networks (which have a power-law degree distribution and highly connected Hubs); applying regression that assumes independent and identically distributed (i.i.d.) observations to small-world data with high network autocorrelation."
     },
     {
       "id": "smartphone-break-off-rate",
@@ -72787,7 +73035,9 @@
       "pitfalls_zh": "常见学术陷阱：将 SET 当作空洞的“默认万能理论伞”（default umbrella theory）生搬硬套，却未检验或测量真正反映交换机制的中介变量（如信任、组织公平感或回报义务感 felt obligation）；未能清晰区分经济交换（明确、短期）与社会交换（长期、基于信任）。",
       "domain_tags_zh": [
         "社会心理学"
-      ]
+      ],
+      "benchmarks_en": "Standard use in modelling: SET is one of the most widely used theoretical foundations for SEM models of the relationships between: Perceived organisational support (POS) / Supportive leadership -> Commitment / Organisational trust -> Organizational citizenship behaviour (OCB) and job performance.",
+      "pitfalls_en": "Critical academic trap: Using SET as a clichéd 'default umbrella theory' without testing or measuring mediators that reflect the exchange mechanism (such as trust, organisational justice, or felt obligation to reciprocate); not distinguishing clearly between economic exchange (explicit, short-term) and social exchange (long-term, based on trust)."
     },
     {
       "id": "social-justice-perspective",
@@ -72958,7 +73208,9 @@
       "pitfalls_zh": "常见学术陷阱：无意中使用负面社会认同（例如“乱扔垃圾的人太多了”反而释放出乱扔垃圾普遍且正常的信号，产生反作用）；在开展心理 A/B 测试实验时缺乏标准随机对照组。",
       "domain_tags_zh": [
         "社会心理学"
-      ]
+      ],
+      "benchmarks_en": "Use in experimental research: Designed as normative message interventions (normative nudges; for example, the classic 2008 experiment by Goldstein, Cialdini & Griskevicius on hotel towel reuse with the message that 75% of guests who stayed in this room reused their towels). Measured through actual behaviour or purchase intention.",
+      "pitfalls_en": "Critical academic trap: Accidentally using negative social proof (for example, the message 'Too many people are littering' unintentionally signals that littering is common and normal, which backfires); lacking a properly randomised control group when running a psychological A/B test."
     },
     {
       "id": "social-sciences-citation-index-ssci",
@@ -73597,7 +73849,9 @@
       "pitfalls_zh": "常见学术陷阱：在试验过程中私自变更主要结局指标（Primary Outcomes）而未更新公开方案（即结果切换/Outcome Switching 或 HARKing 现象）；缺少关于随机分配隐藏机制（allocation concealment）的描述。",
       "domain_tags_zh": [
         "报告规范"
-      ]
+      ],
+      "benchmarks_en": "Transparent protocol registration: The trial should be publicly registered in an international database such as ClinicalTrials.gov or ISRCTN, with a protocol that follows SPIRIT; report the schedule of data collection clearly (Schedule of Assessments, the SPIRIT figure with a matrix of time points); describe the safety monitoring procedure (Data Monitoring Committee).",
+      "pitfalls_en": "Critical academic trap: Changing the Primary Outcomes during the trial without updating the public protocol (Outcome Switching, a practice related to HARKing); not describing the mechanism that keeps the random allocation sequence hidden (allocation concealment)."
     },
     {
       "id": "split-ballot-experiment",
@@ -73785,7 +74039,9 @@
       "pitfalls_zh": "常见学术陷阱：将质量改进报告写成缺乏科学批判性的内部工作总结；未能从理论机制层面解释干预措施为何在特定情境下成功或失败。",
       "domain_tags_zh": [
         "报告规范"
-      ]
+      ],
+      "benchmarks_en": "Methodological features of SQUIRE 2.0: Always distinguish clearly between the core intervention elements and the local adaptations; report unintended consequences and the actual costs of implementation.",
+      "pitfalls_en": "Critical academic trap: Writing a quality improvement report as an internal narrative without scientific criticism; not explaining the theoretical mechanism that made the intervention succeed or fail in the specific context."
     },
     {
       "id": "sroc",
@@ -74280,7 +74536,9 @@
       "pitfalls_zh": "学术致命误区：直接比较两个不同调查样本间的 Beta 系数（因为 Beta 依赖各具体样本的标准差 SD_x 和 SD_y，而标准差随样本波动）；在调节交互方程中使用标准化系数会导致乘积项含义失真。",
       "domain_tags_zh": [
         "回归分析"
-      ]
+      ],
+      "benchmarks_en": "Principles of use: Beta is used to compare the relative importance of independent variables with different units within the same sample; use B when comparing the effect of the same variable across different samples, or in panel data models, moderation (interaction) analysis and mediation analysis.",
+      "pitfalls_en": "Critical academic trap: Comparing Beta directly between two different survey samples (Beta depends on the standard deviations SD_x and SD_y of each sample, which vary from sample to sample); using standardised coefficients in moderation equations, which distorts the meaning of the product terms."
     },
     {
       "id": "standpoint-theory",
@@ -74417,7 +74675,9 @@
       "pitfalls_zh": "学术致命误区：未对待评估检测与金标准判读人员实施盲法（导致诊断偏倚，Diagnostic Review Bias）；未经说明便直接剔除不确定结果以人为虚增灵敏度。",
       "domain_tags_zh": [
         "报告规范"
-      ]
+      ],
+      "benchmarks_en": "STARD Flowchart: A diagram is required that shows clearly: the number of patients with suspected disease, the number who had the index test, the number compared with the reference standard, the number of indeterminate results, and the time interval between the two tests.",
+      "pitfalls_en": "Critical academic trap: Not blinding the readers of the index test and the readers of the reference standard to each other's results (Diagnostic Review Bias); removing unclear results from the analysis without explanation, which artificially inflates sensitivity."
     },
     {
       "id": "state-space-model-formulation",
@@ -74634,7 +74894,9 @@
       "pitfalls_zh": "学术致命误区：实验设计样本量过小导致统计检验力仅为 0.30–0.40，得到 p > 0.05 后便草率宣称干预无效；在数据收集前未进行先验统计检验力分析（A priori Power Analysis）。",
       "domain_tags_zh": [
         "统计推断"
-      ]
+      ],
+      "benchmarks_en": "Cohen's (1988) design standard: The minimum acceptable power is 1 - β = 0.80 (that is, β = 0.20, meaning a maximum 20% risk of missing an effect). The ratio of Type II to Type I error is usually set at β / α = 0.20 / 0.05 = 4 (which implies that a Type I false claim is treated as 4 times as serious as a Type II miss).",
+      "pitfalls_en": "Critical academic trap: Designing an experiment with a sample so small that power is only 0.30 - 0.40, obtaining p > 0.05 and then rushing to claim that the intervention has no effect; not running an A priori Power Analysis before data collection."
     },
     {
       "id": "statistical-regression-to-the-mean",
@@ -74770,7 +75032,9 @@
       "pitfalls_zh": "学术致命误区：仅因小样本（N = 40）中 p = 0.07 或 0.12 便得出“X 对 Y 无影响”的结论；将 p > 0.05 的结果束之高阁（发表偏倚 / 抽屉效应），造成学术文献的系统性扭曲。",
       "domain_tags_zh": [
         "统计常用搭配"
-      ]
+      ],
+      "benchmarks_en": "How to show equivalence (TOST - Two One-Sided Tests): To claim that an intervention or variable really has 'no effect', p > 0.05 alone is not enough; run the TOST Equivalence Test (Lakens, 2017) and show that the 90% confidence interval of the effect lies entirely within the lower and upper equivalence bounds [-Δ, +Δ].",
+      "pitfalls_en": "Critical academic trap: Concluding that 'X does not affect Y' only because p = 0.07 or 0.12 with a small sample of N = 40; hiding results with p > 0.05 in the drawer (Publication bias / File-drawer effect), which distorts the literature."
     },
     {
       "id": "statistically-significant-predictor",
@@ -74812,7 +75076,9 @@
       "pitfalls_zh": "学术致命误区：将变量达到统计显著等同于其具有因果效应（若遗漏混杂变量，显著系数可能仅反映伪相关）；在缺乏理论依据的情况下滥用逐步回归（Stepwise Regression）自动保留 p 值较小的变量。",
       "domain_tags_zh": [
         "统计常用搭配"
-      ]
+      ],
+      "benchmarks_en": "Multi-part assessment: Check all of these together: (1) The test statistic |t| = |β̂_j / SE(β̂_j)| > 1.96 (for α = 0.05 in large samples), (2) The sign of the coefficient agrees with the theoretical logic, and (3) The variance inflation factor VIF < 3.0 (so that significance is not distorted by multicollinearity).",
+      "pitfalls_en": "Critical academic trap: Equating statistical significance with a causal effect (if a confounder is omitted, a significant coefficient may be a spurious correlation); overusing automatic Stepwise Regression, which keeps variables with a small p without any theoretical basis."
     },
     {
       "id": "statistically-significant-relationship",
@@ -74854,7 +75120,9 @@
       "pitfalls_zh": "学术致命误区：落入伪相关陷阱（例如冰淇淋销量与溺水死亡率之间的相关实由夏季气温这一混杂变量驱动）；将超大样本中的微弱相关系数（如 N = 3000 时 r = 0.12，p = 0.04）过度解读为重大突破。",
       "domain_tags_zh": [
         "统计常用搭配"
-      ]
+      ],
+      "benchmarks_en": "Distinguishing Correlation from Causation (Correlation != Causation): A statistically significant relationship meets only the first of the 3 conditions for causal inference attributed to John Stuart Mill (covariation). To show causality, the study must also establish: Temporal order (X occurs before Y) and Elimination of rival explanations (isolating confounders).",
+      "pitfalls_en": "Critical academic trap: Falling for a Spurious correlation (for example, the correlation between ice cream consumption and drowning is actually driven by a confounder, summer weather); presenting a weak correlation (for example, r = 0.12, p < 0.001 with N = 3000) as a breakthrough finding."
     },
     {
       "id": "stem-and-leaf-display",
@@ -74940,7 +75208,9 @@
       "pitfalls_zh": "学术致命误区：在社会科学验证性研究（Confirmatory research）中使用逐步回归来“搜寻显著影响因素”；误认为计算机自动选变量即可保证逐步回归的客观性。",
       "domain_tags_zh": [
         "回归分析"
-      ]
+      ],
+      "benchmarks_en": "Modern alternatives: Instead of Stepwise, researchers should: (1) Choose control variables in advance from the theoretical framework; or (2) Use regularised regression (Regularization: LASSO, Ridge, Elastic Net) with K-fold Cross-Validation to shrink coefficients and control overfitting; or (3) Choose among theory-based models with Information Criteria (AIC, BIC).",
+      "pitfalls_en": "Critical academic trap: Using Stepwise Regression to 'find the influencing factors' in confirmatory social science research; arguing that Stepwise is objective because the computer selects the variables."
     },
     {
       "id": "stochastic-frontier-analysis-sfa",
@@ -75030,7 +75300,9 @@
       "pitfalls_zh": "学术致命误区：混淆定性的因果回路图（Causal Loop Diagram，CLD）与存量流量图（后者需要定量微积分方程才能在 Vensim、Stella 或 AnyLogic 中运行计算机仿真）；未经过流量直接连接两个存量，违背物质守恒定律。",
       "domain_tags_zh": [
         "系统动力学"
-      ]
+      ],
+      "benchmarks_en": "Diagnostic rule for the system: Freeze test: If time suddenly stopped, any quantity that could still be measured is a Stock (for example, inventory, number of infected people), and any quantity that would immediately drop to 0 is a Flow (for example, daily sales rate, hourly infection rate).",
+      "pitfalls_en": "Critical academic trap: Confusing the Causal Loop Diagram (CLD, qualitative) with the Stock and Flow Diagram (which needs quantitative differential/integral equations to run computer simulations in Vensim, Stella or AnyLogic); connecting two Stocks directly without a Flow, which violates conservation of matter."
     },
     {
       "id": "stock-yogo-critical-values",
@@ -75295,7 +75567,9 @@
       "pitfalls_zh": "学术致命误区：将弱连带等同于肤浅无用的关系；忽视强连带在转移复杂隐性知识（tacit knowledge）方面的关键作用（Hansen, 1999 指出：弱连带利于搜索显性知识，但强连带更利于转移复杂隐性知识）。",
       "domain_tags_zh": [
         "社会网络"
-      ]
+      ],
+      "benchmarks_en": "Use in research on organisations and innovation: Explains job search, start-up fundraising and the spread of knowledge between departments of a corporation. Operationalised through frequency of contact, length of acquaintance and closeness in social network analysis (SNA).",
+      "pitfalls_en": "Critical academic trap: Equating weak ties with useless superficiality; ignoring the role of strong ties in transferring complex tacit knowledge (Hansen, 1999: weak ties are good for searching for explicit knowledge, but strong ties help to transfer complex tacit knowledge)."
     },
     {
       "id": "strengthening-the-reporting-of-observational-studies-in-epidemiology",
@@ -75562,7 +75836,9 @@
       "pitfalls_zh": "学术常见误区：将伯特的结构洞理论（强调开放、非冗余网络以创造经纪人优势）与詹姆斯·科尔曼的网络闭合理论（Network Closure，强调密集、封闭网络以建立信任与规范遵循）相混淆。",
       "domain_tags_zh": [
         "社会资本"
-      ]
+      ],
+      "benchmarks_en": "Quantitative measurement in SNA: Measured with Burt's Constraint Index (C_i): The lower C_i is, the less the person depends on one closed group and the more structural holes surround them; a high Betweenness Centrality reflects a strong brokerage position.",
+      "pitfalls_en": "Critical academic trap: Confusing Burt's Structural Holes Theory (which values open, non-redundant networks that give brokerage advantages) with James Coleman's Network Closure theory (which values closed, dense networks that build trust and compliance with norms)."
     },
     {
       "id": "structural-var-svar---sims-blanchard-quah",
@@ -75648,7 +75924,9 @@
       "pitfalls_zh": "学术常见误区：在线性回归模型中将结构与行动主体拆分为两个相互独立的变量——吉登斯明确指出二者在本体论上是同一枚硬币不可分割的两面；或者将该理论仅作为一组抽象术语清单来滥用，却未能解释微观互动机制。",
       "domain_tags_zh": [
         "社会学理论"
-      ]
+      ],
+      "benchmarks_en": "Use in information systems and management research: Notable examples are Technologies-in-Practice (Wanda Orlikowski) and Adaptive Structuration Theory (DeSanctis & Poole), which explain how users co-create and transform digital technology in organisations.",
+      "pitfalls_en": "Critical academic trap: Separating structure and agency into two independent variables in a linear regression model, although Giddens holds that they are two sides of the same coin and cannot be separated ontologically; using the theory as a list of abstract vocabulary without explaining the micro-level interaction mechanism."
     },
     {
       "id": "structure-vs-agency-debate",
@@ -75690,7 +75968,9 @@
       "pitfalls_zh": "学术常见误区：陷入过度决定论（Over-deterministic account，将人视为被结构牵引的木偶）；或陷入天真的唯意志论（Voluntarism，幻想个体能够完全自由行动而不受制度约束与权力不平等的支配）。",
       "domain_tags_zh": [
         "社会学理论"
-      ]
+      ],
+      "benchmarks_en": "Methodological positioning: Macro-level quantitative research (econometrics, institutional structure analysis) usually leans towards Structure, while micro-level qualitative research (narrative, phenomenology, symbolic interactionism) usually focuses on Agency. Modern Q1 research often uses multi-level analysis (Multi-level modeling) to capture both.",
+      "pitfalls_en": "Critical academic trap: Falling into an over-deterministic account (seeing people as puppets controlled by structure); or falling into naive Voluntarism (imagining that individuals can act freely without institutional limits and unequal power)."
     },
     {
       "id": "students-t-distribution",
@@ -75734,7 +76014,9 @@
       "domain_tags_zh": [
         "概率论",
         "概率分布"
-      ]
+      ],
+      "benchmarks_en": "Mathematical properties: The t-distribution has heavier tails and a lower peak than the standard normal distribution Z(0, 1), which reflects the extra uncertainty of estimating σ from a small sample. As the degrees of freedom df increase (n > 30 or n > 100), the t-distribution quickly approaches the Z distribution.",
+      "pitfalls_en": "Critical academic trap: Using the critical value Z = 1.96 instead of the t critical value (for example, with df = 5, t_0.025 = 2.571) when the sample is very small, which unintentionally raises the Type I error; assuming that the t-test is robust to serious non-normality in very small samples (n < 10)."
     },
     {
       "id": "students-t-test",
@@ -75776,7 +76058,9 @@
       "pitfalls_zh": "学术常见误区：为比较 3 个及以上组别而连续执行多次独立 t 检验（而非采用 ANOVA 结合事后检验），这会导致第一类错误率严重膨胀（1 - (1 - 0.05)^k）；或者对干预前后的配对数据误用独立样本 t 检验。",
       "domain_tags_zh": [
         "参数统计"
-      ]
+      ],
+      "benchmarks_en": "Three prerequisites: (1) A continuous dependent variable; (2) Normally distributed data within each group (Shapiro-Wilk test); (3) Homogeneity of variance between the two groups (Levene's test with p > 0.05). If Levene's test is rejected (p < 0.05), report Welch's t-test (which does not assume equal variances).",
+      "pitfalls_en": "Critical academic trap: Running many independent t-tests in a row to compare 3 or more groups (instead of ANOVA with a post-hoc test), which seriously inflates the Type I error (1 - (1 - 0.05)^k, where k is the number of tests); using the independent t-test for paired pre-post intervention data."
     },
     {
       "id": "studentized-residuals",
@@ -75818,7 +76102,9 @@
       "pitfalls_zh": "学术常见误区：仅依赖原始残差 e_i = y_i - y_hat_i 来识别异常值——高杠杆值 h_ii 的观测点往往会将回归线拉向自身，使其原始残差看似很小，但实际上却是对估计结果产生严重负面影响的高影响点；或者不审查数据点的经济/社会本质而机械地删除异常值。",
       "domain_tags_zh": [
         "回归诊断"
-      ]
+      ],
+      "benchmarks_en": "Outlier cutoffs: An observation is a potential outlier if its externally studentised residual satisfies |t_i| > 2.0 (small samples) or |t_i| > 3.0 (large samples). A Bonferroni correction (p < 0.05 / n) can be applied to control error across the whole dataset.",
+      "pitfalls_en": "Critical academic trap: Relying only on the raw residual e_i = y_i - ŷ_i to find outliers: points with high leverage h_ii tend to pull the regression line towards themselves, so the raw residual looks very small although the point is seriously influential; deleting outliers mechanically without checking the economic/social nature of the data point."
     },
     {
       "id": "study-population",
@@ -76302,7 +76588,9 @@
       "pitfalls_zh": "学术常见误区：在研究过程本身中，研究者已发现数据采集存在严重缺陷或理论模型彻底崩溃，但仍因“已经投入两年时间”而执意强行答辩或投稿；或在设计消费者行为实验情境时未能控制沉没成本因素。",
       "domain_tags_zh": [
         "行为经济学"
-      ]
+      ],
+      "benchmarks_en": "Normative economic principle: Rational decisions should rest only on Marginal cost and the Future expected marginal benefit, and should ignore sunk costs from the past.",
+      "pitfalls_en": "Critical academic trap: Within the research process itself: The researcher discovers that the data are seriously flawed or that the theoretical model has failed, but still defends it and writes the paper only because '2 years have already gone into the project'; not controlling for sunk costs when designing scenarios for consumer behaviour experiments."
     },
     {
       "id": "superiority-trial",
@@ -76344,7 +76632,9 @@
       "pitfalls_zh": "学术常见误区：在未能证明优效性（p > 0.05）后，擅自转而宣称新干预措施“等效或不劣于”标准方案——这在数理逻辑上是完全错误的，因为优效性试验在设计时并未设定先验的等效界值。",
       "domain_tags_zh": [
         "临床试验方法学"
-      ]
+      ],
+      "benchmarks_en": "Structure of the statistical hypotheses (two-sided or one-sided): H_0: μ_new - μ_control ≤ 0 versus H_1: μ_new - μ_control > 0. The lower bound of the 95% confidence interval of the effect must lie above 0 (or above a minimum clinical superiority margin δ > 0). Data analysis should follow the Intention-To-Treat (ITT) principle.",
+      "pitfalls_en": "Critical academic trap: Failing to show superiority (p > 0.05) and then claiming that the new intervention is 'equivalent or non-inferior' to the standard treatment; this is invalid because a superiority trial does not set an equivalence margin in advance."
     },
     {
       "id": "supervised-learning-paradigm",
@@ -76472,7 +76762,9 @@
       "pitfalls_zh": "学术常见误区：将某组检出病例数的增加归因于药物或风险因素致病，而实质上仅仅是由于该组接受了更多的诊断检测；在干预试验中未对结局评估者（outcome assessor）实施盲法。",
       "domain_tags_zh": [
         "流行病学偏倚"
-      ]
+      ],
+      "benchmarks_en": "Classic example and remedy: Hormone replacement therapy and endometrial cancer (women who take oestrogen bleed more often and so see a doctor more, which leads to earlier detection of cancer). Controls: Use standardised, blinded diagnosis (Blinded outcome assessors); use the same testing schedule in both groups; and run a sensitivity analysis limited to severe cases with clear symptoms.",
+      "pitfalls_en": "Critical academic trap: Concluding that a drug or risk factor causes a disease when the rise in cases is due only to more diagnostic testing in that group; not blinding the outcome assessor in intervention trials."
     },
     {
       "id": "survey-design",
@@ -76998,7 +77290,9 @@
       "pitfalls_zh": "学术常见误区：将 t-SNE 图上不同独立簇之间的绝对距离误读为真实距离（t-SNE 仅保留局部邻域结构，相隔较远簇之间的距离具有任意性而无实际意义）；或者直接将 t-SNE 输出用于后续机器学习分类建模（t-SNE 是探索性可视化工具，而非像 PCA 那样保留方差的特征提取算法）。",
       "domain_tags_zh": [
         "降维方法"
-      ]
+      ],
+      "benchmarks_en": "The key Perplexity parameter: Perplexity (usually 5 to 50) balances the preservation of local structure against the global structure of the data. Run several Random seeds and check that the clusters are stable.",
+      "pitfalls_en": "Critical academic trap: Reading the absolute distance between separate clusters on a t-SNE plot as a real distance (t-SNE preserves only local neighbourhood structure; distances between far-apart clusters are generally not meaningful); feeding t-SNE directly into later machine learning classification (t-SNE is an exploratory visualisation tool, not a variance-preserving feature extraction algorithm like PCA)."
     },
     {
       "id": "tabulation-of-simple-counts-quasi-quantification-lap-bang-dem-don-gian",
@@ -77262,7 +77556,9 @@
       "pitfalls_zh": "常见方法学陷阱：将 1989 年原始 TAM 模型机械重复地套用于人工智能（AI）、金融科技（FinTech）、元宇宙等新兴技术情境，却未纳入数字信任、感知风险、数据隐私等情境化构念；仅测量自我报告的使用意向而缺乏客观的实际使用数据。",
       "domain_tags_zh": [
         "信息系统"
-      ]
+      ],
+      "benchmarks_en": "Development of the model: Extended to TAM2 (Venkatesh & Davis, 2000, which added social influence and cognitive processes), TAM3 (Venkatesh & Bala, 2008), and the Unified Theory of Acceptance and Use of Technology (UTAUT, Venkatesh et al., 2003, which explains up to 70% of the variance in usage intention).",
+      "pitfalls_en": "Critical academic trap: Repeating the original 1989 TAM for modern technologies (such as AI, Fintech, Metaverse) without adding new contextual variables (such as Digital trust, Perceived risk, Data security); measuring only self-reported intention without actual usage data."
     },
     {
       "id": "template-analysis",
@@ -77661,7 +77957,9 @@
       "pitfalls_zh": "常见方法学陷阱：混淆以收入份额加权的泰尔 T 指数（Theil's T）与以人口份额加权的泰尔 L 指数（Theil's L / 对数均值偏差）；在子群划分方式不同的多项研究之间直接横向比较泰尔指数数值。",
       "domain_tags_zh": [
         "发展经济学"
-      ]
+      ],
+      "benchmarks_en": "Theil T formula: T = (1/N) ∑_i=1^N (y_i / μ) ln(y_i / μ), where y_i is individual income and μ is mean income. Theil = 0 means perfect equality; larger values mean more severe inequality.",
+      "pitfalls_en": "Critical academic trap: Confusing Theil's T (weighted by income) with Theil's L (Mean Log Deviation, weighted by population); comparing Theil values directly between studies that define subgroups differently."
     },
     {
       "id": "thematic-map-callons-centrality-density",
@@ -78156,7 +78454,9 @@
       "pitfalls_zh": "常见方法学陷阱：“理论橱窗装饰”（Theoretical window-dressing）——仅在引言中提及某个知名理论，而在假设推导与结果讨论中却根本未运用该理论的逻辑；或强行拼凑本体论前提相互冲突的多种理论而未作妥善调和。",
       "domain_tags_zh": [
         "研究严谨性"
-      ]
+      ],
+      "benchmarks_en": "Criteria for Q1 reviewers (Whetten, 1989): A study with a solid theoretical foundation must answer 4 questions: What (which variables were chosen?), How (how are they related?), Why (which underlying theoretical logic supports the relationship?), and Who/Where/When (the boundary conditions of the theory).",
+      "pitfalls_en": "Critical academic trap: Theoretical window-dressing: naming a famous theory in the Introduction but never using its logic in the Hypothesis Development and Discussion; patching together theories with conflicting ontologies without reconciling them."
     },
     {
       "id": "theory-in-quantitative-research",
@@ -78240,7 +78540,9 @@
       "pitfalls_zh": "常见方法学陷阱：忽视“意向—行为鸿沟”（Intention-Behavior Gap，个体虽有良好意向，但受制于习惯或诱惑往往未能付诸行动）；仅测量自我报告的行为意向却宣称已解释了实际行为。",
       "domain_tags_zh": [
         "社会心理学"
-      ]
+      ],
+      "benchmarks_en": "SEM modelling features: PBC affects Behaviour indirectly through Intention, and can also affect actual Behaviour directly when perceived control accurately reflects Actual Behavioral Control. The standard scale uses 7-point items following Ajzen's official guidance.",
+      "pitfalls_en": "Critical academic trap: Ignoring the Intention-Behavior Gap (people intend to do something good but do not do it because of habit or temptation); measuring only self-reported intention and then claiming to have explained actual behaviour."
     },
     {
       "id": "theory-triangulation-tam-giac-dac-ly-thuyet",
@@ -78542,7 +78844,10 @@
       "domain_tags_zh": [
         "商业研究",
         "实验研究"
-      ]
+      ],
+      "operational_mechanism_en": "Eight classic threats from Campbell & Stanley (1963): (1) History: outside events that happen between the measurements before and after the intervention; (2) Maturation: participants grow, age, tire or learn through natural biological/psychological processes; (3) Testing: taking the pretest directly affects the posttest result; (4) Instrumentation: the instrument, the interviewers or the scoring standards change; (5) Statistical Regression: extreme scores tend to move back towards the mean at the next measurement; (6) Selection: the comparison groups are not equivalent from the start; (7) Mortality / Attrition: participants drop out unevenly across groups; (8) Selection Interactions: selection interacts with other factors.",
+      "benchmarks_en": "• Control through an RCT design: Random assignment combined with a concurrent control group controls 6/8 of the threats above.\n• Audit of attrition: Analyse whether those who dropped out differ systematically from those who stayed.\n• Use double blinding and placebo to control expectations and instrumentation.",
+      "pitfalls_en": "• Deliberately hiding internal threats in a thesis: Expert committees and Q1 reviewers always look for rival explanations; an author who does not raise them will be judged weak in methodology.\n• Confusing history with maturation: History is an event in the external environment; Maturation is an internal change in the participant's body or mind.\n• Having no control group but claiming that the Testing threat has been ruled out."
     },
     {
       "id": "three-parameter-logistic-model",
@@ -78586,7 +78891,10 @@
       "pitfalls_zh": "1. 缺乏先验约束导致参数漂移（Parameter Drift）：若放任 c_i 无约束自由估计，MLE 算法常在简单题上将其推高至不合常理的 0.50–0.70，从而彻底抹杀试题的区分度。\n2. 误以为 c_i 严格等于随机概率 1/k：实践中 c_i 常低于 1/k（因低能力考生会被精心设计的干扰项吸引），偶有高于 1/k 者（往往因题干存在形式线索泄露答案）。\n3. 忽视“负向猜测/粗心失误”（Negative guessing / Inattention）：对于高能力考生在简单题上因疏忽而答错的现象，3PL 模型无能为力，须扩展至引入上渐近线粗心参数 d_i 的 4PL 模型。",
       "domain_tags_zh": [
         "科研缩略词"
-      ]
+      ],
+      "operational_mechanism_en": "1. Specify the 3PL model and set Bayesian priors:\n Because c_i sits at the lower boundary and is very hard to estimate accurately from real data, software (BILOG-MG, IRTPRO, the R package `mirt`) often places a Beta prior on c_i: c_i ~ Beta(α, β), with an expected value around the inverse of the number of options (for example, a mean of 0.20 for a 5-option question).\n2. Estimate the parameters by Marginal Maximum Likelihood with the EM algorithm (Bock & Aitkin, 1981):\n Maximise the marginal likelihood to obtain the estimates of the three parameter vectors (a_i, b_i, c_i) together.\n3. Interpret the inflection point and the actual difficulty:\n In the 3PL model, at ability θ = b_i the probability of a correct answer is no longer 0.50 but exactly P(b_i) = (1 + c_i)/(2) (halfway between the guessing probability c_i and certain success at 1.0).\n4. Compute the 3PL Item Information Function:\n I_i(θ) = D² a_i² [(1 - P_i(θ)) / P_i(θ)] · [(P_i(θ) - c_i) / (1 - c_i)]².\n A value of c_i > 0 sharply reduces measurement information in the low ability range θ < b_i.\n5. Check model fit through the S-χ² residual analysis (Orlando & Thissen, 2000).",
+      "benchmarks_en": "1. Guessing parameter c_i: Usually within [0.10, 0.25] for 4-5 option multiple-choice questions. If ĉ_i > 0.35, the question may give away its answer or its distractors may be too implausible.\n2. Minimum sample size: At least **N ≥ 1,000 to 2,000 test-takers** are needed for stable estimates of c_i. Running a 3PL on N < 500 is not methodologically defensible.\n3. Model comparison criteria: Use AIC, BIC and the Likelihood Ratio test (LRT) between the 2PL and the 3PL; for one added parameter, if 2(ln L_3PL - ln L_2PL) > 3.84 (p < 0.05), adding c_i is justified.",
+      "pitfalls_en": "1. Free parameter drift without a prior: If c_i is estimated freely with no constraint, MLE often pushes it to implausible values (0.50 - 0.70) for easy questions, which badly damages the test's ability to discriminate.\n2. Believing that c_i equals the random probability 1/k exactly: In practice, c_i is often smaller than 1/k because weak test-takers are drawn to cleverly designed distractors; it is sometimes larger than 1/k if the question has surface clues that give the answer away.\n3. Ignoring 'negative guessing' (inattention): When excellent test-takers miss easy questions through carelessness, the 3PL model cannot handle it; extend to the 4PL model, which adds the upper asymptote (carelessness) parameter d_i."
     },
     {
       "id": "three-parameter-logistic-model-3pl",
@@ -78631,7 +78939,10 @@
       "pitfalls_zh": "1. 误将 c_i 等同于全体考生的猜测比例：c_i 仅描述 θ → -∞ 处考生的渐近表现；中等或偏上考生遇到不确定题目时常采取“有依据的排除猜测”（Educated guessing），其行为并不遵循 c_i 的数学规律。\n2. 对主观题或开放式建构反应题强行估计 c_i：无选项主观题的随机猜对概率实为 0，套用 3PL 属严重误用，应选用 2PL 或等级反应模型（GRM）。\n3. 忽视小样本渐近不稳定性：当 N < 1,000 时，软件常报“不收敛”（Non-convergence）或自动将 c_i 固定为 0，极易导致研究者误判数据拟合状况。",
       "domain_tags_zh": [
         "项目反应理论"
-      ]
+      ],
+      "operational_mechanism_en": "1. Effect on the shape of the ICC:\n The whole logistic curve is compressed into the vertical range [c_i, 1.0] instead of [0, 1.0]. The effective range of the question is only 1 - c_i.\n2. Locate the Peak Information Point:\n In the 2PL model, information peaks exactly at θ = b_i. In the 3PL model, the maximum shifts to the right of the difficulty: θ* = b_i + [1 / (D · a_i)] · ln[(1 + √(1 + 8c_i)) / 2] > b_i.\n3. Bayesian estimation with an Informative Prior:\n Because the left tail of the distribution usually has very few extremely weak test-takers, estimating c_i freely produces a huge variance. Apply a Beta prior: c_i ~ Beta(a, b) with expectation μ_c = (a)/(a+b) ≈ (1)/(K) (K is the number of options).\n4. Use in Computerized Adaptive Testing (CAT):\n The CAT algorithm chooses the next question from information values that take into account the loss of precision caused by c_i.",
+      "benchmarks_en": "1. Acceptable values of c_i:\n - Tests with 4 options: c_i ≈ 0.15 - 0.22 (0.25 in theory).\n - Tests with 5 options: c_i ≈ 0.10 - 0.18 (0.20 in theory).\n2. Loss of measurement information: When c_i rises from 0 to 0.20, the maximum information that the question contributes to the test falls by about one third.\n3. Precision of estimation: The standard error of c_i should be below 0.05 so that the asymptote is well determined.",
+      "pitfalls_en": "1. Believing that c_i reflects the guessing rate of all test-takers: The parameter c_i describes only the asymptote for people with θ → -∞. Test-takers of average or good ability who do not know the answer can use educated guessing, and this behaviour does not follow the c_i parameter.\n2. Estimating c_i for essay or open questions (Constructed-response items): Applying the 3PL to questions with no options is a basic mistake, because the probability of a random correct guess is practically 0; use only the 2PL or the Graded Response Model (GRM) here.\n3. Ignoring small-sample asymptote instability: When the sample is not large enough (N < 1000), software often reports 'Non-convergence' or sets c_i = 0 automatically, which misleads researchers about how well the data fit."
     },
     {
       "id": "three-stage-least-squares",
@@ -78772,7 +79083,10 @@
       "pitfalls_zh": "1. 编制成本与工作量过大：该流程需要数百条陈述句以及数十名专家的独立评审，使其在时间和预算上远比李克特量表昂贵，这也是李克特量表在商业与管理研究中被广泛采用的原因。\n2. 存在双重指向/含糊不清的题项（Double-barreled Statements）：包含两个复合命题的陈述句会导致评审组评分严重分化，从而使Q指数异常偏高。\n3. 量表随文化与语言变迁而老化：社会用语的态度强度含义会随时间演变；1950年代校准的瑟斯顿量表在应用于当代Z世代群体时，可能不再保持原有的等距表象特征。",
       "domain_tags_zh": [
         "量表编制技术"
-      ]
+      ],
+      "operational_mechanism_en": "1. Collect the initial statements: Write about 100 to 150 short, varied statements that cover the whole spectrum of attitudes towards the object of study.\n2. Set up an independent panel of judges: Invite 50 to 100 experts/judges. Instruct them to sort each statement into 11 categories that appear equally spaced (judges must not let their personal attitudes affect their objective rating of the statement).\n3. Compute statistics for each statement:\n - Scale Value S: The median S = Mdn of the distribution of the judges' ratings.\n - Ambiguity Index Q: The interquartile range Q = Q₃ - Q₁.\n4. Select the final set of statements: Choose about 20 to 25 statements that meet two strict conditions:\n - The lowest ambiguity index (the smallest Q, which reflects high agreement among the judges).\n - Scale values S spread evenly across the whole range from 1 to 11.\n5. Collect field data and score: Respondents only tick the statements they agree with; a person's attitude score is the mean of the S values of the ticked statements.",
+      "benchmarks_en": "1. Interquartile ambiguity index (Q): Selected statements should have **Q < 1.5 - 2.0**; statements with Q > 2.0 are considered too vague, ambiguous or controversial and should be removed.\n2. Even coverage of the scale: The distance between consecutive scale values Δ S = |S_i+1 - S_i| is ideally around 0.4 - 0.5 units on the range from 1 to 11.\n3. Invariance across judges: Work by Hinckley (1932) and Edwards (1957) suggests that the scale values S of the statements change little whatever the political/social attitudes of the panel, although later studies found distortion among judges with extreme attitudes.",
+      "pitfalls_en": "1. Very high construction cost and effort: The procedure needs over a hundred statements and independent ratings from dozens of experts, which makes the Thurstone method far more costly in time and money than the Likert scale; this explains why Likert scales dominate in business research.\n2. Double-barreled Statements: Questions with two combined clauses make the judges' ratings scatter widely, so Q becomes unusually high.\n3. A scale that becomes outdated as culture and language change: The perceived intensity of social words shifts over time; a Thurstone scale calibrated in 1950 will not keep its accurate apparent intervals when applied to today's generation Z."
     },
     {
       "id": "time",
@@ -80434,7 +80748,10 @@
       "pitfalls_zh": "1. 负区分度题项（a_i < 0）：高能力考生答对概率反而低于低能力考生（通常源于答案录入错误、语言陷阱含糊不清或深层概念误解）。必须立即审查题目内容或予以剔除。\n2. ICC曲线交叉悖论（Crossing ICCs Paradox）：当两条ICC曲线相交时，哪道题“更难”取决于考生所处的能力水平。不能像Rasch模型那样在整个能力谱上绝对声称题目A比题目B更难。\n3. 在高猜测度选择题且样本量较小时强行使用2PL模型：如果低能力考生容易通过盲猜答对25%，2PL模型将被迫压低斜率 a_i 以拟合数据，从而人为低估题目的真实区分价值。",
       "domain_tags_zh": [
         "科研缩略语"
-      ]
+      ],
+      "operational_mechanism_en": "1. Specify the model and check its assumptions: Make sure the data satisfy Unidimensionality (checked through EFA/CFA) and Local Independence (checked through the Chen-Thissen G² statistic or Yen's residual correlation Q₃ < 0.20).\n2. Estimate the parameters by Marginal Maximum Likelihood (MML with the EM algorithm of Bock & Aitkin, 1981) or fully Bayesian methods (MCMC):\n - Resolve the indeterminacy of the parameters by standardising the prior distribution of ability θ ~ N(0, 1).\n3. Extract the Item Characteristic Curve (ICC): Because questions have different a_i, their ICCs can cross on the plot.\n4. Compute and optimise the Test Information Function (TIF): The higher a_i is, the more measurement information the question gives in the neighbourhood of b_i.\n5. Score individual ability (Ability Estimation):\n Estimate ability θ̂ for each test-taker by Maximum Likelihood (MLE), Expected A Posteriori (EAP), or Maximum A Posteriori (MAP).",
+      "benchmarks_en": "1. Rating scale for the discrimination parameter a_i (Baker, 2001, logistic metric):\n - 0.01 - 0.34: Very low (very poor discrimination, consider removal).\n - 0.35 - 0.64: Low.\n - 0.65 - 1.34: Moderate.\n - 1.35 - 1.69: High.\n - ≥ 1.70: Very high (separates ability levels extremely well).\n2. Difficulty parameter b_i: Usually within [-3.0, +3.0]. The point b_i = 0 marks a question of average difficulty for the population.\n3. Minimum sample size: At least N ≥ 500 test-takers (ideally N ≥ 1,000) for stable estimates of a_i and b_i.",
+      "pitfalls_en": "1. Negative discrimination (a_i < 0): Occurs when strong test-takers are less likely to answer correctly than weak ones (often because of a wrong answer key, ambiguous wording or a deep misconception). Always review the content of the question or remove it.\n2. Crossing ICCs Paradox: When two ICCs cross, which question is 'harder' depends on the test-taker's ability level. Do not claim that question A is harder than question B across the whole ability range, as one can in the Rasch model.\n3. Using the 2PL for multiple-choice tests with much guessing and a small sample: If weak test-takers can easily guess 25% correctly, the 2PL is forced to flatten the slope a_i to fit the data, which artificially lowers the question's real discrimination."
     },
     {
       "id": "two-parameter-logistic-model-2pl",
@@ -80479,7 +80796,10 @@
       "pitfalls_zh": "1. 忽视猜测导致的下渐近线抬升（Floor Inflation）：若极低能力考生（θ = -3.0）仍有20%的答对概率，经验曲线左尾会被抬高，此时强行将2PL曲线拟合至趋近0会严重扭曲斜率 a_i 的估计值。\n2. ICC曲线交叉问题：当题项A（a=2.0，b=0）与题项B（a=0.8，b=-0.5）的ICC曲线相交时，在 θ < 0.4 处题项B的答对概率高于A，而在 θ > 0.4 处则低于A。在构建计算机自适应测验（CAT）时须格外留意。\n3. 将CTT中的难度与ICC中的参数 b_i 混为一谈：在CTT中，难度p值是答对比例（越大越简单）；而在ICC中，参数 b_i 是logit位置参数（越大越难）。",
       "domain_tags_zh": [
         "项目反应理论"
-      ]
+      ],
+      "operational_mechanism_en": "1. Visualise the ICC:\n Draw the curve with P_i(θ) = (1)/(1 + exp[-1.702 a_i (θ - b_i)]) over the ability range θ ∈ [-4, +4].\n2. Analyse the Measurement Sensitivity Zone:\n The steeper the curve around b_i, the narrower the ability range it separates, but the more accurate it is for Pass/Fail decisions at that threshold.\n3. Derive the Item Information Function (IIF):\n Convert the curve into an information plot: the information function peaks exactly at the inflection point θ = b_i with a maximum height of I_{max} = (D² a_i²) / 4 ≈ 0.724 a_i².\n4. Assess nonlinearity and check for violations:\n Compare the non-parametric empirical ICC (Kernel smoothing - Ramsay, 1991) with the theoretical 2PL parametric curve to detect irregularities.",
+      "benchmarks_en": "1. Lower and upper asymptotes: The 2PL ICC must approach 0 as θ → -∞ and approach 1 as θ → +∞.\n2. Minimum acceptable slope: a_i ≥ 0.80 (a slope of about 0.34 at the inflection point when D = 1.702), so that the question adds real information to the test.\n3. Criteria for choosing questions for an item bank (Item Banking): Prefer questions with a_i > 1.20 and with b_i spread evenly over the ability range from -2.5 to +2.5.",
+      "pitfalls_en": "1. Ignoring a lower asymptote raised by guessing (Floor Inflation): If students of very low ability (θ = -3.0) still have a 20% chance of answering correctly, the empirical curve is lifted at the left tail, and forcing the 2PL curve towards 0 seriously biases the slope estimate a_i.\n2. Crossing ICCs: When the ICCs of question A (a=2.0, b=0) and question B (a=0.8, b=-0.5) cross, question B has a higher probability of a correct answer at θ < 0.33 but a lower one at θ > 0.33. Keep this in mind when building a computerised adaptive test (CAT).\n3. Equating difficulty in CTT with b_i in the ICC: In CTT, the difficulty p-value is the proportion of correct answers (the higher, the easier), while b_i in the ICC is a logit value (the higher, the harder)."
     },
     {
       "id": "two-phase-sequential-design",
@@ -82334,7 +82654,10 @@
       "pitfalls_zh": "1. 混淆纯技术效率与综合技术效率：仅报告PTE而不报告SE，会掩盖企业内部管理效率极高（PTE=1）但因工厂规模过小或过大而严重亏损的事实。\n2. 未运行NIRS模型即推断规模状态：仅凭 SE < 1 而不借助NIRS模型对比，无法判断企业究竟应该扩大规模（IRS）还是精简收缩（DRS）。\n3. 忽视对偶规划中的多重最优解问题：基于对偶截距项 u₀ 判定规模报酬状态时，需警惕存在多个替代最优解的情形。",
       "domain_tags_zh": [
         "效率分析"
-      ]
+      ],
+      "operational_mechanism_en": "1. Set up the BCC linear programme (Input-oriented):\n For DMU₀, find θ_BCC and the weight vector λ that solve:\n min_θ, λ θ subject to: ∑_(j=1)ⁿ λ_j x_ij ≤ θ x_i0, ∑_(j=1)ⁿ λ_j y_rj ≥ y_r0, ∑_(j=1)ⁿ λ_j = 1, and λ_j ≥ 0.\n2. Decompose technical efficiency (Efficiency Decomposition):\n Overall technical efficiency (Technical Efficiency from CRS, TE_CRS) is the product of Pure Technical Efficiency (from VRS, PTE_VRS) and Scale Efficiency (SE):\n TE_CRS = PTE_VRS × SE ⇔ SE = TE_CRS / PTE_VRS.\n3. Determine the state of returns to scale (Returns to Scale Characterization):\n - If SE = 1 (TE_CRS = PTE_VRS): The DMU operates at the optimal scale (CRS).\n - If SE < 1: Also solve the Non-Increasing Returns to Scale model (NIRS, with the constraint ∑ λ_j ≤ 1). If TE_NIRS = TE_CRS, the DMU is in the increasing returns to scale region (IRS: too small, capacity not fully used); if TE_NIRS > TE_CRS, the DMU is in the decreasing returns to scale region (DRS: too large and cumbersome).",
+      "benchmarks_en": "1. Ordering of the scores: The BCC efficiency score is always greater than or equal to the CCR score: PTE_VRS ≥ TE_CRS for every unit, because the VRS frontier envelops the data more tightly.\n2. Scale Efficiency (SE): Ranges from 0 to 1. The closer SE is to 1, the closer the unit operates to the optimal production scale.\n3. Minimum sample size: Because a convexity constraint is added, at least as many units score 1.0 in the BCC model as in the CCR model; follow the sample size rule N ≥ 3(m+s).",
+      "pitfalls_en": "1. Confusing Pure Technical Efficiency with overall efficiency: Reporting PTE without SE hides the fact that a firm with excellent internal management (PTE=1) can still perform poorly because its plant is too small or too large for the market.\n2. Misreading the state of scale by not running the NIRS model: Looking only at SE < 1 without solving the NIRS problem for comparison cannot show whether the unit should expand (IRS) or downsize (DRS).\n3. Ignoring the sign and uniqueness of the dual intercept: When analysing returns to scale through the dual intercept u₀, be careful with problems that have multiple optimal solutions."
     },
     {
       "id": "variance-decomposition-proportions-vdp",
@@ -82426,7 +82749,10 @@
       "pitfalls_zh": "1. 纸质印刷长度变形：复印或打印时自动缩放导致直线实际长度变为 94 mm 或 106 mm；若仍用毫米直尺直接测量，将导致全部数据产生系统性单位偏差。\n2. 锚点与中点聚集偏差：受访者往往犹豫并倾向于在正中位置（50 mm）或两端边缘（0 与 100 mm）做标记。\n3. 老年或儿童群体的认知负荷过高：将内在主观感受抽象转化为 100 mm 直线上的空间位置需要较强的空间—数值转换能力；对于儿童或认知衰退人群，面部表情疼痛量表（Wong-Baker FACES Scale）显著优于 VAS。",
       "domain_tags_zh": [
         "科研缩略语"
-      ]
+      ],
+      "operational_mechanism_en": "1. Design a standardised physical or digital format:\n - On paper: The line must be exactly 100 mm long (avoid stretching or shrinking by printers and photocopiers).\n - On digital devices/touch screens: Use a continuous slider (Slider VAS) with smooth pixel resolution, without visible steps or numbers, to avoid anchoring bias.\n2. Instruct the participants: Explain clearly what the two end anchors mean.\n3. Measure and score (Scoring):\n The VAS score is the distance in millimetres from the left end (0 mm) to the participant's mark, giving a continuous value within [0, 100].\n4. Statistical analysis: Because VAS data are continuous and usually treated as interval (Interval Scale), parametric tests such as Student's t-test, ANOVA, or the General Linear Model (GLM) can be applied with less concern about discrete ordinal steps than with a Likert scale.\n5. Assess Responsiveness to Change: Measure the shift in scores before and after the intervention.",
+      "benchmarks_en": "1. Minimally Clinically Important Difference (MCID):\n In pain measurement, a minimum change of Δ VAS ≥ 10 - 13 mm (on a 100 mm scale) is considered meaningful to the participant rather than random measurement error (Kelly, 2001).\n2. Severity bands (common cutoff points for pain):\n - 0 - 4 mm: No symptoms.\n - 5 - 44 mm: Mild.\n - 45 - 74 mm: Moderate.\n - 75 - 100 mm: Severe.\n3. Test-retest reliability: Usually r > 0.85 when a stable state is measured over a short interval.",
+      "pitfalls_en": "1. Distortion of Line Length in paper printing: Enlarging or shrinking during photocopying turns the line into 94 mm or 106 mm. If the researcher still measures with an ordinary millimetre ruler, all the data will be in the wrong unit.\n2. Clustering at Anchor Points: Respondents tend to mark the exact middle (50 mm) or right next to the two ends (0 and 100 mm).\n3. Cognitive Burden for older people or children: Turning an inner feeling into a position on a 100 mm line requires complex spatial and numerical conversion; for children or people with cognitive impairment, the Wong-Baker FACES Scale is much better suited."
     },
     {
       "id": "vector-autoregression-var",
@@ -82847,7 +83173,10 @@
       "pitfalls_zh": "• 打印缩放导致直线变形：复印文档使直线收缩至 92 mm，却仍按 100 mm 刻度尺读取数值。\n• 在中间添加 1、2、3 等数字刻度：这会将 VAS 退化为粗糙的李克特量表，丧失连续数据的微细敏感度。\n• 老年人或视力受损群体难以在抽象直线上准确定位。",
       "domain_tags_zh": [
         "科研缩略语"
-      ]
+      ],
+      "operational_mechanism_en": "Mechanical and digital measurement: (1) On paper: A millimetre ruler is placed from the left anchor (0 mm) to the participant's mark, giving a score from 0 to 100; (2) On a digital interface (Electronic VAS - eVAS): A continuous slider automatically records the corresponding pixel position from 0 to 100. The data obtained are continuous (Continuous ratio-like data) and avoid the discrete categories of the Likert scale.",
+      "benchmarks_en": "• Standard length of 100 mm: The paper version must be exactly 10 cm long (no stretching or shrinking during photocopying).\n• No intermediate marks: Never add ticks or numbers along the line, because they destroy the free, continuous nature of VAS measurement.\n• Minimal Clinically Important Difference (MCID): Usually defined as a change of 10 to 13 mm on the 100 mm scale.",
+      "pitfalls_en": "• Printing at the wrong scale so that the line changes length: Photocopying shrinks the line to 92 mm, but a 100 mm ruler is still used for scoring.\n• Adding the numbers 1, 2, 3... along the line: Turns the VAS into a crude Likert scale and loses the fine sensitivity of continuous data.\n• Older people or people with impaired vision have difficulty placing a mark on an abstract line."
     },
     {
       "id": "visual-ethnography-sarah-pink",
@@ -83550,7 +83879,9 @@
       "pitfalls_zh": "当模型包含较多解释变量 k 时，辅助回归中的变量总数急剧膨胀（k·(k+3)/2），在小样本下迅速消耗自由度。解决办法是运行不含交叉项的 White 检验，或仅将残差平方对拟合值 hat{Y} 及 hat{Y}² 回归。",
       "domain_tags_zh": [
         "回归诊断"
-      ]
+      ],
+      "benchmarks_en": "Null hypothesis H0: The error variance is constant and the functional form is correctly specified. Test statistic: LM = n · R^2_{aux} ~ χ²(df). Reject H0 when p < 0.05. Standard Q1 remedy: Report White robust standard errors (White-Huber Robust Standard Errors) in the main regression table.",
+      "pitfalls_en": "When the model has many explanatory variables k, the number of auxiliary variables in White's test equation grows very fast (k · (k+3)/2), which uses up the degrees of freedom in a small sample. The remedy is to run White's test without cross-product terms (No cross-terms) or to regress the squared residuals only on the fitted values hat{Y} and hat{Y}²."
     },
     {
       "id": "whites-test",
