@@ -6826,7 +6826,9 @@
       "pitfalls_zh": "误用传统分层线性模型（HLM / 随机截距模型）替代 MSEM。HLM 假定第一层中介变量不存在测量误差，容易造成群组内效应与群组间效应的有害混淆（conflation），从而严重偏误间接效应估计。",
       "domain_tags_zh": [
         "高级结构方程模型"
-      ]
+      ],
+      "benchmarks_en": "Centering Within Clusters (CWC, group-mean centering) is required for level-1 variables so that level-2 confounding is fully removed. Assess the significance of the indirect effect with a 95% Monte Carlo confidence interval or Bayesian MCMC with at least 20,000 iterations. At least 30–50 level-2 clusters are needed to keep the between-group covariance matrix estimates unbiased.",
+      "pitfalls_en": "Using a traditional hierarchical linear model (HLM / random intercept model) instead of MSEM. HLM assumes that the level-1 mediator is free of measurement error, which conflates within-group and between-group effects and seriously biases the indirect effect."
     },
     {
       "id": "2-1-1-multilevel-mediation-model",
@@ -6868,7 +6870,9 @@
       "pitfalls_zh": "误用传统分层线性模型（HLM）：HLM 将第二层变量值直接赋给第一层每个个体再执行回归，导致标准误被人为极度压缩（虚增统计显著性），并混淆两个层级间的测量误差。",
       "domain_tags_zh": [
         "高级结构方程模型"
-      ]
+      ],
+      "benchmarks_en": "Effect decomposition standard: a true indirect effect CAN EXIST ONLY AT LEVEL 2 (the between-cluster indirect effect), because the independent variable X has no within-group variance. The mediator M must be aggregated to level 2 through latent cluster aggregation in MSEM to avoid biased estimates. Test the level-2 indirect effect with a 95% Monte Carlo confidence interval or Bayesian MCMC.",
+      "pitfalls_en": "Using traditional HLM regression: assigning level-2 values to each level-1 case and then running the regression makes standard errors spuriously small (inflating statistical significance) and mixes measurement error across the two levels."
     },
     {
       "id": "2-2-1-multilevel-mediation-model",
@@ -6909,7 +6913,9 @@
       "pitfalls_zh": "直接计算 Y 的显性算术均值（Manifest mean aggregation）进行常规第二层回归：此举会丢失小样本群组抽样不可靠性的信息，导致标准误有偏；正确的做法是在 MSEM 中使用潜在群组聚合（Latent aggregation）。",
       "domain_tags_zh": [
         "多层结构方程模型"
-      ]
+      ],
+      "benchmarks_en": "MSEM standard: the indirect effect must be modeled at level 2 (the between level). The level-1 outcome Y is decomposed into two components: within-group variance and the between-group latent mean. The indirect effect is the product of the level-2 path from X to M and the path from M to the latent mean of Y. It is supported when the 95% Monte Carlo confidence interval excludes 0.",
+      "pitfalls_en": "Using the raw group average of Y (manifest mean aggregation) in an ordinary level-2 regression: this ignores the unreliability that comes from sampling small groups and biases the standard errors. The required solution is latent aggregation in MSEM."
     },
     {
       "id": "5-threats-to-external-validity",
@@ -6960,7 +6966,9 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "• Subgroup interaction tests: check whether the treatment effect is moderated by demographic or contextual variables.\n• Conduct a meta-analysis across studies to quantify how far the finding generalizes.\n• Report participant and setting characteristics transparently (contextual profiling).",
+      "pitfalls_en": "• Reporting only the pooled main effect while concealing interactions that run in opposite directions across subgroups.\n• Universalism assumption: taking it for granted that consumers worldwide think exactly like American college students.\n• Using a narrow outcome measure that does not represent the actual policy goal."
     },
     {
       "id": "9-threats-to-statistical-conclusion-validity",
@@ -7012,7 +7020,9 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "• Run an a priori power analysis to ensure power ≥ 0.80.\n• Check all model assumptions (normality, homoscedasticity, multicollinearity) before reporting p-values.\n• Correct the error rate for multiple testing with the FDR or Bonferroni procedure.",
+      "pitfalls_en": "• The p-hacking trap: trying dozens of regression models and publishing only the one with p < 0.05.\n• Using measures with very poor reliability (Cronbach's α < 0.50), which weakens statistical power.\n• Ignoring heteroskedasticity, so that standard errors are underestimated and t statistics are spuriously inflated."
     },
     {
       "id": "a-priori-classification",
@@ -7060,7 +7070,9 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "1. Mutual exclusivity: each unit of observation may fall into only one category within the same classification dimension.\n2. Collective exhaustiveness: every unit of data collected must have a place in the scheme (the share falling into 'Other' should be < 5%).\n3. Intercoder reliability: Cohen's κ ≥ 0.80 or Krippendorff's α ≥ 0.80 before formal coding begins.",
+      "pitfalls_en": "1. Procrustean fallacy: trimming, distorting or ignoring details in the data that do not fit in order to force them into predetermined theoretical categories.\n2. Conceptual blind spots: researchers confined to an existing scheme cannot recognize emerging phenomena, anomalies or breakthrough shifts outside the model.\n3. Cultural bias of the classification scheme: applying a priori schemes from Western (WEIRD) populations unchanged to emerging markets, without indigenization, undermines the value of the research."
     },
     {
       "id": "abductive-approach",
@@ -7108,7 +7120,9 @@
       "domain_tags_zh": [
         "研究洋葱模型",
         "研究策略"
-      ]
+      ],
+      "benchmarks_en": "Recognized as one of the most generative approaches to theory building in organizational and strategic management research (Dubois & Gadde, 2002, systematic combining). Evaluation criteria: theoretical plausibility, insightfulness, and the ability to resolve empirical contradictions.",
+      "pitfalls_en": "Reviewer trap: confusing abduction with 'p-hacking' or with inventing hypotheses after the results are known (HARKing, Hypothesizing After the Results are Known). Abductive research demands full transparency about how the anomaly was discovered and how reasoning iterated; it must not be disguised as a linear deductive study."
     },
     {
       "id": "abductive-reasoning",
@@ -7153,7 +7167,9 @@
       "pitfalls_zh": "审稿陷阱：“糟糕集合中的最佳者”（The Best of a Bad Lot; van Fraassen, 1989）：即存在所有纳入考量的假设本质上均属错误的风险；此时所谓的“最佳解释”，实际上只是在一组有缺陷的构想中挑选相对不那么差的一个。",
       "domain_tags_zh": [
         "科学逻辑"
-      ]
+      ],
+      "benchmarks_en": "Lipton's (2004) criteria: distinguish the 'loveliest explanation' (the one that would provide the deepest understanding) from the 'likeliest explanation' (the one with the highest probability). Q1 research favors explanations that balance both.",
+      "pitfalls_en": "Reviewer trap: 'the best of a bad lot' (van Fraassen, 1989). All the hypotheses under consideration may be false, in which case choosing 'the best explanation' only means choosing the least bad of a set of mistaken ideas."
     },
     {
       "id": "abductive-reasoning-peirce",
@@ -7197,7 +7213,9 @@
       "pitfalls_zh": "审稿陷阱：将溯因推理与演绎、归纳割裂开来。溯因论证只是提出假设的起点；一项完整的科学研究必须通过演绎推导与归纳经验检验来完成闭环。",
       "domain_tags_zh": [
         "科学逻辑"
-      ]
+      ],
+      "benchmarks_en": "Cited as a philosophical and epistemological foundation for theory-building qualitative research in leading journals such as Academy of Management Review (AMR) and Administrative Science Quarterly (ASQ).",
+      "pitfalls_en": "Reviewer trap: separating abduction from deduction and induction. Abductive reasoning is only the first step, which generates hypotheses; a complete scientific study must close the loop with deductive derivation and inductive empirical testing."
     },
     {
       "id": "absorptive-capacity-cohen-levinthal",
@@ -7241,7 +7259,9 @@
       "pitfalls_zh": "审稿陷阱：在服务业或中小企业（SMEs）研究中，仅用研发强度（R&D intensity，即 R&D 支出占营业收入的比重）来测量 ACAP。研发强度仅能捕捉一小部分投入努力，无法反映组织内部转化知识的流程；必须采用经过严格信效度检验的多维量表。",
       "domain_tags_zh": [
         "战略管理"
-      ]
+      ],
+      "benchmarks_en": "Serves mainly as a moderator or mediator in models linking open innovation and technology transfer to product innovation outcomes and firm financial performance. Efficiency factor = RACAP / PACAP (realized over potential absorptive capacity).",
+      "pitfalls_en": "Reviewer trap: measuring ACAP solely by R&D expenditure as a share of revenue (R&D intensity) in service industries or small and medium-sized enterprises (SMEs). R&D intensity captures only a small part of input effort and does not reflect the internal organizational processes that transform knowledge; a validated multidimensional scale is required."
     },
     {
       "id": "accidental-generalizations",
@@ -7289,7 +7309,9 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "1. Counterfactual support: the statement must remain true under counterfactual scenarios (counterfactual consistency).\n2. External robustness: the correlation must keep its sign and significance across diverse datasets from different countries.\n3. Goodman's criterion: the statement must be able to predict the future (projectibility), not merely summarize the history of past sample data.",
+      "pitfalls_en": "1. Data dredging / p-hacking: regressing thousands of variable pairs in a large database to find chance correlations with p < 0.05, then constructing a spurious 'theory' to explain them after the results are known (HARKing, Hypothesizing After the Results are Known).\n2. Extrapolating policy from accidental regularities: governance rules based on coincidental past associations fail badly once market behavior adapts (Goodhart's law).\n3. Confusing sample description with lawlike inference: treating the incidental features of one particular survey sample as universal truths about the whole population."
     },
     {
       "id": "accretion-measures",
@@ -7381,7 +7403,9 @@
       "pitfalls_zh": "1. 用传统学科标准低估 ACM 会议论文：熟悉经济学或生物医学的学术评聘委员会可能轻视会议论文（conference papers），从而导致对计算机科学家科研能力的误判。\n2. 忽视 ACM CCS 分类的定期更新：CCS 分类树历经多次重大修订（1998 年、2012 年）；沿用旧关键词可能会遗漏深度学习或生成式 AI 等现代前沿文献。\n3. 会议论文扩展为期刊论文造成的重复计引：作者常在 ACM 会议发表短文后再将其扩展发表于 ACM Transactions；在系统综述中若未去重，会扭曲定量统计结果。",
       "domain_tags_zh": [
         "学术出版"
-      ]
+      ],
+      "benchmarks_en": "1. Acceptance rates at top ACM conferences: typically 15%–25%; proceedings papers at these venues are regarded as equivalent in value to Q1 journal articles.\n2. Artifact badges: a paper carrying the 'Artifacts Evaluated & Reusable' badge has had its code and data checked by reviewers and found to be reusable.\n3. ACM citation metrics: citation counts and download counts (last 6 weeks and all time) help to gauge both short-term attention and long-term influence.",
+      "pitfalls_en": "1. Undervaluing ACM conference proceedings by traditional academic standards: promotion committees used to economics or biomedicine often dismiss conference papers and so misjudge the research capability of computer scientists.\n2. Overlooking periodic revisions of the ACM CCS: the classification tree has had major updates (1998, 2012); relying on outdated terms may miss modern work on deep learning or generative AI.\n3. Double counting conference and journal versions: authors often publish a shorter paper at an ACM conference and then extend it into an ACM Transactions article; treating the two as separate studies distorts systematic reviews."
     },
     {
       "id": "acquiescence-bias-yea-saying",
@@ -7437,7 +7461,9 @@
       "pitfalls_zh": "• 所有题项均采用正向肯定表述：导致研究者完全无法区分真正表示同意的受访者与存在顺从倾向的受访者。\n• 反向题项措辞过于复杂（如使用双重否定）：导致受访者理解错误，反而引入新的测量误差。\n• 分析前未进行数据清洗：将直线作答（straightlining）样本保留在数据集中，会导致 Cronbach's α 信度系数被虚假夸大。",
       "domain_tags_zh": [
         "问卷调查方法"
-      ]
+      ],
+      "benchmarks_en": "• Balanced scales: a sound scale should combine positively and negatively worded items in reasonable proportion.\n• Data cleaning benchmark: remove observations with a standard deviation of SD = 0 across an entire block of items (a sign of complete straightlining).\n• Page-submit time threshold: the usual exclusion threshold is under 2 seconds per Likert item.",
+      "pitfalls_en": "• Wording every item in a positive direction, which leaves researchers unable to separate genuine agreement from yea-saying bias.\n• Over-complicated reversed items (double negatives): confusing negative wording leads respondents to misread the item and introduces measurement error of its own.\n• Failing to clean the data before analysis: keeping straightlined cases spuriously inflates Cronbach's α."
     },
     {
       "id": "acquiescence-bias-straightlining",
@@ -7485,7 +7511,9 @@
       "domain_tags_zh": [
         "问卷设计",
         "总体调查误差（TSE）"
-      ]
+      ],
+      "benchmarks_en": "Data preprocessing standard: all straightlined responses must be screened and removed before EFA/SEM. Report the number and percentage of cases removed for straightlining in the methodology section.",
+      "pitfalls_en": "Reviewer trap: keeping straightlined cases in the data used for SEM. Zero-variance rows severely and spuriously inflate Cronbach's α and composite reliability (CR) and distort the covariance matrix."
     },
     {
       "id": "acquiescence-bias-straightlining-40",
@@ -7533,7 +7561,9 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "1. Straightlining detection threshold (IRV index): respondents whose standard deviation is zero (SD = 0) across a run of more than 10 items on the same dimension must be removed from the clean dataset.\n2. Speeders: a completion time shorter than one third of the pilot sample's median is regarded as a sign of careless responding.\n3. Effect on reliability: if straightlining and acquiescent cases are not removed, Cronbach's α is spuriously inflated (spurious high reliability) by common method variance rather than by true convergence of the items.",
+      "pitfalls_en": "1. Mistaking a high Cronbach's α for good data: when many people answer straight down one column, items become strongly and artificially correlated and α can jump to 0.95. A naive researcher will think the scale is excellent when the data are in fact worthless.\n2. Overusing reversed items without checking the factor structure: too many negatively worded items can create an artificial second factor (method artifact / wording effect) in an EFA.\n3. Penalizing consistent respondents by mistake: in questionnaires that measure extreme states (such as clinical depression or very high moral standards), a respondent may genuinely choose the same score throughout; check completion time before deleting the case."
     },
     {
       "id": "action-design-research-adr",
@@ -7578,7 +7608,9 @@
       "pitfalls_zh": "1. 陷入“纯咨询陷阱”（Consulting Trap）：研究者过度沉迷于替合作企业解决业务难题，却忽略了抽象总结并向学术界贡献通用设计知识的最高任务。\n2. 事后评估谬误（Post-hoc Evaluation Fallacy）：与传统 DSR 不同，ADR 禁止在开发全部完成后才去测试；评估必须在每次干预迭代中同步进行（In-situ concurrent evaluation）。\n3. 忽视组织内部政治影响：新人工制品部署时可能引发员工群体间的权力冲突；若研究者只聚焦技术层面，整个干预过程可能会彻底失败。",
       "domain_tags_zh": [
         "设计科学"
-      ]
+      ],
+      "benchmarks_en": "1. Ensemble IT artifact: the artifact produced is not just software but a complete sociotechnical system of software, new work processes, organizational structures and user norms.\n2. Formulation of design principles: theoretical contributions must be stated in the manner of Gregor & Jones (2007): 'For problem class P, to achieve goal G in context C, design an artifact with structure S that follows mechanism M.'\n3. Iterative BIE cycles: an artifact usually goes through at least 2 to 4 major building, intervention and evaluation (BIE) cycles before it becomes stable.",
+      "pitfalls_en": "1. The consulting trap: researchers become so absorbed in solving the partner organization's business problem that they forget the primary task, which is to abstract and contribute generalizable design knowledge.\n2. Post-hoc evaluation fallacy: unlike traditional DSR, ADR does not allow the artifact to be finished first and tested afterwards; evaluation must take place concurrently, in situ, within every intervention cycle.\n3. Ignoring organizational politics: power conflicts between employee groups when a new artifact is deployed can wreck the intervention if the researcher attends only to the technical side."
     },
     {
       "id": "action-research",
@@ -7725,7 +7757,9 @@
       "domain_tags_zh": [
         "研究洋葱模型",
         "研究策略"
-      ]
+      ],
+      "benchmarks_en": "Expectations of Q1 journals: business surveys typically achieve response rates of 15% to 25%; face-to-face consumer surveys are usually expected to exceed 50–60%. When the response rate is low (< 30%), authors must conduct and report the Armstrong & Overton (1977) test for nonresponse bias.",
+      "pitfalls_en": "Reviewer trap: calculating the response rate by dividing returned questionnaires by the number of people who 'agreed to open the survey link' instead of the total number of invitations sent. This misleading calculation inflates the response rate to 80–90% and reviewers will expose it immediately."
     },
     {
       "id": "actor-network-theory-ant---latour-callon",
@@ -7818,7 +7852,9 @@
       "pitfalls_zh": "审稿陷阱：“临时随意修改”（Ad-hoc modifications）——在方案未预先规定适应性规则的情况下中途改变试验流程。任何随意干预都会导致 I 类错误率急剧膨胀（产生虚假效应），并使试验丧失科学公信力与法律效力。",
       "domain_tags_zh": [
         "临床试验方法学"
-      ]
+      ],
+      "benchmarks_en": "Standardized in official guidance from the US Food and Drug Administration (FDA) and international biostatistics bodies. Improves research ethics (participants avoid exposure to harmful or ineffective arms) while reducing trial cost and duration by up to 30–40%.",
+      "pitfalls_en": "Reviewer trap: 'ad hoc modifications', that is, changing the trial midway without adaptation rules prespecified in the protocol. Any arbitrary change inflates Type I error (detecting spurious effects) and destroys the regulatory and scientific validity of the trial."
     },
     {
       "id": "adf",
@@ -7863,7 +7899,9 @@
       "pitfalls_zh": "审稿陷阱：（1）错误选择外生确定性项设定（截距项/趋势项），导致临界分布产生偏差；（2）忽视结构性断点（structural break）；当存在结构性断点时，ADF 检验功效极低，容易将平稳序列误判为非平稳序列（应采用 Zivot-Andrews 或 Perron 检验加以修正）。",
       "domain_tags_zh": [
         "时间序列计量经济学"
-      ]
+      ],
+      "benchmarks_en": "Decision rule: compare the t_ADF statistic with the MacKinnon critical values at the 1%, 5% and 10% levels. If t_ADF is more negative than the critical value (for example, t_ADF = -3.85 < -2.89 at the 5% level, p < 0.05), reject H0 and conclude that the series is stationary. If the series is not stationary in levels, I(0), take the first difference Delta y_t and test again to determine whether it is integrated of order one, I(1).",
+      "pitfalls_en": "Reviewer trap: (1) choosing the wrong deterministic terms (constant / trend), which makes the critical values incorrect; (2) ignoring structural breaks: when a break is present, the ADF test has very low power and often wrongly concludes that the series is non-stationary (use the Zivot-Andrews or Perron test instead)."
     },
     {
       "id": "adjacency-pairs",
@@ -7999,7 +8037,9 @@
       "pitfalls_zh": "现代方法学建议：Sharma 等（2005）以及 Hu & Bentler（1998）证明 AGFI 与 GFI 对样本量和观测变量数量极为敏感（大样本会使 AGFI 虚高，小样本则会使其不合理地大幅下降）。目前绝大多数 Q1 期刊已不再推荐使用 GFI/AGFI 作为主要评判标准，而要求替换为 CFI、TLI、RMSEA 和 SRMR 等指标组合。",
       "domain_tags_zh": [
         "CB-SEM 拟合指数"
-      ]
+      ],
+      "benchmarks_en": "Traditional thresholds: (1) AGFI ≥ 0.90: good fit; (2) 0.85 ≤ AGFI < 0.90: acceptable fit; (3) AGFI < 0.85: poor fit. Note: AGFI does not exceed GFI and can be negative when the model is badly misspecified.",
+      "pitfalls_en": "CURRENT ADVICE: Sharma et al. (2005) and Hu & Bentler (1998) showed that AGFI and GFI are highly sensitive to sample size and the number of indicators (large samples push AGFI up, small samples pull it down). Most Q1 journals now ADVISE AGAINST using GFI/AGFI as primary criteria and expect CFI, TLI, RMSEA and SRMR instead."
     },
     {
       "id": "adjusted-r-squared",
@@ -8040,7 +8080,9 @@
       "pitfalls_zh": "错误使用调整 R 平方来比较被解释变量形式不同的两个模型（例如一个模型的被解释变量是水平值 Y，另一个是对数形式 ln(Y)——这在数学上完全错误，因为误差平方和是在不同量纲上计算的）；或者误以为高 R̄² 意味着模型不存在内生性问题。",
       "domain_tags_zh": [
         "回归分析"
-      ]
+      ],
+      "benchmarks_en": "Model comparison rule: when a new independent variable is added, adjusted R-squared increases IF AND ONLY IF the absolute t statistic of its coefficient exceeds 1 (|t| > 1, equivalent to F > 1). If the new variable has |t| < 1, adjusted R-squared falls, signaling that the variable dilutes the model. When comparing nested models with the same dependent variable, the model with the higher R̄² is preferred.",
+      "pitfalls_en": "Using adjusted R-squared to compare two models with different dependent variables (for example, one in levels, Y, and one in logs, ln(Y)); this is mathematically invalid because the sums of squares are measured on different scales. Believing that a high R̄² means that the model is free of endogeneity."
     },
     {
       "id": "advocacy-worldview",
@@ -8133,7 +8175,9 @@
       "pitfalls_zh": "审稿常见陷阱：忽视第二类代理问题（Principal-Principal conflicts）。在中国、越南及其他亚洲新兴市场中，最主要的代理冲突往往并非股东与经理人之间的第一类代理冲突，而是控股股东与中小股东之间的利益侵占冲突（如“掏空”或隧道挖掘行为，tunneling/expropriation）。",
       "domain_tags_zh": [
         "公司治理"
-      ]
+      ],
+      "benchmarks_en": "The most widely used theory for developing hypotheses about ownership structure, board independence, audit quality and firm performance (Tobin's Q, ROA). Standard proxies: proportion of independent directors, CEO-chair duality, and ownership by large shareholders.",
+      "pitfalls_en": "Reviewer trap: ignoring Type II agency conflicts (principal-principal conflicts). In emerging markets such as Vietnam and other parts of Asia, agency conflict arises mainly not between shareholders and the CEO (Type I) but between controlling and minority shareholders (tunneling/expropriation)."
     },
     {
       "id": "agent-based-modeling-abm",
@@ -8178,7 +8222,9 @@
       "pitfalls_zh": "审稿常见陷阱：“黑箱验证”（Black box validation）——设置过多自由参数导致模型过度参数化（over-parameterized），虽能拟合任意数据却丧失因果机制解释力；此外，未公开源代码会严重损害研究的可检验性与可复现性。",
       "domain_tags_zh": [
         "计算社会科学"
-      ]
+      ],
+      "benchmarks_en": "Implemented on standard platforms such as NetLogo, AnyLogic or Mesa (Python). Q1 publication standards call for global sensitivity analysis (Sobol indices) and robustness to changes in the random seed (≥ 100–1,000 Monte Carlo runs).",
+      "pitfalls_en": "Reviewer trap: 'black box validation', that is, building an over-parameterized model with so many free parameters that it can fit any data but loses all value in explaining causal mechanisms; failing to release open-source code, which seriously undermines the verifiability of the study."
     },
     {
       "id": "akaike-information-criterion",
@@ -8221,7 +8267,9 @@
       "pitfalls_zh": "审稿常见陷阱：（1）在不同样本数据集之间直接比较AIC（例如样本量n不同或因缺失值剔除导致观测集合不一致）；（2）误将AIC视为绝对拟合优度指标——AIC仅在候选模型集合内部具有相对比较意义，若所有候选模型均存在严重设定偏误，AIC最小的模型依然可能是劣质模型。",
       "domain_tags_zh": [
         "科研缩略语"
-      ]
+      ],
+      "benchmarks_en": "The model with the smallest AIC (or AICc) is preferred. Rules of Burnham & Anderson (2002): (1) ΔAIC ≤ 2: empirical support comparable to the best model; (2) 4 ≤ ΔAIC ≤ 7: considerably less support; (3) ΔAIC > 10: essentially no empirical support.",
+      "pitfalls_en": "Reviewer trap: (1) comparing AIC across models estimated on different datasets (different n, or cases dropped because of missing values on the dependent variable); (2) treating AIC as an absolute measure. AIC only ranks specific models relative to one another, so the model with the smallest AIC can still be poor if the whole candidate set is misspecified."
     },
     {
       "id": "algorithmic-bias-in-research",
@@ -8269,7 +8317,9 @@
       "domain_tags_zh": [
         "人工智能伦理",
         "研究方法论"
-      ]
+      ],
+      "benchmarks_en": "1. Four-Fifths Rule (the EEOC's 80% rule):\n Ratio of the selection rate of the disadvantaged group to that of the advantaged group: Disparate Impact = P(Ŷ = 1 | A = 0) / P(Ŷ = 1 | A = 1). A ratio < 0.80 (80%) is treated as evidence of discriminatory bias that may breach the law.\n2. Equal Opportunity Difference (EOD):\n |TPR_A=0 - TPR_A=1| < 0.05 (the gap in true positive rates between groups should not exceed 5 percentage points).\n3. Mandatory data transparency: report the full demographic distribution of the training set in the appendix.",
+      "pitfalls_en": "1. Fairness through blindness fallacy: naively believing that deleting sensitive variables such as gender or ethnicity makes an algorithm fair. Modern algorithms reconstruct these variables from hundreds of correlated proxies (such as postal codes, spending habits or music genres).\n2. Impossibility theorem of fairness: Chouldechova (2017) and Kleinberg et al. (2016) proved mathematically that demographic parity, equalized odds and predictive parity cannot all be satisfied when base rates differ between groups. Researchers must make an explicit ethical trade-off.\n3. Blind fairness-accuracy trade-off: mechanically forcing a model to be fair can reduce overall accuracy if the root problem, the quality of data collection, is not addressed."
     },
     {
       "id": "alpha-if-item-deleted",
@@ -8317,7 +8367,9 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "Decision rule: (1) if alpha_(-j) > α_total AND CITC < 0.30 (or < 0.40), item j weakens the reliability of the scale and must be considered for removal; (2) if alpha_(-j) is approximately equal to or smaller than α_total, item j contributes to internal consistency and should be kept.",
+      "pitfalls_en": "Reviewer trap: 'blind item trimming', that is, mechanically removing an item only to raise alpha slightly (for example, from 0.88 to 0.89) when that item carries a core facet of the construct's meaning. Excessive removal narrows the content coverage of the scale (content validity compression)."
     },
     {
       "id": "alternative-hypothesis",
@@ -8364,7 +8416,9 @@
       "pitfalls_zh": "1. 将“拒绝H0”等同于“100%证实H1”：假设检验永远无法绝对证明某一假说为真，它仅说明在H0成立的前提下观测到当前数据的概率极低（p < 0.05）。\n2. 观测数据后将双侧检验改为单侧检验（Post-hoc Directional Tampering）：在双侧检验下发现 p = 0.08 后强行改为单侧检验以将p值折半至0.04并宣称“显著”，属于严重的学术不端与方法论造假。\n3. 混淆统计显著性与经济/实践显著性：在超大样本（如N = 1,000,000）下，现实中微不足道的效应同样会产生 p < 0.001，因此必须报告效应量。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "benchmarks_en": "1. Statistical power (1 - β): the study should be designed for at least **1 - β ≥ 0.80** (at least an 80% chance of detecting H₁ when it is actually true).\n2. When to use a one-tailed hypothesis: Q1 journals advise one-tailed tests only when an effect in the opposite direction is theoretically impossible or of no practical interest; otherwise, use a two-tailed test as the conservative choice.\n3. Cohen's d thresholds for H₁: small (d = 0.2), medium (d = 0.5), large (d = 0.8).",
+      "pitfalls_en": "1. Confusing 'rejecting H0' with 'proving H1 100% true': a statistical test never proves a hypothesis absolutely; it only indicates that the observed data would be unlikely if H₀ were true (p < 0.05).\n2. Switching from a two-tailed to a one-tailed test after seeing the data (post-hoc directional tampering): finding p = 0.08 in a two-tailed test and then switching to one tail to halve it to p = 0.04 and claim 'statistical significance' is serious methodological misconduct.\n3. Equating statistical with practical significance: with a very large sample (N = 1,000,000), a tiny and practically meaningless effect still gives p < 0.001. The effect size must be reported."
     },
     {
       "id": "alternative-model-specifications",
@@ -8409,7 +8463,9 @@
       "pitfalls_zh": "1. 引入“坏控制变量”（Bad Controls）：在替代模型中纳入本身受政策或处理影响的后续结果变量（Post-treatment outcomes），进而诱发对撞分层偏误（Collider Stratification Bias）并破坏因果识别。\n2. 纳入缺乏理论依据的荒谬设定：机械堆砌无经济学逻辑的模型仅为了宣称“检验了全部可能”，所有替代设定均须具备合理的理论辩护空间。\n3. 过度堆砌控制变量导致多重共线性：塞入大量高度相关变量会推高标准误，造成核心系数虚假失去显著性。",
       "domain_tags_zh": [
         "计量经济建模"
-      ]
+      ],
+      "benchmarks_en": "1. Consistency of sign and significance: the coefficient of the policy variable must keep its sign and remain significant (p < 0.05 or p < 0.10) in at least 85%–90% of the reasonable alternative specifications.\n2. Robustness table: a standard paper in AER, JFE or JOM devotes 2 to 4 large tables to these alternative specifications.\n3. Criterion of Simonsohn et al. (2020): in a specification curve analysis, the share of significant specifications must clearly exceed what is expected under the simulated null distribution (bootstrap null distribution, p_curve < 0.05).",
+      "pitfalls_en": "1. Including 'bad controls': adding variables that are themselves outcomes of the treatment (post-treatment outcomes). This creates collider stratification bias and ruins the causal model.\n2. Testing theoretically unreasonable specifications: running models with no economic basis only to claim that 'every possibility has been checked'. Every alternative specification needs a scientific justification.\n3. Ignoring multicollinearity when too many controls are packed in: adding many highly correlated variables sharply increases standard errors and makes coefficients spuriously insignificant."
     },
     {
       "id": "altman-z-score-model",
@@ -8543,7 +8599,9 @@
       "pitfalls_zh": "1. 将双元性误解为“两头兼顾但样样平庸”：缺乏结构区隔或文化赋能的简单兼顾会导致企业既无法优化既有成本，又无法实现技术突破。\n2. 数学合成公式选择不当：单纯使用加总公式（Exploration + Exploitation）会掩盖严重失衡（如得分7+1=8与4+4=8数值相同但实质迥异），建议同时检验乘积模型与绝对差值模型以确保结论稳健。\n3. 忽视中小企业资源约束：中小企业往往缺乏设立双轨独立事业部的资金实力，机械照搬结构性双元模式极易拖垮现金流。",
       "domain_tags_zh": [
         "战略管理"
-      ]
+      ],
+      "benchmarks_en": "1. Validated scale: use the 12-item scale of Lubatkin et al. (2006), with 6 exploration items and 6 exploitation items rated on a 7-point Likert scale.\n2. Contribution to superior performance: meta-analytic evidence (Junni et al., 2013) shows a robust and significant positive correlation (r ≈ 0.25–0.35, p < 0.001) between ambidexterity and firm financial performance.\n3. Role of top management team (TMT) integration: the executive team must reconcile its thinking and behavior to resolve resource conflicts between the two units.",
+      "pitfalls_en": "1. Equating ambidexterity with doing everything by halves: attempting both without structural separation or a supportive culture leaves the firm 'mediocre at both', neither cost-efficient nor technologically innovative.\n2. Choosing the wrong mathematical formula: an additive score (exploitation + exploration) can hide severe imbalance (for example, 7 + 1 = 8 equals 4 + 4 = 8, although the two cases are entirely different). Run both the multiplicative and the absolute-difference models to check robustness.\n3. Ignoring the limited resources of SMEs: small and medium-sized enterprises cannot afford two separate structural units; mechanically applying structural ambidexterity to them can destroy their cash flow."
     },
     {
       "id": "ambiguous-temporal-precedence",
@@ -8955,7 +9013,9 @@
       "pitfalls_zh": "1. 忽视问卷设计中的锚定污染：在询问真实定量指标之前放置带数字提示的引导题（例如先问“您的收入是否高于某数额？”再问“您的实际收入是多少？”），会严重扭曲采集到的调查数据。\n2. 商业谈判中丧失先手定价权：在合同谈判或并购交易中，率先报价的一方往往确立了主导谈判走向的心理锚点；若被动应对则易承受重大财务损失。\n3. 将锚定效应简单归咎于信息匮乏：即便决策者面前摆有充分的客观统计数据，显眼视觉锚点的存在依然会使其估值决策出现系统性偏离。",
       "domain_tags_zh": [
         "认知心理学"
-      ]
+      ],
+      "benchmarks_en": "1. Anchoring Index (AI): ranges from 0 (no influence at all) to 1.0 (complete influence). In most economic and negotiation experiments, AI falls between **0.40 and 0.60** (40%–60% of the difference between anchors carries over directly into the final estimate).\n2. Expertise gives no immunity: Northcraft & Neale (1987) showed that experienced real estate agents are swayed by the listing price just as students are.\n3. Effect of warnings: telling participants in advance that 'this number is random' does little to weaken the anchoring effect.",
+      "pitfalls_en": "1. Overlooking anchoring in questionnaire design: placing a numeric cue before a quantitative question (for example, 'Do you think your income is above 50 million VND?' before 'What is your actual income?') distorts all the survey data collected.\n2. Losing a negotiation by letting the other side anchor first: in contract or M&A talks, whoever names the first price sets the psychological anchor for the whole table; a firm that only reacts can suffer large financial losses.\n3. Equating anchoring with a lack of information: even when participants have full, objective statistics in front of them, a salient visual anchor still pulls their valuation."
     },
     {
       "id": "anderson-darling-normality-test",
@@ -8996,7 +9056,9 @@
       "pitfalls_zh": "当样本量极大时（N > 1,000–5,000），安德森-达林检验（与 Shapiro-Wilk 检验类似）会变得过于敏感，即使分布偏离极其微小且不影响参数估计，也会拒绝 H0。在大样本情形下，作者必须结合偏度系数（Skewness 位于 [-2, +2] 区间内）和峰度系数（Kurtosis 位于 [-7, +7] 区间内）进行综合判断。",
       "domain_tags_zh": [
         "统计推断"
-      ]
+      ],
+      "benchmarks_en": "Null hypothesis H0: the sample data follow a normal distribution; H1: the data depart from normality. The A² statistic is adjusted for sample size n. Decision rule: if p-value < 0.05, reject H0 and conclude that the data are not normally distributed. Remedy in SEM: move from standard maximum likelihood to MLR (robust maximum likelihood) or use bootstrapping.",
+      "pitfalls_en": "With very large samples (N > 1,000–5,000), the Anderson-Darling test (like Shapiro-Wilk) becomes oversensitive and rejects H0 even when the departure from normality is tiny and does not affect estimation. With large samples, authors must also examine skewness (within [-2, +2]) and kurtosis (within [-7, +7])."
     },
     {
       "id": "anderson-darling-test",
@@ -9131,7 +9193,9 @@
       "pitfalls_zh": "1. 将原始数据误差误判为科学反常：草率宣称发现了“颠覆理论的悖论”，实则源于数据清洗不当、遗漏变量偏差（Omitted Variable Bias）或代码错误。\n2. 过早证伪理论（波普尔式幼稚证伪主义）：Kuhn 指出，若科学家像 Karl Popper 朴素证伪主义所主张的那样，一遇到反常就立刻抛弃理论，科学将陷入混乱，无法实现知识积累。\n3. 教条式固守旧范式：强行堆砌数十个毫无理论依据的控制变量，以掩盖核心理论模型在新现实面前已彻底失效的事实。",
       "domain_tags_zh": [
         "科学哲学"
-      ]
+      ],
+      "benchmarks_en": "1. Survival under replication: a genuine anomaly must be independently reproduced by several laboratories or across several independent datasets.\n2. Threat to core assumptions: the anomaly cannot be explained by adjusting peripheral parameters; it directly threatens the foundational propositions of the paradigm.\n3. Emergence of a new theory: according to Kuhn, an old paradigm is never rejected merely because anomalies appear; it is abandoned only when a replacement paradigm emerges.",
+      "pitfalls_en": "1. Confusing raw data error with a scientific anomaly: hastily announcing a 'theory-overturning paradox' that is really caused by dirty data, omitted variable bias or a coding error.\n2. Rejecting a theory too early (Popperian naivety): Kuhn argued that if scientists discarded a theory at the first anomaly, as naive falsificationism would have it, science would fall into chaos and never accumulate knowledge.\n3. Dogmatic conservatism: patching a model with dozens of unreasonable control variables to hide the fact that its core theory no longer fits reality."
     },
     {
       "id": "anonymity",
@@ -9492,7 +9556,9 @@
       "pitfalls_zh": "仅在一天内完成线上问卷收集便宣称不存在无回应偏差（此时根本没有可供检验的时间波次滞后）；或在重要人口统计变量的 t 检验中出现 p < 0.05 却刻意忽略不报。",
       "domain_tags_zh": [
         "调查研究严谨性"
-      ]
+      ],
+      "benchmarks_en": "Procedure: split the sample into two groups, early respondents (for example, the 75% of questionnaires collected in the first wave) and late respondents (the 25% collected after the reminder). Run independent t-tests for continuous variables and Chi-square tests for categorical ones (age, gender, firm size, revenue, main study variables). Criterion: ALL tests should give p-value > 0.05 (no statistically significant difference), which suggests that nonresponse bias is not a serious concern.",
+      "pitfalls_en": "Collecting an online survey in a single day and then claiming that there is no nonresponse bias (with no time lag between waves, there is nothing to test); ignoring and failing to report t-tests with p < 0.05 on important demographic variables."
     },
     {
       "id": "arrive-guidelines-20",
@@ -9537,7 +9603,9 @@
       "pitfalls_zh": "1. 偷换实验单元（伪重复谬误 / Pseudoreplication Fallacy）：对同一只小鼠采集 10 个组织切片，却在统计分析中报告样本量 N=10。这是严重违背观测独立性假设的伪重复错误。\n2. 忽略动物性别报告（性别偏倚 / Sex Bias）：为规避雌性激素波动而仅使用雄性小鼠，导致医学结论无法推广至占人类人口一半的女性群体。\n3. 形式主义勾选清单（Tick-box Compliance）：作者在提交给编辑部的 ARRIVE 清单中勾选“是”，但正文中却完全缺乏盲法或随机分配的具体描述。",
       "domain_tags_zh": [
         "报告规范"
-      ]
+      ],
+      "benchmarks_en": "1. Essential 10 compliance: in vivo studies submitted to journals such as Nature, Cell, The Lancet or PLOS are expected to report all 10 essential items.\n2. Compliance with the 3Rs of Russell & Burch (1959):\n - Replacement: show that animals cannot be replaced by cell culture or in silico models.\n - Reduction: use the minimum number of animals by optimizing statistical power.\n - Refinement: use the best available analgesia and care to minimize suffering.\n3. Experimental unit: state clearly whether the unit is the individual animal or the cage, to avoid inflating the degrees of freedom.",
+      "pitfalls_en": "1. Pseudoreplication fallacy: measuring 10 tissue slices from the same mouse but reporting a sample size of N=10 in the analysis. This serious error violates the assumption of independent observations.\n2. Failing to report the sex of the animals (sex bias): using only male mice to avoid hormonal variation leads to medical conclusions that cannot be generalized to women, half of the human population.\n3. Tick-box compliance: authors tick 'Yes' on the ARRIVE checklist sent to the journal while the paper itself says nothing about blinding or random allocation."
     },
     {
       "id": "article-influence-score-ais",
@@ -9582,7 +9650,9 @@
       "pitfalls_zh": "1. 论文层面的生态谬误（Ecological Fallacy）：将某篇具体论文的质量等同于其发表期刊的 AIS。发表在 AIS = 5.0 期刊上的论文可能无人引用（0 citations），而发表在 AIS = 0.8 期刊上的突破性论文可能收获数千次引用。\n2. 混淆 AIS 与原始 Eigenfactor 得分：原始 Eigenfactor 是反映总体规模的指标（期刊发文越多 EF 越大），而 AIS 是反映篇均影响强度的指标。\n3. 固定的 5 年时间窗口：对于社会科学或数学等思想需要 10 至 20 年才能达到影响巅峰的学科，AIS 的 5 年窗口仍可能低估其长期经典价值。",
       "domain_tags_zh": [
         "科学计量学"
-      ]
+      ],
+      "benchmarks_en": "1. Global reference point:\n - AIS = 1.00: the average article in the journal has exactly the world-average scholarly influence.\n - AIS > 1.00: above-average influence (for example, AIS = 2.50 means that each article in the journal has 2.5 times the influence of the average article worldwide).\n - AIS < 1.00: below-average influence.\n2. Elite quality tier:\n The world's leading journals (top-tier Q1 such as AER, QJE, MISQ, Nature and Science) typically reach AIS ≥ 3.00–15.00.\n3. National promotion and award criteria: many science foundations (such as Vietnam's NAFOSTED) and professorship councils prefer AIS to the raw JIF when assessing high-quality publications.",
+      "pitfalls_en": "1. Ecological fallacy at the article level: equating the quality of a specific article with the journal's AIS. An article in a journal with AIS = 5.0 may never be cited, while a breakthrough article in a journal with AIS = 0.8 may receive thousands of citations.\n2. Confusing AIS with the raw Eigenfactor Score: the raw Eigenfactor measures a journal's total size (the more articles published, the larger the score), whereas AIS measures average influence per article.\n3. Fixed five-year window: in the social sciences or mathematics, where ideas may need 10 to 20 years to reach peak influence, the five-year AIS window can still understate long-term classic value."
     },
     {
       "id": "article-processing-charge-apc",
@@ -9627,7 +9697,9 @@
       "pitfalls_zh": "1. 掠夺性期刊陷阱（Predatory Publishing Trap）：不法出版机构批量创建虚假期刊，承诺 3 天极速录用，只为骗取 300 至 800 美元的 APC，却不进行任何实质性的科学评审。\n2. “双重收费”现象（Double Dipping）：传统出版商既向高校图书馆收取高额订阅费，又向同一所高校的作者收取混合开放获取 APC。\n3. 结构性学术不平等（Structural Academic Inequality）：高昂的 APC（3,000–5,000 美元，相当于发展中国家青年学者一年的薪水）筑起了新的壁垒——过去是贫困学者买不起论文读，如今是贫困学者付不起版面费发。",
       "domain_tags_zh": [
         "学术出版"
-      ]
+      ],
+      "benchmarks_en": "1. Typical APC levels internationally:\n - Reputable mid-range Q1/Q2 journals: **1,500 to 3,500 USD** per article.\n - Elite journals (Nature Communications, Cell Reports, The Lancet Global Health): up to **5,000 to 11,500 USD** per article.\n2. Waiver policy: reputable publishers (such as PLOS and BioMed Central) are expected to waive 100% of the APC for researchers from Research4Life Group A countries and 50% for Group B.\n3. Editorial independence: peer review must be completely separate from billing; reviewers must not know whether the author has requested an APC waiver.",
+      "pitfalls_en": "1. Predatory publishing trap: sham publishers set up hundreds of fake journals and promise peer review in 3 days, only to collect APCs of 300 to 800 USD without any real scientific assessment.\n2. Double dipping: traditional publishers collect millions of USD in library subscriptions and then charge hybrid APCs to researchers at the same university.\n3. Structural academic inequality: very high APCs (3,000–5,000 USD, comparable to a year's salary for a junior lecturer in some developing countries) build a new wall. Researchers with few resources once could not afford to read articles; now they cannot afford to publish them."
     },
     {
       "id": "arts-and-humanities-citation-index-ahci",
@@ -9672,7 +9744,9 @@
       "pitfalls_zh": "1. 将自然科学引用标准生搬硬套至 AHCI：要求哲学或历史学教授拥有与生物医学教授相同的 H 指数或总被引次数，是无视人文学科引文频次普遍低 10 至 20 倍这一事实的计量误用。\n2. 忽视学术专著（Monograph Neglect）：AHCI 主要索引期刊论文；若仅凭 AHCI 论文数量评价人文学者而忽视由牛津、剑桥、哈佛等顶尖大学出版社出版的专著，将造成严重不公。\n3. 翻译与本土化壁垒：若未能将本土历史或文学议题提升至全球比较理论对话的高度，相关研究往往难以进入 AHCI 视野。",
       "domain_tags_zh": [
         "学术索引"
-      ]
+      ],
+      "benchmarks_en": "1. Academic standing: most leading universities recognize publication in an AHCI-indexed journal as a mark of excellence in the humanities.\n2. Cited half-life: while technology fields have cited half-lives of < 5 years, AHCI journals often have cited half-lives of **> 10 years** (many works reach their citation peak 15 to 20 years after publication).\n3. English versus other languages: unlike SCIE, which is dominated almost entirely by English, AHCI retains a significant share of prestigious journals published in French, German, Spanish or Italian, which helps to preserve local cultural identity.",
+      "pitfalls_en": "1. Imposing natural science citation standards on AHCI: expecting a professor of philosophy or history to match the h-index or citation counts of a biomedical professor is bibliometrically naive, because citation frequency in the humanities is 10 to 20 times lower.\n2. Monograph neglect: AHCI mainly indexes periodicals; judging a humanities scholar only by AHCI articles while ignoring monographs from renowned university presses (Oxford, Cambridge, Harvard) is a serious injustice.\n3. Translation and localization barriers: in-depth studies of national history or literature written in Vietnamese rarely enter AHCI unless they are framed within global comparative theoretical debates."
     },
     {
       "id": "ask-the-same-question-asq-vs-ask-different-questions-adq",
@@ -9720,7 +9794,9 @@
       "domain_tags_zh": [
         "问卷设计",
         "总调查误差"
-      ]
+      ],
+      "benchmarks_en": "1. Translation standard: never rely on back-translation by a single translator alone; use the TRAPD procedure of the European Social Survey.\n2. Scalar invariance: the MGCFA model must reach scalar invariance (p > 0.05 or Δ CFI < 0.01) before country means can be compared directly.\n3. Harmonization coverage: the ADQ procedure must allow at least 95% of the population groups in each country to be converted to the international standard scale.",
+      "pitfalls_en": "1. Linguistic literalism: believing that a word-for-word translation (ASQ) guarantees objectivity. Translating an English idiom literally into Vietnamese can produce an obscure or absurd question for local respondents.\n2. Comparing means before scalar invariance is reached: the most common error in cross-national dissertations is running ANOVA or t-tests on satisfaction scores for Vietnam and the United States when the CFA model has reached only metric invariance; this leads to seriously wrong conclusions about cultural differences.\n3. Poor data harmonization in ADQ: merging non-equivalent categories into one group for a regression erases important institutional features of each country."
     },
     {
       "id": "assent-vs-consent",
@@ -9812,7 +9888,9 @@
       "pitfalls_zh": "1. 机械的社会还原论（Sociological Reductionism）：断言“社会不过是个体的简单加总”，彻底抹杀了组织文化、法律制度、网络结构与涌现特征（Emergent properties）的作用。\n2. 对分层数据强行使用混合 OLS 回归：忽略嵌套结构（如学生嵌套于班级、分支机构嵌套于银行）会导致标准误被严重低估，从而虚高夸大统计显著性。\n3. 混淆原子谬误与生态谬误：生态谬误是由群体数据推断个体；原子谬误是由个体数据推断群体。两者均源于未能有效剥离不同的分析层次。",
       "domain_tags_zh": [
         "方法论谬误"
-      ]
+      ],
+      "benchmarks_en": "1. Intraclass correlation coefficient (ICC):\n - If ICC > 0.05 (more than 5% of total variance lies at the group level), a multilevel model (HLM) is required; ordinary pooled OLS violates the independence assumption and leads to the atomistic fallacy.\n2. Balanced multilevel sampling: at least 30 to 50 level-2 clusters with at least 10 to 30 observations each (the 30/30 or 50/20 rule of Hox, 2010).\n3. Separate within and between coefficients: the individual-level (β_W) and group-level (β_B) coefficients can differ in size and even have opposite signs (Simpson's paradox).",
+      "pitfalls_en": "1. Mechanical simplification of social phenomena (sociological reductionism): claiming that 'society is nothing but the sum of individuals'. This view erases the role of organizational culture, law, network structure and emergent properties.\n2. Running pooled OLS on hierarchical data: ignoring nesting (for example, students within classes or branches within banks) seriously underestimates standard errors and spuriously inflates statistical significance.\n3. Equating the atomistic fallacy with the ecological fallacy: the ecological fallacy draws inferences about individuals from group data; the atomistic fallacy draws inferences about groups from individual data. Both fail because they do not separate the levels of analysis."
     },
     {
       "id": "audiovisual-materials",
@@ -11390,7 +11468,9 @@
       "pitfalls_zh": "1. 对先验分布选择高度敏感（Prior Sensitivity）：相较于后验分布，贝叶斯因子对先验设定更为敏感。若设置过于宽泛平坦的无信息先验（vague prior），贝叶斯因子会自动过度惩罚复杂模型（Jeffreys-Lindley悖论）。必须报告先验敏感性分析图。\n2. 混淆 BF_10 与后验概率 P(H₁|D)：贝叶斯因子仅为证据更新倍数（赔率乘数）；仅当两个模型的先验概率相等（P(M₁) = P(M₀) = 0.5）时，BF_10 才直接等于后验概率之比。\n3. 复杂模型中的积分计算困难：在复杂的分层非线性模型中，若未采用先进的MCMC算法（如JASP软件或R包 brms / BayesFactor），边际似然积分容易出现数值误差。",
       "domain_tags_zh": [
         "贝叶斯假设检验"
-      ]
+      ],
+      "benchmarks_en": "1. Evidence categories following Kass & Raftery (1995) / Lee & Wagenmakers (2013):\n - BF_10 ∈ [1, 3]: anecdotal evidence (very weak / inconclusive).\n - BF_10 ∈ [3, 10]: moderate evidence.\n - BF_10 ∈ [10, 30]: strong evidence.\n - BF_10 ∈ [30, 100]: very strong evidence.\n - BF_10 > 100: decisive evidence.\n2. Evidence in favor of the null hypothesis (H₀):\n When BF_01 > 10, the data provide strong evidence for the absence of a treatment effect (rather than merely 'no effect was found', the only reading that p > 0.05 allows).\n3. Behavior in large samples: as N grows without bound, the Bayes factor converges consistently on the true model, whereas a fixed p < 0.05 threshold keeps flagging ever smaller deviations from H₀.",
+      "pitfalls_en": "1. High prior sensitivity: the Bayes factor is far more sensitive to the choice of prior than the posterior distribution is. With a very wide, vague prior, it penalizes the more complex model excessively (the Jeffreys-Lindley paradox). A prior sensitivity plot must be reported.\n2. Equating BF_10 with the posterior probability P(H₁|D): the Bayes factor is only an evidence ratio (an odds multiplier); it equals the posterior odds only when the two models have equal prior probabilities (P(M₁) = P(M₀) = 0.5).\n3. Difficulty of computing integrals for complex models: in complex nonlinear hierarchical models, the marginal likelihood integral can fail numerically unless advanced MCMC methods are used (for example, through JASP or the R packages `brms`/`BayesFactor`)."
     },
     {
       "id": "bayesian-credible-interval",
@@ -11435,7 +11515,9 @@
       "pitfalls_zh": "1. 后验分布严重偏斜时误用ETI：若后验分布存在长尾或多峰形态，ETI会纳人一侧概率密度极低的尾部点，同时排除另一侧高密度点。在非对称分布下必须采用HPDI。\n2. 忽略强信息先验（Informative Priors）的影响：过于狭窄的先验会将可信区间拉向研究者的先入之见，必须执行先验敏感性分析。\n3. 将HPDI误解为未来数据的预测区间：可信区间刻画的是参数不确定性（Parameter Uncertainty），而非新观测数据 Y_new 的后验预测区间（Posterior Predictive Interval）。",
       "domain_tags_zh": [
         "贝叶斯推断"
-      ]
+      ],
+      "benchmarks_en": "1. Standard probability level: the **95% credible interval** is most common; in modern exploratory Bayesian work (McElreath, 2020), the **89% HPDI** is often preferred to reduce random simulation error in the tails.\n2. MCMC diagnostics: the Gelman-Rubin statistic must be R̂ < 1.01 (or ≤ 1.05) and the effective sample size (ESS) > 1,000 before a credible interval is extracted.\n3. Comparison with the frequentist CI: with a flat, noninformative (uniform) prior, the Bayesian ETI can coincide numerically with the classical OLS confidence interval, but it allows a direct probability interpretation.",
+      "pitfalls_en": "1. Using an ETI when the posterior is highly skewed: with a long tail or several modes, the ETI includes points of very low density on one side and excludes points of high density on the other. Use the HPDI for asymmetric distributions.\n2. Ignoring the influence of strongly informative priors: a prior that is too narrow can pull the credible interval toward the researcher's initial beliefs; a prior sensitivity analysis is required.\n3. Misreading the HPDI as a prediction interval: a credible interval expresses parameter uncertainty; it is not the posterior predictive interval for a new observation Y_new."
     },
     {
       "id": "bayesian-inference-paradigm",
@@ -11717,7 +11799,9 @@
       "pitfalls_zh": "1. 先采集数据后补办伦理审批（Post-hoc IRB Application）：完成问卷调查或实验后再提交伦理申请属严重违规，会被立即拒审并禁止发表。\n2. 隐瞒敏感问题引发的心理风险：误认为只有生理风险才需申报；实际上，涉及过往创伤、性侵经历或自杀倾向的提问若无配套心理援助机制，可能对受试者造成严重心理创伤。\n3. 过高报酬演变为经济胁迫（Undue Inducement）：向贫困或失业群体支付过高报酬以诱导其参与高风险实验，违背了“尊重个人”原则。",
       "domain_tags_zh": [
         "研究伦理"
-      ]
+      ],
+      "benchmarks_en": "1. IRB operating standard: all research involving human participants must obtain ethics committee approval (an IRB approval number) before the first data are collected.\n2. Consent form: it must be written in plain language (about an eighth-grade reading level) and state the purpose, the risks, the right to withdraw at any time without penalty, and carry the participant's signature.\n3. Data confidentiality: identifiers must be coded and data stored securely in line with HIPAA / GDPR.",
+      "pitfalls_en": "1. Post-hoc IRB application: running the survey or experiment first and applying for ethics approval afterwards breaches research regulations and will be rejected; the paper may become unpublishable.\n2. Concealing the psychological risk of sensitive questions: assuming that only physical risk needs to be reported. Asking about past trauma, sexual abuse or suicidal thoughts can cause serious psychological harm if no support is provided.\n3. Undue inducement: paying poor or unemployed people so much that they accept dangerous trials violates the principle of Respect for Persons."
     },
     {
       "id": "berksons-bias-berksons-fallacy",
@@ -12228,7 +12312,9 @@
       "pitfalls_zh": "1. 强行将大五人格数据套入严格CFA独立结构模型（Strict CFA悖论）：由于人格特质之间天然存在细微交互，传统CFA将交叉载荷强制约束为0会导致CFI、TLI等拟合指标严重恶化。Hopwood与Donnellan（2010）及Marsh等（2014）强烈建议改用探索性结构方程模型（ESEM）检验大五人格结构。\n2. 招聘情境中的作假偏倚（Faking Good）：求职者在测评时往往刻意提高尽责性得分、压低神经质得分；需引入测谎量表（Lie scale / 社会期许量表）或迫选式题目（Forced-choice format）加以控制。\n3. 将外向性等同于实质领导力：Adam Grant（2011）的研究指出，当下属具备高度主动性和创造力时，内向型领导者（Introverted leaders）往往能带来更高的团队绩效。",
       "domain_tags_zh": [
         "人格心理学"
-      ]
+      ],
+      "benchmarks_en": "1. Predictive power for job performance (Barrick & Mount, 1991 meta-analysis):\n - Conscientiousness is the only trait with a consistently positive correlation with job performance across all occupations (r ≈ 0.22–0.30, p < 0.001).\n - Extraversion is a good predictor of performance in sales and management.\n2. Scale reliability: the BFI-2 subscales must reach Cronbach's α ≥ 0.80 and McDonald's ω ≥ 0.80.\n3. Long-term stability: Big Five scores are substantially heritable (40%–50% of variance is genetic) and remain very stable throughout adulthood (rank-order stability r > 0.60 after 10 years).",
+      "pitfalls_en": "1. Forcing Big Five data into a strict independent-cluster CFA: because personality traits interact in subtle ways, fixing all cross-loadings to 0 in a traditional CFA sharply lowers fit indices (CFI, TLI). Hopwood & Donnellan (2010) and Marsh et al. (2014) recommend ESEM (exploratory structural equation modeling) for testing the Big Five structure.\n2. Faking good in personnel selection: job applicants who take a Big Five test tend to raise their conscientiousness scores and lower their neuroticism scores; use a lie/social desirability scale or a forced-choice format.\n3. Equating extraversion with real leadership ability: research by Adam Grant (2011) indicates that introverted leaders achieve higher performance when their subordinates are proactive."
     },
     {
       "id": "binomial-distribution",
@@ -13618,7 +13704,9 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "benchmarks_en": "1. Acceptable thresholds in online surveys:\n - Standard academic surveys: the break-off rate should be **< 10%–15%**.\n - Surveys longer than 20 minutes: the break-off rate often jumps to an alarming **> 30%–50%** without adequate financial incentives.\n2. Optimal length of web/mobile questionnaires (Galesic & Bosnjak, 2009):\n The ideal completion time is **10 to 13 minutes**; after minute 15, break-offs rise steeply.\n3. Attrition bias test: run a Chi-square test comparing the demographics of completers and drop-outs; if p < 0.05, apply post-stratification weighting.",
+      "pitfalls_en": "1. Misleading progress bar: a bar that leaps ahead at the start (from 0% to 80% after 5 questions) and then crawls makes respondents feel deceived, and they leave in frustration.\n2. Strict forced-response trap: requiring an answer before the respondent can move to the next page. When people meet a question that they cannot or do not want to answer, and cannot skip it, they simply close the browser.\n3. Not testing on mobile devices: a questionnaire that looks good on a laptop but has a broken layout and tiny text on a phone can make 80% of mobile users quit on the first page."
     },
     {
       "id": "breusch-godfrey-lm-test",
@@ -20243,7 +20331,8 @@
       "pitfalls_zh": "导致初审拒稿的常见方法论陷阱：\n1. 隐瞒分配隐藏：将随机序列生成（如计算机生成随机数）与分配隐藏（如按顺序编号的不透明密封信封SNOSE或中央网络药房系统）混为一谈。未报告分配隐藏会触发严重偏倚风险警示。\n2. 悄然剔除失访者：仅基于完成试验的患者计算百分比，掩盖可能破坏随机化平衡的高流失率。\n3. 未经规划的次要终点调包：因预注册的主要终点未能达到统计显著性（p > 0.05），而将次要结果当作主要试验目标予以报告。",
       "domain_tags_zh": [
         "实验方法论"
-      ]
+      ],
+      "benchmarks_en": "The CONSORT 2010 checklist contains 25 standard items (Schulz, Altman, & Moher, 2010) together with a participant flow diagram (CONSORT Flow Diagram). It has been updated in CONSORT 2025 (Hopewell et al., 2025)."
     },
     {
       "id": "consort-2010-statement",
@@ -20289,7 +20378,8 @@
       "pitfalls_zh": "常见的审查与同行评议缺陷：\n1. 未解释随机化后排除原因：将已完成随机化但未服药的受试者直接从流程图中删除，违背意向性分析（ITT）原则。\n2. 含糊的“双盲”宣称：仅声称试验为“双盲”，而未明确说明究竟是谁被设盲（受试者、医护人员、结果评估者还是数据分析师）。\n3. 隐瞒试验后主要终点调包：发现阴性结果后更改主要终点指标，且未披露该修改与预注册临床试验方案之间的不一致。",
       "domain_tags_zh": [
         "报告指南"
-      ]
+      ],
+      "benchmarks_en": "Publishing compliance benchmarks (Schulz et al., 2010; Moher et al., 2010):\n- Flow Diagram Granularity: The CONSORT 2010 flow diagram must explicitly record exact numbers of participants excluded at screening, subdivided into: not meeting inclusion criteria, declined to participate, and other reasons.\n- Blinding Specificity (Item 11b): Studies must describe the similarity of treatment characteristics (taste, smell, color, tactile feel, administration route) that maintained blinding between active and placebo arms.\n- Harms Reporting (Item 19): Transparent, non-selective reporting of all adverse events and unintended consequences across all groups. Note: The CONSORT statement has been updated to CONSORT 2025 (Hopewell et al., 2025), which strengthens transparency on preregistration and open data sharing."
     },
     {
       "id": "constant-comparative-inquiry",
@@ -21378,7 +21468,9 @@
       "pitfalls_zh": "• 将定性数据仅作点缀装饰：整篇论文以定量分析为主，仅随意附带一两句访谈引语却号称会聚设计。\n• 缺乏概念兼容性：定量问卷询问概念 A，而定性访谈却围绕概念 B 展开，导致会聚对照毫无意义。\n• 回避分歧数据分析：当两个分支结论冲突时，研究者仓促删去定性发现以维护统计模型表面上的一致性。",
       "domain_tags_zh": [
         "混合方法设计"
-      ]
+      ],
+      "benchmarks_en": "• Linked parallel sampling: although sample sizes differ (large N for QUAN, small N for QUAL), qualitative interviewees should ideally be drawn from the same population as the quantitative survey sample.\n• Integrated joint display: publish a multi-column table with Column 1 (variable/concept), Column 2 (quantitative statistical result), Column 3 (qualitative evidence quote) and Column 4 (degree of convergence/divergence).\n• Rigorous handling of contradictory findings: do not hide the data when the quantitative strand says 'Yes' and the qualitative strand says 'No'; explain why they diverge.",
+      "pitfalls_en": "• Using qualitative data as decoration: the whole paper is quantitative, with one or two random interview quotes added for illustration and then labeled a convergent design.\n• Lack of conceptual correspondence: the questionnaire asks about concept A while the interviews ask about concept B, which makes any comparison meaningless.\n• Skipping the analysis of divergent findings: when the two strands conflict, the researcher hastily drops the qualitative data to protect the statistical model."
     },
     {
       "id": "conversation-analysis-garfinkel-sacks",
@@ -25617,7 +25709,9 @@
       "pitfalls_zh": "在有向网络中混淆入度与出度，导致误读权力关系方向或知识流动方向；仅凭局部的度中心性就对节点在全网中的全局影响力（global reach）下结论。",
       "domain_tags_zh": [
         "网络科学"
-      ]
+      ],
+      "benchmarks_en": "SNA reporting standards: (1) report both raw and normalized values; (2) examine the degree distribution, distinguishing random networks (Poisson distribution) from scale-free networks (power law P(k) ~ k^-γ); (3) combine with other measures such as betweenness centrality and closeness centrality for a complete picture.",
+      "pitfalls_en": "Confusing in-degree with out-degree in directed networks, which reverses the interpretation of power relations or knowledge flows; using degree centrality, a local measure, to draw conclusions about a node's global reach across the whole network."
     },
     {
       "id": "degree-of-problem-crystallization",
@@ -26473,7 +26567,9 @@
       "pitfalls_zh": "在缺乏哲学反思的情况下随意混用多种方法，陷入方法论混乱（折中主义/草率研究）；回避或忽视定性与定量结果之间的矛盾，而非运用辩证思维加以解码。",
       "domain_tags_zh": [
         "混合方法哲学"
-      ]
+      ],
+      "benchmarks_en": "Standards for advanced MMR: (1) state the dialectical philosophy clearly in the ontology and epistemology sections; (2) report a joint display that analyzes similarities and differences between the two data strands; (3) explain in depth why disagreement between qualitative and quantitative findings enriches the theory.",
+      "pitfalls_en": "Falling into methodological chaos (eclecticism / sloppy research) by combining methods arbitrarily without philosophical reflection; ignoring contradictions between qualitative and quantitative findings instead of using dialectical thinking to interpret them."
     },
     {
       "id": "dickey-fuller-test-df",
@@ -29206,7 +29302,9 @@
       "pitfalls_zh": "• 嵌套分支被过度轻视：草率执行质性分支，将其沦为缺乏规范收集与编码流程的附录。\n• 干扰或扭曲实验干预：临床试验期间进行的质性访谈可能意外引发霍桑效应（Hawthorne effect），导致对照组失真。\n• 缺乏发现整合：将定量实验结果与质性访谈结果割裂呈现，缺乏交叉对话。",
       "domain_tags_zh": [
         "混合方法设计"
-      ]
+      ],
+      "benchmarks_en": "• Define the primary and supporting roles clearly: the primary design (an experiment or large-scale evaluation) keeps its integrity and independence.\n• Separate embedded research question: the supporting strand must address a specific additional aim that does not duplicate the main aim of the primary strand.\n• Integration in the discussion: the report must connect the embedded data to explain why the intervention succeeded or failed.",
+      "pitfalls_en": "• Treating the embedded strand carelessly: running the qualitative strand superficially, as an appendix without proper data collection or coding procedures.\n• Disrupting or biasing the experimental intervention: qualitative interviews during a clinical trial can unintentionally produce a Hawthorne effect that distorts the control group.\n• Failing to integrate findings: presenting trial results in one place and interview results in another, with no dialogue between them."
     },
     {
       "id": "emerald-insight",

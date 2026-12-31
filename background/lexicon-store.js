@@ -54,7 +54,7 @@
       (t) => t.term.toLowerCase() === qLower || t.id === qLower || (t.vietnamese && t.vietnamese.toLowerCase() === qLower)
     );
     if (exactTerm) {
-      return { type: 'methodology', data: exactTerm };
+      return { type: 'methodology', data: exactTerm, source: sourceLabel(exactTerm.apa_reference) };
     }
 
     const partialTerm = terms.find((t) => {
@@ -62,7 +62,7 @@
       return termLower.includes(qLower) || qLower.includes(termLower);
     });
     if (partialTerm && Math.abs(partialTerm.term.length - qLower.length) <= 5) {
-      return { type: 'methodology', data: partialTerm };
+      return { type: 'methodology', data: partialTerm, source: sourceLabel(partialTerm.apa_reference) };
     }
 
     // Tầng 3: Từ vựng học thuật AWL
@@ -86,7 +86,29 @@
     return { type: 'fallback', data: { query } };
   }
 
-  const api = { buildLexicon, loadLexicon, lookup };
+  // Rút gọn trích dẫn APA thành "Tác giả (năm)" để ghi nguồn trên thẻ tra cứu.
+  function sourceLabel(apaReference) {
+    const match = (apaReference || '').match(/^(.*?)\s*\((\d{4}|n\.d\.)/s);
+    if (!match) return '';
+    const authors = match[1].replace(/\s*\((?:Eds?|Hrsg)\.\)\.?$/, '').trim();
+    const surnames = [...authors.matchAll(/([^,&]+?),\s*\p{Lu}[\p{L}'’]{0,2}\.(?:[\s-]?\p{Lu}[\p{L}'’]{0,2}\.)*/gu)].map((m) =>
+      m[1].replace(/^[\s.…]+/, '').trim()
+    );
+    const isEtAl = /\.\.\.|…|et al/.test(authors);
+    let name;
+    if (surnames.length === 0) name = authors.replace(/\.$/, '');
+    else if (surnames.length > 2 || isEtAl) name = `${surnames[0]} et al.`;
+    else name = surnames.join(' & ');
+    return name ? `${name} (${match[2]})` : '';
+  }
+
+  // Thuật ngữ có trên kho trực tuyến nhưng chưa có trong bản đang cài.
+  function newTerms(localIndex, remoteIndex) {
+    const known = new Set(localIndex.map((t) => t.slug));
+    return remoteIndex.filter((t) => t.slug && !known.has(t.slug));
+  }
+
+  const api = { buildLexicon, loadLexicon, lookup, sourceLabel, newTerms };
   root.ResearchLexicon = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof self !== 'undefined' ? self : globalThis);
