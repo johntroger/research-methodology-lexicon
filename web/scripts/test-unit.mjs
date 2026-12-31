@@ -892,7 +892,8 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
       assert.ok(art.keywords[lang].split(",").length >= 5 && art.revisionNote[lang], art.slug);
       for (const ref of art.keyReferences) {
         assert.ok(ref.cite && ref.apa && ref.url?.startsWith("https://"), art.slug);
-        assert.ok(!/\b(?:undefined|null)\b/.test(ref.apa), ref.apa);
+        // "null results" is a legitimate phrase in published research titles.
+        assert.ok(!/\b(?:undefined|null(?! results\b))\b/.test(ref.apa), ref.apa);
         assert.ok(body.includes(ref.cite), `Unused citation ${ref.cite} in ${art.slug} (${lang})`);
       }
       for (const match of body.matchAll(/\(([^()]*, (?:\d{4}[a-z]?|n\.d\.(?:-[a-z])?))\)/g)) {

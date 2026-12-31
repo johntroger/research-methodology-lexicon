@@ -25,6 +25,7 @@ import GlossaryLink from "@/components/GlossaryLink";
 import { planArticleLinks } from "@/lib/academy/article-links";
 import type { TriText } from "@/lib/academy/academy-types-roadmap";
 import { useLanguage } from "@/lib/i18n";
+import { ReadingForestPlot } from "./ReadingForestPlot";
 import {
   AI_RESEARCH_ARTICLES,
   LEVEL_LABELS,
@@ -303,6 +304,7 @@ export default function AiArticleReaderView({
                       {renderParagraph(p)}
                   </p>
                 ))}
+                {sec.id === "study-22-5" && <ReadingForestPlot />}
                 {sec.calloutRule && (
                   <div className="p-4 rounded-xl bg-[#0B1F3F] text-sky-100 border border-slate-800 text-xs sm:text-sm leading-relaxed">
                     <strong className="text-amber-300 block mb-1 font-sans uppercase tracking-wider text-[11px]">
