@@ -120,6 +120,24 @@ test("dictionary citations: well-formed DOIs, none from the known-wrong list", (
   assert.deepEqual(problems, []);
 });
 
+test("dictionary citations: no reference known not to exist, no stray Cyrillic", () => {
+  const { titles } = JSON.parse(fs.readFileSync(path.join(__dirname, "known-wrong-references.json"), "utf8"));
+  const { terms } = JSON.parse(
+    fs.readFileSync(path.join(WEB_ROOT, "public", "data", "methodology_terms.json"), "utf8")
+  );
+  const problems = [];
+  for (const t of terms) {
+    for (const field of ["apa_reference", "seminal_citation", "expert_notes"]) {
+      const text = t[field] || "";
+      for (const title of titles) {
+        if (text.toLowerCase().includes(title.toLowerCase())) problems.push(`${t.id}.${field}: "${title}"`);
+      }
+      if (/\p{Script=Cyrillic}/u.test(text)) problems.push(`${t.id}.${field}: Cyrillic characters`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
 test("dictionary-links.ts & inline GlossaryLink: 100% of linked slugs exist in lexicon_index.json", () => {
   const litePath = path.join(WEB_ROOT, "public", "data", "lexicon_index.json");
   const linksPath = path.join(WEB_ROOT, "src", "lib", "dictionary-links.ts");
