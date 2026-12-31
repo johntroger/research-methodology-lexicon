@@ -361,6 +361,10 @@ body {
   color: #16a34a;
 }
 
+.sync-msg-error {
+  color: #b91c1c;
+}
+
 /* Modal */
 .modal-backdrop {
   position: absolute;

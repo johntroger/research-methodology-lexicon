@@ -282,7 +282,7 @@
           </div>
         </div>
         <div class="lexicon-footer">
-          <span class="lexicon-source-tag">Nguồn: Chuẩn Scopus / Hair et al.</span>
+          <span class="lexicon-source-tag" title="${escapeHTML(d.expert_notes)}">${escapeHTML(d.expert_notes)}</span>
           <button class="lexicon-copy-btn" data-copy="${escapeHTML(d.acronym)} - ${escapeHTML(d.full_name)}: ${escapeHTML(d.vietnamese)}">
             <svg viewBox="0 0 24 24"><path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/></svg>
             Sao chép
@@ -350,7 +350,7 @@
           }
         </div>
         <div class="lexicon-footer">
-          <span class="lexicon-source-tag" title="${escapeHTML(d.apa_reference)}">Nguồn: Creswell (2023)</span>
+          <span class="lexicon-source-tag" title="${escapeHTML(d.apa_reference)}">Nguồn: ${escapeHTML(result.source || d.apa_reference)}</span>
           <button class="lexicon-copy-btn" data-copy-apa="${escapeHTML(d.apa_reference)}" title="Sao chép trích dẫn APA 7th">
             <svg viewBox="0 0 24 24"><path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/></svg>
             Copy APA 7th

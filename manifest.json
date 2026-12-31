@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Research Methodology Lexicon (Anh - Việt)",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Từ điển thuật ngữ Phương pháp Nghiên cứu Khoa học (Song ngữ Anh - Việt) tra cứu tức thì khi đọc tài liệu Word & PDF.",
   "permissions": [
     "storage",

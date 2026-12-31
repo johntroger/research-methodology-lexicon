@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const tLower = item.term.toLowerCase();
         return !termNames.has(tLower) && !allAcronyms[item.term.toUpperCase()] && !allAWL[tLower];
       });
+      document.getElementById('installed-term-count').textContent = `${allTerms.length} thuật ngữ`;
       isLoaded = true;
       renderResults();
     })
@@ -43,18 +44,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Load settings from Chrome Storage
   chrome.storage.local.get(
-    ['trigger_mode', 'data_version'],
+    ['trigger_mode'],
     (data) => {
       // Settings: set active radio button
       const triggerMode = data.trigger_mode || 'pin';
       const radio = document.querySelector(`input[name="trigger_mode"][value="${triggerMode}"]`);
       if (radio) radio.checked = true;
-
-      // Version
-      const versionElem = document.getElementById('current-data-version');
-      if (versionElem && data.data_version) {
-        versionElem.textContent = data.data_version;
-      }
     }
   );
 
@@ -107,18 +102,48 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   });
 
-  // Check Sync with Firebase Button
+  // So sánh từ điển đang cài với bản mới nhất trên GitHub
+  const REPO = 'johntroger/research-methodology-lexicon';
   const syncBtn = document.getElementById('check-sync-btn');
   const syncMsg = document.getElementById('sync-status-msg');
-  if (syncBtn) {
-    syncBtn.addEventListener('click', () => {
-      syncBtn.textContent = 'Đang kiểm tra...';
-      setTimeout(() => {
-        syncBtn.textContent = 'Kiểm tra từ mới';
-        syncMsg.textContent = '✓ Dữ liệu của bạn đã được cập nhật phiên bản mới nhất từ Creswell (2023).';
-      }, 1000);
-    });
-  }
+  const showSyncMessage = (text, isError) => {
+    syncMsg.textContent = text;
+    syncMsg.classList.toggle('sync-msg-error', Boolean(isError));
+  };
+  syncBtn.addEventListener('click', async () => {
+    syncBtn.disabled = true;
+    syncBtn.textContent = 'Đang kiểm tra...';
+    showSyncMessage('');
+    try {
+      const [local, res] = await Promise.all([
+        ResearchLexicon.loadLexicon(),
+        fetch(`https://raw.githubusercontent.com/${REPO}/main/data/search_index.json`, {
+          cache: 'no-cache',
+          signal: AbortSignal.timeout(20000)
+        })
+      ]);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const added = ResearchLexicon.newTerms(local.searchIndex, (await res.json()).terms);
+      if (added.length === 0) {
+        showSyncMessage('✓ Bản đang cài đã có đủ các thuật ngữ mới nhất.');
+      } else {
+        const sample = added.slice(0, 3).map((t) => t.term).join(', ');
+        showSyncMessage(`Có ${added.length} thuật ngữ mới (${sample}${added.length > 3 ? '…' : ''}). `);
+        const link = document.createElement('a');
+        link.href = `https://github.com/${REPO}`;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Tải bản mới của tiện ích';
+        syncMsg.append(link);
+      }
+    } catch (err) {
+      console.error('[Research Lexicon] Update check failed:', err);
+      showSyncMessage('Không kiểm tra được. Vui lòng xem lại kết nối mạng rồi thử lại.', true);
+    } finally {
+      syncBtn.disabled = false;
+      syncBtn.textContent = 'Kiểm tra từ mới';
+    }
+  });
 
   // Close Detail Modal
   modalCloseBtn.addEventListener('click', () => {

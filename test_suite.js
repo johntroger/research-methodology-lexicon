@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { buildLexicon, lookup } = require('./background/lexicon-store.js');
+const { buildLexicon, lookup, sourceLabel, newTerms } = require('./background/lexicon-store.js');
 
 let passedTests = 0;
 let totalTests = 0;
@@ -57,6 +57,7 @@ assert(
   extensionSources.every((src) => !/storage\.local\.set\(\s*\{[^}]*cached_/.test(src)),
   'Không ghi kho từ điển vào chrome.storage.local'
 );
+assert(!/Nguồn: (Creswell|Chuẩn Scopus)/.test(extensionSources[1]), 'Thẻ tra cứu không ghi cứng một nguồn cho mọi mục');
 const webResources = manifest.web_accessible_resources.flatMap((entry) => entry.resources);
 assert(webResources.includes('content/content.css'), 'content.css được phép nạp vào thẻ tra cứu trên trang web');
 
@@ -162,6 +163,14 @@ assert(find('empirical').type === 'awl', 'Nhận diện đúng "empirical" là T
 assert(find('This study investigates the mediating role of organizational culture.').type === 'sentence', 'Nhận diện đúng câu dài là Dịch đoạn văn');
 
 assert(find('ODD & ODD+D Protocol for Agent-Based Modeling').data.id === 'odd-protocol-abm', 'Tra được mục từ từng bị mất tên (ODD Protocol)');
+assert(find('Healthy Worker Effect').source === 'McMichael (1976)', 'Thẻ tra cứu ghi đúng nguồn của từng thuật ngữ');
+assert(sourceLabel('van Aken, J. E., & Romme, A. G. L. (2009). X.') === 'van Aken & Romme (2009)', 'Rút gọn đúng nguồn có hai tác giả');
+assert(sourceLabel('Hair, J. F., Hult, G. T. M., Ringle, C. M., & Sarstedt, M. (2022). X.') === 'Hair et al. (2022)', 'Rút gọn đúng nguồn có nhiều tác giả');
+assert(sourceLabel('IEEE. (2024). X.') === 'IEEE (2024)', 'Rút gọn đúng nguồn là tổ chức');
+const unlabeled = terms.filter((t) => !sourceLabel(t.apa_reference)).map((t) => t.id);
+assert(unlabeled.length === 0, `Mọi thuật ngữ đều có nhãn nguồn (thiếu: ${unlabeled.length})`);
+assert(newTerms(lexicon.searchIndex, lexicon.searchIndex).length === 0, 'Bản mới nhất không báo có từ mới');
+assert(newTerms(lexicon.searchIndex.slice(5), lexicon.searchIndex).length === 5, 'Bản cũ báo đúng số từ còn thiếu');
 assert(find('constructor').type !== 'awl', 'Từ trùng tên thuộc tính JavaScript không bị nhận nhầm là mục từ');
 
 // ----------------------------------------------------
