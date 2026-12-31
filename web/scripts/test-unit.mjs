@@ -981,12 +981,25 @@ test("research-academy (/hoc-vien): 7 modules, 24 books + 12 OER, rubric=100, ve
     assert.ok(!vnRe.test(book.bibtex) && !cjkRe.test(book.bibtex), `BibTeX must be pure ASCII/international on ${book.id}`);
   }
 
+  // A shared author–year citation can contain accents (e.g. Hernán).
+  // Check the surrounding prose separately, retaining the original spelling in every locale.
+  const articleCitations = m8.AI_RESEARCH_ARTICLES.map(article => article.keyReferences.map(r => r.cite));
   const verifyNode = (node, label) => {
     if (!node || typeof node !== "object") return;
     if (typeof node.vi === "string" && typeof node.en === "string" && typeof node.zh === "string") {
       assert.ok(!cjkRe.test(node.vi), `VI contains CJK at ${label}`);
-      assert.ok(!vnRe.test(node.en) && !cjkRe.test(node.en), `EN impure at ${label}: ${node.en}`);
-      assert.ok(!vnRe.test(node.zh) && cjkRe.test(node.zh), `ZH impure at ${label}: ${node.zh}`);
+      const index = label.match(/^ACADEMY\.m8\.articles\.(\d+)\.sections\./)?.[1];
+      let { en, zh } = node;
+      if (index !== undefined) {
+        for (const cite of articleCitations[index]) {
+          if (node.vi.includes(cite) && en.includes(cite) && zh.includes(cite)) {
+            en = en.replaceAll(cite, "");
+            zh = zh.replaceAll(cite, "");
+          }
+        }
+      }
+      assert.ok(!vnRe.test(en) && !cjkRe.test(node.en), `EN impure at ${label}: ${node.en}`);
+      assert.ok(!vnRe.test(zh) && cjkRe.test(node.zh), `ZH impure at ${label}: ${node.zh}`);
     }
     if (typeof node.dictionarySlug === "string") {
       assert.ok(indexIds.has(node.dictionarySlug), `Missing slug ${node.dictionarySlug} at ${label}`);

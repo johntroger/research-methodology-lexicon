@@ -71,7 +71,21 @@ function illustration({category,id,slug}) {
     "ai-art-15":()=>chat(385,105,sun,-1)+rect(141,65,155,127,ink,9)+
       repeat(4,i=>rect(159+i*32,173-[45,76,57,93][i],21,[45,76,57,93][i],paper,3))+
       rect(216,153,204,114,ink,10)+repeat(3,i=>repeat(3,j=>rect(228+j*62,165+i*32,56,26,
-        i===1&&j===2?sun:j===0?tone:paper,3)))
+        i===1&&j===2?sun:j===0?tone:paper,3))),
+    "ai-art-16":()=>line("M193 207L300 82L407 207ZM193 207L300 164L407 207",ink,9)+
+      path("M230 142l-7 27 26-9ZM368 142l8 27-27-9ZM245 194l22 13-22 13ZM351 171l14 18-26 3Z",ink)+
+      circle(300,82,39,ink)+circle(300,82,31,sun)+circle(300,164,23,ink)+circle(300,164,15,paper)+
+      repeat(2,i=>circle(193+214*i,207,44,ink)+circle(193+214*i,207,36,paper))+
+      group("translate(193 211) scale(.64)",person(0,0,ink))+repeat(3,i=>rect(387+i*15,220-10*i,10,10+i*10,tone,2)),
+    "ai-art-17":()=>chat(239,110,paper,1)+chat(368,184,sun,-1)+
+      rect(183,161,141,88,ink,12)+group("translate(196 205) scale(.7 .48)",wave(0,0,18,paper))+
+      circle(381,83,42,ink)+circle(381,83,34,paper)+path("M373 66l25 17-25 17Z",ink),
+    "ai-art-18":()=>repeat(2,i=>group(`translate(${180+i*166} 63)`,
+      rect(6,7,88,190,ink,7)+rect(0,0,88,190,paper,7)+
+      repeat(9,j=>rect(i?0:j%2?59:42,13+j*20,j%2?29:46,5,ink))+
+      rect(0,i?112:72,88,9,sun)))+
+      line("M245 139H357M245 179H357",ink,5)+circle(300,159,34,ink)+circle(300,159,26,sun)+
+      line("M289 152H311M289 166H311M309 143L291 175",ink,5)
   };
   const fallback = ()=>sheet(299,153,seed%25-12)+group("translate(365 197)",badge);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 600 315" stroke-linecap="round" stroke-linejoin="round">

@@ -84868,7 +84868,7 @@
     {
       "id": "backdoor-criterion-pearl",
       "term": "Backdoor Criterion (Pearl's Causal Identification)",
-      "vietnamese": "Tiêu chuẩn Đường Hậu môn / Đường Cửa sau (Backdoor Criterion của Pearl)",
+      "vietnamese": "Tiêu chuẩn cửa sau của Pearl (Backdoor Criterion)",
       "vietnamese_variants": [
         "Tiêu chuẩn Backdoor",
         "Tập điều chỉnh tối thiểu trong DAG"
