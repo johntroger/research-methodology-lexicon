@@ -111,6 +111,19 @@ function illustration({category,id,slug}) {
       repeat(5,i=>rect(196+i*44,57,12,32,ink,6))+
       repeat(3,j=>repeat(5,i=>rect(190+i*45,104+j*45,37,34,i>j+1?sun:tone,4)))+
       line("M276 98V143H321V188H366V228",ink,5),
+    "ai-art-25":()=>rect(212,68,157,181,ink,9)+rect(206,62,157,181,paper,9)+
+      rect(219,77,87,9,ink,4)+repeat(4,j=>repeat(4,i=>rect(220+i*33,101+j*32,26,25,(i+j)%3?tone:sun,4)))+
+      line("M353 191L406 244",ink,19)+line("M353 191L406 244",sun,10)+
+      circle(331,165,47,ink)+circle(331,165,39,paper)+rect(310,144,42,42,sun,6)+
+      line("M321 161Q331 142 342 158Q346 164 331 170V172",ink,5)+circle(331,180,3,ink),
+    "ai-art-26":()=>rect(192,71,218,172,ink,10)+rect(187,66,218,172,paper,10)+
+      line("M208 86V216H384",ink,4)+line("M213 187L380 146",tone,5)+
+      line("M213 190L362 94",ink,4)+repeat(8,i=>circle(219+i*20,[187,165,165,132,151,114,96,114][i],6,tone))+
+      circle(379,201,15,ink)+circle(379,201,10,sun)+line("M379 178V164",ink,3),
+    "ai-art-27":()=>line("M185 228H417",ink,7)+rect(193,116,202,98,ink,16)+rect(193,108,202,96,sun,16)+
+      repeat(4,i=>rect(203+46*i,122,41,39,ink,5))+rect(193,175,202,9,paper)+
+      repeat(2,i=>circle(235+i*119,211,17,ink)+circle(235+i*119,211,8,paper))+
+      circle(354,96,43,ink)+circle(354,96,36,paper)+line("M354 72V96L372 106",ink,6)+circle(354,96,5,tone),
     "ai-art-24":()=>repeat(3,i=>group(`translate(${184+i*79} ${95+(i===1?-25:0)})`,
       rect(4,6,76,135,ink,7)+rect(0,0,76,135,paper,7)+rect(10,14,56,40,tone,3)+
       repeat(3,j=>rect(11,66+12*j,j===2?34:53,5,ink))))+

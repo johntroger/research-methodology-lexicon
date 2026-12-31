@@ -88900,8 +88900,8 @@
       "core_definition_en": "A substantive effect metric in nonlinear models (Logit, Probit, Ordinal Logit, Count models) computed by evaluating each observation's marginal change in predicted probability or expected count and averaging across the sample (Williams, 2012; Mood, 2010), enabling valid cross-model comparisons without log-odds scaling distortion.",
       "operational_mechanism": "1. Ước lượng mô hình phi tuyến (vd: glm family=binomial hoặc Stata logit).\n2. Với mỗi quan sát i, tính hiệu ứng biên dP(Y=1)/dX_i (biến liên tục) hoặc P(Y=1|X=1) - P(Y=1|X=0) (biến giả).\n3. Lấy trung bình trên toàn mẫu để thu được AME và tính sai số chuẩn bằng Delta Method (`marginaleffects::avg_slopes` trong R hoặc `margins, dydx(*)` trong Stata).",
       "operational_mechanism_en": "1. Estimate the nonlinear model (e.g., Logit/Probit/Poisson).\n2. Evaluate the partial derivative or discrete probability difference for every observation i.\n3. Average across all N observations to obtain AME with Delta-method standard errors (`marginaleffects::avg_slopes` in R or `margins, dydx(*)` in Stata).",
-      "benchmarks": "Các tạp chí Q1 hàng đầu (ASR, AJS, AMJ, SMJ) yêu cầu báo cáo AME (tính theo điểm phần trăm xác suất) kèm 95% CI song song với hệ số log-odds/OR, đặc biệt khi phân tích hiệu ứng tương tác (interaction terms) trong Logit/Probit (Ai & Norton, 2003; Mize, 2019).",
-      "benchmarks_en": "Leading Q1 journals require reporting AMEs (in percentage points) with 95% CIs alongside log-odds or ORs, especially when evaluating interaction terms in nonlinear Logit/Probit specifications (Ai & Norton, 2003; Mize, 2019).",
+      "benchmarks": "Nêu đơn vị thay đổi, tập quan sát dùng để lấy trung bình và khoảng bất định. Với xác suất, có thể báo hiệu theo điểm phần trăm kèm khoảng tin cậy 95%.",
+      "benchmarks_en": "Specify the change, averaging population and uncertainty. For probabilities, report differences in percentage points with a confidence interval such as 95%.",
       "pitfalls": "So sánh trực tiếp hệ số log-odds giữa hai mô hình lồng nhau hoặc hai nhóm con khác nhau (bị chệch do phương sai không quan sát được khác nhau; Mood, 2010), hoặc chỉ nhìn dấu/p-value của tích tương tác X*Z trong Logit mà không tính Second Difference trên xác suất dự báo.",
       "pitfalls_en": "Comparing raw log-odds coefficients across nested models or subgroups (confounded by unobserved heterogeneity; Mood, 2010), or interpreting nonlinear interaction terms solely from product-term p-values instead of second differences in predicted probabilities.",
       "seminal_citation": "Williams, R. (2012). Using the margins command to estimate and interpret adjusted predictions and marginal effects. The Stata Journal, 12(2), 308–331.",
@@ -88914,7 +88914,17 @@
       "stt": 99,
       "tier": "flagship",
       "is_flagship": true,
-      "expert_status": "verified"
+      "expert_status": "verified",
+      "term_zh": "平均边际效应（AME）",
+      "domain_tags_zh": [
+        "定量方法",
+        "计量经济学",
+        "非线性回归"
+      ],
+      "core_definition_zh": "平均边际效应先对每个观测计算预测概率或期望计数随解释变量的局部变化或离散差，再在目标样本上取平均。它把结果表达在响应尺度上。",
+      "operational_mechanism_zh": "拟合非线性模型。对连续变量逐行算偏导，对二元变量在其他条件不变时算取一与取零的预测差。按目标人群权重取平均，用德尔塔法等估计标准误。",
+      "benchmarks_zh": "说明变化单位、取平均的人群和不确定性。概率差可用百分点并附95%置信区间。",
+      "pitfalls_zh": "不要直接比较不同模型的对数优势系数，也不要只看交互项的符号。比较预测概率的二阶差分时要固定目标人群。"
     },
     {
       "id": "bad-controls-causal-inference",
@@ -89182,8 +89192,8 @@
       "core_definition_en": "Behavioral bias occurring when experimental participants infer the researcher's hypothesis from cues in the instructions or stimuli and alter their responses to confirm or resist perceived expectations (Zizzo, 2010; de Quidt, Haushofer, & Roth, 2018).",
       "operational_mechanism": "Phòng ngừa và đo lường EDE bằng: (1) Thiết kế Between-Subjects thay vì Within-Subjects cho các can thiệp nhạy cảm; (2) Dùng thước đo hành vi có khuyến khích thực (incentivized choices / real effort) thay vì chỉ hỏi ý định tự báo cáo; (3) Che giấu mục đích bằng câu hỏi đệm (filler tasks) và đánh giá cận biên bằng phương pháp de Quidt et al. (2018) Demand Treatments.",
       "operational_mechanism_en": "Mitigate and bound EDE via: (1) between-subjects rather than within-subjects designs for transparent manipulations; (2) incentivized behavioral outcomes over purely hypothetical intentions; (3) neutral cover framing and de Quidt et al. (2018) demand-bound treatments.",
-      "benchmarks": "Trong các thí nghiệm kịch bản (vignette) tạo bởi AI, bắt buộc kiểm tra tính trung lập, độ dài tương đương giữa các nhóm (word-count & readability parity) và bổ sung câu hỏi mở cuối bài kiểm tra đoán giả thuyết (suspicion probe).",
-      "benchmarks_en": "For AI-crafted vignette experiments, enforce word-count, tone, and visual-complexity parity across arms and include an end-of-study hypothesis-guessing suspicion probe.",
+      "benchmarks": "Khi dùng kịch bản do AI hỗ trợ soạn, nên kiểm tra độ trung lập, độ dài và khả năng đọc của từng phiên bản. Có thể hỏi người tham gia đoán mục đích sau khi ghi kết quả chính.",
+      "benchmarks_en": "For AI-assisted scenarios compare neutrality, length and readability across versions. Consider probing perceived purpose after recording the primary outcome.",
       "pitfalls": "Tạo kịch bản nhóm xử lý dài gấp đôi, nhiều hình ảnh bóng bẩy hơn nhóm đối chứng (confounded stimuli), hoặc hỏi Manipulation Check ngay TRƯỚC biến kết quả Y làm lộ mục đích thí nghiệm.",
       "pitfalls_en": "Confusing treatment content with length/polish asymmetries across arms, or placing the manipulation check BEFORE the primary outcome Y (priming demand effects).",
       "seminal_citation": "de Quidt, J., Haushofer, J., & Roth, C. (2018). Measuring and bounding experimenter demand. American Economic Review, 108(11), 3266–3302.",
@@ -89196,7 +89206,17 @@
       "stt": 106,
       "tier": "flagship",
       "is_flagship": true,
-      "expert_status": "verified"
+      "expert_status": "verified",
+      "term_zh": "实验者需求效应（EDE）",
+      "domain_tags_zh": [
+        "因果推断",
+        "实验设计",
+        "行为经济学"
+      ],
+      "core_definition_zh": "参与者从情境线索猜测研究者的目标或假设，继而为迎合或抵制这种预期而改变回答或行为。",
+      "operational_mechanism_zh": "在适合的设计中比较组间与组内安排，加入有真实激励的行为指标，或改变提示方向以估计需求效应的可能范围。涉及隐瞒时须考虑知情同意和事后说明。",
+      "benchmarks_zh": "使用AI辅助情境时，比较各版本的中立性、长度和可读性。可在记录主要结果后询问参与者猜测的研究目的。",
+      "pitfalls_zh": "处理组材料更长或更精美可能混入其他差异。在测量结果之前做操纵检查也可能暴露目的。"
     },
     {
       "id": "honestdid-parallel-trends-sensitivity",
