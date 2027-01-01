@@ -12,7 +12,7 @@ import {
   ShieldAlert,
   Sparkles,
 } from "lucide-react";
-import { getTermById } from "@/lib/data-loader";
+import { getAllTerms, getTermById } from "@/lib/data-loader";
 import { getArticlesForTerm } from "@/lib/academy/ai-articles-data";
 import {
   buildLocalizedMetadata,
@@ -37,10 +37,12 @@ import InlineLinkedText from "@/components/InlineLinkedText";
 
 export const revalidate = 86400;
 
-// 1,800+ terms in 3 languages are too many for every build: each page is rendered on its first
-// visit, then served from the CDN cache. It also makes notFound() return a real 404 status.
-export function generateStaticParams() {
-  return [];
+// Vietnamese term pages are built ahead. The other languages are rendered on their first visit and
+// then served from the CDN cache, which keeps the build short. They still need one entry here:
+// if any language returns an empty list, Next.js builds no term page at all.
+export function generateStaticParams({ params }: { params: { lang: string } }) {
+  const terms = params.lang === "vi" ? getAllTerms() : getAllTerms().slice(0, 1);
+  return terms.map((term) => ({ slug: term.id }));
 }
 
 export async function generateMetadata({
