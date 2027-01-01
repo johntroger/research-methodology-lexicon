@@ -568,7 +568,7 @@ export default function NewTermModal({
                   required
                   value={supportingSources}
                   onChange={(e) => setSupportingSources(e.target.value)}
-                  placeholder="Ví dụ: doi:10.1037/0033-2909.131.6.862 hoặc Tạp chí Q1 / Nhà xuất bản SAGE"
+                  placeholder="Ví dụ: doi:10.1037/0033-2909.112.1.155 hoặc Tạp chí Q1 / Nhà xuất bản SAGE"
                   className="w-full px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>

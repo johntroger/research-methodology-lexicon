@@ -272,9 +272,9 @@ export default function DataCleaningPrismaView({
     });
     onToast(
       t(
-        "Đã nạp bộ dữ liệu mẫu Scopus + WoS (10 dòng, có 2 bài trùng)",
-        "Loaded realistic Scopus + WoS sample (10 rows, 2 duplicates)",
-        "已加载 Scopus + WoS 示例数据集（10 条记录，含 2 条重复）"
+        "Đã nạp bộ dữ liệu mẫu Scopus + WoS (10 dòng hư cấu, có 2 bài trùng)",
+        "Loaded Scopus + WoS sample (10 invented rows, 2 duplicates)",
+        "已加载 Scopus + WoS 示例数据集（10 条虚构记录，含 2 条重复）"
       )
     );
   };

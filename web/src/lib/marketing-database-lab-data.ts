@@ -599,7 +599,7 @@ export const MKT_RECORD_FIELDS: RecordFieldDef[] = [
     code: "DI",
     viName: "Mã định danh số (DOI)",
     enName: "Digital Object Identifier",
-    sampleValue: "10.1016/j.jbusres.2025.114999 (hư cấu)",
+    sampleValue: "10.5555/demo.2025.114999 (hư cấu)",
     whatIsItVi: "Mã định danh duy nhất và lâu dài gắn với mỗi bài báo điện tử.",
     whatIsItEn: "Persistent unique identifier assigned to an electronic publication.",
     usedForVi: "Khử trùng lặp chính xác nhất khi gộp dữ liệu từ Scopus + Web of Science và tìm nhanh bản gốc.",
@@ -1078,7 +1078,7 @@ export function buildSimulatedExportCsv(
   }
   if (selectedFieldIds.includes("DI")) {
     cols.push("DI");
-    row.push("10.1016/j.jbusres.2025.114999");
+    row.push("10.5555/demo.2025.114999");
   }
   if (selectedFieldIds.includes("CR")) {
     cols.push("CR");
