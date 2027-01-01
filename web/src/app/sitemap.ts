@@ -4,11 +4,17 @@ import { getAllTerms } from "@/lib/data-loader";
 import { LMS_COURSE_JOIN_CODES } from "@/lib/lms";
 import { ACADEMY_BOOKS, AI_RESEARCH_ARTICLES } from "@/lib/academy";
 import { SITE_URL } from "@/lib/seo-metadata";
+import termLastmod from "@/data/term-lastmod.json";
 
-const LAST_MODIFIED = new Date("2026-12-27T00:00:00.000Z");
+// Date of the last content change per term, maintained by `npm run sync:data`.
+const termDate = (id: string): Date | undefined => {
+  const entry = (termLastmod as Record<string, string[]>)[id];
+  return entry ? new Date(entry[1]) : undefined;
+};
 
 interface RouteDef {
   path: string;
+  /** Only set when a real date is known: search engines ignore dates that prove unreliable. */
   lastModified?: Date;
   changeFrequency: "daily" | "weekly" | "monthly";
   priority: number;
@@ -87,6 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...getAllTerms().map((t): RouteDef => ({
       path: `/tra-cuu-tu-dien/${t.id}`,
+      lastModified: termDate(t.id),
       changeFrequency: "monthly",
       priority: 0.78,
       includeZh: Boolean(t.core_definition_zh),
@@ -111,7 +118,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     entries.push({
       url: viUrl,
-      lastModified: r.lastModified ?? LAST_MODIFIED,
+      lastModified: r.lastModified,
       changeFrequency: r.changeFrequency,
       priority: r.priority,
       alternates: { languages },
@@ -119,7 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     entries.push({
       url: enUrl,
-      lastModified: r.lastModified ?? LAST_MODIFIED,
+      lastModified: r.lastModified,
       changeFrequency: r.changeFrequency,
       priority: Math.max(0.7, Number((r.priority - 0.03).toFixed(2))),
       alternates: { languages },
@@ -128,7 +135,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (includeZh) {
       entries.push({
         url: zhUrl,
-        lastModified: r.lastModified ?? LAST_MODIFIED,
+        lastModified: r.lastModified,
         changeFrequency: r.changeFrequency,
         priority: Math.max(0.7, Number((r.priority - 0.03).toFixed(2))),
         alternates: { languages },

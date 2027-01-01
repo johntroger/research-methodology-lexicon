@@ -246,7 +246,7 @@ export default function CommandPalette({
           term: t.term,
           vietnamese: languageMode === "en" ? "" : t.vietnamese,
           domain: languageMode === "en" ? (getTermDomainTags(t, "en")[0] || "Methodology") : (t.category || t.domain_tags[0] || "Phương pháp"),
-          snippet: languageMode === "en" ? getTermDefinition(t, "en") : t.core_definition
+          snippet: getTermDefinition(t, languageMode)
         });
       }
       if (matchingTerms.length >= 15) break;

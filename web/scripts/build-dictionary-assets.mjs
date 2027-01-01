@@ -4,6 +4,7 @@
  * and generates a lightweight `web/public/data/lexicon_index.json` (~1 MB vs 9.5 MB)
  * so the browser never has to download or parse 9.5 MB upfront.
  */
+import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -106,3 +107,18 @@ const liteKB = (Buffer.byteLength(outJson, "utf8") / 1024).toFixed(1);
 console.log(
   `✅ Generated web/public/data/lexicon_index.json (${liteTerms.length} terms: ${origKB} KB -> ${liteKB} KB, ${(100 - (liteKB / origKB) * 100).toFixed(1)}% smaller)`
 );
+
+// 3. Record when each term's content last changed (used by src/app/sitemap.ts)
+const lastmodPath = path.join(WEB_ROOT, "src", "data", "term-lastmod.json");
+const previous = fs.existsSync(lastmodPath) ? JSON.parse(fs.readFileSync(lastmodPath, "utf8")) : {};
+const today = new Date().toISOString().slice(0, 10);
+const lastmod = {};
+for (const t of [...terms].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+  const hash = crypto.createHash("sha256").update(JSON.stringify(t)).digest("hex").slice(0, 10);
+  lastmod[t.id] = previous[t.id]?.[0] === hash ? previous[t.id] : [hash, today];
+}
+// One term per line keeps diffs readable and merges easy.
+const lastmodJson = `{\n${Object.entries(lastmod)
+  .map(([id, entry]) => `${JSON.stringify(id)}:${JSON.stringify(entry)}`)
+  .join(",\n")}\n}\n`;
+fs.writeFileSync(lastmodPath, lastmodJson, "utf8");

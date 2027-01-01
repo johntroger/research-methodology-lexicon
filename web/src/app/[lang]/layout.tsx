@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { LanguageProvider } from "@/lib/i18n";
 import { AiConfigProvider } from "@/lib/ai-config";
@@ -26,6 +27,11 @@ const newsreader = Newsreader({
   subsets: ["latin", "vietnamese"],
   style: ["normal", "italic"],
 });
+
+// Every locale is prerendered. src/proxy.ts maps public URLs onto this segment.
+export function generateStaticParams() {
+  return [{ lang: "vi" }, { lang: "en" }, { lang: "zh" }];
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLang();
@@ -95,9 +101,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ lang: string }>;
 }>) {
+  // Only paths the proxy skips (missing files, unknown /api routes) can reach another value.
+  const { lang } = await params;
+  if (lang !== "vi" && lang !== "en" && lang !== "zh") notFound();
+
   const locale = await getRequestLang();
   const htmlLang = getHtmlLang(locale);
 

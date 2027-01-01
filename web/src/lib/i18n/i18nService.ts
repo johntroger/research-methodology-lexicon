@@ -27,9 +27,10 @@ export function isZhPathname(pathname?: string): boolean {
   return /^\/zh(\/|$)/i.test(path);
 }
 
+// "/vi" is the internal path of Vietnamese pages (see src/proxy.ts); usePathname returns it while prerendering.
 export function stripLocalePrefix(pathname: string): string {
   const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
-  const cleaned = normalized.replace(/^\/(?:en|zh)(?=\/|$)/i, "");
+  const cleaned = normalized.replace(/^\/(?:vi|en|zh)(?=\/|$)/i, "");
   return cleaned === "" ? "/" : cleaned.startsWith("/") ? cleaned : `/${cleaned}`;
 }
 

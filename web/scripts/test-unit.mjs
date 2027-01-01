@@ -100,6 +100,12 @@ test("every dictionary entry has a display name, a Vietnamese name and a definit
   }
 });
 
+test("term-lastmod.json has a date for every term (else: npm run sync:data)", () => {
+  const { terms } = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, "public", "data", "methodology_terms.json"), "utf8"));
+  const lastmod = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, "src", "data", "term-lastmod.json"), "utf8"));
+  assert.deepEqual(terms.filter((t) => !/^\d{4}-\d{2}-\d{2}$/.test(lastmod[t.id]?.[1] ?? "")).map((t) => t.id), []);
+});
+
 test("dictionary citations: well-formed DOIs, none from the known-wrong list", () => {
   const knownWrong = new Set(
     JSON.parse(fs.readFileSync(path.join(__dirname, "known-wrong-dois.json"), "utf8")).dois.map((d) => d.toLowerCase())

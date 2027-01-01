@@ -88,6 +88,7 @@ export class LexiconSearchEngine {
       const allDomains = [t.category, ...(t.domain_tags || []), ...(t.domain_tags_zh || [])].filter(Boolean);
       const fullDefinition = [
         t.core_definition,
+        t.core_definition_en,
         t.core_definition_zh,
         t.operational_mechanism,
         t.benchmarks,

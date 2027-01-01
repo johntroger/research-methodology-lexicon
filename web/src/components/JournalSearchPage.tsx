@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo, Suspense } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useSearchParams } from "next/navigation";
+import { type ReadonlyURLSearchParams } from "next/navigation";
+import SearchParamsSync from "@/components/SearchParamsSync";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import SiteHeader from "@/components/SiteHeader";
 import CcByLicenseNotice from "@/components/CcByLicenseNotice";
@@ -110,7 +111,7 @@ const CRITERIA_PRESET_LABELS: Record<string, { en: string; zh: string }> = {
 };
 
 function JournalSearchContent() {
-  const searchParams = useSearchParams();
+  const [searchParams, setSearchParams] = useState<ReadonlyURLSearchParams | null>(null);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(false);
@@ -440,6 +441,7 @@ function JournalSearchContent() {
 
   // Read initial URL params once on mount/param change
   useEffect(() => {
+    if (!searchParams) return;
     const initialQuery = searchParams.get("q") || "";
     const initialMode = searchParams.get("mode") || "";
     const initialCompare = searchParams.get("compare");
@@ -628,6 +630,7 @@ function JournalSearchContent() {
 
   return (
     <div className={isDarkMode ? "dark min-h-screen bg-[#070B14] text-slate-100" : "min-h-screen bg-slate-50 text-slate-900"}>
+      <SearchParamsSync onChange={setSearchParams} />
       {/* 1. UNIFIED SITE HEADER */}
       <SiteHeader
         languageMode={siteLang}
@@ -1661,17 +1664,6 @@ function JournalSearchContent() {
 
 export default function JournalSearchPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-slate-50 dark:bg-[#070B14] flex items-center justify-center">
-          <div className="flex items-center gap-2 text-blue-600 font-semibold text-sm">
-            <RefreshCw className="w-5 h-5 animate-spin" />
-            <span>Loading Journal Verification Portal...</span>
-          </div>
-        </div>
-      }
-    >
-      <JournalSearchContent />
-    </Suspense>
+    <JournalSearchContent />
   );
 }

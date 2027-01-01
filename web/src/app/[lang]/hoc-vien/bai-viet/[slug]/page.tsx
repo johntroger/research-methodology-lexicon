@@ -1,5 +1,5 @@
 import { expandArticle } from "@/lib/academy/monographs";
-import lexicon from "../../../../../public/data/lexicon_index.json";
+import lexicon from "../../../../../../public/data/lexicon_index.json";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AcademyHub from "@/components/academy/AcademyHub";

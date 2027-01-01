@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, Suspense } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter, type ReadonlyURLSearchParams } from "next/navigation";
+import SearchParamsSync from "@/components/SearchParamsSync";
 import {
   Printer,
   ExternalLink,
@@ -108,7 +109,7 @@ function createDefaultProject(
 }
 
 function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
-  const searchParams = useSearchParams();
+  const [searchParams, setSearchParams] = useState<ReadonlyURLSearchParams | null>(null);
   const router = useRouter();
 
   const { lang: siteLang, setLanguage: setSiteLanguage, tx } = useLanguage();
@@ -186,6 +187,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
   }, [initialLab]);
 
   useEffect(() => {
+    if (!searchParams) return;
     const labParam = searchParams.get("lab");
     if (
       labParam === "boolean" ||
@@ -400,6 +402,7 @@ function MarketingLabContent({ initialLab = "pcc" }: { initialLab?: LabTab }) {
 
   return (
     <div className={isDarkMode ? "dark w-full min-h-screen" : "w-full min-h-screen"}>
+      <SearchParamsSync onChange={setSearchParams} />
       <div className="min-h-screen flex flex-col bg-[#f4f6fb] dark:bg-[#070B14] text-slate-900 dark:text-slate-100 transition-colors duration-200">
         {/* Global Ecosystem Header */}
         <SiteHeader
@@ -797,14 +800,6 @@ export default function MarketingLabApp({
   initialLab?: LabTab;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#f4f6fb] dark:bg-[#070B14] text-slate-500 text-sm">
-          Loading Marketing Lab...
-        </div>
-      }
-    >
-      <MarketingLabContent initialLab={initialLab} />
-    </Suspense>
+    <MarketingLabContent initialLab={initialLab} />
   );
 }

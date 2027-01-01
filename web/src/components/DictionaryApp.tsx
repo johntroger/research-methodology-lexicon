@@ -104,7 +104,7 @@ interface DictionaryAppProps {
 }
 
 // Bộ nhớ đệm phía client giúp chuyển trang trong SPA không cần tải lại JSON tĩnh
-let cachedClientTerms: MethodologyTerm[] | null = null;
+const cachedClientTerms = new Map<string, MethodologyTerm[]>();
 let cachedClientAcronyms: Record<string, AcademicAcronym> | null = null;
 const cachedFullTerms = new Map<string, MethodologyTerm>();
 
@@ -167,22 +167,25 @@ export default function DictionaryApp({
   initialAcronyms,
   initialStats,
 }: DictionaryAppProps) {
+  const { lang: siteLang, setLanguage: setSiteLanguage, t: ti18n } = useLanguage();
   const hasServerData = Boolean(initialTerms && initialTerms.length > 0);
   const [terms, setTerms] = useState<MethodologyTerm[]>(
-    () => (hasServerData ? initialTerms! : cachedClientTerms ?? [])
+    () => (hasServerData ? initialTerms! : cachedClientTerms.get(siteLang) ?? [])
   );
   const [acronyms, setAcronyms] = useState<Record<string, AcademicAcronym>>(
     () => (initialAcronyms && Object.keys(initialAcronyms).length > 0 ? initialAcronyms : cachedClientAcronyms ?? {})
   );
   const [isDataLoading, setIsDataLoading] = useState<boolean>(
-    () => !hasServerData && !cachedClientTerms
+    () => !hasServerData && !cachedClientTerms.has(siteLang)
   );
   const [dataLoadError, setDataLoadError] = useState<boolean>(false);
   const [fullTermVersion, setFullTermVersion] = useState<number>(0);
 
-  // Tải chỉ mục siêu nhẹ (/data/lexicon_index.json ~1.69 MB thay vì 9.48 MB) + acronyms
+  // Tải chỉ mục siêu nhẹ của riêng ngôn ngữ đang xem (/api/lexicon/<lang>) + acronyms
   useEffect(() => {
-    if (terms.length > 0) {
+    const cached = hasServerData ? initialTerms! : cachedClientTerms.get(siteLang);
+    if (cached) {
+      setTerms(cached);
       setIsDataLoading(false);
       return;
     }
@@ -192,7 +195,7 @@ export default function DictionaryApp({
     setDataLoadError(false);
 
     const fetchTermsIndex = async () => {
-      const liteRes = await fetch("/data/lexicon_index.json", { cache: "force-cache" });
+      const liteRes = await fetch(`/api/lexicon/${siteLang}`);
       if (liteRes.ok) return liteRes.json();
       const fullRes = await fetch("/data/methodology_terms.json", { cache: "force-cache" });
       if (!fullRes.ok) throw new Error(`Terms HTTP ${fullRes.status}`);
@@ -217,7 +220,7 @@ export default function DictionaryApp({
             ? acronymsJson.acronyms
             : {};
 
-        cachedClientTerms = normalizedTerms;
+        cachedClientTerms.set(siteLang, normalizedTerms);
         cachedClientAcronyms = loadedAcronyms;
         setTerms(normalizedTerms);
         setAcronyms(loadedAcronyms);
@@ -233,7 +236,8 @@ export default function DictionaryApp({
     return () => {
       cancelled = true;
     };
-  }, [terms.length]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initialTerms is fixed for the page
+  }, [siteLang, hasServerData]);
 
   const displayTermsCount = terms.length || initialStats?.termsCount || 0;
   const displayAcronymsCount = Object.keys(acronyms).length || initialStats?.acronymsCount || 0;
@@ -284,7 +288,6 @@ export default function DictionaryApp({
   };
   
   // Phiên bản ngôn ngữ: toàn site hỗ trợ VI / EN / ZH; Từ điển dùng dictLang ("vi" | "en" | "zh", fallback EN cho mục từ chưa dịch ZH)
-  const { lang: siteLang, setLanguage: setSiteLanguage, t: ti18n } = useLanguage();
   const [languageMode, setLanguageMode] = useState<"vi" | "en">(siteLang === "vi" ? "vi" : "en");
   const dictLang: "vi" | "en" | "zh" = siteLang === "zh" ? "zh" : languageMode;
   const t = UI_I18N[dictLang];
