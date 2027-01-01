@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
+import { lang } from "next/root-params";
 
 export type SeoLocale = "vi" | "en" | "zh";
 
 export const SITE_URL = "https://vnresearch-dictionary.vercel.app";
 
+/** Locale of the page being rendered: the `[lang]` segment, which keeps pages cacheable. */
 export async function getRequestLang(): Promise<SeoLocale> {
-  try {
-    const h = await headers();
-    const raw = (h.get("x-rv-lang") || "").toLowerCase();
-    if (raw === "en") return "en";
-    if (raw === "zh") return "zh";
-  } catch {
-    // Static generation fallback
-  }
-  return "vi";
+  const raw = await lang();
+  return raw === "en" || raw === "zh" ? raw : "vi";
 }
 
 export function getHtmlLang(locale: SeoLocale): string {

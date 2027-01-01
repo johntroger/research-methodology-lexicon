@@ -37,6 +37,12 @@ import InlineLinkedText from "@/components/InlineLinkedText";
 
 export const revalidate = 86400;
 
+// 1,800+ terms in 3 languages are too many for every build: each page is rendered on its first
+// visit, then served from the CDN cache. It also makes notFound() return a real 404 status.
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: {

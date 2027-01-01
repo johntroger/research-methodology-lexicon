@@ -43,7 +43,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/data/:path*",
+        // ":path+" so this covers the JSON files but not the /data page itself.
+        source: "/data/:path+",
         headers: [
           {
             key: "Cache-Control",

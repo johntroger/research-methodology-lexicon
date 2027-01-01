@@ -203,11 +203,11 @@ for (const rel of SAFE_IS_EN_FILES) {
 
 // 7. Verify routing wiring
 const proxyPath = path.join(SRC_ROOT, "proxy.ts");
-const layoutPath = path.join(SRC_ROOT, "app", "layout.tsx");
+const layoutPath = path.join(SRC_ROOT, "app", "[lang]", "layout.tsx");
 const gaPath = path.join(SRC_ROOT, "components", "GoogleAnalytics.tsx");
 if (!fs.existsSync(proxyPath)) fail("Missing src/proxy.ts for /en and /zh routing");
 if (!fs.readFileSync(layoutPath, "utf8").includes("LanguageProvider")) {
-  fail("src/app/layout.tsx must wrap children in LanguageProvider");
+  fail("src/app/[lang]/layout.tsx must wrap children in LanguageProvider");
 }
 if (!fs.readFileSync(gaPath, "utf8").includes("isZhPathname")) {
   fail("src/components/GoogleAnalytics.tsx must skip GA4 on /zh routes");

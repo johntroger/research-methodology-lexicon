@@ -53,10 +53,13 @@ assert(fs.existsSync(path.join(EXTENSION_DIR, 'icons', 'icon128.png')), 'Icon 12
 });
 
 // Trình duyệt chỉ cho tiện ích đọc tệp trong thư mục của nó: bản dữ liệu ở đó phải khớp với data/
+// So nội dung chứ không so byte, vì sync:data ghi bản sao ở dạng rút gọn (bỏ khoảng trắng).
+const sameJson = (a, b) =>
+  JSON.stringify(JSON.parse(fs.readFileSync(a, 'utf8'))) === JSON.stringify(JSON.parse(fs.readFileSync(b, 'utf8')));
 ['methodology_terms.json', 'acronyms.json', 'awl_vocabulary.json', 'search_index.json'].forEach((file) => {
   const copy = path.join(EXTENSION_DIR, 'data', file);
   assert(
-    fs.existsSync(copy) && fs.readFileSync(copy).equals(fs.readFileSync(path.join(__dirname, 'data', file))),
+    fs.existsSync(copy) && sameJson(copy, path.join(__dirname, 'data', file)),
     `extensions/data/${file} khớp với data/ (nếu lệch: cd web && npm run sync:data)`
   );
 });

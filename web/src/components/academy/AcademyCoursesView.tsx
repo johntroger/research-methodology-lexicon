@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, type ReadonlyURLSearchParams } from "next/navigation";
+import SearchParamsSync from "@/components/SearchParamsSync";
 import {
   ArrowRight,
   Award,
@@ -70,7 +71,7 @@ export default function AcademyCoursesView({
 }: AcademyCoursesViewProps) {
   const { lang, tx, localizePath } = useLanguage();
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const [searchParams, setSearchParams] = useState<ReadonlyURLSearchParams | null>(null);
   const catalogRef = useRef<HTMLElement | null>(null);
 
   const [activeJoinCode, setActiveJoinCode] = useState<string>(() => {
@@ -334,6 +335,7 @@ export default function AcademyCoursesView({
 
   return (
     <div className="space-y-8">
+      <SearchParamsSync onChange={setSearchParams} />
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700">
           {toast}

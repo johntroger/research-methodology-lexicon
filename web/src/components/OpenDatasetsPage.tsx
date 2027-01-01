@@ -1,13 +1,14 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef, useDeferredValue, Suspense } from "react";
+import React, { useState, useEffect, useMemo, useRef, useDeferredValue } from "react";
 import Link from "next/link";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import CcByLicenseNotice from "@/components/CcByLicenseNotice";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
-import { useSearchParams } from "next/navigation";
+import { type ReadonlyURLSearchParams } from "next/navigation";
+import SearchParamsSync from "@/components/SearchParamsSync";
 import {
   Search,
   X,
@@ -170,7 +171,7 @@ const ACCESS_FILTER_OPTIONS: {
 ];
 
 function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
-  const searchParams = useSearchParams();
+  const [searchParams, setSearchParams] = useState<ReadonlyURLSearchParams | null>(null);
 
   const [catalog, setCatalog] = useState<DatasetsPayload>(initialData);
   const [searchTerm, setSearchTerm] = useState("");
@@ -218,6 +219,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
 
   // Đọc URL query params lần đầu (?q=...&cat=...&domain=...&access=...&q1=1&vn=1)
   useEffect(() => {
+    if (!searchParams) return;
     const q = searchParams.get("q") || "";
     const cat = searchParams.get("cat") || "all";
     const dom = (searchParams.get("domain") || "all") as DomainKey;
@@ -271,7 +273,8 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
     if (next.vn) params.set("vn", "1");
     if (next.q && next.q.trim()) params.set("q", next.q.trim());
     const qs = params.toString();
-    window.history.replaceState(null, "", qs ? `/data?${qs}` : "/data");
+    // Keep the current path so the /en and /zh pages stay in their language.
+    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
   };
 
   const handleToggleTheme = () => {
@@ -602,6 +605,7 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
           : "min-h-screen bg-slate-50 text-slate-900"
       }
     >
+      <SearchParamsSync onChange={setSearchParams} />
       {/* 1. UNIFIED SITE HEADER */}
       <SiteHeader
         languageMode={siteLang}
@@ -1606,17 +1610,6 @@ function OpenDatasetsContent({ initialData }: OpenDatasetsPageProps) {
 
 export default function OpenDatasetsPage({ initialData }: OpenDatasetsPageProps) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-slate-50 dark:bg-[#070B14] flex items-center justify-center">
-          <div className="flex items-center gap-2 text-emerald-600 font-semibold text-sm">
-            <RefreshCw className="w-5 h-5 animate-spin" />
-            <span>Đang tải Kho Dữ liệu Mở...</span>
-          </div>
-        </div>
-      }
-    >
-      <OpenDatasetsContent initialData={initialData} />
-    </Suspense>
+    <OpenDatasetsContent initialData={initialData} />
   );
 }
