@@ -89797,6 +89797,7 @@
     {
       "id": "attention-check-instructed-response-item",
       "term": "Attention Check (Instructed Response Item)",
+      "term_zh": "注意力检测题（指定作答题项）",
       "vietnamese": "Câu hỏi Kiểm tra Chú ý",
       "vietnamese_variants": [
         "Câu hỏi bẫy chú ý",
@@ -89813,15 +89814,24 @@
         "Data Cleaning",
         "Quantitative Methodology"
       ],
+      "domain_tags_zh": [
+        "调查研究",
+        "数据清洗",
+        "定量研究方法"
+      ],
       "category": "Survey Research",
       "core_definition": "Các câu hỏi kiểm soát chất lượng được chèn xen kẽ vào bảng hỏi khảo sát nhằm phát hiện người trả lời cẩu thả (careless/insufficient-effort responding) hoặc bot tự động (Meade & Craig, 2012), phổ biến nhất là dạng Instructed Response Item (ví dụ: 'Để đảm bảo chất lượng dữ liệu, vui lòng chọn mức Hoàn toàn đồng ý cho dòng này').",
       "core_definition_en": "Quality-control items embedded within questionnaires to detect careless/insufficient-effort responding and automated bots (Meade & Craig, 2012), most commonly Instructed Response Items (e.g., 'To verify data quality, please select Strongly Agree for this item').",
+      "core_definition_zh": "嵌入问卷中的质量控制题项，用于识别粗心或敷衍作答的受访者以及自动化机器人（Meade & Craig, 2012）。最常见的形式是指定作答题项（Instructed Response Item, IRI），例如：\"为核实数据质量，本题请选择‘非常同意’\"。",
       "operational_mechanism": "Đặt 1–2 câu Instructed Response Item (IRI) hòa lẫn tự nhiên vào ma trận Likert (1 câu mỗi ~25–30 mục hỏi). Kết hợp với kiểm tra thời gian hoàn thành (speeding < 2 giây/mục), chỉ số LongString (straight-lining) và câu hỏi mở chống bot AI trước khi quyết định loại phiếu.",
       "operational_mechanism_en": "Embed 1–2 Instructed Response Items naturally inside Likert matrices (roughly 1 per 25–30 items). Pair with completion-time checks (speeding < 2s/item), LongString straight-lining indices, and open-ended bot screening before excluding respondents.",
+      "operational_mechanism_zh": "将 1–2 道指定作答题项（IRI）自然地嵌入李克特量表矩阵中（约每 25–30 个题项设 1 道）。在决定剔除问卷之前，应同时结合作答时间检查（每题少于 2 秒视为过快作答）、LongString 指数（识别直线作答）以及用于识别 AI 机器人的开放式问题。",
       "benchmarks": "Tỷ lệ không đạt thường dao động 5%–15% trên các nền tảng trực tuyến (Prolific, MTurk, panel thương mại); chỉ loại những phiếu sai ≥ 1 IRI rõ ràng hoặc kết hợp đa chỉ báo (Meade & Craig, 2012; Kung et al., 2018); bắt buộc báo cáo rõ tỷ lệ loại và kiểm tra độ nhạy có/không có phiếu bị loại.",
       "benchmarks_en": "Typical failure rates range from 5%–15% on online panels; exclude respondents failing clear IRIs or multiple quality flags (Meade & Craig, 2012; Kung et al., 2018); transparently report exclusion counts and sensitivity checks.",
+      "benchmarks_zh": "在线样本平台（Prolific、MTurk、商业样本库）上的未通过率通常为 5%–15%；仅剔除明确答错至少 1 道 IRI 或同时触发多项质量指标的问卷（Meade & Craig, 2012; Kung et al., 2018）；必须清楚报告剔除比例，并比较保留与剔除这些问卷时的结果，作为敏感性检验。",
       "pitfalls": "Dùng câu hỏi bẫy quá lắt léo (trick questions) làm loại nhầm người trả lời thật sự cẩn thận, hoặc chỉ dùng mỗi IRI đơn giản mà bỏ qua việc bot LLM hiện đại đã có thể đọc hiểu và vượt qua IRI cơ bản.",
       "pitfalls_en": "Using overly tricky wording that screens out attentive human respondents, or relying solely on basic IRIs that modern LLM-powered survey bots can now easily pass.",
+      "pitfalls_zh": "使用过于刁钻的陷阱题，误删认真作答的受访者；或只依赖简单的 IRI，而忽视由大语言模型驱动的机器人已能读懂并通过基础 IRI。",
       "seminal_citation": "Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455.",
       "apa_reference": "Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437–455. https://doi.org/10.1037/a0028085 / Kung, F. Y. H., Kwok, N., & Brown, D. J. (2018). Are attention check questions a threat to scale validity? Applied Psychology, 67(2), 264–283. https://doi.org/10.1111/apps.12108",
       "related_terms": [
@@ -89837,6 +89847,7 @@
     {
       "id": "back-translation-cross-cultural-adaptation",
       "term": "Back-Translation & Cross-Cultural Adaptation",
+      "term_zh": "回译与量表跨文化调适",
       "vietnamese": "Dịch ngược & Thích nghi Văn hóa Thang đo",
       "vietnamese_variants": [
         "Dịch xuôi – dịch ngược",
@@ -89853,15 +89864,24 @@
         "Survey Research",
         "Quantitative Methodology"
       ],
+      "domain_tags_zh": [
+        "测量与心理测量学",
+        "调查研究",
+        "定量研究方法"
+      ],
       "category": "Measurement & Psychometrics",
       "core_definition": "Quy trình chuẩn hóa chuyển ngữ bảng hỏi từ ngôn ngữ gốc (thường là tiếng Anh) sang ngôn ngữ mục tiêu (ví dụ tiếng Việt) thông qua các bước dịch xuôi độc lập, dịch ngược mù (blind back-translation), đối chiếu tương đương ngữ nghĩa–khái niệm bởi hội đồng chuyên gia và phỏng vấn nhận thức thử nghiệm (Brislin, 1970; Beaton et al., 2000).",
       "core_definition_en": "A rigorous protocol for adapting survey instruments from a source language into a target language via independent forward translations, blind back-translation, expert-committee semantic reconciliation, and cognitive debriefing (Brislin, 1970; Beaton et al., 2000).",
+      "core_definition_zh": "将测量工具从源语言改编为目标语言的严谨流程，包括独立正向翻译、盲法回译、专家委员会语义协调以及认知访谈（Brislin, 1970; Beaton et al., 2000）。",
       "operational_mechanism": "1. Hai dịch giả song ngữ độc lập dịch xuôi (Forward Translation).\n2. Tổng hợp thành bản dịch chung.\n3. Dịch giả độc lập khác (không thấy bản gốc) dịch ngược lại tiếng Anh (Blind Back-Translation).\n4. Hội đồng chuyên gia (có thể dùng AI hỗ trợ đối chiếu sắc thái) xử lý sai lệch ngữ nghĩa.\n5. Phỏng vấn nhận thức (Cognitive Interviewing) với 10–15 người thuộc tổng thể mục tiêu.",
       "operational_mechanism_en": "1. Two independent bilingual forward translations.\n2. Synthesis into a reconciled draft.\n3. Blind back-translation into the source language by an independent translator.\n4. Expert committee review (optionally aided by AI semantic-drift audits) to reconcile discrepancies.\n5. Cognitive debriefing with 10–15 target respondents.",
+      "operational_mechanism_zh": "1. 两名双语译者各自独立完成正向翻译（Forward Translation）。\n2. 综合两个译本，形成统一译稿。\n3. 由另一名未看过原文的独立译者将译稿回译为源语言（Blind Back-Translation）。\n4. 专家委员会处理语义偏差（可借助 AI 辅助比对细微含义）。\n5. 对 10–15 名目标总体成员进行认知访谈（Cognitive Interviewing）。",
       "benchmarks": "Đạt tương đương trên 4 chiều của Beaton et al. (2000): Ngữ nghĩa (Semantic), Thành ngữ (Idiomatic), Trải nghiệm (Experiential) và Khái niệm (Conceptual); báo cáo rõ số mục hỏi phải điều chỉnh ngôn từ sau phỏng vấn thử.",
       "benchmarks_en": "Establish equivalence across Beaton et al.'s (2000) four dimensions: Semantic, Idiomatic, Experiential, and Conceptual; document any item phrasing adjustments made after cognitive debriefing.",
+      "benchmarks_zh": "在 Beaton et al.（2000）提出的四个维度上达到等价：语义（Semantic）、习语（Idiomatic）、经验（Experiential）和概念（Conceptual）；并清楚报告认知访谈后调整了措辞的题项数量。",
       "pitfalls": "Dịch từng từ (word-for-word) bằng máy dịch mà không thẩm định sắc thái văn hóa bản địa, dẫn đến câu hỏi gượng gạo hoặc đo lệch khái niệm gốc.",
       "pitfalls_en": "Relying on literal machine translation without cultural reconciliation, producing awkward phrasing or construct drift in the target population.",
+      "pitfalls_zh": "依赖机器逐字翻译而不审查当地文化的细微差异，导致题项表述生硬，或所测内容偏离原有构念。",
       "seminal_citation": "Brislin, R. W. (1970). Back-translation for cross-cultural research. Journal of Cross-Cultural Psychology, 1(3), 185–216.",
       "apa_reference": "Brislin, R. W. (1970). Back-translation for cross-cultural research. Journal of Cross-Cultural Psychology, 1(3), 185–216. https://doi.org/10.1177/135910457000100301 / Beaton, D. E., Bombardier, C., Guillemin, F., & Ferraz, M. B. (2000). Guidelines for the process of cross-cultural adaptation of self-report measures. Spine, 25(24), 3186–3191. https://doi.org/10.1097/00007632-200012150-00014",
       "related_terms": [
@@ -89877,6 +89897,7 @@
     {
       "id": "micom-measurement-invariance-composite-models",
       "term": "MICOM (Measurement Invariance of Composite Models)",
+      "term_zh": "组合模型测量不变性检验（MICOM）",
       "vietnamese": "Kiểm định Bất biến Đo lường Mô hình Tổng hợp (MICOM)",
       "vietnamese_variants": [
         "Quy trình MICOM 3 bước",
@@ -89893,15 +89914,24 @@
         "Structural Equation Modeling",
         "Measurement & Psychometrics"
       ],
+      "domain_tags_zh": [
+        "定量研究方法",
+        "结构方程模型",
+        "测量与心理测量学"
+      ],
       "category": "Structural Equation Modeling",
       "core_definition": "Quy trình 3 bước tuần tự do Henseler, Ringle & Sarstedt (2016) phát triển dành riêng cho PLS-SEM nhằm kiểm chứng tính bất biến đo lường (measurement invariance) trước khi so sánh hệ số đường dẫn giữa các nhóm (Multigroup Analysis — MGA), đảm bảo sự khác biệt giữa các nhóm phản ánh khác biệt cấu trúc thực sự chứ không phải do hiểu sai thang đo.",
       "core_definition_en": "A three-step hierarchical procedure introduced by Henseler, Ringle, and Sarstedt (2016) specifically for composite-based PLS-SEM to establish measurement invariance prior to Multigroup Analysis (MGA), ensuring group differences reflect true structural variation rather than measurement artifacts.",
+      "core_definition_zh": "Henseler、Ringle 与 Sarstedt（2016）专为基于组合的 PLS-SEM 提出的三步层级程序，用于在多组分析（MGA）之前确立测量不变性，确保组间差异反映真实的结构差异，而非测量造成的假象。",
       "operational_mechanism": "Bước 1 — Bất biến cấu hình (Configural Invariance): đồng nhất biến quan sát, xử lý dữ liệu và cài đặt thuật toán giữa các nhóm.\nBước 2 — Bất biến hợp phần (Compositional Invariance): dùng kiểm định hoán vị (permutation test, 5.000 mẫu) xác minh tương quan c không khác biệt có ý nghĩa so với 1 (p > 0.05).\nBước 3 — Bình đẳng trung bình và phương sai (Equality of Composite Mean Values and Variances): kiểm tra xem sự khác biệt trung bình (3a) và phương sai (3b) có nằm trong khoảng tin cậy 95% hay không.",
       "operational_mechanism_en": "Step 1 — Configural Invariance: identical indicators, data treatment, and algorithm settings across groups.\nStep 2 — Compositional Invariance: permutation testing (5,000 resamples) confirming composite correlation c does not significantly fall below 1 (p > 0.05).\nStep 3 — Equality of Composite Mean Values (3a) and Variances (3b): verifying permutation differences fall within 95% confidence intervals.",
+      "operational_mechanism_zh": "步骤 1 — 构型不变性（Configural Invariance）：各组使用相同的指标、数据处理方式和算法设置。\n步骤 2 — 组合不变性（Compositional Invariance）：通过置换检验（permutation test，5,000 次）确认组合得分的相关系数 c 并未显著低于 1（p > 0.05）。\n步骤 3 — 组合均值与方差相等性（Equality of Composite Mean Values and Variances）：检验均值差异（3a）和方差差异（3b）是否落在基于置换的 95% 置信区间内。",
       "benchmarks": "Để được phép chạy PLS-MGA chuẩn Q1, BẮT BUỘC đạt tối thiểu Bất biến từng phần (Partial Measurement Invariance = đạt Bước 1 + Bước 2 với permutation p > 0.05 ở tất cả các biến tiềm ẩn). Nếu đạt thêm Bước 3a và 3b thì đạt Bất biến toàn phần (Full Invariance), cho phép gộp mẫu (pooling).",
       "benchmarks_en": "At minimum, Partial Measurement Invariance (passing Step 1 and Step 2 with permutation p > 0.05 across all constructs) is mandatory before interpreting PLS-MGA path comparisons. Passing Steps 3a and 3b establishes Full Invariance, justifying pooled analysis.",
+      "benchmarks_zh": "在解释 PLS-MGA 的路径比较之前，至少必须达到部分测量不变性（Partial Measurement Invariance，即通过步骤 1 和步骤 2，且所有构念的置换检验 p > 0.05）。若进一步通过步骤 3a 和 3b，则达到完全不变性（Full Invariance），可以合并样本进行分析（pooling）。",
       "pitfalls": "Chạy thẳng PLS-MGA để so sánh nam/nữ hoặc hai quốc gia mà bỏ qua kiểm định MICOM — lỗi kinh điển dẫn đến bị từ chối hoặc yêu cầu chạy lại toàn bộ ở vòng phản biện Q1.",
       "pitfalls_en": "Running PLS-MGA across gender, age, or national groups without first establishing MICOM Step 2 compositional invariance—a frequent cause of R&R rejection in Q1 journals.",
+      "pitfalls_zh": "未进行 MICOM 检验就直接运行 PLS-MGA 比较性别或国家组别，这是在 Q1 期刊评审中被拒稿或被要求重新分析的常见原因。",
       "seminal_citation": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2016). Testing measurement invariance of composites using partial least squares. International Marketing Review, 33(3), 405–431.",
       "apa_reference": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2016). Testing measurement invariance of composites using partial least squares. International Marketing Review, 33(3), 405–431. https://doi.org/10.1108/IMR-09-2014-0304",
       "related_terms": [
@@ -89917,6 +89947,7 @@
     {
       "id": "confirmatory-tetrad-analysis-cta-pls",
       "term": "Confirmatory Tetrad Analysis (CTA-PLS)",
+      "term_zh": "验证性四元差分析（CTA-PLS）",
       "vietnamese": "Phân tích Bộ tứ Khẳng định (CTA-PLS)",
       "vietnamese_variants": [
         "Kiểm định CTA-PLS",
@@ -89932,15 +89963,24 @@
         "Structural Equation Modeling",
         "Measurement & Psychometrics"
       ],
+      "domain_tags_zh": [
+        "定量研究方法",
+        "结构方程模型",
+        "测量与心理测量学"
+      ],
       "category": "Structural Equation Modeling",
       "core_definition": "Kỹ thuật kiểm định thực nghiệm trong PLS-SEM (Gudergan et al., 2008) dựa trên các bộ tứ hiệp phương sai triệt tiêu (vanishing tetrads) nhằm xác minh liệu một biến tiềm ẩn có tối thiểu 4 biến quan sát nên được đặc tả theo mô hình đo lường phản ánh (Reflective — Mode A) hay cấu thành (Formative — Mode B).",
       "core_definition_en": "An empirical diagnostic test in PLS-SEM (Gudergan et al., 2008) based on vanishing covariance tetrads that tests whether a construct with at least four indicators is better specified as reflective (Mode A) or formative (Mode B).",
+      "core_definition_zh": "PLS-SEM 中基于协方差四元差消失原理的实证诊断检验（Gudergan et al., 2008），用于判断至少具有四个指标的构念更适合设定为反映型（Mode A）还是构成型（Mode B）。",
       "operational_mechanism": "Tính các bộ tứ không dư thừa (non-redundant tetrads) từ ma trận hiệp phương sai của 4+ biến quan sát thuộc cùng một khái niệm, sau đó dùng Bootstrapping hiệu chỉnh Bonferroni để kiểm định giả thuyết không H0: tetrad = 0 (đặc trưng của mô hình Reflective).",
       "operational_mechanism_en": "Computes non-redundant covariance tetrads for constructs with at least four indicators and applies Bonferroni-adjusted bootstrapping to test the null hypothesis H0: tetrad = 0 (consistent with a reflective measurement model).",
+      "operational_mechanism_zh": "根据同一构念的 4 个或更多指标的协方差矩阵计算非冗余四元差（non-redundant tetrads），再用经 Bonferroni 校正的自助法（Bootstrapping）检验原假设 H0：四元差 = 0（与反映型测量模型一致）。",
       "benchmarks": "Nếu khoảng tin cậy Bootstrap đã hiệu chỉnh Bonferroni của TẤT CẢ các bộ tứ đều chứa 0 (p > 0.05) → ủng hộ mô hình Reflective. Nếu có ít nhất 1 bộ tứ khác 0 có ý nghĩa thống kê (CI không chứa 0) → bác bỏ Reflective và ủng hộ mô hình Formative. Yêu cầu tối thiểu 4 biến quan sát mỗi biến tiềm ẩn.",
       "benchmarks_en": "If Bonferroni-adjusted bootstrap CIs of all non-redundant tetrads include zero, reflective specification is supported; if at least one tetrad differs significantly from zero, formative specification is supported. Requires ≥ 4 indicators per construct.",
+      "benchmarks_zh": "若所有非冗余四元差经 Bonferroni 校正的 Bootstrap 置信区间均包含 0（p > 0.05），则支持反映型设定；若至少有 1 个四元差显著不为 0（置信区间不包含 0），则拒绝反映型设定，支持构成型设定。每个构念至少需要 4 个指标。",
       "pitfalls": "Dùng CTA-PLS thay thế hoàn toàn lập luận lý thuyết (CTA-PLS chỉ bổ trợ thực nghiệm cho nền tảng lý thuyết đo lường theo Jarvis et al., 2003) hoặc chạy trên biến tiềm ẩn chỉ có 2–3 biến quan sát.",
       "pitfalls_en": "Treating CTA-PLS as a substitute for theoretical measurement specification (Jarvis et al., 2003), or attempting to run it on constructs with fewer than four indicators.",
+      "pitfalls_zh": "用 CTA-PLS 完全取代理论论证（它只能为测量理论提供实证补充，参见 Jarvis et al., 2003），或对只有 2–3 个指标的构念运行该检验。",
       "seminal_citation": "Gudergan, S. P., Ringle, C. M., Wende, S., & Will, A. (2008). Confirmatory tetrad analysis in PLS path modeling. Journal of Business Research, 61(12), 1238–1249.",
       "apa_reference": "Gudergan, S. P., Ringle, C. M., Wende, S., & Will, A. (2008). Confirmatory tetrad analysis in PLS path modeling. Journal of Business Research, 61(12), 1238–1249. https://doi.org/10.1016/j.jbusres.2008.01.012",
       "related_terms": [
@@ -90006,6 +90046,7 @@
     {
       "id": "bad-controls-causal-inference",
       "term": "Bad Controls (Overcontrol & Collider Bias)",
+      "term_zh": "不良控制变量（过度控制与碰撞偏误）",
       "vietnamese": "Biến Kiểm soát Xấu (Bad Controls)",
       "vietnamese_variants": [
         "Lỗi kiểm soát nhầm biến",
@@ -90022,15 +90063,24 @@
         "Econometrics",
         "Multivariate Regression"
       ],
+      "domain_tags_zh": [
+        "因果推断与实验",
+        "计量经济学",
+        "多元回归"
+      ],
       "category": "Causal Inference & Experiments",
       "core_definition": "Các biến đồng biến (covariates) mà khi đưa vào phương trình hồi quy lại làm tăng thiên lệch ước lượng tác động nhân quả thay vì giảm thiên lệch (Angrist & Pischke, 2009; Cinelli, Forney, & Pearl, 2024), điển hình là biến trung gian hậu can thiệp (post-treatment mediators), biến hội tụ (colliders), và biến gây bẫy M-Bias.",
       "core_definition_en": "Covariates whose inclusion in a regression increases rather than decreases bias in estimating the causal effect of X on Y (Angrist & Pischke, 2009; Cinelli, Forney, & Pearl, 2024), notably post-treatment mediators, colliders, and M-bias pre-treatment colliders.",
+      "core_definition_zh": "纳入回归后反而会增大、而非减小 X 对 Y 因果效应估计偏误的协变量（Angrist & Pischke, 2009; Cinelli, Forney, & Pearl, 2024），主要包括处理后的中介变量、碰撞变量，以及引发 M 偏误的处理前碰撞变量。",
       "operational_mechanism": "Phân loại mỗi biến kiểm soát ứng viên bằng Sơ đồ Nhân quả (Causal DAG) trước khi chạy hồi quy: (1) Giữ biến nhiễu tiền xử lý (pre-treatment confounders); (2) Loại biến hậu can thiệp nằm trên chuỗi nhân quả X → M → Y (gây Overcontrol Bias); (3) Loại biến chịu tác động chung của X và Y (gây Collider/Selection Bias).",
       "operational_mechanism_en": "Audit every candidate control via a Causal DAG prior to regression: (1) include pre-treatment confounders; (2) exclude post-treatment mediators on X → M → Y (preventing overcontrol bias); (3) exclude common effects of X and Y (preventing collider/selection bias).",
+      "operational_mechanism_zh": "在运行回归之前，用因果有向无环图（Causal DAG）对每个候选控制变量进行分类：(1) 保留处理前的混杂变量（pre-treatment confounders）；(2) 排除位于因果链 X → M → Y 上的处理后变量（否则产生过度控制偏误）；(3) 排除同时受 X 和 Y 影响的变量（否则产生碰撞偏误或选择偏误）。",
       "benchmarks": "Không bao giờ dùng chiến lược 'kitchen-sink regression' (nhồi toàn bộ biến có sẵn) hoặc stepwise selection tự động; mọi biến kiểm soát phải được biện minh bằng DAG và kiểm tra độ ổn định hệ số (báo cáo song song mô hình không biến kiểm soát, chỉ biến tiền xử lý, và đầy đủ kiểm soát).",
       "benchmarks_en": "Avoid kitchen-sink regressions and automated stepwise selection; justify every covariate theoretically via a DAG and report progressive control specifications (baseline, pre-treatment only, full controls).",
+      "benchmarks_zh": "切勿采用“厨房水槽式回归”（kitchen-sink regression，即把所有可用变量全部放入模型）或自动逐步选择；每个控制变量都必须以 DAG 说明理由，并检查系数的稳定性（并列报告无控制变量、仅含处理前变量和包含全部控制变量的模型）。",
       "pitfalls": "Tin rằng 'càng nhiều biến kiểm soát thì R² càng cao và ước lượng càng chính xác' — thực tế việc thêm 1 biến Collider hoặc Mediator có thể đảo ngược hoàn toàn dấu của hệ số hồi quy chính.",
       "pitfalls_en": "Assuming that adding more controls and maximizing R² always improves causal accuracy—including a single collider or mediator can flip the sign of the true treatment effect.",
+      "pitfalls_zh": "误以为“控制变量越多，R² 越高，估计就越准确”；事实上，只要加入一个碰撞变量或中介变量，就可能使主要回归系数的符号完全反转。",
       "seminal_citation": "Cinelli, C., Forney, A., & Pearl, J. (2024). A crash course in good and bad controls. Sociological Methods & Research, 53(3), 1071–1104.",
       "apa_reference": "Cinelli, C., Forney, A., & Pearl, J. (2024). A crash course in good and bad controls. Sociological Methods & Research, 53(3), 1071–1104. https://doi.org/10.1177/00491241221099552",
       "related_terms": [
@@ -90047,6 +90097,7 @@
     {
       "id": "jingle-jangle-fallacies",
       "term": "Jingle-Jangle Fallacies",
+      "term_zh": "同名异义与异名同义谬误（Jingle-Jangle 谬误）",
       "vietnamese": "Ngụy biện Trùng tên & Trùng nghĩa (Jingle-Jangle Fallacies)",
       "vietnamese_variants": [
         "Jingle Fallacy",
@@ -90064,15 +90115,24 @@
         "Scale Development",
         "AI in Research"
       ],
+      "domain_tags_zh": [
+        "测量与心理测量学",
+        "量表开发",
+        "研究中的人工智能"
+      ],
       "category": "Measurement & Psychometrics",
       "core_definition": "Hai sai lầm phổ biến về tính giá trị khái niệm trong khoa học hành vi (Thorndike, 1904; Kelley, 1927): Ngụy biện Jingle giả định hai thang đo cùng tên gọi là đo cùng một khái niệm dù thực chất khác nhau; còn Ngụy biện Jangle giả định hai thang đo có tên gọi mới khác nhau là hai khái niệm riêng biệt dù thực chất trùng lặp (bình mới rượu cũ). Trong kỷ nguyên AI, mô hình Sentence Embeddings giúp phát hiện Jangle Fallacy ngay từ giai đoạn soạn câu hỏi (Wulff & Mata, 2025).",
       "core_definition_en": "Two classic construct-validity pitfalls in behavioral science (Thorndike, 1904; Kelley, 1927): the Jingle fallacy wrongly assumes two scales sharing a name measure the same construct, whereas the Jangle fallacy wrongly assumes differently named scales measure distinct constructs despite semantic/empirical redundancy. Modern NLP embeddings detect Jangle overlap before data collection (Wulff & Mata, 2025).",
+      "core_definition_zh": "行为科学中两种经典的构念效度陷阱（Thorndike, 1904; Kelley, 1927）：Jingle 谬误是指误认为名称相同的两个量表测量同一构念；Jangle 谬误是指误认为名称不同的量表测量不同构念，而它们在语义或实证上其实高度重叠。现代 NLP 嵌入技术可在数据收集之前发现 Jangle 型重叠（Wulff & Mata, 2025）。",
       "operational_mechanism": "1. Trước thu thập dữ liệu: nhúng (embed) bộ mục hỏi dự thảo cùng các thang đo lân cận bằng Sentence Transformers và kiểm tra độ tương đồng cosine.\n2. Giai đoạn thực nghiệm: thẩm định nội dung định lượng (Colquitt et al., 2019 orbiting constructs) và kiểm định giá trị phân biệt (HTMT < 0.85, CFA Δχ²) cùng giá trị gia tăng (Incremental Validity) vượt lên thang đo cũ.",
       "operational_mechanism_en": "1. Pre-fielding: embed draft items alongside neighboring scales using Sentence Transformers to flag high cosine similarity.\n2. Empirical stage: run quantitative content validation against orbiting constructs (Colquitt et al., 2019), HTMT < 0.85 discriminant validity, and incremental validity beyond established scales.",
+      "operational_mechanism_zh": "1. 数据收集之前：使用 Sentence Transformers 对题项草稿和相邻量表进行嵌入（embed），并检查余弦相似度。\n2. 实证阶段：进行定量内容效度评估（Colquitt et al., 2019，与邻近构念 orbiting constructs 对照），检验区分效度（HTMT < 0.85、CFA Δχ²），并检验相对于既有量表的增量效度（Incremental Validity）。",
       "benchmarks": "Độ tương đồng ngữ nghĩa liên khái niệm (cross-construct embedding cosine) thấp rõ rệt so với nội khái niệm; HTMT < 0.85 với khái niệm lân cận; và thang đo mới phải chứng minh giá trị gia tăng (ΔR² có ý nghĩa) khi kiểm soát thang đo cũ.",
       "benchmarks_en": "Cross-construct semantic cosine similarity substantially lower than within-construct similarity; empirical HTMT < 0.85 against orbiting scales; and statistically significant incremental validity (ΔR²) controlling for existing measures.",
+      "benchmarks_zh": "跨构念的语义相似度（cross-construct embedding cosine）应明显低于构念内相似度；与相邻构念的 HTMT < 0.85；新量表还必须证明在控制既有量表后仍具有增量效度（ΔR² 显著）。",
       "pitfalls": "Tạo ra một 'thang đo mới' chỉ bằng cách đổi nhãn (vd: 'AI Trust' vs. 'Algorithmic Confidence') mà không chứng minh được tính phân biệt lý thuyết, ngữ nghĩa và thực nghiệm so với các thang đo đã có.",
       "pitfalls_en": "Proposing a 'new' scale by relabeling an existing construct (e.g., 'AI Trust' vs. 'Algorithmic Confidence') without demonstrating theoretical, semantic, and empirical distinctiveness.",
+      "pitfalls_zh": "仅靠更换标签就提出“新量表”（例如“AI Trust”与“Algorithmic Confidence”），却未证明它与既有量表在理论、语义和实证上的区别。",
       "seminal_citation": "Kelley, T. L. (1927). Interpretation of educational measurements. World Book Company.",
       "apa_reference": "Kelley, T. L. (1927). Interpretation of educational measurements. World Book Company. / Wulff, D. U., & Mata, R. (2025). Semantic embeddings reveal and address taxonomic incommensurability in psychological measurement. Nature Human Behaviour, 9, 944–954. https://doi.org/10.1038/s41562-024-02089-y",
       "related_terms": [
@@ -90088,6 +90148,7 @@
     {
       "id": "q-sorting-content-validity",
       "term": "Substantive Content Validation (p_sa, c_sv & Q-Sorting)",
+      "term_zh": "定量内容效度评估（p_sa、c_sv 与 Q 分类法）",
       "vietnamese": "Thẩm định Nội dung Định lượng (p_sa, c_sv & Q-Sorting)",
       "vietnamese_variants": [
         "Chỉ số p_sa và c_sv của Colquitt (2019)",
@@ -90104,15 +90165,24 @@
         "Scale Development",
         "Quantitative Methodology"
       ],
+      "domain_tags_zh": [
+        "测量与心理测量学",
+        "量表开发",
+        "定量研究方法"
+      ],
       "category": "Measurement & Psychometrics",
       "core_definition": "Quy trình định lượng hóa độ giá trị nội dung (content validity) trước khi chạy EFA/CFA thông qua kỹ thuật Q-Sorting hoặc chấm điểm độ phù hợp định nghĩa (Anderson & Gerbing, 1991; Colquitt et al., 2019), sử dụng hai chỉ số chuẩn hóa: Tỷ lệ gán đúng (p_sa) và Hệ số giá trị thực chất (c_sv) đối chiếu với các khái niệm vệ tinh (orbiting constructs).",
       "core_definition_en": "A rigorous quantitative content-validation protocol executed prior to EFA/CFA using item-sorting (Q-sort) or definitional correspondence ratings (Anderson & Gerbing, 1991; Colquitt et al., 2019), quantified via Proportion of Substantive Agreement (p_sa) and the Substantive-Validity Coefficient (c_sv) against orbiting constructs.",
+      "core_definition_zh": "在 EFA/CFA 之前实施的严谨定量内容效度评估程序，采用题项分类（Q-sort）或定义对应度评分（Anderson & Gerbing, 1991; Colquitt et al., 2019），并以邻近构念为参照，用实质一致性比例（p_sa）和实质效度系数（c_sv）加以量化。",
       "operational_mechanism": "1. Trình bày định nghĩa khái niệm mục tiêu cùng 2–3 khái niệm lân cận (orbiting constructs) cho hội đồng chuyên gia hoặc mẫu sinh viên/người dùng (n = 20–50).\n2. Yêu cầu gán từng mục hỏi vào đúng khái niệm hoặc chấm mức độ tương ứng (1–7).\n3. Tính p_sa = n_c / N (tỷ lệ gán đúng) và c_sv = (n_c − n_o) / N (n_o là số lần gán nhầm cao nhất sang khái niệm khác).",
       "operational_mechanism_en": "1. Present target and 2–3 orbiting construct definitions to SMEs or naïve judges (n = 20–50).\n2. Have judges sort items into definitions or rate definitional correspondence.\n3. Compute p_sa = n_c / N and c_sv = (n_c − n_o) / N, where n_o is the highest count assigned to any non-target construct.",
+      "operational_mechanism_zh": "1. 向专家或由学生/用户组成的评判者样本（n = 20–50）呈现目标构念以及 2–3 个邻近构念（orbiting constructs）的定义。\n2. 请评判者将每个题项归入相应构念，或评定其与定义的对应程度（1–7 分）。\n3. 计算 p_sa = n_c / N（正确归类比例）和 c_sv = (n_c − n_o) / N（n_o 为题项被误归入任一其他构念的最高次数）。",
       "benchmarks": "Theo bảng chuẩn Colquitt et al. (2019, JAP): p_sa ≥ 0.82 (Mạnh) / ≥ 0.91 (Rất mạnh); c_sv ≥ 0.61 (Mạnh) / ≥ 0.81 (Rất mạnh); song song với I-CVI ≥ 0.78 và S-CVI/Ave ≥ 0.90 từ hội đồng 5–10 chuyên gia.",
       "benchmarks_en": "Per Colquitt et al. (2019, JAP): p_sa ≥ 0.82 (Strong) / ≥ 0.91 (Very Strong); c_sv ≥ 0.61 (Strong) / ≥ 0.81 (Very Strong), paired with expert I-CVI ≥ 0.78 and S-CVI/Ave ≥ 0.90.",
+      "benchmarks_zh": "根据 Colquitt et al.（2019, JAP）的标准：p_sa ≥ 0.82（强）/ ≥ 0.91（很强）；c_sv ≥ 0.61（强）/ ≥ 0.81（很强）；同时由 5–10 名专家评定，I-CVI ≥ 0.78 且 S-CVI/Ave ≥ 0.90。",
       "pitfalls": "Chỉ hỏi chuyên gia 'câu này có liên quan không' mà không đưa khái niệm lân cận (orbiting constructs) để kiểm tra độ phân biệt nội dung (content distinctiveness), hoặc thay thế hoàn toàn chuyên gia người bằng LLM.",
       "pitfalls_en": "Evaluating item relevance in isolation without orbiting constructs to test definitional distinctiveness, or substituting LLMs entirely for human subject-matter experts.",
+      "pitfalls_zh": "只询问专家“该题项是否相关”，却不提供邻近构念（orbiting constructs）来检验内容区分度（content distinctiveness）；或用大语言模型完全取代人类专家。",
       "seminal_citation": "Colquitt, J. A., Sabey, T. B., Rodell, J. B., & Hill, E. T. (2019). Content validation guidelines: Evaluation criteria for definitional correspondence and definitional distinctiveness. Journal of Applied Psychology, 104(10), 1243–1265. https://doi.org/10.1037/apl0000406",
       "apa_reference": "Anderson, J. C., & Gerbing, D. W. (1991). Predicting the performance of measures in a confirmatory factor analysis with a pretest assessment of their substantive validities. Journal of Applied Psychology, 76(5), 732–740. https://doi.org/10.1037/0021-9010.76.5.732 / Colquitt, J. A., Sabey, T. B., Rodell, J. B., & Hill, E. T. (2019). Content validation guidelines: Evaluation criteria for definitional correspondence and definitional distinctiveness. Journal of Applied Psychology, 104(10), 1243–1265. https://doi.org/10.1037/apl0000406",
       "related_terms": [
@@ -90128,6 +90198,7 @@
     {
       "id": "nickell-bias-dynamic-panel",
       "term": "Nickell Bias (Dynamic Panel Bias)",
+      "term_zh": "Nickell 偏误（动态面板偏误）",
       "vietnamese": "Thiên lệch Nickell trong Bảng Động (Nickell Bias)",
       "vietnamese_variants": [
         "Dynamic Panel Bias",
@@ -90144,15 +90215,24 @@
         "Panel Data",
         "Quantitative Methodology"
       ],
+      "domain_tags_zh": [
+        "计量经济学",
+        "面板数据",
+        "定量研究方法"
+      ],
       "category": "Econometrics",
       "core_definition": "Thiên lệch nội sinh mang tính cấu trúc phát sinh khi đưa biến trễ của biến phụ thuộc (Y_{i,t-1}) vào mô hình Hiệu ứng Cố định (Fixed Effects / Within Estimator) trên dữ liệu bảng có số kỳ thời gian T ngắn (Nickell, 1981). Do phép khử trung bình theo thời gian tạo ra tương quan âm giữa biến trễ đã trừ trung bình và sai số ngẫu nhiên, hệ số hồi quy bị chệch xuống với độ lớn xấp xỉ O(1/T) ngay cả khi số cá thể N tiến ra vô cùng.",
       "core_definition_en": "A structural downward endogeneity bias arising when a lagged dependent variable (Y_{i,t-1}) is included in a Fixed Effects (within) panel regression with short time dimension T (Nickell, 1981). Demeaning induces correlation between the demeaned lag and demeaned error of order O(1/T), which does not vanish as N grows large.",
+      "core_definition_zh": "在时间维度 T 较短的固定效应（组内）面板回归中，纳入滞后因变量（Y_{i,t-1}）所产生的结构性向下内生性偏误（Nickell, 1981）。去均值处理使去均值后的滞后项与去均值后的误差项相关，偏误的量级为 O(1/T)，不会随 N 增大而消失。",
       "operational_mechanism": "Trong mô hình động Y_{it} = rho * Y_{i,t-1} + beta * X_{it} + u_i + e_{it}, khi T nhỏ (thường T < 15–20), ước lượng OLS cho cận trên (upward biased) còn FE cho cận dưới (downward biased). Giải pháp chuẩn: dùng Difference GMM (Arellano & Bond, 1991), System GMM (Blundell & Bond, 1998) với ma trận công cụ thu gọn (`collapse`), hoặc Bias-Corrected LSDV (LSDVC) khi N nhỏ.",
       "operational_mechanism_en": "In dynamic panels Y_{it} = rho * Y_{i,t-1} + beta * X_{it} + u_i + e_{it} with small T (< 15–20), pooled OLS is upward-biased while FE is downward-biased. Standard remedies include Difference GMM (Arellano & Bond, 1991), collapsed System GMM (Blundell & Bond, 1998), or Bias-Corrected LSDV (LSDVC) for small N.",
+      "operational_mechanism_zh": "在动态模型 Y_{it} = rho * Y_{i,t-1} + beta * X_{it} + u_i + e_{it} 中，当 T 较小时（通常 T < 15–20），混合 OLS 估计向上偏误，可作为上界；FE 估计向下偏误，可作为下界。标准解决方案包括：差分 GMM（Arellano & Bond, 1991）、使用压缩工具变量矩阵（`collapse`）的系统 GMM（Blundell & Bond, 1998），或在 N 较小时使用偏误校正 LSDV（LSDVC）。",
       "benchmarks": "Hệ số biến trễ ước lượng bởi System GMM hợp lệ nên nằm trong khoảng kẹp [FE (cận dưới), Pooled OLS (cận trên)] theo quy tắc Bond (2002), đồng thời đạt AR(1) p < 0.05, AR(2) p > 0.05, Hansen J p ∈ [0.10, 0.90] và số công cụ ≤ số nhóm N (Roodman, 2009).",
       "benchmarks_en": "Valid System GMM lagged-DV estimates should lie within the Bond (2002) bracket [FE lower bound, OLS upper bound], paired with AR(1) p < 0.05, AR(2) p > 0.05, Hansen J p in [0.10, 0.90], and instrument count <= N groups (Roodman, 2009).",
+      "benchmarks_zh": "根据 Bond（2002）的规则，有效的系统 GMM 滞后项系数应落在区间 [FE（下界）, 混合 OLS（上界）] 之内；同时应满足 AR(1) p < 0.05、AR(2) p > 0.05、Hansen J p ∈ [0.10, 0.90]，且工具变量数 ≤ 组数 N（Roodman, 2009）。",
       "pitfalls": "Đưa trực tiếp L.ROA hoặc L.Leverage vào lệnh `xtreg, fe` trên bảng doanh nghiệp 5–10 năm rồi tin vào kết quả; hoặc dùng System GMM với hàng trăm biến công cụ không `collapse` khiến Hansen J trả về p = 1.000 giả tạo.",
       "pitfalls_en": "Plugging lagged outcomes directly into short-T Fixed Effects regressions, or running uncollapsed System GMM with instrument proliferation that produces spurious Hansen J p = 1.000.",
+      "pitfalls_zh": "对 5–10 年的企业面板直接在 `xtreg, fe` 命令中加入 L.ROA 或 L.Leverage 并相信其结果；或在系统 GMM 中使用数百个未经 `collapse` 压缩的工具变量，使 Hansen J 检验得出虚假的 p = 1.000。",
       "seminal_citation": "Nickell, S. (1981). Biases in dynamic models with fixed effects. Econometrica, 49(6), 1417–1426.",
       "apa_reference": "Nickell, S. (1981). Biases in dynamic models with fixed effects. Econometrica, 49(6), 1417–1426. https://doi.org/10.2307/1911408 / Roodman, D. (2009). A note on the theme of too many instruments. Oxford Bulletin of Economics and Statistics, 71(1), 135–158. https://doi.org/10.1111/j.1468-0084.2008.00542.x",
       "related_terms": [
@@ -90168,6 +90248,7 @@
     {
       "id": "rolling-expanding-window-validation",
       "term": "Rolling & Expanding Window Cross-Validation",
+      "term_zh": "滚动窗口与扩展窗口交叉验证",
       "vietnamese": "Kiểm định Cửa sổ Cuốn & Mở rộng (Rolling / Expanding Window)",
       "vietnamese_variants": [
         "Time-Series Cross-Validation",
@@ -90184,15 +90265,24 @@
         "AI in Research",
         "Econometrics"
       ],
+      "domain_tags_zh": [
+        "时间序列分析",
+        "研究中的人工智能",
+        "计量经济学"
+      ],
       "category": "Time-Series Analysis",
       "core_definition": "Phương pháp đánh giá hiệu năng dự báo ngoài mẫu (out-of-sample) bắt buộc cho chuỗi thời gian và dữ liệu bảng khi ứng dụng Machine Learning/AI (Tashman, 2000; Bergmeir & Benítez, 2012), trong đó tập huấn luyện luôn đi trước tập kiểm thử theo đúng trật tự thời gian (mở rộng dần từ t_0..t_k hoặc trượt cửa sổ cố định W kỳ) nhằm ngăn chặn tuyệt đối lỗi rò rỉ thông tin tương lai (look-ahead bias).",
       "core_definition_en": "A chronological out-of-sample evaluation protocol mandatory for time-series and panel ML/AI forecasting (Tashman, 2000; Bergmeir & Benítez, 2012), in which training windows strictly precede test horizons via expanding or fixed-width rolling origins to prevent look-ahead data leakage.",
+      "core_definition_zh": "一种按时间顺序进行的样本外评估程序，是时间序列和面板数据机器学习/AI 预测的必要做法（Tashman, 2000; Bergmeir & Benítez, 2012）。训练窗口通过扩展式或固定宽度的滚动起点，始终严格早于测试区间，以防止前视数据泄漏。",
       "operational_mechanism": "1. Expanding Window: Huấn luyện trên [t_1..t_k] → dự báo t_{k+1}, sau đó mở rộng sang [t_1..t_{k+1}] → dự báo t_{k+2}.\n2. Rolling Window: Giữ độ dài cố định W kỳ gần nhất [t_{k-W+1}..t_k] → dự báo t_{k+1} (phù hợp khi có đứt gãy cấu trúc / structural breaks).\n3. Mọi bước tiền xử lý (chuẩn hóa, winsorize, chọn biến) chỉ được fit trên tập train của từng cửa sổ.",
       "operational_mechanism_en": "1. Expanding Window: Train on [t_1..t_k] -> forecast t_{k+1}, then expand to [t_1..t_{k+1}].\n2. Rolling Window: Maintain fixed window width W [t_{k-W+1}..t_k] -> forecast t_{k+1} (robust to regime shifts).\n3. Fit all scalers, winsorizers, and feature selectors strictly inside each training fold.",
+      "operational_mechanism_zh": "1. 扩展窗口（Expanding Window）：用 [t_1..t_k] 训练 → 预测 t_{k+1}，然后扩展至 [t_1..t_{k+1}] → 预测 t_{k+2}。\n2. 滚动窗口（Rolling Window）：保持最近 W 期的固定长度 [t_{k-W+1}..t_k] → 预测 t_{k+1}（适用于存在结构断点 structural breaks 的情形）。\n3. 所有预处理步骤（标准化、缩尾处理、变量选择）只能在每个窗口的训练集上拟合。",
       "benchmarks": "Báo cáo song song RMSE, MAE, Out-of-Sample R² (R²_OOS theo Campbell & Thompson, 2008) và kiểm định Diebold-Mariano (DM test) để chứng minh mô hình AI/ML thực sự vượt trội mô hình kinh tế lượng chuẩn (AR/VAR/Random Walk).",
       "benchmarks_en": "Report RMSE, MAE, Out-of-Sample R² (Campbell & Thompson, 2008), and Diebold-Mariano (DM) tests confirming statistically superior forecast accuracy over econometric benchmarks (AR/VAR/Random Walk).",
+      "benchmarks_zh": "同时报告 RMSE、MAE、样本外 R²（R²_OOS，参见 Campbell & Thompson, 2008）以及 Diebold-Mariano 检验（DM test），以证明 AI/ML 模型确实优于标准计量经济模型（AR/VAR/随机游走）。",
       "pitfalls": "Dùng `KFold(shuffle=True)` hoặc `train_test_split` ngẫu nhiên trên dữ liệu chuỗi thời gian/bảng — khiến mô hình học thông tin từ tương lai để dự báo quá khứ (look-ahead leakage), tạo ra R² ảo 0.95+ và bị từ chối ngay tại vòng phản biện Q1.",
       "pitfalls_en": "Applying random K-fold or shuffled train/test splits to temporal data—leaking future observations into training folds and producing artificially inflated R² that triggers immediate Q1 desk-rejection.",
+      "pitfalls_zh": "对时间序列或面板数据使用 `KFold(shuffle=True)` 或随机的 `train_test_split`，使模型利用未来信息预测过去（前视泄漏），产生 0.95 以上的虚高 R²，并可能在 Q1 期刊直接遭到拒稿。",
       "seminal_citation": "Tashman, L. J. (2000). Out-of-sample tests of forecasting accuracy: An analysis and review. International Journal of Forecasting, 16(4), 437–450.",
       "apa_reference": "Tashman, L. J. (2000). Out-of-sample tests of forecasting accuracy: An analysis and review. International Journal of Forecasting, 16(4), 437–450. https://doi.org/10.1016/s0169-2070(00)00065-0 / Bergmeir, C., & Benítez, J. M. (2012). On the use of cross-validation for time series predictor evaluation. Information Sciences, 191, 192–213. https://doi.org/10.1016/j.ins.2011.12.028",
       "related_terms": [
@@ -90208,6 +90298,7 @@
     {
       "id": "cuped-variance-reduction-lin-estimator",
       "term": "CUPED & Lin (2013) Covariate-Adjusted ATE",
+      "term_zh": "CUPED 方差缩减与 Lin（2013）协变量调整估计量",
       "vietnamese": "Giảm Phương sai CUPED & Ước lượng Lin (2013)",
       "vietnamese_variants": [
         "CUPED (Controlled-Experiment Using Pre-Experiment Data)",
@@ -90224,15 +90315,24 @@
         "Randomized Controlled Trials",
         "Econometrics"
       ],
+      "domain_tags_zh": [
+        "因果推断与实验",
+        "随机对照试验",
+        "计量经济学"
+      ],
       "category": "Causal Inference & Experiments",
       "core_definition": "Kỹ thuật kinh tế lượng hiện đại giúp tăng mạnh công suất thống kê (statistical power) và giảm sai số chuẩn trong thử nghiệm RCT/A/B Testing bằng cách tận dụng các biến tiền thí nghiệm (pre-treatment covariates, đặc biệt là biến kết quả trước can thiệp Y_pre) mà không gây thiên lệch ước lượng ATE (Lin, 2013; Deng et al., 2013). Lin (2013) chứng minh rằng hồi quy Y theo D, biến tiền xử lý đã trừ trung bình (X - X̄) và tích tương tác D*(X - X̄) với sai số chuẩn HC2 luôn có phương sai nhỏ hơn hoặc bằng hiệu trung bình thuần túy.",
       "core_definition_en": "A modern variance-reduction estimator for RCTs and A/B tests that leverages pre-treatment covariates (especially pre-experiment outcome Y_pre) to shrink standard errors and boost power without biasing the ATE (Lin, 2013; Deng et al., 2013). Lin's (2013) interacted regression Y ~ D + (X - X̄) + D*(X - X̄) with HC2 SEs is asymptotically guaranteed to improve or preserve precision.",
+      "core_definition_zh": "用于随机对照试验和 A/B 测试的现代方差缩减估计方法，利用处理前协变量（尤其是实验前结果 Y_pre）缩小标准误、提高检验力，而不会使平均处理效应（ATE）产生渐近偏误（Lin, 2013; Deng et al., 2013）。Lin（2013）的交互回归 Y ~ D + (X - X̄) + D*(X - X̄) 配合 HC2 标准误，在渐近意义上保证精度得到提高或至少不降低。",
       "operational_mechanism": "1. Thu thập các biến tiền xử lý (pre-treatment covariates / baseline Y_pre) trước khi phân nhóm ngẫu nhiên.\n2. Khử trung bình các biến X (mean-centering) rồi ước lượng mô hình `estimatr::lm_lin(Y ~ D, covariates = ~ Y_pre + X1)` hoặc CUPED Y_adj = Y - theta * (Y_pre - mean(Y_pre)).\n3. Mức giảm phương sai tỷ lệ thuận với (1 - R²_pre): nếu tương quan tiền–hậu thí nghiệm r = 0.70, cỡ mẫu cần thiết giảm gần 50%.",
       "operational_mechanism_en": "1. Measure baseline covariates (especially pre-treatment Y_pre) prior to randomization.\n2. Estimate Lin's (2013) interacted model `estimatr::lm_lin(Y ~ D, covariates = ~ Y_pre + X1)` or CUPED Y_adj = Y - theta*(Y_pre - mean(Y_pre)).\n3. Variance drops by factor (1 - R^2_pre): a pre-post correlation of r = 0.70 cuts required sample size nearly in half.",
+      "operational_mechanism_zh": "1. 在随机分组之前收集处理前协变量（pre-treatment covariates，即基线 Y_pre）。\n2. 对变量 X 进行均值中心化（mean-centering），再估计模型 `estimatr::lm_lin(Y ~ D, covariates = ~ Y_pre + X1)`，或采用 CUPED：Y_adj = Y - theta * (Y_pre - mean(Y_pre))。\n3. 调整后的方差约为原方差的 (1 - R²_pre) 倍：若实验前后结果的相关系数 r = 0.70，所需样本量可减少近 50%。",
       "benchmarks": "Chỉ được đưa biến đo TRƯỚC khi phân nhóm ngẫu nhiên (strictly pre-treatment); sử dụng sai số chuẩn HC2/HC3; đăng ký trước tập hiệp biến trong Pre-Analysis Plan (PAP) để tránh cherry-picking.",
       "benchmarks_en": "Include strictly pre-treatment covariates only; pair with HC2/HC3 robust SEs; pre-specify covariate adjustment in the Pre-Analysis Plan (PAP) to prevent specification searching.",
+      "benchmarks_zh": "只能纳入在随机分组之前测量的变量（strictly pre-treatment）；使用 HC2/HC3 稳健标准误；在预分析计划（PAP）中预先登记协变量集合，以避免选择性挑选。",
       "pitfalls": "Đưa biến đo SAU khi can thiệp (post-treatment variables) vào hiệu chỉnh — gây Post-Treatment Bias phá vỡ suy luận nhân quả; hoặc dùng biến kết quả tiền thí nghiệm bị ảnh hưởng bởi thông báo trước can thiệp (anticipation).",
       "pitfalls_en": "Adjusting for post-treatment covariates (inducing post-treatment bias) or selecting covariates after peeking at treatment-effect p-values.",
+      "pitfalls_zh": "将干预之后测量的变量（post-treatment variables）纳入调整，引发处理后偏误并破坏因果推断；或使用已受干预前公告影响（预期效应 anticipation）的实验前结果变量。",
       "seminal_citation": "Lin, W. (2013). Agnostic notes on regression adjustments to experimental data: Reexamining Freedman's critique. Annals of Applied Statistics, 7(1), 295–318.",
       "apa_reference": "Lin, W. (2013). Agnostic notes on regression adjustments to experimental data: Reexamining Freedman's critique. Annals of Applied Statistics, 7(1), 295–318. https://doi.org/10.1214/12-aoas583 / Deng, A., Xu, Y., Kohavi, R., & Walker, T. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. WSDM 2013.",
       "related_terms": [
@@ -90298,6 +90398,7 @@
     {
       "id": "honestdid-parallel-trends-sensitivity",
       "term": "HonestDiD (Parallel Trends Sensitivity Analysis)",
+      "term_zh": "HonestDiD（平行趋势敏感性分析）",
       "vietnamese": "Kiểm định Độ nhạy Xu hướng Song song (HonestDiD)",
       "vietnamese_variants": [
         "Rambachan & Roth (2023) HonestDiD",
@@ -90314,15 +90415,24 @@
         "Difference-in-Differences",
         "Econometrics"
       ],
+      "domain_tags_zh": [
+        "因果推断与实验",
+        "双重差分法",
+        "计量经济学"
+      ],
       "category": "Causal Inference & Experiments",
       "core_definition": "Khung phân tích độ nhạy do Rambachan & Roth (2023) phát triển nhằm khắc phục nhược điểm lực thống kê thấp (low power) của các kiểm định tiền xu hướng (pre-trend tests) truyền thống trong DID. Thay vì hỏi 'xu hướng song song có đúng tuyệt đối không?', HonestDiD xây dựng khoảng tin cậy vững cho hiệu ứng sau can thiệp dưới các mức độ vi phạm có thể xảy ra (Relative Magnitudes M̄ hoặc Smoothness M) và báo cáo giá trị ngưỡng vỡ (breakdown value).",
       "core_definition_en": "A sensitivity-analysis framework introduced by Rambachan and Roth (2023) that remedies the low statistical power of binary pre-trend tests in DID. Rather than assuming exact parallel trends, HonestDiD constructs robust confidence sets under bounded post-treatment trend deviations (Relative Magnitudes M-bar or Smoothness M) and reports the breakdown value at which significance vanishes.",
+      "core_definition_zh": "Rambachan 与 Roth（2023）提出的敏感性分析框架，用于弥补双重差分法（DID）中“通过/不通过”式前趋势检验的检验力不足。HonestDiD 不假定平行趋势严格成立，而是在限定处理后趋势偏离幅度的条件下（相对幅度 M̄ 或平滑度 M）构建稳健置信集，并报告显著性消失时的临界值（breakdown value）。",
       "operational_mechanism": "1. Ước lượng đầy đủ vector hệ số event-study (tất cả pre-periods và post-periods) cùng ma trận phương sai-hiệp phương sai (từ `fixest::sunab` hoặc `did::att_gt`).\n2. Chạy `HonestDiD::createSensitivityResults_relativeMagnitudes` với lưới M̄ = 0, 0.5, 1.0, 1.5, 2.0 (trong đó M̄ = 1 nghĩa là vi phạm hậu can thiệp có thể lớn bằng mức vi phạm tối đa trước can thiệp).\n3. Báo cáo giá trị ngưỡng vỡ M̄* (breakdown value) mà tại đó khoảng tin cậy 95% bắt đầu chứa số 0.",
       "operational_mechanism_en": "1. Estimate full dynamic event-study coefficients and their variance-covariance matrix (e.g., via `fixest::sunab` or `did::att_gt`).\n2. Run `HonestDiD::createSensitivityResults_relativeMagnitudes` across M-bar values (0, 0.5, 1.0, 1.5, 2.0), where M-bar = 1 permits post-treatment violations up to the largest pre-treatment deviation.\n3. Report the breakdown value M-bar* where the 95% robust CI first includes zero.",
+      "operational_mechanism_zh": "1. 估计完整的事件研究系数向量（所有处理前和处理后时期）及其方差-协方差矩阵（来自 `fixest::sunab` 或 `did::att_gt`）。\n2. 在 M̄ = 0, 0.5, 1.0, 1.5, 2.0 的网格上运行 `HonestDiD::createSensitivityResults_relativeMagnitudes`（其中 M̄ = 1 表示处理后的偏离幅度最大可与处理前的最大偏离相当）。\n3. 报告临界值 M̄*（breakdown value），即 95% 置信区间开始包含 0 时的 M̄ 值。",
       "benchmarks": "M̄* ≥ 1.0 cho thấy kết quả chính vẫn có ý nghĩa ngay cả khi xu hướng song song sau can thiệp bị vi phạm mạnh ngang bằng mức dao động lớn nhất trước can thiệp; kết hợp với trình bày biểu đồ sensitivity plot ngay cạnh biểu đồ event-study.",
       "benchmarks_en": "A breakdown value M-bar* >= 1.0 demonstrates that the treatment effect remains statistically significant even if post-treatment violations match the largest pre-treatment trend deviation; display the sensitivity plot alongside the event-study figure.",
+      "benchmarks_zh": "M̄* ≥ 1.0 表明，即使处理后对平行趋势的偏离与处理前的最大波动幅度相当，主要结果仍然显著；同时应将敏感性分析图（sensitivity plot）与事件研究图并列呈现。",
       "pitfalls": "Chỉ dựa vào 'pre-trends không có ý nghĩa thống kê (p > 0.05)' để khẳng định xu hướng song song đúng tuyệt đối — Roth (2022) chứng minh cách làm này gây thiên lệch tiền kiểm định (pre-test bias) và bỏ sót các xu hướng dốc đáng kể khi cỡ mẫu vừa.",
       "pitfalls_en": "Treating statistically insignificant pre-trends (p > 0.05) as proof of exact parallel trends—Roth (2022) shows binary pre-testing suffers from low power and induces pre-test distortion.",
+      "pitfalls_zh": "仅凭“前趋势在统计上不显著（p > 0.05）”就断言平行趋势完全成立；Roth（2022）表明，这种做法会造成预检验偏误（pre-test bias），并且在中等样本量下会漏检幅度可观的趋势差异。",
       "seminal_citation": "Rambachan, A., & Roth, J. (2023). A more credible approach to parallel trends. Review of Economic Studies, 90(5), 2555–2591.",
       "apa_reference": "Rambachan, A., & Roth, J. (2023). A more credible approach to parallel trends. Review of Economic Studies, 90(5), 2555–2591. https://doi.org/10.1093/restud/rdad018",
       "related_terms": [
@@ -90878,6 +90988,7 @@
       "core_definition_zh": "由 McGowan 等人（2016）发表于 Journal of Clinical Epidemiology 的循证 6 维度电子检索策略同行评审指南，用于在正式执行系统综述检索前审计布尔检索式：研究问题转化、布尔与邻近算符、主题词标引、自由词与英美拼写变体、拼写语法错误及检索限定条件。",
       "operational_mechanism": "Một chuyên viên thư viện hoặc đồng tác giả độc lập chấm từng trụ cột trong 6 tiêu chí của PRESS 2015 nhằm phát hiện lỗi sai thứ tự ưu tiên AND/OR, thiếu biến thể chính tả Anh–Mỹ (VD: behavior/behaviour), sai ký hiệu proximity (W/n vs NEAR/n) hoặc bộ lọc năm/loại tài liệu quá chặt gây sót bài.",
       "operational_mechanism_en": "An independent reviewer or information specialist audits each of the six PRESS pillars to catch AND/OR precedence bugs, missing UK/US spelling variants (e.g., behavior/behaviour), cross-database proximity mismatches (W/n vs NEAR/n), or overly restrictive filters.",
+      "operational_mechanism_zh": "由一名独立的图书馆信息专员或合著者，按照 PRESS 2015 的 6 个维度逐项审查检索策略，以发现以下问题：AND/OR 运算优先级错误、遗漏英美拼写变体（如 behavior/behaviour）、邻近算符误用（W/n 与 NEAR/n），以及年份或文献类型限定过严而造成漏检。",
       "benchmarks": "• Kết hợp PRESS 2015 (thẩm định trước khi chạy) với PRISMA-S (báo cáo đầy đủ sau khi chạy) là chuẩn mực cao nhất tại các tạp chí Q1.",
       "benchmarks_en": "• Pairing PRESS 2015 (pre-execution audit) with PRISMA-S (post-execution reporting) represents best practice for Q1 systematic reviews.",
       "benchmarks_zh": "• 将 PRESS 2015（检索前审计）与 PRISMA-S（检索后报告）结合使用，是 Q1 期刊系统综述的最高标准。",
