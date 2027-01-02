@@ -1,4 +1,5 @@
 import { auth, db, googleProvider, isFirebaseConfigured } from "./firebase";
+import { resolveTermIds } from "./merged-terms";
 import { 
   signInWithPopup, 
   signOut as fbSignOut, 
@@ -107,7 +108,7 @@ export async function fetchUserBookmarks(userId?: string): Promise<string[]> {
       const snap = await getDoc(docRef);
       if (snap.exists()) {
         const data = snap.data();
-        const ids: string[] = data.termIds || [];
+        const ids = resolveTermIds(data.termIds || []);
         // Sync ngược lại localStorage để dùng offline
         if (typeof window !== "undefined") {
           localStorage.setItem(LOCAL_STORAGE_BOOKMARKS_KEY, JSON.stringify(ids));
@@ -123,7 +124,7 @@ export async function fetchUserBookmarks(userId?: string): Promise<string[]> {
   if (typeof window !== "undefined") {
     try {
       const raw = localStorage.getItem(LOCAL_STORAGE_BOOKMARKS_KEY);
-      return raw ? JSON.parse(raw) : [];
+      return raw ? resolveTermIds(JSON.parse(raw)) : [];
     } catch {
       return [];
     }

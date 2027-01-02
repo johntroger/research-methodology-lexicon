@@ -1,7 +1,7 @@
 {
   "version": "11.0-audited-deduplicated",
   "description": "Chỉ mục tìm kiếm chuẩn hóa cho Từ điển Phương pháp Nghiên cứu Khoa học",
-  "total_terms": 1859,
+  "total_terms": 1851,
   "updated_at": "2026-11-19T02:26:58.497Z",
   "terms": [
     {
@@ -5495,15 +5495,6 @@
       "citation": "Creswell, J. W., & Creswell, J. D. (2018). Research design: Qualitative, quantitative, and mixed methods approaches (5th ed.). SAGE Publications."
     },
     {
-      "term": "Explanatory Sequential Mixed Methods",
-      "slug": "explanatory-sequential-mixed-methods",
-      "vietnamese": "Thiết kế phương pháp hỗn hợp tuần tự giải thích",
-      "domain": "Mixed Methods Research",
-      "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications."
-    },
-    {
       "term": "Explanatory Trial",
       "slug": "explanatory-trial",
       "vietnamese": "Thử nghiệm giải thích hiệu lực (Thử nghiệm chuẩn tắc)",
@@ -5691,15 +5682,6 @@
       "source": "Fawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861-874.",
       "tier": "flagship",
       "citation": "Fawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861-874."
-    },
-    {
-      "term": "Falsification Principle (Karl Popper)",
-      "slug": "falsification-principle-karl-popper",
-      "vietnamese": "Nguyên lý khả phản nghiệm của Karl Popper (Falsification Principle)",
-      "domain": "Philosophy of Science & Theory Building",
-      "source": "Popper, K. (1959). The logic of scientific discovery. Hutchinson & Co.",
-      "tier": "flagship",
-      "citation": "Popper, K. (1959). The logic of scientific discovery. Hutchinson & Co."
     },
     {
       "term": "Fama-French Five-Factor Model",
@@ -10976,24 +10958,6 @@
       "citation": "Schwartz, D., & Lellouch, J. (1967). Explanatory and pragmatic attitudes in therapeutical trials. Journal of Chronic Diseases, 20(8), 637-648."
     },
     {
-      "term": "Pragmatic Perspective in Methodology",
-      "slug": "pragmatic-perspective",
-      "vietnamese": "Góc nhìn thực dụng trong phương pháp luận",
-      "domain": "Philosophy of Science & Theory Building",
-      "source": "Morgan, D. L. (2007). Paradigms lost and pragmatism regained: Methodological implications of combining qualitative and quantitative methods. Journal of Mixed Methods Research, 1(1), 48-76.",
-      "tier": "flagship",
-      "citation": "Morgan, D. L. (2007). Paradigms lost and pragmatism regained: Methodological implications of combining qualitative and quantitative methods. Journal of Mixed Methods Research, 1(1), 48-76."
-    },
-    {
-      "term": "Pragmatic Worldview (Creswell's Mixed Methods Paradigm)",
-      "slug": "pragmatic-worldview",
-      "vietnamese": "Thế giới quan thực dụng (Hệ hình phương pháp hỗn hợp theo Creswell)",
-      "domain": "Mixed Methods Research",
-      "source": "Creswell, J. W., & Creswell, J. D. (2018). Research design: Qualitative, quantitative, and mixed methods approaches (5th ed.). SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Creswell, J. W., & Creswell, J. D. (2018). Research design: Qualitative, quantitative, and mixed methods approaches (5th ed.). SAGE Publications."
-    },
-    {
       "term": "Classical Pragmatism (Peirce, James, Dewey Tradition)",
       "slug": "pragmatism-peirce-james-dewey",
       "vietnamese": "Chủ nghĩa thực dụng cổ điển (Truyền thống Peirce, James và Dewey)",
@@ -12200,15 +12164,6 @@
       "citation": "Kaplan, E. L., & Meier, P. (1958). Nonparametric estimation from incomplete observations. Journal of the American Statistical Association, 53(282), 457–481. https://doi.org/10.1080/01621459.1958.10501452; Cox, D. R. (1972). Regression models and life-tables. Journal of the Royal Statistical Society: Series B (Methodological), 34(2), 187–202."
     },
     {
-      "term": "ROBINS-I Tool (Risk of Bias in Non-Randomized Studies of Interventions)",
-      "slug": "risk-of-bias-in-non-randomized-studies---of-interventions",
-      "vietnamese": "Công cụ đánh giá nguy cơ sai lệch trong nghiên cứu không ngẫu nhiên ROBINS-I",
-      "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Sterne, J. A., Hernán, M. A., Reeves, B. C., et al. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919.",
-      "tier": "flagship",
-      "citation": "Sterne, J. A., Hernán, M. A., Reeves, B. C., et al. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919."
-    },
-    {
       "term": "Root Mean Square Residual (RMR)",
       "slug": "rmr",
       "vietnamese": "Căn bậc hai trung bình bình phương phần dư (Chỉ số RMR)",
@@ -12225,15 +12180,6 @@
       "source": "Sterne, J. A., Hernán, M. A., Reeves, B. C., Savović, J., Berkman, N. D., Viswanathan, M., ... & Higgins, J. P. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919. https://doi.org/10.1136/bmj.i4919",
       "tier": "flagship",
       "citation": "Sterne, J. A., Hernán, M. A., Reeves, B. C., Savović, J., Berkman, N. D., Viswanathan, M., ... & Higgins, J. P. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919. https://doi.org/10.1136/bmj.i4919"
-    },
-    {
-      "term": "ROBINS-I Tool Implementation",
-      "slug": "robins-i-tool",
-      "vietnamese": "Quy trình triển khai công cụ ROBINS-I trong tổng quan hệ thống",
-      "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Sterne, J. A., Hernán, M. A., Reeves, B. C., Savović, J., Berkman, N. D., Viswanathan, M., ... & Higgins, J. P. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919. https://doi.org/10.1136/bmj.i4919; McGuinness, L. A., & Higgins, J. P. (2021). Risk-of-bias VISualization (robvis): An R package and SE Shiny web app for visualizing risk-of-bias assessments. Research Synthesis Methods, 12(1), 55–61.",
-      "tier": "flagship",
-      "citation": "Sterne, J. A., Hernán, M. A., Reeves, B. C., Savović, J., Berkman, N. D., Viswanathan, M., ... & Higgins, J. P. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919. https://doi.org/10.1136/bmj.i4919; McGuinness, L. A., & Higgins, J. P. (2021). Risk-of-bias VISualization (robvis): An R package and SE Shiny web app for visualizing risk-of-bias assessments. Research Synthesis Methods, 12(1), 55–61."
     },
     {
       "term": "Robustness Check Results",
@@ -12936,15 +12882,6 @@
       "source": "Braun, V., & Clarke, V. (2006). Using thematic analysis in psychology. Qualitative Research in Psychology, 3(2), 77–101. https://doi.org/10.1191/1478088706qp063oa; Braun, V., & Clarke, V. (2019). Reflecting on reflexive thematic analysis. Qualitative Research in Sport, Exercise and Health, 11(4), 589–597. https://doi.org/10.1080/2159676X.2019.1628806",
       "tier": "flagship",
       "citation": "Braun, V., & Clarke, V. (2006). Using thematic analysis in psychology. Qualitative Research in Psychology, 3(2), 77–101. https://doi.org/10.1191/1478088706qp063oa; Braun, V., & Clarke, V. (2019). Reflecting on reflexive thematic analysis. Qualitative Research in Sport, Exercise and Health, 11(4), 589–597. https://doi.org/10.1080/2159676X.2019.1628806"
-    },
-    {
-      "term": "SCImago Journal Rank Indicator (SJR Metric)",
-      "slug": "sjr",
-      "vietnamese": "Chỉ số ảnh hưởng uy tín tạp chí SJR (SCImago)",
-      "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "González-Pereira, B., Guerrero-Bote, V. P., & Moya-Anegón, F. (2010). A new approach to the metric of journals’ scientific prestige: The SJR indicator. Journal of Informetrics, 4(3), 379–391. https://doi.org/10.1016/j.joi.2010.03.002",
-      "tier": "flagship",
-      "citation": "González-Pereira, B., Guerrero-Bote, V. P., & Moya-Anegón, F. (2010). A new approach to the metric of journals’ scientific prestige: The SJR indicator. Journal of Informetrics, 4(3), 379–391. https://doi.org/10.1016/j.joi.2010.03.002"
     },
     {
       "term": "Sklar's Theorem in Copula Modeling",
@@ -13719,15 +13656,6 @@
       "source": "Salanti, G., Ades, A. E., & Ioannidis, J. P. (2011). Graphical methods and numerical summaries for presenting results from multiple-treatment meta-analysis: An overview and tutorial. Journal of Clinical Epidemiology, 64(2), 163–171. https://doi.org/10.1016/j.jclinepi.2010.03.016; Chaimani, A., Higgins, J. P., Mavridis, D., Spyridonos, P., & Salanti, G. (2013). Graphical tools for network meta-analysis in STATA. PLoS ONE, 8(1), e52949.",
       "tier": "flagship",
       "citation": "Salanti, G., Ades, A. E., & Ioannidis, J. P. (2011). Graphical methods and numerical summaries for presenting results from multiple-treatment meta-analysis: An overview and tutorial. Journal of Clinical Epidemiology, 64(2), 163–171. https://doi.org/10.1016/j.jclinepi.2010.03.016; Chaimani, A., Higgins, J. P., Mavridis, D., Spyridonos, P., & Salanti, G. (2013). Graphical tools for network meta-analysis in STATA. PLoS ONE, 8(1), e52949."
-    },
-    {
-      "term": "Summary Receiver Operating Characteristic Curve (SROC Bivariate Paradigm)",
-      "slug": "summary-receiver-operating-characteristic",
-      "vietnamese": "Đường cong đặc trưng hoạt động bộ thu tổng hợp (Đường cong SROC Bivariate)",
-      "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Reitsma, J. B., Glas, A. S., Rutjes, A. W., Scholten, R. J., Bossuyt, P. M., & Zwinderman, A. H. (2005). Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. Journal of Clinical Epidemiology, 58(10), 982–990. https://doi.org/10.1016/j.jclinepi.2005.02.022; Chu, H., & Cole, S. R. (2006). Bivariate meta-analysis of sensitivity and specificity with sparse data: A synthesis of methodologic approaches. Annals of Internal Medicine, 144(7), 541.",
-      "tier": "flagship",
-      "citation": "Reitsma, J. B., Glas, A. S., Rutjes, A. W., Scholten, R. J., Bossuyt, P. M., & Zwinderman, A. H. (2005). Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. Journal of Clinical Epidemiology, 58(10), 982–990. https://doi.org/10.1016/j.jclinepi.2005.02.022; Chu, H., & Cole, S. R. (2006). Bivariate meta-analysis of sensitivity and specificity with sparse data: A synthesis of methodologic approaches. Annals of Internal Medicine, 144(7), 541."
     },
     {
       "term": "Sunk Cost Fallacy (Escalation of Commitment - Arkes & Blumer, Staw)",

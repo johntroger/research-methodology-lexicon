@@ -1,5 +1,15 @@
 import type { NextConfig } from "next";
 import path from "path";
+import mergedTerms from "./src/data/merged-terms.json";
+
+// Duplicate dictionary terms that were merged: old address -> the page that was kept.
+const mergedTermRedirects = Object.entries(mergedTerms).flatMap(([from, to]) =>
+  ["", "/en", "/zh"].map((prefix) => ({
+    source: `${prefix}/tra-cuu-tu-dien/${from}`,
+    destination: `${prefix}/tra-cuu-tu-dien/${to}`,
+    permanent: true,
+  }))
+);
 
 const nextConfig: NextConfig = {
   images: {
@@ -26,6 +36,7 @@ const nextConfig: NextConfig = {
       { source: "/zh/marketing-lab/pcc", destination: "/zh/research-lab/frameworks", permanent: true },
       { source: "/zh/marketing-lab/:path*", destination: "/zh/research-lab/:path*", permanent: true },
       { source: "/zh/database-lab", destination: "/zh/research-lab/data-prisma", permanent: true },
+      ...mergedTermRedirects,
     ];
   },
   async headers() {
