@@ -8,6 +8,7 @@ import {
   Compass,
   ExternalLink,
   GraduationCap,
+  MessagesSquare,
   Network,
   ShieldAlert,
   Sparkles,
@@ -22,6 +23,7 @@ import {
 } from "@/lib/seo-metadata";
 import {
   getTermBenchmarks,
+  getTermDebates,
   getTermDefinition,
   getTermDomainTags,
   getTermOperationalMechanism,
@@ -36,6 +38,9 @@ import {
 import InlineLinkedText from "@/components/InlineLinkedText";
 
 export const revalidate = 86400;
+
+// Entries may mark emphasis as **text**, which only the interactive lexicon renders as bold.
+const stripBold = (text: string) => text.replace(/(?<!\*)\*\*(?![\s*])([^*\n]+?)(?<!\s)\*\*(?!\*)/g, "$1");
 
 // Vietnamese term pages are built ahead. The other languages are rendered on their first visit and
 // then served from the CDN cache, which keeps the build short. They still need one entry here:
@@ -56,9 +61,9 @@ export async function generateMetadata({
     return { title: "Term Not Found" };
   }
 
-  const enDef = getTermDefinition(term, "en").slice(0, 155);
-  const viDef = term.core_definition.slice(0, 155);
-  const zhDef = getTermDefinition(term, "zh").slice(0, 140);
+  const enDef = stripBold(getTermDefinition(term, "en")).slice(0, 155);
+  const viDef = stripBold(term.core_definition).slice(0, 155);
+  const zhDef = stripBold(getTermDefinition(term, "zh")).slice(0, 140);
   const zhTitle = term.term_zh
     ? `${term.term}（${term.term_zh}） | 科研方法术语词典`
     : `${term.term} | 科研方法术语词典`;
@@ -99,10 +104,11 @@ export default async function TermDetailSsrPage({
   const isZh = locale === "zh";
   const hasZhTranslation = Boolean(term.core_definition_zh);
 
-  const definition = getTermDefinition(term, locale);
+  const definition = stripBold(getTermDefinition(term, locale));
   const mechanism = getTermOperationalMechanism(term, locale);
   const benchmarks = getTermBenchmarks(term, locale);
   const pitfalls = getTermPitfalls(term, locale);
+  const debates = getTermDebates(term, locale);
   const domains = getTermDomainTags(term, locale);
 
   // Layer 1: Contextual Auto-Linking (shared budget across sections: max 5/page, max 2/section, no self-link)
@@ -110,8 +116,9 @@ export default async function TermDetailSsrPage({
   const trie = getEntityTrieForLocale(locale);
   const seenTargets = new Set<string>([selfCanonicalPath]);
   const linkBudget = { remaining: 5 };
-  const linkSection = (text: string) =>
-    trie
+  const linkSection = (raw: string) => {
+    const text = stripBold(raw);
+    return trie
       ? tokenizeTextWithLinks(text, trie, {
           locale,
           selfCanonicalPath,
@@ -121,11 +128,13 @@ export default async function TermDetailSsrPage({
           budget: linkBudget,
         })
       : [{ type: "text" as const, text }];
+  };
 
   const definitionTokens = linkSection(definition);
   const mechanismTokens = mechanism ? linkSection(mechanism) : [];
   const benchmarksTokens = benchmarks ? linkSection(benchmarks) : [];
   const pitfallsTokens = pitfalls ? linkSection(pitfalls) : [];
+  const debatesTokens = debates ? linkSection(debates) : [];
 
   // Layer 2: Balanced Related Terms Graph (zero-orphan) + Cross-Silo Bridges
   const relatedTermIds = getRelatedTermIdsFromGraph(term.id);
@@ -269,6 +278,18 @@ export default async function TermDetailSsrPage({
             </section>
           )}
 
+          {debates && (
+            <section className="space-y-2 pt-2">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                <MessagesSquare size={15} className="text-violet-600 dark:text-violet-400" />
+                <span>{isZh ? "范式争鸣与认识论立场" : isVi ? "Tranh luận học thuật & Trường phái" : "Paradigm Debates & Epistemological Stance"}</span>
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line">
+                <InlineLinkedText tokens={debatesTokens} />
+              </p>
+            </section>
+          )}
+
           {(term.apa_reference || term.seminal_citation) && (
             <section className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
               <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
@@ -401,7 +422,7 @@ export default async function TermDetailSsrPage({
                   : isVi
                     ? rel.vietnamese || ""
                     : "";
-                const snippet = getTermDefinition(rel, locale).slice(0, 95);
+                const snippet = stripBold(getTermDefinition(rel, locale)).slice(0, 95);
                 return (
                   <Link
                     key={rel.id}
