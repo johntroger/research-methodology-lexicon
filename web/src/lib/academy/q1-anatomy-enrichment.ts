@@ -214,9 +214,9 @@ const NEW_Q1_GENRES: Q1PaperAnatomyTrack[] = [
         sampleProseEn:
           "\"Study 1 documents the focal effect in an incentivized choice setting. Study 2 unpacks the dual mediating process via measurement-of-mediation. Study 3 provides causal mechanism evidence by directly manipulating the mediator (moderation-of-process, Spencer et al., 2005). Study 4 tests a theory-derived boundary condition.\"",
         sampleNote: {
-          vi: "Kỹ thuật 'Moderation-of-Process' (thao túng trực tiếp biến trung gian ở Study 3) là vũ khí vàng thuyết phục phản biện JCR/JM vì vượt qua hạn chế nội sinh của phân tích trung gian thuần đo lường.",
-          en: "Combining measurement-of-mediation with moderation-of-process (directly manipulating the mediator) is the gold standard in JM/JCR to establish causal process.",
-          zh: "将“测量型中介”与“过程调节法（直接操纵中介变量）”相结合，是 JM/JCR 顶刊证明因果机制的黄金范式。",
+          vi: "Kỹ thuật 'Moderation-of-Process' (thao túng trực tiếp biến trung gian ở Study 3) là cách thuyết phục phản biện JCR/JM hiệu quả vì vượt qua hạn chế nội sinh của phân tích trung gian thuần đo lường.",
+          en: "Combining measurement-of-mediation with moderation-of-process (directly manipulating the mediator) is a persuasive approach in JM/JCR to establish causal process.",
+          zh: "将“测量型中介”与“过程调节法（直接操纵中介变量）”相结合，是 JM/JCR 顶刊论证因果机制的有力方法。",
         },
         reviewerXrayNotes: [
           {
@@ -534,7 +534,7 @@ const NEW_Q1_GENRES: Q1PaperAnatomyTrack[] = [
         sampleNote: {
           vi: "Kết hợp cả Intermediate và Parsimonious Solutions để xác định Core vs. Peripheral conditions là tiêu chuẩn bắt buộc tại AMJ, MISQ và JBR.",
           en: "Combining Intermediate and Parsimonious solutions to classify Core vs. Peripheral conditions is the canonical Fiss (2011) Q1 standard.",
-          zh: "结合中间解与简约解以界定核心与边缘条件，是 AMJ、MISQ 与 JBR 的通行黄金标准。",
+          zh: "结合中间解与简约解以界定核心与边缘条件，是 AMJ、MISQ 与 JBR 的通行做法。",
         },
         reviewerXrayNotes: [
           {

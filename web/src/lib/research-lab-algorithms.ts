@@ -441,8 +441,8 @@ export function computeCohensKappa(
   let bandZh = "一致性较差";
   if (kappa >= 0.81) {
     bandVi = "Gần như hoàn hảo (Almost Perfect — Chuẩn Q1)";
-    bandEn = "Almost Perfect (Q1 Gold Standard)";
-    bandZh = "几乎完全一致（Q1 黄金标准）";
+    bandEn = "Almost Perfect (Q1 Standard)";
+    bandZh = "几乎完全一致（Q1 标准）";
   } else if (kappa >= 0.61) {
     bandVi = "Đáng tin cậy cao (Substantial — Đạt chuẩn SLR)";
     bandEn = "Substantial (Acceptable for Q1 SLR)";

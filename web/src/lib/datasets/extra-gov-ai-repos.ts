@@ -128,7 +128,7 @@ export const EXTRA_GOV_AI_REPOS_DATASETS: DatasetItem[] = [
     cat_key: "states_conflict_and_regimes",
     cat: "States, Conflict, and Regimes",
     cat_vi: "Quốc gia & Xung đột",
-    desc: "Cơ sở dữ liệu học thuật chuẩn vàng (ĐH Uppsala) về xung đột vũ trang, thương vong và hiệp định hòa bình toàn cầu.",
+    desc: "Cơ sở dữ liệu học thuật uy tín (ĐH Uppsala) về xung đột vũ trang, thương vong và hiệp định hòa bình toàn cầu.",
     years: "1946-present",
     access: "Public (CSV / API)",
   },

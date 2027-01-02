@@ -817,9 +817,9 @@ export const SOCIAL_EXPERIMENT_PRESETS: SocialExperimentPreset[] = [
         tier: "FT50 / ABDC A* / Q1",
         searchQuery: "Journal of Applied Psychology",
         editorialRule: {
-          vi: "Chuẩn vàng kết hợp Thực nghiệm kiểm soát (Internal Validity) + Dữ liệu doanh nghiệp nhiều đợt (External Validity).",
-          en: "Gold standard is a multi-study package pairing controlled experiments (internal validity) with multi-wave field data (external validity).",
-          zh: "黄金发表范式为“高内效度控制实验 + 多时点企业现场数据（外效度）”的混合实证组合。",
+          vi: "Nên kết hợp Thực nghiệm kiểm soát (Internal Validity) + Dữ liệu doanh nghiệp nhiều đợt (External Validity).",
+          en: "A strong design is a multi-study package pairing controlled experiments (internal validity) with multi-wave field data (external validity).",
+          zh: "推荐的研究组合为“高内效度控制实验 + 多时点企业现场数据（外效度）”的混合实证组合。",
         },
       },
       {

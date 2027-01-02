@@ -1365,7 +1365,7 @@ export const Q1_PAPER_ANATOMY_TRACKS: Q1PaperAnatomyTrack[] = [
           "\"Two authors independently screened titles/abstracts (Cohen's kappa = 0.84) and full texts (kappa = 0.88), resolving 11 discrepancies with a senior third adjudicator. Backward and forward citation chaining yielded 9 additional eligible articles...\"",
         sampleNote: {
           vi: "Báo cáo Kappa cho cả 2 vòng sàng lọc + Snowballing cho thấy quy trình thủ công cực kỳ nghiêm túc.",
-          en: "Reporting separate kappa coefficients for title/abstract and full-text stages plus citation chaining demonstrates gold-standard rigor.",
+          en: "Reporting separate kappa coefficients for title/abstract and full-text stages plus citation chaining demonstrates careful, transparent screening.",
           zh: "分别报告初筛与全文复筛两轮 Kappa 值并补充滚雪球追踪，尽显教科书级严谨度。",
         },
         reviewerXrayNotes: [

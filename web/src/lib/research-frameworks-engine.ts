@@ -54,11 +54,11 @@ export function recommendFrameworkFromGoal(goal: ReviewGoalId): WizardRecommenda
         reviewTypeEn: "Interventional Systematic Review / Meta-Analysis",
         reviewTypeZh: "干预性系统综述 / 元分析（Meta-Analysis）",
         reasonVi:
-          "PICO định nghĩa rõ can thiệp (I), đối chứng (C) và kết quả (O), là chuẩn vàng khi gộp kích thước tác động (Effect Size) từ thực nghiệm/RCT.",
+          "PICO định nghĩa rõ can thiệp (I), đối chứng (C) và kết quả (O), phù hợp khi gộp kích thước tác động (Effect Size) từ thực nghiệm/RCT.",
         reasonEn:
           "PICO sharply isolates Intervention, Comparator, and Outcome—essential for experimental reviews and quantitative meta-analysis.",
         reasonZh:
-          "PICO 清晰界定干预、对照与结果，是实验研究综述与定量元分析的黄金标准。",
+          "PICO 清晰界定干预、对照与结果，适用于实验研究综述与定量元分析。",
       };
     case "observational-shock":
       return {

@@ -604,7 +604,7 @@ Phase 6: Writing Up (analytic narrative + vivid extracts, epistemological cohere
         benchmarkLabel: "α >= 0.80 (tentative >= 0.67)",
         evaluate: (v) =>
           v >= 0.8
-            ? { status: "pass", note: { vi: "Đạt chuẩn vàng Krippendorff (>= 0.80): codebook đủ sắc nét để tin cậy kết quả mã hóa.", en: "Meets Krippendorff gold standard (>= 0.80): codebook definitions are crisp and reliable.", zh: "达到 Krippendorff 黄金标准（>= 0.80），编码本清晰可靠。" } }
+            ? { status: "pass", note: { vi: "Đạt ngưỡng Krippendorff (>= 0.80): codebook đủ sắc nét để tin cậy kết quả mã hóa.", en: "Meets the Krippendorff threshold (>= 0.80): codebook definitions are crisp and reliable.", zh: "达到 Krippendorff 阈值（>= 0.80），编码本清晰可靠。" } }
             : v >= 0.67
               ? { status: "warn", note: { vi: "Mức chấp nhận tạm thời (0.67–0.79): chỉ nên rút kết luận thận trọng, cần tinh chỉnh định nghĩa biên trong codebook.", en: "Tentative reliability (0.67-0.79): refine boundary rules and anchor examples in codebook.", zh: "处于暂可接受区间（0.67-0.79）：须细化编码本边界规则与正反示例。" } }
               : { status: "fail", note: { vi: "Độ tin cậy quá thấp (α < 0.67): dừng mã hóa đại trà, họp hiệu chuẩn lại giữa các mã hóa viên ngay!", en: "Unacceptable reliability (< 0.67): halt full coding and recalibrate coders immediately.", zh: "信度过低（< 0.67）：请立即暂停大规模编码并重新校准！" } },

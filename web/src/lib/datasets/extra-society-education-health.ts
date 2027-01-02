@@ -272,7 +272,7 @@ export const EXTRA_SOCIETY_EDUCATION_HEALTH_DATASETS: DatasetItem[] = [
     cat_key: "politics_and_voting",
     cat: "Politics and Voting",
     cat_vi: "Chính trị & Bầu cử",
-    desc: "Chuỗi khảo sát khoa học chính trị chuẩn vàng theo dõi hành vi bỏ phiếu, phân cực xã hội và niềm tin thể chế qua các kỳ bầu cử Mỹ.",
+    desc: "Chuỗi khảo sát khoa học chính trị uy tín, theo dõi hành vi bỏ phiếu, phân cực xã hội và niềm tin thể chế qua các kỳ bầu cử Mỹ.",
     years: "1948-present",
     access: "Public (Free registration)",
   },

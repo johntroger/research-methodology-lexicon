@@ -57,9 +57,9 @@ export const CAUSAL_AI_STUDIOS: Record<string, MethodAiStudioConfig> = {
           zh: "CJM 密度检验 (rddensity) + 甜甜圈检验 (Donut-Hole) + 安慰剂断点 + 协变量连续性检验",
         },
         rationale: {
-          vi: "Gelman & Imbens (2019) khuyến cáo không dùng đa thức bậc cao toàn cục (p >= 3). Hồi quy cục bộ bậc 1 với nhân tam giác (triangular kernel) và khoảng tin cậy hiệu chỉnh thiên lệch (Calonico, Cattaneo & Titiunik, 2014) là chuẩn vàng Q1.",
-          en: "Gelman & Imbens (2019) warn against high-order global polynomials. Local linear regression (p = 1) with triangular kernel and robust bias-corrected inference (Calonico, Cattaneo & Titiunik, 2014) is the Q1 gold standard.",
-          zh: "Gelman 与 Imbens (2019) 警告避免高阶全局多项式；采用三角核局部线性回归 (p = 1) 结合 CCT 稳健偏误校正推断是 Q1 期刊黄金标准。",
+          vi: "Gelman & Imbens (2019) khuyến cáo không dùng đa thức bậc cao toàn cục (p >= 3). Hồi quy cục bộ bậc 1 với nhân tam giác (triangular kernel) và khoảng tin cậy hiệu chỉnh thiên lệch (Calonico, Cattaneo & Titiunik, 2014) là cách làm thường được kỳ vọng ở tạp chí Q1.",
+          en: "Gelman & Imbens (2019) warn against high-order global polynomials. Local linear regression (p = 1) with triangular kernel and robust bias-corrected inference (Calonico, Cattaneo & Titiunik, 2014) is commonly expected in Q1 journals.",
+          zh: "Gelman 与 Imbens (2019) 警告避免高阶全局多项式；采用三角核局部线性回归 (p = 1) 结合 CCT 稳健偏误校正推断是 Q1 期刊通常期望的做法。",
         },
         pitfallWarning: {
           vi: "Chọn băng thông thủ công để p < 0.05 (bandwidth p-hacking) hoặc dùng biến chạy rời rạc mà không chuyển sang local randomization (rdlocrand).",
@@ -260,7 +260,7 @@ etable(geo_fit)`,
         benchmarkLabel: "p = 1 (or p = 2 sensitivity)",
         evaluate: (v) =>
           v === 1
-            ? { status: "pass", note: { vi: "Đạt chuẩn vàng Q1: Local Linear (p = 1) tránh hiện tượng Runge tại biên.", en: "Q1 gold standard: Local Linear (p = 1) avoids boundary overfitting.", zh: "符合 Q1 黄金标准：局部线性 (p = 1) 避免边界过拟合。" } }
+            ? { status: "pass", note: { vi: "Lựa chọn phù hợp: Local Linear (p = 1) tránh hiện tượng Runge tại biên.", en: "Recommended choice: Local Linear (p = 1) avoids boundary overfitting.", zh: "推荐做法：局部线性 (p = 1) 避免边界过拟合。" } }
             : v === 2
               ? { status: "warn", note: { vi: "Chấp nhận làm kiểm định độ nhạy (p = 2), nhưng nên báo cáo p = 1 làm mô hình chính.", en: "Acceptable as quadratic sensitivity check; keep p = 1 as primary specification.", zh: "可作为二次敏感性检验，但主模型仍建议报告 p = 1。" } }
               : { status: "fail", note: { vi: "Không đạt chuẩn Gelman & Imbens (2019): đa thức bậc >= 3 gây nhiễu trọng số cực đoan tại ngưỡng.", en: "Violates Gelman & Imbens (2019): order >= 3 introduces noisy boundary weights.", zh: "违背 Gelman & Imbens (2019)：3 阶及以上多项式会造成边界权重失真。" } },

@@ -61,7 +61,7 @@ export const FACTORIAL_TOPOLOGIES: TopologyMeta[] = [
     label: {
       vi: "Giai thừa 2×2 Chuẩn Q1",
       en: "2×2 Factorial (Q1 Standard)",
-      zh: "2×2 因子设计（Q1 黄金标准）",
+      zh: "2×2 因子设计（Q1 标准）",
     },
     description: {
       vi: "Kiểm định đồng thời 2 hiệu ứng chính và tương tác điều tiết biên (Attenuation hoặc Cross-over).",

@@ -344,9 +344,9 @@ plot(gof(fit_ergm ~ degree + espartners + distance))`,
           zh: "整体最大收敛比 < 0.25、各项 t-ratio < 0.10 及 `sienaGOF` 拟合度检验",
         },
         rationale: {
-          vi: "RSiena là chuẩn vàng Q1 (ASQ, AJS, AMJ) để giải quyết bài toán kinh điển 'Selection vs. Influence' trong mạng dọc.",
+          vi: "RSiena được dùng nhiều ở tạp chí Q1 (ASQ, AJS, AMJ) để giải quyết bài toán kinh điển 'Selection vs. Influence' trong mạng dọc.",
           en: "RSiena is the flagship Q1 standard (ASQ, AJS, AMJ) for separating network selection from peer influence.",
-          zh: "RSiena 是顶刊分离“选择效应”与“影响效应”的黄金标准模型。",
+          zh: "RSiena 是顶刊分离“选择效应”与“影响效应”的常用模型。",
         },
         pitfallWarning: {
           vi: "Chạy RSiena khi hệ số Jaccard giữa 2 sóng quá thấp (< 0.20 — mạng thay đổi quá hỗn loạn) hoặc hội tụ chưa đạt (< 0.25).",
@@ -613,7 +613,7 @@ def eval_abm(params, n_reps=30):
         benchmarkLabel: "Mandatory (JASSS / MS)",
         evaluate: (v) =>
           v
-            ? { status: "pass", note: { vi: "Đạt chuẩn quốc tế: người đọc có thể tái lập lại toàn bộ kiến trúc, lịch trình và tiểu mô hình ABM.", en: "International gold standard: enables full independent replication.", zh: "符合国际金标准：支持第三方完整独立复现。" } }
+            ? { status: "pass", note: { vi: "Đạt chuẩn quốc tế: người đọc có thể tái lập lại toàn bộ kiến trúc, lịch trình và tiểu mô hình ABM.", en: "Meets international practice: enables full independent replication.", zh: "符合国际通行做法：支持第三方完整独立复现。" } }
             : { status: "fail", note: { vi: "Thiếu giao thức ODD/ODD+D: lý do từ chối phổ biến nhất ở các tạp chí mô phỏng Q1.", en: "Missing ODD documentation is the #1 rejection reason in ABM journals.", zh: "缺少 ODD 文档是仿真顶刊最常见的拒稿原因。" } },
       },
       {
@@ -862,7 +862,7 @@ print(sol_neg)
         benchmarkLabel: "Q1 Standard (JBR / TFSC)",
         evaluate: (v) =>
           v
-            ? { status: "pass", note: { vi: "Vượt trội chuẩn Q1: chứng minh cấu hình không phụ thuộc vào chọn mốc hiệu chuẩn tùy tiện.", en: "Gold-standard rigor proving recipes are invariant to anchor tweaks and generalize out-of-sample.", zh: "高标准稳健性：证实组态路径对锚点微调稳健且具备样本外预测力。" } }
+            ? { status: "pass", note: { vi: "Vượt trội chuẩn Q1: chứng minh cấu hình không phụ thuộc vào chọn mốc hiệu chuẩn tùy tiện.", en: "Strong evidence that recipes are invariant to anchor tweaks and generalize out-of-sample.", zh: "高标准稳健性：证实组态路径对锚点微调稳健且具备样本外预测力。" } }
             : { status: "warn", note: { vi: "Bổ sung kiểm định thay đổi mốc hiệu chuẩn và Holdout Predictive Validity để chặn đòn phản biện Reviewer 2.", en: "Add calibration sensitivity and 50/50 holdout predictive validity before submission.", zh: "建议补充校准敏感性与 50/50 留出样本预测效度检验。" } },
       },
     ],

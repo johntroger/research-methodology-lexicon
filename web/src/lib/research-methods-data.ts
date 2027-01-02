@@ -655,9 +655,9 @@ export const RESEARCH_METHODS: ResearchMethodItem[] = [
     goalTags: ["causal"],
     dataTags: ["survey", "panel-secondary"],
     summaryVi:
-      "Tiêu chuẩn vàng về suy luận nhân quả: phân bổ ngẫu nhiên đối tượng vào nhóm can thiệp và đối chứng nhằm cô lập tác động thuần của biến X lên Y.",
+      "Thiết kế có sức thuyết phục cao về suy luận nhân quả: phân bổ ngẫu nhiên đối tượng vào nhóm can thiệp và đối chứng nhằm cô lập tác động thuần của biến X lên Y.",
     summaryEn:
-      "The gold standard for causal inference, randomly assigning units to treatment and control groups to isolate pure treatment effects.",
+      "One of the strongest designs for causal inference, randomly assigning units to treatment and control groups to isolate pure treatment effects.",
     whenToUseVi:
       "Phù hợp khi nhà nghiên cứu có thể chủ động thiết kế kịch bản/thông điệp can thiệp (A/B test, thí nghiệm hành vi người tiêu dùng, can thiệp chính sách).",
     whenToUseEn:

@@ -387,7 +387,7 @@ export default function Station4FieldingConsort({
               <ShieldCheck size={14} className="text-teal-600" />
               <span>
                 {tx({
-                  vi: "Kiểm toán 5 Tiêu chuẩn Vàng CONSORT-SPI 2018",
+                  vi: "Kiểm toán 5 Tiêu chí CONSORT-SPI 2018",
                   en: "5-Point CONSORT-SPI 2018 Rigor Audit",
                   zh: "CONSORT-SPI 2018 五项核心合规实时审计",
                 })}

@@ -1314,8 +1314,8 @@ const ADVANCED_BLUEPRINTS: AdvancedCourseBlueprint[] = [
         ],
         correctIndex: 1,
         explanation: {
-          vi: "Joint Display là tiêu chuẩn vàng của JARS-Mixed: đặt bằng chứng số liệu và trích dẫn định tính cạnh nhau theo từng chiều kích (kể cả khi hội tụ hay phân kỳ) để tạo ra nhận thức mới (Meta-inference).",
-          en: "Joint Displays are the gold standard under APA JARS-Mixed, visually pairing statistical estimates with qualitative evidence (whether convergent or divergent) to synthesize meta-inferences.",
+          vi: "Joint Display là cách trình bày được JARS-Mixed khuyến nghị: đặt bằng chứng số liệu và trích dẫn định tính cạnh nhau theo từng chiều kích (kể cả khi hội tụ hay phân kỳ) để tạo ra nhận thức mới (Meta-inference).",
+          en: "Joint Displays are recommended under APA JARS-Mixed, visually pairing statistical estimates with qualitative evidence (whether convergent or divergent) to synthesize meta-inferences.",
           zh: "联合展示表（Joint Display）是 APA JARS-Mixed 推崇的核心整合工具，通过同框对映定量估计与质性引语（含收敛与分歧发现）升华出高阶元推论。",
         },
       },
