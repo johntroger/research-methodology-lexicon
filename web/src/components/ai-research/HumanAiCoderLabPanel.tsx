@@ -97,7 +97,7 @@ export default function HumanAiCoderLabPanel({
             <GlossaryLink slug="llm-as-a-judge" label="LLM-as-a-Coder ↗" compact />
             <GlossaryLink slug="cohens-kappa-coefficient" label="Cohen's κ ↗" compact />
             <GlossaryLink slug="krippendorffs-alpha" label="Krippendorff's α ↗" compact />
-            <GlossaryLink slug="fleiss-kappa-multi-rater" label="Fleiss' κ ↗" compact />
+            <GlossaryLink slug="fleiss-kappa" label="Fleiss' κ ↗" compact />
           </h2>
         </div>
 

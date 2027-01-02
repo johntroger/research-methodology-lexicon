@@ -1594,71 +1594,71 @@
       "source": "Muller, Judd & Yzerbyt (2005)"
     },
     "indirect effect": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Tác động gián tiếp",
       "relationship": "Tác động của X lên Y truyền qua biến trung gian M (a * b)",
       "source": "Baron & Kenny (1986), Hayes (2018)"
     },
     "direct effect": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Tác động trực tiếp",
       "relationship": "Tác động của X lên Y sau khi đã kiểm soát biến trung gian M (c')",
       "source": "Baron & Kenny (1986)"
     },
     "total effect": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Tác động toàn phần",
       "relationship": "Tổng tác động trực tiếp và gián tiếp: c = c' + a * b",
       "source": "Hayes (2018)"
     },
     "baron and kenny approach": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Quy trình trung gian 4 bước Baron & Kenny",
       "relationship": "Phương pháp cổ điển kiểm tra trung gian qua 4 phương trình OLS",
       "source": "Baron & Kenny (1986)"
     },
     "sobel test": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Kiểm định Sobel",
       "relationship": "Kiểm định ý nghĩa thống kê của tích số a * b dựa trên giả định chuẩn",
       "source": "Sobel (1982)"
     },
     "bootstrapped indirect effect": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Tác động gián tiếp tái lấy mẫu Bootstrap",
       "relationship": "Chuẩn mực vàng hiện đại không dựa vào giả định phân phối chuẩn",
       "source": "Preacher & Hayes (2004/2008)"
     },
     "parallel multiple mediation": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Mô hình trung gian song song",
       "relationship": "X tác động đồng thời lên nhiều biến trung gian M1, M2 độc lập",
       "source": "Hayes (2018)"
     },
     "serial multiple mediation": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Mô hình trung gian nối tiếp",
       "relationship": "Chuỗi nhân quả nối tiếp: X -> M1 -> M2 -> Y",
       "source": "Hayes (2018)"
     },
     "natural direct effect (nde)": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Tác động trực tiếp tự nhiên",
       "relationship": "Khái niệm trung gian nhân quả theo khung potential outcomes",
       "source": "Pearl (2001), Imai et al. (2010)"
     },
     "natural indirect effect (nie)": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Tác động gián tiếp tự nhiên",
       "relationship": "Khái niệm trung gian nhân quả phân tách trong Pearl causal mediation",
       "source": "Pearl (2001), Imai et al. (2010)"
@@ -2301,15 +2301,15 @@
       "source": "Baron, R. M., & Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research. Journal of Personality and Social Psychology, 51(6), 1173–1182."
     },
     "biến can thiệp": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Biến can thiệp",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Preacher, K. J., & Hayes, A. F. (2008). Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. Behavior Research Methods, 40(3), 879–891."
     },
     "biến cơ chế": {
-      "canonical_term": "Mediating Variable",
-      "canonical_id": "mediating-variable",
+      "canonical_term": "Mediator / Mediating Mechanism",
+      "canonical_id": "mediator",
       "vietnamese": "Biến cơ chế",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Preacher, K. J., & Hayes, A. F. (2008). Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. Behavior Research Methods, 40(3), 879–891."
@@ -2357,15 +2357,15 @@
       "source": "Morgan, D. L. (2007). Paradigms lost and pragmatism regained: Methodological implications of combining qualitative and quantitative methods. Journal of Mixed Methods Research, 1(1), 48–76."
     },
     "thiết kế song song hội tụ": {
-      "canonical_term": "Convergent Mixed Methods Design",
-      "canonical_id": "convergent-design",
+      "canonical_term": "Convergent Parallel Mixed Methods Design (QUAN + QUAL)",
+      "canonical_id": "convergent-parallel-design",
       "vietnamese": "Thiết kế song song hội tụ",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications."
     },
     "mô hình hỗn hợp đồng thời": {
-      "canonical_term": "Convergent Mixed Methods Design",
-      "canonical_id": "convergent-design",
+      "canonical_term": "Convergent Parallel Mixed Methods Design (QUAN + QUAL)",
+      "canonical_id": "convergent-parallel-design",
       "vietnamese": "Mô hình hỗn hợp đồng thời",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications."
@@ -2623,43 +2623,43 @@
       "source": "DeVellis, R. F. (2016). Scale development: Theory and applications (4th ed.). SAGE Publications."
     },
     "hệ số omega phân cấp": {
-      "canonical_term": "McDonald's Coefficient Omega vs. Cronbach's Alpha",
-      "canonical_id": "mcdonalds-omega-vs-alpha",
+      "canonical_term": "McDonald's ω (Omega Hierarchical & Omega Total)",
+      "canonical_id": "mcdonalds-omega-omega-total-hierarchical",
       "vietnamese": "Hệ số Omega phân cấp",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "McDonald, R. P. (1999). Test theory: A unified treatment. Lawrence Erlbaum Associates."
     },
     "hệ số tin cậy omega đối chiếu alpha": {
-      "canonical_term": "McDonald's Coefficient Omega vs. Cronbach's Alpha",
-      "canonical_id": "mcdonalds-omega-vs-alpha",
+      "canonical_term": "McDonald's ω (Omega Hierarchical & Omega Total)",
+      "canonical_id": "mcdonalds-omega-omega-total-hierarchical",
       "vietnamese": "Hệ số tin cậy Omega đối chiếu Alpha",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "McDonald, R. P. (1999). Test theory: A unified treatment. Lawrence Erlbaum Associates."
     },
     "độ tin cậy thang đo không tương đương tau": {
-      "canonical_term": "McDonald's Coefficient Omega vs. Cronbach's Alpha",
-      "canonical_id": "mcdonalds-omega-vs-alpha",
+      "canonical_term": "McDonald's ω (Omega Hierarchical & Omega Total)",
+      "canonical_id": "mcdonalds-omega-omega-total-hierarchical",
       "vietnamese": "Độ tin cậy thang đo không tương đương tau",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "McDonald, R. P. (1999). Test theory: A unified treatment. Lawrence Erlbaum Associates."
     },
     "thực chứng luận khoa học": {
-      "canonical_term": "Scientific Realism in Business & Social Science",
-      "canonical_id": "scientific-realism-hunt",
+      "canonical_term": "Scientific Realism",
+      "canonical_id": "scientific-realism",
       "vietnamese": "Thực chứng luận khoa học",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Hunt, S. D. (1990). Truth in marketing theory and research. Journal of Marketing, 54(3), 1–15."
     },
     "bản thể luận thực tại khách quan": {
-      "canonical_term": "Scientific Realism in Business & Social Science",
-      "canonical_id": "scientific-realism-hunt",
+      "canonical_term": "Scientific Realism",
+      "canonical_id": "scientific-realism",
       "vietnamese": "Bản thể luận thực tại khách quan",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Hunt, S. D. (1990). Truth in marketing theory and research. Journal of Marketing, 54(3), 1–15."
     },
     "thực tại luận khoa học": {
-      "canonical_term": "Scientific Realism in Business & Social Science",
-      "canonical_id": "scientific-realism-hunt",
+      "canonical_term": "Scientific Realism",
+      "canonical_id": "scientific-realism",
       "vietnamese": "Thực tại luận khoa học",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Hunt, S. D. (1990). Truth in marketing theory and research. Journal of Marketing, 54(3), 1–15."
@@ -3379,15 +3379,15 @@
       "source": "UEH, FTU, NEU, VNU"
     },
     "chẩn đoán đa cộng tuyến ma trận (đh kinh tế quốc dân)": {
-      "canonical_term": "Condition Index & Collinearity Diagnostics",
-      "canonical_id": "condition-index-collinearity",
+      "canonical_term": "Condition Index & Condition Number",
+      "canonical_id": "condition-index-condition-number",
       "vietnamese": "Chẩn đoán đa cộng tuyến ma trận (ĐH Kinh tế Quốc dân)",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "UEH, FTU, NEU, VNU"
     },
     "chỉ số điều kiện ma trận tương quan (đh kinh tế tp.hcm)": {
-      "canonical_term": "Condition Index & Collinearity Diagnostics",
-      "canonical_id": "condition-index-collinearity",
+      "canonical_term": "Condition Index & Condition Number",
+      "canonical_id": "condition-index-condition-number",
       "vietnamese": "Chỉ số điều kiện ma trận tương quan (ĐH Kinh tế TP.HCM)",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "UEH, FTU, NEU, VNU"

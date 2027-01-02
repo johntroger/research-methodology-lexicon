@@ -536,7 +536,7 @@ export const RESEARCH_METHODS: ResearchMethodItem[] = [
     ],
     relatedDictTerms: [
       { id: "construct-validity", label: "Construct Validity" },
-      { id: "mcdonalds-omega-vs-alpha", label: "McDonald's ω vs. α" },
+      { id: "mcdonalds-omega-omega-total-hierarchical", label: "McDonald's ω vs. α" },
     ],
     relatedAiRoute: {
       href: "/ai-nghien-cuu/cong-cu",

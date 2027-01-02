@@ -369,7 +369,7 @@ export const AI_ARTICLES_PART_5: AiResearchArticle[] = [
     ],
     "dictionarySlugs": [
       "cronbachs-alpha",
-      "coefficient-omega-mcdonald-s",
+      "mcdonalds-omega-omega-total-hierarchical",
       "essential-tau-equivalence",
       "congeneric-measurement-model",
       "corrected-item-total-correlation",

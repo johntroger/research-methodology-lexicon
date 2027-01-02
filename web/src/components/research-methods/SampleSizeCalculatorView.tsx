@@ -566,7 +566,7 @@ export default function SampleSizeCalculatorView({
                   <div>
                     <label className="inline-flex items-center gap-1 font-bold mb-1">
                       <span>Mediation Path a</span>
-                      <GlossaryLink slug="mediating-variable" compact />
+                      <GlossaryLink slug="mediator" compact />
                     </label>
                     <select value={params.medPathA} onChange={(e) => patch({ medPathA: e.target.value as "small" | "medium" | "large" })} className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                       <option value="small">Small (0.14)</option>

@@ -313,7 +313,7 @@ export const PRACTICE_MCQ_BANK: PracticeMcqItem[] = [
       en: "Zhao et al. (2010, JCR) overturned Baron & Kenny's first step: under competitive mediation (opposite signs of a*b and c'), the total effect c can cancel out to zero despite a strong indirect mechanism. Because a*b is non-normally distributed, bootstrap CIs replace the low-power Sobel test.",
       zh: "Zhao 等（2010, JCR）推翻了 Baron & Kenny 的第一步前置要求：在竞争性中介（直接效应与间接效应符号相反）情境下，总效应 c 可能相互抵消而不显著，但真实中介依然存在；且乘积项分布偏态，须采用 Bootstrap 置信区间替代低功效的 Sobel 检验。",
     },
-    dictionarySlug: "mediating-variable",
+    dictionarySlug: "mediator",
     relatedLabHref: "/phuong-phap-nghien-cuu/chon-kiem-dinh",
   },
   {

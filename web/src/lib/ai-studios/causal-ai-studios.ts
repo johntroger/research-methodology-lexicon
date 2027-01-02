@@ -562,7 +562,7 @@ ivreg2 y (x_endog = shock_g) [aw=s_n], robust`,
           zh: "未排查评审员是否通过处理决策 D 之外的其他维度直接影响结果变量 Y。",
         },
         glossaryLinks: [
-          { slug: "instrumental-variable-relevance", label: "IV Relevance ↗" },
+          { slug: "instrument-relevance-condition", label: "IV Relevance ↗" },
           { slug: "exclusion-restriction", label: "Exclusion ↗" },
         ],
         codeSnippets: [

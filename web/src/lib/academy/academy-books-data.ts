@@ -545,7 +545,7 @@ export const ACADEMY_BOOKS: AcademyBook[] = [
     dictionarySlugs: [
       "back-door-criterion",
       "front-door-criterion",
-      "fixed-effects-estimator-within-estimator",
+      "fixed-effects-model-fem",
     ],
   },
   {
@@ -999,7 +999,7 @@ export const ACADEMY_BOOKS: AcademyBook[] = [
 }`,
     dictionarySlugs: [
       "imrad-structure",
-      "rebuttal-response-to-reviewers",
+      "rebuttal-letter-response-to-reviewers",
       "p-value",
     ],
   },
@@ -1266,7 +1266,7 @@ export const ACADEMY_BOOKS: AcademyBook[] = [
     dictionarySlugs: [
       "ordinary-least-squares-ols",
       "two-stage-least-squares",
-      "fixed-effects-estimator-within-estimator",
+      "fixed-effects-model-fem",
     ],
   },
   {

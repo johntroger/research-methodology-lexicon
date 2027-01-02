@@ -2186,7 +2186,7 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
       }
     ],
     dictionarySlugs: [
-      "rebuttal-response-to-reviewers",
+      "rebuttal-letter-response-to-reviewers",
       "openreviewer",
       "control-variable",
       "contributor-roles-taxonomy",

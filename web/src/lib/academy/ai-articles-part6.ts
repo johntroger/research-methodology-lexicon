@@ -754,7 +754,7 @@ export const AI_ARTICLES_PART_6: AiResearchArticle[] = [
       "average-treatment-effect-on-treated-att",
       "counterfactual-trajectory",
       "panel-data-analysis",
-      "fixed-effects-estimator-within-estimator",
+      "fixed-effects-model-fem",
       "synthetic-difference-in-differences-sdid"
     ],
     "relatedArticleIds": [

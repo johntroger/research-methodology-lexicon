@@ -2,20 +2,20 @@
   "version": "11.0-peer-reviewed-bilingual-complete",
   "last_updated": "2026-11-19T02:36:18.298Z",
   "statistics": {
-    "total_flagship_terms": 1744,
-    "total_corpus_terms": 1744,
-    "total_all_terms": 1744,
+    "total_flagship_terms": 1647,
+    "total_corpus_terms": 1647,
+    "total_all_terms": 1647,
     "total_acronyms": 142,
-    "total_scholarly_items": 1886
+    "total_scholarly_items": 1789
   },
-  "flagship_terms": 1744,
+  "flagship_terms": 1647,
   "acronyms": "data/acronyms.json",
   "editorial_board": {
     "lead_reviewer": "ThS. Trần Thanh Tùng",
     "affiliation": "Trường Đại học Nguyễn Tất Thành (NTTU)",
     "status": "Đã Hoàn Tất Rà Soát & Chuẩn Hóa Song Ngữ Toàn Văn (V11.0)"
   },
-  "total_terms": 1744,
-  "flagship_count": 1744,
+  "total_terms": 1647,
+  "flagship_count": 1647,
   "flagship_percentage": 100
 }
