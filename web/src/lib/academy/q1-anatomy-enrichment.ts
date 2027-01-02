@@ -264,7 +264,7 @@ const NEW_Q1_GENRES: Q1PaperAnatomyTrack[] = [
           en: "Ignoring obvious alternative explanations (stimulus length confounds, mood, perceived effort).",
           zh: "完全无视显而易见的替代解释（如刺激文本字数差异、情绪干扰或感知努力程度）。",
         },
-        dictionarySlugs: ["mediating-variable", "moderator"],
+        dictionarySlugs: ["mediator", "moderator"],
       },
       {
         sectionCode: "04 · METHODS & STIMULI",

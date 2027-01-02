@@ -278,7 +278,7 @@ const DOMAIN_ATLAS: DomainAtlasItem[] = [
       { id: "construct-validity", label: "Construct Validity" },
       { id: "heterotrait-monotrait-ratio-of-correlations-htmt", label: "HTMT Ratio" },
       { id: "reflective-vs-formative", label: "Reflective vs. Formative" },
-      { id: "mcdonalds-omega-vs-alpha", label: "McDonald's ω vs. α" },
+      { id: "mcdonalds-omega-omega-total-hierarchical", label: "McDonald's ω vs. α" },
     ],
   },
   {
@@ -305,7 +305,7 @@ const DOMAIN_ATLAS: DomainAtlasItem[] = [
     descEn: "Conditional Process Analysis (Hayes PROCESS), Johnson–Neyman floodlight, multilevel SEM, and HLM.",
     descZh: "涵盖条件过程分析（Hayes PROCESS）、Johnson–Neyman 探测法、多层次 SEM 与 HLM。",
     terms: [
-      { id: "mediating-variable", label: "Mediating Variable" },
+      { id: "mediator", label: "Mediating Variable" },
       { id: "moderator", label: "Moderating Variable" },
       { id: "johnson-neyman-technique", label: "Johnson–Neyman" },
       { id: "1-1-1-multilevel-mediation-model", label: "1-1-1 Multilevel SEM" },
@@ -377,9 +377,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
   const [stats, setStats] = useState(
     initialStats || {
-      termsCount: 1744,
+      termsCount: 1647,
       acronymsCount: 148,
-      totalCount: 1892,
+      totalCount: 1795,
     },
   );
 
@@ -403,7 +403,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
       fetch("/data/metadata.json")
         .then((res) => (res.ok ? res.json() : null))
         .then((meta) => {
-          const termsLen = Number(meta?.counts?.terms ?? meta?.total_terms) || 1744;
+          const termsLen = Number(meta?.counts?.terms ?? meta?.total_terms) || 1647;
           const acronymsLen = Number(meta?.counts?.acronyms ?? meta?.total_acronyms) || 148;
           setStats({
             termsCount: termsLen,
@@ -412,7 +412,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
           });
         })
         .catch(() => {
-          setStats({ termsCount: 1744, acronymsCount: 148, totalCount: 1892 });
+          setStats({ termsCount: 1647, acronymsCount: 148, totalCount: 1795 });
         });
     }
   }, [initialStats]);

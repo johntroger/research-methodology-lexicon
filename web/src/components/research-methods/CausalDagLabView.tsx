@@ -1171,7 +1171,7 @@ export default function CausalDagLabView({
                     <GlossaryLink slug="collider-bias" compact className="ml-1" />
                   )}
                   {d.classification === "mediator" && (
-                    <GlossaryLink slug="mediating-variable" compact className="ml-1" />
+                    <GlossaryLink slug="mediator" compact className="ml-1" />
                   )}
                   <div className="text-[11px] text-slate-500 mt-0.5">
                     {t(d.actionVi, d.actionEn, getActionZh(d))}

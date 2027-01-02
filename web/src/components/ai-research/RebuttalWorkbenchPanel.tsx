@@ -94,7 +94,7 @@ export default function RebuttalWorkbenchPanel({
                 "自动分类审稿意见并生成标准 Revise & Resubmit 逐点回复表"
               )}
             </span>
-            <GlossaryLink slug="rebuttal-response-to-reviewers" label="Rebuttal Matrix ↗" compact />
+            <GlossaryLink slug="rebuttal-letter-response-to-reviewers" label="Rebuttal Matrix ↗" compact />
           </h2>
         </div>
 

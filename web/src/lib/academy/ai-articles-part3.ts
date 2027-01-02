@@ -350,7 +350,7 @@ export const AI_ARTICLES_PART_3: AiResearchArticle[] = [
       "treatment-non-compliance",
       "intention-to-treat-analysis",
       "differential-attrition-experiments",
-      "outcome-variables"
+      "dependent-variable"
     ],
     "relatedArticleIds": [
       "ai-art-14",
@@ -1091,7 +1091,7 @@ export const AI_ARTICLES_PART_3: AiResearchArticle[] = [
     "dictionarySlugs": [
       "mixed-methods-research",
       "mixed-methods-question",
-      "convergent-design",
+      "convergent-parallel-design",
       "explanatory-sequential-design",
       "integration-at-the-level-of-design",
       "integration-at-the-level-of-methods",

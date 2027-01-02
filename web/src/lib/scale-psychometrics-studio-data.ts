@@ -184,7 +184,7 @@ export function auditPsychometrics(p: PsychometricInput): PsychometricAuditRow[]
       noteVi: p.omega >= 0.7 && p.omega <= 0.95 ? "Độ tin cậy nhất quán nội tại tối ưu (không cần giả định tau-equivalence)." : "Kiểm tra lại độ tin cậy (< 0.70) hoặc trùng lặp câu hỏi (> 0.95).",
       noteEn: p.omega >= 0.7 && p.omega <= 0.95 ? "Optimal reliability without tau-equivalence assumptions." : "Check low reliability (< 0.70) or item redundancy (> 0.95).",
       noteZh: p.omega >= 0.7 && p.omega <= 0.95 ? "内部一致性信度理想（无需等值载荷假设）。" : "请检查信度偏低（< 0.70）或题项语义冗余（> 0.95）。",
-      dictSlug: "mcdonalds-omega-vs-alpha",
+      dictSlug: "mcdonalds-omega-omega-total-hierarchical",
     },
     {
       id: "invariance",

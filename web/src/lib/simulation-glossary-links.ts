@@ -18,7 +18,7 @@ export const SIMULATION_GLOSSARY: Record<string, GlossaryRef> = {
   // 7 Variable Types
   "independent-var": { slug: "independent-variables" },
   "dependent-var": { slug: "dependent-variable" },
-  "mediating-var": { slug: "mediating-variable" },
+  "mediating-var": { slug: "mediator" },
   "moderating-var": { slug: "moderator" },
   "control-var": { slug: "control-variable" },
   "confounding-var": { slug: "confounding-variable" },
@@ -47,11 +47,11 @@ export const SIMULATION_GLOSSARY: Record<string, GlossaryRef> = {
 
   // Step 3: Quantitative & Mixed Designs
   "pls-mediation": { slug: "sem-pls" },
-  moderation: { slug: "phan-tich-dieu-tiet-nang-cao" },
+  moderation: { slug: "johnson-neyman-technique" },
   experiment: { slug: "experimental-design" },
   "exploratory-seq": { slug: "exploratory-sequential-design" },
   "explanatory-seq": { slug: "explanatory-sequential-design" },
-  convergent: { slug: "convergent-design" },
+  convergent: { slug: "convergent-parallel-design" },
 
   // Step 3-5: Rigor, Instruments, Ethics & Sampling
   preregistration: { slug: "preregistration" },

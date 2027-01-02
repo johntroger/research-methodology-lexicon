@@ -191,7 +191,7 @@ export const ACADEMY_ARTICLES: AcademyArticle[] = [
       "Hayes, A. F. (2015). An index and test of linear moderated mediation. Multivariate Behavioral Research, 50(1), 1–22.",
     ],
     dictionarySlugs: [
-      "mediating-variable",
+      "mediator",
       "moderator",
       "moderated-mediation-index",
     ],
@@ -519,7 +519,7 @@ export const ACADEMY_ARTICLES: AcademyArticle[] = [
       "track-record editorial guidance across AMJ, JMR, MISQ, and Strategic Management Journal.",
     ],
     dictionarySlugs: [
-      "rebuttal-response-to-reviewers",
+      "rebuttal-letter-response-to-reviewers",
       "desk-rejection-desk-reject",
       "manuscript-pre-submission-audit",
     ],
@@ -729,7 +729,7 @@ export const Q1_PAPER_ANATOMY_TRACKS: Q1PaperAnatomyTrack[] = [
           en: "Non-directional vague hypotheses ('X affects Y') or wasting hypotheses on trivial textbook baseline paths.",
           zh: "假设表述模糊无方向（仅写“X 对 Y 有影响”），或将毫无悬念的常识控制路径列为核心假设。",
         },
-        dictionarySlugs: ["conceptual-framework-vs-theoretical-framework", "mediating-variable"],
+        dictionarySlugs: ["conceptual-framework-vs-theoretical-framework", "mediator"],
       },
       {
         sectionCode: "04 · METHODOLOGY",
@@ -2024,7 +2024,7 @@ Dear Associate Editor and Reviewers,
 `,
     },
     dictionarySlugs: [
-      "rebuttal-response-to-reviewers",
+      "rebuttal-letter-response-to-reviewers",
       "manuscript-pre-submission-audit",
     ],
   },

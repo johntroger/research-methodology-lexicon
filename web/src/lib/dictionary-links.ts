@@ -53,14 +53,14 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
     { slug: "q-sorting-content-validity", labelVi: "Substantive Validity (p_sa / c_sv)", labelEn: "Content Validation (p_sa / c_sv)", labelZh: "内容效度定量检验 (p_sa/c_sv)" },
     { slug: "content-validity-index-cvi", labelVi: "I-CVI / S-CVI", labelEn: "Content Validity Index (CVI)", labelZh: "内容效度指数 (CVI)" },
     { slug: "parallel-analysis-benchmark-horn", labelVi: "Parallel Analysis (Horn)", labelEn: "Horn's Parallel Analysis", labelZh: "平行分析 (Parallel Analysis)" },
-    { slug: "mcdonalds-omega-vs-alpha", labelVi: "McDonald's ω vs. α", labelEn: "McDonald's ω vs. α", labelZh: "McDonald's ω 与 α" },
+    { slug: "mcdonalds-omega-omega-total-hierarchical", labelVi: "McDonald's ω vs. α", labelEn: "McDonald's ω vs. α", labelZh: "McDonald's ω 与 α" },
     { slug: "measurement-invariance", labelVi: "Measurement Invariance", labelEn: "Measurement Invariance", labelZh: "跨群组测量不变性" },
     { slug: "item-response-theory-irt", labelVi: "Item Response Theory (IRT)", labelEn: "Item Response Theory (IRT)", labelZh: "项目反应理论 (IRT)" },
     { slug: "graded-response-model-grm", labelVi: "Graded Response Model (GRM)", labelEn: "Graded Response Model (GRM)", labelZh: "等级反应模型 (GRM)" },
   ],
   "panel-time-series": [
     { slug: "dynamic-panel-data", labelVi: "Dynamic Panel Data", labelEn: "Dynamic Panel Data", labelZh: "动态面板数据" },
-    { slug: "fixed-effects-estimator-within-estimator", labelVi: "Fixed Effects (FE)", labelEn: "Fixed Effects Estimator", labelZh: "固定效应估计量 (FE)" },
+    { slug: "fixed-effects-model-fem", labelVi: "Fixed Effects (FE)", labelEn: "Fixed Effects Estimator", labelZh: "固定效应估计量 (FE)" },
     { slug: "hausman-specification-test", labelVi: "Hausman Test", labelEn: "Hausman Test (FE vs. RE)", labelZh: "Hausman 检验 (FE vs RE)" },
     { slug: "nickell-bias-dynamic-panel", labelVi: "Nickell Bias", labelEn: "Nickell Bias (Dynamic FE)", labelZh: "Nickell 动态面板偏误" },
     { slug: "system-gmm", labelVi: "System GMM", labelEn: "Blundell-Bond System GMM", labelZh: "系统 GMM (System GMM)" },
@@ -101,7 +101,7 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
   ],
   "instrumental-variables-2sls": [
     { slug: "two-stage-least-squares", labelVi: "2SLS (Two-Stage Least Squares)", labelEn: "Two-Stage Least Squares (2SLS)", labelZh: "两阶段最小二乘法 (2SLS)" },
-    { slug: "instrumental-variable-relevance", labelVi: "Instrumental Variable Relevance", labelEn: "Instrumental Variable Relevance", labelZh: "工具变量相关性" },
+    { slug: "instrument-relevance-condition", labelVi: "Instrumental Variable Relevance", labelEn: "Instrumental Variable Relevance", labelZh: "工具变量相关性" },
     { slug: "exclusion-restriction", labelVi: "Exclusion Restriction", labelEn: "Exclusion Restriction", labelZh: "排他性约束" },
     { slug: "weak-instruments-problem", labelVi: "Weak Instruments (Olea-Pflueger)", labelEn: "Weak Instruments Problem", labelZh: "弱工具变量问题" },
     { slug: "shift-share-bartik-instrument", labelVi: "Shift-Share (Bartik) IV", labelEn: "Shift-Share (Bartik) IV", labelZh: "份额移动工具变量 (Bartik)" },
@@ -307,7 +307,7 @@ export const METHOD_LAB_DICTIONARY_LINKS: Record<
     { slug: "cox-proportional-hazards-model", labelVi: "Cox Hazards", labelEn: "Cox Proportional Hazards", labelZh: "Cox 比例风险模型" },
   ],
   "methods-studio": [
-    { slug: "rebuttal-response-to-reviewers", labelVi: "Response to Reviewers", labelEn: "Response to Reviewers", labelZh: "审稿意见回复矩阵" },
+    { slug: "rebuttal-letter-response-to-reviewers", labelVi: "Response to Reviewers", labelEn: "Response to Reviewers", labelZh: "审稿意见回复矩阵" },
     { slug: "endogeneity", labelVi: "Endogeneity", labelEn: "Endogeneity", labelZh: "内生性 (Endogeneity)" },
     { slug: "common-method-bias", labelVi: "Common Method Bias (CMB)", labelEn: "Common Method Bias (CMB)", labelZh: "共同方法偏差 (CMB)" },
     { slug: "ai-disclosure-statement", labelVi: "AI Disclosure Statement", labelEn: "AI Disclosure Statement", labelZh: "AI 使用披露声明" },
@@ -379,7 +379,7 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
     { slug: "llm-as-a-judge", labelVi: "LLM-as-a-Coder / Judge", labelEn: "LLM-as-a-Judge / Coder", labelZh: "LLM 辅助编码与评审" },
     { slug: "cohens-kappa-coefficient", labelVi: "Cohen's κ", labelEn: "Cohen's Kappa (κ)", labelZh: "Cohen's κ 一致性" },
     { slug: "krippendorffs-alpha", labelVi: "Krippendorff's α", labelEn: "Krippendorff's Alpha", labelZh: "Krippendorff's α" },
-    { slug: "fleiss-kappa-multi-rater", labelVi: "Fleiss' κ", labelEn: "Fleiss' Kappa", labelZh: "Fleiss' κ 多评定者" },
+    { slug: "fleiss-kappa", labelVi: "Fleiss' κ", labelEn: "Fleiss' Kappa", labelZh: "Fleiss' κ 多评定者" },
     { slug: "human-in-the-loop-ai", labelVi: "Human-in-the-Loop", labelEn: "Human-in-the-Loop (HITL)", labelZh: "人在回路 (HITL)" },
   ],
   tools: [
@@ -409,7 +409,7 @@ export const AI_RESEARCH_DICTIONARY_LINKS: Record<
     { slug: "citation-misattribution-faithfulness", labelVi: "Citation Faithfulness", labelEn: "Claim Faithfulness", labelZh: "引文论点忠实度" },
     { slug: "stylometric-burstiness-ai-prose", labelVi: "Burstiness & MATTR", labelEn: "Stylometric Burstiness", labelZh: "文体突发度与 MATTR" },
     { slug: "ai-hallucination", labelVi: "AI Hallucination", labelEn: "AI Hallucination", labelZh: "AI 幻觉与虚假引文" },
-    { slug: "rebuttal-response-to-reviewers", labelVi: "Rebuttal Matrix (R&R)", labelEn: "Response to Reviewers", labelZh: "审稿意见回复矩阵" },
+    { slug: "rebuttal-letter-response-to-reviewers", labelVi: "Rebuttal Matrix (R&R)", labelEn: "Response to Reviewers", labelZh: "审稿意见回复矩阵" },
   ],
 };
 
@@ -467,7 +467,7 @@ export const EXPERIMENT_LAB_DICTIONARY_LINKS: Record<
     { slug: "preregistered-analysis-plan-pap", labelVi: "Pre-Analysis Plan (PAP)", labelEn: "Pre-Analysis Plan (PAP)", labelZh: "预分析计划 (PAP)" },
     { slug: "consort-spi-2018-statement", labelVi: "CONSORT-SPI 2018", labelEn: "CONSORT-SPI 2018", labelZh: "CONSORT-SPI 2018" },
     { slug: "deception-and-debriefing-irb", labelVi: "Chuẩn Đạo đức Kinh tế vs. Tâm lý", labelEn: "Econ vs. Psych Ethics Norms", labelZh: "经济学与心理学伦理规范" },
-    { slug: "rebuttal-response-to-reviewers", labelVi: "Ma trận Phản biện R2", labelEn: "Reviewer-2 Rebuttal Matrix", labelZh: "审稿意见回复矩阵" },
+    { slug: "rebuttal-letter-response-to-reviewers", labelVi: "Ma trận Phản biện R2", labelEn: "Reviewer-2 Rebuttal Matrix", labelZh: "审稿意见回复矩阵" },
   ],
 };
 
@@ -522,11 +522,11 @@ export const ACADEMY_DICTIONARY_LINKS: Record<
   ],
   articles: [
     { slug: "research-gap", labelVi: "Xác lập Research Gap", labelEn: "Establishing Research Gaps", labelZh: "确立研究空白" },
-    { slug: "mediating-variable", labelVi: "Biến Trung gian (Mediator)", labelEn: "Mediating Variable", labelZh: "中介变量 (Mediator)" },
+    { slug: "mediator", labelVi: "Biến Trung gian (Mediator)", labelEn: "Mediating Variable", labelZh: "中介变量 (Mediator)" },
     { slug: "moderator", labelVi: "Biến Điều tiết (Moderator)", labelEn: "Moderating Variable", labelZh: "调节变量 (Moderator)" },
     { slug: "common-method-bias", labelVi: "Kiểm soát CMB", labelEn: "Controlling CMB", labelZh: "控制共同方法偏差" },
     { slug: "endogeneity", labelVi: "Xử lý Nội sinh", labelEn: "Addressing Endogeneity", labelZh: "内生性识别与治理" },
-    { slug: "rebuttal-response-to-reviewers", labelVi: "Phản hồi Phản biện (R&R)", labelEn: "Response to Reviewers (R&R)", labelZh: "审稿意见回复 (R&R)" },
+    { slug: "rebuttal-letter-response-to-reviewers", labelVi: "Phản hồi Phản biện (R&R)", labelEn: "Response to Reviewers (R&R)", labelZh: "审稿意见回复 (R&R)" },
     { slug: "jars-quant-reporting-standards", labelVi: "Chuẩn JARS-Quant", labelEn: "JARS-Quant Standards", labelZh: "JARS-Quant 报告准则" },
   ],
   anatomy: [

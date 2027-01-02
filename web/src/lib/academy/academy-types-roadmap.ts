@@ -541,7 +541,7 @@ export const LEARNING_PATHS: LearningPathTrack[] = [
           en: "Complete thesis scoring >= 85/100 on the Pre-Submission Rubric",
           zh: "自查量表得分 >= 85/100 的高质量硕士学位论文定稿",
         },
-        dictionarySlugs: ["mediating-variable", "moderator"],
+        dictionarySlugs: ["mediator", "moderator"],
         academyActionHref: "/hoc-vien/mau-bieu",
         academyActionLabel: {
           vi: "Chấm điểm bằng Rubric 12 mục",
@@ -684,7 +684,7 @@ export const LEARNING_PATHS: LearningPathTrack[] = [
           en: "Successfully defended PhD dissertation & 1–2 under-review SSCI/Scopus papers",
           zh: "通过答辩的博士学位论文及 1–2 篇在审 SSCI/Scopus 论文",
         },
-        dictionarySlugs: ["popper-s-falsifiability-criterion", "rebuttal-response-to-reviewers"],
+        dictionarySlugs: ["popper-s-falsifiability-criterion", "rebuttal-letter-response-to-reviewers"],
         academyActionHref: "/hoc-vien/giai-phau-q1",
         academyActionLabel: {
           vi: "Soi Giải phẫu Bài báo Q1",
@@ -825,7 +825,7 @@ export const LEARNING_PATHS: LearningPathTrack[] = [
           en: "Q1-grade Response-to-Reviewers document & Revised R1 manuscript",
           zh: "高水准审稿回复信（R&R）与修订版手稿",
         },
-        dictionarySlugs: ["rebuttal-response-to-reviewers", "imrad-structure"],
+        dictionarySlugs: ["rebuttal-letter-response-to-reviewers", "imrad-structure"],
         academyActionHref: "/hoc-vien/bai-viet",
         academyActionLabel: {
           vi: "Đọc Cẩm nang Chiến thuật R&R",
@@ -1236,7 +1236,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         goldenRule: "Reflective: Loadings >= 0.708, AVE >= 0.50, HTMT < 0.85 | Formative: Outer VIF < 3.3",
         dictionarySlugs: [
           "back-translation-cross-cultural-adaptation",
-          "mcdonalds-omega-vs-alpha",
+          "mcdonalds-omega-omega-total-hierarchical",
         ],
         practiceLabHref: "/phuong-phap-nghien-cuu/scale-development-psychometrics",
         practiceLabLabel: {
@@ -1346,7 +1346,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           },
         ],
         goldenRule: "Mediation = Bootstrap 95% CI(a × b) excludes 0 | Prediction = RMSE_PLS < RMSE_LM",
-        dictionarySlugs: ["pls-predict", "gaussian-copula", "mediating-variable"],
+        dictionarySlugs: ["pls-predict", "gaussian-copula", "mediator"],
         practiceLabHref: "/phuong-phap-nghien-cuu/cb-sem-pls-sem",
         practiceLabLabel: {
           vi: "Thực hành tại Studio SEM",
@@ -2236,7 +2236,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         ],
         goldenRule: "R&R Item = Courteous Summary + New Empirical/Theoretical Action + Verbatim Quote (Page/Line)",
         dictionarySlugs: [
-          "rebuttal-response-to-reviewers",
+          "rebuttal-letter-response-to-reviewers",
           "manuscript-pre-submission-audit",
         ],
         practiceLabHref: "/phuong-phap-nghien-cuu/soan-phuong-phap",

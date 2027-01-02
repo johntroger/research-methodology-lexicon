@@ -405,28 +405,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Epistemology"
     ]
   },
-  "mediating-variable": {
-    "core_definition": "An intervening mechanism through which an antecedent focal variable transmits its causal impact to an outcome variable (answering 'How?' or 'Why?' an effect occurs).",
-    "benchmarks": "Indirect effect (a * b) must be evaluated via non-parametric bootstrapping with at least 5,000 resamples; the 95% bias-corrected confidence interval must not contain zero.",
-    "pitfalls": "Relying on the outdated Sobel test, which incorrectly presumes a normal distribution of the indirect product term (a * b).",
-    "paradigm_debates": "The historic Baron & Kenny 4-step causal steps approach (requiring a significant total effect) has been comprehensively replaced by Preacher & Hayes (2004, 2008) modern bootstrap frameworks.",
-    "domain_tags": [
-      "Structural Equation Modeling",
-      "Psychometrics",
-      "Causal Modeling"
-    ]
-  },
-  "postpositivism": {
-    "core_definition": "An epistemological stance asserting that an objective reality exists independent of human cognition, but can only be known probabilistically and imperfectly due to human perceptual limitations and measurement error.",
-    "benchmarks": "Prioritizes empirical hypothesis testing, rigorous falsification (Karl Popper), quantitative measurement error estimation, and the rejection of dogmatic absolute certainty.",
-    "pitfalls": "Assuming postpositivism claims absolute, infallible certainty; authentic postpositivists explicitly acknowledge fallibility and stochastic uncertainty.",
-    "paradigm_debates": "Stands between naive classical positivism (which claims direct access to unmediated sensory truth) and radical constructivism (which denies the existence of any mind-independent objective reality).",
-    "domain_tags": [
-      "Philosophy of Science",
-      "Research Paradigms",
-      "Epistemology"
-    ]
-  },
   "social-constructivism": {
     "core_definition": "An interpretivist paradigm asserting that individuals construct subjective, multifaceted meanings of their experiences through social interactions and historical/cultural contexts.",
     "benchmarks": "Assessed via qualitative trustworthiness criteria (credibility, transferability, dependability, conformability) established by Lincoln & Guba (1985).",
@@ -436,28 +414,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Qualitative Methodology",
       "Epistemology",
       "Interpretive Research"
-    ]
-  },
-  "convergent-design": {
-    "core_definition": "A core mixed methods design wherein the researcher collects quantitative and qualitative data concurrently, analyzes both datasets independently, and merges the results to compare or validate findings.",
-    "benchmarks": "Side-by-side joint display matrices comparing quantitative statistical patterns with qualitative textual quotes across matching conceptual themes (Creswell & Creswell, 2023).",
-    "pitfalls": "Treating qualitative data as a mere decorative afterthought rather than conducting rigorous thematic analysis with equal epistemological weight.",
-    "paradigm_debates": "Discrepancy resolution: what researchers must do when quantitative findings directly contradict qualitative narratives (convergence vs. divergence paradox).",
-    "domain_tags": [
-      "Mixed Methods Research",
-      "Research Design",
-      "Methodological Convergence"
-    ]
-  },
-  "purposive-sampling": {
-    "core_definition": "A non-probability sampling technique where participants are intentionally selected based on specific operational characteristics, expert knowledge, or criteria relevant to answering the research question.",
-    "benchmarks": "Includes maximum variation sampling, extreme/deviant case sampling, critical case sampling, and homogenous sampling (Patton, 2015).",
-    "pitfalls": "Conflating purposive sampling with haphazard convenience sampling (e.g., interviewing nearby acquaintances without methodological criteria).",
-    "paradigm_debates": "Purposive sampling optimizes analytical information power (Malterud et al., 2016) rather than population-representative statistical generalizability.",
-    "domain_tags": [
-      "Qualitative Methodology",
-      "Sampling Strategy",
-      "Fieldwork"
     ]
   },
   "data-saturation": {
@@ -480,17 +436,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Qualitative Methodology",
       "Epistemology",
       "Researcher Positionality"
-    ]
-  },
-  "grounded-theory": {
-    "core_definition": "An inductive, iterative qualitative research methodology designed to construct an abstract conceptual theory grounded systematically within empirical data collected from participants.",
-    "benchmarks": "Employs constant comparative analysis, theoretical sampling, and rigorous tripartite coding (Open, Axial, and Selective coding) until theoretical saturation is achieved.",
-    "pitfalls": "Conducting descriptive qualitative interviews and labeling the paper 'Grounded Theory' without developing an overarching core theoretical model or theoretical sampling progression.",
-    "paradigm_debates": "The epistemological divergence between Glaser's classical emergent objectivism, Strauss & Corbin's prescriptive systematic proceduralism, and Charmaz's constructivist grounded theory.",
-    "domain_tags": [
-      "Qualitative Methodology",
-      "Epistemology",
-      "Inductive Research"
     ]
   },
   "phenomenology": {
@@ -537,28 +482,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Regression Diagnostics"
     ]
   },
-  "conditional-process-analysis": {
-    "core_definition": "An analytical framework that integrates mediation and moderation simultaneously to examine the conditional indirect mechanisms through which an antecedent influences an outcome at varying levels of a moderating variable.",
-    "benchmarks": "Evaluated using the Index of Moderated Mediation (Hayes, 2015, 2018); the 95% bootstrap confidence interval must exclude zero to confirm conditional mediation.",
-    "pitfalls": "Subdividing samples into arbitrary median splits rather than running formal continuous conditional process models with full statistical power.",
-    "paradigm_debates": "Replaced fragmented piecewise regressions with unified structural equation modeling and bootstrapping frameworks (PROCESS Macro Models 7, 8, 14, 58).",
-    "domain_tags": [
-      "Causal Modeling",
-      "Mediation & Moderation",
-      "Advanced Statistics"
-    ]
-  },
-  "johnson-neyman-technique": {
-    "core_definition": "A floodlight statistical technique that identifies the exact boundary values of a continuous moderator across which an independent variable's effect transitions between statistical significance and non-significance.",
-    "benchmarks": "Graphically displays the conditional slope of X on Y across the entire continuum of moderator values with 95% confidence bands (Spiller et al., 2013).",
-    "pitfalls": "Relying on arbitrary spotlight values (mean +/- 1 SD) which can obscure critical transitions occurring within standard operational ranges.",
-    "paradigm_debates": "Endorsed by top marketing and consumer research journals (JCR, JMR) as the superior standard for reporting continuous interaction effects.",
-    "domain_tags": [
-      "Advanced Statistics",
-      "Moderation Analysis",
-      "Consumer Research"
-    ]
-  },
   "directed-acyclic-graphs-dags": {
     "core_definition": "A visual mathematical framework using nodes (variables) and directed arrows (causal paths) with no closed loops, used to rigorously identify confounding, selection bias, and minimal adjustment sets in causal inference.",
     "benchmarks": "Backdoor criterion and frontdoor adjustment algorithms (Pearl, 2009); isolates d-separation and colliders to prevent spurious conditioning.",
@@ -579,50 +502,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Psychometrics",
       "Scale Development",
       "Measurement Theory"
-    ]
-  },
-  "mcdonalds-omega-vs-alpha": {
-    "core_definition": "A psychometric comparison between Cronbach's Alpha (which strictly assumes tau-equivalence, where all items load equally) and McDonald's Omega (which accommodates congeneric models with unequal factor loadings).",
-    "benchmarks": "McDonald's Omega Total and Hierarchical > 0.70 (exploratory) or > 0.80 (confirmatory). Alpha severely underestimates true reliability when loadings vary.",
-    "pitfalls": "Exclusively reporting Cronbach's alpha when factor loadings are heterogeneous, violating the essential tau-equivalence mathematical assumption.",
-    "paradigm_debates": "Leading psychometricians (Dunn et al., 2014; Hayes & Coutts, 2020) advocate replacing alpha entirely with McDonald's omega in top-tier empirical journals.",
-    "domain_tags": [
-      "Psychometrics",
-      "Reliability Theory",
-      "Scale Validation"
-    ]
-  },
-  "scientific-realism-hunt": {
-    "core_definition": "A philosophy of science in business and marketing championed by Shelby D. Hunt, asserting that theories can genuinely describe both observable and unobservable entities in an objective world.",
-    "benchmarks": "Criteria: positive heuristic, empirical adequacy, explanatory power, and genuine reference to mind-independent entities.",
-    "pitfalls": "Dismissing unobservable mental constructs (like brand equity or customer trust) as mere semantic fictions rather than real ontological phenomena.",
-    "paradigm_debates": "Hunt's scientific realism fiercely opposed relativistic and post-modern anti-realist stances during the famous marketing paradigm debates.",
-    "domain_tags": [
-      "Philosophy of Science",
-      "Marketing Theory",
-      "Epistemology"
-    ]
-  },
-  "objective-hermeneutics": {
-    "core_definition": "A German qualitative methodology developed by Ulrich Oevermann designed to reconstruct the objective latent structures of meaning in social texts through sequential micro-analysis.",
-    "benchmarks": "Adheres to rigorous sequential analysis, detailed contextual bracketing, and extensive generation of interpretive alternatives for each text unit.",
-    "pitfalls": "Rushing through interview transcripts with superficial thematic coding rather than conducting painstaking sentence-by-sentence structural reconstruction.",
-    "paradigm_debates": "Rejects both subjective psychologism (authorial intent) and naive positivism, seeking reconstructive social structural laws.",
-    "domain_tags": [
-      "Qualitative Methodology",
-      "Hermeneutics",
-      "Sociological Analysis"
-    ]
-  },
-  "qualitative-content-analysis-mayring": {
-    "core_definition": "A systematic, rule-guided qualitative text analysis methodology that combines qualitative interpretation with structured category systems and quantitative frequency verification.",
-    "benchmarks": "Standardized coding agenda with definitions, anchor examples, and explicit coding rules; inter-coder agreement evaluated via Cohen's Kappa > 0.75.",
-    "pitfalls": "Applying unstructured, impressionistic coding without an explicit rule-based codebook and anchor examples.",
-    "paradigm_debates": "Provides a methodical bridge between interpretative qualitative analysis and systematic quantitative content analysis.",
-    "domain_tags": [
-      "Qualitative Methodology",
-      "Content Analysis",
-      "Coding Systems"
     ]
   },
   "statistical-conclusion-validity-scc": {
@@ -669,17 +548,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Error Modeling"
     ]
   },
-  "measurement-invariance": {
-    "core_definition": "A psychometric property demonstrating that a measurement instrument assesses the same theoretical construct in identical ways across different demographic, cultural, or temporal groups.",
-    "benchmarks": "Hierarchical testing in Multigroup CFA: (1) Configural Invariance (equal factor structure), (2) Metric Invariance (equal factor loadings, ΔCFI < 0.01), (3) Scalar Invariance (equal intercepts, required for mean comparisons). In PLS-SEM: MICOM protocol (Henseler et al., 2016).",
-    "pitfalls": "Comparing construct latent means across different countries or genders without first establishing scalar/strong measurement invariance.",
-    "paradigm_debates": "Mandatory prerequisite for cross-cultural, longitudinal, and multigroup empirical comparisons in top international journals.",
-    "domain_tags": [
-      "Psychometrics",
-      "Multigroup Analysis",
-      "Cross-Cultural Research"
-    ]
-  },
   "gioia-methodology": {
     "core_definition": "A systematic inductive qualitative research methodology designed to bring quantitative-level rigor to qualitative analysis through structured 1st-order informant terms, 2nd-order theoretical themes, and overarching aggregate dimensions.",
     "benchmarks": "Produces a formal Gioia Data Structure diagram illustrating the transparent analytical trail from raw interview quotes to aggregate theoretical concepts (Gioia et al., 2013).",
@@ -689,17 +557,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Qualitative Methodology",
       "Grounded Theory",
       "Management Studies"
-    ]
-  },
-  "thematic-analysis": {
-    "core_definition": "A widely utilized qualitative method for identifying, analyzing, organizing, describing, and reporting patterns (themes) within a complex qualitative dataset.",
-    "benchmarks": "Adheres to Braun & Clarke's (2006) 6-phase framework: familiarization, initial code generation, searching for themes, reviewing themes, defining and naming themes, and producing the analytical report.",
-    "pitfalls": "Treating interview questions as automatic themes rather than conducting deep interpretive semantic and latent coding across the entire corpus.",
-    "paradigm_debates": "Reflexive Thematic Analysis (Braun & Clarke) rejects inter-coder reliability scores as incompatible with qualitative subjectivity, whereas Codebook/Coding Reliability TA actively utilizes coding consensus.",
-    "domain_tags": [
-      "Qualitative Methodology",
-      "Text Analysis",
-      "Coding Systems"
     ]
   },
   "instrumental-variables": {
@@ -779,17 +636,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Comparative Politics"
     ]
   },
-  "paradigm-shift": {
-    "core_definition": "Thomas Kuhn's concept that scientific progress is not linear and cumulative, but marked by revolutionary shifts where an existing dominant paradigm encounters accumulating anomalies and is replaced by a fundamentally incommensurable framework.",
-    "benchmarks": "Evolutionary cycle: Pre-paradigm science -> Normal science -> Anomaly crisis -> Scientific revolution -> New normal science.",
-    "pitfalls": "Applying 'paradigm shift' casually to minor methodological tweaks rather than profound ontological and epistemological reorganizations.",
-    "paradigm_debates": "Kuhn's incommensurability thesis asserts scientists operating under different paradigms inhabit different conceptual worlds, challenging pure objective realism.",
-    "domain_tags": [
-      "Philosophy of Science",
-      "Scientific Revolutions",
-      "History of Science"
-    ]
-  },
   "second-order-constructs": {
     "core_definition": "Higher-Order Constructs (HOCs) that represent multidimensional phenomena by modeling two or more first-order dimensions under a higher-level abstract latent variable, reducing model complexity.",
     "benchmarks": "Four classic typologies (Jarvis et al., 2003): Type I (reflective-reflective), Type II (reflective-formative), Type III (formative-reflective), Type IV (formative-formative). Evaluated via two-stage or repeated indicators approach.",
@@ -821,17 +667,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Expert Consensus",
       "Forecasting",
       "Mixed Methods"
-    ]
-  },
-  "critical-realism": {
-    "core_definition": "A philosophical paradigm developed by Roy Bhaskar that distinguishes between the empirical (experiences), the actual (events that occur), and the real (underlying generative mechanisms and causal powers).",
-    "benchmarks": "Employs retroduction / abductive reasoning to uncover non-observable causal structures that generate observed empirical regularities.",
-    "pitfalls": "Confusing empirical events with underlying generative mechanisms; critical realists argue mechanisms can exist unexercised or be counteracted by rival forces.",
-    "paradigm_debates": "Offers a powerful epistemological alternative to both naive empirical positivism and radical social constructivism in social and organizational research.",
-    "domain_tags": [
-      "Philosophy of Science",
-      "Epistemology",
-      "Critical Realism"
     ]
   },
   "preregistration": {
@@ -933,28 +768,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Structural Equation Modeling"
     ]
   },
-  "constant-comparative-method": {
-    "core_definition": "The central iterative analytical procedure in Grounded Theory (Glaser & Strauss, 1967) where newly collected data is continuously compared against existing codes, categories, and emerging theory.",
-    "benchmarks": "Continuous comparison across four stages: comparing incidents within categories, integrating categories and properties, delimiting theory, and writing grounded theoretical models.",
-    "pitfalls": "Collecting all data in a single batch before beginning analysis, violating the fundamental iterative cycle of constant comparison.",
-    "paradigm_debates": "Defines the core operational engine of inductive qualitative discovery across all variations of grounded theory.",
-    "domain_tags": [
-      "Qualitative Methodology",
-      "Grounded Theory",
-      "Data Analysis"
-    ]
-  },
-  "audit-trail": {
-    "core_definition": "A transparent, comprehensive documentation of all methodological decisions, data collection steps, analytical coding matrices, and interpretive leaps made throughout a qualitative inquiry.",
-    "benchmarks": "Evaluated by external inquiry auditors to confirm dependability and confirmability (Lincoln & Guba, 1985; Rodgers & Cowles, 1993).",
-    "pitfalls": "Presenting finalized qualitative themes without preserving raw fieldnotes, preliminary coding iterations, or researcher reflective memos.",
-    "paradigm_debates": "The qualitative counterpart to open data and open code repositories in quantitative science.",
-    "domain_tags": [
-      "Qualitative Rigor",
-      "Trustworthiness",
-      "Methodological Transparency"
-    ]
-  },
   "thick-description": {
     "core_definition": "Clifford Geertz's ethnographical concept of describing human behavior not merely as bare physical actions (thin), but within the rich social, cultural, and intentional context that gives it meaning.",
     "benchmarks": "Enables readers to judge the transferability of qualitative findings to other cultural and organizational contexts.",
@@ -964,17 +777,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Ethnography",
       "Qualitative Methodology",
       "Cultural Analysis"
-    ]
-  },
-  "bracketing-epoche": {
-    "core_definition": "The phenomenological process (Husserl) of deliberately suspending one's preconceptions, theoretical assumptions, and everyday beliefs about a phenomenon to perceive it with fresh phenomenological clarity.",
-    "benchmarks": "Documented through extensive reflexive journaling and bracketing interviews prior to analyzing participant transcripts.",
-    "pitfalls": "Treating bracketing as a one-time intellectual exercise rather than an ongoing, vigilant mental discipline throughout data interpretation.",
-    "paradigm_debates": "Husserlian transcendental phenomenology asserts pure bracketing is possible; Heideggerian hermeneutic phenomenology argues human pre-understanding cannot be completely bracketed.",
-    "domain_tags": [
-      "Phenomenology",
-      "Qualitative Philosophy",
-      "Epistemology"
     ]
   },
   "critical-discourse-analysis": {
@@ -988,17 +790,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Critical Theory"
     ]
   },
-  "forest-plot": {
-    "core_definition": "A graphical display used in meta-analysis that summarizes the results of multiple scientific studies addressing the same question, showing individual study effect sizes, confidence intervals, and the pooled overall effect.",
-    "benchmarks": "Displays effect size point estimates (squares proportional to study weight), horizontal 95% confidence intervals, and a diamond representing the pooled effect and CI.",
-    "pitfalls": "Failing to report both fixed-effect and random-effects models when significant between-study heterogeneity is present.",
-    "paradigm_debates": "The universal graphical standard for reporting pooled evidence in Cochrane systematic reviews and medical meta-analyses.",
-    "domain_tags": [
-      "Meta-Analysis",
-      "Evidence Synthesis",
-      "Data Visualization"
-    ]
-  },
   "heterogeneity-in-meta-analysis": {
     "core_definition": "The variability in effect size estimates across individual studies in a meta-analysis, reflecting diversity in study populations, interventions, measures, or underlying methodological quality.",
     "benchmarks": "Cochran's Q test (p < 0.10 indicates significant heterogeneity); Higgins & Thompson's I-squared statistic: 25% (low), 50% (moderate), 75% (high heterogeneity).",
@@ -1010,28 +801,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Quantitative Synthesis"
     ]
   },
-  "scoping-review": {
-    "core_definition": "An evidence synthesis methodology used to map the key concepts, types of evidence, and research gaps in a broad or emerging topic area, guided by PRISMA-ScR standards.",
-    "benchmarks": "Arksey & O'Malley (2005) / JBI framework: defining broad research questions, identifying relevant literature without restrictive quality appraisal exclusions, charting data, and summarizing themes.",
-    "pitfalls": "Attempting to synthesize pooled quantitative effect sizes in a scoping review; scoping reviews map the breadth of literature, while systematic reviews synthesize efficacy.",
-    "paradigm_debates": "Ideal for emerging, fragmented research topics where formal systematic reviews and meta-analyses are premature.",
-    "domain_tags": [
-      "Evidence Synthesis",
-      "Literature Mapping",
-      "Scoping Methodology"
-    ]
-  },
-  "condition-index-collinearity": {
-    "core_definition": "A sophisticated collinearity diagnostic based on the eigenvalues of the scaled, uncentered cross-products matrix of explanatory variables (Belsley, Kuh, & Welsch, 1980).",
-    "benchmarks": "Condition Index > 15 indicates moderate collinearity; Condition Index > 30 associated with variance decomposition proportions > 0.50 on two or more variables indicates severe collinearity.",
-    "pitfalls": "Relying solely on bivariate correlation matrices or VIF, which often fail to detect complex collinearity involving three or more variables.",
-    "paradigm_debates": "Regarded by econometricians as significantly more rigorous than bivariate correlation coefficients for regression diagnostics.",
-    "domain_tags": [
-      "Econometrics",
-      "Multicollinearity",
-      "Regression Diagnostics"
-    ]
-  },
   "informed-consent": {
     "core_definition": "An ethical imperative requiring that human research participants be fully informed of the study purpose, procedures, potential risks, and benefits, and voluntarily agree to participate without coercion.",
     "benchmarks": "Core pillars of the Belmont Report (1979): Respect for Persons, Beneficence, and Justice; requires Institutional Review Board (IRB) approval.",
@@ -1041,17 +810,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Research Ethics",
       "IRB Protocols",
       "Human Subjects"
-    ]
-  },
-  "predatory-journals": {
-    "core_definition": "Deceptive open-access academic publishers that exploit the author-pays model by charging Article Processing Charges (APCs) without providing legitimate peer review or editorial oversight.",
-    "benchmarks": "Identified via Beall's List criteria, Think-Check-Submit guidelines, absence from Web of Science (SSCI/SCI) and Scopus, and fraudulent editorial boards.",
-    "pitfalls": "Submitting doctoral research to journals with suspiciously fast turnaround times (< 2 weeks) and unsolicited email invitations.",
-    "paradigm_debates": "A severe threat to scientific integrity, leading academic institutions worldwide to blacklist unindexed open-access venues.",
-    "domain_tags": [
-      "Publication Ethics",
-      "Scholarly Publishing",
-      "Academic Integrity"
     ]
   },
   "salami-slicing": {
@@ -1110,17 +868,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Empirical Data Analysis"
     ]
   },
-  "pls-predict": {
-    "core_definition": "The standard out-of-sample predictive power assessment procedure in PLS-SEM developed by Shmueli et al. (2016, 2019). Unlike R-squared (which only reflects in-sample explanatory power), PLSpredict uses k-fold cross-validation (typically k = 10 folds, 10 repetitions) to evaluate indicator-level prediction errors on holdout samples against a naive Linear Regression Model (LM) benchmark.",
-    "benchmarks": "Requires Q2_predict > 0 first. Then compare indicator RMSE (or MAE for highly skewed errors) between PLS-SEM and LM benchmark: (1) High predictive power: all indicators have RMSE_PLS < RMSE_LM; (2) Medium: majority of indicators have RMSE_PLS < RMSE_LM; (3) Low: minority have RMSE_PLS < RMSE_LM; (4) Lack of predictive power: no indicators outperform LM.",
-    "pitfalls": "Equating a high in-sample R-squared or blindfolding Q2 with true out-of-sample predictive validity, or using RMSE instead of MAE when prediction errors exhibit extreme skewness.",
-    "paradigm_debates": "Shifts structural equation modeling from purely explanatory theory testing toward dual explanatory-predictive evaluation (Shmueli, 2010; Hair et al., 2022).",
-    "domain_tags": [
-      "PLS-SEM",
-      "Structural Model Assessment",
-      "Out-of-Sample Predictive Power"
-    ]
-  },
   "cvpat": {
     "core_definition": "A formal statistical inferential test developed by Liengaard et al. (2021) and Sharma et al. (2023) to evaluate whether a proposed PLS-SEM model achieves statistically superior out-of-sample predictive accuracy compared to an indicator-average (IA) benchmark, a linear model (LM) benchmark, or competing theoretical models.",
     "benchmarks": "Paired t-test on out-of-sample prediction loss differences (squared error loss): A negative average loss difference (PLS loss - Benchmark loss < 0) with one-sided p < 0.05 confirms statistically superior out-of-sample predictive ability.",
@@ -1130,17 +877,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "PLS-SEM & CB-SEM",
       "Model Selection",
       "Predictive Ability Evaluation"
-    ]
-  },
-  "unmeasured-latent-method-construct": {
-    "core_definition": "A confirmatory factor analytic technique (Podsakoff et al., 2003, 2012; Williams et al., 2010) used to diagnose and control for Common Method Bias (CMB) without requiring an a priori measured marker variable, by modeling an orthogonal latent method factor loading onto all observed indicators.",
-    "benchmarks": "Nested chi-square model comparison between baseline CFA, congeneric/equal method loading model, and freely estimated method loading model. Substantive factor loadings must remain statistically significant (p < 0.05) and average variance explained by the method factor should be small (< 25% of total variance).",
-    "pitfalls": "Empirical under-identification and Heywood cases (negative error variances) when freely estimating all method loadings without equality or proportionality constraints; Richardson et al. (2009) warn ULMC can remove substantive trait variance.",
-    "paradigm_debates": "While widely used when a marker variable was omitted from survey design, methodologists increasingly favor the CFA Marker Technique (Williams et al., 2010) over unconstrained ULMC.",
-    "domain_tags": [
-      "CFA & SEM",
-      "Common Method Bias (CMB) Control",
-      "Measurement Validation"
     ]
   },
   "multiverse-analysis": {

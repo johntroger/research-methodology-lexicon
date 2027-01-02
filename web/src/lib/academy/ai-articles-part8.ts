@@ -354,8 +354,8 @@ export const AI_ARTICLES_PART_8: AiResearchArticle[] = [
       "factor-rotation",
       "orthogonal-vs-oblique-factor-rotation",
       "integration-at-the-level-of-interpretation",
-      "joint-display-matrix",
-      "audit-trail-in-qualitative-research"
+      "joint-display",
+      "audit-trail"
     ],
     "relatedArticleIds": [
       "ai-art-08",
@@ -1090,7 +1090,7 @@ export const AI_ARTICLES_PART_8: AiResearchArticle[] = [
       "indicator-reliability",
       "heterotrait-monotrait-ratio-of-correlations-htmt",
       "htmt-inference-test",
-      "consistent-pls-plsc",
+      "consistent-partial-least-squares",
       "covariance-based-sem-cb-sem"
     ],
     "relatedArticleIds": [

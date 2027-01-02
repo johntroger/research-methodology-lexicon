@@ -342,7 +342,7 @@ export default function Station6ManuscriptQ1({
                   zh: "实验方法 2 号审稿人模拟质询与 R&R 回复矩阵",
                 })}
               </h3>
-              <GlossaryLink slug="rebuttal-response-to-reviewers" compact />
+              <GlossaryLink slug="rebuttal-letter-response-to-reviewers" compact />
             </div>
 
             <button

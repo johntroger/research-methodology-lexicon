@@ -140,7 +140,7 @@ export default function ScalePsychometricsAiStudio({
           <div className="flex flex-wrap items-center gap-1.5">
             <GlossaryLink slug="jingle-jangle-fallacies" label="Jangle Fallacy ↗" compact />
             <GlossaryLink slug="q-sorting-content-validity" label="p_sa / c_sv ↗" compact />
-            <GlossaryLink slug="mcdonalds-omega-vs-alpha" label="McDonald's ω ↗" compact />
+            <GlossaryLink slug="mcdonalds-omega-omega-total-hierarchical" label="McDonald's ω ↗" compact />
             <GlossaryLink slug="graded-response-model-grm" label="IRT GRM ↗" compact />
           </div>
         </div>
