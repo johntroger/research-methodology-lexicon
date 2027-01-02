@@ -51,6 +51,7 @@ import {
   Award,
   Users,
   Cpu,
+  Lightbulb,
   Network,
   Database
 } from "lucide-react";
@@ -78,6 +79,7 @@ import {
   getTermDefinition,
   getTermOperationalMechanism,
   getTermBenchmarks,
+  getTermExample,
   getTermPitfalls,
   getTermDebates,
   getTermDomainTags,
@@ -155,6 +157,9 @@ function normalizeClientTerm(item: Record<string, unknown>): MethodologyTerm {
     pitfalls_en: normalizeClientText(item.pitfalls_en) || undefined,
     term_zh: typeof item.term_zh === "string" ? item.term_zh : undefined,
     core_definition_zh: typeof item.core_definition_zh === "string" ? item.core_definition_zh : undefined,
+    example: typeof item.example === "string" ? item.example : undefined,
+    example_en: typeof item.example_en === "string" ? item.example_en : undefined,
+    example_zh: typeof item.example_zh === "string" ? item.example_zh : undefined,
     operational_mechanism_zh: typeof item.operational_mechanism_zh === "string" ? item.operational_mechanism_zh : undefined,
     paradigm_debates_zh: typeof item.paradigm_debates_zh === "string" ? item.paradigm_debates_zh : undefined,
     benchmarks_zh: normalizeClientText(item.benchmarks_zh) || undefined,
@@ -621,6 +626,15 @@ export default function DictionaryApp({
         icon: BookOpen
       }
     ];
+
+    if (getTermExample(activeTerm, languageMode)) {
+      list.push({
+        id: "section-example",
+        label: languageMode === "en" ? "Example" : "Ví dụ",
+        shortLabel: languageMode === "en" ? "Example" : "Ví dụ",
+        icon: Lightbulb
+      });
+    }
 
     if (getTermOperationalMechanism(activeTerm, languageMode)) {
       list.push({
@@ -1688,6 +1702,27 @@ export default function DictionaryApp({
                     variant="definition"
                   />
                 </section>
+
+                {/* KHỐI VÍ DỤ MINH HỌA */}
+                {getTermExample(activeTerm, dictLang) && (
+                  <section id="section-example" className="p-4 rounded-xl border-l-4 border-sky-500 bg-sky-50/40 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/40 space-y-2">
+                    <div className="flex items-center justify-between text-xs font-bold text-sky-900 dark:text-sky-300 uppercase tracking-wider">
+                      <span className="flex items-center gap-1.5">
+                        <Lightbulb size={14} /> {t.sec_example}
+                      </span>
+                      <button
+                        onClick={() => handleCopy(getTermExample(activeTerm, dictLang) || "", "example")}
+                        className="no-print text-slate-400 hover:text-sky-600 transition p-0.5 rounded"
+                        title={t.copy_tooltip}
+                      >
+                        {copiedSection === "example" ? <Check size={13} className="text-green-600" /> : <Copy size={13} />}
+                      </button>
+                    </div>
+                    <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                      {getTermExample(activeTerm, dictLang)}
+                    </p>
+                  </section>
+                )}
 
                 {/* 2.5 KHỐI CƠ CHẾ VẬN HÀNH & MÔ HÌNH PHƯƠNG PHÁP LUẬN */}
                 {getTermOperationalMechanism(activeTerm, dictLang) && (

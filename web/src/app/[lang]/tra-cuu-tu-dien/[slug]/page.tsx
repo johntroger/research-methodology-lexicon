@@ -8,6 +8,7 @@ import {
   Compass,
   ExternalLink,
   GraduationCap,
+  Lightbulb,
   MessagesSquare,
   Network,
   ShieldAlert,
@@ -24,6 +25,7 @@ import {
 import {
   getTermBenchmarks,
   getTermDebates,
+  getTermExample,
   getTermDefinition,
   getTermDomainTags,
   getTermOperationalMechanism,
@@ -109,6 +111,7 @@ export default async function TermDetailSsrPage({
   const benchmarks = getTermBenchmarks(term, locale);
   const pitfalls = getTermPitfalls(term, locale);
   const debates = getTermDebates(term, locale);
+  const example = getTermExample(term, locale);
   const domains = getTermDomainTags(term, locale);
 
   // Layer 1: Contextual Auto-Linking (shared budget across sections: max 5/page, max 2/section, no self-link)
@@ -135,6 +138,7 @@ export default async function TermDetailSsrPage({
   const benchmarksTokens = benchmarks ? linkSection(benchmarks) : [];
   const pitfallsTokens = pitfalls ? linkSection(pitfalls) : [];
   const debatesTokens = debates ? linkSection(debates) : [];
+  const exampleTokens = example ? linkSection(example) : [];
 
   // Layer 2: Balanced Related Terms Graph (zero-orphan) + Cross-Silo Bridges
   const relatedTermIds = getRelatedTermIdsFromGraph(term.id);
@@ -242,6 +246,18 @@ export default async function TermDetailSsrPage({
               <InlineLinkedText tokens={definitionTokens} />
             </p>
           </section>
+
+          {example && (
+            <section className="rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/50 dark:bg-sky-950/20 p-4 sm:p-5 space-y-2">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300 flex items-center gap-2">
+                <Lightbulb size={15} />
+                <span>{isZh ? "示例" : isVi ? "Ví dụ" : "Example"}</span>
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
+                <InlineLinkedText tokens={exampleTokens} />
+              </p>
+            </section>
+          )}
 
           {mechanism && (
             <section className="space-y-2 pt-2">

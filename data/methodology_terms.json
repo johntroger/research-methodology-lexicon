@@ -370,7 +370,10 @@
         "实验设计",
         "计量经济学",
         "因果推断"
-      ]
+      ],
+      "example": "Một cửa hàng đổi giao diện website đúng vào tuần khuyến mãi lớn và thấy đơn hàng tăng 30%. Kết luận \"giao diện mới làm tăng đơn hàng\" có giá trị nội tại thấp, vì khuyến mãi cũng có thể gây ra mức tăng đó. Nếu chia ngẫu nhiên khách truy cập xem giao diện cũ hoặc mới trong cùng tuần, lời giải thích này được loại bỏ.",
+      "example_en": "A shop changes its website layout during a major sale week and sees orders rise by 30%. The claim \"the new layout increased orders\" has low internal validity, because the sale could also explain the rise. Randomly showing visitors the old or the new layout during the same week removes that explanation.",
+      "example_zh": "某网店恰好在大促周更换了网站界面，订单增长30%。“新界面带来订单增长”这一结论的内部效度较低，因为促销同样可以解释这一增长。若在同一周内随机让访客看到旧界面或新界面，就能排除这种解释。"
     },
     {
       "id": "external-validity",
@@ -505,7 +508,10 @@
         "抽样理论",
         "方法论基础"
       ],
-      "operational_mechanism_en": "Five main threats to external validity (Threats to External Validity): (1) Interaction of Treatment and Selection (Treat × Units); (2) Interaction of Treatment and Setting (Treat × Settings); (3) Interaction of Treatment and History/Time (Treat × History); (4) Effect of the outcome measure (Treat × Outcomes); (5) Treatment diffusion and multiple-treatment interference. To generalise, Shadish, Cook & Campbell (2002) propose 5 principles: surface similarity, ruling out irrelevancies, making discriminations, interpolation and extrapolation, and causal explanation. Purposive sampling of typical instances and of heterogeneous instances supports them."
+      "operational_mechanism_en": "Five main threats to external validity (Threats to External Validity): (1) Interaction of Treatment and Selection (Treat × Units); (2) Interaction of Treatment and Setting (Treat × Settings); (3) Interaction of Treatment and History/Time (Treat × History); (4) Effect of the outcome measure (Treat × Outcomes); (5) Treatment diffusion and multiple-treatment interference. To generalise, Shadish, Cook & Campbell (2002) propose 5 principles: surface similarity, ruling out irrelevancies, making discriminations, interpolation and extrapolation, and causal explanation. Purposive sampling of typical instances and of heterogeneous instances supports them.",
+      "example": "Một thí nghiệm về quảng cáo trên mạng xã hội chỉ dùng sinh viên năm nhất của một trường ở Thành phố Hồ Chí Minh. Kết quả có thể đúng với nhóm này, nhưng chưa chắc đúng với người 50 tuổi ở nông thôn. Lặp lại nghiên cứu với nhiều nhóm tuổi và nhiều địa phương sẽ giúp đánh giá giá trị ngoại tại.",
+      "example_en": "An experiment on social media advertising uses only first-year students from one university in Ho Chi Minh City. The result may hold for this group but not for 50-year-olds living in the countryside. Repeating the study with several age groups and locations would help to assess its external validity.",
+      "example_zh": "一项关于社交媒体广告的实验只使用了胡志明市某大学的一年级学生。结果可能适用于这一群体，但未必适用于农村的50岁居民。在多个年龄段和地区重复该研究，有助于评估其外部效度。"
     },
     {
       "id": "endogeneity",
@@ -667,7 +673,10 @@
         "计量经济学",
         "因果推断",
         "定量建模"
-      ]
+      ],
+      "example": "Bạn hồi quy thu nhập theo số năm đi học và thấy hệ số dương. Nhưng người có năng lực cao thường vừa học lâu hơn vừa kiếm được nhiều hơn, mà năng lực lại không có trong mô hình. Năng lực nằm trong sai số và tương quan với số năm đi học, nên hệ số ước lượng bị chệch và không phản ánh đúng tác động của việc học.",
+      "example_en": "You regress income on years of schooling and find a positive coefficient. But people with high ability often both study longer and earn more, and ability is not in the model. It sits in the error term and is correlated with schooling, so the estimated coefficient is biased and does not show the true effect of education.",
+      "example_zh": "你用受教育年限回归收入，得到正的系数。但能力较强的人往往既读书更久又收入更高，而能力并未放入模型。它留在误差项中并与受教育年限相关，因此估计系数有偏，不能反映教育的真实作用。"
     },
     {
       "id": "common-method-bias",
@@ -1106,7 +1115,10 @@
         "混合方法研究",
         "实用主义"
       ],
-      "operational_mechanism_en": "Core principles of Pragmatism in research: (1) Focus on the research question (Research Question Primacy) instead of worshipping a single method; (2) Abductive Reasoning, which moves flexibly between empirical observation and theoretical models; (3) Intersubjectivity: combine the objectivity of numerical data with the subjective depth of human experience; (4) Transferability based on similarity of practical contexts."
+      "operational_mechanism_en": "Core principles of Pragmatism in research: (1) Focus on the research question (Research Question Primacy) instead of worshipping a single method; (2) Abductive Reasoning, which moves flexibly between empirical observation and theoretical models; (3) Intersubjectivity: combine the objectivity of numerical data with the subjective depth of human experience; (4) Transferability based on similarity of practical contexts.",
+      "example": "Một giảng viên muốn giảm tỷ lệ sinh viên bỏ học phần trực tuyến. Thay vì tranh luận nên theo định lượng hay định tính, họ phân tích dữ liệu đăng nhập để biết sinh viên bỏ học ở tuần nào, rồi phỏng vấn những người đã bỏ để hiểu lý do. Câu hỏi nghiên cứu quyết định phương pháp, đúng với tinh thần thực dụng.",
+      "example_en": "A lecturer wants to reduce drop-out from an online course. Instead of debating whether to be quantitative or qualitative, they analyse login data to see in which week students leave, then interview those who left to understand why. The research question decides the method, which is the spirit of pragmatism.",
+      "example_zh": "一位教师希望降低在线课程的退课率。他们没有争论该用定量还是定性方法，而是先分析登录数据，找出学生在第几周离开，再访谈退课者以了解原因。由研究问题决定方法，这正是实用主义的精神。"
     },
     {
       "id": "explanatory-sequential-design",
@@ -1562,7 +1574,10 @@
         "认识论",
         "研究者位置性"
       ],
-      "operational_mechanism_en": "It is put into practice in two main ways: (1) Reflexive journaling, which records feelings, ethical doubts and changes of viewpoint during fieldwork; (2) A Positionality statement in the paper, which analyzes the relationship between the researcher and the people studied (insider vs. outsider status)."
+      "operational_mechanism_en": "It is put into practice in two main ways: (1) Reflexive journaling, which records feelings, ethical doubts and changes of viewpoint during fieldwork; (2) A Positionality statement in the paper, which analyzes the relationship between the researcher and the people studied (insider vs. outsider status).",
+      "example": "Một giảng viên phỏng vấn sinh viên của chính khoa mình về gian lận thi cử. Họ viết trong nhật ký: \"Sinh viên gọi tôi là thầy cô và ngập ngừng khi nói về việc quay cóp. Vai trò của tôi có thể khiến các em giấu bớt.\" Sau đó họ nhờ một trợ lý không dạy ở khoa phỏng vấn tiếp, và nêu rõ vị trí của mình trong phần phương pháp.",
+      "example_en": "A lecturer interviews students from their own department about exam cheating. They write in a journal: \"Students address me as their teacher and hesitate when they talk about copying. My role may make them hold back.\" They then ask an assistant who does not teach there to do the remaining interviews, and they describe their own position in the methods section.",
+      "example_zh": "一位教师就考试作弊问题访谈本系学生。他们在日志中写道：“学生称我为老师，谈到抄袭时吞吞吐吐。我的身份可能让他们有所保留。”随后，他们请一位不在该系任教的助手完成其余访谈，并在方法部分说明自己的立场和身份。"
     },
     {
       "id": "grounded-theory",
@@ -1741,7 +1756,10 @@
         "认识论",
         "归纳研究"
       ],
-      "operational_mechanism_en": "Core GTM process: (1) Begin collecting initial data without imposing an existing conceptual framework; (2) Code the data immediately (open/initial coding); (3) Use constant comparison (data with data, data with codes, codes with codes, codes with categories); (4) Write Memos continuously to capture theoretical insights; (5) Carry out theoretical sampling to fill gaps in the emerging categories; (6) Integrate the categories around a Core Category; (7) Reach theoretical saturation and complete a substantive or formal theory."
+      "operational_mechanism_en": "Core GTM process: (1) Begin collecting initial data without imposing an existing conceptual framework; (2) Code the data immediately (open/initial coding); (3) Use constant comparison (data with data, data with codes, codes with codes, codes with categories); (4) Write Memos continuously to capture theoretical insights; (5) Carry out theoretical sampling to fill gaps in the emerging categories; (6) Integrate the categories around a Core Category; (7) Reach theoretical saturation and complete a substantive or formal theory.",
+      "example": "Chưa có lý thuyết nào giải thích cách người cao tuổi học mua sắm trực tuyến. Nhà nghiên cứu phỏng vấn vài người, mã hóa ngay, rồi chọn người tiếp theo dựa trên điều vừa tìm thấy. Sau 24 cuộc phỏng vấn, họ xây dựng được một lý thuyết về quá trình \"mượn tay con cháu\" gồm ba giai đoạn: nhờ mua hộ, mua có người ngồi cạnh và tự mua.",
+      "example_en": "No theory explains how older people learn to shop online. The researcher interviews a few people, codes the data straight away, and chooses the next participants on the basis of what was found. After 24 interviews they have a theory of \"borrowing the hands of children\", a process with three stages: asking others to buy, buying with someone alongside, and buying alone.",
+      "example_zh": "目前没有理论解释老年人如何学会网上购物。研究者先访谈几个人，随即编码，再根据发现选择下一批参与者。经过24次访谈，他们建立了关于“借子女之手”过程的理论，包括三个阶段：请人代买、有人陪同购买、独立购买。"
     },
     {
       "id": "phenomenology",
@@ -1874,7 +1892,10 @@
         "现象学",
         "哲学"
       ],
-      "operational_mechanism_en": "The standard phenomenological process: (1) Choose a phenomenon with deep human meaning; (2) Identify the underlying philosophical assumptions (Descriptive vs. Interpretive); (3) Collect data from people who have directly lived the phenomenon (mainly through several rounds of in-depth interviews); (4) Carry out phenomenological analysis (Horizonalization, finding meaning units, clustering themes); (5) Write the Textural and Structural descriptions; (6) Distill the essence of the experience and check its trustworthiness with participant feedback."
+      "operational_mechanism_en": "The standard phenomenological process: (1) Choose a phenomenon with deep human meaning; (2) Identify the underlying philosophical assumptions (Descriptive vs. Interpretive); (3) Collect data from people who have directly lived the phenomenon (mainly through several rounds of in-depth interviews); (4) Carry out phenomenological analysis (Horizonalization, finding meaning units, clustering themes); (5) Write the Textural and Structural descriptions; (6) Distill the essence of the experience and check its trustworthiness with participant feedback.",
+      "example": "Nhà nghiên cứu muốn hiểu trải nghiệm lần đầu đứng lớp của giảng viên trẻ. Họ tạm gác những điều mình đã nghĩ về nghề giáo, phỏng vấn 9 người và hỏi: \"Hãy kể lại buổi dạy đầu tiên\". Từ các lời kể, họ rút ra điều cốt lõi chung, như cảm giác \"thời gian trôi chậm lại khi cả lớp im lặng\". Mục tiêu là bản chất của trải nghiệm, không phải nguyên nhân của nó.",
+      "example_en": "A researcher wants to understand what it is like for young lecturers to teach for the first time. They set aside what they already think about teaching, interview 9 people and ask: \"Tell me about your first class.\" From the accounts they draw out what is shared, such as the feeling that \"time slowed down when the room went silent\". The aim is the essence of the experience, not its causes.",
+      "example_zh": "研究者想了解青年教师第一次站上讲台的体验。他们先搁置自己对教师职业的既有看法，访谈9人并请他们“讲讲第一堂课”。研究者从叙述中提炼共同的核心，例如“全班安静时，时间仿佛变慢了”的感受。目的是把握体验的本质，而不是寻找其原因。"
     },
     {
       "id": "case-study",
@@ -1945,7 +1966,10 @@
         "组织研究",
         "案例研究"
       ],
-      "operational_mechanism_en": "Standard case study process: (1) Define the research question (How/Why) and the initial theoretical propositions; (2) Define the Unit of Analysis (the boundary of the case); (3) Choose the design from Yin's 2 × 2 matrix: Single case vs. Multiple cases; Holistic vs. Embedded; (4) Set up a Case Study Protocol and a Case Study Database; (5) Collect multiple sources of evidence; (6) Analyze the data along a Chain of Evidence and make an Analytic Generalization."
+      "operational_mechanism_en": "Standard case study process: (1) Define the research question (How/Why) and the initial theoretical propositions; (2) Define the Unit of Analysis (the boundary of the case); (3) Choose the design from Yin's 2 × 2 matrix: Single case vs. Multiple cases; Holistic vs. Embedded; (4) Set up a Case Study Protocol and a Case Study Database; (5) Collect multiple sources of evidence; (6) Analyze the data along a Chain of Evidence and make an Analytic Generalization.",
+      "example": "Để hiểu vì sao một hợp tác xã trái cây ở Đồng Tháp bán hàng trực tuyến thành công, nhà nghiên cứu theo dõi hợp tác xã này trong sáu tháng. Họ phỏng vấn ban quản lý, quan sát các buổi livestream, đọc sổ bán hàng và đối chiếu các nguồn với nhau. Kết quả giúp hiểu sâu cách làm và lý do, chứ không ước lượng tỷ lệ thành công của mọi hợp tác xã.",
+      "example_en": "To understand why a fruit cooperative in Dong Thap sells well online, a researcher follows it for six months. They interview the managers, observe livestream sales, read the sales records and compare these sources with one another. The result is a deep understanding of how and why it works, not an estimate of the success rate of all cooperatives.",
+      "example_zh": "为了解同塔省一家水果合作社为何线上销售成功，研究者跟踪了六个月：访谈管理人员、观察直播销售、查阅销售记录，并把各来源相互印证。研究结果是对“如何做到”和“为什么”的深入理解，而不是对所有合作社成功率的估计。"
     },
     {
       "id": "convergent-validity-ave",
@@ -2010,7 +2034,10 @@
         "多元统计分析",
         "结构方程模型",
         "量表验证"
-      ]
+      ],
+      "example": "Khái niệm \"niềm tin\" có 3 câu hỏi với hệ số tải chuẩn hóa 0.80, 0.75 và 0.70. Bình phương rồi lấy trung bình: AVE = (0.640 + 0.5625 + 0.490) / 3 ≈ 0.56. Vì 0.56 > 0.50, khái niệm giải thích trung bình hơn một nửa phương sai của các câu hỏi, nên đạt giá trị hội tụ theo tiêu chuẩn thường dùng.",
+      "example_en": "The construct \"trust\" has 3 items with standardised loadings of 0.80, 0.75 and 0.70. Square them and take the average: AVE = (0.640 + 0.5625 + 0.490) / 3 ≈ 0.56. Since 0.56 > 0.50, the construct explains on average more than half of the variance in its items, which meets the usual criterion for convergent validity.",
+      "example_zh": "构念“信任”有3个题项，标准化载荷为0.80、0.75和0.70。先平方再取平均：AVE =（0.640 + 0.5625 + 0.490）/ 3 ≈ 0.56。因为0.56 > 0.50，该构念平均解释了题项一半以上的方差，达到收敛效度的常用标准。"
     },
     {
       "id": "reflective-vs-formative",
@@ -2840,7 +2867,10 @@
         "计量经济学",
         "因果推断",
         "准实验设计"
-      ]
+      ],
+      "example": "Trường cấp học bổng cho sinh viên có điểm trung bình từ 8.0 trở lên. Sinh viên đạt 7.95 và 8.05 gần như giống nhau về năng lực, chỉ khác là một bên có học bổng. So sánh tỷ lệ tốt nghiệp đúng hạn ngay hai bên mốc 8.0 cho ước lượng tác động của học bổng. Kết quả chỉ áp dụng cho sinh viên ở gần mốc này.",
+      "example_en": "A university gives scholarships to students with an average of 8.0 or above. Students with 7.95 and 8.05 are nearly the same in ability; the difference is that one side gets the scholarship. Comparing on-time graduation just either side of 8.0 gives an estimate of the scholarship's effect. The result applies only to students near this cutoff.",
+      "example_zh": "某校向平均分8.0及以上的学生发放奖学金。平均分7.95和8.05的学生能力几乎相同，区别只在于后者获得奖学金。比较8.0分界点两侧学生的按时毕业率，就能估计奖学金的作用。该结果只适用于分界点附近的学生。"
     },
     {
       "id": "management-research-question-hierarchy",
@@ -3314,7 +3344,10 @@
         "质性研究方法论",
         "文本分析",
         "编码系统"
-      ]
+      ],
+      "example": "Từ 15 cuộc phỏng vấn sinh viên về việc học trực tuyến, nhà nghiên cứu đọc kỹ bản ghi, gắn mã cho từng đoạn, rồi gom các mã \"học lúc nửa đêm\", \"ngại bật camera\", \"nhớ bạn bè\" thành những chủ đề rộng hơn. Một chủ đề cuối cùng là \"tự do nhưng cô đơn\". Chủ đề này nói lên một ý nghĩa chung, chứ không chỉ là tên của một nhóm câu hỏi.",
+      "example_en": "From 15 interviews with students about online learning, the researcher reads the transcripts closely, codes each passage, and then gathers codes such as \"studying at midnight\", \"avoiding the camera\" and \"missing friends\" into broader themes. One final theme is \"free but lonely\". It expresses a shared meaning rather than simply naming a group of interview questions.",
+      "example_zh": "研究者围绕在线学习访谈了15名学生，仔细阅读文字稿，为每段内容编码，再把“半夜学习”“不愿开摄像头”“想念同学”等编码归纳为更大的主题。最终主题之一是“自由但孤独”。它表达的是一种共同的意义，而不只是某组访谈问题的名称。"
     },
     {
       "id": "difference-in-differences",
@@ -3475,7 +3508,10 @@
         "准实验设计",
         "因果建模"
       ],
-      "operational_mechanism_en": "Canonical two-way fixed effects (TWFE) regression: Y_it = α + β₁ Post_t + β₂ Treat_i + δ (Treat_i × Post_t) + ε_it, where the difference-in-differences coefficient δ = (Ȳ_T, post - Ȳ_T, pre) - (Ȳ_C, post - Ȳ_C, pre) captures the causal effect after removing the groups' time-invariant characteristics and the time trends they share."
+      "operational_mechanism_en": "Canonical two-way fixed effects (TWFE) regression: Y_it = α + β₁ Post_t + β₂ Treat_i + δ (Treat_i × Post_t) + ε_it, where the difference-in-differences coefficient δ = (Ȳ_T, post - Ȳ_T, pre) - (Ȳ_C, post - Ȳ_C, pre) captures the causal effect after removing the groups' time-invariant characteristics and the time trends they share.",
+      "example": "Thành phố A miễn phí xe buýt từ năm 2024, thành phố B thì không. Số lượt đi xe buýt mỗi người một năm ở A tăng từ 20 lên 32 (tăng 12), ở B tăng từ 18 lên 23 (tăng 5). Ước lượng tác động của chính sách là 12 − 5 = 7 lượt, với điều kiện hai thành phố có cùng xu hướng nếu không có chính sách.",
+      "example_en": "City A makes buses free from 2024; city B does not. Yearly bus trips per person rise from 20 to 32 in A (up 12) and from 18 to 23 in B (up 5). The estimated effect of the policy is 12 − 5 = 7 trips, provided that both cities would have followed the same trend without the policy.",
+      "example_zh": "A市从2024年起公交免费，B市没有。A市人均年乘车次数从20次增至32次（增加12次），B市从18次增至23次（增加5次）。政策效应的估计值为12 − 5 = 7次，前提是若无该政策，两市的变化趋势相同。"
     },
     {
       "id": "systematic-literature-review",
@@ -3626,7 +3662,10 @@
         "信息科学",
         "文献图谱",
         "科学计量学"
-      ]
+      ],
+      "example": "Bạn tải 1850 bài về \"marketing số\" trên Scopus giai đoạn 2010 đến 2025 và phân tích bằng VOSviewer. Bản đồ từ khóa cho thấy ba cụm: mạng xã hội, thương mại điện tử và trí tuệ nhân tạo, trong đó cụm cuối tăng nhanh từ năm 2020. Kết quả cho biết lĩnh vực được tổ chức ra sao, chứ không đánh giá bài nào có chất lượng tốt.",
+      "example_en": "You download 1,850 papers on \"digital marketing\" from Scopus for 2010 to 2025 and analyse them in VOSviewer. The keyword map shows three clusters, social media, e-commerce and artificial intelligence, with the last growing quickly since 2020. The result shows how the field is organised; it does not judge which papers are good.",
+      "example_zh": "你从Scopus下载2010至2025年关于“数字营销”的1850篇论文，用VOSviewer进行分析。关键词图谱显示三个聚类：社交媒体、电子商务和人工智能，其中最后一个自2020年起增长很快。结果说明该领域的结构，而不评价哪篇论文质量高。"
     },
     {
       "id": "publication-bias",
@@ -3698,7 +3737,10 @@
         "元分析",
         "证据综合",
         "开放科学"
-      ]
+      ],
+      "example": "Có 10 nhóm cùng thử một ứng dụng học từ vựng. Ba nhóm thấy hiệu quả và được đăng bài; bảy nhóm không thấy khác biệt nên cất kết quả vào ngăn kéo. Người đọc tổng quan chỉ thấy ba bài tích cực và tin rằng ứng dụng rất hiệu quả. Tìm thêm luận văn, báo cáo hội nghị và nghiên cứu đã đăng ký giúp nhận ra vấn đề này.",
+      "example_en": "Ten teams test the same vocabulary app. Three find a benefit and get published; seven find no difference and put the results in a drawer. Someone reviewing the literature sees only the three positive papers and believes the app works very well. Searching for theses, conference reports and registered studies helps to reveal the problem.",
+      "example_zh": "10个团队测试同一款背单词应用。三个团队发现有效并发表论文；七个团队没有发现差异，把结果锁进抽屉。做文献综述的人只看到三篇正面论文，便以为该应用非常有效。检索学位论文、会议报告和已注册的研究，有助于发现这一问题。"
     },
     {
       "id": "p-hacking",
@@ -3781,7 +3823,10 @@
         "研究伦理",
         "统计严谨性",
         "开放科学"
-      ]
+      ],
+      "example": "Nhà nghiên cứu so sánh hai quảng cáo và được p = 0.09. Họ thử bỏ vài người trả lời, đổi biến kết quả, rồi thu thêm 20 phiếu, cho đến khi p = 0.04 thì dừng và chỉ báo cáo lần cuối. Chỉ riêng việc thử 5 phép kiểm định độc lập ở mức 0.05 đã nâng khả năng có ít nhất một kết quả dương tính giả lên 1 − 0.95⁵ ≈ 23%.",
+      "example_en": "A researcher compares two advertisements and gets p = 0.09. They drop a few respondents, switch the outcome variable and collect 20 more questionnaires until p = 0.04, then stop and report only the last result. Merely running 5 independent tests at the 0.05 level raises the chance of at least one false positive to 1 − 0.95⁵ ≈ 23%.",
+      "example_zh": "研究者比较两则广告，得到p = 0.09。他们剔除几名受访者、更换结果变量、再多收20份问卷，直到p = 0.04才停止，并且只报告最后一次结果。仅仅在0.05水平上做5次独立检验，至少出现一次假阳性的概率就升至1 − 0.95⁵ ≈ 23%。"
     },
     {
       "id": "heckman-selection-model",
@@ -4210,7 +4255,10 @@
         "行为科学",
         "实验设计",
         "方法论偏差"
-      ]
+      ],
+      "example": "Một kho hàng thử quy trình đóng gói mới và cử người đứng ghi chép. Trong tuần đó, năng suất tăng 15% ở cả nhóm dùng quy trình mới lẫn nhóm vẫn làm theo cách cũ. Có lẽ nhân viên làm nhanh hơn vì biết mình đang được theo dõi. Nhờ có nhóm đối chứng cũng được quan sát, công ty tránh kết luận nhầm rằng quy trình mới có hiệu quả.",
+      "example_en": "A warehouse tries a new packing procedure and sends someone to stand by and take notes. That week, productivity rises by 15% both in the group using the new procedure and in the group still working the old way. Staff probably worked faster because they knew they were being watched. Having a control group that was also observed keeps the company from wrongly concluding that the new procedure works.",
+      "example_zh": "某仓库试用新的打包流程，并派人在旁记录。那一周，使用新流程的组和仍按旧方式工作的组，生产率都提高了15%。员工很可能因为知道有人在观察而加快了速度。由于对照组同样受到观察，公司避免了误判新流程有效。"
     },
     {
       "id": "randomized-controlled-trial",
@@ -4290,7 +4338,10 @@
         "因果推断",
         "临床研究"
       ],
-      "operational_mechanism_en": "The four key stages of the CONSORT Flow Diagram: (1) Enrollment: assess inclusion/exclusion criteria and record how many people declined to take part; (2) Allocation: randomize participants to the intervention arms with allocation concealment; (3) Follow-up: record dropouts, losses to follow-up and adverse events; (4) Analysis: apply the Intention-to-Treat (ITT) principle to everyone originally randomized."
+      "operational_mechanism_en": "The four key stages of the CONSORT Flow Diagram: (1) Enrollment: assess inclusion/exclusion criteria and record how many people declined to take part; (2) Allocation: randomize participants to the intervention arms with allocation concealment; (3) Follow-up: record dropouts, losses to follow-up and adverse events; (4) Analysis: apply the Intention-to-Treat (ITT) principle to everyone originally randomized.",
+      "example": "Muốn biết email nhắc học có giúp sinh viên hoàn thành khóa học trực tuyến hay không, nhà nghiên cứu dùng phần mềm chia ngẫu nhiên 400 sinh viên thành hai nhóm: 200 người nhận email hằng tuần, 200 người không nhận. Cuối kỳ, tỷ lệ hoàn thành là 68% và 55%. Nhờ phân nhóm ngẫu nhiên, hai nhóm ban đầu tương đương nhau về trung bình, nên mức chênh 13 điểm phần trăm có thể quy cho email sau khi kiểm định.",
+      "example_en": "To find out whether reminder emails help students finish an online course, a researcher uses software to randomly split 400 students into two groups: 200 receive a weekly email and 200 do not. At the end, 68% and 55% complete the course. Because assignment was random, the groups were comparable on average at the start, so the 13-percentage-point gap can be attributed to the emails once it has been tested.",
+      "example_zh": "为了解提醒邮件能否帮助学生完成在线课程，研究者用软件把400名学生随机分成两组：200人每周收到邮件，200人不收到。期末完成率分别为68%和55%。由于分组是随机的，两组在起点上平均而言是可比的，因此经检验后，13个百分点的差距可以归因于邮件。"
     },
     {
       "id": "delphi-technique",
@@ -4367,7 +4418,10 @@
         "预测研究",
         "混合研究方法"
       ],
-      "operational_mechanism_en": "A standard process of 3 to 4 rounds: (1) Expert panel selection based on strict competence criteria; (2) Round 1 (open exploration): An open questionnaire to collect initial ideas; (3) Round 2 (rating priorities): Turn the ideas into a Likert questionnaire for the experts to rate; (4) Statistical analysis: Compute the Median and the Interquartile Range (IQR); (5) Rounds 3 & 4 (converging on consensus): Return the group statistics to each expert and ask them to reconsider or to justify an answer that lies outside the consensus; (6) Reach the consensus threshold and publish the report."
+      "operational_mechanism_en": "A standard process of 3 to 4 rounds: (1) Expert panel selection based on strict competence criteria; (2) Round 1 (open exploration): An open questionnaire to collect initial ideas; (3) Round 2 (rating priorities): Turn the ideas into a Likert questionnaire for the experts to rate; (4) Statistical analysis: Compute the Median and the Interquartile Range (IQR); (5) Rounds 3 & 4 (converging on consensus): Return the group statistics to each expert and ask them to reconsider or to justify an answer that lies outside the consensus; (6) Reach the consensus threshold and publish the report.",
+      "example": "Một khoa muốn xác định kỹ năng AI cần đưa vào chương trình. Vòng 1, 20 chuyên gia tự liệt kê kỹ năng. Vòng 2, họ chấm điểm 25 kỹ năng đã tổng hợp. Vòng 3, mỗi người xem điểm trung vị của cả nhóm và có thể sửa điểm của mình. Ngưỡng đồng thuận 75% được đặt trước, và 9 kỹ năng đạt ngưỡng. Chuyên gia không biết ai cho điểm gì.",
+      "example_en": "A department wants to decide which AI skills to include in its curriculum. In round 1, 20 experts list skills freely. In round 2, they rate the 25 skills compiled from the lists. In round 3, each sees the group's median rating and may revise their own. The consensus threshold of 75% was set in advance, and 9 skills reach it. The experts do not know who gave which rating.",
+      "example_zh": "某系想确定课程应纳入哪些人工智能技能。第一轮，20位专家自由列出技能。第二轮，他们为汇总后的25项技能打分。第三轮，每人看到全组评分的中位数，并可修改自己的评分。事先设定的共识标准为75%，有9项技能达标。专家之间不知道各自的评分。"
     },
     {
       "id": "critical-realism",
@@ -4522,7 +4576,10 @@
         "开放科学",
         "研究严谨性",
         "出版伦理"
-      ]
+      ],
+      "example": "Trước khi thu dữ liệu, nhóm nghiên cứu đăng trên OSF một bản kế hoạch có ghi ngày: giả thuyết là nhãn sinh thái làm tăng ý định mua, cỡ mẫu 300 người, kiểm định t hai phía, loại người trả lời dưới 2 phút. Sau này, nếu họ phân tích thêm theo giới tính, bài báo ghi rõ đó là phân tích khám phá, không nằm trong kế hoạch.",
+      "example_en": "Before collecting data, a team posts a dated plan on OSF: the hypothesis is that an eco-label increases purchase intention, the sample will be 300 people, the test will be a two-sided t-test, and anyone who finishes in under 2 minutes will be excluded. If they later analyse the results by gender, the paper states clearly that this was exploratory and not part of the plan.",
+      "example_zh": "收集数据之前，研究团队在OSF上发布一份带日期的计划：假设为生态标签会提高购买意愿，样本量300人，采用双侧t检验，剔除答题时间不足2分钟者。之后若再按性别分析，论文会明确说明这是探索性分析，不在原计划之内。"
     },
     {
       "id": "non-response-bias",
@@ -4599,7 +4656,10 @@
         "抽样理论",
         "定量研究方法"
       ],
-      "operational_mechanism_en": "Armstrong & Overton's (1977) Wave Analysis principle: The method rests on the assumption that 'late respondents are the most similar to non-respondents', because they also needed several reminders or hesitated before replying. Procedure: (1) Split the sample into 2 groups: Early respondents (for example, the first 75%) and Late respondents (the last 25%, after the reminder emails); (2) Compare the two groups with a t-test or Chi-square test on all demographic variables and main constructs; (3) If there is no statistically significant difference (p > 0.05), conclude that there is no evidence of non-response bias (which does not prove that there is none)."
+      "operational_mechanism_en": "Armstrong & Overton's (1977) Wave Analysis principle: The method rests on the assumption that 'late respondents are the most similar to non-respondents', because they also needed several reminders or hesitated before replying. Procedure: (1) Split the sample into 2 groups: Early respondents (for example, the first 75%) and Late respondents (the last 25%, after the reminder emails); (2) Compare the two groups with a t-test or Chi-square test on all demographic variables and main constructs; (3) If there is no statistically significant difference (p > 0.05), conclude that there is no evidence of non-response bias (which does not prove that there is none).",
+      "example": "Công ty gửi khảo sát mức độ hài lòng cho 1000 nhân viên và nhận được 300 phiếu, với điểm trung bình 4.3 trên 5. Hồ sơ nhân sự cho thấy người trả lời chủ yếu là nhân viên văn phòng, còn công nhân ca đêm hầu như không trả lời. Nếu công nhân ca đêm kém hài lòng hơn, con số 4.3 cao hơn thực tế. Gửi thêm 1000 phiếu theo cách cũ không khắc phục được điều này.",
+      "example_en": "A company sends a satisfaction survey to 1,000 employees and gets 300 back, with an average of 4.3 out of 5. Personnel records show that most respondents work in offices, while night-shift workers hardly replied. If night-shift workers are less satisfied, 4.3 is too high. Sending another 1,000 questionnaires in the same way would not fix this.",
+      "example_zh": "某公司向1000名员工发放满意度调查，收回300份，平均分为4.3（满分5分）。人事记录显示，回答者多为办公室职员，夜班工人几乎没有回答。如果夜班工人的满意度较低，4.3就偏高。用同样的方式再发1000份问卷并不能解决这一问题。"
     },
     {
       "id": "factorial-design",
@@ -4743,7 +4803,10 @@
         "实验设计",
         "心理学",
         "统计检验力"
-      ]
+      ],
+      "example": "Bạn so sánh hai giao diện đặt vé. Với thiết kế nội nhóm, 30 người đều dùng cả hai giao diện, nên khác biệt về khả năng giữa các cá nhân không làm nhiễu kết quả. Với thiết kế liên nhóm, cần 60 người để mỗi giao diện có 30 người. Trong thiết kế nội nhóm, một nửa dùng giao diện A trước, một nửa dùng B trước, để cân bằng ảnh hưởng của việc quen tay.",
+      "example_en": "You compare two ticket-booking interfaces. In a within-subjects design, 30 people all use both interfaces, so differences in ability between people do not blur the result. A between-subjects design needs 60 people to have 30 per interface. In the within-subjects version, half use interface A first and half use B first, to balance out the effect of practice.",
+      "example_zh": "你比较两种订票界面。采用被试内设计时，30人都使用两种界面，因此个体能力差异不会干扰结果。采用被试间设计时，需要60人才能保证每种界面30人。在被试内设计中，一半人先用界面A，另一半人先用界面B，以平衡练习效应。"
     },
     {
       "id": "attrition-bias",
@@ -5354,7 +5417,10 @@
         "扎根理论",
         "归纳研究"
       ],
-      "operational_mechanism_en": "Iterative spiral: (1) Collect data from an initial case; (2) Analyze and code the data immediately; (3) Find new concepts or theoretical relationships that are still unclear; (4) Deliberately choose the next case or group that can clarify them; (5) Repeat the cycle until no new theoretical properties emerge (Theoretical Saturation).\n\nSteps in practice: (1) Start with purposive sampling where the phenomenon is easy to see; (2) analyze the first interview at once and form tentative categories; (3) ask what the category lacks and where it would look different; (4) choose people or settings that show that difference: similar ones first to stabilize the category, then different ones to find its limits; (5) adapt the interview questions to the categories; (6) repeat. What is sampled is incidents and situations rather than types of people. For ethical approval, present the selection rule and an expected range instead of a fixed list."
+      "operational_mechanism_en": "Iterative spiral: (1) Collect data from an initial case; (2) Analyze and code the data immediately; (3) Find new concepts or theoretical relationships that are still unclear; (4) Deliberately choose the next case or group that can clarify them; (5) Repeat the cycle until no new theoretical properties emerge (Theoretical Saturation).\n\nSteps in practice: (1) Start with purposive sampling where the phenomenon is easy to see; (2) analyze the first interview at once and form tentative categories; (3) ask what the category lacks and where it would look different; (4) choose people or settings that show that difference: similar ones first to stabilize the category, then different ones to find its limits; (5) adapt the interview questions to the categories; (6) repeat. What is sampled is incidents and situations rather than types of people. For ethical approval, present the selection rule and an expected range instead of a fixed list.",
+      "example": "Sau 8 cuộc phỏng vấn nhân viên làm việc từ xa, bạn thấy khái niệm \"cảm giác bị giám sát\" nổi lên ở những người có sếp mới. Vì vậy, bạn tìm phỏng vấn tiếp những người đã làm lâu năm với cùng một sếp để xem khái niệm này thay đổi ra sao. Người tham gia tiếp theo được chọn theo nhu cầu của lý thuyết đang hình thành, không theo một danh sách định sẵn.",
+      "example_en": "After 8 interviews with remote workers, you notice that the concept \"feeling watched\" comes up among people with a new manager. You therefore look for people who have worked with the same manager for years, to see how the concept changes. The next participants are chosen by what the emerging theory needs, not from a list fixed in advance.",
+      "example_zh": "访谈8名远程工作者后，你发现“被监视感”这一概念多出现在上司刚更换的人身上。于是你接着寻找多年跟随同一上司的人，看这一概念如何变化。下一批参与者由正在形成的理论的需要决定，而不是来自事先定好的名单。"
     },
     {
       "id": "audit-trail",
@@ -6069,7 +6135,10 @@
         "研究伦理",
         "IRB 审查规范",
         "人类受试者"
-      ]
+      ],
+      "example": "Trước khi phỏng vấn người lao động về nợ tín dụng, nhà nghiên cứu đưa một trang giải thích bằng lời lẽ dễ hiểu: mục đích nghiên cứu, buổi nói chuyện dài 45 phút và được ghi âm, tên sẽ được thay bằng mã số, có thể dừng bất cứ lúc nào mà không mất quyền lợi. Người tham gia có thời gian đặt câu hỏi rồi mới ký. Nếu họ không muốn ghi âm, nhà nghiên cứu chỉ ghi chép tay.",
+      "example_en": "Before interviewing workers about debt, the researcher gives them a one-page explanation in plain language: the purpose of the study, that the 45-minute talk will be recorded, that names will be replaced by codes, and that they can stop at any time without losing anything. Participants have time to ask questions before signing. If someone does not want to be recorded, the researcher takes notes by hand.",
+      "example_zh": "在访谈劳动者的负债情况之前，研究者提供一页通俗易懂的说明：研究目的、谈话约45分钟并会录音、姓名将以代码替换、可随时退出且不影响任何权益。参与者有时间提问，然后再签字。如果对方不愿录音，研究者就只做手写记录。"
     },
     {
       "id": "predatory-journals",
@@ -6151,7 +6220,10 @@
         "出版伦理",
         "学术出版",
         "学术诚信"
-      ]
+      ],
+      "example": "Bạn nhận được email: \"Kính mời Giáo sư gửi bài, bình duyệt trong 3 ngày, phí 300 USD.\" Tạp chí tự ghi chỉ số ảnh hưởng nhưng không có trong Web of Science, Scopus hay DOAJ, và ban biên tập không có địa chỉ liên hệ. Nhiều dấu hiệu như vậy cùng xuất hiện cho thấy đây có thể là tạp chí săn mồi; nên dùng danh sách kiểm tra Think. Check. Submit. trước khi gửi.",
+      "example_en": "You receive an email: \"Dear Professor, please submit your paper; review takes 3 days and the fee is 300 USD.\" The journal advertises an impact factor but is not in Web of Science, Scopus or DOAJ, and its editors have no contact details. Several signs like these together suggest a predatory journal; you should go through the Think. Check. Submit. checklist before submitting.",
+      "example_zh": "你收到邮件：“尊敬的教授，诚邀投稿，3天完成评审，费用300美元。”该期刊自称有影响因子，却未被Web of Science、Scopus或DOAJ收录，编委也没有联系方式。多个此类迹象同时出现，说明它可能是掠夺性期刊；投稿前应先对照Think. Check. Submit.清单核查。"
     },
     {
       "id": "salami-slicing",
@@ -7094,7 +7166,10 @@
       ],
       "operational_mechanism_en": "Kemmis & McTaggart's Self-Reflective Spiral has 4 repeated steps: (1) Plan: Identify the problem and design an improvement; (2) Act: Put the plan into practice with care; (3) Observe: Systematically collect multiple sources of data on the effects and the process; (4) Reflect: Judge what worked and what failed, draw lessons, and plan the next cycle (Revised Plan).",
       "benchmarks_en": "• Show Multiple Spirals: A sound action research report should cover at least 2 to 3 cycles (Plan - Act - Observe - Reflect).\n• Genuine equal participation: Stakeholders should take a direct part in decisions about the intervention.\n• Dual contribution: Improve the actual situation of the organization or community and also add new theoretical knowledge.",
-      "pitfalls_en": "• Just an internal work project: Solving an organization's problem without recording data or reflecting on theory, so that the research becomes an administrative report.\n• Lack of rigor in data collection: Judging the intervention on subjective impressions instead of independent empirical evidence.\n• Stopping at cycle 1: Running only 1 intervention and concluding without a further spiral of adjustment."
+      "pitfalls_en": "• Just an internal work project: Solving an organization's problem without recording data or reflecting on theory, so that the research becomes an administrative report.\n• Lack of rigor in data collection: Judging the intervention on subjective impressions instead of independent empirical evidence.\n• Stopping at cycle 1: Running only 1 intervention and concluding without a further spiral of adjustment.",
+      "example": "Một giảng viên thấy sinh viên ít tham gia thảo luận. Họ lên kế hoạch cho mỗi nhóm điều phối một buổi, thử trong bốn tuần, quan sát và lấy ý kiến, rồi cùng sinh viên xem lại kết quả. Vì nhóm đông vẫn có người im lặng, vòng thứ hai giảm còn bốn người mỗi nhóm. Nghiên cứu vừa tạo ra hiểu biết, vừa cải thiện chính lớp học đó.",
+      "example_en": "A lecturer notices that students rarely join discussions. They plan for each group to lead one session, try this for four weeks, observe and collect feedback, and then review the results with the students. Because some people stay silent in large groups, the second cycle uses groups of four. The study produces knowledge and improves that very class at the same time.",
+      "example_zh": "一位教师发现学生很少参与讨论。他们计划让每个小组主持一次课，试行四周，观察并收集意见，然后与学生一起回顾结果。由于大组里仍有人沉默，第二轮改为每组四人。这项研究既产生了知识，又改进了这个班级本身。"
     },
     {
       "id": "action-oriented-paradigm",
@@ -7643,7 +7718,10 @@
       ],
       "benchmarks_en": "The model with the smallest AIC (or AICc) is preferred. Rules of Burnham & Anderson (2002): (1) ΔAIC ≤ 2: empirical support comparable to the best model; (2) 4 ≤ ΔAIC ≤ 7: considerably less support; (3) ΔAIC > 10: essentially no empirical support.",
       "pitfalls_en": "Reviewer trap: (1) comparing AIC across models estimated on different datasets (different n, or cases dropped because of missing values on the dependent variable); (2) treating AIC as an absolute measure. AIC only ranks specific models relative to one another, so the model with the smallest AIC can still be poor if the whole candidate set is misspecified.",
-      "operational_mechanism_en": "1. Basic formula: AIC = 2k - 2 · ln(L), where k is the number of estimated parameters and L is the maximized value of the likelihood function. 2. For small samples (when n/k < 40), use the corrected AIC (AICc): AICc = AIC + (2k² + 2k) / (n - k - 1). 3. Compute the differences Delta_AIC_i = AIC_i - min(AIC) and the Akaike weights w_i to gauge the probability that a model is the best one in the candidate set."
+      "operational_mechanism_en": "1. Basic formula: AIC = 2k - 2 · ln(L), where k is the number of estimated parameters and L is the maximized value of the likelihood function. 2. For small samples (when n/k < 40), use the corrected AIC (AICc): AICc = AIC + (2k² + 2k) / (n - k - 1). 3. Compute the differences Delta_AIC_i = AIC_i - min(AIC) and the Akaike weights w_i to gauge the probability that a model is the best one in the candidate set.",
+      "example": "Bạn dự báo doanh số bằng hai mô hình trên cùng một bộ dữ liệu. Mô hình A có 3 biến, AIC = 412.6; mô hình B có 6 biến, AIC = 408.1. Mô hình B có AIC thấp hơn 4.5 nên được ưu tiên: phần cải thiện độ phù hợp đủ bù cho ba biến thêm vào. Bản thân con số 408.1 không nói lên mô hình tốt hay xấu.",
+      "example_en": "You forecast sales with two models fitted to the same data. Model A has 3 predictors and AIC = 412.6; model B has 6 predictors and AIC = 408.1. Model B is preferred because its AIC is 4.5 lower: the better fit outweighs the penalty for three extra predictors. The value 408.1 on its own does not say whether the model is good or bad.",
+      "example_zh": "你用同一份数据拟合两个销售预测模型。模型A有3个自变量，AIC = 412.6；模型B有6个自变量，AIC = 408.1。模型B的AIC低4.5，因此优先选用：拟合的改善足以抵消多出三个变量的惩罚。408.1这个数值本身并不能说明模型好坏。"
     },
     {
       "id": "algorithmic-bias-in-research",
@@ -7794,7 +7872,10 @@
       ],
       "benchmarks_en": "1. Statistical power (1 - β): the study should be designed for at least **1 - β ≥ 0.80** (at least an 80% chance of detecting H₁ when it is actually true).\n2. When to use a one-tailed hypothesis: Q1 journals advise one-tailed tests only when an effect in the opposite direction is theoretically impossible or of no practical interest; otherwise, use a two-tailed test as the conservative choice.\n3. Cohen's d thresholds for H₁: small (d = 0.2), medium (d = 0.5), large (d = 0.8).",
       "pitfalls_en": "1. Confusing 'rejecting H0' with 'proving H1 100% true': a statistical test never proves a hypothesis absolutely; it only indicates that the observed data would be unlikely if H₀ were true (p < 0.05).\n2. Switching from a two-tailed to a one-tailed test after seeing the data (post-hoc directional tampering): finding p = 0.08 in a two-tailed test and then switching to one tail to halve it to p = 0.04 and claim 'statistical significance' is serious methodological misconduct.\n3. Equating statistical with practical significance: with a very large sample (N = 1,000,000), a tiny and practically meaningless effect still gives p < 0.001. The effect size should be reported.",
-      "operational_mechanism_en": "1. State the alternative hypothesis on the basis of a solid theoretical argument:\n - Two-tailed / Non-directional hypothesis: H₁: μ₁ ≠ μ₂ (predicts only that there is a difference, without stating its direction).\n - One-tailed / Directional hypothesis: H₁: μ₁ > μ₂ or H₁: μ₁ < μ₂ (predicts a clear direction from previous literature).\n2. Set the statistical testing standards:\n Fix the nominal Type I error level α = 0.05 and the Type II error level β = 0.20 to compute the required sample size before data collection (A priori Power Analysis via G*Power).\n3. Compute the actual test statistic and p-value:\n Compare the test value with the critical threshold.\n4. Make the statistical decision by the Neyman-Pearson standard:\n If p < α, reject H₀ in favour of the alternative hypothesis H₁.\n5. Report the Effect Size and Confidence Intervals as well, to assess the Practical Significance of H₁ instead of relying only on the p-value."
+      "operational_mechanism_en": "1. State the alternative hypothesis on the basis of a solid theoretical argument:\n - Two-tailed / Non-directional hypothesis: H₁: μ₁ ≠ μ₂ (predicts only that there is a difference, without stating its direction).\n - One-tailed / Directional hypothesis: H₁: μ₁ > μ₂ or H₁: μ₁ < μ₂ (predicts a clear direction from previous literature).\n2. Set the statistical testing standards:\n Fix the nominal Type I error level α = 0.05 and the Type II error level β = 0.20 to compute the required sample size before data collection (A priori Power Analysis via G*Power).\n3. Compute the actual test statistic and p-value:\n Compare the test value with the critical threshold.\n4. Make the statistical decision by the Neyman-Pearson standard:\n If p < α, reject H₀ in favour of the alternative hypothesis H₁.\n5. Report the Effect Size and Confidence Intervals as well, to assess the Practical Significance of H₁ instead of relying only on the p-value.",
+      "example": "Bạn thử xem miễn phí giao hàng có làm thay đổi giá trị đơn hàng trung bình hay không. H₀: hai nhóm có giá trị trung bình bằng nhau. H₁: hai nhóm có giá trị trung bình khác nhau (hai phía). Nếu lý thuyết cho bạn lý do chắc chắn từ trước để dự đoán giá trị sẽ tăng, H₁ có thể viết một phía: nhóm miễn phí giao hàng cao hơn. H₁ nên được chọn trước khi xem dữ liệu.",
+      "example_en": "You test whether free delivery changes the average order value. H₀: the two groups have the same mean. H₁: the means differ (two-sided). If theory gives you a solid reason in advance to expect an increase, H₁ can be one-sided: the free-delivery group has a higher mean. H₁ should be chosen before looking at the data.",
+      "example_zh": "你想检验免运费是否会改变平均订单金额。H₀：两组均值相等。H₁：两组均值不同（双侧）。如果理论事先给出充分理由预期金额会上升，H₁可以写成单侧：免运费组的均值更高。H₁应在查看数据之前确定。"
     },
     {
       "id": "alternative-model-specifications",
@@ -9505,7 +9586,10 @@
       ],
       "operational_mechanism_en": "1. Detect and test for residual autocorrelation:\n - Durbin-Watson (DW) statistic: For models with an intercept and NO lagged dependent variable: DW ≈ 2(1 - ρ̂). If DW ≈ 2: No autocorrelation; DW < 2: Positive autocorrelation; DW > 2: Negative autocorrelation.\n - Breusch-Godfrey LM Test (Breusch, 1978; Godfrey, 1978): Regress the residual û_t on the regressors and the lagged residuals û_t-1, ..., û_t-p. The statistic (T - p)R² ~ χ²(p). This more general test handles higher-order autocorrelation and models with lagged variables.\n - Durbin's h statistic: Designed for models with the lagged dependent variable Y_t-1.\n2. Standard remedies:\n - Newey-West robust covariance matrix (HAC Standard Errors - Newey & West, 1987): Keep the OLS coefficients but correct the standard errors for both heteroskedasticity and autocorrelation.\n - Feasible Generalized Least Squares (FGLS) with the Cochrane-Orcutt or Prais-Winsten algorithm.\n - Respecify the model: Add suitable lags or switch to an ARDL/VECM model.",
       "benchmarks_en": "1. Durbin-Watson rule of thumb: A DW value between 1.85 and 2.15 usually indicates no serious first-order autocorrelation; DW < 1.40 or DW > 2.60 signals severe autocorrelation.\n2. Breusch-Godfrey LM test: Requires p > 0.05 so that H₀ (no serial correlation up to lag order p) is not rejected.\n3. Optimal Newey-West lag: The bandwidth is usually chosen with the Newey-West (1994) rule: m = 4(T/100)^(2/9).",
-      "pitfalls_en": "1. Using Durbin-Watson in a model with a lagged dependent variable (Y_t-1): With Y_t-1 on the right-hand side, the DW statistic is pulled strongly towards 2 and hides the actual autocorrelation. Use the Breusch-Godfrey LM test instead.\n2. Ignoring the root cause, such as Omitted Variables or a wrong functional form: Autocorrelation is often only a 'symptom' of leaving out important cyclical variables or lags. Rushing to Newey-West to 'treat the symptom' without fixing the specification leaves biased estimates.\n3. Spurious Regression: When two non-stationary series with stochastic trends (Unit root) are regressed on each other, R² is very high (R² > 0.90) while DW is very small (DW < R²). This is the classic sign of a meaningless regression."
+      "pitfalls_en": "1. Using Durbin-Watson in a model with a lagged dependent variable (Y_t-1): With Y_t-1 on the right-hand side, the DW statistic is pulled strongly towards 2 and hides the actual autocorrelation. Use the Breusch-Godfrey LM test instead.\n2. Ignoring the root cause, such as Omitted Variables or a wrong functional form: Autocorrelation is often only a 'symptom' of leaving out important cyclical variables or lags. Rushing to Newey-West to 'treat the symptom' without fixing the specification leaves biased estimates.\n3. Spurious Regression: When two non-stationary series with stochastic trends (Unit root) are regressed on each other, R² is very high (R² > 0.90) while DW is very small (DW < R²). This is the classic sign of a meaningless regression.",
+      "example": "Bạn hồi quy doanh thu hằng tháng của một quán cà phê theo chi phí quảng cáo trong 36 tháng. Phần dư của tháng 6 dương thì phần dư tháng 7 cũng thường dương, vì mùa du lịch kéo dài nhiều tháng. Sai số của các tháng liền kề có tương quan với nhau, nên sai số chuẩn OLS thông thường không còn đáng tin.",
+      "example_en": "You regress a café's monthly revenue on advertising spend over 36 months. When the residual for June is positive, the residual for July tends to be positive too, because the tourist season lasts several months. The errors of neighbouring months are correlated, so the usual OLS standard errors are no longer trustworthy.",
+      "example_zh": "你用36个月的数据，以广告支出回归某咖啡馆的月收入。6月的残差为正时，7月的残差往往也为正，因为旅游旺季会持续数月。相邻月份的误差彼此相关，因此普通的OLS标准误不再可靠。"
     },
     {
       "id": "autoethnography",
@@ -9958,7 +10042,10 @@
       ],
       "operational_mechanism_en": "Apply the Coding Paradigm with its 6 components: (1) Causal Conditions - events that give rise to the phenomenon; (2) The Phenomenon - the central idea under study; (3) Context - the specific set of properties in which the phenomenon occurs; (4) Intervening Conditions - macro or micro structural factors that help or hinder action strategies; (5) Action/Interaction Strategies - purposeful moves that participants make to adapt to or handle the phenomenon; (6) Consequences - the actual results of those strategies.",
       "benchmarks_en": "• Axial Paradigm Diagram: Show the causal flow of the key categories in a diagram.\n• Clear functional roles: Do not mix up Context and Intervening conditions.\n• Grounded in data: Every arrow in the axial diagram must be supported by actual quotations from participants.",
-      "pitfalls_en": "• Confusing the Phenomenon with its Causes or Consequences: Choosing the wrong central phenomenon turns the whole chain of the model upside down.\n• Forcing the axial diagram: Squeezing data into the 6 boxes of the paradigm model even though the field does not follow a linear causal logic.\n• Skipping action and interaction: Focusing only on conditions and outcomes and forgetting the micro strategies that people use to negotiate and act."
+      "pitfalls_en": "• Confusing the Phenomenon with its Causes or Consequences: Choosing the wrong central phenomenon turns the whole chain of the model upside down.\n• Forcing the axial diagram: Squeezing data into the 6 boxes of the paradigm model even though the field does not follow a linear causal logic.\n• Skipping action and interaction: Focusing only on conditions and outcomes and forgetting the micro strategies that people use to negotiate and act.",
+      "example": "Sau mã hóa mở, bạn có các khái niệm \"kiệt sức\", \"khách hàng khó tính\", \"giấu cảm xúc\" và \"xin nghỉ việc\" ở nhân viên tổng đài. Ở bước mã hóa trục, bạn lấy \"kiệt sức\" làm hiện tượng trung tâm rồi nối các khái niệm: khách hàng khó tính là điều kiện, giấu cảm xúc là cách ứng phó, xin nghỉ việc là hệ quả.",
+      "example_en": "After open coding you have the concepts \"burnout\", \"difficult customers\", \"hiding emotions\" and \"resigning\" among call-centre staff. In axial coding you place \"burnout\" at the centre and connect the others to it: difficult customers are a condition, hiding emotions is a way of coping, and resigning is a consequence.",
+      "example_zh": "在对客服人员的研究中，开放式编码后得到“倦怠”“难缠的客户”“隐藏情绪”和“辞职”等概念。进行主轴编码时，以“倦怠”为中心现象，把其他概念与之连接：难缠的客户是条件，隐藏情绪是应对策略，辞职是结果。"
     },
     {
       "id": "axiological-assumption",
@@ -11901,7 +11988,10 @@
       ],
       "operational_mechanism_en": "How Allocation Concealment differs from Blinding: (1) Allocation Concealment takes place BEFORE AND AT THE TIME of allocation (it prevents interference with the random draw); (2) Blinding continues THROUGHOUT THE TRIAL after allocation (it prevents people from knowing who receives what). Assess the success of blinding by asking participants and clinicians at the end of the study to guess which group they were in (the Blinding Index of James or Bang).",
       "benchmarks_en": "• Use an Identical Placebo/Sham: The placebo must match the real drug in size, colour, taste, feel and route of administration.\n• Emergency unblinding protocol: There must be a secure procedure that allows immediate unblinding when a patient has a life-threatening event.\n• Report clearly who was blinded in each group, following CONSORT.",
-      "pitfalls_en": "• Confusing Allocation Concealment with Blinding: Believing that a study with a concealed draw is already 'double-blind'.\n• Unblinding through side effects: The real drug causes a dry mouth or changes the colour of urine, so participants and clinicians immediately guess the treatment arm.\n• Claiming double blinding in a behavioural or surgical trial without a matching Sham intervention."
+      "pitfalls_en": "• Confusing Allocation Concealment with Blinding: Believing that a study with a concealed draw is already 'double-blind'.\n• Unblinding through side effects: The real drug causes a dry mouth or changes the colour of urine, so participants and clinicians immediately guess the treatment arm.\n• Claiming double blinding in a behavioural or surgical trial without a matching Sham intervention.",
+      "example": "Trong thử nghiệm nếm hai loại cà phê, cả hai được rót vào ly giống hệt nhau, chỉ ghi mã 317 và 542. Người nếm không biết loại nào đắt tiền hơn, người phục vụ cũng không biết. Nhờ vậy, điểm đánh giá không bị ảnh hưởng bởi kỳ vọng về thương hiệu hay bởi ánh mắt, giọng nói của người phục vụ.",
+      "example_en": "In a taste test of two coffees, both are poured into identical cups marked only 317 and 542. The tasters do not know which one is more expensive, and neither does the person serving. The ratings are therefore not influenced by expectations about the brand or by hints in the server's look or voice.",
+      "example_zh": "在比较两种咖啡的品尝测试中，两者都倒入完全相同的杯子，只标注317和542。品尝者不知道哪种更贵，服务人员也不知道。这样，评分就不会受到品牌预期的影响，也不会受到服务人员眼神或语气的暗示。"
     },
     {
       "id": "bo-7-tieu-chuan-danh-gia-do-chuan-xac-dinh-tinh-ines-steinkes-criteria-of-qualitative-rigour",
@@ -14126,7 +14216,10 @@
       ],
       "operational_mechanism_en": "Two mathematical schools dominate modern causal inference:\n1. Neyman-Rubin Potential Outcomes Framework:\n The individual causal effect is defined as a counterfactual difference: τ_i = Y_i(1) - Y_i(0). Because the Fundamental Problem of Causal Inference prevents us from observing both states at once, researchers use Randomized Controlled Trials (RCT), Matching, Difference-in-Differences (DiD), Regression Discontinuity (RDD) or Instrumental Variables (IV) to recover the average counterfactual (ATE / ATT).\n2. Judea Pearl's Structural Causal Models & DAGs:\n These use Directed Acyclic Graphs (DAGs) and the do(X) intervention calculus.\n - Distinguish the passive Observational Probability P(Y|X=x) (seeing X) from the Interventional Probability P(Y|do(X=x)) (actively setting X).\n - Apply the Backdoor Criterion and the Frontdoor Criterion to identify which variables must be controlled for and which MUST NOT be (such as Colliders).\n3. The three rungs of Pearl's Ladder of Causation:\n - Level 1: Association (What do we see? P(y|x));\n - Level 2: Intervention (What happens if we act? P(y|do(x)));\n - Level 3: Counterfactuals (What would have happened if...? P(y_x|x', y')).",
       "benchmarks_en": "1. Experimental Gold Standard: An ideal randomized controlled trial (RCT) removes every backdoor path, so that P(Y|do(X)) = P(Y|X).\n2. Bradford Hill criteria (1965 Criteria for Causality in Medicine):\n There are 9 criteria: Strength, Consistency, Specificity, Temporality, Biological gradient (dose-response), Plausibility, Coherence, Experiment, and Analogy.\n3. Backdoor Adjustment: A set of controls Z is valid if it blocks every backdoor path between X and Y and contains no descendant of X.",
-      "pitfalls_en": "1. Collider Stratification Bias (Berkson's Fallacy): Adding to the regression a variable that is itself a common result of both X and Y. Controlling for a collider opens a spurious path between two variables that are actually independent and invalidates the study's conclusion.\n2. The 'After this, therefore because of this' fallacy (Post Hoc Ergo Propter Hoc): Concluding that because the rooster crows before sunrise, its crowing makes the sun rise. Coming first in time is a necessary condition for causality, but never a sufficient one.\n3. Equating a high R² with solid causality: A regression with R² = 0.99 may reflect nothing but a spurious correlation between two non-stationary series, or reverse causality."
+      "pitfalls_en": "1. Collider Stratification Bias (Berkson's Fallacy): Adding to the regression a variable that is itself a common result of both X and Y. Controlling for a collider opens a spurious path between two variables that are actually independent and invalidates the study's conclusion.\n2. The 'After this, therefore because of this' fallacy (Post Hoc Ergo Propter Hoc): Concluding that because the rooster crows before sunrise, its crowing makes the sun rise. Coming first in time is a necessary condition for causality, but never a sufficient one.\n3. Equating a high R² with solid causality: A regression with R² = 0.99 may reflect nothing but a spurious correlation between two non-stationary series, or reverse causality.",
+      "example": "Cửa hàng tăng quảng cáo và doanh thu tăng. Để nói quảng cáo là nguyên nhân, cần ba điều: quảng cáo diễn ra trước khi doanh thu tăng; hai thứ biến đổi cùng nhau; và không có lời giải thích khác, như dịp Tết. Nếu cửa hàng cùng khu vực không quảng cáo mà doanh thu cũng tăng như vậy, điều kiện thứ ba chưa được đáp ứng.",
+      "example_en": "A shop increases its advertising and its revenue rises. To say that advertising was the cause, three things are needed: the advertising came before the rise; the two vary together; and there is no other explanation, such as the Lunar New Year season. If a nearby shop that did not advertise saw the same rise, the third condition is not met.",
+      "example_zh": "某店增加广告后收入上升。要说广告是原因，需要满足三点：广告发生在收入上升之前；两者共同变化；没有其他解释，例如春节旺季。如果附近一家没有做广告的店收入也同样上升，第三个条件就没有满足。"
     },
     {
       "id": "ce-fdh-ceiling-line-in-nca",
@@ -14646,7 +14739,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "example": "Trong 100 nữ có 60 người thích thanh toán bằng ví điện tử; trong 100 nam có 45 người. Kiểm định Khi bình phương so sánh các tần số này với tần số kỳ vọng nếu giới tính và cách thanh toán không liên quan, cho χ²(1) = 4.51, p = 0.034. Ở mức 0.05, dữ liệu cho thấy hai biến có liên hệ với nhau.",
+      "example_en": "Of 100 women, 60 prefer to pay by e-wallet; of 100 men, 45 do. The chi-square test compares these counts with those expected if gender and payment choice were unrelated, and gives χ²(1) = 4.51, p = 0.034. At the 0.05 level, the data indicate that the two variables are associated.",
+      "example_zh": "100名女性中有60人偏好电子钱包支付，100名男性中有45人。卡方检验把这些频数与性别和支付方式无关时的期望频数相比，得到χ²(1) = 4.51，p = 0.034。在0.05水平上，数据表明这两个变量存在关联。"
     },
     {
       "id": "chi-square-test-of-independence",
@@ -15377,7 +15473,10 @@
       ],
       "operational_mechanism_en": "1. Stage 1: Run Ward's algorithm on the squared Euclidean distance matrix, draw the Dendrogram and inspect the scree plot of changes in the agglomeration coefficients (agglomeration schedule) to determine the number of clusters k*. 2. Extract the centroids of the k* clusters as starting values. 3. Stage 2: Run the K-Means algorithm with the initial centroids fixed in Stage 1, allowing objects to switch clusters iteratively to minimise within-cluster variance.",
       "benchmarks_en": "Addresses both the sensitivity of K-Means to random starting points and the difficulty hierarchical clustering has with large samples. It is a well-accepted approach in leading management and marketing journals.",
-      "pitfalls_en": "Reviewer trap: Skipping outlier cleaning before Stage 1. Ward's method is very sensitive to outliers; one extreme outlier can completely distort the Dendrogram and create false clusters containing only a few observations."
+      "pitfalls_en": "Reviewer trap: Skipping outlier cleaning before Stage 1. Ward's method is very sensitive to outliers; one extreme outlier can completely distort the Dendrogram and create false clusters containing only a few observations.",
+      "example": "Một cửa hàng có dữ liệu của 900 khách: số lần mua, giá trị đơn hàng và thời gian từ lần mua gần nhất. Bước 1, phân cụm thứ bậc gợi ý 3 cụm. Bước 2, K-means với k = 3 xếp từng khách vào cụm. Kết quả gồm \"khách quen mua ít mỗi lần\", \"khách hiếm khi mua nhưng chi lớn\" và \"khách sắp rời bỏ\". Ba biến được chuẩn hóa trước, để giá trị đơn hàng không lấn át các biến khác.",
+      "example_en": "A shop has data on 900 customers: number of purchases, order value and time since the last purchase. In step 1, hierarchical clustering suggests 3 clusters. In step 2, K-means with k = 3 assigns each customer to a cluster. The result is \"regulars with small orders\", \"rare but big spenders\" and \"customers about to leave\". The three variables are standardised first so that order value does not dominate.",
+      "example_zh": "某店铺有900名顾客的数据：购买次数、订单金额和距上次购买的时间。第一步，层次聚类提示分为3类。第二步，以k = 3运行K-means，把每位顾客归入一类。结果为“常来但每次买得少的顾客”“很少购买但花费高的顾客”和“即将流失的顾客”。三个变量事先做了标准化，以免订单金额主导结果。"
     },
     {
       "id": "cluster-robust-standard-errors",
@@ -15476,7 +15575,10 @@
       ],
       "operational_mechanism_en": "1. How it differs from Stratified Sampling: Stratification needs strata that are 'Homogeneous within, heterogeneous between', whereas ideal cluster sampling needs clusters that are 'Heterogeneous within, homogeneous between' (each cluster is a miniature of the whole population). 2. Measure the Design Effect (Deff): Deff = 1 + (m_bar - 1) * ρ_ICC, where m_bar is the average cluster size and ρ_ICC is the intraclass correlation. 3. Adjust the sample size: The sample size actually needed is N_cluster = N_SRS · Deff.",
       "benchmarks_en": "Because individuals in the same cluster tend to be similar (ICC > 0), Deff is almost always greater than 1 (often 1.5 to 3.0). Cluster sampling therefore has a larger variance and is statistically less efficient than simple random sampling (SRS) of the same size, but it can cut logistics costs substantially. Apply Complex survey weights in the analysis.",
-      "pitfalls_en": "Reviewer trap: Analysing cluster sample data with standard OLS without declaring the sampling design (Survey design / svy commands). Ignoring Deff underestimates the standard errors and leads to falsely significant results."
+      "pitfalls_en": "Reviewer trap: Analysing cluster sample data with standard OLS without declaring the sampling design (Survey design / svy commands). Ignoring Deff underestimates the standard errors and leads to falsely significant results.",
+      "example": "Một tỉnh có 400 lớp 10 nhưng không có danh sách chung của học sinh. Bạn chọn ngẫu nhiên 20 lớp rồi khảo sát mọi học sinh trong các lớp đó, khoảng 800 em. Cách này đỡ tốn công đi lại. Đổi lại, học sinh cùng lớp thường giống nhau, nên 800 em này cho ít thông tin hơn 800 em chọn ngẫu nhiên từ cả tỉnh, và cần tính đến điều đó khi phân tích.",
+      "example_en": "A province has 400 grade 10 classes but no single list of pupils. You randomly select 20 classes and survey every pupil in them, about 800 in all. This saves a great deal of travel. In return, pupils in the same class tend to be alike, so these 800 give less information than 800 chosen at random from the whole province, and the analysis needs to take this into account.",
+      "example_zh": "某省有400个高一班级，但没有统一的学生名单。你随机抽取20个班，调查其中的每一名学生，共约800人。这样可以大大减少奔波。代价是同班学生往往相似，因此这800人提供的信息少于从全省随机抽取的800人，分析时需要考虑这一点。"
     },
     {
       "id": "cluster-robust-standard-errors-361",
@@ -15946,7 +16048,10 @@
       "pitfalls_zh": "质性编码中的常见方法论缺陷：\n1. 肤浅编码（流于改写）：仅换用相近词语复述受访者原话，未能将经验文本提升至概念或理论范畴。\n2. 过度编码碎片化：生成数百个零散孤立的微编码，却未将其整合成结构化主题范畴。\n3. 确认偏差/生硬套用模板：在第一轮编码中过于强硬地预设既有理论框架，导致受访者意料之外的新兴意义被压制。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "example": "Một người mua hàng nói: \"Tôi đọc hết phần đánh giá một sao trước khi đặt, còn đánh giá năm sao thì tôi không tin lắm.\" Nhà nghiên cứu gắn hai mã cho đoạn này: \"ưu tiên đánh giá tiêu cực\" và \"nghi ngờ đánh giá tích cực\". Khi các mã tương tự xuất hiện ở nhiều cuộc phỏng vấn, chúng được gom thành nhóm lớn hơn như \"tự kiểm chứng thông tin\".",
+      "example_en": "A shopper says: \"I read all the one-star reviews before ordering; I don't really trust the five-star ones.\" The researcher gives this passage two codes: \"prioritising negative reviews\" and \"doubting positive reviews\". When similar codes appear across many interviews, they are grouped into something broader, such as \"verifying information for oneself\".",
+      "example_zh": "一位购物者说：“下单前我会看完所有一星评价，五星评价我不太相信。”研究者为这段话标上两个编码：“优先看负面评价”和“怀疑正面评价”。当类似编码在多次访谈中出现时，它们会被归入更大的类别，例如“自行核实信息”。"
     },
     {
       "id": "coefficient-of-variation-cv",
@@ -16892,7 +16997,10 @@
       ],
       "operational_mechanism_en": "Mathematical variance decomposition model: The observed variance of a variable (Var_obs) is split into 3 components: Var_obs = Var_trait (true trait variance) + Var_method (common method variance, CMV) + Var_random_error (random error variance). CMV techniques aim to measure Var_method and isolate it from the structural model.",
       "benchmarks_en": "• Size of CMV: Meta-analytic studies indicate that CMV accounts for about 26% (Cote & Buckley, 1987) to 32% (Doty & Glick, 1998) of total variance on average in behavioural research.\n• Threshold for affecting path coefficients: There is no agreed cut-off; the bias also depends on scale reliability and on the size of the true correlation.\n• Always run a Sensitivity analysis: Assess whether the path coefficients remain statistically significant after CMV is controlled.",
-      "pitfalls_en": "• Equating CMV with random error: Assuming that method variance cancels out as the sample grows; in fact CMV is systematic error, and a larger sample does not reduce it.\n• The extreme view that all self-report surveys are worthless: Rejecting a study outright without considering its context (Spector, 2006, argues that CMV does not always destroy results).\n• Over-controlling CMV and losing true variance: Mistakenly removing genuine explanatory variance of the latent variable by applying overly complex statistical techniques."
+      "pitfalls_en": "• Equating CMV with random error: Assuming that method variance cancels out as the sample grows; in fact CMV is systematic error, and a larger sample does not reduce it.\n• The extreme view that all self-report surveys are worthless: Rejecting a study outright without considering its context (Spector, 2006, argues that CMV does not always destroy results).\n• Over-controlling CMV and losing true variance: Mistakenly removing genuine explanatory variance of the latent variable by applying overly complex statistical techniques.",
+      "example": "Cùng một nhân viên, trong cùng một phiếu, tự đánh giá cả \"sếp hỗ trợ tôi\" lẫn \"tôi làm việc hiệu quả\" trên thang 5 điểm. Hôm đó người này vui nên chấm cao ở mọi câu. Hai biến có thể tương quan một phần chỉ vì cách đo giống nhau. Lấy điểm hiệu quả từ hồ sơ đánh giá của công ty sẽ giảm được vấn đề này.",
+      "example_en": "The same employee, on the same questionnaire, rates both \"my manager supports me\" and \"I perform well\" on a 5-point scale. They happen to be in a good mood and give high marks throughout. The two variables may correlate partly because they were measured in the same way. Taking performance scores from company records would reduce the problem.",
+      "example_zh": "同一名员工在同一份问卷中，用5点量表评价“上司支持我”和“我工作出色”。当天他们心情很好，各题都打了高分。两个变量的相关可能部分只是因为测量方式相同。若绩效得分取自公司的考核记录，就能减轻这一问题。"
     },
     {
       "id": "common-support-condition-check",
@@ -18271,7 +18379,10 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "example": "Nhà nghiên cứu kết luận rằng giáo viên \"mệt mỏi vì giấy tờ\". Để người khác kiểm tra được, họ lưu lại bản ghi phỏng vấn, bảng mã, nhật ký các quyết định phân tích và trích dẫn đi kèm từng nhận định. Một đồng nghiệp lần theo các tài liệu này và thấy kết luận xuất phát từ dữ liệu, không phải từ định kiến của người viết.",
+      "example_en": "A researcher concludes that teachers are \"worn out by paperwork\". So that others can check this, they keep the transcripts, the codebook, a log of analytic decisions and the quotations behind each claim. A colleague follows this trail and finds that the conclusion comes from the data, not from the author's own preconceptions.",
+      "example_zh": "研究者得出结论：教师“被文书工作拖累”。为便于他人核查，他们保存了访谈文字稿、编码表、分析决策日志以及支撑每个论断的引文。同事沿着这些材料追查，确认结论来自数据，而不是作者自己的成见。"
     },
     {
       "id": "confirmation-bias-in-scientific-inquiry",
@@ -18364,7 +18475,10 @@
         "科研缩略语"
       ],
       "benchmarks_en": "Standards for a comprehensive assessment of the CFA measurement model: (1) Model Fit: Chi-square/df (only a traditional reference value < 3; Kline, 2023 recommends NOT using χ²/df as a stand-alone rejection criterion but judging it together with other fit indices and local residuals), RMSEA ≤ 0.06 - 0.08, SRMR ≤ 0.08, CFI ≥ 0.90 - 0.95, TLI ≥ 0.90 - 0.95; (2) Convergent validity: All standardised Factor Loadings ≥ 0.50 (ideally ≥ 0.708, p < 0.001), AVE ≥ 0.50, CR ≥ 0.70; (3) Discriminant validity: Square root of AVE > inter-factor correlations and HTMT ≤ 0.85/0.90.",
-      "pitfalls_en": "Running CFA on the same dataset just used for EFA without Sample splitting or collecting an independent sample; arbitrarily adding two-headed arrows between measurement errors (Correlated measurement errors) only to force CFI/RMSEA to meet the standard."
+      "pitfalls_en": "Running CFA on the same dataset just used for EFA without Sample splitting or collecting an independent sample; arbitrarily adding two-headed arrows between measurement errors (Correlated measurement errors) only to force CFI/RMSEA to meet the standard.",
+      "example": "Lý thuyết cho rằng 12 câu hỏi đo ba khái niệm: niềm tin, sự hài lòng và lòng trung thành, mỗi khái niệm 4 câu. Với 350 phiếu, bạn khai báo trước câu nào thuộc khái niệm nào rồi kiểm tra xem dữ liệu có phù hợp không. Kết quả CFI = 0.95, RMSEA = 0.06, các hệ số tải từ 0.68 đến 0.89, nên cấu trúc ba khái niệm được ủng hộ.",
+      "example_en": "Theory says that 12 items measure three constructs, trust, satisfaction and loyalty, with 4 items each. With 350 questionnaires, you specify in advance which item belongs to which construct and then check whether the data fit. The results are CFI = 0.95, RMSEA = 0.06 and loadings from 0.68 to 0.89, so the three-construct structure is supported.",
+      "example_zh": "理论认为12个题项测量三个构念：信任、满意度和忠诚度，每个构念4题。你用350份问卷，事先指定每个题项属于哪个构念，再检验数据是否拟合。结果为CFI = 0.95、RMSEA = 0.06，因子载荷在0.68至0.89之间，因此三构念结构得到支持。"
     },
     {
       "id": "conflict-of-interest-disclosure-coi",
@@ -18565,7 +18679,10 @@
       ],
       "operational_mechanism_en": "1. Classic causal triangle: Z → X and Z → Y (Z is the Common Cause). 2. Bias analysis: A crude regression of Y on X yields β_crude = β_true + bias. The bias equals the product gamma_{zx} * gamma_{zy}. 3. Ways to remove confounding: Randomization (in an RCT), Matching (PSM/CEM), Instrumental Variables (IV), Fixed Effects, or multiple regression control based on the Back-door criterion.\n\n1. Draw a theory map and a DAG that identify potential confounders from the literature review. 2. Collect control variables at several levels: individual (age, gender, education, income), firm (asset size, financial leverage, firm age, ROA) and macro (GDP growth, inflation, crises). 3. Report a Hierarchical block regression: Block 1 contains only the controls; Block 2 adds the main explanatory variable, to examine the increase Δ_R² and the stability of the beta coefficients.",
       "benchmarks_en": "A variable counts as a true confounder only when it meets 3 epidemiological / econometric conditions: (1) It is associated with the treatment X; (2) It is an independent predictor of the outcome Y; (3) It does not lie on the causal path from X to Y (it is not a mediator).\n\nThe beta of the main independent variable should keep its statistical significance and theoretical sign as controls are added step by step. Report the VIF of all control variables to rule out multicollinearity (VIF < 5.0, ideally < 3.0).",
-      "pitfalls_en": "Reviewer trap: Confusing a Confounder with a Mediator. Controlling for a mediator removes the genuine indirect effect of X on Y (over-controlling bias) and understates the total effect of the policy or intervention.\n\nUsing controls measured after the treatment took place (Post-treatment variables). Any variable affected by the treatment X must not be used as a control, because it removes part of the actual causal effect."
+      "pitfalls_en": "Reviewer trap: Confusing a Confounder with a Mediator. Controlling for a mediator removes the genuine indirect effect of X on Y (over-controlling bias) and understates the total effect of the policy or intervention.\n\nUsing controls measured after the treatment took place (Post-treatment variables). Any variable affected by the treatment X must not be used as a control, because it removes part of the actual causal effect.",
+      "example": "Dữ liệu cho thấy ngày nào bán được nhiều kem thì ngày đó cũng có nhiều ca đuối nước. Kem không gây đuối nước. Trời nóng làm người ta vừa ăn kem nhiều hơn vừa đi bơi nhiều hơn, nên nhiệt độ là biến gây nhiễu. Khi so sánh những ngày có cùng nhiệt độ, mối liên hệ giữa kem và đuối nước gần như biến mất.",
+      "example_en": "Data show that days with high ice cream sales also have more drownings. Ice cream does not cause drowning. Hot weather makes people both eat more ice cream and swim more, so temperature is the confounding variable. When you compare days with the same temperature, the link between ice cream and drowning almost disappears.",
+      "example_zh": "数据显示，冰淇淋销量高的日子，溺水事故也更多。冰淇淋并不会导致溺水。天气炎热使人们既吃更多冰淇淋，又更常游泳，因此气温是混杂变量。若比较气温相同的日子，冰淇淋与溺水之间的关联就几乎消失。"
     },
     {
       "id": "confounding-variable-control",
@@ -19694,7 +19811,10 @@
       "pitfalls_zh": "量表验证中常见的方法论陷阱：\n1. 使用含中立中点的 3 点或 5 点量表：奇数点量表允许专家选择模棱两可的中立选项，破坏二元相关性计算（应采用迫使作出倾向选择的 4 点量表）。\n2. 仅报告 S-CVI/UA：随着量表长度增加到 30 个题项，要求所有专家对每一题项都达成一致在实践上几乎不可能，使得 S-CVI/UA 过于保守。\n3. 使用非专家便利小组：招募研究生或普通同伴而非真正的临床或理论领域专家，导致内容效度评分无效。",
       "domain_tags_zh": [
         "心理测量学"
-      ]
+      ],
+      "example": "6 chuyên gia chấm mức độ liên quan của một câu hỏi trên thang 4 điểm. Có 5 người cho 3 hoặc 4 điểm, 1 người cho 2 điểm. I-CVI = 5 / 6 = 0.83, cao hơn mức 0.78 thường được khuyến nghị khi có từ 6 chuyên gia trở lên, nên câu hỏi được giữ. Trung bình I-CVI của tất cả các câu cho chỉ số S-CVI/Ave của toàn thang đo.",
+      "example_en": "Six experts rate the relevance of an item on a 4-point scale. Five give it 3 or 4 and one gives it 2. I-CVI = 5 / 6 = 0.83, above the 0.78 commonly recommended for six or more experts, so the item is kept. Averaging the I-CVI values of all items gives S-CVI/Ave for the whole scale.",
+      "example_zh": "6位专家用4点量表评价某题项的相关性，5人给3分或4分，1人给2分。I-CVI = 5 / 6 = 0.83，高于专家人数为6人及以上时常被推荐的0.78，因此保留该题项。所有题项I-CVI的平均值就是整个量表的S-CVI/Ave。"
     },
     {
       "id": "content-validity-ratio-cvr",
@@ -19752,7 +19872,10 @@
       "pitfalls_zh": "常见的研究报告错误：\n1. 使用 Lawshe 原始有误的阈值表：引用 Lawshe 1975 年发表的原始阈值表（其中小样本正态近似存在计算错误）；研究者应使用 Wilson 等人（2012）发表的修正二项分布临界值。\n2. 随意设定阈值：不根据具体专家人数 N 进行调整，直接采用武断标准（如“保留所有 CVR > 0.50 的题项”）。\n3. 混淆 Lawshe 的 CVI 与 Lynn 的 CVI：将 Lawshe 的内容效度指数（平均 CVR）与 Lynn（1986）的量表水平内容效度指数（S-CVI/Ave）混为一谈。",
       "domain_tags_zh": [
         "心理测量学"
-      ]
+      ],
+      "example": "10 chuyên gia xem xét câu hỏi \"Tôi tin thông tin trên trang bán hàng này\". Có 9 người cho rằng câu này thiết yếu để đo niềm tin. CVR = (9 − 10/2) / (10/2) = 4 / 5 = 0.80. Giá trị này cao hơn ngưỡng 0.62 mà Lawshe đề xuất cho 10 chuyên gia, nên câu hỏi được giữ lại.",
+      "example_en": "Ten experts review the item \"I trust the information on this shopping site\". Nine of them judge it essential for measuring trust. CVR = (9 − 10/2) / (10/2) = 4 / 5 = 0.80. This is above the minimum of 0.62 that Lawshe proposed for 10 experts, so the item is kept.",
+      "example_zh": "10位专家评审题项“我相信该购物网站上的信息”，其中9位认为它对测量信任是必要的。CVR =（9 − 10/2）/（10/2）= 4 / 5 = 0.80，高于Lawshe针对10位专家提出的最低值0.62，因此保留该题项。"
     },
     {
       "id": "continuing-access",
@@ -20956,7 +21079,10 @@
         "区分效度"
       ],
       "benchmarks_en": "Strict conditions of use: (1) A sufficiently large sample (usually N ≥ 200–500 depending on complexity); (2) Data that satisfy Multivariate Normality (if violated, use the Satorra-Bentler correction or the Bollen-Stine bootstrap); (3) Reflective measurement scales; (4) Comprehensive Global fit (Chi-square p > 0.05, RMSEA ≤ 0.06, SRMR ≤ 0.08, CFI ≥ 0.95).",
-      "pitfalls_en": "Applying CB-SEM to extremely skewed data without Robust MLR estimation; forcing Formative scales into CB-SEM, which causes identification errors; using CB-SEM when the research goal is practical Prediction rather than confirmatory theory testing."
+      "pitfalls_en": "Applying CB-SEM to extremely skewed data without Robust MLR estimation; forcing Formative scales into CB-SEM, which causes identification errors; using CB-SEM when the research goal is practical Prediction rather than confirmatory theory testing.",
+      "example": "Bạn muốn kiểm định xem mô hình TAM có phù hợp với dữ liệu 450 giảng viên dùng hệ thống học trực tuyến hay không. Chạy bằng AMOS, bạn được CFI = 0.96, RMSEA = 0.05 và SRMR = 0.04. Các chỉ số này cho thấy ma trận hiệp phương sai do mô hình tái tạo gần với ma trận thực tế. Mục tiêu ở đây là kiểm định lý thuyết, không phải dự báo.",
+      "example_en": "You want to test whether the TAM fits data from 450 lecturers who use an online learning system. Running it in AMOS gives CFI = 0.96, RMSEA = 0.05 and SRMR = 0.04. These indices suggest that the covariance matrix implied by the model is close to the observed one. The aim here is to test a theory rather than to predict.",
+      "example_zh": "你想检验TAM模型是否与450名使用在线学习系统的教师的数据相符。用AMOS运行后得到CFI = 0.96、RMSEA = 0.05、SRMR = 0.04。这些指标说明模型推导的协方差矩阵与实际矩阵接近。这里的目的是检验理论，而不是预测。"
     },
     {
       "id": "covariate-balance-diagnostics-table",
@@ -21144,7 +21270,10 @@
       ],
       "operational_mechanism_en": "1. Formula for coverage bias: Bias(y_bar) = (N_nc / N) · (mean_c - mean_nc), where N_nc is the size of the group not covered, mean_c is the mean of the covered group and mean_nc is the mean of the omitted group. 2. Coverage bias is 0 only when the whole population is covered (N_nc = 0) OR the omitted group has the same mean as the covered group. 3. Correction: Use Dual-frame / Multi-frame sampling or Post-stratification weighting.",
       "benchmarks_en": "Regarded as one of the greatest challenges in online surveys (Online survey panel undercoverage: excludes poor and older people without internet access). Always compare the demographic structure of the sample with national census data.",
-      "pitfalls_en": "Reviewer trap: Equating Coverage error with Sampling error. Increasing the sample size N by 10 times only reduces random sampling error; it cannot reduce coverage error at all if the original sampling frame is defective."
+      "pitfalls_en": "Reviewer trap: Equating Coverage error with Sampling error. Increasing the sample size N by 10 times only reduces random sampling error; it cannot reduce coverage error at all if the original sampling frame is defective.",
+      "example": "Bạn muốn khảo sát thói quen mua sắm của người dân một tỉnh nhưng chỉ gửi bảng hỏi qua Zalo. Người không dùng điện thoại thông minh, phần lớn là người lớn tuổi, không có cơ hội được chọn. Nếu họ mua sắm khác với người dùng Zalo, kết quả sẽ bị lệch dù mẫu có lớn đến đâu. Kết hợp thêm phỏng vấn tại nhà giúp giảm sai số này.",
+      "example_en": "You want to survey the shopping habits of people in a province, but you send the questionnaire only through Zalo. People without smartphones, mostly older residents, have no chance of being selected. If they shop differently from Zalo users, the results will be off however large the sample is. Adding home interviews helps to reduce this error.",
+      "example_zh": "你想调查某省居民的购物习惯，却只通过Zalo发放问卷。不使用智能手机的人（多为年长者）没有机会被选中。如果他们的购物方式与Zalo用户不同，那么无论样本多大，结果都会有偏差。增加入户访谈有助于减少这种误差。"
     },
     {
       "id": "cox-proportional-hazards-model",
@@ -21389,7 +21518,10 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "example": "Sau khi phân tích phỏng vấn chủ quán ăn về việc chuyển đổi số, nhà nghiên cứu gửi bản tóm tắt cho 5 người tham gia và hỏi: \"Điều này có đúng với trải nghiệm của anh chị không?\". Một chủ quán giải thích rằng lý do chính là thiếu người, không phải sợ công nghệ, nên cách diễn giải được sửa lại. Việc đối chiếu này giúp kết quả đáng tin hơn.",
+      "example_en": "After analysing interviews with restaurant owners about going digital, the researcher sends a summary to 5 participants and asks: \"Does this match your experience?\" One owner explains that the main reason was a lack of staff, not a fear of technology, and the interpretation is revised. Checking back in this way makes the findings more credible.",
+      "example_zh": "分析完餐馆店主关于数字化转型的访谈后，研究者把摘要发给5名参与者并询问：“这符合您的经历吗？”一位店主解释说，主要原因是人手不足，而不是害怕技术，于是研究者修改了解释。这种核对使研究结果更为可信。"
     },
     {
       "id": "crisis-of-representation-in-social-science",
@@ -21824,7 +21956,10 @@
       "domain_tags_zh": [
         "研究洋葱模型",
         "研究策略"
-      ]
+      ],
+      "example": "Bạn đo niềm tin bằng 4 câu hỏi, các câu có tương quan trung bình với nhau là 0.50. Hệ số alpha chuẩn hóa = (4 × 0.50) / (1 + 3 × 0.50) = 2.0 / 2.5 = 0.80, mức thường được coi là tốt. Alpha cao cho thấy các câu nhất quán với nhau, nhưng chưa chứng minh chúng thật sự đo niềm tin hay chỉ đo một khái niệm duy nhất.",
+      "example_en": "You measure trust with 4 items whose average inter-item correlation is 0.50. Standardised alpha = (4 × 0.50) / (1 + 3 × 0.50) = 2.0 / 2.5 = 0.80, which is usually considered good. A high alpha shows that the items are consistent with one another, but it does not prove that they really measure trust or that they measure a single construct.",
+      "example_zh": "你用4个题项测量信任，题项间的平均相关为0.50。标准化α =（4 × 0.50）/（1 + 3 × 0.50）= 2.0 / 2.5 = 0.80，通常被视为良好。α值高说明题项彼此一致，但不能证明它们真正测量的是信任，也不能证明它们只测量单一构念。"
     },
     {
       "id": "cross-case-comparative-analysis",
@@ -24517,7 +24652,10 @@
       ],
       "operational_mechanism_en": "Works through 3 groups of statistical measures: (1) Measures of Central Tendency: Mean, Median, Mode; (2) Measures of Dispersion: Variance, Standard Deviation, Range, Interquartile range (IQR); (3) Measures of Distribution Shape: Skewness and Kurtosis, combined with visualisation in a Histogram, Boxplot and Scatterplot.",
       "benchmarks_en": "Academic standards: (1) For normally distributed variables, report the Mean and SD; for skewed variables or variables with outliers, prefer the Median and IQR; (2) Present a table of demographic characteristics and research variables with the Min, Max, number of valid observations (N) and Missing rate.",
-      "pitfalls_en": "Reporting only the Mean without checking skewness, which hides dangerous irregularities; using the Mean for nominal variables or ordinal variables with unequal intervals; stopping at pure description without moving on to inferential analysis in hypothesis-testing studies."
+      "pitfalls_en": "Reporting only the Mean without checking skewness, which hides dangerous irregularities; using the Mean for nominal variables or ordinal variables with unequal intervals; stopping at pure description without moving on to inferential analysis in hypothesis-testing studies.",
+      "example": "Trước khi kiểm định giả thuyết, bạn mô tả 320 phiếu khảo sát: 58% là nữ, tuổi trung bình 27.4 (độ lệch chuẩn 6.1), chi tiêu trực tuyến trung vị 800 nghìn đồng mỗi tháng. Bạn dùng trung vị cho chi tiêu vì có vài người chi trên 20 triệu đồng, kéo số trung bình lên cao. Những con số này cho biết mẫu trông như thế nào, chưa chứng minh điều gì về tổng thể.",
+      "example_en": "Before testing hypotheses, you describe the 320 questionnaires: 58% are women, the mean age is 27.4 (standard deviation 6.1), and median online spending is 800,000 VND a month. You use the median for spending because a few people spend over 20 million VND, which pulls the mean up. These figures show what the sample looks like; they do not yet prove anything about the population.",
+      "example_zh": "在检验假设之前，你先描述320份问卷：女性占58%，平均年龄27.4岁（标准差6.1），每月网购支出的中位数为80万越南盾。支出之所以用中位数，是因为有几个人的支出超过2000万越南盾，把平均数拉高了。这些数字说明样本的样貌，尚不能证明总体的任何结论。"
     },
     {
       "id": "descriptive-coding",
@@ -26075,7 +26213,10 @@
       ],
       "operational_mechanism_en": "A process that reduces bias and runs through the editorial system (Editorial Management System): (1) The manuscript is anonymised (anonymization check) by removing names, institutions, grant numbers and obvious self-citations; (2) The editor chooses 2-4 independent experts in the field to assess the theoretical contribution, the rigour of the method and the reliability of the results; (3) All comments and replies between authors and reviewers pass through the editor.\n\nAccompanying standards: The standard includes: (1) Removing identifying information from the main document, appendices, figures and notes; (2) Independent conflict of interest declaration by reviewers and authors; (3) Strict confidentiality of unpublished data; (4) Meeting response deadlines (usually 4 to 8 weeks per review round); (5) A multidimensional evaluation form (novelty, method, presentation, ethics).",
       "benchmarks_en": "Standards of Q1 journals (Elsevier, Springer, Wiley, Taylor & Francis): (1) High selectivity (acceptance rates are often 5% to 20%); (2) Aims to reduce prestige bias, gender bias and country bias (including discrimination against authors from developing countries); (3) The response letter should be detailed and point-by-point.\n\nFollow the COPE Core Practices: (1) A transparent appeals process should exist for authors who can show that a reviewer was biased or misunderstood the method; (2) The journal should keep an audit log of the review for integrity panels in case of copyright disputes or allegations of misconduct.",
-      "pitfalls_en": "Authors who reveal their identity in the PDF properties (metadata) or through clumsy self-citations ('In our previous study, Nguyen & Tran (2020)...'), so that the manuscript is returned at once to be anonymised.\n\nReviewers who use anonymity to make personally insulting comments or to force authors to cite the reviewer's own work (coercive citation); authors who post an unreviewed manuscript with their names on social media, which undermines anonymity."
+      "pitfalls_en": "Authors who reveal their identity in the PDF properties (metadata) or through clumsy self-citations ('In our previous study, Nguyen & Tran (2020)...'), so that the manuscript is returned at once to be anonymised.\n\nReviewers who use anonymity to make personally insulting comments or to force authors to cite the reviewer's own work (coercive citation); authors who post an unreviewed manuscript with their names on social media, which undermines anonymity.",
+      "example": "Bạn gửi bài tới một tạp chí bình duyệt kín hai chiều. Trước khi gửi, bạn bỏ tên, đơn vị và lời cảm ơn khỏi bản thảo, đổi \"trong nghiên cứu trước của chúng tôi (Trần, 2023)\" thành \"một nghiên cứu trước (Trần, 2023)\". Người phản biện không biết bạn là ai, và bạn cũng không biết ai đã nhận xét bài của mình.",
+      "example_en": "You submit to a journal that uses double-blind review. Beforehand you remove names, affiliations and acknowledgements from the manuscript, and change \"in our earlier study (Tran, 2023)\" to \"in an earlier study (Tran, 2023)\". The reviewers do not know who you are, and you do not know who reviewed your paper.",
+      "example_zh": "你向一家采用双盲评审的期刊投稿。投稿前，你从稿件中删去姓名、单位和致谢，并把“在我们先前的研究中（Tran, 2023）”改为“在一项先前的研究中（Tran, 2023）”。审稿人不知道你是谁，你也不知道是谁评审了你的论文。"
     },
     {
       "id": "double-loop-learning-vs-single-loop-learning",
@@ -26822,7 +26963,10 @@
       ],
       "operational_mechanism_en": "Robinson (1950) showed mathematically that the correlation between two variables at the regional/population level (r_region) can be strongly positive while the correlation between the same two variables at the individual level (r_individual) is 0 or negative. The difference arises from non-random grouping effects and from macro-level confounders that drive the aggregated data.",
       "benchmarks_en": "Standards for inference in social science and epidemiology: (1) Never use provincial, state or national data to make claims about individual psychological motives; (2) When working with multilevel data, use Multilevel Modeling (HLM) to separate level 1 effects (individuals) from level 2 effects (groups/regions); (3) Use Gary King's ecological inference method (King's EI) when micro-level parameters must be estimated from macro-level data.",
-      "pitfalls_en": "Combining state-level voting shares with average state income to conclude which party rich people prefer; that conclusion can be the exact opposite of how individual voters actually behave."
+      "pitfalls_en": "Combining state-level voting shares with average state income to conclude which party rich people prefer; that conclusion can be the exact opposite of how individual voters actually behave.",
+      "example": "Dữ liệu cấp tỉnh cho thấy tỉnh nào có thu nhập bình quân cao hơn thì chi cho giáo dục bình quân cũng cao hơn. Nếu từ đó kết luận \"người giàu chi cho giáo dục nhiều hơn người nghèo\", bạn đã mắc ngụy biện sinh thái. Dữ liệu này chỉ nói về các tỉnh; muốn kết luận về cá nhân, cần dữ liệu của từng người.",
+      "example_en": "Province-level data show that provinces with higher average income also spend more on education on average. Concluding from this that \"richer people spend more on education than poorer people\" would be an ecological fallacy. The data describe provinces; a conclusion about individuals needs data on individuals.",
+      "example_zh": "省级数据显示，平均收入越高的省份，平均教育支出也越高。若由此断言“富人的教育支出比穷人多”，就犯了生态谬误。这些数据描述的是省份；要对个人下结论，需要个人层面的数据。"
     },
     {
       "id": "ecological-validity",
@@ -26968,7 +27112,10 @@
       ],
       "operational_mechanism_en": "Three main families of indices: (1) Standardised mean differences (d-family): Cohen's d, Hedges' g, Glass's Δ (measure the mean difference in standard deviations); (2) Correlation and explained variance (r-family): Pearson's r, the coefficient of determination R², Eta squared η², Omega squared ω²; (3) Ratio measures for categorical variables: Odds Ratio (OR), Relative Risk (RR).",
       "benchmarks_en": "APA 7th standards and Cohen's (1988) classic benchmarks: Always report the Effect Size for every main statistical test. Reference values: For Cohen's d: Small (d = 0.20), Medium (d = 0.50), Large (d = 0.80); For r: Small (r = 0.10), Medium (r = 0.30), Large (r = 0.50); For R²: Small (0.02), Medium (0.13), Large (0.26).",
-      "pitfalls_en": "Relying only on the p-value (p < 0.05) to announce a breakthrough when the effect size is tiny and meaningless in practice (a result of a very large sample); applying Cohen's cut-offs mechanically without considering the specific context of the discipline."
+      "pitfalls_en": "Relying only on the p-value (p < 0.05) to announce a breakthrough when the effect size is tiny and meaningless in practice (a result of a very large sample); applying Cohen's cut-offs mechanically without considering the specific context of the discipline.",
+      "example": "Hai nhóm, mỗi nhóm 2000 sinh viên, làm cùng một bài kiểm tra và có điểm trung bình 7.2 và 6.8, độ lệch chuẩn chung là 1.6. Cohen's d = (7.2 − 6.8) / 1.6 = 0.25, một mức chênh lệch nhỏ. Do mẫu rất lớn nên giá trị p gần bằng 0, nhưng chính d mới cho biết phương pháp mới giúp được nhiều hay ít.",
+      "example_en": "Two groups of 2,000 students average 7.2 and 6.8 on the same test, with a pooled standard deviation of 1.6. Cohen's d = (7.2 − 6.8) / 1.6 = 0.25, which is a small difference. Because the sample is so large the p-value is close to 0, but it is d that tells you how much the new teaching method actually helps.",
+      "example_zh": "两组各2000名学生参加同一测验，平均分为7.2和6.8，合并标准差为1.6。Cohen's d =（7.2 − 6.8）/ 1.6 = 0.25，属于较小的差异。由于样本很大，p值接近0，但真正说明新教学法作用大小的是d。"
     },
     {
       "id": "effect-size-f2",
@@ -28925,7 +29072,10 @@
       ],
       "operational_mechanism_en": "Core practices: (1) Enter the field and negotiate with gatekeepers; (2) Stay for a long time (Prolonged immersion); (3) Write Thick fieldnotes on 3 levels: raw Jottings, Expanded notes and Analytic memos; (4) Combine the insider's view (Emic - insider) with the outsider's scientific analysis (Etic - outsider); (5) Build a complete Cultural portrait.",
       "benchmarks_en": "• Time in the field: Usually from several months to a year or more, to observe the community's natural cycles.\n• Richness of fieldnotes: Keep an archive of hundreds of pages with dates, times, places and reflections.\n• Emic - Etic balance: The expert's view must not silence the local voice, but the researcher must not 'go native' and lose critical scientific thinking either.",
-      "pitfalls_en": "• Blitzkrieg / hit-and-run ethnography: Spending a few days in the field, interviewing a few people and claiming to have completed an ethnography.\n• The Going native trap: The researcher identifies completely with the group and loses the ability to analyze objectively and write a scientific report.\n• Describing only the outside without reaching the cultural structure: Recording surface behavior without explaining the beliefs and implicit values that shape it."
+      "pitfalls_en": "• Blitzkrieg / hit-and-run ethnography: Spending a few days in the field, interviewing a few people and claiming to have completed an ethnography.\n• The Going native trap: The researcher identifies completely with the group and loses the ability to analyze objectively and write a scientific report.\n• Describing only the outside without reaching the cultural structure: Recording surface behavior without explaining the beliefs and implicit values that shape it.",
+      "example": "Muốn hiểu văn hóa làm việc của một khu chợ đêm, nhà nghiên cứu phụ bán hàng ở đó bốn buổi mỗi tuần trong tám tháng. Họ ghi chép cách các sạp chia khách, cho nhau vay vốn và giải quyết mâu thuẫn. Nhiều quy tắc ngầm chỉ lộ ra khi quan sát lâu dài, vì người bán không nghĩ đến việc kể ra trong phỏng vấn.",
+      "example_en": "To understand the working culture of a night market, a researcher helps out at a stall four evenings a week for eight months. They take notes on how stalls share customers, lend each other money and settle disputes. Many unwritten rules only become visible through long observation, because the traders would not think to mention them in an interview.",
+      "example_zh": "为理解某夜市的工作文化，研究者在八个月里每周四晚去摊位帮忙。他们记录摊主之间如何分享客源、互相借钱和化解矛盾。许多不成文的规则只有通过长期观察才会显现，因为摊主在访谈中不会想到提起它们。"
     },
     {
       "id": "european-social-survey-ess",
@@ -29344,7 +29494,10 @@
       ],
       "operational_mechanism_en": "Fred Kerlinger's MAXMINCON principle of variance control: (1) MAXimize: Maximise the variance of the main experimental variable (make the intervention strong enough to create a difference); (2) MINimize: Minimise random error variance (use reliable instruments, standardise laboratory procedures); (3) CONtrol: Control the variance of unwanted extraneous variables (through randomisation, holding constant or matching).",
       "benchmarks_en": "• True Randomization: Use a random number algorithm to allocate participants, so that each has the same probability of entering the intervention or control group.\n• Manipulation check: Include a measure that shows participants really perceived and experienced the difference in treatment.\n• Follow experimental research ethics: Obtain Informed Consent and provide Debriefing after the experiment.",
-      "pitfalls_en": "• Claiming an experiment without any manipulation: Comparing only two naturally existing groups (such as men vs women) is an observational or quasi-experimental study, not a true experiment.\n• No control group: Measuring only before and after the intervention in 1 group, so that any change may be due to history or natural maturation.\n• Not controlling participants' expectations: Creates the Hawthorne effect or Demand characteristics, which distort the results."
+      "pitfalls_en": "• Claiming an experiment without any manipulation: Comparing only two naturally existing groups (such as men vs women) is an observational or quasi-experimental study, not a true experiment.\n• No control group: Measuring only before and after the intervention in 1 group, so that any change may be due to history or natural maturation.\n• Not controlling participants' expectations: Creates the Hawthorne effect or Demand characteristics, which distort the results.",
+      "example": "Một nhóm marketing muốn biết màu nút \"Mua ngay\" và lời kêu gọi có ảnh hưởng đến tỷ lệ nhấp hay không. Họ tạo 2 màu × 2 câu chữ = 4 phiên bản, chia ngẫu nhiên 1200 khách truy cập thành 4 nhóm, mỗi nhóm 300 người, và giữ nguyên mọi yếu tố khác. Thiết kế này cho phép xem tác động riêng của từng yếu tố và tác động kết hợp của chúng.",
+      "example_en": "A marketing team wants to know whether the colour of the \"Buy now\" button and its wording affect the click rate. They create 2 colours × 2 wordings = 4 versions, randomly assign 1,200 visitors to 4 groups of 300, and keep everything else the same. The design shows the separate effect of each factor as well as their combined effect.",
+      "example_zh": "某营销团队想知道“立即购买”按钮的颜色和文案是否影响点击率。他们制作2种颜色 × 2种文案 = 4个版本，把1200名访客随机分为4组，每组300人，其他条件保持不变。这一设计既能看出每个因素单独的作用，也能看出它们的联合作用。"
     },
     {
       "id": "experimental-research",
@@ -29868,7 +30021,10 @@
         "科研缩略词"
       ],
       "benchmarks_en": "Standard procedure: (1) Prerequisite checks: KMO ≥ 0.60 and Bartlett's Test p < 0.001; (2) Extraction method: Principal Axis Factoring (PAF) or Maximum Likelihood (preferred over Principal Component Analysis PCA when looking for a true latent structure); (3) Criteria for the number of factors: Eigenvalue > 1 combined with the Scree Plot and Parallel Analysis; (4) Total Variance Explained ≥ 50% (ideally ≥ 60%); (5) Rotated factor loadings ≥ 0.50 without cross-loading (Cross-loading difference ≥ 0.30).",
-      "pitfalls_en": "Overusing PCA (Principal Component Analysis) and mislabelling it as EFA (PCA is purely a data reduction technique that does not separate common variance from measurement error variance); forcing a subjective number of factors instead of checking it with Parallel Analysis."
+      "pitfalls_en": "Overusing PCA (Principal Component Analysis) and mislabelling it as EFA (PCA is purely a data reduction technique that does not separate common variance from measurement error variance); forcing a subjective number of factors instead of checking it with Parallel Analysis.",
+      "example": "Bạn viết 20 câu hỏi mới về trải nghiệm học trực tuyến mà chưa biết chúng đo mấy khía cạnh. EFA trên 300 phiếu cho thấy các câu tụ lại thành 3 nhóm, bạn đặt tên là \"tương tác\", \"kỹ thuật\" và \"tự chủ\". Hai câu tải yếu ở mọi nhóm nên được xem xét loại bỏ. Cấu trúc này nên được kiểm tra lại bằng CFA trên một mẫu khác.",
+      "example_en": "You write 20 new items about online learning without knowing how many aspects they measure. EFA on 300 questionnaires shows that the items gather into 3 groups, which you name \"interaction\", \"technology\" and \"autonomy\". Two items load weakly on every factor and are considered for removal. The structure should then be checked with CFA on a different sample.",
+      "example_zh": "你编写了20个关于在线学习体验的新题项，但不知道它们测量了几个方面。对300份问卷做EFA，发现题项聚成3组，你将其命名为“互动”“技术”和“自主”。有两个题项在所有因子上的载荷都很低，可考虑删除。该结构应再用另一个样本通过CFA加以检验。"
     },
     {
       "id": "exponential-random-graph-models-ergm",
@@ -31529,7 +31685,10 @@
       ],
       "operational_mechanism_en": "Standard organization: (1) Best group size: 6 to 8 participants (too many dilutes the discussion, too few puts pressure on people); (2) Design a Discussion Guide / Question Route that moves from opening questions to transition questions, key questions and closing questions; (3) Moderator's role: Keep time, encourage shy people and restrain dominant ones; (4) Multi-layer data: Audio, video, and an assistant who notes body language and group dynamics.",
       "benchmarks_en": "• Number of groups: Usually 3 to 6 focus groups for each segment to reach saturation (Krueger & Casey, 2015).\n• Homogeneous within, different between: Members of 1 group should be similar in background/status to avoid power inhibition, while different groups should represent diverse segments.\n• Unit of analysis: The analysis must reflect both individual views and the agreement or division that arises from group interaction.",
-      "pitfalls_en": "• Groupthink or a Dominant participant: A few strong personalities control the discussion while the others silently agree.\n• The moderator interferes too much: Asking leading questions, imposing personal views or turning the discussion into a lecture.\n• Reporting it like a series of individual interviews: Listing each person's answers without analyzing the interaction between members."
+      "pitfalls_en": "• Groupthink or a Dominant participant: A few strong personalities control the discussion while the others silently agree.\n• The moderator interferes too much: Asking leading questions, imposing personal views or turning the discussion into a lecture.\n• Reporting it like a series of individual interviews: Listing each person's answers without analyzing the interaction between members.",
+      "example": "Trước khi ra mắt ứng dụng đặt món, công ty mời 7 nhân viên văn phòng thảo luận trong 90 phút có người điều phối. Khi một người nói \"tôi không tin phần đánh giá\", những người khác đồng tình và kể thêm cách họ kiểm tra quán ăn. Chính sự trao đổi qua lại này tạo ra dữ liệu mà phỏng vấn từng người khó có được.",
+      "example_en": "Before launching a food ordering app, a company invites 7 office workers to a 90-minute discussion led by a moderator. When one says \"I don't trust the reviews\", others agree and describe how they check restaurants themselves. This exchange between participants produces data that one-to-one interviews would rarely give.",
+      "example_zh": "在推出订餐应用之前，公司邀请7名上班族参加由主持人引导的90分钟讨论。当一人说“我不相信那些评价”时，其他人表示赞同，并补充自己如何核实餐馆。正是这种成员之间的互动，产生了一对一访谈很难得到的数据。"
     },
     {
       "id": "focus-group-topic-guide",
@@ -32360,7 +32519,10 @@
         "元分析"
       ],
       "benchmarks_en": "PRISMA and Cochrane reporting standards for meta-analysis: (1) A plot with a missing lower-left corner (where small studies with non-significant or opposite results should be) is a possible sign of publication bias; (2) Use a Contour-enhanced funnel plot to help distinguish publication bias from heterogeneity; (3) Combine it with a quantitative test such as Egger's or Begg's test.",
-      "pitfalls_en": "Judging symmetry only by eye (visual impressions are easily misleading); using a funnel plot when there are too few studies (k < 10), so that the funnel shape cannot be recognised."
+      "pitfalls_en": "Judging symmetry only by eye (visual impressions are easily misleading); using a funnel plot when there are too few studies (k < 10), so that the funnel shape cannot be recognised.",
+      "example": "Một phân tích gộp vẽ 25 nghiên cứu, trục ngang là độ lớn hiệu ứng, trục dọc là sai số chuẩn. Các nghiên cứu lớn nằm gọn ở đỉnh, còn nghiên cứu nhỏ trải ở đáy, nhưng góc dưới bên trái gần như trống. Có thể các nghiên cứu nhỏ cho kết quả yếu đã không được công bố. Cũng có thể có lý do khác, nên cần kiểm tra thêm.",
+      "example_en": "A meta-analysis plots 25 studies, with effect size on the horizontal axis and standard error on the vertical axis. Large studies cluster at the top and small ones spread out at the bottom, but the lower left corner is almost empty. Small studies with weak results may have gone unpublished. Other explanations are possible too, so further checks are needed.",
+      "example_zh": "一项元分析绘制了25项研究，横轴为效应量，纵轴为标准误。大型研究集中在顶部，小型研究分散在底部，但左下角几乎空白。可能是结果较弱的小型研究没有发表，也可能另有原因，因此需要进一步检验。"
     },
     {
       "id": "fuzzy-rdd",
@@ -35035,7 +35197,10 @@
       "pitfalls_zh": "关键方法论危害：(1) 使原假设显著性检验（NHST）的 p 值彻底失效，因为 p 值在数学上假设研究假设先于数据检验；(2) 将随机噪声转化为伪理论，导致独立样本重复失败；(3) 因缺乏前期文献支持却呈现过于巧合且严丝合缝的复杂交互效应而遭审稿人拒稿；(4) 以伪造的演绎逻辑扭曲科学知识的累积记录。",
       "domain_tags_zh": [
         "研究伦理"
-      ]
+      ],
+      "example": "Nhóm nghiên cứu dự đoán quảng cáo hài hước làm tăng ý định mua, nhưng kết quả không có ý nghĩa thống kê. Khi xem lại dữ liệu, họ thấy hiệu ứng chỉ có ở nam dưới 25 tuổi, rồi viết bài như thể đã dự đoán điều đó từ đầu. Đó là HARKing. Cách trung thực là báo cáo giả thuyết ban đầu không được ủng hộ và ghi phát hiện mới là kết quả khám phá.",
+      "example_en": "A team predicts that humorous advertising will raise purchase intention, but the result is not significant. Looking back through the data, they see an effect only among men under 25, and write the paper as if they had predicted this all along. That is HARKing. The honest way is to report that the original hypothesis was not supported and to label the new finding as exploratory.",
+      "example_zh": "研究团队预测幽默广告会提高购买意愿，但结果不显著。回头翻查数据时，他们发现只有25岁以下男性存在效应，于是把论文写成好像一开始就这样预测。这就是HARKing。诚实的做法是报告原假设未获支持，并把新发现标明为探索性结果。"
     },
     {
       "id": "harvard-dataverse-network",
@@ -35796,7 +35961,10 @@
       "pitfalls_zh": "关键计量经济学陷阱：(1) 错误声称异方差会导致回归系数估计值产生偏误（异方差仅导致标准误与检验统计量偏误，不影响 beta 估计值的无偏性）；(2) 在 Breusch-Pagan 检验显著后仍沿用普通 OLS 标准误，这在顶尖经济与金融期刊中会直接导致拒稿；(3) 盲目进行对数变换，未核查对数尺度上的条件方差是否真正满足同方差。",
       "domain_tags_zh": [
         "计量经济学"
-      ]
+      ],
+      "example": "Bạn hồi quy chi tiêu cho du lịch theo thu nhập hộ gia đình. Ở nhóm thu nhập thấp, các hộ chi gần giống nhau; ở nhóm thu nhập cao, có hộ chi rất nhiều, có hộ hầu như không chi. Đồ thị phần dư vì thế xòe rộng dần như chiếc phễu. Hệ số OLS vẫn không chệch nếu các giả định còn lại đúng, nhưng nên báo cáo sai số chuẩn vững.",
+      "example_en": "You regress travel spending on household income. Low-income households spend similar amounts, while among high-income households some spend a great deal and others almost nothing. The residual plot therefore widens like a funnel. The OLS coefficients remain unbiased if the other assumptions hold, but you should report robust standard errors.",
+      "example_zh": "你用家庭收入回归旅游支出。低收入家庭的支出彼此接近；高收入家庭中，有的支出很多，有的几乎不支出。残差图因此像漏斗一样逐渐张开。若其他假设成立，OLS系数仍然无偏，但应报告稳健标准误。"
     },
     {
       "id": "heterotrait-heteromethod-correlation",
@@ -37282,7 +37450,10 @@
       "domain_tags_zh": [
         "元分析"
       ],
-      "benchmarks_en": "Conventional reference values of Higgins, Thompson, Deeks, & Altman (2003, BMJ): I² ≈ 25% (low heterogeneity), 50% (moderate), 75% (high). Note from Borenstein et al. (2017): I² is a relative proportion, not an absolute amount of variation, so it must be reported with τ² and the Prediction interval."
+      "benchmarks_en": "Conventional reference values of Higgins, Thompson, Deeks, & Altman (2003, BMJ): I² ≈ 25% (low heterogeneity), 50% (moderate), 75% (high). Note from Borenstein et al. (2017): I² is a relative proportion, not an absolute amount of variation, so it must be reported with τ² and the Prediction interval.",
+      "example": "Một phân tích gộp có 20 nghiên cứu về tác dụng của học qua trò chơi, với Q = 40 và bậc tự do bằng 19. I² = (40 − 19) / 40 = 52.5%. Khoảng một nửa độ biến thiên quan sát được giữa các kết quả là do khác biệt thật giữa các nghiên cứu, phần còn lại là sai số chọn mẫu. Nên tìm hiểu thêm xem khác biệt đến từ đâu, như cấp học hay thời lượng chơi.",
+      "example_en": "A meta-analysis combines 20 studies on game-based learning, with Q = 40 and 19 degrees of freedom. I² = (40 − 19) / 40 = 52.5%. About half of the observed variation between results reflects real differences between studies, and the rest is sampling error. It is worth asking where those differences come from, such as school level or playing time.",
+      "example_zh": "一项元分析纳入20项游戏化学习研究，Q = 40，自由度为19。I² =（40 − 19）/ 40 = 52.5%。观察到的结果变异中约有一半来自研究之间的真实差异，其余为抽样误差。值得进一步探究差异来源，例如学段或游戏时长。"
     },
     {
       "id": "i10-index",
@@ -41398,7 +41569,10 @@
       "pitfalls_zh": "1. 样本量不足：在样本量不足（N < 500-1,000）的情况下估计复杂的 2PL 或 3PL 模型，会产生不稳定的项目参数估计。\n2. 违背局部独立性：保留具有共同背景、措辞或刺激材料的题项对，导致残差协方差，扭曲 theta 估计值。\n3. 不恰当地强加 1PL 约束：在未检验模型拟合度的情况下，强行对异质性调查指标施加等区分度约束（Rasch 模型）。",
       "domain_tags_zh": [
         "心理测量学"
-      ]
+      ],
+      "example": "Hai sinh viên đều làm đúng 15 trên 20 câu, nhưng không phải cùng 15 câu đó. Tính theo tổng điểm thì hai người bằng nhau. Mô hình IRT hai tham số xét cả độ khó và độ phân biệt của từng câu, nên có thể ước lượng năng lực của hai người khác nhau.",
+      "example_en": "Two students each answer 15 of 20 questions correctly, but not the same 15. Counting total marks puts them level. A two-parameter IRT model takes into account how difficult each question is and how well it separates strong from weak students, so it can give the two students different ability estimates.",
+      "example_zh": "两名学生都在20题中答对15题，但答对的题目并不相同。按总分计算，两人相同。双参数IRT模型会考虑每道题的难度和区分度，因此可能给出两人不同的能力估计值。"
     },
     {
       "id": "jackknife-resampling",
@@ -42155,7 +42329,10 @@
       "pitfalls_zh": "常见研究错误：（1）在KMO < 0.60时强行运行因子分析，得到无法解释的因子解；（2）仅报告总体KMO而未检查反映像相关矩阵对角线上的问题单题；（3）仅依赖Bartlett球形检验（对大样本过度敏感）而未确认KMO是否达标。",
       "domain_tags_zh": [
         "多元数据分析"
-      ]
+      ],
+      "example": "Trước khi chạy EFA cho 18 câu hỏi về chất lượng dịch vụ, bạn được KMO = 0.86. Giá trị này cho thấy các câu hỏi có đủ phần chung để rút ra nhân tố. Nếu KMO chỉ bằng 0.45, phần lớn tương quan chỉ nằm giữa từng cặp câu, và bạn nên xem lại các câu hỏi trước khi phân tích tiếp.",
+      "example_en": "Before running EFA on 18 service quality items, you obtain KMO = 0.86. This indicates that the items share enough in common to extract factors. If KMO were only 0.45, most of the correlation would lie between pairs of items, and you should review the items before going any further.",
+      "example_zh": "在对18个服务质量题项做EFA之前，你得到KMO = 0.86。该值说明题项之间有足够的共同成分可以提取因子。如果KMO只有0.45，说明相关大多只存在于成对题项之间，应先检查题项，再继续分析。"
     },
     {
       "id": "kalman-filter-algorithm",
@@ -42711,7 +42888,10 @@
       ],
       "operational_mechanism_en": "1. Pool all N observations from the k groups and rank them from 1 to N. 2. Compute the rank sum R_j for each group j (of size n_j). 3. H statistic: H = [12 / (N · (N + 1))] * ∑_(j=1)ᵏ [R²_j / n_j] - 3 · (N + 1). 4. Tie correction: H_adj = H / [ 1 - ∑(t³ - t) / (N³ - N) ]. 5. H follows a chi-square distribution with (k - 1) degrees of freedom when the samples are large enough (n_j ≥ 5).\n\n• If the groups have distributions of the same shape (similar skew and spread), the test becomes a comparison of group medians.\n• Compute the nonparametric Eta-squared: η²_H = (H - k + 1) / (N - k).",
       "benchmarks_en": "Null hypothesis H0: All k groups come from the same population distribution. Reject H0 when the p-value < 0.05. If p < 0.05, run a Post-hoc test with Dunn's test (1964) or Conover-Iman, using a Bonferroni or Benjamini-Hochberg (FDR) correction. Effect size: Epsilon-squared (ε² = H / (N - 1)).\n\nCohen's thresholds for η²_H: 0.01 (small effect), 0.06 (medium effect), 0.14 (large effect). Report the Median and the Interquartile Range (IQR) for each group instead of the Mean and SD.",
-      "pitfalls_en": "Reviewer trap: Running a series of pairwise Mann-Whitney U tests after a significant Kruskal-Wallis without correcting the type I error rate (Family-Wise Error Rate), which seriously distorts the conclusions.\n\nReporting only the mean and SD after using Kruskal-Wallis. The test works on ranks, so each group's median and interquartile range (IQR) describe what is being compared."
+      "pitfalls_en": "Reviewer trap: Running a series of pairwise Mann-Whitney U tests after a significant Kruskal-Wallis without correcting the type I error rate (Family-Wise Error Rate), which seriously distorts the conclusions.\n\nReporting only the mean and SD after using Kruskal-Wallis. The test works on ranks, so each group's median and interquartile range (IQR) describe what is being compared.",
+      "example": "Bạn so sánh thời gian chờ ở ba chi nhánh ngân hàng, mỗi nơi 15 khách. Vài khách chờ rất lâu nên dữ liệu lệch mạnh. Kiểm định dựa trên thứ hạng cho H(2) = 9.1, p = 0.011: ít nhất một chi nhánh có thời gian chờ khác các chi nhánh còn lại. Để biết là chi nhánh nào, bạn làm tiếp so sánh từng cặp có hiệu chỉnh, như kiểm định Dunn.",
+      "example_en": "You compare waiting times at three bank branches, with 15 customers at each. A few customers waited very long, so the data are strongly skewed. The rank-based test gives H(2) = 9.1, p = 0.011: waiting times at one or more branches differ from the others. To find out which, you run adjusted pairwise comparisons such as Dunn's test.",
+      "example_zh": "你比较三家银行网点的等候时间，每处15名顾客。少数顾客等候时间很长，数据严重偏斜。基于秩的检验得到H(2) = 9.1，p = 0.011：至少有一家网点的等候时间与其他网点不同。要知道是哪一家，需要继续做经校正的两两比较，例如Dunn检验。"
     },
     {
       "id": "kwiatkowski-phillips-schmidt-shin-test",
@@ -45034,7 +45214,10 @@
       ],
       "operational_mechanism_en": "The standard logistic regression procedure has 5 core steps:\n1. Check the assumptions: Make sure the dependent variable is truly binary, there is no serious multicollinearity between predictors (VIF < 5), and the sample meets the minimum number of events per variable (Events Per Variable - EPV ≥ 10).\n2. Set up the Log-Likelihood: ln L(β) = ∑_(i=1)ⁿ [y_i ln(p_i) + (1 - y_i) ln(1 - p_i)], and solve for β̂ numerically with the Newton-Raphson or Fisher scoring algorithm.\n3. Interpret the coefficients: Convert β_k into the Odds Ratio (OR) with OR = e^(β_k). If OR > 1, a 1-unit increase in X_k multiplies the odds of the event by e^(β_k).\n4. Assess overall fit: Run the Likelihood Ratio test (Omnibus chi-square test), compute pseudo R² measures (McFadden Pseudo-R², Cox & Snell, Nagelkerke), and run the Hosmer-Lemeshow calibration test.\n5. Assess classification performance: Build the Confusion Matrix and compute Sensitivity, Specificity and the area under the ROC curve (AUC-ROC).",
       "benchmarks_en": "1. Pseudo-R² (McFadden): Values from 0.20 to 0.40 indicate an excellent fit (equivalent to an R² of 0.70 to 0.90 in linear OLS regression according to McFadden, 1979).\n2. Hosmer-Lemeshow Goodness-of-Fit: Look for p > 0.05 (H₀, that the model fits the data well, is not rejected).\n3. AUC-ROC: 0.50 = random; 0.70 - 0.79 = acceptable; 0.80 - 0.89 = excellent; ≥ 0.90 = outstanding.\n4. Sample size rule (Events Per Variable): At least 10 to 20 events for each independent variable in the model (Peduzzi et al., 1996).",
-      "pitfalls_en": "1. Confusing the Odds Ratio with the Relative Risk (RR): When the baseline event rate is high (> 10%), the OR greatly overstates the effect compared with the RR and leads to wrong conclusions about its real size.\n2. Complete Separation / Quasi-Complete Separation: This happens when a predictor perfectly predicts the binary event (100% accuracy), so that the MLE does not converge, the standard errors go to infinity and the coefficients explode (use Firth's penalized logistic regression, 1993).\n3. Judging the model only by overall Accuracy on Imbalanced Data: If 95% of the sample has Y=0, a naive model that always predicts 0 reaches an accuracy of 95% but is useless for detecting the rare event."
+      "pitfalls_en": "1. Confusing the Odds Ratio with the Relative Risk (RR): When the baseline event rate is high (> 10%), the OR greatly overstates the effect compared with the RR and leads to wrong conclusions about its real size.\n2. Complete Separation / Quasi-Complete Separation: This happens when a predictor perfectly predicts the binary event (100% accuracy), so that the MLE does not converge, the standard errors go to infinity and the coefficients explode (use Firth's penalized logistic regression, 1993).\n3. Judging the model only by overall Accuracy on Imbalanced Data: If 95% of the sample has Y=0, a naive model that always predicts 0 reaches an accuracy of 95% but is useless for detecting the rare event.",
+      "example": "Bạn dự đoán khách hàng có gia hạn gói dịch vụ hay không (1 = có, 0 = không) từ số lần họ liên hệ hỗ trợ. Kết quả cho tỷ số odds bằng 0.80. Mỗi lần liên hệ thêm đi kèm với odds gia hạn giảm 20%. Lưu ý đây là odds, không phải xác suất gia hạn giảm 20 điểm phần trăm.",
+      "example_en": "You predict whether a customer renews a subscription (1 = yes, 0 = no) from the number of support requests they made. The odds ratio is 0.80, so each additional request goes with 20% lower odds of renewal. Note that these are odds; it does not mean the probability of renewal falls by 20 percentage points.",
+      "example_zh": "你根据客户联系客服的次数预测其是否续订服务（1 = 续订，0 = 不续订）。结果的优势比为0.80，即每多联系一次，续订的优势降低20%。注意这里说的是优势，并不是续订概率下降20个百分点。"
     },
     {
       "id": "loose-coupling-in-social-systems",
@@ -45636,7 +45819,10 @@
       ],
       "operational_mechanism_en": "1. Pool all N = n_1 + n_2 observations from both groups and assign ranks from 1 to N (ties get the average rank). 2. Compute the rank sum of each group: R_1 and R_2. 3. U statistic: U_1 = n_1 · n_2 + [n_1 · (n_1 + 1) / 2] - R_1 and U_2 = n_1 · n_2 - U_1. The test value is U = min(U_1, U_2). 4. When n_1, n_2 > 20, convert to an approximately standard normal z: z = (U - E(U)) / σ_U.\n\nRelation to Wilcoxon's W: W_1 = R_1 is the rank sum of group 1, and W_1 - n_1 · (n_1 + 1) / 2 is the U_2 of the formula above. Many programs call this value U_1 instead; the label does not change min(U_1, U_2) or the p-value.\n\n• Hodges-Lehmann point estimate: The median of all (n_1 · n_2) pairwise differences (x_i - y_j), a robust measure of the location shift between the two distributions.\n• Build the exact 95% nonparametric confidence interval (Exact permutation confidence interval) for the location shift.",
       "benchmarks_en": "Null hypothesis H0: P(X > Y) = P(Y > X) = 0.5 (the two distributions are the same). Reject H0 when the p-value < 0.05. Always report a nonparametric effect size: r = z / √(N) (Cohen: 0.1 small, 0.3 medium, 0.5 large) or the Common Language Effect Size / Probability of Superiority.\n\nAPA 7th and Q1 reporting standards: Report the U (or W) statistic, the standardized z value, the exact p-value (for small samples), the Hodges-Lehmann estimate and the effect size r.",
-      "pitfalls_en": "Reviewer trap: Claiming that Mann-Whitney U tests the 'difference in medians'. It is a test of equal medians only when the two groups have the same distribution (shape and spread); if the shapes differ, it is purely a test of stochastic dominance.\n\nSkipping the tie correction when the data contain many identical values; without it, σ_U is overstated, so |z| is too small and the test becomes too conservative."
+      "pitfalls_en": "Reviewer trap: Claiming that Mann-Whitney U tests the 'difference in medians'. It is a test of equal medians only when the two groups have the same distribution (shape and spread); if the shapes differ, it is purely a test of stochastic dominance.\n\nSkipping the tie correction when the data contain many identical values; without it, σ_U is overstated, so |z| is too small and the test becomes too conservative.",
+      "example": "Bạn so sánh mức hài lòng (thang 1 đến 5) của 18 khách dùng ứng dụng mới và 20 khách dùng ứng dụng cũ. Dữ liệu là thứ bậc và mẫu nhỏ, nên bạn xếp hạng cả 38 người rồi so sánh thứ hạng giữa hai nhóm. Kết quả p = 0.02 cho thấy một nhóm có xu hướng cho điểm cao hơn nhóm kia. Kiểm định này không so sánh trực tiếp hai số trung bình.",
+      "example_en": "You compare the satisfaction (1 to 5) of 18 customers using a new app with that of 20 using the old one. The data are ordinal and the sample is small, so you rank all 38 people and compare the ranks of the two groups. The result, p = 0.02, indicates that one group tends to give higher scores than the other. The test does not directly compare two means.",
+      "example_zh": "你比较18名使用新应用的顾客与20名使用旧应用的顾客的满意度（1至5分）。数据为等级数据且样本较小，因此把38人统一排秩，再比较两组的秩。结果p = 0.02，说明其中一组倾向于给出更高的分数。该检验并不直接比较两个平均数。"
     },
     {
       "id": "mantel-haenszel-dif-test",
@@ -46928,7 +47114,10 @@
       "pitfalls_zh": "1. 忽视中间混杂假设：误以为对 X 进行随机化就能自动保证路径 b（中介到结果）的无偏估计；路径 b 本质上是观测性的，易受中介-结果混杂因素干扰。\n2. 使用过时的 Sobel 检验：依赖假定乘积 a*b 服从正态分布的 Sobel 检验，这会在中小样本中严重降低中介效应的检验力。\n3. 忽视 M <-> Y 的反向因果：未能在理论上或利用纵向追踪数据排除 Y 实际上导致 M 的可能性。\n\n• 依赖过时的 Baron & Kenny 因果步骤法（该函数要求总效应 c 显著，因而会遗漏 c 可能为零的竞争型中介）\n• 在横截面数据中直接推断中介效应而未处理反向因果（M -> X 或 Y -> M）",
       "domain_tags_zh": [
         "因果推断"
-      ]
+      ],
+      "example": "Trang web tải nhanh hơn làm khách mua nhiều hơn. Vì sao? Dữ liệu cho thấy tốc độ làm khách bớt khó chịu, và khách bớt khó chịu thì ở lại xem nhiều sản phẩm hơn rồi mới mua. \"Mức độ khó chịu\" là biến trung gian: nó giải thích con đường đi từ tốc độ đến hành vi mua.",
+      "example_en": "A faster website leads customers to buy more. Why? The data show that speed makes customers less annoyed, and less annoyed customers stay, look at more products and then buy. \"Annoyance\" is the mediator: it explains the path from speed to purchase.",
+      "example_zh": "网站加载更快，顾客购买更多。为什么？数据显示，速度提升使顾客不那么烦躁，而不烦躁的顾客会停留更久、浏览更多商品，然后购买。“烦躁程度”就是中介变量，它解释了从速度到购买行为的路径。"
     },
     {
       "id": "memos",
@@ -46979,7 +47168,10 @@
       ],
       "operational_mechanism_en": "Glaser's (1978) principles for writing Memos: (1) Priority of Memos: When a theoretical idea flashes up, stop coding and write a Memo immediately; (2) Freedom of form: Write freely without worrying about grammar or style; (3) Growth: Memos develop from initial Memos (describing codes) to advanced Memos (comparing categories) and integrative theoretical Memos (building the model); (4) Sorting Memos before writing the report.",
       "benchmarks_en": "• A separate Memo archive: Keep a file of dozens to hundreds of dated Memos with links to their codes.\n• Essential audit evidence: Thesis committees and Q1 reviewers may ask to see Memo excerpts to judge the originality of the theory.\n• Rising abstraction: Memos must show the leap from describing participants' behavior to conceptualizing the nature of the phenomenon.",
-      "pitfalls_en": "• Neglecting Memos: Coding mechanically in software (NVivo, ATLAS.ti) without writing Memos, so that the analysis stops at tidy data and no theory ever emerges.\n• Confusing Memos with interview summaries: Writing a summary of what the participant said instead of analyzing its theoretical meaning.\n• Retrospective memoing: Writing Memos 'after the fact' to satisfy the committee, which loses the authenticity and turning points of the research."
+      "pitfalls_en": "• Neglecting Memos: Coding mechanically in software (NVivo, ATLAS.ti) without writing Memos, so that the analysis stops at tidy data and no theory ever emerges.\n• Confusing Memos with interview summaries: Writing a summary of what the participant said instead of analyzing its theoretical meaning.\n• Retrospective memoing: Writing Memos 'after the fact' to satisfy the committee, which loses the authenticity and turning points of the research.",
+      "example": "Khi mã hóa phỏng vấn người bán hàng qua livestream, bạn dừng lại và viết: \"Nhiều người nhắc 'phải cười dù mệt'. Có phải cảm xúc là một phần của món hàng? So sánh với người bán tại chợ.\" Ghi chú này được đề ngày và gắn với mã liên quan. Sau này, nó trở thành điểm khởi đầu cho khái niệm \"bán bằng cảm xúc\".",
+      "example_en": "While coding interviews with livestream sellers, you stop and write: \"Many mention 'having to smile even when tired'. Are emotions part of what is being sold? Compare with market traders.\" You date the memo and link it to the relevant code. Later it becomes the starting point for the concept \"selling through emotion\".",
+      "example_zh": "在为直播卖家的访谈编码时，你停下来写道：“许多人提到'再累也要笑'。情绪是不是商品的一部分？可与集市摊贩比较。”你为这则备忘录注明日期，并关联到相应编码。后来，它成为“以情绪销售”这一概念的起点。"
     },
     {
       "id": "mental-accounting-theory",
@@ -48195,7 +48387,10 @@
       ],
       "operational_mechanism_en": "A standard 4-dimensional framework (Creswell & Plano Clark, 2018): (1) Priority / Weighting: Decide which method dominates (Quantitative - QUAN, Qualitative - QUAL, or Equal - EQUAL); (2) Timing / Sequencing: Concurrent/Parallel or step by step (Sequential); (3) Point of Interface: The data meet at the stage of sampling design, data analysis or interpretation; (4) Philosophical Stance: Most often Pragmatism or the Transformative paradigm.",
       "benchmarks_en": "• Justify clearly why MMR is needed: Explain why quantitative or qualitative research alone is not enough to answer the research question.\n• Real integration (Integration Requirement): There should be evidence of data integration (Merging, Connecting, Building, or Embedding), shown in a Joint Display.\n• Methodological rigour in each strand: The quantitative strand should meet strict statistical criteria (reliability, convergent validity); the qualitative strand should be rigorous (trustworthiness, audit trail).",
-      "pitfalls_en": "• Mixed methods in name only (pseudo-mixed methods): Collecting both survey and interview data but reporting them as two separate studies, without any meeting point or integration.\n• Epistemological mismatch: Mixing the data but applying positivist criteria to judge qualitative data, or vice versa.\n• No Visual Diagram: Not drawing Creswell's standard data flow diagram (with capital letters QUAN/qual and the sequential arrow → or the concurrent plus sign +)."
+      "pitfalls_en": "• Mixed methods in name only (pseudo-mixed methods): Collecting both survey and interview data but reporting them as two separate studies, without any meeting point or integration.\n• Epistemological mismatch: Mixing the data but applying positivist criteria to judge qualitative data, or vice versa.\n• No Visual Diagram: Not drawing Creswell's standard data flow diagram (with capital letters QUAN/qual and the sequential arrow → or the concurrent plus sign +).",
+      "example": "Khảo sát 500 khách hàng cho thấy người trên 55 tuổi ít dùng ứng dụng ngân hàng hơn các nhóm khác. Nhà nghiên cứu phỏng vấn tiếp 12 người trong nhóm này và biết rằng họ sợ bấm nhầm khi chuyển tiền, chứ không phải không biết dùng điện thoại. Phần số liệu cho biết chuyện gì xảy ra, phần phỏng vấn giải thích vì sao, và kết luận kết hợp cả hai.",
+      "example_en": "A survey of 500 customers shows that people over 55 use a banking app less than other groups. The researcher then interviews 12 people from this group and learns that they fear pressing the wrong button when transferring money, not that they cannot use a phone. The numbers show what is happening, the interviews explain why, and the conclusion brings the two together.",
+      "example_zh": "对500名客户的调查显示，55岁以上者使用银行应用少于其他群体。研究者随后访谈其中12人，发现他们担心转账时按错，而不是不会用手机。数据说明发生了什么，访谈解释为什么，结论则把两者结合起来。"
     },
     {
       "id": "mlm-satorra-bentler",
@@ -48670,7 +48865,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "example": "Giảm giá làm tăng ý định mua, nhưng mức tăng khác nhau giữa các nhóm khách. Với khách nhạy cảm về giá, giảm giá 20% làm điểm ý định tăng 1.5; với khách trung thành với thương hiệu, chỉ tăng 0.3. Mức độ nhạy cảm về giá là biến điều tiết: nó cho biết tác động mạnh hay yếu ở nhóm nào.",
+      "example_en": "Discounts raise purchase intention, but not equally for everyone. Among price-sensitive customers, a 20% discount raises the intention score by 1.5; among customers loyal to the brand, by only 0.3. Price sensitivity is the moderator: it tells you for whom the effect is stronger or weaker.",
+      "example_zh": "折扣会提高购买意愿，但不同顾客的提升幅度不同。对价格敏感的顾客，八折优惠使意愿得分提高1.5；对品牌忠诚的顾客只提高0.3。价格敏感度就是调节变量，它说明作用在哪类人身上更强或更弱。"
     },
     {
       "id": "modified-delphi-method-e-delphi",
@@ -49411,7 +49609,10 @@
       "domain_tags_zh": [
         "计量经济学",
         "SEM"
-      ]
+      ],
+      "example": "Bạn đưa cả \"ngân sách quảng cáo\" và \"số lượt hiển thị\" vào mô hình dự báo doanh thu. Hai biến này gần như tăng giảm cùng nhau: khi hồi quy biến này theo các biến độc lập còn lại, R² = 0.90, nên VIF = 1 / (1 − 0.90) = 10. Hệ số của từng biến trở nên thiếu ổn định, có thể đổi dấu khi thêm vài quan sát.",
+      "example_en": "You put both \"advertising budget\" and \"number of impressions\" into a model that predicts revenue. The two rise and fall almost together: regressing one on the other predictors gives R² = 0.90, so VIF = 1 / (1 − 0.90) = 10. The individual coefficients become unstable and may even change sign when a few observations are added.",
+      "example_zh": "你把“广告预算”和“展示次数”同时放入收入预测模型。两者几乎同步变化：用其余自变量对其中一个做回归，R² = 0.90，因此VIF = 1 /（1 − 0.90）= 10。各变量的系数变得不稳定，增加几个观测值就可能改变符号。"
     },
     {
       "id": "multidimensional-poverty-index-mpi",
@@ -49856,7 +50057,10 @@
       "domain_tags_zh": [
         "方法论",
         "研究设计"
-      ]
+      ],
+      "example": "Bạn dự báo điểm cuối kỳ từ số giờ tự học và tỷ lệ đi học: Điểm = 2.0 + 0.15 × giờ tự học mỗi tuần + 0.04 × tỷ lệ đi học (%). Hai sinh viên đi học đều như nhau mà chênh 4 giờ tự học mỗi tuần thì điểm dự báo chênh 0.15 × 4 = 0.6. Mỗi hệ số được đọc trong điều kiện biến còn lại giữ nguyên.",
+      "example_en": "You predict final marks from weekly study hours and attendance: Mark = 2.0 + 0.15 × study hours + 0.04 × attendance (%). For two students with the same attendance who differ by 4 study hours a week, the predicted marks differ by 0.15 × 4 = 0.6. Each coefficient is read with the other variable held constant.",
+      "example_zh": "你用每周自学时数和出勤率预测期末成绩：成绩 = 2.0 + 0.15 × 自学时数 + 0.04 × 出勤率（%）。两名学生出勤率相同，而每周自学时数相差4小时，则预测成绩相差0.15 × 4 = 0.6。解读每个系数时，都以另一变量保持不变为条件。"
     },
     {
       "id": "multitrait-multimethod-mtmm",
@@ -50617,7 +50821,10 @@
       ],
       "operational_mechanism_en": "Kozinets's (2020) 6-stage process: (1) Initiation: Define the question and a suitable online community; (2) Investigation: Enter the online community and define your role; (3) Immersion & Data collection: Combine 3 data sources: public Archival data (posts, comments, images/videos), Elicited data (direct online conversation with members), and the researcher's digital Fieldnotes; (4) Analysis & Interpretation: Combine manual coding with text analysis tools; (5) Ethics: Ask permission, protect privacy and anonymize posts; (6) Representation (writing the report).",
       "benchmarks_en": "• Follow Kozinets's digital ethics strictly: Announce the researcher's presence in the community, or fully anonymize usernames and wording so that they cannot be traced through search engines.\n• Netnographic Immersion: A reflexive diary should show that the researcher took part in community life and did not merely use a bot for data scraping.\n• Multimodal Data: Analyze text, emojis, memes and short videos.",
-      "pitfalls_en": "• Confusing Netnography with big data scraping: Using software to collect thousands of posts and count words without cultural immersion loses its ethnographic nature.\n• Serious ethical violations: Publishing screenshots from sensitive groups and exposing users' real identities.\n• Ignoring the online culture: Reading jokes, sarcasm or memes literally."
+      "pitfalls_en": "• Confusing Netnography with big data scraping: Using software to collect thousands of posts and count words without cultural immersion loses its ethnographic nature.\n• Serious ethical violations: Publishing screenshots from sensitive groups and exposing users' real identities.\n• Ignoring the online culture: Reading jokes, sarcasm or memes literally.",
+      "example": "Nhà nghiên cứu muốn hiểu cộng đồng người chơi cây cảnh trên Facebook. Trong bốn tháng, họ theo dõi bài đăng và bình luận, ghi nhật ký quan sát hằng ngày, xin phép quản trị viên và phỏng vấn thêm 10 thành viên. Họ nhận ra rằng khoe ảnh cây chết cũng là cách để được cộng đồng công nhận. Việc chỉ cào và đếm bình luận bằng phần mềm thì chưa phải là netnography.",
+      "example_en": "A researcher wants to understand a Facebook community of houseplant lovers. For four months they follow posts and comments, keep a daily field journal, ask the administrators for permission and interview 10 members. They find that sharing photos of dead plants is also a way to gain recognition. Merely scraping and counting comments with software would not be netnography.",
+      "example_zh": "研究者想了解Facebook上的一个绿植爱好者社群。四个月里，他们跟踪帖子和评论，每天写观察日志，征得管理员同意，并访谈了10名成员。他们发现，晒出枯死植物的照片也是获得社群认可的一种方式。若只是用软件抓取并统计评论数量，还不算网络民族志。"
     },
     {
       "id": "network-homophily-birds-of-a-feather",
@@ -51550,7 +51757,10 @@
       "domain_tags_zh": [
         "概率论",
         "概率分布"
-      ]
+      ],
+      "example": "Điểm thi của một khóa học lớn có dạng gần chuẩn, trung bình 6.5 và độ lệch chuẩn 1.0. Khoảng 68% sinh viên có điểm từ 5.5 đến 7.5, và khoảng 95% có điểm từ 4.5 đến 8.5. Sinh viên đạt 8.5 đứng cao hơn khoảng 97.5% cả khóa. Thu nhập thì thường không có dạng này, vì một số ít người có thu nhập rất cao kéo đuôi phân phối sang phải.",
+      "example_en": "Exam marks in a large course are roughly normal, with a mean of 6.5 and a standard deviation of 1.0. About 68% of students score between 5.5 and 7.5, and about 95% between 4.5 and 8.5. A student with 8.5 is above roughly 97.5% of the course. Income usually does not look like this, because a few very high earners stretch the distribution to the right.",
+      "example_zh": "某大型课程的考试成绩近似正态分布，平均分6.5，标准差1.0。约68%的学生得分在5.5至7.5之间，约95%在4.5至8.5之间。得8.5分的学生高于约97.5%的人。收入通常不呈这种形状，因为少数收入极高的人会把分布向右拉长。"
     },
     {
       "id": "normal-probability-plot-q-q-plot",
@@ -52286,7 +52496,10 @@
       "pitfalls_zh": "1. 绕过 ANOVA 直接进行多次两两 t 检验：在 5 个组之间执行 10 次独立 t 检验，会导致族系第一类错误率膨胀至 1 - (1 - 0.05)^10 = 40.1%。\n2. 在整体 F 检验不显著时仍解读事后比较：当整体 F 检验不显著（p >= 0.05）时，仍强行搜寻显著的事后两两差异。\n3. 在组容量不均衡且方差异质时忽视方差不齐问题：当各组方差差异巨大且样本量严重不平衡时运行常规 ANOVA，会造成严重的第一类错误膨胀。",
       "domain_tags_zh": [
         "参数统计"
-      ]
+      ],
+      "example": "Bạn so sánh điểm trung bình của ba lớp học theo ba cách: trên lớp, trực tuyến và kết hợp, mỗi lớp 40 sinh viên. Kết quả F(2, 117) = 5.2, p = 0.007 cho thấy ít nhất một lớp có trung bình khác các lớp còn lại. ANOVA chưa cho biết đó là lớp nào, nên bạn làm tiếp kiểm định hậu định, như Tukey HSD.",
+      "example_en": "You compare the mean marks of three classes taught in three ways: in person, online and blended, with 40 students in each. The result F(2, 117) = 5.2, p = 0.007 shows that at least one class mean differs from the others. ANOVA does not say which one, so you follow up with a post hoc test such as Tukey's HSD.",
+      "example_zh": "你比较三个班的平均成绩，教学方式分别为面授、线上和混合，每班40人。结果F(2, 117) = 5.2，p = 0.007，表明至少有一个班的均值与其他班不同。方差分析并不说明是哪一个班，因此需要继续做事后检验，例如Tukey HSD。"
     },
     {
       "id": "ontological-realism",
@@ -52383,7 +52596,10 @@
       "pitfalls_zh": "1. 本体论前后矛盾：一方面宣称采用社会建构主义本体论（主张多重主观现实），另一方面却提出旨在寻找“普适客观真理”的定量问卷假设。\n2. 教科书套话陷阱：机械照搬本体论的一般性定义，却未能说明这些具体假设如何直接支配本论文的数据收集与结果解释。\n3. 轻视哲学定位的作用：将本体论视作无关紧要的学术装饰，忽视其作为“何为合法科学证据”的根本筛选器功能。",
       "domain_tags_zh": [
         "科学哲学"
-      ]
+      ],
+      "example": "Hai nhà nghiên cứu cùng tìm hiểu \"văn hóa doanh nghiệp\". Người thứ nhất coi văn hóa là một thực thể có sẵn, tồn tại độc lập với người quan sát, nên dùng thang đo để đo nó. Người thứ hai cho rằng văn hóa được nhân viên tạo ra qua cách họ trò chuyện và làm việc, nên phỏng vấn để hiểu các cách nhìn khác nhau. Khác biệt này là khác biệt về bản thể luận.",
+      "example_en": "Two researchers study \"corporate culture\". The first treats culture as something that exists independently of the observer, and so measures it with a scale. The second believes employees create culture through the way they talk and work, and so interviews them to understand their different views. This is a difference in ontology.",
+      "example_zh": "两位研究者都研究“企业文化”。第一位认为文化是独立于观察者而存在的实体，因此用量表去测量。第二位认为文化是员工在交谈和工作中建构出来的，因此通过访谈理解不同的看法。这种差异就是本体论上的差异。"
     },
     {
       "id": "open-coding",
@@ -52434,7 +52650,10 @@
       ],
       "operational_mechanism_en": "Three levels of open coding: (1) Line-by-line analysis - the most detailed; (2) Sentence/Paragraph analysis; (3) Whole-document analysis. For each passage the researcher keeps asking: 'What is this data about?' and 'What does this phenomenon represent?'. Similar codes are then grouped into initial Categories, with their Properties and Dimensions identified.",
       "benchmarks_en": "• Fully open: Not bound by any existing code list (no pre-existing codebook).\n• Close-to-data: Open codes must faithfully reflect the original words and context.\n• Open Coding Codebook: Record a detailed definition of each open code to keep later interviews consistent.",
-      "pitfalls_en": "• Macro-coding: Attaching one huge code to a whole page, so that all micro detail is lost.\n• Hyper-coding without synthesis: Producing thousands of tiny codes for single words but being unable to sort them into meaningful categories.\n• Framing too early: Reading a few lines and rushing to label them with famous academic concepts instead of letting the data speak."
+      "pitfalls_en": "• Macro-coding: Attaching one huge code to a whole page, so that all micro detail is lost.\n• Hyper-coding without synthesis: Producing thousands of tiny codes for single words but being unable to sort them into meaningful categories.\n• Framing too early: Reading a few lines and rushing to label them with famous academic concepts instead of letting the data speak.",
+      "example": "Một tài xế công nghệ nói: \"Tôi mở hai ứng dụng cùng lúc, bên nào thưởng cao thì chạy.\" Ở bước mã hóa mở, bạn đặt tên cho từng ý: \"dùng song song nhiều ứng dụng\", \"chạy theo tiền thưởng\". Bạn chưa vội nối các khái niệm với nhau, mà so sánh với lời của những tài xế khác để xem các mã này có lặp lại hay thay đổi.",
+      "example_en": "A ride-hailing driver says: \"I keep two apps open at once and go with whichever pays the bigger bonus.\" In open coding you name each idea: \"using several apps in parallel\" and \"following the bonus\". You do not rush to connect the concepts; instead you compare them with what other drivers say, to see whether the codes recur or change.",
+      "example_zh": "一位网约车司机说：“我同时开着两个应用，哪边奖励高就跑哪边。”在开放式编码中，你为每个意思命名：“并行使用多个应用”“跟着奖励走”。此时不急于把概念连接起来，而是与其他司机的话作比较，看这些编码是重复出现还是有所变化。"
     },
     {
       "id": "open-peer-review",
@@ -52976,7 +53195,10 @@
       "pitfalls_zh": "1. 因果误读：在未论证外生性或未排除遗漏变量偏误、样本选择偏误及反向因果关系的情况下，将 OLS 回归斜率直接解释为因果效应。\n2. 忽视异方差问题：在误差项方差非恒定时仍依赖默认 OLS 标准误，会导致标准误低估并膨胀第一类错误率（必须使用 Huber-White 稳健标准误，如 HC1、HC3）。\n3. 极端异常值敏感性：OLS 的崩溃点（breakdown point）为 0%，单个极端高杠杆异常值即可任意扭曲回归直线。",
       "domain_tags_zh": [
         "计量经济学"
-      ]
+      ],
+      "example": "Bạn vẽ chi phí quảng cáo và doanh thu của 30 cửa hàng lên đồ thị rồi kẻ một đường thẳng. Với mỗi cửa hàng, khoảng cách dọc từ điểm đến đường thẳng là phần dư. OLS chọn đường có tổng bình phương các phần dư nhỏ nhất. Cửa hàng có phần dư 10 đóng góp 100 vào tổng, gấp bốn lần cửa hàng có phần dư 5, nên các điểm lệch xa ảnh hưởng mạnh.",
+      "example_en": "You plot advertising spend against revenue for 30 shops and draw a straight line. For each shop, the vertical distance from the point to the line is the residual. OLS chooses the line with the smallest sum of squared residuals. A shop with a residual of 10 adds 100 to the sum, four times as much as one with a residual of 5, so points far from the line have a strong influence.",
+      "example_zh": "你把30家店的广告支出和收入画在图上，并画一条直线。每家店对应的点到直线的垂直距离就是残差。OLS选择残差平方和最小的那条线。残差为10的店对总和贡献100，是残差为5的店的四倍，因此偏离较远的点影响很大。"
     },
     {
       "id": "organizational-citizenship-behavior-ocb---organ",
@@ -53391,7 +53613,10 @@
       ],
       "operational_mechanism_en": "1. Official statement of the American Statistical Association (ASA Statement on p-Values - Wasserstein & Lazar, 2016): (A) A p-value does not measure the probability that the research hypothesis is true; (B) A p-value does not measure the size of an effect or its practical importance; (C) Scientific decisions should not rest only on the mechanical threshold p < 0.05. 2. Modern reporting standard: Report the Exact p-value (p = 0.032 instead of p < 0.05) together with the Effect Size and the 95% Confidence Intervals.",
       "benchmarks_en": "Traditional Fisher conventions: p < 0.05 (significant), p < 0.01 (highly significant), p < 0.001 (very highly significant). Reform proposal by Benjamin et al. (2018 - Nature Human Behaviour): Lower the threshold for claiming new discoveries from 0.05 to 0.005 to improve reproducibility.",
-      "pitfalls_en": "Reviewer trap: 'The Inverse Probability Fallacy'. Misreading p = 0.03 as 'there is a 97% probability that the research hypothesis is true' or 'there is only a 3% chance that the result is random'. This is one of the most serious conceptual errors in statistical testing."
+      "pitfalls_en": "Reviewer trap: 'The Inverse Probability Fallacy'. Misreading p = 0.03 as 'there is a 97% probability that the research hypothesis is true' or 'there is only a 3% chance that the result is random'. This is one of the most serious conceptual errors in statistical testing.",
+      "example": "Bạn so sánh hai mẫu quảng cáo và được p = 0.03. Nghĩa là: nếu hai mẫu thật sự có hiệu quả như nhau, thì chỉ khoảng 3% số lần làm thử sẽ cho chênh lệch lớn bằng hoặc lớn hơn mức bạn vừa thấy. Con số này không có nghĩa là \"có 97% khả năng mẫu mới tốt hơn\", và cũng không cho biết tốt hơn bao nhiêu.",
+      "example_en": "You compare two advertisements and get p = 0.03. This means that if the two were really equally effective, only about 3% of such tests would show a difference as large as yours or larger. It does not mean \"there is a 97% chance that the new one is better\", and it does not say how much better it is.",
+      "example_zh": "你比较两则广告，得到p = 0.03。意思是：如果两则广告的效果其实相同，那么只有约3%的此类测试会出现与你所见一样大或更大的差异。它并不表示“新广告更好的概率为97%”，也没有说明好多少。"
     },
     {
       "id": "paired-comparison-scale",
@@ -56127,7 +56352,10 @@
       "pitfalls_en": "Proposing ambiguous hypotheses or inventing ad hoc hypotheses to protect the theory when experiments contradict it; confusing falsifiability (the logical possibility of being shown wrong) with a theory that has been shown to be false; treating the absence of refuting evidence as absolute proof of a theory (the theory only stands provisionally). Also consider the Duhem-Quine critique: when data contradict a prediction, the fault may lie in an auxiliary hypothesis rather than in the main theory.",
       "paradigm_debates": "Popper phản đối nguyên lý kiểm chứng (verificationism) của nhóm Vienna Circle: theo ông, lý thuyết giải thích được mọi kết quả và không thể bị bác bỏ, như phân tâm học của Freud, thì không phải khoa học. Tranh luận với Kuhn xoay quanh câu hỏi khoa học tiến bộ nhờ bác bỏ có lý lẽ hay qua các cuộc thay đổi hệ hình mang tính lịch sử và xã hội.",
       "paradigm_debates_en": "Popper opposed the Vienna Circle's verificationism: in his view, a theory that explains every outcome and cannot be refuted, such as Freud's psychoanalysis, is not science. His debate with Kuhn concerns whether science progresses through reasoned refutation or through paradigm shifts shaped by history and society.",
-      "paradigm_debates_zh": "波普尔反对维也纳学派的证实原则（verificationism）：在他看来，能够解释一切结果而无法被反驳的理论（如弗洛伊德的精神分析）不属于科学。他与库恩的争论在于：科学是通过理性反驳而进步，还是通过受历史与社会因素影响的范式转移而进步。"
+      "paradigm_debates_zh": "波普尔反对维也纳学派的证实原则（verificationism）：在他看来，能够解释一切结果而无法被反驳的理论（如弗洛伊德的精神分析）不属于科学。他与库恩的争论在于：科学是通过理性反驳而进步，还是通过受历史与社会因素影响的范式转移而进步。",
+      "example": "\"Giảm giá 20% sẽ làm số đơn hàng trong tháng tăng\" là phát biểu có thể bác bỏ: nếu đơn hàng không tăng thì nó sai. \"Chiến dịch sẽ thành công nếu khách hàng thật sự sẵn sàng\" thì không, vì thất bại nào cũng có thể giải thích là khách chưa sẵn sàng. Theo Popper, chỉ phát biểu đầu tiên có tính khoa học.",
+      "example_en": "\"A 20% discount will increase the number of orders this month\" can be refuted: if orders do not rise, it is wrong. \"The campaign will succeed if customers are truly ready\" cannot, because any failure can be explained by saying they were not ready. By Popper's criterion, only the first statement is scientific.",
+      "example_zh": "“打八折会使本月订单增加”是可以被证伪的：如果订单没有增加，它就是错的。“只要顾客真正准备好，活动就会成功”则不然，因为任何失败都可以解释为顾客尚未准备好。按波普尔的标准，只有前一个陈述是科学的。"
     },
     {
       "id": "population-intervention-comparison-outcome",
@@ -57561,7 +57789,10 @@
       ],
       "operational_mechanism_en": "1. Key improvements: Full search strategies should be reported for all databases; describe in detail how the two reviewers worked independently; clear requirements on sharing analysis code and extracted data files. 2. Includes a new 3-phase PRISMA 2020 Flow Diagram that separates records identified through databases from other sources (websites, organisations).",
       "benchmarks_en": "The current leading reporting standard for systematic reviews. Systematic reviews submitted from 2021 onwards should cite PRISMA 2020 instead of the old 2009 version.",
-      "pitfalls_en": "Reviewer trap: Still using the PRISMA 2009 flow diagram or the old checklist in new manuscripts submitted in 2024-2026; reviewers will ask for the whole reporting structure to be updated to PRISMA 2020."
+      "pitfalls_en": "Reviewer trap: Still using the PRISMA 2009 flow diagram or the old checklist in new manuscripts submitted in 2024-2026; reviewers will ask for the whole reporting structure to be updated to PRISMA 2020.",
+      "example": "Một tổng quan hệ thống về AI trong giáo dục tìm được 1240 bản ghi, bỏ 240 bản trùng và sàng lọc 1000 tiêu đề, tóm tắt. Có 880 bản bị loại, 120 bài được đọc toàn văn và cuối cùng 35 bài được đưa vào. Sơ đồ PRISMA 2020 trình bày từng con số này, kèm lý do loại 85 bài ở bước đọc toàn văn.",
+      "example_en": "A systematic review on AI in education finds 1,240 records, removes 240 duplicates and screens 1,000 titles and abstracts. It excludes 880, reads 120 papers in full and finally includes 35. The PRISMA 2020 flow diagram reports each of these numbers, along with the reasons for excluding 85 papers at the full-text stage.",
+      "example_zh": "一篇关于教育中人工智能的系统综述检索到1240条记录，去除240条重复记录，筛查1000条标题和摘要。其中排除880条，全文阅读120篇，最终纳入35篇。PRISMA 2020流程图列出每一个数字，并说明全文阶段排除85篇的理由。"
     },
     {
       "id": "prisma-flow-diagram",
@@ -57669,7 +57900,10 @@
       ],
       "operational_mechanism_en": "Includes 4 basic techniques: (1) Simple Random Sampling (SRS); (2) Systematic Sampling; (3) Stratified Sampling; (4) Cluster Sampling / Multistage Sampling. It requires a complete sampling frame that lists the units of the population (or, in multistage designs, the units at each stage).",
       "benchmarks_en": "The mathematical basis for design-based statistical inference and the usual assumption behind parametric inferential statistics; Allows accurate calculation of the Standard Error, Confidence Intervals and the Design Effect (deff); A response rate of at least 60-70% is a common target to limit non-response bias.",
-      "pitfalls_en": "An incomplete or outdated sampling frame (coverage error) excludes part of the population; confusing probability random sampling with haphazard / convenience sampling (such as handing out questionnaires to passers-by); not computing sampling weights when selection rates differ across strata."
+      "pitfalls_en": "An incomplete or outdated sampling frame (coverage error) excludes part of the population; confusing probability random sampling with haphazard / convenience sampling (such as handing out questionnaires to passers-by); not computing sampling weights when selection rates differ across strata.",
+      "example": "Trường có danh sách 5000 sinh viên, gồm 3000 nữ và 2000 nam. Bạn rút ngẫu nhiên 300 nữ và 200 nam, nên mỗi sinh viên đều có xác suất được chọn là 10%. Vì biết trước xác suất này, bạn có thể tính sai số chọn mẫu. Đăng đường dẫn khảo sát lên trang của trường thì không tính được như vậy, vì không biết ai có cơ hội tham gia.",
+      "example_en": "A university has a list of 5,000 students, 3,000 women and 2,000 men. You draw 300 women and 200 men at random, so every student has a 10% chance of being selected. Because this probability is known, you can calculate the sampling error. Posting a survey link on the university's page does not allow this, since nobody knows who had a chance to take part.",
+      "example_zh": "学校有5000名学生的名单，其中女生3000人、男生2000人。你随机抽取300名女生和200名男生，因此每名学生被选中的概率都是10%。由于概率已知，可以计算抽样误差。若只是在学校主页上发布问卷链接，就无法这样计算，因为不知道谁有机会参加。"
     },
     {
       "id": "probes",
@@ -58643,7 +58877,10 @@
       ],
       "operational_mechanism_en": "Follow the model scripts closely: For quantitative research: 'The purpose of this experimental/survey study is to test the theory of [Theory X] that explains the relationship between [Independent variable] and [Dependent variable], controlling for [Control variables], for [Participants] at [Research site]'; For qualitative research: 'The purpose of this phenomenological/ethnographic study is to explore/understand [Central phenomenon] for [Participants] at [Context]'.",
       "benchmarks_en": "The paragraph opens directly with the standard signal phrase: 'The purpose of this study is...'; Name the research design accurately; Use neutral action verbs (for qualitative research: explore, describe; for quantitative research: test, compare).",
-      "pitfalls_en": "Using biased verbs or verbs that presuppose the result in qualitative research (such as 'prove that...', 'show that ... is right'); leaving out the research site or the participants; writing a purpose statement so long and complex that readers cannot identify the main independent and dependent variables."
+      "pitfalls_en": "Using biased verbs or verbs that presuppose the result in qualitative research (such as 'prove that...', 'show that ... is right'); leaving out the research site or the participants; writing a purpose statement so long and complex that readers cannot identify the main independent and dependent variables.",
+      "example": "\"Mục đích của nghiên cứu khảo sát này là kiểm định ảnh hưởng của chất lượng dịch vụ (biến độc lập) đến lòng trung thành (biến phụ thuộc) của khách hàng siêu thị tại Cần Thơ.\" Chỉ một câu đã cho người đọc biết loại nghiên cứu, các biến, mối quan hệ cần kiểm định, đối tượng và địa điểm.",
+      "example_en": "\"The purpose of this survey study is to test the effect of service quality (independent variable) on loyalty (dependent variable) among supermarket customers in Can Tho.\" One sentence tells the reader the type of study, the variables, the relationship to be tested, the participants and the place.",
+      "example_zh": "“本调查研究的目的是检验服务质量（自变量）对芹苴市超市顾客忠诚度（因变量）的影响。”仅一句话，读者就能知道研究类型、变量、待检验的关系、研究对象和地点。"
     },
     {
       "id": "qualitative-codebook",
@@ -58893,7 +59130,10 @@
       ],
       "operational_mechanism_en": "Uses an open and highly flexible Interview Guide. The interview unfolds as a 'conversation with a purpose', combining main open questions, probes, and active listening. Interviews are audio-recorded and transcribed verbatim to support thematic analysis.",
       "benchmarks_en": "Follow the principle of data saturation (no new themes arise over 2-3 consecutive interviews); carry out member checking / participant validation; comply with research ethics standards on informed consent.",
-      "pitfalls_en": "Turning a qualitative interview into a quantitative survey questionnaire read aloud (asking closed Yes/No questions); the interviewer talking too much or imposing personal prejudice on the participant's answers; careless transcription that omits intonation, emotion or meaningful pauses."
+      "pitfalls_en": "Turning a qualitative interview into a quantitative survey questionnaire read aloud (asking closed Yes/No questions); the interviewer talking too much or imposing personal prejudice on the participant's answers; careless transcription that omits intonation, emotion or meaningful pauses.",
+      "example": "Thay vì hỏi \"Bạn có hài lòng với việc làm từ xa không?\", người phỏng vấn nói: \"Hãy kể về một ngày làm việc ở nhà gần đây của bạn.\" Người tham gia nhắc đến việc ăn trưa trước màn hình. Người phỏng vấn hỏi tiếp: \"Điều đó bắt đầu từ khi nào?\" Câu hỏi mở và câu hỏi nối tiếp giúp lộ ra những điều không có trong danh sách câu hỏi ban đầu.",
+      "example_en": "Instead of asking \"Are you satisfied with remote work?\", the interviewer says: \"Tell me about a recent working day at home.\" The participant mentions eating lunch in front of the screen. The interviewer follows up: \"When did that start?\" Open questions and follow-ups bring out things that were not on the original question list.",
+      "example_zh": "访谈者没有问“你对远程工作满意吗？”，而是说：“请讲讲你最近在家工作的一天。”参与者提到自己对着屏幕吃午饭。访谈者追问：“这是从什么时候开始的？”开放式问题和追问能引出原先问题清单上没有的内容。"
     },
     {
       "id": "qualitative-observation",
@@ -59094,7 +59334,10 @@
       ],
       "operational_mechanism_en": "The researcher is the 'key instrument' of data collection (researcher as key instrument). The process is flexible and follows an emergent design, with 5 main traditions: Narrative research, Phenomenology, Grounded Theory, Ethnography, and Case Study.",
       "benchmarks_en": "Meet the standards of Trustworthiness (Credibility, Transferability, Dependability, Confirmability); reach data saturation; practise reflexivity and state the researcher's positionality.",
-      "pitfalls_en": "Viewing qualitative research as 'unfinished quantitative research' or imposing mechanical measurement standards on qualitative data; lacking methodological rigour, so that the paper stops at journalistic surface description; not being transparent about the coding and analysis process."
+      "pitfalls_en": "Viewing qualitative research as 'unfinished quantitative research' or imposing mechanical measurement standards on qualitative data; lacking methodological rigour, so that the paper stops at journalistic surface description; not being transparent about the coding and analysis process.",
+      "example": "Một khoa muốn hiểu vì sao sinh viên năm nhất ngại đặt câu hỏi trong lớp. Nhà nghiên cứu phỏng vấn sâu 14 sinh viên và dự giờ 6 buổi học. Họ phát hiện nhiều bạn sợ bị coi là \"chưa đọc bài\" hơn là sợ giảng viên. Kết quả là một cách hiểu về trải nghiệm của sinh viên, không phải là tỷ lệ phần trăm.",
+      "example_en": "A department wants to understand why first-year students hesitate to ask questions in class. The researcher interviews 14 students in depth and observes 6 classes. They discover that many fear looking as if they \"haven't done the reading\" more than they fear the lecturer. The result is an understanding of students' experience, not a percentage.",
+      "example_zh": "某系想了解一年级学生为何不愿在课堂上提问。研究者深度访谈了14名学生，并旁听6堂课，发现许多人更怕被认为“没有预习”，而不是怕老师。研究得到的是对学生经历的理解，而不是一个百分比。"
     },
     {
       "id": "qualitative-sub-questions",
@@ -59487,7 +59730,10 @@
       ],
       "operational_mechanism_en": "A deductive linear process: Literature review -> Identify the gap -> State hypotheses -> Operationalise the scales -> Probability sampling -> Collect empirical data -> Multivariate analysis (CFA, SEM, Regression) -> Conclude how far the evidence supports the theory.",
       "benchmarks_en": "Meet the 4 pillars of validity of Shadish et al. (2002): Statistical conclusion validity, Internal validity, Construct validity and External validity; Reach adequate statistical power (Statistical power >= 0.80).",
-      "pitfalls_en": "Confusing a mere statistical correlation with a genuine causal relationship; running complex statistical models on poorly measured data ('garbage in, garbage out'); ignoring tests of the distributional assumptions."
+      "pitfalls_en": "Confusing a mere statistical correlation with a genuine causal relationship; running complex statistical models on poorly measured data ('garbage in, garbage out'); ignoring tests of the distributional assumptions.",
+      "example": "Giả thuyết: sinh viên ngủ nhiều hơn có điểm trung bình cao hơn. Nhà nghiên cứu đo số giờ ngủ và điểm của 400 sinh viên được chọn ngẫu nhiên, rồi được tương quan r = 0.24, p < 0.001. Kết quả ủng hộ giả thuyết về mối liên hệ. Vì đây là khảo sát, không phải thí nghiệm, nó chưa chứng minh ngủ nhiều làm điểm tăng.",
+      "example_en": "The hypothesis is that students who sleep more have higher grade averages. The researcher measures the sleep hours and grades of 400 randomly selected students and finds a correlation of r = 0.24, p < 0.001. The result supports the hypothesised association. Because this is a survey and not an experiment, it does not prove that more sleep raises grades.",
+      "example_zh": "假设：睡眠较多的学生平均成绩更高。研究者测量400名随机抽取的学生的睡眠时数和成绩，得到相关系数r = 0.24，p < 0.001。结果支持两者存在关联的假设。由于这是调查而非实验，它并不能证明多睡会提高成绩。"
     },
     {
       "id": "quantitative-research-questions",
@@ -59697,7 +59943,10 @@
       ],
       "operational_mechanism_en": "The classic designs are: (1) Non-equivalent control group design with pretest-posttest measurement; (2) Interrupted time-series design; (3) Regression discontinuity design (RDD). Researchers should use statistical adjustment (Propensity Score Matching, Difference-in-Differences) to control for selection bias.\n\nNotation for two common designs:\n• Non-Equivalent Pretest-Posttest Design (NR - O1 - X - O2 and NR - O3 - - - O4): O1 and O3 should be measured as a basis for adjusting initial selection bias.\n• Interrupted Time-Series (O1 O2 O3 O4 - X - O5 O6 O7 O8): Repeated measurement many times before and after a policy event to rule out natural trends.",
       "benchmarks_en": "Systematically assess and rule out the 8 threats to internal validity listed by Campbell & Stanley (History, Maturation, Testing, Instrumentation, Regression, Selection, Mortality, Selection interactions); measure the outcome at several time points before the treatment to support parallel trends.\n\n• Provide evidence for the Parallel trends assumption before the intervention when DiD is used.\n• Examine and justify the evidence that rules out Rival hypotheses.",
-      "pitfalls_en": "Rushing to a causal conclusion without controlling for initial selection bias between the two groups; ignoring regression to the mean when the treated group was chosen because of extreme scores; not checking for historical events that occurred at the same time as the treatment (history threat)."
+      "pitfalls_en": "Rushing to a causal conclusion without controlling for initial selection bias between the two groups; ignoring regression to the mean when the treated group was chosen because of extreme scores; not checking for historical events that occurred at the same time as the treatment (history threat).",
+      "example": "Một trường áp dụng phương pháp lớp học đảo ngược cho lớp A và giữ cách dạy cũ ở lớp B. Sinh viên đã được xếp lớp từ trước nên không thể chia ngẫu nhiên. Nhà nghiên cứu đo điểm đầu kỳ của cả hai lớp, rồi so sánh điểm cuối kỳ có tính đến điểm đầu kỳ. Khác biệt có sẵn giữa hai lớp vẫn là một hạn chế cần nêu rõ.",
+      "example_en": "A university uses the flipped classroom in class A and keeps the old teaching method in class B. Students were already assigned to classes, so random assignment is not possible. The researcher measures both classes at the start of term, then compares final scores while taking the starting scores into account. Pre-existing differences between the classes remain a limitation that needs to be stated.",
+      "example_zh": "某校在A班采用翻转课堂，B班沿用原来的教学方式。学生早已分好班，无法随机分配。研究者在学期初测量两个班，期末比较成绩时把初始成绩考虑在内。两个班原有的差异仍是一个需要说明的局限。"
     },
     {
       "id": "quasi-maximum-likelihood-estimation",
@@ -60066,7 +60315,10 @@
       "domain_tags_zh": [
         "研究方法论",
         "研究设计"
-      ]
+      ],
+      "example": "Mô hình dự báo giá thuê phòng trọ từ diện tích và khoảng cách đến trường có R² = 0.62. Nghĩa là hai biến này giải thích 62% mức biến thiên của giá thuê trong mẫu, 38% còn lại do những thứ khác như nội thất, an ninh. Thêm bất kỳ biến nào, kể cả số nhà, R² cũng không giảm, nên khi so sánh các mô hình nên xem R² hiệu chỉnh.",
+      "example_en": "A model predicting room rent from floor area and distance to campus has R² = 0.62. The two variables explain 62% of the variation in rent in the sample; the remaining 38% comes from other things such as furniture and security. Adding any variable, even the house number, never lowers R², so use adjusted R² when comparing models.",
+      "example_zh": "一个用面积和到学校的距离预测房租的模型，R² = 0.62。这表示两个变量解释了样本中房租变异的62%，其余38%来自家具、治安等其他因素。加入任何变量，哪怕是门牌号，R²都不会下降，因此比较模型时应看调整后R²。"
     },
     {
       "id": "ramsey-reset-test",
@@ -60340,7 +60592,10 @@
       ],
       "operational_mechanism_en": "Steps: Define the target population -> Build a sampling frame without duplicates -> Give each element an identification number -> Use a pseudorandom number generator (with a fixed seed) to draw n elements. Distinguish random sampling with replacement from sampling without replacement.",
       "benchmarks_en": "Ensures unbiased statistical representation in expectation (unbiased representation); Provides a sound basis for using the Central Limit Theorem and statistical inference about the population; Report the full sample size formula based on the margin of error and confidence level.",
-      "pitfalls_en": "Confusing random sampling (how a representative sample is chosen) with random assignment (how treatment/control groups are formed in an experiment); using an outdated or incomplete sampling frame (coverage error); confusing haphazard convenience sampling in the street with scientific random sampling."
+      "pitfalls_en": "Confusing random sampling (how a representative sample is chosen) with random assignment (how treatment/control groups are formed in an experiment); using an outdated or incomplete sampling frame (coverage error); confusing haphazard convenience sampling in the street with scientific random sampling.",
+      "example": "Từ danh sách 6000 khách hàng được đánh số, bạn dùng phần mềm sinh ra 300 số ngẫu nhiên không trùng nhau. Mỗi khách có cơ hội được chọn như nhau, 300 / 6000 = 5%. Chọn 300 người bước vào cửa hàng sáng thứ Hai thì không phải là chọn mẫu ngẫu nhiên, vì người đi làm giờ hành chính gần như không có cơ hội được chọn.",
+      "example_en": "From a numbered list of 6,000 customers, you use software to generate 300 different random numbers. Each customer has the same chance of selection, 300 / 6,000 = 5%. Picking the first 300 people who walk into the shop on Monday morning is not random sampling, because people who work office hours have almost no chance of being chosen.",
+      "example_zh": "你有一份编号的6000名顾客名单，用软件生成300个不重复的随机数。每位顾客被选中的机会相同，即300 / 6000 = 5%。若选择周一上午走进店里的300人，就不是随机抽样，因为朝九晚五的上班族几乎没有机会被选中。"
     },
     {
       "id": "random-slope-model",
@@ -61660,7 +61915,10 @@
         "研究设计（Creswell）"
       ],
       "benchmarks_en": "Standard thresholds: Cronbach's Alpha (α) ≥ 0.70 (exploratory research may accept ≥ 0.60; confirmatory research requires ≥ 0.70 - 0.80); Composite Reliability (CR) ≥ 0.70; Rho_A in PLS-SEM ≥ 0.70; Cohen's Kappa for inter-rater agreement ≥ 0.61 (good) and ≥ 0.81 (very good). Note: α > 0.95 usually warns of item redundancy.",
-      "pitfalls_en": "Critical academic trap: Equating reliability with validity: a scale can be highly reliable but worthless if it measures the wrong construct; deleting items indiscriminately only to raise Cronbach's alpha, which weakens the scale's content coverage."
+      "pitfalls_en": "Critical academic trap: Equating reliability with validity: a scale can be highly reliable but worthless if it measures the wrong construct; deleting items indiscriminately only to raise Cronbach's alpha, which weakens the scale's content coverage.",
+      "example": "Một chiếc cân cho ba kết quả 60.1, 60.0 và 60.1 kg khi cân cùng một người ba lần: cân này có độ tin cậy cao. Nhưng nếu người đó thật sự nặng 65 kg thì cân vẫn sai, tức là không có độ giá trị. Thang đo trong khảo sát cũng vậy: trả lời ổn định chưa có nghĩa là đo đúng khái niệm cần đo.",
+      "example_en": "A scale gives 60.1, 60.0 and 60.1 kg when the same person steps on it three times: it is highly reliable. But if that person really weighs 65 kg, the scale is still wrong, meaning it is not valid. Survey scales are the same: stable answers do not guarantee that you are measuring the intended construct.",
+      "example_zh": "同一个人在一台秤上称三次，结果为60.1、60.0和60.1公斤：这台秤信度很高。但如果这个人实际体重为65公斤，秤仍然是错的，也就是缺乏效度。调查量表也是如此：回答稳定，并不意味着测到了想测的构念。"
     },
     {
       "id": "repeated-measures-anova",
@@ -62189,7 +62447,10 @@
         "研究设计"
       ],
       "benchmarks_en": "The FINER and PICOT criteria: A high-quality research question must meet FINER (Feasible, Interesting, Novel, Ethical, Relevant). For intervention studies, apply the PICOT framework (Population, Intervention, Comparison, Outcome, Time). It must translate smoothly into hypotheses (for quantitative research) or interview topics (for qualitative research).",
-      "pitfalls_en": "Critical academic trap: Asking closed Yes/No questions; asking questions that are too broad or too narrow for a study to be designed; asking purely moral questions that cannot be examined with empirical data."
+      "pitfalls_en": "Critical academic trap: Asking closed Yes/No questions; asking questions that are too broad or too narrow for a study to be designed; asking purely moral questions that cannot be examined with empirical data.",
+      "example": "\"Mạng xã hội ảnh hưởng thế nào đến giới trẻ?\" quá rộng để nghiên cứu. Câu sau rõ hơn: \"Thời gian dùng TikTok mỗi ngày có liên quan đến chất lượng giấc ngủ của sinh viên đại học tại Thành phố Hồ Chí Minh hay không?\" Câu này nêu rõ biến số, đối tượng, địa điểm, và có thể trả lời bằng dữ liệu.",
+      "example_en": "\"How does social media affect young people?\" is too broad to study. A clearer version is: \"Is daily time spent on TikTok related to sleep quality among university students in Ho Chi Minh City?\" It names the variables, the participants and the place, and it can be answered with data.",
+      "example_zh": "“社交媒体如何影响年轻人？”过于宽泛，难以研究。更清楚的表述是：“胡志明市大学生每天使用TikTok的时间与睡眠质量是否有关？”这个问题明确了变量、对象和地点，并且可以用数据回答。"
     },
     {
       "id": "researcher-control-of-variables",
@@ -63927,7 +64188,10 @@
       ],
       "operational_mechanism_en": "1. Determine the measurement rule of the research variable:\n - Does it classify cases into groups? (Nominal).\n - Do the groups have a natural logical order? (Ordinal).\n - Are the distances between numerical units equal? (Interval).\n - Does the 0 point mean complete absence of the attribute? (Ratio).\n2. Choose a compatible measure of central tendency:\n - Nominal: Mode.\n - Ordinal: Median.\n - Interval: Arithmetic Mean.\n - Ratio: All of them, including the Geometric Mean and the Harmonic Mean.\n3. Choose a valid statistical test:\n - Qualitative scales (Nominal, Ordinal): Non-parametric tests (χ², Mann-Whitney, Kruskal-Wallis, Spearman ρ).\n - Quantitative scales (Interval, Ratio): Parametric tests (Pearson r, OLS regression, ANOVA, SEM, time series analysis).\n4. Apply data transformations that respect the invariance of the scale.",
       "benchmarks_en": "1. Cumulative information principle: A higher-level scale always has all the properties of the lower-level scales (Ratio ⊃ Interval ⊃ Ordinal ⊃ Nominal). Data can be downgraded from Ratio to Nominal, but can never be upgraded back without collecting more information.\n2. Validity of ratio statements: The statement 'A is twice B' is scientifically valid only on a Ratio scale.\n3. Stevens' golden rule: The conclusion of the statistical test applied must be invariant under the admissible transformations of the scale.",
-      "pitfalls_en": "1. Applying parametric operations to an ordinal scale (Stevens' Violation): Using means and standard deviations for ordinal variables, or for nominal variables coded as numbers, is a methodological error that Q1 reviewers often reject.\n2. Treating the 0 point of an Interval Scale as an absolute origin: 0°C is not the complete absence of temperature, and an IQ score of 0 does not mean no intelligence at all. Inferring ratios on an interval scale is an algebraic fallacy.\n3. Applying Stevens' classification mechanically in the age of data science (Lord's Football Numbers Paradox): Frederic Lord (1953) pointed out that numbers do not know which scale they came from; parametric techniques applied to ordinal data can still give quite robust results in practice if the distribution is approximately symmetric."
+      "pitfalls_en": "1. Applying parametric operations to an ordinal scale (Stevens' Violation): Using means and standard deviations for ordinal variables, or for nominal variables coded as numbers, is a methodological error that Q1 reviewers often reject.\n2. Treating the 0 point of an Interval Scale as an absolute origin: 0°C is not the complete absence of temperature, and an IQ score of 0 does not mean no intelligence at all. Inferring ratios on an interval scale is an algebraic fallacy.\n3. Applying Stevens' classification mechanically in the age of data science (Lord's Football Numbers Paradox): Frederic Lord (1953) pointed out that numbers do not know which scale they came from; parametric techniques applied to ordinal data can still give quite robust results in practice if the distribution is approximately symmetric.",
+      "example": "Trong một khảo sát khách hàng: \"phương thức thanh toán\" là thang định danh, chỉ đếm được; \"hạng thành viên: bạc, vàng, kim cương\" là thang thứ bậc, xếp được thứ tự; \"năm sinh\" là thang khoảng, trừ được cho nhau; \"số tiền đã chi\" là thang tỷ lệ, có số 0 thật nên nói được \"gấp đôi\". Loại thang đo quyết định phép thống kê nào phù hợp.",
+      "example_en": "In a customer survey, \"payment method\" is nominal and can only be counted; \"membership tier: silver, gold, diamond\" is ordinal and can be ranked; \"year of birth\" is interval and can be subtracted; \"amount spent\" is ratio, with a true zero, so \"twice as much\" makes sense. The type of scale decides which statistics are appropriate.",
+      "example_zh": "在一份顾客调查中，“支付方式”是名义尺度，只能计数；“会员等级：银、金、钻石”是顺序尺度，可以排序；“出生年份”是等距尺度，可以相减；“消费金额”是比率尺度，有真正的零点，因此可以说“两倍”。尺度类型决定适用哪些统计方法。"
     },
     {
       "id": "scale-free-network-model-barabasi-albert",
@@ -64757,7 +65021,10 @@
       ],
       "operational_mechanism_en": "5 integration techniques following Strauss & Corbin (1998): (1) Writing the Storyline that describes the overall picture; (2) Moving from a descriptive story to an abstract theoretical one and identifying the Core Category; (3) Linking subsidiary categories to the core category through the paradigm model; (4) Checking the robustness of the relationships against the data (validating relationships against data); (5) Filling in poorly developed categories that need further work.",
       "benchmarks_en": "• Criteria for identifying the Core Category: It should meet Strauss's 6 criteria: (1) It is central and can be related to all major categories; (2) It appears frequently in the data; (3) The links form easily and are not forced; (4) Its name is sufficiently abstract; (5) It can explain deviant cases as well; (6) It has strong potential for theoretical generalisation.\n• Complete the Integrated Theoretical Model: Always present an overall theoretical diagram that ties the whole study together.\n• Reach full theoretical saturation around the core category.",
-      "pitfalls_en": "• Choosing more than one core category: Trying to keep 2-3 parallel central concepts disperses the study and loses the convergence and sharpness of a single theory.\n• Choosing a category that is too narrow or purely descriptive: Making a minor theme the core category leaves it unable to encompass the other complex dynamics.\n• Stopping at axial coding and skipping selective coding: Reporting many separate axial diagrams without integrating them into one unified theoretical model."
+      "pitfalls_en": "• Choosing more than one core category: Trying to keep 2-3 parallel central concepts disperses the study and loses the convergence and sharpness of a single theory.\n• Choosing a category that is too narrow or purely descriptive: Making a minor theme the core category leaves it unable to encompass the other complex dynamics.\n• Stopping at axial coding and skipping selective coding: Reporting many separate axial diagrams without integrating them into one unified theoretical model.",
+      "example": "Nghiên cứu về người khởi nghiệp thất bại có bốn nhóm khái niệm: \"giấu gia đình\", \"đổi cách kể về thất bại\", \"tìm người cùng cảnh\" và \"bắt đầu nhỏ lại\". Ở bước mã hóa chọn lọc, bạn chọn \"khôi phục hình ảnh bản thân\" làm phạm trù cốt lõi, vì nó giải thích được cả bốn nhóm, rồi viết lại toàn bộ câu chuyện xoay quanh phạm trù này.",
+      "example_en": "A study of failed entrepreneurs has four categories: \"hiding it from family\", \"retelling the failure\", \"finding others in the same situation\" and \"starting again smaller\". In selective coding you choose \"restoring one's self-image\" as the core category, because it explains all four, and then rewrite the whole account around it.",
+      "example_zh": "一项关于创业失败者的研究得到四个范畴：“瞒着家人”“重新讲述失败”“寻找同路人”和“从小处重新开始”。在选择性编码阶段，你选定“修复自我形象”为核心范畴，因为它能解释全部四个范畴，然后围绕它重写整个故事线。"
     },
     {
       "id": "self-determination-theory-sdt",
@@ -64956,7 +65223,10 @@
         "结构方程模型"
       ],
       "benchmarks_en": "International two-step assessment procedure (2 steps; Hair et al., 2022): Step 1: Reflective measurement model (Outer loadings ≥ 0.708, Cronbach's α ≥ 0.70, CR ≥ 0.70, AVE ≥ 0.50, HTMT ≤ 0.85 or 0.90); Step 2: Structural model (inner VIF < 3.0, t-values from the Bootstrap with 5,000 or 10,000 resamples, R^2, effect size f^2, and out-of-sample predictive power Q^2_predict).\n\n• Discriminant validity: HTMT < 0.85 (strict) or < 0.90 (conceptually close constructs).\n• Out-of-sample prediction: PLSpredict RMSE lower than the linear model (LM) benchmark for most indicators.",
-      "pitfalls_en": "Critical academic trap: Overusing PLS-SEM merely because of a 'small sample' without justifying a predictive aim or a formative model; reporting CB-SEM fit indices (CFI, TLI, RMSEA) for PLS-SEM; skipping the HTMT test of discriminant validity.\n\n• Justifying PLS-SEM solely on small sample size or non-normality—without addressing causal-predictive goals or endogeneity (e.g., Gaussian Copula)—draws Q1 reviewer criticism."
+      "pitfalls_en": "Critical academic trap: Overusing PLS-SEM merely because of a 'small sample' without justifying a predictive aim or a formative model; reporting CB-SEM fit indices (CFI, TLI, RMSEA) for PLS-SEM; skipping the HTMT test of discriminant validity.\n\n• Justifying PLS-SEM solely on small sample size or non-normality—without addressing causal-predictive goals or endogeneity (e.g., Gaussian Copula)—draws Q1 reviewer criticism.",
+      "example": "Bạn muốn dự báo ý định mua lại từ chất lượng dịch vụ, niềm tin và sự hài lòng, mỗi khái niệm đo bằng 3 đến 5 câu hỏi, với 210 phiếu trả lời. Dùng SmartPLS, bạn kiểm tra mô hình đo lường trước, rồi mới đọc hệ số đường dẫn, R² và khả năng dự báo ngoài mẫu (PLSpredict). Cách này phù hợp vì mục tiêu chính là dự báo.",
+      "example_en": "You want to predict repurchase intention from service quality, trust and satisfaction, each measured with 3 to 5 questions, using 210 responses. In SmartPLS you first check the measurement model, and only then read the path coefficients, R² and out-of-sample predictive power (PLSpredict). The method fits because prediction is the main aim.",
+      "example_zh": "你希望用服务质量、信任和满意度预测再购意愿，每个构念用3至5个题项测量，共210份答卷。在SmartPLS中，先检验测量模型，再解读路径系数、R²和样本外预测能力（PLSpredict）。由于主要目的是预测，这一方法较为合适。"
     },
     {
       "id": "semantic-differential-scale",
@@ -65683,7 +65953,10 @@
         "正态性诊断"
       ],
       "benchmarks_en": "Decision rule: The null hypothesis H_0 is that the data follow a normal distribution. If the p-value > 0.05, H_0 is not rejected (the data are consistent with normality); if p < 0.05, the data depart from normality. It is best used for samples of N from 3 to 2,000; with N > 2,000, the test becomes too sensitive (even tiny, unimportant departures give p < 0.05).",
-      "pitfalls_en": "Critical academic trap: Applying Shapiro-Wilk to large samples (N > 5,000) and switching to non-parametric tests only because p < 0.05 (by the Central Limit Theorem, CLT, the sampling distribution of the mean is still approximately normal); relying blindly on the p-value without checking the Q-Q plot and Skewness/Kurtosis (within [-1, +1] or [-2, +2])."
+      "pitfalls_en": "Critical academic trap: Applying Shapiro-Wilk to large samples (N > 5,000) and switching to non-parametric tests only because p < 0.05 (by the Central Limit Theorem, CLT, the sampling distribution of the mean is still approximately normal); relying blindly on the p-value without checking the Q-Q plot and Skewness/Kurtosis (within [-1, +1] or [-2, +2]).",
+      "example": "Trước khi chạy kiểm định t cho hai nhóm độc lập, mỗi nhóm 25 người, bạn kiểm tra tính chuẩn trong từng nhóm. Nhóm A có W = 0.97, p = 0.62: chưa có bằng chứng lệch khỏi phân phối chuẩn. Nhóm B có W = 0.88, p = 0.007: dữ liệu lệch chuẩn. Bạn xem thêm đồ thị Q-Q và cân nhắc dùng kiểm định Mann-Whitney U.",
+      "example_en": "Before running an independent t-test on two groups of 25, you check normality within each group. Group A gives W = 0.97, p = 0.62: no evidence of departure from normality. Group B gives W = 0.88, p = 0.007: the data depart from normality. You also look at the Q-Q plot and consider the Mann-Whitney U test instead.",
+      "example_zh": "在对两组各25人的数据做独立样本t检验之前，你分别检查各组的正态性。A组W = 0.97，p = 0.62：没有证据表明偏离正态分布。B组W = 0.88，p = 0.007：数据偏离正态。你再查看Q-Q图，并考虑改用Mann-Whitney U检验。"
     },
     {
       "id": "shapley-additive-explanations",
@@ -66458,7 +66731,10 @@
       ],
       "operational_mechanism_en": "Procedure: (1) Identify and recruit initial 'seeds' with diverse social networks; (2) Collect data by interviewing participants; (3) Ask participants to refer 1-3 other individuals who meet the criteria; (4) Check the independence and diversity of the links to avoid circling within one closed group of friends (homophily bias); (5) Repeat until information saturation is reached.",
       "benchmarks_en": "• Diversity of initial seeds (Multiple Seeds Diversity): Start from at least 3-5 independent seeds who do not know each other to avoid network bias.\n• Referral Chain Tracking: Keep a referral genealogy (sociogram / referral tree) that shows the depth of each chain.\n• Confidentiality and voluntariness: The person referred should make contact themselves, or the referrer must ask permission before passing on contact details.",
-      "pitfalls_en": "• Network homogeneity bias (Homophily / Bubble bias): The sample reflects only one group of like-minded friends or colleagues and misses other segments of the population.\n• Single-seed trap: The whole sample originates from 1 person, which seriously distorts the perspective of the data.\n• Misuse for accessible populations: Using snowball sampling for ordinary students or office workers out of convenience rather than because the population is hidden."
+      "pitfalls_en": "• Network homogeneity bias (Homophily / Bubble bias): The sample reflects only one group of like-minded friends or colleagues and misses other segments of the population.\n• Single-seed trap: The whole sample originates from 1 person, which seriously distorts the perspective of the data.\n• Misuse for accessible populations: Using snowball sampling for ordinary students or office workers out of convenience rather than because the population is hidden.",
+      "example": "Không có danh sách nào về những người làm nghề mua hàng hộ từ nước ngoài. Nhà nghiên cứu bắt đầu với 3 người quen, sau mỗi buổi phỏng vấn nhờ họ giới thiệu thêm đồng nghiệp, và dần có 22 người tham gia. Vì họ thường giới thiệu người giống mình, nhà nghiên cứu bắt đầu từ nhiều mạng lưới khác nhau và không suy ra tỷ lệ cho toàn bộ nghề.",
+      "example_en": "There is no list of people who buy goods from abroad on behalf of others. The researcher starts with 3 acquaintances, asks each of them after the interview to introduce colleagues, and gradually reaches 22 participants. Because people tend to refer others like themselves, the researcher starts from several different networks and does not infer percentages for the whole trade.",
+      "example_zh": "海外代购从业者没有现成名单。研究者从3位熟人开始，每次访谈后请对方介绍同行，逐步找到22名参与者。由于人们往往介绍与自己相似的人，研究者从几个不同的人际网络入手，并且不据此推断整个行业的比例。"
     },
     {
       "id": "sobel-test-for-indirect-effects",
@@ -66658,7 +66934,10 @@
       ],
       "operational_mechanism_en": "Delroy Paulhus's (1984, 1991) two psychological components of SDR: (1) Self-Deceptive Enhancement (SDE): Respondents unconsciously and genuinely believe in an overly positive image of themselves; (2) Impression Management (IM): Respondents consciously lie or adjust their answers to make a good impression on the interviewer. Control measures: Use the Marlowe-Crowne Social Desirability Scale (MCSDS) or Paulhus's scale (BIDR); Guarantee complete anonymity; Use Indirect questioning or the Randomized Response Technique.",
       "benchmarks_en": "• Use a standardised short form: The 10- or 13-item short forms of the Marlowe-Crowne scale by Reynolds (1982) or Strahan & Gerbasi (1972).\n• Include SDR as a Control Variable: If the correlation between SDR and a study variable is statistically significant and not trivial (r > 0.20), control for SDR in the regression or SEM.\n• Use anonymous self-completion (Self-administered online surveys): This usually lowers SDR compared with face-to-face interviews.",
-      "pitfalls_en": "• Face-to-face surveys on sensitive topics: Interviewing people directly about fraud or tax evasion gives data that are heavily distorted by SDR.\n• Not checking SDR in CSR and ethics research: Claiming that consumers are 'willing to pay twice as much for environmentally friendly products' without controlling for SDR.\n• An SDR scale that is too long: Adding the original 33 Marlowe-Crowne items to an already long questionnaire tires participants."
+      "pitfalls_en": "• Face-to-face surveys on sensitive topics: Interviewing people directly about fraud or tax evasion gives data that are heavily distorted by SDR.\n• Not checking SDR in CSR and ethics research: Claiming that consumers are 'willing to pay twice as much for environmentally friendly products' without controlling for SDR.\n• An SDR scale that is too long: Adding the original 33 Marlowe-Crowne items to an already long questionnaire tires participants.",
+      "example": "Trong phỏng vấn trực tiếp, 85% người được hỏi nói họ luôn phân loại rác. Khi kiểm tra thùng rác của chính khu phố đó, chỉ khoảng 40% hộ có phân loại. Nhiều người đã trả lời theo điều họ cho là nên làm. Dùng bảng hỏi ẩn danh và câu hỏi trung tính như \"Tuần qua, bạn phân loại rác mấy ngày?\" giúp giảm thiên lệch này.",
+      "example_en": "In face-to-face interviews, 85% of people say they always sort their waste. A check of the bins in the same neighbourhood shows that only about 40% of households do. Many people gave the answer they thought was proper. Anonymous questionnaires and neutral questions such as \"On how many days last week did you sort your waste?\" help to reduce this bias.",
+      "example_zh": "在面对面访谈中，85%的受访者说自己总是做垃圾分类。检查同一社区的垃圾桶后发现，只有约40%的住户做到了。许多人给出的是他们认为应该给出的答案。采用匿名问卷和中性的问题，例如“上周你有几天做了垃圾分类？”，有助于减少这种偏差。"
     },
     {
       "id": "social-exchange-theory-blau-homans",
@@ -68749,7 +69028,10 @@
       "pitfalls_zh": "1. 逆概率谬误（Inverse Probability Fallacy）：将 p < 0.05 误解为“研究假设为真的概率达到 95%”；事实上 p 严格等于 P(Data | H0)，而非 P(H0 | Data)。\n2. 二分悬崖谬误（Dichotomous Cliff Fallacy）：将 p = 0.049 视作“已被证实的科学突破”，却将 p = 0.051 斥为“完全没有任何效应”。\n3. 混淆统计显著性与实际重要性：在超大样本数据集（N = 1,000,000）中，对毫无实际意义的微小效应报告极显著的 p 值（p < 0.0001）。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "example": "Giả thuyết không: hai tiêu đề email có tỷ lệ mở như nhau. Bạn chọn trước mức α = 0.05, gửi mỗi tiêu đề cho 1000 người và nhận được p = 0.01. Vì 0.01 < 0.05, bạn bác bỏ giả thuyết không. Kết quả này chưa cho biết mức chênh lệch có đáng để thay đổi chiến dịch hay không; muốn biết, cần xem thêm độ lớn của chênh lệch.",
+      "example_en": "The null hypothesis is that two email subject lines have the same open rate. You set α = 0.05 in advance, send each version to 1,000 people and obtain p = 0.01. Since 0.01 < 0.05, you reject the null hypothesis. This does not yet tell you whether the difference is worth changing the campaign for; for that you need to look at its size.",
+      "example_zh": "零假设是两个邮件标题的打开率相同。你事先设定α = 0.05，把每个版本各发给1000人，得到p = 0.01。因为0.01 < 0.05，所以拒绝零假设。但这还不能说明差异是否值得调整营销活动，要判断这一点，还需看差异的大小。"
     },
     {
       "id": "statistically-non-significant-result",
@@ -69563,7 +69845,10 @@
         "科研缩略词"
       ],
       "benchmarks_en": "Two leading schools: (1) CB-SEM (Covariance-Based: Jöreskog, AMOS, LISREL, Mplus), oriented towards testing and confirming theory, which minimises the residuals of the covariance matrix; (2) PLS-SEM (Partial Least Squares: Wold, Hair, SmartPLS), oriented towards prediction and exploratory theory development, which maximises the explained variance R^2.",
-      "pitfalls_en": "Critical academic trap: Confusing Reflective and Formative measurement models; testing the structural model before the measurement model has achieved reliability and discriminant validity; overusing model modification based on MI without theoretical grounds."
+      "pitfalls_en": "Critical academic trap: Confusing Reflective and Formative measurement models; testing the structural model before the measurement model has achieved reliability and discriminant validity; overusing model modification based on MI without theoretical grounds.",
+      "example": "Bạn cho rằng chất lượng dịch vụ làm tăng sự hài lòng, và sự hài lòng làm tăng lòng trung thành. Không khái niệm nào đo được trực tiếp, nên mỗi khái niệm dùng 4 câu hỏi. SEM ước lượng cùng lúc hai việc: 12 câu hỏi đo ba khái niệm tốt đến đâu, và hai mối quan hệ giữa ba khái niệm mạnh đến đâu, có tính đến sai số đo lường.",
+      "example_en": "You believe that service quality raises satisfaction, and satisfaction raises loyalty. None of these can be observed directly, so each is measured with 4 items. SEM estimates two things at once: how well the 12 items measure the three constructs, and how strong the two relationships between the constructs are, while allowing for measurement error.",
+      "example_zh": "你认为服务质量会提高满意度，满意度又会提高忠诚度。这些构念都无法直接观察，因此各用4个题项测量。SEM同时估计两件事：12个题项对三个构念的测量效果如何，以及构念之间的两条关系有多强，并且把测量误差考虑在内。"
     },
     {
       "id": "structural-holes-theory-ronald-burt",
@@ -70661,7 +70946,10 @@
         "研究设计（Creswell）"
       ],
       "benchmarks_en": "Quality assurance under AAPOR (American Association for Public Opinion Research): The study must disclose: the sampling frame, the sampling method, the Response Rate (with AAPOR's standard formulas RR1 - RR6), and the Post-stratification weighting method.",
-      "pitfalls_en": "Critical academic trap: Focusing only on minimising sampling error (by increasing the sample size N) and forgetting non-sampling errors (such as measurement error and non-response bias): a huge sample with a poor questionnaire and a 5% response rate may give worthless results."
+      "pitfalls_en": "Critical academic trap: Focusing only on minimising sampling error (by increasing the sample size N) and forgetting non-sampling errors (such as measurement error and non-response bias): a huge sample with a poor questionnaire and a 5% response rate may give worthless results.",
+      "example": "Một trường đại học muốn biết mức độ hài lòng của 12000 sinh viên với thư viện. Trường chọn ngẫu nhiên 600 sinh viên từ danh sách đầy đủ, gửi cùng một bảng hỏi và nhận được 390 phiếu (tỷ lệ trả lời 65%). Trước khi suy rộng kết quả, nhóm khảo sát so sánh người trả lời với toàn trường về khoa và năm học.",
+      "example_en": "A university wants to know how satisfied its 12,000 students are with the library. It randomly selects 600 students from the full register, sends them all the same questionnaire and gets 390 back (a 65% response rate). Before generalising the results, the team compares the respondents with the whole student body by faculty and year of study.",
+      "example_zh": "某大学想了解12000名学生对图书馆的满意度。学校从完整名册中随机抽取600人，发放相同的问卷，收回390份（回答率65%）。在推广结果之前，调查小组先把回答者与全校学生在院系和年级上进行比较。"
     },
     {
       "id": "survival-analysis",
@@ -72047,7 +72335,10 @@
       ],
       "operational_mechanism_en": "Criteria for assessing theoretical saturation following Glaser & Strauss: (1) No new data relevant to a category appear; (2) The category is well developed in its properties and dimensions of variation; (3) The relationships among categories are well established and validated in practice; (4) Deviant cases have all been integrated and satisfactorily explained within the theoretical framework.\n\nTelling the kinds of saturation apart: Three different questions are often lumped together: are there new codes (code saturation), is every nuance of each code understood (meaning saturation), and are the relations between concepts clear (theoretical saturation)? In grounded theory the work runs in a loop: analyze → find a gap in a category → choose people who can fill it → analyze again, until new data no longer change the category. Code saturation usually comes first; meaning saturation takes many more interviews. A paper should state which kind was reached, on what evidence and within what scope.",
       "benchmarks_en": "• Rule of 3 consecutive interviews with no new codes: Many qualitative scholars use an empirical threshold: 2-3 further consecutive interviews that produce no new codes are taken as reaching saturation (Guest et al., 2006; Francis et al., 2010).\n• Report the Saturation Curve / Matrix transparently: Publish a table showing how the number of new codes falls across rounds of interviews until it approaches 0.\n• Saturation at the theoretical level, not merely at the surface of the words (Data/Code saturation).",
-      "pitfalls_en": "• Perfunctory claims of saturation: Stating in the paper that 'the data reached saturation at the 12th participant' without any supporting table or specific measurement criterion.\n• Confusing Code saturation with theoretical saturation: Hearing no new words but stopping sampling before the structural relationships among theoretical categories have been clarified.\n• Impatience and early stopping because the budget has run out: Ending the study while categories are still thin and wrongly justifying it as saturation."
+      "pitfalls_en": "• Perfunctory claims of saturation: Stating in the paper that 'the data reached saturation at the 12th participant' without any supporting table or specific measurement criterion.\n• Confusing Code saturation with theoretical saturation: Hearing no new words but stopping sampling before the structural relationships among theoretical categories have been clarified.\n• Impatience and early stopping because the budget has run out: Ending the study while categories are still thin and wrongly justifying it as saturation.",
+      "example": "Nghiên cứu lý do người bán hàng nhỏ rời sàn thương mại điện tử, bạn phỏng vấn và phân tích song song. Đến người thứ 18, khái niệm \"mất quyền kiểm soát giá\" đã có đủ thuộc tính, điều kiện và hệ quả. Ba cuộc phỏng vấn tiếp theo không bổ sung gì cho khái niệm này hay mối liên hệ của nó với các khái niệm khác, nên bạn có cơ sở để dừng.",
+      "example_en": "In a study of why small sellers leave an e-commerce platform, you interview and analyse in parallel. By the 18th seller, the category \"losing control over price\" has well-developed properties, conditions and consequences. The next three interviews add nothing to this category or to its links with other categories, so you have grounds to stop.",
+      "example_zh": "在研究小商家为何离开电商平台时，你边访谈边分析。到第18位商家时，“失去定价控制权”这一范畴的属性、条件和后果都已发展充分。随后三次访谈没有为该范畴及其与其他范畴的联系增添新内容，因此有理由停止收集。"
     },
     {
       "id": "theoretical-saturation-assessment",
@@ -73599,7 +73890,10 @@
         "研究设计"
       ],
       "benchmarks_en": "The key technique: Provide a 'Thick Description' (Clifford Geertz, 1973). The researcher must describe in great detail the cultural context, the organisational environment, the sampling procedure and the actual conditions at the research site. The burden of transferability lies with the READER: readers use the author's thick description to judge for themselves whether the findings can be transferred to their own context.\n\nThick description must encompass detailed socio-cultural context, purposeful sampling parameters, audit trails, and reflexive positionality statements; purposive sampling variation must be explicitly rationalized.",
-      "pitfalls_en": "Claiming that qualitative findings can be 'generalised to the whole industry or the whole country' (a fallacy of statistical extrapolation); describing the context so briefly that readers cannot compare it with other settings."
+      "pitfalls_en": "Claiming that qualitative findings can be 'generalised to the whole industry or the whole country' (a fallacy of statistical extrapolation); describing the context so briefly that readers cannot compare it with other settings.",
+      "example": "Nghiên cứu về cách giáo viên một trường vùng cao dạy trực tuyến mô tả kỹ bối cảnh: 11 giáo viên, mạng chập chờn, học sinh dùng chung điện thoại với bố mẹ. Một hiệu trưởng ở vùng biển đọc, thấy điều kiện trường mình tương tự nên áp dụng được một số cách làm. Người đọc là người quyết định kết quả có chuyển sang nơi khác được không, nhờ phần mô tả chi tiết này.",
+      "example_en": "A study of how teachers at a mountain school teach online describes the setting in detail: 11 teachers, an unstable connection, pupils sharing phones with their parents. A head teacher on the coast reads it, sees that conditions at their own school are similar and adopts some of the practices. Thanks to the detailed description, it is the reader who decides whether the findings transfer.",
+      "example_zh": "一项关于山区学校教师如何开展线上教学的研究详细描述了情境：11名教师、网络不稳定、学生与父母共用手机。沿海某校的校长读后，发现本校条件相似，于是采用了其中一些做法。正因为有详细的描述，读者才能判断研究结果能否迁移到其他地方。"
     },
     {
       "id": "transformational-leadership-theory-bass",
@@ -74130,7 +74424,10 @@
       "pitfalls_zh": "流失偏误：不同实验组之间存在差异化脱落，破坏初始随机化等价性；对照组出现补偿性竞争或约翰·亨利效应；伦理限制阻止对有害暴露进行随机分配。",
       "domain_tags_zh": [
         "研究设计（Creswell）"
-      ]
+      ],
+      "example": "120 nhân viên làm bài kiểm tra kỹ năng bán hàng, sau đó được chia ngẫu nhiên thành nhóm học khóa đào tạo mới và nhóm đối chứng, mỗi nhóm 60 người. Sau một tháng, cả hai nhóm làm lại bài kiểm tra. Nhóm đào tạo tăng 12 điểm, nhóm đối chứng tăng 4 điểm. Mức tăng 4 điểm của nhóm đối chứng cho thấy phần cải thiện không đến từ khóa học.",
+      "example_en": "A total of 120 employees take a sales skills test and are then randomly assigned to a new training course or a control group, 60 in each. A month later both groups take the test again. The training group gains 12 points and the control group gains 4. The control group's 4 points show how much improvement would have happened without the course.",
+      "example_zh": "120名员工先参加销售技能测试，再随机分入新培训组和控制组，每组60人。一个月后，两组再次测试。培训组提高12分，控制组提高4分。控制组的4分说明了即使没有培训也会出现的提升。"
     },
     {
       "id": "trustworthiness",
@@ -79301,7 +79598,10 @@
         "研究设计",
         "文献综述",
         "学术发表"
-      ]
+      ],
+      "example": "Nhiều nghiên cứu cho thấy đánh giá của người dùng ảnh hưởng đến việc đặt khách sạn, nhưng hầu hết khảo sát khách đi một mình hoặc theo cặp. Gia đình có trẻ nhỏ thường quyết định cùng nhau và quan tâm đến những điều khác, song ít được nghiên cứu. Đó là khoảng trống có lý do. Viết \"chưa ai làm đề tài này ở tỉnh X\" thì chưa đủ, nếu không giải thích vì sao tỉnh X có thể cho kết quả khác.",
+      "example_en": "Many studies show that user reviews influence hotel bookings, but most of them survey people travelling alone or as couples. Families with small children often decide together and care about different things, yet they are rarely studied. That is a gap with a reason behind it. Writing \"nobody has done this in province X\" is not enough unless you explain why province X might give different results.",
+      "example_zh": "许多研究表明用户评价会影响酒店预订，但大多调查的是独自出行者或情侣。带幼儿的家庭往往共同决策，关注点也不同，却很少有人研究。这是一个有理由的研究缺口。只写“还没有人在某省做过这个题目”是不够的，除非说明为什么该省可能得出不同的结果。"
     },
     {
       "id": "integrative-review",
