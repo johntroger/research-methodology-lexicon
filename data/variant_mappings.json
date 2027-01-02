@@ -657,7 +657,7 @@
       {
         "v": "Sharp RDD",
         "vn": "Thiết kế RDD sắc nét",
-        "rel": "Xác suất nhận can thiệp nhảy vọt tuyệt đối từ 0 lên 1 tại điểm cắt",
+        "rel": "Xác suất nhận can thiệp nhảy vọt từ 0 lên 1 tại điểm cắt",
         "src": "Trochim (1984), Imbens & Lemieux (2008)"
       },
       {
@@ -1821,7 +1821,7 @@
       "canonical_term": "regression-discontinuity-design",
       "canonical_id": "regression-discontinuity-design",
       "vietnamese": "Thiết kế RDD sắc nét",
-      "relationship": "Xác suất nhận can thiệp nhảy vọt tuyệt đối từ 0 lên 1 tại điểm cắt",
+      "relationship": "Xác suất nhận can thiệp nhảy vọt từ 0 lên 1 tại điểm cắt",
       "source": "Trochim (1984), Imbens & Lemieux (2008)"
     },
     "fuzzy rdd": {

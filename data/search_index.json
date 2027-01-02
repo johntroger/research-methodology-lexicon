@@ -4849,7 +4849,7 @@
     {
       "term": "Exclusion Restriction",
       "slug": "exclusion-restriction",
-      "vietnamese": "Ràng buộc Loại trừ của Biến Công cụ (Tính Ngoại sinh Tuyệt đối)",
+      "vietnamese": "Ràng buộc Loại trừ của Biến Công cụ",
       "domain": "Econometrics & Causal Inference",
       "source": "Angrist, J. D., Imbens, G. W., & Rubin, D. B. (1996). Identification of causal effects using instrumental variables. Journal of the American Statistical Association, 91(434), 444–455. https://doi.org/10.1080/01621459.1996.10476902",
       "tier": "flagship",
