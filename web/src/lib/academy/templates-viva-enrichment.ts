@@ -263,7 +263,7 @@ During the preparation of this work, the authors used [Tool Name, Version, Month
 作者声明不存在任何可能影响本研究客观性的经济利益或个人关系冲突。`,
     },
     dictionarySlugs: [
-      "authorship-contributorship-matrix-credit",
+      "contributor-roles-taxonomy",
       "ai-disclosure-statement",
       "conflict-of-interest-disclosure-coi",
     ],

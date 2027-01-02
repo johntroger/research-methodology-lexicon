@@ -192,8 +192,8 @@ export const ACADEMY_ARTICLES: AcademyArticle[] = [
     ],
     dictionarySlugs: [
       "mediating-variable",
-      "moderating-variable",
-      "index-of-moderated-mediation-hayes-2015",
+      "moderator",
+      "moderated-mediation-index",
     ],
     actionLabHref: "/thi-nghiem/phan-tich-tuong-tac",
     actionLabLabel: {
@@ -270,7 +270,7 @@ export const ACADEMY_ARTICLES: AcademyArticle[] = [
       "Rigdon, E. E., Sarstedt, M., & Ringle, C. M. (2017). On comparing results from CB-SEM and PLS-SEM: Five perspectives and five recommendations. Marketing ZFP, 39(3), 4–16.",
     ],
     dictionarySlugs: [
-      "partial-least-squares-sem-pls-sem",
+      "sem-pls",
       "covariance-based-sem-cb-sem",
       "inverse-square-root-method-pls-sem",
     ],
@@ -797,7 +797,7 @@ export const Q1_PAPER_ANATOMY_TRACKS: Q1PaperAnatomyTrack[] = [
           en: "Pasting raw unformatted software screenshots from SPSS or SmartPLS directly into the manuscript.",
           zh: "直接把 SPSS 或 SmartPLS 原始软件输出截图贴进正文，而未重新排版成标准 APA 三线表。",
         },
-        dictionarySlugs: ["discriminant-validity-htmt", "pls-predict", "gaussian-copula"],
+        dictionarySlugs: ["heterotrait-monotrait-ratio-of-correlations-htmt", "pls-predict", "gaussian-copula"],
       },
       {
         sectionCode: "06 · DISCUSSION",
@@ -2317,7 +2317,7 @@ export const VIVA_DEFENSE_QA: VivaDefenseQaItem[] = [
       en: "NEVER answer: 'Because my sample was small and non-normal so PLS-SEM made significance easier!'",
       zh: "绝对不要回答：“因为我样本量太小且数据不正态，用 PLS-SEM 更容易跑出显著结果！”",
     },
-    dictionarySlug: "partial-least-squares-sem-pls-sem",
+    dictionarySlug: "sem-pls",
   },
   {
     id: "viva-05",

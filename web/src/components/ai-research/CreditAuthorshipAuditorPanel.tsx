@@ -108,7 +108,7 @@ export default function CreditAuthorshipAuditorPanel({
                 "在 14 项 CRediT 角色上界定人机分工，自动拦截出版商禁令并生成合规声明"
               )}
             </span>
-            <GlossaryLink slug="credit-contributor-roles-taxonomy" label="CRediT ↗" compact />
+            <GlossaryLink slug="contributor-roles-taxonomy" label="CRediT ↗" compact />
             <GlossaryLink slug="ai-disclosure-statement" label="COPE/ICMJE ↗" compact />
           </h2>
         </div>

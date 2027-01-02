@@ -361,17 +361,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
   paradigm_debates?: string;
   domain_tags?: string[];
 }> = {
-  "construct-validity": {
-    "core_definition": "The degree to which an operational instrument, test, or multi-item scale accurately represents and measures the unobservable theoretical construct it was designed to evaluate (Cronbach & Meehl, 1955), encompassing content, convergent, discriminant, nomological, and consequential facets within Messick's (1995) unified validity framework.",
-    "benchmarks": "Convergent Validity: Average Variance Extracted (AVE) >= 0.50, Composite Reliability (CR) between 0.70 and 0.95 (CR > 0.95 indicates semantic item redundancy per Hair et al., 2022), Outer factor loadings >= 0.708 in PLS-SEM (or >= 0.50, ideally >= 0.70 in CB-SEM). Discriminant Validity: Heterotrait-Monotrait ratio (HTMT) < 0.85 (conceptually distinct constructs) or < 0.90 (closely related constructs) with one-sided 95% bootstrap CI upper bound below the threshold (Henseler et al., 2015; Franke & Sarstedt, 2019).",
-    "pitfalls": "A common fallacy is confusing Reliability with Validity. An instrument can possess near-perfect reliability (Cronbach's alpha > 0.90) yet completely lack construct validity if it measures the wrong underlying phenomenon.",
-    "paradigm_debates": "Quantitative research deconstructs construct validity into convergent, discriminant, and nomological facets through psychometric matrices. Qualitative paradigms substitute statistical validity with Lincoln & Guba's (1985) trustworthiness, authenticity, and credibility criteria.",
-    "domain_tags": [
-      "Quantitative Methodology",
-      "Measurement & Psychometrics",
-      "Psychology"
-    ]
-  },
   "internal-validity": {
     "core_definition": "The extent to which an observed empirical relationship warrants a causal conclusion that the independent variable (IV) directly produced the change in the dependent variable (DV), free from confounding extraneous rival explanations.",
     "benchmarks": "Requires rigorous control of the nine classic threats systematized by Campbell & Stanley (1963) and Shadish, Cook, & Campbell (2002): ambiguous temporal precedence, selection bias, history, maturation, statistical regression to the mean, attrition (experimental mortality), testing effects, instrumentation changes, and additive/interactive threats.",
@@ -394,17 +383,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Methodological Foundations"
     ]
   },
-  "endogeneity": {
-    "core_definition": "A severe econometric violation occurring when an explanatory variable is correlated with the structural error term in a regression model, biasing coefficient estimates and destroying causal inferences.",
-    "benchmarks": "Diagnosed via Durbin-Wu-Hausman endogeneity test (p < 0.05 indicates endogeneity requiring correction). Instrumental variables (2SLS - Theil, 1953; Basmann, 1957; LATE per Imbens & Angrist, 1994) must satisfy Relevance (first-stage F > 10 per Stock & Yogo, 2005, or tF critical value F > 104.7 per Lee et al., 2022) and the Exclusion Restriction (Hansen J / Sargan overidentification test p > 0.05).",
-    "pitfalls": "Employing weak instruments that inflate standard errors and bias estimates worse than ordinary least squares (OLS), or assuming panel fixed effects remove time-varying omitted variable bias and simultaneity.",
-    "paradigm_debates": "Top-tier economics, finance, and management journals (e.g., SMJ, JAP, JMR) now systematically reject empirical cross-sectional papers lacking formal identification strategies (IV, 2SLS, GMM, or quasi-experimental designs).",
-    "domain_tags": [
-      "Econometrics",
-      "Causal Inference",
-      "Quantitative Modeling"
-    ]
-  },
   "common-method-bias": {
     "core_definition": "Spurious variance attributable to the measurement method rather than the constructs the measures represent, typically arising when independent and dependent variables are gathered from identical respondents in a single cross-sectional survey.",
     "benchmarks": "Procedural remedies: temporal or psychological separation of predictors and criterion variables. Statistical tests: Harman's single-factor test (total variance explained by first unrotated factor must be < 50%), and preferably marker variable techniques or ULMC (Unmeasured Latent Marker Construct in SEM).",
@@ -425,17 +403,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Mixed Methods Research",
       "Qualitative Methodology",
       "Epistemology"
-    ]
-  },
-  "moderating-variable": {
-    "core_definition": "A qualitative or quantitative variable that alters the direction, strength, or functional form of the relationship between an independent variable and a dependent variable (answering 'When?' or 'For whom?').",
-    "benchmarks": "In linear regression: the interaction term (X * M) must demonstrate statistically significant incremental variance (ΔR² significant, p < 0.05). In SEM: multigroup analysis (p-value of path differences < 0.05). Continuous interactions require mean-centering to reduce non-essential multicollinearity.",
-    "pitfalls": "Interpreting primary main effects without conditioning upon the moderator when interaction terms are statistically significant.",
-    "paradigm_debates": "Baron & Kenny's (1986) ANOVA framework versus modern continuous conditional process models (Hayes PROCESS Macro Model 1) and Johnson-Neyman spotlight/floodlight techniques.",
-    "domain_tags": [
-      "Multivariate Statistics",
-      "Hypothesis Testing",
-      "Causal Modeling"
     ]
   },
   "mediating-variable": {
@@ -471,17 +438,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Interpretive Research"
     ]
   },
-  "pragmatism": {
-    "core_definition": "A philosophical paradigm focused on 'what works' in practice to address research problems, viewing truth as provisional and valuing consequences of inquiry over metaphysical commitments.",
-    "benchmarks": "Foundational philosophical backbone for mixed methods research (Teddlie & Tashakkori, 2009; Creswell, 2023), integrating quantitative and qualitative strands iteratively.",
-    "pitfalls": "Using pragmatism as an excuse for methodological sloppiness or haphazard combinations of incompatible data collection techniques without philosophical coherence.",
-    "paradigm_debates": "Pragmatism bridges the paradigm wars between postpositivists and constructivists by legitimizing dialectical pluralism.",
-    "domain_tags": [
-      "Philosophy of Science",
-      "Mixed Methods Research",
-      "Pragmatism"
-    ]
-  },
   "convergent-design": {
     "core_definition": "A core mixed methods design wherein the researcher collects quantitative and qualitative data concurrently, analyzes both datasets independently, and merges the results to compare or validate findings.",
     "benchmarks": "Side-by-side joint display matrices comparing quantitative statistical patterns with qualitative textual quotes across matching conceptual themes (Creswell & Creswell, 2023).",
@@ -491,28 +447,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Mixed Methods Research",
       "Research Design",
       "Methodological Convergence"
-    ]
-  },
-  "explanatory-sequential-design": {
-    "core_definition": "A two-phase mixed methods design in which quantitative data collection and analysis are conducted first, followed by qualitative data collection to explain or elaborate upon significant statistical mechanisms or outlier cases.",
-    "benchmarks": "Phase 1: Quantitative survey / experiment -> Selection of specific participants/cases -> Phase 2: In-depth qualitative interviews examining quantitative relationships.",
-    "pitfalls": "Failing to explicitly link the qualitative sampling strategy directly to the quantitative statistical findings (e.g., sampling from extreme outliers or non-linear residuals).",
-    "paradigm_debates": "Ensures quantitative rigor while securing rich phenomenological explanations of unexpected regression coefficients.",
-    "domain_tags": [
-      "Mixed Methods Research",
-      "Sequential Design",
-      "Research Strategy"
-    ]
-  },
-  "exploratory-sequential-design": {
-    "core_definition": "A two-phase mixed methods design starting with initial qualitative data collection to explore a novel phenomenon, followed by quantitative instrument development and statistical testing with a broader sample.",
-    "benchmarks": "Phase 1: Qualitative interviews/focus groups -> Phase 2: Scale/item generation -> Phase 3: Psychometric survey testing (EFA, CFA, convergent/discriminant validity).",
-    "pitfalls": "Generating quantitative scale items without grounded qualitative thematic coding or failing to conduct psychometric scale purification.",
-    "paradigm_debates": "Essential for developing culturally contextualized measurement scales in emerging markets or under-theorized research domains.",
-    "domain_tags": [
-      "Mixed Methods Research",
-      "Scale Development",
-      "Exploratory Strategy"
     ]
   },
   "purposive-sampling": {
@@ -535,17 +469,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Qualitative Research",
       "Data Collection",
       "Trustworthiness"
-    ]
-  },
-  "member-checking": {
-    "core_definition": "A qualitative validation technique where data, analytical categories, interpretations, and conclusions are returned to participants for verification of authenticity and accuracy.",
-    "benchmarks": "Conducting systematic respondent debriefing sessions or providing interview transcripts and conceptual summaries for formal participant feedback (Lincoln & Guba, 1985).",
-    "pitfalls": "Allowing participants to redact critical quotes that reveal organizational dysfunctions solely due to subsequent political or career discomfort.",
-    "paradigm_debates": "Positivists view participant verification with skepticism due to potential bias; interpretivists consider it the paramount criterion of credibility.",
-    "domain_tags": [
-      "Qualitative Methodology",
-      "Validity & Rigor",
-      "Field Research"
     ]
   },
   "reflexivity": {
@@ -592,17 +515,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Case Study"
     ]
   },
-  "discriminant-validity-htmt": {
-    "core_definition": "The degree to which a latent construct is empirically unique and captures phenomena not captured by other measures in the structural model, rigorously assessed via the Heterotrait-Monotrait ratio of correlations (Henseler, Ringle, & Sarstedt, 2015).",
-    "benchmarks": "HTMT < 0.85 for conceptually distinct constructs; HTMT < 0.90 for closely related conceptual dimensions. In inferential testing, the upper bound of the one-sided 95% percentile bootstrap confidence interval should fall below 0.85 or 0.90 (Franke & Sarstedt, 2019; Hair et al., 2022). HTMT2 (Roemer et al., 2021) relaxes the tau-equivalence assumption.",
-    "pitfalls": "Relying solely on the traditional Fornell-Larcker criterion or cross-loadings, which Monte Carlo simulations (Henseler et al., 2015) demonstrated have low sensitivity in detecting discriminant validity violations when indicator loadings are homogeneous.",
-    "paradigm_debates": "Adoption of HTMT is now standard across premier business and social science journals publishing PLS-SEM and composite-based empirical studies.",
-    "domain_tags": [
-      "PLS-SEM",
-      "CB-SEM",
-      "Psychometrics & Scales"
-    ]
-  },
   "convergent-validity-ave": {
     "core_definition": "The extent to which multiple indicators of a specific construct share a high proportion of variance in common, empirically evaluated through Average Variance Extracted (AVE) and standardized outer loadings.",
     "benchmarks": "AVE >= 0.50 (indicating the construct explains at least 50% of the variance of its assigned indicators); standardized outer loadings >= 0.708; Composite Reliability (CR) between 0.70 and 0.95 (Hair et al., 2022).",
@@ -612,17 +524,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Multivariate Analysis",
       "Structural Equation Modeling",
       "Scale Validation"
-    ]
-  },
-  "reflective-vs-formative": {
-    "core_definition": "Reflective models treat indicators as manifestations caused by the latent construct (interchangeable items, high inter-item correlation expected). Formative models treat indicators as composite or causal components that form the construct (non-interchangeable, indicator multicollinearity must be low).",
-    "benchmarks": "Reflective: outer loadings >= 0.708, CR (0.70–0.95), AVE >= 0.50, and HTMT < 0.85/0.90. Formative (Hair et al., 2022): convergent validity via redundancy analysis (path beta >= 0.70 per Cheah et al., 2018), indicator VIF < 3.0 (max < 5.0), and statistically significant outer weights (p < 0.05; if non-significant, retain indicator if outer loading >= 0.50 or statistically significant).",
-    "pitfalls": "Applying reflective internal consistency metrics (like Cronbach's alpha) to formative constructs, or failing to distinguish composite-formative models from causal-formative models (Henseler, 2017; Rhemtulla et al., 2020).",
-    "paradigm_debates": "The ongoing debate over causal-formative indicators versus composite models in structural equation modeling (Bollen & Lennox, 1991; Jarvis et al., 2003; Henseler, 2017).",
-    "domain_tags": [
-      "Structural Equation Modeling",
-      "Measurement Theory",
-      "Psychometrics"
     ]
   },
   "multicollinearity-vif": {
@@ -700,17 +601,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Philosophy of Science",
       "Marketing Theory",
       "Epistemology"
-    ]
-  },
-  "resource-advantage-theory": {
-    "core_definition": "An evolutionary, disequilibrium-provoking theory of competition developed by Hunt & Morgan, where firms utilize heterogeneous and imperfectly mobile resources to achieve competitive advantage.",
-    "benchmarks": "Explains how market segment diversity, imperfect information, and reinvestment loops sustain superior financial performance.",
-    "pitfalls": "Treating markets as static equilibrium systems (neoclassical microeconomics) rather than dynamic processes of knowledge discovery and innovation.",
-    "paradigm_debates": "Integrates resource-based view (RBV), Austrian economics, and institutional theory against perfect competition neoclassical orthodoxy.",
-    "domain_tags": [
-      "Strategic Management",
-      "Marketing Theory",
-      "Resource-Based View"
     ]
   },
   "objective-hermeneutics": {
@@ -876,28 +766,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Meta-Analysis",
       "Evidence Synthesis",
       "Open Science"
-    ]
-  },
-  "p-hacking": {
-    "core_definition": "The collection and selective reporting of data until non-significant p-values achieve statistical significance (p < 0.05), through multiple testing, post-hoc subgroup analysis, or selective covariate adjustment.",
-    "benchmarks": "Detected via p-curve analysis (Simonsohn et al., 2014); right-skewed p-curves indicate genuine evidentiary value, whereas flat or left-skewed curves indicate rampant p-hacking.",
-    "pitfalls": "HARKing (Hypothesizing After Results are Known) and presenting exploratory data-mining findings as confirmatory hypothesis tests.",
-    "paradigm_debates": "Drive toward Registered Reports, Open Science badges, and transparent disclosure of all experimental conditions and dropped observations.",
-    "domain_tags": [
-      "Research Ethics",
-      "Statistical Rigor",
-      "Open Science"
-    ]
-  },
-  "heckman-selection-model": {
-    "core_definition": "A two-stage econometric model designed to correct for sample selection bias in non-randomly selected samples (e.g., wage offers observed only for employed individuals).",
-    "benchmarks": "Stage 1: Probit selection equation generating the Inverse Mills Ratio (IMR / Lambda). Stage 2: Outcome regression including Lambda; statistically significant Lambda confirms selection bias requiring correction.",
-    "pitfalls": "Estimating the model without an exclusion restriction (at least one valid variable that affects selection into the sample but has no direct effect on the outcome), which causes severe collinearity.",
-    "paradigm_debates": "Heckman (1979) Nobel-prize winning framework; widely utilized in labor economics, corporate finance, and strategic management.",
-    "domain_tags": [
-      "Econometrics",
-      "Selection Bias",
-      "Quantitative Modeling"
     ]
   },
   "synthetic-control-method": {
@@ -1087,17 +955,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Survey Methodology"
     ]
   },
-  "formative-vs-reflective": {
-    "core_definition": "The core measurement model distinction: reflective indicators are reflections of an underlying construct, while formative indicators are causal components that combine to define the construct.",
-    "benchmarks": "Reflective: high correlation, interchangeability, high Cronbach's alpha/AVE. Formative: independent contributors, low collinearity (VIF < 3.0), non-interchangeable.",
-    "pitfalls": "Deleting formative indicators simply because they correlate weakly with other indicators, which alters the very theoretical meaning of the construct.",
-    "paradigm_debates": "One of the most intense psychometric debates in management and marketing literature over the last two decades (Diamantopoulos, Bollen, Hair).",
-    "domain_tags": [
-      "Scale Development",
-      "Measurement Theory",
-      "Structural Equation Modeling"
-    ]
-  },
   "bootstrapping": {
     "core_definition": "A non-parametric statistical resampling procedure that generates empirical sampling distributions by repeatedly sampling with replacement from the observed dataset.",
     "benchmarks": "In SEM mediation and moderation: minimum of 5,000 resamples (or 10,000 in top journals); 95% bias-corrected and accelerated (BCa) confidence intervals must exclude zero.",
@@ -1118,17 +975,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Qualitative Methodology",
       "Grounded Theory",
       "Data Analysis"
-    ]
-  },
-  "theoretical-sampling": {
-    "core_definition": "The qualitative process of data collection directed by emerging theory, where the researcher decides what data to collect next and where to find participants based on theoretical gaps.",
-    "benchmarks": "Sampling choices evolve dynamically based on analytical codes until full conceptual category saturation is achieved.",
-    "pitfalls": "Confusing theoretical sampling with demographic statistical sampling; theoretical sampling targets conceptual categories, not demographic representation.",
-    "paradigm_debates": "Essential differentiator that elevates authentic grounded theory above descriptive qualitative thematic surveys.",
-    "domain_tags": [
-      "Qualitative Sampling",
-      "Grounded Theory",
-      "Inductive Research"
     ]
   },
   "audit-trail": {
@@ -1195,17 +1041,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Meta-Analysis",
       "Heterogeneity Diagnostics",
       "Quantitative Synthesis"
-    ]
-  },
-  "risk-of-bias-2": {
-    "core_definition": "The standardized Cochrane Risk of Bias tool (RoB 2) for assessing internal validity and methodological quality in randomized trials across five specific domains.",
-    "benchmarks": "Evaluates: (1) Randomization process, (2) Deviations from intended interventions, (3) Missing outcome data, (4) Measurement of outcome, (5) Selection of reported results. Graded as 'Low risk', 'Some concerns', or 'High risk'.",
-    "pitfalls": "Using obsolete checklist scoring scales (like Jadad score) which compress multi-dimensional methodological flaws into misleading aggregate numbers.",
-    "paradigm_debates": "Global gold standard for critical appraisal of clinical and behavioral randomized experimental literature.",
-    "domain_tags": [
-      "Systematic Review",
-      "Methodological Appraisal",
-      "Evidence Synthesis"
     ]
   },
   "scoping-review": {
@@ -1428,17 +1263,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Causal Inference",
       "Econometrics & Biostatistics",
       "Analytical Robustness"
-    ]
-  },
-  "moderated-mediation-index": {
-    "core_definition": "A formal statistical index developed by Andrew F. Hayes (2015, 2018) that directly quantifies the linear slope relating a conditional indirect effect (X -> M -> Y) to a moderator variable (W). Rather than testing mediation separately at arbitrary moderator values, the Index of Moderated Mediation provides a single omnibus inferential test of whether the indirect effect varies systematically as a function of W.",
-    "benchmarks": "Evaluated via non-parametric bootstrapping with at least 5,000 to 10,000 resamples: Moderated mediation is statistically supported if the 95% bias-corrected (or percentile) bootstrap confidence interval for the Index of Moderated Mediation (omega = a_3 * b for first-stage moderation) does not straddle zero.",
-    "pitfalls": "Claiming moderated mediation merely because the indirect effect is significant at +1 SD of W and non-significant at -1 SD of W ('difference in significance is not a significant difference') without testing the Index of Moderated Mediation.",
-    "paradigm_debates": "Universally required in top psychology, marketing, and management journals for Hayes PROCESS Models 7, 8, 14, 15, and 58.",
-    "domain_tags": [
-      "Conditional Process Analysis",
-      "Hayes PROCESS Modeling",
-      "Mediation & Moderation Analysis"
     ]
   },
   "sample-splitting-cross-validation": {

@@ -147,7 +147,7 @@ export default function SemAiStudio({
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
-            <GlossaryLink slug="discriminant-validity-htmt" label="HTMT ↗" compact />
+            <GlossaryLink slug="heterotrait-monotrait-ratio-of-correlations-htmt" label="HTMT ↗" compact />
             <GlossaryLink slug="cvpat" label="CVPAT ↗" compact />
             <GlossaryLink slug="gaussian-copula" label="Copula ↗" compact />
             <GlossaryLink slug="micom-measurement-invariance-composite-models" label="MICOM ↗" compact />

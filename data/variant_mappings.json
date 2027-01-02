@@ -1538,57 +1538,57 @@
       "source": "Sargan (1958), Hansen (1982)"
     },
     "interaction effect": {
-      "canonical_term": "Moderating Variable",
-      "canonical_id": "moderating-variable",
+      "canonical_term": "Moderator (Moderating Variable)",
+      "canonical_id": "moderator",
       "vietnamese": "Hiệu ứng tương tác",
       "relationship": "Tác động tích số X * W lên biến phụ thuộc Y",
       "source": "Aiken & West (1991), Cohen et al. (2003)"
     },
     "simple slopes analysis": {
-      "canonical_term": "Moderating Variable",
-      "canonical_id": "moderating-variable",
+      "canonical_term": "Moderator (Moderating Variable)",
+      "canonical_id": "moderator",
       "vietnamese": "Phân tích độ dốc đơn giản",
       "relationship": "Kiểm tra độ dốc của X lên Y tại các mức độ của biến điều tiết (-1SD, Mean, +1SD)",
       "source": "Aiken & West (1991)"
     },
     "spotlight analysis (pick-a-point)": {
-      "canonical_term": "Moderating Variable",
-      "canonical_id": "moderating-variable",
+      "canonical_term": "Moderator (Moderating Variable)",
+      "canonical_id": "moderator",
       "vietnamese": "Phương pháp soi rọi chọn điểm",
       "relationship": "Đánh giá ý nghĩa tác động tại các giá trị cụ thể được định trước",
       "source": "Spiller et al. (2013)"
     },
     "floodlight analysis (johnson-neyman)": {
-      "canonical_term": "Moderating Variable",
-      "canonical_id": "moderating-variable",
+      "canonical_term": "Moderator (Moderating Variable)",
+      "canonical_id": "moderator",
       "vietnamese": "Phương pháp đèn pha Johnson-Neyman",
       "relationship": "Xác định vùng giá trị liên tục mà tại đó tác động chuyển sang có ý nghĩa",
       "source": "Johnson & Neyman (1936), Spiller et al. (2013)"
     },
     "moderated mediation": {
-      "canonical_term": "Moderating Variable",
-      "canonical_id": "moderating-variable",
+      "canonical_term": "Moderator (Moderating Variable)",
+      "canonical_id": "moderator",
       "vietnamese": "Trung gian bị điều tiết",
       "relationship": "Tác động gián tiếp của X lên Y qua M thay đổi theo biến điều tiết W",
       "source": "Preacher, Rucker & Hayes (2007)"
     },
     "conditional indirect effect": {
-      "canonical_term": "Moderating Variable",
-      "canonical_id": "moderating-variable",
+      "canonical_term": "Moderator (Moderating Variable)",
+      "canonical_id": "moderator",
       "vietnamese": "Tác động gián tiếp có điều kiện",
       "relationship": "Độ lớn của tác động gián tiếp phụ thuộc vào giá trị của biến điều tiết",
       "source": "Hayes (2018/2022)"
     },
     "index of moderated mediation": {
-      "canonical_term": "Moderating Variable",
-      "canonical_id": "moderating-variable",
+      "canonical_term": "Moderator (Moderating Variable)",
+      "canonical_id": "moderator",
       "vietnamese": "Chỉ số trung gian bị điều tiết",
       "relationship": "Kiểm định thống kê trực tiếp xem trung gian có bị điều tiết hay không",
       "source": "Hayes (2015)"
     },
     "mediated moderation": {
-      "canonical_term": "Moderating Variable",
-      "canonical_id": "moderating-variable",
+      "canonical_term": "Moderator (Moderating Variable)",
+      "canonical_id": "moderator",
       "vietnamese": "Điều tiết bị trung gian",
       "relationship": "Hiệu ứng tương tác X * W được giải thích gián tiếp qua biến M",
       "source": "Muller, Judd & Yzerbyt (2005)"
@@ -2287,15 +2287,15 @@
       "source": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods. McGraw-Hill."
     },
     "biến điều hòa": {
-      "canonical_term": "Moderating Variable",
-      "canonical_id": "moderating-variable",
+      "canonical_term": "Moderator (Moderating Variable)",
+      "canonical_id": "moderator",
       "vietnamese": "Biến điều hòa",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Baron, R. M., & Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research. Journal of Personality and Social Psychology, 51(6), 1173–1182."
     },
     "biến tương tác": {
-      "canonical_term": "Moderating Variable",
-      "canonical_id": "moderating-variable",
+      "canonical_term": "Moderator (Moderating Variable)",
+      "canonical_id": "moderator",
       "vietnamese": "Biến tương tác",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Baron, R. M., & Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research. Journal of Personality and Social Psychology, 51(6), 1173–1182."
@@ -2455,22 +2455,22 @@
       "source": "Yin, R. K. (2018). Case study research and applications: Design and methods (6th ed.). SAGE Publications."
     },
     "tính thỏa đáng phân biệt": {
-      "canonical_term": "Discriminant Validity (HTMT Criterion)",
-      "canonical_id": "discriminant-validity-htmt",
+      "canonical_term": "Heterotrait-Monotrait Ratio of Correlations (HTMT)",
+      "canonical_id": "heterotrait-monotrait-ratio-of-correlations-htmt",
       "vietnamese": "Tính thỏa đáng phân biệt",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135."
     },
     "giá trị phân biệt giữa các khái niệm": {
-      "canonical_term": "Discriminant Validity (HTMT Criterion)",
-      "canonical_id": "discriminant-validity-htmt",
+      "canonical_term": "Heterotrait-Monotrait Ratio of Correlations (HTMT)",
+      "canonical_id": "heterotrait-monotrait-ratio-of-correlations-htmt",
       "vietnamese": "Giá trị phân biệt giữa các khái niệm",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135."
     },
     "tiêu chuẩn tỷ số tương quan dị biệt - đồng nhất": {
-      "canonical_term": "Discriminant Validity (HTMT Criterion)",
-      "canonical_id": "discriminant-validity-htmt",
+      "canonical_term": "Heterotrait-Monotrait Ratio of Correlations (HTMT)",
+      "canonical_id": "heterotrait-monotrait-ratio-of-correlations-htmt",
       "vietnamese": "Tiêu chuẩn tỷ số tương quan dị biệt - đồng nhất",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135."
@@ -3211,15 +3211,15 @@
       "source": "UEH, FTU, NEU, VNU"
     },
     "mô hình nguyên nhân vs mô hình kết quả (đh kinh tế quốc dân)": {
-      "canonical_term": "Formative vs Reflective Measurement Models",
-      "canonical_id": "formative-vs-reflective",
+      "canonical_term": "Reflective vs. Formative Measurement Models",
+      "canonical_id": "reflective-vs-formative",
       "vietnamese": "Mô hình nguyên nhân vs mô hình kết quả (ĐH Kinh tế Quốc dân)",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "UEH, FTU, NEU, VNU"
     },
     "thang đo phát sinh vs thang đo phản chiếu (đh kinh tế tp.hcm)": {
-      "canonical_term": "Formative vs Reflective Measurement Models",
-      "canonical_id": "formative-vs-reflective",
+      "canonical_term": "Reflective vs. Formative Measurement Models",
+      "canonical_id": "reflective-vs-formative",
       "vietnamese": "Thang đo phát sinh vs thang đo phản chiếu (ĐH Kinh tế TP.HCM)",
       "relationship": "Biến thể dịch thuật tiếng Việt chính thức tại các trường ĐH Việt Nam",
       "source": "UEH, FTU, NEU, VNU"

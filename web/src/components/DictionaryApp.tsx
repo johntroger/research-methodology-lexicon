@@ -2265,7 +2265,7 @@ export default function DictionaryApp({
                     {[
                       { id: "construct-validity", label: "Construct Validity" },
                       { id: "endogeneity", label: "Endogeneity (IV / 2SLS)" },
-                      { id: "discriminant-validity-htmt", label: "HTMT Ratio" },
+                      { id: "heterotrait-monotrait-ratio-of-correlations-htmt", label: "HTMT Ratio" },
                       { id: "difference-in-differences", label: "Difference-in-Differences" },
                       { id: "common-method-bias", label: "Common Method Bias" },
                       { id: "gioia-methodology", label: "Gioia Methodology" },

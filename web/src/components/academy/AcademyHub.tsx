@@ -386,9 +386,9 @@ export default function AcademyHub({
                       </span>
                       <h3 className="font-serif font-bold text-base leading-snug">
                         {tx({
-                          vi: "Liên thông 100% với Từ điển 1.800+ mục từ & 7 Phòng Lab",
-                          en: "100% Connected to 1,800+ Lexicon Terms & Interactive Labs",
-                          zh: "与全站 1,800+ 方法术语词典及各大实验室深度打通",
+                          vi: "Liên thông 100% với Từ điển 1.750+ mục từ & 7 Phòng Lab",
+                          en: "100% Connected to 1,750+ Lexicon Terms & Interactive Labs",
+                          zh: "与全站 1,750+ 方法术语词典及各大实验室深度打通",
                         })}
                       </h3>
                       <ul className="space-y-1 text-xs text-emerald-50">

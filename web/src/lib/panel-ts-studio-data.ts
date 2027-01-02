@@ -264,7 +264,7 @@ export function auditPanelGmm(d: GmmPanelDiagInput): PanelAuditRow[] {
       noteVi: d.instrumentsJ <= d.groupsN ? "Số biến công cụ nằm trong giới hạn an toàn (< số nhóm N)." : "KHÔNG ĐẠT: Số công cụ vượt quá số nhóm N gây suy biến ma trận trọng số!",
       noteEn: d.instrumentsJ <= d.groupsN ? "Instrument count safely below number of groups N." : "FAIL: Instrument count exceeds groups N—collapse instrument matrix!",
       noteZh: d.instrumentsJ <= d.groupsN ? "工具变量数量低于个体数 N，处于安全区间。" : "不达标：工具变量数超过个体数 N，请立即缩减滞后阶并折叠矩阵。",
-      dictSlug: "blundell-bond-system-gmm",
+      dictSlug: "system-gmm",
     },
     {
       id: "bond",

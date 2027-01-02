@@ -363,7 +363,7 @@ export const AI_ARTICLES_PART_4: AiResearchArticle[] = [
     "dictionarySlugs": [
       "directed-acyclic-graphs-dags",
       "causal-graphical-models-judea-pearl",
-      "backdoor-criterion-pearl",
+      "back-door-criterion",
       "d-separation",
       "collider-bias",
       "mediator",

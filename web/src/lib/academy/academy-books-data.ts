@@ -260,8 +260,8 @@ export const ACADEMY_BOOKS: AcademyBook[] = [
   publisher={SAGE Publications}
 }`,
     dictionarySlugs: [
-      "partial-least-squares-sem-pls-sem",
-      "discriminant-validity-htmt",
+      "sem-pls",
+      "heterotrait-monotrait-ratio-of-correlations-htmt",
       "pls-predict",
     ],
   },
@@ -543,7 +543,7 @@ export const ACADEMY_BOOKS: AcademyBook[] = [
   publisher={Chapman and Hall/CRC}
 }`,
     dictionarySlugs: [
-      "backdoor-criterion-pearl",
+      "back-door-criterion",
       "front-door-criterion",
       "fixed-effects-estimator-within-estimator",
     ],
