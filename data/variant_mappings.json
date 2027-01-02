@@ -487,7 +487,7 @@
       {
         "v": "Bootstrapped Indirect Effect",
         "vn": "Tác động gián tiếp tái lấy mẫu Bootstrap",
-        "rel": "Chuẩn mực vàng hiện đại không dựa vào giả định phân phối chuẩn",
+        "rel": "Phương pháp hiện đại không dựa vào giả định phân phối chuẩn",
         "src": "Preacher & Hayes (2004/2008)"
       },
       {
@@ -987,7 +987,7 @@
       {
         "v": "Risk of Bias 2 (RoB 2)",
         "vn": "Đánh giá nguy cơ sai lệch RoB 2",
-        "rel": "Bộ công cụ chuẩn vàng đánh giá chất lượng thử nghiệm lâm sàng ngẫu nhiên RCT",
+        "rel": "Bộ công cụ của Cochrane đánh giá chất lượng thử nghiệm lâm sàng ngẫu nhiên RCT",
         "src": "Sterne et al. (2019)"
       },
       {
@@ -1632,7 +1632,7 @@
       "canonical_term": "Mediator / Mediating Mechanism",
       "canonical_id": "mediator",
       "vietnamese": "Tác động gián tiếp tái lấy mẫu Bootstrap",
-      "relationship": "Chuẩn mực vàng hiện đại không dựa vào giả định phân phối chuẩn",
+      "relationship": "Phương pháp hiện đại không dựa vào giả định phân phối chuẩn",
       "source": "Preacher & Hayes (2004/2008)"
     },
     "parallel multiple mediation": {
@@ -2192,7 +2192,7 @@
       "canonical_term": "meta-analysis",
       "canonical_id": "meta-analysis",
       "vietnamese": "Đánh giá nguy cơ sai lệch RoB 2",
-      "relationship": "Bộ công cụ chuẩn vàng đánh giá chất lượng thử nghiệm lâm sàng ngẫu nhiên RCT",
+      "relationship": "Bộ công cụ của Cochrane đánh giá chất lượng thử nghiệm lâm sàng ngẫu nhiên RCT",
       "source": "Sterne et al. (2019)"
     },
     "grade certainty of evidence": {

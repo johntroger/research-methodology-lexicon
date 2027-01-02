@@ -412,7 +412,7 @@
     {
       "term": "Randomized Controlled Trial (RCT)",
       "slug": "randomized-controlled-trial",
-      "vietnamese": "Thử nghiệm Ngẫu nhiên có Đối chứng (Tiêu chuẩn Vàng Causal Inference)",
+      "vietnamese": "Thử nghiệm Ngẫu nhiên có Đối chứng",
       "domain": "Econometrics & Causal Inference",
       "source": "Fisher, R. A. (1935). The design of experiments. Oliver & Boyd; Schulz, K. F., Altman, D. G., & Moher, D. (2010). CONSORT 2010 statement: Updated guidelines for reporting parallel group randomised trials. BMJ, 340, c332. https://doi.org/10.1136/bmj.c332",
       "tier": "flagship",
@@ -9214,7 +9214,7 @@
     {
       "term": "Horn's Parallel Analysis",
       "slug": "parallel-analysis-benchmark-horn",
-      "vietnamese": "Phân tích Song song Horn (Chuẩn vàng Xác định Số lượng Nhân tố)",
+      "vietnamese": "Phân tích Song song Horn (Xác định Số lượng Nhân tố)",
       "domain": "SEM & Multivariate Analysis",
       "source": "Horn, J. L. (1965). A rationale and technique for estimating the number of factors in factor analysis. Psychometrika, 30(2), 179–185. https://doi.org/10.1007/BF02289447; Hayton, J. C., Allen, D. G., & Scarpello, V. (2004). Factor retention decisions in exploratory factor analysis: A tutorial on parallel analysis. Organizational Research Methods, 7(2), 191–205.",
       "tier": "flagship",
@@ -15010,7 +15010,7 @@
     {
       "term": "IPD",
       "slug": "acronym-ipd",
-      "vietnamese": "Individual Participant Data (Dữ liệu Cá thể Từng Người tham gia (Tiêu chuẩn Vàng Meta-Analysis))",
+      "vietnamese": "Individual Participant Data (Dữ liệu Cá thể Từng Người tham gia)",
       "domain": "Từ viết tắt (Acronyms)",
       "source": "Advanced Meta-Analysis",
       "tier": "acronym",
