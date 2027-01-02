@@ -281,7 +281,7 @@ print(rate)`,
     routerScenarios: [
       {
         id: "mixed-logit-wtp",
-        label: { vi: "Mixed Logit trong WTP Space (R `apollo` — Chuẩn vàng Q1)", en: "Mixed Logit in WTP Space (R `apollo` — Q1 Gold Standard)", zh: "WTP 空间混合 Logit (R `apollo` 黄金标准)" },
+        label: { vi: "Mixed Logit trong WTP Space (R `apollo` — thường dùng ở tạp chí Q1)", en: "Mixed Logit in WTP Space (R `apollo` — common in Q1 journals)", zh: "WTP 空间混合 Logit (R `apollo`，Q1 期刊常用)" },
         summary: {
           vi: "Ước lượng trực tiếp phân phối sẵn lòng chi trả (WTP) với tham số ngẫu nhiên (Sobol/Halton >= 500 draws), tính đến cấu trúc bảng nhiều bộ lựa chọn mỗi đáp viên.",
           en: "Directly estimates Willingness-to-Pay distributions with panel-level random parameters (>= 500 Sobol/Halton draws), relaxing IIA.",
@@ -660,7 +660,7 @@ sapply(results, function(m) c(AIC = m$aic, BIC = m$bic, Gsq = m$Gsq))`,
         benchmarkLabel: "Mandatory (Spurk et al., 2020)",
         evaluate: (v) =>
           v
-            ? { status: "pass", note: { vi: "Đạt chuẩn vàng Q1: giữ nguyên cấu trúc lớp và hiệu chỉnh chính xác sai số phân loại.", en: "Q1 gold standard: preserves class structure and corrects classification uncertainty.", zh: "符合顶刊金标准：不改变剖面结构且精确校正分类误差。" } }
+            ? { status: "pass", note: { vi: "Lựa chọn phù hợp: giữ nguyên cấu trúc lớp và hiệu chỉnh chính xác sai số phân loại.", en: "Recommended choice: preserves class structure and corrects classification uncertainty.", zh: "推荐做法：不改变剖面结构且精确校正分类误差。" } }
             : { status: "fail", note: { vi: "Lỗi classify-and-analyze cứng: Reviewer JAP/JVB/ORM thường yêu cầu chạy lại toàn bộ bằng BCH/R3STEP!", en: "Naive hard-assignment ANOVA/OLS routinely triggers R&R to re-run via BCH/R3STEP.", zh: "硬分类再跑回归常被审稿人直接要求改用 BCH/R3STEP 重算！" } },
       },
       {
@@ -1111,7 +1111,7 @@ For Each Retained Factor (Viewpoint):
         benchmarkLabel: "25–50 diverse participants (P < Q)",
         evaluate: (v) =>
           v >= 25 && v <= 60
-            ? { status: "pass", note: { vi: "Quy mô P-set đạt chuẩn vàng Q1: ưu tiên đa dạng quan điểm tối đa hơn là tăng số lượng đại trà.", en: "Gold-standard P-set window (25-60) prioritizing strategic viewpoint diversity.", zh: "P 集规模符合 Q1 黄金标准（25-60 人），重在观点广谱代表性。" } }
+            ? { status: "pass", note: { vi: "Quy mô P-set nằm trong khoảng khuyến nghị: ưu tiên đa dạng quan điểm tối đa hơn là tăng số lượng đại trà.", en: "Recommended P-set window (25-60) prioritizing strategic viewpoint diversity.", zh: "P 集规模处于推荐区间（25-60 人），重在观点广谱代表性。" } }
             : v < 25
               ? { status: "warn", note: { vi: "P-set nhỏ (< 25): đảm bảo mỗi yếu tố vẫn có tối thiểu 2–3 người tải thuần có ý nghĩa thống kê.", en: "Small P-set (< 25): verify each retained factor has >= 2-3 pure significantly loading sorts.", zh: "P 集偏小（< 25）：须确保每个保留因子至少有 2-3 个显著纯载荷样本。" } }
               : { status: "warn", note: { vi: "P-set lớn (> 60): lưu ý nguyên tắc 'less is more' của Watts & Stenner — quá đông dễ làm loãng chiều sâu phỏng vấn hậu xếp thẻ.", en: "Large P-set (> 60): guard against sacrificing post-sort interview depth.", zh: "P 集较大（> 60）：切勿因此压缩排序后访谈阐释深度。" } },

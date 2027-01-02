@@ -53,7 +53,7 @@ export const METHOD_ZH: Record<string, { name: string; summary: string }> = {
   },
   "randomized-controlled-trials": {
     name: "随机对照试验（RCT）",
-    summary: "通过随机分配消除选择性偏误，被视为因果效应识别的黄金标准。",
+    summary: "通过随机分配消除选择性偏误，被视为识别因果效应最有力的设计之一。",
   },
   "difference-in-differences": {
     name: "双重差分法（DID）",

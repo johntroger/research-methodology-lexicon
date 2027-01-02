@@ -467,7 +467,7 @@ export const MONOLINGUAL_ACRONYMS_EN: Record<string, {
   },
   "RCT": {
     "full_name": "Randomized Controlled Trial",
-    "purpose": "The gold-standard experimental research design in which eligible participants are randomly assigned to treatment or control conditions to establish unbiased causal efficacy.",
+    "purpose": "A leading experimental research design in which eligible participants are randomly assigned to treatment or control conditions to establish unbiased causal efficacy.",
     "benchmark": "Adherence to CONSORT reporting standards: concealed random allocation, baseline equivalence, double-blinding where feasible, and Intention-to-Treat (ITT) primary analysis.",
     "domain": "Experimental Design & Medicine"
   },
@@ -815,7 +815,7 @@ export const MONOLINGUAL_ACRONYMS_EN: Record<string, {
   },
   "RoB 2": {
     "full_name": "Cochrane Risk of Bias Tool for Randomized Trials (Version 2)",
-    "purpose": "The gold-standard Cochrane diagnostic instrument (Sterne et al., 2019) for evaluating internal validity and risk of bias across randomized controlled trials in systematic reviews.",
+    "purpose": "The Cochrane instrument (Sterne et al., 2019) for evaluating internal validity and risk of bias across randomized controlled trials in systematic reviews.",
     "benchmark": "Assesses 5 mandatory domains: (1) Randomization process, (2) Deviations from intended interventions, (3) Missing outcome data, (4) Measurement of the outcome, and (5) Selection of the reported result; graded as Low risk, Some concerns, or High risk.",
     "domain": "Systematic Reviews & Meta-Analysis"
   },
@@ -1187,7 +1187,7 @@ export const MONOLINGUAL_ACRONYMS_EN: Record<string, {
   },
   "IPD": {
     "full_name": "Individual Participant Data",
-    "purpose": "The gold standard of meta-analysis (IPD Meta-Analysis) wherein raw line-by-line participant-level data are obtained from original trials rather than relying on published aggregate summary statistics.",
+    "purpose": "One of the most reliable forms of meta-analysis (IPD Meta-Analysis), in which raw line-by-line participant-level data are obtained from original trials rather than relying on published aggregate summary statistics.",
     "benchmark": "Eliminates ecological fallacy (aggregation bias), standardizes covariate definitions and time-to-event analyses across studies, and enables high-powered individual-level treatment-by-covariate interaction testing.",
     "domain": "Systematic Reviews & Meta-Analysis"
   },

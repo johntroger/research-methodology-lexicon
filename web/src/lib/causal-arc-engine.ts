@@ -323,9 +323,9 @@ export const MECHANISM_STRATEGIES: MechanismStrategySpec[] = [
       zh: "2. 过程调节 / 机制阻断设计 (Moderation-of-Process)",
     },
     q1StrengthBadge: {
-      vi: "Chuẩn Vàng Q1 (JCR / JMR / OBHDP)",
-      en: "Q1 Gold Standard (JCR / JMR / OBHDP)",
-      zh: "Q1 顶刊黄金标准（JCR / JMR / OBHDP）",
+      vi: "Kỳ vọng ở tạp chí Q1 (JCR / JMR / OBHDP)",
+      en: "Q1 Expectation (JCR / JMR / OBHDP)",
+      zh: "Q1 顶刊期望（JCR / JMR / OBHDP）",
     },
     studiesRequired: "1 Study 2×2 (Block / Enhance M)",
     citation: "Spencer, Zanna & Fong (2005); Jacoby & Sassenberg (2011)",

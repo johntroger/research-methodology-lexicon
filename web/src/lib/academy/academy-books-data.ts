@@ -50,7 +50,7 @@ export const ACADEMY_BOOKS: AcademyBook[] = [
     title: "Research Design: Qualitative, Quantitative, and Mixed Methods Approaches",
     subtitleOrZhNote: {
       vi: "Sách nhập môn & thiết kế tổng thể kinh điển nhất cho mọi bậc học",
-      en: "The gold-standard comparative blueprint across all three methodological traditions",
+      en: "A widely used comparative guide across all three methodological traditions",
       zh: "《研究设计：定性、定量与混合方法路径》——全球引用最高的跨范式设计圣经",
     },
     authors: "John W. Creswell & J. David Creswell",
@@ -813,9 +813,9 @@ export const ACADEMY_BOOKS: AcademyBook[] = [
     id: "higgins-cochrane-2023",
     title: "Cochrane Handbook for Systematic Reviews of Interventions",
     subtitleOrZhNote: {
-      vi: "Cẩm nang Mở (Free Online) tiêu chuẩn vàng thế giới về Tổng quan Hệ thống & Meta-Analysis",
-      en: "The global gold-standard Open-Access reference on systematic reviews, risk of bias & meta-analysis",
-      zh: "《Cochrane 系统综述手册》——全球系统文献综述、偏倚风险评估与元分析最高金标准（免费在线）",
+      vi: "Cẩm nang Mở (Free Online) được dùng rộng rãi trên thế giới về Tổng quan Hệ thống & Meta-Analysis",
+      en: "The globally used Open-Access reference on systematic reviews, risk of bias & meta-analysis",
+      zh: "《Cochrane 系统综述手册》——全球系统文献综述、偏倚风险评估与元分析的权威参考（免费在线）",
     },
     authors: "Julian P. T. Higgins, James Thomas, Jacqueline Chandler, et al. (Eds.)",
     year: 2023,
@@ -1152,7 +1152,7 @@ export const ACADEMY_BOOKS: AcademyBook[] = [
     id: "wickham-r4ds-2023",
     title: "R for Data Science: Import, Tidy, Transform, Visualize, and Model Data",
     subtitleOrZhNote: {
-      vi: "Sách Mở (Open-Access) tiêu chuẩn vàng về làm sạch dữ liệu, trực quan hóa ggplot2 & tái lập bằng Quarto",
+      vi: "Sách Mở (Open-Access) được dùng rộng rãi về làm sạch dữ liệu, trực quan hóa ggplot2 & tái lập bằng Quarto",
       en: "The definitive Open-Access handbook on tidyverse data wrangling, ggplot2 visualization & Quarto reproducibility",
       zh: "《R 数据科学（第 2 版）》——数据清洗、ggplot2 科研绘图与 Quarto 可复现报告免费开放圣经",
     },
@@ -1590,7 +1590,7 @@ export const OPEN_BOOK_REPOSITORIES: OpenBookRepository[] = [
     category: "monographs",
     categoryLabel: {
       vi: "Chuẩn Tổng quan Hệ thống",
-      en: "Systematic Review Gold Standard",
+      en: "Systematic Review Handbook",
       zh: "系统综述与元分析手册",
     },
     description: {

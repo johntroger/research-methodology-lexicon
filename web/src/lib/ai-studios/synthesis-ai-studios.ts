@@ -714,9 +714,9 @@ summary(s1)
         id: "intellectual-fronts",
         label: { vi: "Co-Citation (Quá khứ) + Bibliographic Coupling (Mặt trận Hiện tại)", en: "Co-Citation (Foundations) + Bib. Coupling (Fronts)", zh: "共被引（知识基础）+ 文献耦合（当前前沿）" },
         summary: {
-          vi: "Kết hợp cặp đôi vàng chuẩn Donthu et al. (2021): Co-Citation giải mã nền tảng kinh điển, còn Bibliographic Coupling bắt trọn mặt trận nghiên cứu 3–5 năm gần nhất.",
-          en: "Gold-standard pairing per Donthu et al. (2021): Co-Citation maps foundational schools while Bibliographic Coupling captures recent 3-5 year research fronts.",
-          zh: "遵循 Donthu 等 (2021) 黄金组合：共被引揭示学科奠基流派，文献耦合捕捉近 3-5 年新兴前沿。",
+          vi: "Kết hợp hai kỹ thuật theo Donthu et al. (2021): Co-Citation giải mã nền tảng kinh điển, còn Bibliographic Coupling bắt trọn mặt trận nghiên cứu 3–5 năm gần nhất.",
+          en: "Recommended pairing per Donthu et al. (2021): Co-Citation maps foundational schools while Bibliographic Coupling captures recent 3-5 year research fronts.",
+          zh: "遵循 Donthu 等 (2021) 推荐组合：共被引揭示学科奠基流派，文献耦合捕捉近 3-5 年新兴前沿。",
         },
         recommendedEstimator: {
           vi: "Donthu et al. (2021) Pipeline: Scopus+WoS Merge + Thesaurus Disambiguation + Co-Citation + Bib. Coupling + Callon Thematic Map",

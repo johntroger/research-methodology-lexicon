@@ -170,8 +170,8 @@ export const MKT_PRIMARY_SOURCES: PrimarySourceCard[] = [
     tone: "purple",
     roleVi: "Chỉ mục tuyển chọn cao",
     roleEn: "Selective citation index",
-    subtitleVi: "Chuẩn mực vàng cho bài báo Q1 Marketing & SSCI.",
-    subtitleEn: "Gold standard for Q1 Marketing & SSCI scholarship.",
+    subtitleVi: "Nguồn thường dùng cho bài báo Q1 Marketing & SSCI.",
+    subtitleEn: "Commonly used for Q1 Marketing & SSCI scholarship.",
     whatIsItVi:
       "Bộ sưu tập trích dẫn cốt lõi của Clarivate (SSCI, SCIE, ESCI...), nổi tiếng với tiêu chí tuyển chọn tạp chí nghiêm ngặt và metadata đồng nhất.",
     whatIsItEn:
@@ -988,7 +988,7 @@ export const MKT_DB_QUIZ: DbQuizQuestion[] = [
     ],
     correct: "A",
     explanationVi: "ABDC (A*, A, B, C) và Chartered ABS/AJG (1–4*) là hai thước đo chất lượng tạp chí chuẩn trong lĩnh vực Kinh doanh – Marketing.",
-    explanationEn: "ABDC and Chartered ABS/AJG are the gold-standard quality benchmarks in Business & Marketing.",
+    explanationEn: "ABDC and Chartered ABS/AJG are the two standard quality benchmarks in Business & Marketing.",
   },
   {
     id: "dq9",

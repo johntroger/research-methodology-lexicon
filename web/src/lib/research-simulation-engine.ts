@@ -329,9 +329,9 @@ export const LIT_STRATEGIES: { id: LitSearchStrategy; title: TriText; desc: TriT
     id: "systematic",
     title: { vi: "1. Tổng quan Hệ thống (Systematic · PRISMA)", en: "1. Systematic Review (PRISMA)", zh: "1. 系统文献综述（PRISMA）" },
     desc: {
-      vi: "Chuẩn vàng Q1: chuỗi Boolean minh bạch trên Scopus/WoS, lọc 2 vòng & đánh giá chất lượng nghiêm ngặt.",
-      en: "Q1 gold standard: transparent Boolean search on Scopus/WoS, dual screening & quality appraisal.",
-      zh: "Q1 金标准：Scopus/WoS 透明布尔检索、双轮筛选与严格质量评价。",
+      vi: "Kỳ vọng ở tạp chí Q1: chuỗi Boolean minh bạch trên Scopus/WoS, lọc 2 vòng & đánh giá chất lượng nghiêm ngặt.",
+      en: "Expected in Q1 journals: transparent Boolean search on Scopus/WoS, dual screening & quality appraisal.",
+      zh: "Q1 期刊的期望：Scopus/WoS 透明布尔检索、双轮筛选与严格质量评价。",
     },
   },
   {

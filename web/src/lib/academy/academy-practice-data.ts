@@ -669,9 +669,9 @@ export const PRACTICE_MCQ_BANK: PracticeMcqItem[] = [
     ],
     correctIndex: 1,
     explanation: {
-      vi: "Theo Guetterman, Fetters & Creswell (2015), Joint Display là tiêu chuẩn vàng của tích hợp Mixed Methods hiện đại: nó cho thấy hai nguồn dữ liệu hội tụ (Confirmation), mở rộng (Expansion) hay bất đồng thú vị (Discordance) như thế nào.",
+      vi: "Theo Guetterman, Fetters & Creswell (2015), Joint Display là công cụ nổi bật của tích hợp Mixed Methods hiện đại: nó cho thấy hai nguồn dữ liệu hội tụ (Confirmation), mở rộng (Expansion) hay bất đồng thú vị (Discordance) như thế nào.",
       en: "Guetterman, Fetters, and Creswell (2015) establish Joint Displays as the hallmark of rigorous mixed-methods integration, visually surfacing confirmation, expansion, or productive discordance across strands.",
-      zh: "Guetterman、Fetters 与 Creswell（2015）确立了联合展示表（Joint Display）在当代混合方法中的金标准地位，直观呈现两类证据的印证、拓展或建设性张力。",
+      zh: "Guetterman、Fetters 与 Creswell（2015）确立了联合展示表（Joint Display）在当代混合方法中的重要地位，直观呈现两类证据的印证、拓展或建设性张力。",
     },
     dictionarySlug: "joint-display",
     relatedLabHref: "/phuong-phap-nghien-cuu/mixed-methods-research",

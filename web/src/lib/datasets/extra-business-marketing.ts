@@ -299,7 +299,7 @@ export const EXTRA_BUSINESS_MARKETING_DATASETS: DatasetItem[] = [
     cat_key: "marketing_and_consumer",
     cat: "Marketing & Consumer Behavior",
     cat_vi: "Marketing & Hành vi tiêu dùng",
-    desc: "Khoảng 100 triệu hành vi người tiêu dùng (click, buy, cart, favorite) của gần 1 triệu người dùng trên sàn TMĐT Taobao — chuẩn vàng cho phân tích phễu chuyển đổi & RecSys.",
+    desc: "Khoảng 100 triệu hành vi người tiêu dùng (click, buy, cart, favorite) của gần 1 triệu người dùng trên sàn TMĐT Taobao — thường dùng cho phân tích phễu chuyển đổi & RecSys.",
     years: "2017",
     access: "Free for academic research",
     featured: true,

@@ -182,8 +182,8 @@ estat gof, stats(all)`,
     ],
     radarScores: { causal: 55, predictive: 88, sampleEfficiency: 82, aiLeverage: 72 },
     hybridPairVi: "Cặp bài trùng chuẩn Q1: **PLS-SEM + NCA** (điều kiện cần) hoặc **PLS-SEM + fsQCA** (tổ hợp bất đối xứng).",
-    hybridPairEn: "Q1 gold-standard pairing: **PLS-SEM + NCA** (necessary conditions) or **PLS-SEM + fsQCA** (asymmetric recipes).",
-    hybridPairZh: "Q1 顶刊黄金组合：**PLS-SEM + NCA**（必要条件）或 **PLS-SEM + fsQCA**（非对称组态）。",
+    hybridPairEn: "Common pairing in Q1 papers: **PLS-SEM + NCA** (necessary conditions) or **PLS-SEM + fsQCA** (asymmetric recipes).",
+    hybridPairZh: "Q1 顶刊常用组合：**PLS-SEM + NCA**（必要条件）或 **PLS-SEM + fsQCA**（非对称组态）。",
   },
   "multivariate-multilevel-regression": {
     codeR: `# Multilevel Regression (HLM) with ICC & Cluster-Robust SE

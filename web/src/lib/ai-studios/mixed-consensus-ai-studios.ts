@@ -180,7 +180,7 @@ export const MIXED_CONSENSUS_AI_STUDIOS: Record<string, MethodAiStudioConfig> = 
         benchmarkLabel: "Mandatory (JMMR / MISQ)",
         evaluate: (v) =>
           v
-            ? { status: "pass", note: { vi: "Đạt chuẩn vàng Mixed Methods: phản biện nhìn thấy ngay điểm hội tụ và mở rộng giữa 2 nhánh.", en: "Gold standard for JMMR/MISQ: makes cross-strand integration immediately visible.", zh: "符合顶刊金标准：审稿人一目了然跨分支整合价值。" } }
+            ? { status: "pass", note: { vi: "Cách trình bày tốt cho Mixed Methods: phản biện nhìn thấy ngay điểm hội tụ và mở rộng giữa 2 nhánh.", en: "Strong choice for JMMR/MISQ: makes cross-strand integration immediately visible.", zh: "符合顶刊期望：审稿人一目了然跨分支整合价值。" } }
             : { status: "fail", note: { vi: "Thiếu Joint Display: bài viết dễ bị chê là ghép cơ học hai nghiên cứu rời rạc.", en: "Missing Joint Display: reviewers will criticize the paper as two siloed studies.", zh: "缺少联合展示表：极易被批评为两项割裂研究的机械拼接。" } },
       },
       {
