@@ -44,12 +44,26 @@ export const revalidate = 86400;
 // Entries may mark emphasis as **text**, which only the interactive lexicon renders as bold.
 const stripBold = (text: string) => text.replace(/(?<!\*)\*\*(?![\s*])([^*\n]+?)(?<!\s)\*\*(?!\*)/g, "$1");
 
-// Vietnamese term pages are built ahead. The other languages are rendered on their first visit and
-// then served from the CDN cache, which keeps the build short. They still need one entry here:
-// if any language returns an empty list, Next.js builds no term page at all.
+// Only the most linked Vietnamese term pages are built ahead, so each deployment stays small (the
+// hosting plan caps total storage). Every other page is rendered on its first visit and then served
+// from the CDN cache. Each language still needs one entry here: if any returns an empty list,
+// Next.js builds no term page at all.
+const PREBUILT_TERM_COUNT = 100;
+
 export function generateStaticParams({ params }: { params: { lang: string } }) {
-  const terms = params.lang === "vi" ? getAllTerms() : getAllTerms().slice(0, 1);
-  return terms.map((term) => ({ slug: term.id }));
+  const terms = getAllTerms();
+  if (params.lang !== "vi") return terms.slice(0, 1).map((term) => ({ slug: term.id }));
+
+  const inboundLinks = new Map<string, number>();
+  for (const term of terms) {
+    for (const id of term.related_terms ?? []) {
+      inboundLinks.set(id, (inboundLinks.get(id) ?? 0) + 1);
+    }
+  }
+  return [...terms]
+    .sort((a, b) => (inboundLinks.get(b.id) ?? 0) - (inboundLinks.get(a.id) ?? 0))
+    .slice(0, PREBUILT_TERM_COUNT)
+    .map((term) => ({ slug: term.id }));
 }
 
 export async function generateMetadata({
