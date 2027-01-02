@@ -812,17 +812,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Methodological Biases"
     ]
   },
-  "randomized-controlled-trial": {
-    "core_definition": "An experimental study design where eligible participants are randomly allocated to an intervention group or a control group, providing the highest standard for evaluating causal efficacy.",
-    "benchmarks": "Adheres to CONSORT guidelines: formal randomization sequences, allocation concealment, double-blinding when feasible, and intention-to-treat (ITT) analysis.",
-    "pitfalls": "Experiencing severe differential attrition between treatment and control arms, which destroys initial balance achieved by randomization.",
-    "paradigm_debates": "While universally heralded as the gold standard for internal validity, RCTs face persistent critiques regarding ethical constraints and limited external generalizability.",
-    "domain_tags": [
-      "Experimental Design",
-      "Causal Inference",
-      "Clinical Research"
-    ]
-  },
   "delphi-technique": {
     "core_definition": "A structured, iterative consensus-building research methodology where a panel of experts answers questionnaires across multiple rounds, receiving controlled anonymous feedback after each round.",
     "benchmarks": "Requires at least 2-3 iterative rounds, expert anonymity, controlled feedback reports, and predefined consensus criteria (e.g., > 70-80% agreement or Kendall's W > 0.70).",
@@ -920,17 +909,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Experimental Design",
       "Psychology",
       "Clinical Research"
-    ]
-  },
-  "harman-single-factor": {
-    "core_definition": "A post-hoc diagnostic technique where all survey items are loaded into an unrotated exploratory factor analysis to check if a single dominant factor accounts for the majority of variance.",
-    "benchmarks": "Threshold: First unrotated factor must account for < 50% of the total variance across all measured items (Harman, 1976).",
-    "pitfalls": "Relying on Harman's test as definitive proof that Common Method Bias is absent; top methodologists (Podsakoff et al., 2003, 2012) consider it notoriously insensitive.",
-    "paradigm_debates": "Mandatory minimum check in legacy papers, but increasingly rejected by Q1 journals unless supplemented by marker variable or ULMC techniques.",
-    "domain_tags": [
-      "Survey Diagnostics",
-      "Common Method Bias",
-      "Multivariate Analysis"
     ]
   },
   "marker-variable-technique": {
@@ -1098,17 +1076,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Identification Strategy"
     ]
   },
-  "instrumental-variable-relevance": {
-    "core_definition": "The mandatory first-stage econometric condition requiring an instrumental variable (Z) to exhibit a strong, statistically significant partial correlation with the endogenous explanatory variable (X) after conditioning on covariates.",
-    "benchmarks": "First-stage F-statistic > 10 (Staiger & Stock, 1997), Stock-Yogo (2005) critical values (> 16.38 for 10% maximal IV size), or Olea & Pflueger (2013) effective F-statistic > 23.1 under heteroskedasticity.",
-    "pitfalls": "Proceeding with 2SLS when the first-stage F-statistic is below 10 (weak instrument problem), which invalidates t-tests and shifts 2SLS estimates toward biased OLS values.",
-    "paradigm_debates": "Modern econometric standards require reporting weak-instrument-robust Anderson-Rubin (AR) confidence intervals alongside Kleibergen-Paap rk Wald F-statistics.",
-    "domain_tags": [
-      "Econometrics",
-      "Causal Inference",
-      "Instrumental Variables"
-    ]
-  },
   "propensity-score-matching-2033": {
     "core_definition": "A statistical matching technique that conditions on observed baseline covariates by modeling the conditional probability of assignment to treatment (the propensity score), mimicking randomization in observational data.",
     "benchmarks": "Assessed via standardized mean differences (SMD < 0.10 across all matched covariates indicates adequate balance), Variance Ratio (0.5 to 2.0), and common support overlap verification (Rosenbaum & Rubin, 1983).",
@@ -1130,17 +1097,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Research Design",
       "Epidemiology & Econometrics",
       "Artificial Intelligence"
-    ]
-  },
-  "double-machine-learning": {
-    "core_definition": "A pioneering semiparametric econometric framework established by Chernozhukov et al. (2018) that integrates flexible machine learning algorithms (Random Forests, Lasso, Gradient Boosting, Deep Neural Networks) with structural econometric models to estimate causal treatment effects in high-dimensional settings while preserving root-N consistency and valid confidence intervals.",
-    "benchmarks": "Two mandatory pillars: (1) Neyman Orthogonality — constructing moment/score functions whose Gateaux derivative with respect to nuisance parameters vanishes at the true parameter values, eliminating regularization bias; (2) K-fold Cross-fitting (e.g., 5-fold sample splitting) to eliminate overfitting bias.",
-    "pitfalls": "Naive plug-in ML estimation on the full sample without Neyman-orthogonal scores and cross-fitting, which transmits slow ML convergence rates directly into the causal parameter and invalidates standard errors.",
-    "paradigm_debates": "Revolutionizes high-dimensional causal inference by reconciling predictive machine learning with rigorous econometric hypothesis testing.",
-    "domain_tags": [
-      "Modern Econometrics",
-      "Empirical Machine Learning",
-      "High-Dimensional Causal Inference"
     ]
   },
   "necessary-condition-analysis": {
@@ -1176,17 +1132,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Predictive Ability Evaluation"
     ]
   },
-  "consistent-partial-least-squares": {
-    "core_definition": "An advanced PLS-SEM algorithm developed by Dijkstra and Henseler (2015) that corrects traditional PLS attenuation/inconsistency bias for common-factor (reflective) constructs. PLSc disattenuates construct correlations using Dijkstra-Henseler's reliability coefficient rho_A, yielding asymptotically consistent factor loadings and path coefficients equivalent to CB-SEM.",
-    "benchmarks": "Dijkstra-Henseler's rho_A must fall between 0.707 and 0.95. Global goodness-of-fit evaluated via SRMR < 0.08 and bootstrap exact fit tests where unweighted least squares discrepancy (d_ULS) and geodesic discrepancy (d_G) remain below the 95% (HI95) or 99% (HI99) quantiles.",
-    "pitfalls": "Applying PLSc indiscriminately to purely formative constructs (PLSc only corrects reflective common factors) or failing to report global model fit diagnostics when estimating factor models.",
-    "paradigm_debates": "Bridges the historical divide between composite-based PLS-SEM and covariance-based CB-SEM by enabling consistent estimation of hybrid factor-composite models.",
-    "domain_tags": [
-      "PLS-SEM",
-      "Reflective Measurement Models",
-      "Measurement Error Correction"
-    ]
-  },
   "unmeasured-latent-method-construct": {
     "core_definition": "A confirmatory factor analytic technique (Podsakoff et al., 2003, 2012; Williams et al., 2010) used to diagnose and control for Common Method Bias (CMB) without requiring an a priori measured marker variable, by modeling an orthogonal latent method factor loading onto all observed indicators.",
     "benchmarks": "Nested chi-square model comparison between baseline CFA, congeneric/equal method loading model, and freely estimated method loading model. Substantive factor loadings must remain statistically significant (p < 0.05) and average variance explained by the method factor should be small (< 25% of total variance).",
@@ -1196,29 +1141,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "CFA & SEM",
       "Common Method Bias (CMB) Control",
       "Measurement Validation"
-    ]
-  },
-  "gaussian-copula": {
-    "core_definition": "An instrument-free econometric approach developed by Park and Gupta (2012) and popularized in management/marketing by Hult et al. (2018) that addresses regressor endogeneity by directly modeling the joint distribution between a non-normally distributed endogenous regressor and the structural error term via a Gaussian copula control term.",
-    "benchmarks": "Mandatory prerequisite: The potentially endogenous regressor must be non-normally distributed (Shapiro-Wilk or Lilliefors test p < 0.05) and exhibit sufficient skewness. A statistically significant Gaussian copula coefficient (p < 0.05, evaluated via bootstrapping) indicates endogeneity and corrects the structural path estimate.",
-    "pitfalls": "Applying the Gaussian copula to a normally distributed regressor (which causes mathematical non-identification and extreme collinearity) or simultaneously adding multiple correlated copula terms without checking VIF (< 5).",
-    "paradigm_debates": "Provides a powerful identification diagnostic when valid external instrumental variables are unavailable, though Becker et al. (2022) caution that small samples require careful distributional verification.",
-    "domain_tags": [
-      "Econometrics",
-      "PLS-SEM",
-      "Endogeneity Remedies",
-      "Marketing & Management Research"
-    ]
-  },
-  "control-function-approach": {
-    "core_definition": "A two-stage econometric estimation method systematized by Wooldridge (2015) and Petrin & Train (2010) to resolve endogeneity in nonlinear models (Probit, Logit, Poisson, Tobit, interaction models). Instead of plugging fitted values into the second stage (which is inconsistent in nonlinear models), the first-stage residuals are included as an additional conditioning variable (control function) in the second-stage structural equation.",
-    "benchmarks": "Direct Hausman-type endogeneity test: The t-statistic / p-value on the first-stage residual in the second-stage equation directly tests the null of exogeneity (p < 0.05 confirms endogeneity). Second-stage standard errors must be bootstrapped (1,000-2,000 replications) to account for the generated regressor problem.",
-    "pitfalls": "Reporting unadjusted second-stage OLS/MLE standard errors without bootstrapping, or plugging first-stage fitted values directly into nonlinear models ('forbidden regression' fallacy).",
-    "paradigm_debates": "More parsimonious and strictly valid than naive 2SLS in nonlinear and moderated endogenous models when accompanied by valid exclusion restrictions.",
-    "domain_tags": [
-      "Advanced Econometrics",
-      "Nonlinear Models",
-      "Causal Inference"
     ]
   },
   "multiverse-analysis": {
