@@ -779,17 +779,6 @@ export const MONOLINGUAL_TERMS_EN: Record<string, {
       "Comparative Politics"
     ]
   },
-  "falsificationism": {
-    "core_definition": "Karl Popper's philosophical principle that scientific hypotheses can never be conclusively verified by empirical induction, but can only be decisively falsified through rigorous empirical tests.",
-    "benchmarks": "Requires theories to make risky, precise, and falsifiable predictions; theories immune to empirical refutation are classified as pseudo-science.",
-    "pitfalls": "Treating a single contradictory observation as instant fatal refutation without accounting for auxiliary hypotheses or measurement error (Duhem-Quine thesis).",
-    "paradigm_debates": "Popperian falsificationism vs. Kuhnian paradigm shifts: does science progress through rational refutation or socio-historical revolutions?",
-    "domain_tags": [
-      "Philosophy of Science",
-      "Epistemology",
-      "Methodological Foundations"
-    ]
-  },
   "paradigm-shift": {
     "core_definition": "Thomas Kuhn's concept that scientific progress is not linear and cumulative, but marked by revolutionary shifts where an existing dominant paradigm encounters accumulating anomalies and is replaced by a fundamentally incommensurable framework.",
     "benchmarks": "Evolutionary cycle: Pre-paradigm science -> Normal science -> Anomaly crisis -> Scientific revolution -> New normal science.",

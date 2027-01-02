@@ -1,7 +1,7 @@
 {
   "version": "11.0-audited-deduplicated",
   "description": "Chỉ mục tìm kiếm chuẩn hóa cho Từ điển Phương pháp Nghiên cứu Khoa học",
-  "total_terms": 1783,
+  "total_terms": 1772,
   "updated_at": "2026-11-19T02:26:58.497Z",
   "terms": [
     {
@@ -417,15 +417,6 @@
       "source": "Abadie, A., & Gardeazabal, J. (2003). The economic costs of conflict: A case study of the Basque Country. American Economic Review, 93(1), 113–132; Abadie, A., Diamond, A., & Hainmueller, J. (2010). Synthetic control methods for comparative case studies: Estimating the effect of California's tobacco control program. Journal of the American Statistical Association, 105(490), 493–505. https://doi.org/10.1198/jasa.2009.ap08746",
       "tier": "flagship",
       "citation": "Abadie, A., & Gardeazabal, J. (2003). The economic costs of conflict: A case study of the Basque Country. American Economic Review, 93(1), 113–132; Abadie, A., Diamond, A., & Hainmueller, J. (2010). Synthetic control methods for comparative case studies: Estimating the effect of California's tobacco control program. Journal of the American Statistical Association, 105(490), 493–505. https://doi.org/10.1198/jasa.2009.ap08746"
-    },
-    {
-      "term": "Falsificationism (Karl Popper)",
-      "slug": "falsificationism",
-      "vietnamese": "Thuyết khả phản nghiệm (Nguyên lý khả bác bỏ - Falsificationism)",
-      "domain": "Philosophy of Science & Theory Building",
-      "source": "Popper, K. R. (1959). The logic of scientific discovery. Hutchinson. (Original work Logik der Forschung published 1934).",
-      "tier": "flagship",
-      "citation": "Popper, K. R. (1959). The logic of scientific discovery. Hutchinson. (Original work Logik der Forschung published 1934)."
     },
     {
       "term": "Paradigm Shift (Thomas Kuhn)",
@@ -2903,15 +2894,6 @@
       "citation": "Willis, G. B. (2005). Cognitive interviewing: A tool for improving questionnaire design. SAGE Publications. https://doi.org/10.4135/9781412983655"
     },
     {
-      "term": "Concurrent Probing vs. Retrospective Probing Experimental Protocols",
-      "slug": "concurrent-probing-vs-retrospective-probing-464",
-      "vietnamese": "Giao thức thực nghiệm Thăm dò tức thì so với Thăm dò hồi tưởng",
-      "domain": "Sampling & Data Collection",
-      "source": "Tourangeau, R., Rips, L. J., & Rasinski, K. (2000). The psychology of survey response. Cambridge University Press. https://doi.org/10.1017/CBO9780511819322",
-      "tier": "flagship",
-      "citation": "Tourangeau, R., Rips, L. J., & Rasinski, K. (2000). The psychology of survey response. Cambridge University Press. https://doi.org/10.1017/CBO9780511819322"
-    },
-    {
       "term": "Concurrent Triangulation Design",
       "slug": "concurrent-triangulation-design",
       "vietnamese": "Thiết kế tam giác hóa đồng thời",
@@ -3201,7 +3183,7 @@
     },
     {
       "term": "Constant Sum Scale (Relative Importance Allocation Scale)",
-      "slug": "constant-∑-scale",
+      "slug": "constant-sum-scale",
       "vietnamese": "Thang đo phân bổ tổng cố định (Thang đo tổng hằng số 100 điểm)",
       "domain": "Measurement & Psychometrics",
       "source": "Malhotra, N. K. (2020). Marketing Research: An Applied Orientation (7th ed.). Pearson; Hair, J. F., Bush, R. P., & Ortinau, D. J. (2009). Marketing Research: In a Digital Information Environment (4th ed.). McGraw-Hill.",
@@ -3342,24 +3324,6 @@
       "source": "Bornstein, M. H., Jager, J., & Putnick, D. L. (2013). Sampling in developmental science: Situations, shortcomings, solutions, and standards. Developmental Review, 33(4), 357-394; Etikan, I., Musa, S. A., & Alkassim, R. S. (2016). Comparison of convenience sampling and purposive sampling. American Journal of Theoretical and Applied Statistics, 5(1), 1-4.",
       "tier": "flagship",
       "citation": "Bornstein, M. H., Jager, J., & Putnick, D. L. (2013). Sampling in developmental science: Situations, shortcomings, solutions, and standards. Developmental Review, 33(4), 357-394; Etikan, I., Musa, S. A., & Alkassim, R. S. (2016). Comparison of convenience sampling and purposive sampling. American Journal of Theoretical and Applied Statistics, 5(1), 1-4."
-    },
-    {
-      "term": "Convergent Design in Mixed Methods",
-      "slug": "convergent-design-565",
-      "vietnamese": "Thiết kế hội tụ trong phương pháp hỗn hợp",
-      "domain": "Mixed Methods Research",
-      "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications."
-    },
-    {
-      "term": "Convergent Mixed Methods Framework",
-      "slug": "convergent-mixed-methods",
-      "vietnamese": "Khung phương pháp hỗn hợp hội tụ",
-      "domain": "Mixed Methods Research",
-      "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications."
     },
     {
       "term": "Convergent Parallel Mixed Methods Design (QUAN + QUAL)",
@@ -3858,7 +3822,7 @@
     },
     {
       "term": "Cumulative Sum (CUSUM) and CUSUMSQ Stability Tests",
-      "slug": "cumulative-∑-control-chart-test",
+      "slug": "cumulative-sum-control-chart-test",
       "vietnamese": "Kiểm định độ ổn định tham số CUSUM và CUSUMSQ",
       "domain": "Econometrics & Causal Inference",
       "source": "Brown, Durbin, & Evans (1975) — Brown, R. L., Durbin, J., & Evans, J. M. (1975). Techniques for testing the constancy of regression relationships over time. Journal of the Royal Statistical Society: Series B (Methodological), 37(2), 149–163. https://doi.org/10.1111/j.2517-6161.1975.tb01532.x",
@@ -4280,15 +4244,6 @@
       "citation": "Bergh, D. D. (2002). From the editors: Deriving greater benefit from the reviewing process. Academy of Management Journal, 45(4), 633–636. https://doi.org/10.5465/amj.2002.17460770"
     },
     {
-      "term": "Deviant Case Analysis",
-      "slug": "deviant-case-analysis-phan-tich-ca-di-biet",
-      "vietnamese": "Phân tích trường hợp dị biệt",
-      "domain": "Qualitative Methodology",
-      "source": "Silverman, D. (2015). Interpreting qualitative data (5th ed.). SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Silverman, D. (2015). Interpreting qualitative data (5th ed.). SAGE Publications."
-    },
-    {
       "term": "DFBETAS Influence Diagnostic",
       "slug": "dfbetas-diagnostic",
       "vietnamese": "Chỉ số chẩn đoán ảnh hưởng DFBETAS",
@@ -4539,15 +4494,6 @@
       "source": "Blank, R. M. (1991). The effects of double-blind versus single-blind reviewing: Experimental evidence from The American Economic Review. The American Economic Review, 81(5), 1041-1067.",
       "tier": "flagship",
       "citation": "Blank, R. M. (1991). The effects of double-blind versus single-blind reviewing: Experimental evidence from The American Economic Review. The American Economic Review, 81(5), 1041-1067."
-    },
-    {
-      "term": "Double-Blind Peer Review Standard",
-      "slug": "double-blind-peer-review-standard",
-      "vietnamese": "Tiêu chuẩn quy chuẩn bình duyệt mù đôi",
-      "domain": "Research Ethics, Open Science & Publishing",
-      "source": "Committee on Publication Ethics. (2019). Core practices. COPE.",
-      "tier": "flagship",
-      "citation": "Committee on Publication Ethics. (2019). Core practices. COPE."
     },
     {
       "term": "Double-Loop Learning vs. Single-Loop Learning",
@@ -5235,7 +5181,7 @@
     },
     {
       "term": "Explained Sum of Squares (ESS)",
-      "slug": "explained-∑-of-squares-ess",
+      "slug": "explained-sum-of-squares-ess",
       "vietnamese": "Tổng bình phương được giải thích (ESS)",
       "domain": "Econometrics & Causal Inference",
       "source": "Wooldridge, J. M. (2020). Introductory econometrics: A modern approach (7th ed.). Cengage Learning.",
@@ -8321,15 +8267,6 @@
       "citation": "Mann & Whitney (1947); Wilcoxon (1945) — Mann, H. B., & Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. The Annals of Mathematical Statistics, 18(1), 50–60. https://doi.org/10.1214/aoms/1177730491"
     },
     {
-      "term": "Wilcoxon-Mann-Whitney Rank-Sum Procedure",
-      "slug": "mann-whitney-u-test-wilcoxon-rank-∑",
-      "vietnamese": "Quy trình kiểm định tổng thứ hạng Wilcoxon-Mann-Whitney",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Wilcoxon (1945); Hodges & Lehmann (1963) — Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics Bulletin, 1(6), 80–83. https://doi.org/10.2307/3001968",
-      "tier": "flagship",
-      "citation": "Wilcoxon (1945); Hodges & Lehmann (1963) — Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics Bulletin, 1(6), 80–83. https://doi.org/10.2307/3001968"
-    },
-    {
       "term": "Mantel-Haenszel DIF Test",
       "slug": "mantel-haenszel-dif-test",
       "vietnamese": "Kiểm định chức năng câu hỏi vi sai Mantel-Haenszel (MH-DIF)",
@@ -9752,15 +9689,6 @@
       "citation": "Welch, H. G., Schwartz, L. M., & Woloshin, S. (2011). Overdiagnosed: Making people sick in the pursuit of health. Beacon Press."
     },
     {
-      "term": "Overidentifying Restrictions Test (Sargan-Hansen J-Test)",
-      "slug": "overidentifying-restrictions-test",
-      "vietnamese": "Kiểm định các ràng buộc nhận dạng thừa (Kiểm định Sargan-Hansen J)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Hansen, L. P. (1982). Large sample properties of generalized method of moments estimators. Econometrica, 50(4), 1029-1054.",
-      "tier": "flagship",
-      "citation": "Hansen, L. P. (1982). Large sample properties of generalized method of moments estimators. Econometrica, 50(4), 1029-1054."
-    },
-    {
       "term": "Overlap Assumption (Common Support)",
       "slug": "overlap-assumption-common-support",
       "vietnamese": "Giả định về vùng hỗ trợ chung (Tính đè lặp)",
@@ -9867,15 +9795,6 @@
       "source": "Horn, J. L. (1965). A rationale and technique for estimating the number of factors in factor analysis. Psychometrika, 30(2), 179–185. https://doi.org/10.1007/BF02289447; Hayton, J. C., Allen, D. G., & Scarpello, V. (2004). Factor retention decisions in exploratory factor analysis: A tutorial on parallel analysis. Organizational Research Methods, 7(2), 191–205.",
       "tier": "flagship",
       "citation": "Horn, J. L. (1965). A rationale and technique for estimating the number of factors in factor analysis. Psychometrika, 30(2), 179–185. https://doi.org/10.1007/BF02289447; Hayton, J. C., Allen, D. G., & Scarpello, V. (2004). Factor retention decisions in exploratory factor analysis: A tutorial on parallel analysis. Organizational Research Methods, 7(2), 191–205."
-    },
-    {
-      "term": "Parallel Mixed Methods Design (Convergent Design)",
-      "slug": "parallel-mixed-methods",
-      "vietnamese": "Thiết kế phương pháp hỗn hợp song song (Thiết kế hội tụ)",
-      "domain": "Qualitative Methodology",
-      "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications."
     },
     {
       "term": "Parallel Multiple Mediation Model",
@@ -11526,7 +11445,7 @@
     },
     {
       "term": "Residual Sum of Squares (RSS)",
-      "slug": "residual-∑-of-squares-rss",
+      "slug": "residual-sum-of-squares-rss",
       "vietnamese": "Tổng bình phương phần dư (RSS / SSE)",
       "domain": "Statistical Foundations & Data Analysis",
       "source": "Gauss, C. F. (1809). Theoria Motus Corporum Coelestium in Sectionibus Conicis Solem Ambientium. Perthes et Besser; Wooldridge, J. M. (2020). Introductory Econometrics: A Modern Approach (7th ed.). Cengage Learning.",
@@ -11847,15 +11766,6 @@
       "source": "Krosnick, J. A. (1991). Response strategies for coping with the cognitive demands of attitude measures in surveys. Applied Cognitive Psychology, 5(3), 213–236. https://doi.org/10.1002/acp.2350050305; Krosnick, J. A. (1999). Survey research. Annual Review of Psychology, 50(1), 537–560.",
       "tier": "flagship",
       "citation": "Krosnick, J. A. (1991). Response strategies for coping with the cognitive demands of attitude measures in surveys. Applied Cognitive Psychology, 5(3), 213–236. https://doi.org/10.1002/acp.2350050305; Krosnick, J. A. (1999). Survey research. Annual Review of Psychology, 50(1), 537–560."
-    },
-    {
-      "term": "Data Saturation / Theoretical Saturation",
-      "slug": "saturation",
-      "vietnamese": "Sự bão hòa dữ liệu / Bão hòa lý thuyết trong nghiên cứu định tính",
-      "domain": "Qualitative Methodology",
-      "source": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Guest, G., Bunce, A., & Johnson, L. (2006). How many interviews are enough? Experimenting with data saturation and variability. Field Methods, 18(1), 59–82. https://doi.org/10.1177/1525822X05279903",
-      "tier": "flagship",
-      "citation": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Guest, G., Bunce, A., & Johnson, L. (2006). How many interviews are enough? Experimenting with data saturation and variability. Field Methods, 18(1), 59–82. https://doi.org/10.1177/1525822X05279903"
     },
     {
       "term": "Scalar Invariance (Strong Invariance / Equal Indicator Intercepts)",
@@ -13289,15 +13199,6 @@
       "citation": "van der Laan, M. J., & Rose, S. (2011). Targeted Learning: Causal Inference for Observational and Experimental Data. Springer. https://doi.org/10.1007/978-1-4419-9782-1; Schuler, M. S., & Rose, S. (2017). Targeted maximum likelihood estimation for causal inference in observational studies. American Journal of Epidemiology, 185(1), 65–73."
     },
     {
-      "term": "Tau-Equivalent Measurement Model (Essential Tau-Equivalence)",
-      "slug": "tau-equivalent-tests",
-      "vietnamese": "Mô hình đo lường tương đương Tau (Giả định cốt lõi của Cronbach's Alpha)",
-      "domain": "Measurement & Psychometrics",
-      "source": "Novick, M. R., & Lewis, C. (1967). Coefficient alpha and the reliability of composite measurements. Psychometrika, 32(1), 1–13. https://doi.org/10.1007/BF02289400; McNeish, D. (2018). Thanks coefficient alpha, we’ll take it from here. Psychological Methods, 23(3), 412–433. https://doi.org/10.1037/met0000144",
-      "tier": "flagship",
-      "citation": "Novick, M. R., & Lewis, C. (1967). Coefficient alpha and the reliability of composite measurements. Psychometrika, 32(1), 1–13. https://doi.org/10.1007/BF02289400; McNeish, D. (2018). Thanks coefficient alpha, we’ll take it from here. Psychological Methods, 23(3), 412–433. https://doi.org/10.1037/met0000144"
-    },
-    {
       "term": "Taylor & Francis Online Platform (Scholarly Search & Systematic Reviews)",
       "slug": "taylor-francis-online",
       "vietnamese": "Nền tảng xuất bản học thuật Taylor & Francis Online (trong tổng quan hệ thống)",
@@ -13668,7 +13569,7 @@
     },
     {
       "term": "Total Sum of Squares",
-      "slug": "total-∑-of-squares-tss",
+      "slug": "total-sum-of-squares-tss",
       "vietnamese": "Tổng các độ lệch bình phương toàn phần (TSS)",
       "domain": "Econometrics & Causal Inference",
       "source": "Fisher (1925); Wooldridge (2020) — Wooldridge, J. M. (2020). Introductory econometrics: A modern approach (7th ed.). Cengage Learning.",

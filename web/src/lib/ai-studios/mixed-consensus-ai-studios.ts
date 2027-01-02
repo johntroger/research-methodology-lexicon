@@ -155,7 +155,7 @@ export const MIXED_CONSENSUS_AI_STUDIOS: Record<string, MethodAiStudioConfig> = 
           zh: "定量与定性分支测量了互不对应的构念，导致后期无法真正整合。",
         },
         glossaryLinks: [
-          { slug: "convergent-mixed-methods", label: "Convergent ↗" },
+          { slug: "convergent-parallel-design", label: "Convergent ↗" },
           { slug: "joint-display", label: "Joint Display ↗" },
         ],
         codeSnippets: [

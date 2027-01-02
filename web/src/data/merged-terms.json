@@ -77,5 +77,21 @@
   "backdoor-criterion-pearl": "back-door-criterion",
   "process-macro-for-spss-sas-r": "process-macro-andrew-f-hayes",
   "mcdonalds-omega-omega-hierarchical-total": "mcdonalds-omega-omega-total-hierarchical",
-  "vas": "visual-analog-scale"
+  "vas": "visual-analog-scale",
+  "double-blind-peer-review-standard": "double-blind-peer-review",
+  "saturation": "theoretical-saturation",
+  "overidentifying-restrictions-test": "sargan-hansen-test",
+  "deviant-case-analysis-phan-tich-ca-di-biet": "negative-case-analysis",
+  "mann-whitney-u-test-wilcoxon-rank-∑": "mann-whitney-u-test",
+  "convergent-design-565": "convergent-parallel-design",
+  "parallel-mixed-methods": "convergent-parallel-design",
+  "convergent-mixed-methods": "convergent-parallel-design",
+  "tau-equivalent-tests": "essential-tau-equivalence",
+  "concurrent-probing-vs-retrospective-probing-464": "concurrent-probing-vs-retrospective-probing",
+  "falsificationism": "popper-s-falsifiability-criterion",
+  "residual-∑-of-squares-rss": "residual-sum-of-squares-rss",
+  "explained-∑-of-squares-ess": "explained-sum-of-squares-ess",
+  "cumulative-∑-control-chart-test": "cumulative-sum-control-chart-test",
+  "constant-∑-scale": "constant-sum-scale",
+  "total-∑-of-squares-tss": "total-sum-of-squares-tss"
 }

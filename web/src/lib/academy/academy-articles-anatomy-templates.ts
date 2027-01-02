@@ -1482,7 +1482,7 @@ export const Q1_PAPER_ANATOMY_TRACKS: Q1PaperAnatomyTrack[] = [
           en: "Treating Future Research as a two-paragraph afterthought saying 'future studies should use larger longitudinal samples.'",
           zh: "把未来研究展望草草写成两小段“未来应扩大样本量并开展跨国纵向追踪”的敷衍套话。",
         },
-        dictionarySlugs: ["falsificationism", "research-gap"],
+        dictionarySlugs: ["popper-s-falsifiability-criterion", "research-gap"],
       },
     ],
   },

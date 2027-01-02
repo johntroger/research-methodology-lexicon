@@ -158,7 +158,7 @@ const FOUNDATION_COURSES: FoundationEnrichment[] = [
     credits: 2,
     estimatedHours: 100,
     dictionarySlugs: [
-      "falsificationism",
+      "popper-s-falsifiability-criterion",
       "positivism",
       "internal-validity",
       "external-validity",

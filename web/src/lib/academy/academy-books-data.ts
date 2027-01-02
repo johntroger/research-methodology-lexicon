@@ -205,7 +205,7 @@ export const ACADEMY_BOOKS: AcademyBook[] = [
   year={2012},
   publisher={University of South Florida}
 }`,
-    dictionarySlugs: ["construct-validity", "falsificationism", "conceptual-framework-vs-theoretical-framework"],
+    dictionarySlugs: ["construct-validity", "popper-s-falsifiability-criterion", "conceptual-framework-vs-theoretical-framework"],
   },
   {
     id: "hair-pls-2022",
@@ -1071,7 +1071,7 @@ export const ACADEMY_BOOKS: AcademyBook[] = [
 }`,
     dictionarySlugs: [
       "research-proposal",
-      "falsificationism",
+      "popper-s-falsifiability-criterion",
       "directional-hypothesis",
     ],
   },

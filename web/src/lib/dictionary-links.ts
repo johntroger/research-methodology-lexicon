@@ -155,7 +155,7 @@ export const METHOD_DICTIONARY_LINKS: Record<string, DictionaryLinkItem[]> = {
     { slug: "joint-display", labelVi: "Joint Display", labelEn: "Joint Display", labelZh: "联合展示表 (Joint Display)" },
     { slug: "explanatory-sequential-design", labelVi: "Explanatory Sequential (QUAN → qual)", labelEn: "Explanatory Sequential Design", labelZh: "解释性顺序设计" },
     { slug: "exploratory-sequential-design", labelVi: "Exploratory Sequential (QUAL → quan)", labelEn: "Exploratory Sequential Design", labelZh: "探索性顺序设计" },
-    { slug: "convergent-mixed-methods", labelVi: "Convergent Parallel Design", labelEn: "Convergent Parallel Design", labelZh: "收敛并行设计" },
+    { slug: "convergent-parallel-design", labelVi: "Convergent Parallel Design", labelEn: "Convergent Parallel Design", labelZh: "收敛并行设计" },
     { slug: "pragmatism", labelVi: "Pragmatism", labelEn: "Pragmatism", labelZh: "实用主义范式" },
   ],
   "action-design-science-research": [
@@ -490,7 +490,7 @@ export const ACADEMY_DICTIONARY_LINKS: Record<
     { slug: "research-proposal", labelVi: "Đề cương Nghiên cứu", labelEn: "Research Proposal", labelZh: "研究计划书 (开题报告)" },
     { slug: "research-gap", labelVi: "Khoảng trống Nghiên cứu", labelEn: "Research Gap", labelZh: "研究空白 (Research Gap)" },
     { slug: "conceptual-framework-vs-theoretical-framework", labelVi: "Khung Lý thuyết vs Khái niệm", labelEn: "Theoretical vs Conceptual Framework", labelZh: "理论框架与概念框架" },
-    { slug: "falsificationism", labelVi: "Khả năng Bác bỏ (Popper)", labelEn: "Falsificationism (Popper)", labelZh: "可证伪性 (Popper)" },
+    { slug: "popper-s-falsifiability-criterion", labelVi: "Khả năng Bác bỏ (Popper)", labelEn: "Falsificationism (Popper)", labelZh: "可证伪性 (Popper)" },
     { slug: "preregistration", labelVi: "Tiền đăng ký (OSF)", labelEn: "Preregistration (OSF)", labelZh: "研究预注册 (OSF)" },
   ],
   courses: [
