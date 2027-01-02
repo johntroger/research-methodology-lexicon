@@ -1082,13 +1082,13 @@ export const AI_ARTICLES_PART_8: AiResearchArticle[] = [
       }
     ],
     "dictionarySlugs": [
-      "partial-least-squares-sem-pls-sem",
+      "sem-pls",
       "reflective-vs-formative",
       "composite-factor-model",
       "interchangeability-of-indicators-rule",
       "identification-of-formative-constructs",
       "indicator-reliability",
-      "discriminant-validity-htmt",
+      "heterotrait-monotrait-ratio-of-correlations-htmt",
       "htmt-inference-test",
       "consistent-pls-plsc",
       "covariance-based-sem-cb-sem"

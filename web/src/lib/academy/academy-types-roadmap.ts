@@ -406,7 +406,7 @@ export const LEARNING_PATHS: LearningPathTrack[] = [
           en: "APA 7th statistical tables + Thesis defense deck",
           zh: "符合 APA 7th 规范的统计结果表与答辩陈述方案",
         },
-        dictionarySlugs: ["cronbachs-alpha", "discriminant-validity-htmt"],
+        dictionarySlugs: ["cronbachs-alpha", "heterotrait-monotrait-ratio-of-correlations-htmt"],
         academyActionHref: "/hoc-vien/luyen-tap",
         academyActionLabel: {
           vi: "Luyện Trắc nghiệm & Bảo vệ",
@@ -510,7 +510,7 @@ export const LEARNING_PATHS: LearningPathTrack[] = [
           en: "Defensible Methodology chapter with convergent/discriminant validity & CMB diagnostics",
           zh: "论证严密的研究方法章节（含聚敛效度、区分效度及 CMB 诊断报告）",
         },
-        dictionarySlugs: ["common-method-bias", "partial-least-squares-sem-pls-sem"],
+        dictionarySlugs: ["common-method-bias", "sem-pls"],
         academyActionHref: "/hoc-vien/luyen-tap",
         academyActionLabel: {
           vi: "Thử sức Bắt lỗi Phương pháp",
@@ -541,7 +541,7 @@ export const LEARNING_PATHS: LearningPathTrack[] = [
           en: "Complete thesis scoring >= 85/100 on the Pre-Submission Rubric",
           zh: "自查量表得分 >= 85/100 的高质量硕士学位论文定稿",
         },
-        dictionarySlugs: ["mediating-variable", "moderating-variable"],
+        dictionarySlugs: ["mediating-variable", "moderator"],
         academyActionHref: "/hoc-vien/mau-bieu",
         academyActionLabel: {
           vi: "Chấm điểm bằng Rubric 12 mục",
@@ -1308,8 +1308,8 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         ],
         goldenRule: "0.70 <= CR <= 0.95 | AVE >= 0.50 | HTMT_upper95 < 0.85 (or 0.90)",
         dictionarySlugs: [
-          "discriminant-validity-htmt",
-          "partial-least-squares-sem-pls-sem",
+          "heterotrait-monotrait-ratio-of-correlations-htmt",
+          "sem-pls",
           "covariance-based-sem-cb-sem",
         ],
         practiceLabHref: "/phuong-phap-nghien-cuu/cb-sem-pls-sem",
@@ -1532,7 +1532,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         dictionarySlugs: [
           "regression-discontinuity-design-rdd",
           "mccrary-density-test",
-          "blundell-bond-system-gmm",
+          "system-gmm",
         ],
         practiceLabHref: "/phuong-phap-nghien-cuu/regression-discontinuity-design",
         practiceLabLabel: {
@@ -2203,7 +2203,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
         goldenRule: "Human Accountability + Zero PII Leakage + 100% Live DOI Check + Explicit AI Disclosure",
         dictionarySlugs: [
           "ai-disclosure-statement",
-          "credit-contributor-roles-taxonomy",
+          "contributor-roles-taxonomy",
           "ai-hallucination",
         ],
         practiceLabHref: "/ai-nghien-cuu/khai-bao",

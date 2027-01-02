@@ -112,7 +112,7 @@ const SPECIMEN_TERMS: SpecimenTerm[] = [
 }`,
   },
   {
-    id: "discriminant-validity-htmt",
+    id: "heterotrait-monotrait-ratio-of-correlations-htmt",
     term: "Discriminant Validity (HTMT Ratio)",
     vietnamese: "Độ giá trị phân biệt (Chỉ số tỷ số tương quan HTMT)",
     chinese: "区分效度（HTMT 异质-单质相关比率）",
@@ -276,7 +276,7 @@ const DOMAIN_ATLAS: DomainAtlasItem[] = [
     descZh: "涵盖 CB-SEM、PLS-SEM、CFA、IRT、测量不变性（MICOM/MGCFA）、McDonald's ω 信度与构念效度。",
     terms: [
       { id: "construct-validity", label: "Construct Validity" },
-      { id: "discriminant-validity-htmt", label: "HTMT Ratio" },
+      { id: "heterotrait-monotrait-ratio-of-correlations-htmt", label: "HTMT Ratio" },
       { id: "reflective-vs-formative", label: "Reflective vs. Formative" },
       { id: "mcdonalds-omega-vs-alpha", label: "McDonald's ω vs. α" },
     ],
@@ -306,7 +306,7 @@ const DOMAIN_ATLAS: DomainAtlasItem[] = [
     descZh: "涵盖条件过程分析（Hayes PROCESS）、Johnson–Neyman 探测法、多层次 SEM 与 HLM。",
     terms: [
       { id: "mediating-variable", label: "Mediating Variable" },
-      { id: "moderating-variable", label: "Moderating Variable" },
+      { id: "moderator", label: "Moderating Variable" },
       { id: "johnson-neyman-technique", label: "Johnson–Neyman" },
       { id: "1-1-1-multilevel-mediation-model", label: "1-1-1 Multilevel SEM" },
     ],
@@ -377,9 +377,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
   const [stats, setStats] = useState(
     initialStats || {
-      termsCount: 1872,
+      termsCount: 1755,
       acronymsCount: 148,
-      totalCount: 2020,
+      totalCount: 1903,
     },
   );
 
@@ -403,7 +403,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
       fetch("/data/metadata.json")
         .then((res) => (res.ok ? res.json() : null))
         .then((meta) => {
-          const termsLen = Number(meta?.counts?.terms ?? meta?.total_terms) || 1872;
+          const termsLen = Number(meta?.counts?.terms ?? meta?.total_terms) || 1755;
           const acronymsLen = Number(meta?.counts?.acronyms ?? meta?.total_acronyms) || 148;
           setStats({
             termsCount: termsLen,
@@ -412,7 +412,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
           });
         })
         .catch(() => {
-          setStats({ termsCount: 1872, acronymsCount: 148, totalCount: 2020 });
+          setStats({ termsCount: 1755, acronymsCount: 148, totalCount: 1903 });
         });
     }
   }, [initialStats]);
@@ -579,7 +579,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
                     {[
                       { id: "construct-validity", label: "Construct Validity", tag: "Psychometrics" },
                       { id: "endogeneity", label: "Endogeneity (IV / 2SLS)", tag: "Econometrics" },
-                      { id: "discriminant-validity-htmt", label: "HTMT < 0.85", tag: "PLS-SEM" },
+                      { id: "heterotrait-monotrait-ratio-of-correlations-htmt", label: "HTMT < 0.85", tag: "PLS-SEM" },
                       { id: "difference-in-differences", label: "Difference-in-Differences", tag: "Quasi-Exp" },
                       { id: "common-method-bias", label: "Common Method Bias (CMB)", tag: "Survey" },
                       { id: "gioia-methodology", label: "Gioia Methodology", tag: "Qualitative" },

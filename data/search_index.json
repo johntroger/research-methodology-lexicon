@@ -1,7 +1,7 @@
 {
   "version": "11.0-audited-deduplicated",
   "description": "Chỉ mục tìm kiếm chuẩn hóa cho Từ điển Phương pháp Nghiên cứu Khoa học",
-  "total_terms": 1851,
+  "total_terms": 1783,
   "updated_at": "2026-11-19T02:26:58.497Z",
   "terms": [
     {
@@ -57,15 +57,6 @@
       "source": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods. McGraw-Hill.",
       "tier": "flagship",
       "citation": "Denzin, N. K. (1978). The research act: A theoretical introduction to sociological methods. McGraw-Hill."
-    },
-    {
-      "term": "Moderating Variable",
-      "slug": "moderating-variable",
-      "vietnamese": "Biến điều tiết",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Baron, R. M., & Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research. Journal of Personality and Social Psychology, 51(6), 1173–1182. https://doi.org/10.1037/0022-3514.51.6.1173",
-      "tier": "flagship",
-      "citation": "Baron, R. M., & Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research. Journal of Personality and Social Psychology, 51(6), 1173–1182. https://doi.org/10.1037/0022-3514.51.6.1173"
     },
     {
       "term": "Mediating Variable",
@@ -192,15 +183,6 @@
       "source": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Eisenhardt, K. M. (1989). Building theories from case study research. Academy of Management Review, 14(4), 532-550.",
       "tier": "flagship",
       "citation": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Eisenhardt, K. M. (1989). Building theories from case study research. Academy of Management Review, 14(4), 532-550."
-    },
-    {
-      "term": "Discriminant Validity (HTMT Criterion)",
-      "slug": "discriminant-validity-htmt",
-      "vietnamese": "Độ giá trị phân biệt (Tiêu chuẩn HTMT)",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135.",
-      "tier": "flagship",
-      "citation": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135."
     },
     {
       "term": "Convergent Validity (AVE Criterion)",
@@ -581,15 +563,6 @@
       "citation": "Lindell & Whitney (2001); Williams, Hartman, & Cavazotte (2010)"
     },
     {
-      "term": "Formative vs Reflective Measurement Models",
-      "slug": "formative-vs-reflective",
-      "vietnamese": "Mô hình đo lường cấu thành (Formative) và Mô hình đo lường phản ánh (Reflective)",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Bollen, K., & Lennox, R. (1991). Conventional wisdom on measurement: A structural equation perspective. Psychological Bulletin, 110(2), 305–314; Jarvis, C. B., MacKenzie, S. B., & Podsakoff, P. M. (2003). A critical review of construct indicators and measurement model misspecification in marketing and consumer research. Journal of Consumer Research, 30(2), 199–218. https://doi.org/10.1086/376806",
-      "tier": "flagship",
-      "citation": "Bollen, K., & Lennox, R. (1991). Conventional wisdom on measurement: A structural equation perspective. Psychological Bulletin, 110(2), 305–314; Jarvis, C. B., MacKenzie, S. B., & Podsakoff, P. M. (2003). A critical review of construct indicators and measurement model misspecification in marketing and consumer research. Journal of Consumer Research, 30(2), 199–218. https://doi.org/10.1086/376806"
-    },
-    {
       "term": "Bootstrapping Resampling",
       "slug": "bootstrapping",
       "vietnamese": "Kỹ thuật Tái chọn mẫu Bootstrapping (Kiểm định Suy luận Phi tham số)",
@@ -723,24 +696,6 @@
       "source": "Huth, E. J. (1986). Irresponsible authorship and wasteful publication. Annals of Internal Medicine, 104(2), 257–259; Šupak Smolčić, V. (2013). Salami publication: Definitions and examples. Biochemia Medica, 23(3), 237–241. https://doi.org/10.11613/BM.2013.030",
       "tier": "flagship",
       "citation": "Huth, E. J. (1986). Irresponsible authorship and wasteful publication. Annals of Internal Medicine, 104(2), 257–259; Šupak Smolčić, V. (2013). Salami publication: Definitions and examples. Biochemia Medica, 23(3), 237–241. https://doi.org/10.11613/BM.2013.030"
-    },
-    {
-      "term": "HTMT 0.85 Criterion",
-      "slug": "htmt-085-criterion",
-      "vietnamese": "Tiêu chuẩn tỷ số tương quan dị biệt - đơn nhất ngưỡng 0.85",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Henseler, Ringle, & Sarstedt (2015) — Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135. https://doi.org/10.1007/s11747-014-0403-8",
-      "tier": "flagship",
-      "citation": "Henseler, Ringle, & Sarstedt (2015) — Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135. https://doi.org/10.1007/s11747-014-0403-8"
-    },
-    {
-      "term": "HTMT 0.90 Criterion",
-      "slug": "htmt-090-criterion",
-      "vietnamese": "Tiêu chuẩn tỷ số tương quan dị biệt - đơn nhất ngưỡng 0.90",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Henseler, Ringle, & Sarstedt (2015) — Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135. https://doi.org/10.1007/s11747-014-0403-8",
-      "tier": "flagship",
-      "citation": "Henseler, Ringle, & Sarstedt (2015) — Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115–135. https://doi.org/10.1007/s11747-014-0403-8"
     },
     {
       "term": "HTMT Inference Test (Bootstrap Confidence Interval)",
@@ -968,15 +923,6 @@
       "citation": "Schegloff, E. A., & Sacks, H. (1973). Opening up closings. Semiotica, 8(4), 289-327."
     },
     {
-      "term": "Adjacency Pairs in Conversation Analysis",
-      "slug": "adjacency-pairs-c-p-k-nhau",
-      "vietnamese": "Cấu trúc cặp kề trong phân tích tương tác ngôn ngữ",
-      "domain": "Qualitative Methodology",
-      "source": "Sacks, H., Schegloff, E. A., & Jefferson, G. (1974). A simplest systematics for the organization of turn-taking for conversation. Language, 50(4), 696-735.",
-      "tier": "flagship",
-      "citation": "Sacks, H., Schegloff, E. A., & Jefferson, G. (1974). A simplest systematics for the organization of turn-taking for conversation. Language, 50(4), 696-735."
-    },
-    {
       "term": "Adjusted Goodness of Fit Index (AGFI)",
       "slug": "adjusted-goodness-of-fit-index",
       "vietnamese": "Chỉ số Độ phù hợp Hiệu chỉnh AGFI (Chỉ số Jöreskog & Sörbom)",
@@ -1175,15 +1121,6 @@
       "citation": "Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124-1131."
     },
     {
-      "term": "Anderson-Darling Normality Test",
-      "slug": "anderson-darling-normality-test",
-      "vietnamese": "Kiểm định Phân phối Chuẩn Anderson-Darling (Kiểm định Đuôi Dày)",
-      "domain": "Statistical Foundations & Data Analysis",
-      "source": "Anderson, T. W., & Darling, D. A. (1952). Asymptotic theory of certain 'goodness of fit' criteria based on stochastic processes. The Annals of Mathematical Statistics, 23(2), 193–212. https://doi.org/10.1214/aoms/1177729437; Anderson, T. W., & Darling, D. A. (1954). A test of goodness of fit. Journal of the American Statistical Association, 49(268), 765–769.",
-      "tier": "flagship",
-      "citation": "Anderson, T. W., & Darling, D. A. (1952). Asymptotic theory of certain 'goodness of fit' criteria based on stochastic processes. The Annals of Mathematical Statistics, 23(2), 193–212. https://doi.org/10.1214/aoms/1177729437; Anderson, T. W., & Darling, D. A. (1954). A test of goodness of fit. Journal of the American Statistical Association, 49(268), 765–769."
-    },
-    {
       "term": "Anderson-Darling Test for Normality",
       "slug": "anderson-darling-test",
       "vietnamese": "Kiểm định phân phối chuẩn Anderson-Darling",
@@ -1355,15 +1292,6 @@
       "citation": "Pink, S. (2013). Doing visual ethnography (3rd ed.). SAGE Publications."
     },
     {
-      "term": "Audit Trail in Research Governance",
-      "slug": "audit-trail-153",
-      "vietnamese": "Dấu vết kiểm toán trong quản trị nghiên cứu",
-      "domain": "Qualitative Methodology",
-      "source": "Lincoln & Guba (1985); Rogers & Cowles (1993)",
-      "tier": "flagship",
-      "citation": "Lincoln & Guba (1985); Rogers & Cowles (1993)"
-    },
-    {
       "term": "Audit Trail in Qualitative Research",
       "slug": "audit-trail-in-qualitative-research",
       "vietnamese": "Vết kiểm toán trong nghiên cứu định tính",
@@ -1380,15 +1308,6 @@
       "source": "Walumbwa, F. O., Avolio, B. J., Gardner, W. L., Wernsing, T. S., & Peterson, S. J. (2008). Authentic leadership: Development and validation of a theory-based measure. Journal of Management, 34(1), 89-126.",
       "tier": "flagship",
       "citation": "Walumbwa, F. O., Avolio, B. J., Gardner, W. L., Wernsing, T. S., & Peterson, S. J. (2008). Authentic leadership: Development and validation of a theory-based measure. Journal of Management, 34(1), 89-126."
-    },
-    {
-      "term": "CRediT (Contributor Roles Taxonomy)",
-      "slug": "authorship-contributorship-matrix-credit",
-      "vietnamese": "Phân loại vai trò đóng góp tác giả CRediT",
-      "domain": "Qualitative Methodology",
-      "source": "Brand et al. (2015); Allen et al. (2019) — Brand, A., Allen, L., Altman, M., Hlava, M., & Scott, J. (2015). Beyond authorship: Attribution, contribution, collaboration in research. Learned Publishing, 28(2), 151–155. https://doi.org/10.1087/20150211",
-      "tier": "flagship",
-      "citation": "Brand et al. (2015); Allen et al. (2019) — Brand, A., Allen, L., Altman, M., Hlava, M., & Scott, J. (2015). Beyond authorship: Attribution, contribution, collaboration in research. Learned Publishing, 28(2), 151–155. https://doi.org/10.1087/20150211"
     },
     {
       "term": "Auto-Netnography",
@@ -1823,15 +1742,6 @@
       "citation": "Yule (1897); Fisher (1924) — Fisher, R. A. (1924). The distribution of the partial correlation coefficient. Metron, 3, 329–332."
     },
     {
-      "term": "Blindfolding & Stone-Geisser Q²",
-      "slug": "blindfolding-q2",
-      "vietnamese": "Thủ tục Blindfolding & Hệ số Năng lực Dự báo Tái tạo Q²",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Geisser, S. (1974). A predictive approach to the random effect model. Biometrika, 61(1), 101–107. https://doi.org/10.1093/biomet/61.1.101; Stone, M. (1974). Cross-validatory choice and assessment of statistical predictions. Journal of the Royal Statistical Society: Series B, 36(2), 111–133.",
-      "tier": "flagship",
-      "citation": "Geisser, S. (1974). A predictive approach to the random effect model. Biometrika, 61(1), 101–107. https://doi.org/10.1093/biomet/61.1.101; Stone, M. (1974). Cross-validatory choice and assessment of statistical predictions. Journal of the Royal Statistical Society: Series B, 36(2), 111–133."
-    },
-    {
       "term": "Blindfolding Procedure (Stone-Geisser Q-squared)",
       "slug": "blindfolding-procedure",
       "vietnamese": "Quy trình làm mù kiểm định năng lực dự báo nội suy Q-squared",
@@ -1848,15 +1758,6 @@
       "source": "Schulz, K. F., & Grimes, D. A. (2002). Blinding in randomised trials: Hiding who got what. The Lancet, 359(9307), 696-700; Schulz, K. F., Chalmers, I., & Altman, D. G. (2002). The landscape and lexicon of blinding in randomized trials. Annals of Internal Medicine, 136(3), 254-259.",
       "tier": "flagship",
       "citation": "Schulz, K. F., & Grimes, D. A. (2002). Blinding in randomised trials: Hiding who got what. The Lancet, 359(9307), 696-700; Schulz, K. F., Chalmers, I., & Altman, D. G. (2002). The landscape and lexicon of blinding in randomized trials. Annals of Internal Medicine, 136(3), 254-259."
-    },
-    {
-      "term": "Blundell-Bond System GMM",
-      "slug": "blundell-bond-system-gmm",
-      "vietnamese": "Mô hình Bảng Động GMM Hệ thống Blundell-Bond (System GMM)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Arellano, M., & Bover, O. (1995). Another look at the instrumental variable estimation of error-components models. Journal of Econometrics, 68(1), 29–51; Blundell, R., & Bond, S. (1998). Initial conditions and moment restrictions in dynamic panel data models. Journal of Econometrics, 87(1), 115–143. https://doi.org/10.1016/S0304-4076(98)00009-8",
-      "tier": "flagship",
-      "citation": "Arellano, M., & Bover, O. (1995). Another look at the instrumental variable estimation of error-components models. Journal of Econometrics, 68(1), 29–51; Blundell, R., & Bond, S. (1998). Initial conditions and moment restrictions in dynamic panel data models. Journal of Econometrics, 87(1), 115–143. https://doi.org/10.1016/S0304-4076(98)00009-8"
     },
     {
       "term": "Steinke's 7 Quality Criteria in Qualitative Research",
@@ -2021,15 +1922,6 @@
       "citation": "Box, G. E. P. (1949). A general distribution theory for a class of likelihood criteria. Biometrika, 36(3/4), 317-346."
     },
     {
-      "term": "Box's M Test for Equality of Covariance Matrices",
-      "slug": "boxs-m-test-for-equality-of-covariance-matrices",
-      "vietnamese": "Kiểm định Box's M về tính đồng nhất của các ma trận hiệp phương sai",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Box (1949) — Box, G. E. P. (1949). A general distribution theory for a class of likelihood criteria. Biometrika, 36(3/4), 317–346. https://doi.org/10.1093/biomet/36.3-4.317",
-      "tier": "flagship",
-      "citation": "Box (1949) — Box, G. E. P. (1949). A general distribution theory for a class of likelihood criteria. Biometrika, 36(3/4), 317–346. https://doi.org/10.1093/biomet/36.3-4.317"
-    },
-    {
       "term": "Bradford's Law of Scattering",
       "slug": "bradfords-law-of-scattering",
       "vietnamese": "Quy luật phân tán Bradford",
@@ -2064,15 +1956,6 @@
       "source": "Peytchev, A. (2009). Survey breakoff. Public Opinion Quarterly, 73(1), 74-97.",
       "tier": "flagship",
       "citation": "Peytchev, A. (2009). Survey breakoff. Public Opinion Quarterly, 73(1), 74-97."
-    },
-    {
-      "term": "Breusch-Godfrey LM Test",
-      "slug": "breusch-godfrey-lm-test",
-      "vietnamese": "Kiểm định Nhân tử Lagrange Tự tương quan Breusch-Godfrey",
-      "domain": "Statistical Foundations & Data Analysis",
-      "source": "Breusch, T. S. (1978). Testing for autocorrelation in dynamic linear models. Australian Economic Papers, 17(31), 334–355. https://doi.org/10.1111/j.1467-8454.1978.tb00635.x; Godfrey, L. G. (1978). Testing against general autoregressive and moving average error models when the regressors include lagged dependent variables. Econometrica, 46(6), 1293–1301.",
-      "tier": "flagship",
-      "citation": "Breusch, T. S. (1978). Testing for autocorrelation in dynamic linear models. Australian Economic Papers, 17(31), 334–355. https://doi.org/10.1111/j.1467-8454.1978.tb00635.x; Godfrey, L. G. (1978). Testing against general autoregressive and moving average error models when the regressors include lagged dependent variables. Econometrica, 46(6), 1293–1301."
     },
     {
       "term": "Breusch-Godfrey LM Test for Serial Correlation",
@@ -2471,15 +2354,6 @@
       "citation": "Spearman, C. (1904). 'General Intelligence,' objectively determined and measured. The American Journal of Psychology, 15(2), 201-292. https://doi.org/10.2307/1412107"
     },
     {
-      "term": "Classical Test Theory (CTT) Axiomatic Framework",
-      "slug": "classical-test-theory-ctt",
-      "vietnamese": "Khung tiên đề Lý thuyết đo lường cổ điển (CTT)",
-      "domain": "Measurement & Psychometrics",
-      "source": "Lord, F. M., & Novick, M. R. (1968). Statistical theories of mental test scores. Addison-Wesley.",
-      "tier": "flagship",
-      "citation": "Lord, F. M., & Novick, M. R. (1968). Statistical theories of mental test scores. Addison-Wesley."
-    },
-    {
       "term": "Clayton Copula Function",
       "slug": "clayton-copula-function",
       "vietnamese": "Hàm Copula Clayton (Mô hình phụ thuộc đuôi dưới)",
@@ -2622,15 +2496,6 @@
       "source": "Dickersin, K., Manheimer, E., Wieland, S., Robinson, K. A., Lefebvre, C., & McDonald, S. (2002). Development of the Cochrane Collaboration's CENTRAL Register of controlled clinical trials. Evaluation & the Health Professions, 25(1), 38-64. https://doi.org/10.1177/016327870202500104",
       "tier": "flagship",
       "citation": "Dickersin, K., Manheimer, E., Wieland, S., Robinson, K. A., Lefebvre, C., & McDonald, S. (2002). Development of the Cochrane Collaboration's CENTRAL Register of controlled clinical trials. Evaluation & the Health Professions, 25(1), 38-64. https://doi.org/10.1177/016327870202500104"
-    },
-    {
-      "term": "Cochrane Risk of Bias Tool 2 (RoB 2 for Randomized Controlled Trials)",
-      "slug": "cochrane-risk-of-bias-tool-for-randomized-trials-version-2",
-      "vietnamese": "Công cụ đánh giá nguy cơ sai lệch RoB 2 cho thử nghiệm ngẫu nhiên (Cochrane 2019)",
-      "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Sterne, J. A. C., Savović, J., Page, M. J., et al. (2019). RoB 2: A revised tool for assessing risk of bias in randomised trials. BMJ, 366, l4898.",
-      "tier": "flagship",
-      "citation": "Sterne, J. A. C., Savović, J., Page, M. J., et al. (2019). RoB 2: A revised tool for assessing risk of bias in randomised trials. BMJ, 366, l4898."
     },
     {
       "term": "Code of Ethics in Research",
@@ -2858,15 +2723,6 @@
       "citation": "Rosenbaum, P. R., & Rubin, D. B. (1983). The central role of the propensity score in observational studies for causal effects. Biometrika, 70(1), 41-55. https://doi.org/10.1093/biomet/70.1.41"
     },
     {
-      "term": "Communicative Validation (Member Checking)",
-      "slug": "communicative-validation",
-      "vietnamese": "Xác thực qua giao tiếp (Kiểm tra lại với người tham gia)",
-      "domain": "Qualitative Methodology",
-      "source": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications."
-    },
-    {
       "term": "Communities of Practice (Lave & Wenger)",
       "slug": "communities-of-practice-lave-wenger",
       "vietnamese": "Cộng đồng thực hành (Lave & Wenger)",
@@ -2933,15 +2789,6 @@
       "term": "Complex Mixed Methods",
       "slug": "complex-mixed-methods",
       "vietnamese": "Phương pháp hỗn hợp phức hợp",
-      "domain": "Mixed Methods Research",
-      "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications."
-    },
-    {
-      "term": "Complex Mixed Methods Design Architecture",
-      "slug": "complex-mixed-methods-design",
-      "vietnamese": "Kiến trúc thiết kế phương pháp hỗn hợp phức hợp",
       "domain": "Mixed Methods Research",
       "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
       "tier": "flagship",
@@ -3036,15 +2883,6 @@
       "source": "Gama et al. (2014); Sugiyama & Kawanabe (2012)",
       "tier": "flagship",
       "citation": "Gama et al. (2014); Sugiyama & Kawanabe (2012)"
-    },
-    {
-      "term": "Concept Validity (Construct Validity)",
-      "slug": "concept-validity",
-      "vietnamese": "Độ giá trị khái niệm (Độ giá trị cấu trúc)",
-      "domain": "Measurement & Psychometrics",
-      "source": "Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests. Psychological Bulletin, 52(4), 281-302. https://doi.org/10.1037/h0040957",
-      "tier": "flagship",
-      "citation": "Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests. Psychological Bulletin, 52(4), 281-302. https://doi.org/10.1037/h0040957"
     },
     {
       "term": "Conceptual Framework vs. Theoretical Framework",
@@ -3234,15 +3072,6 @@
       "source": "van Rijsbergen, C. J. (1979). Information retrieval (2nd ed.). Butterworths.",
       "tier": "flagship",
       "citation": "van Rijsbergen, C. J. (1979). Information retrieval (2nd ed.). Butterworths."
-    },
-    {
-      "term": "Disattenuated Correlation Formula",
-      "slug": "cong-thuc-giai-suy-giam-disattenuated-correlation",
-      "vietnamese": "Công thức giải suy giảm tương quan (Hiệu chỉnh suy giảm tương quan)",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Spearman, C. (1904). The proof and measurement of association between two things. The American Journal of Psychology, 15(1), 72-101. https://doi.org/10.2307/1412159",
-      "tier": "flagship",
-      "citation": "Spearman, C. (1904). The proof and measurement of association between two things. The American Journal of Psychology, 15(1), 72-101. https://doi.org/10.2307/1412159"
     },
     {
       "term": "Congeneric Measurement Model",
@@ -3641,15 +3470,6 @@
       "citation": "Nunnally, J. C., & Bernstein, I. H. (1994). Psychometric theory (3rd ed.). McGraw-Hill."
     },
     {
-      "term": "Correction for Attenuation (Spearman's Attenuation Formula)",
-      "slug": "correction-for-attenuation",
-      "vietnamese": "Hiệu chỉnh sự suy giảm tương quan do sai số đo lường",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Spearman (1904); Nunnally & Bernstein (1994) — Spearman, C. (1904). The proof and measurement of association between two things. The American Journal of Psychology, 15(1), 72–101. https://doi.org/10.2307/1412159",
-      "tier": "flagship",
-      "citation": "Spearman (1904); Nunnally & Bernstein (1994) — Spearman, C. (1904). The proof and measurement of association between two things. The American Journal of Psychology, 15(1), 72–101. https://doi.org/10.2307/1412159"
-    },
-    {
       "term": "Correspondence Analysis (Simple & Multiple CA)",
       "slug": "correspondence-analysis-simple-multiple-ca",
       "vietnamese": "Phân tích tương ứng (Tương ứng đơn và Tương ứng bội - CA / MCA)",
@@ -3815,15 +3635,6 @@
       "term": "Crisp-Set Qualitative Comparative Analysis (csQCA)",
       "slug": "crisp-set-qca-csqca",
       "vietnamese": "Phân tích so sánh định tính tập sắc nét (csQCA)",
-      "domain": "Qualitative Methodology",
-      "source": "Ragin, C. C. (1987). The comparative method: Moving beyond qualitative and quantitative strategies. University of California Press.",
-      "tier": "flagship",
-      "citation": "Ragin, C. C. (1987). The comparative method: Moving beyond qualitative and quantitative strategies. University of California Press."
-    },
-    {
-      "term": "Crisp-Set Qualitative Comparative Analysis Foundations",
-      "slug": "crisp-set-qualitative-comparative-analysis",
-      "vietnamese": "Nền tảng Phân tích so sánh định tính tập sắc nét",
       "domain": "Qualitative Methodology",
       "source": "Ragin, C. C. (1987). The comparative method: Moving beyond qualitative and quantitative strategies. University of California Press.",
       "tier": "flagship",
@@ -4298,15 +4109,6 @@
       "citation": "Creswell, J. W. (2014). Research design: Qualitative, quantitative, and mixed methods approaches (4th ed.). SAGE Publications."
     },
     {
-      "term": "Deficiencies Model of Introduction",
-      "slug": "deficiencies-model-of-introduction",
-      "vietnamese": "Mô hình viết mở đầu dựa trên khiếm khuyết",
-      "domain": "Research Design & Experimental Methods",
-      "source": "Creswell, J. W., & Creswell, J. D. (2018). Research design: Qualitative, quantitative, and mixed methods approaches (5th ed.). SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Creswell, J. W., & Creswell, J. D. (2018). Research design: Qualitative, quantitative, and mixed methods approaches (5th ed.). SAGE Publications."
-    },
-    {
       "term": "Defiers",
       "slug": "defiers",
       "vietnamese": "Nhóm đối kháng quy định",
@@ -4523,15 +4325,6 @@
       "citation": "Johnson, R. B. (2017). Dialectical pluralism: A metaparadigm whose time has come. Journal of Mixed Methods Research, 11(2), 156-173."
     },
     {
-      "term": "Augmented Dickey-Fuller Test (ADF)",
-      "slug": "dickey-fuller-test-df",
-      "vietnamese": "Kiểm định nghiệm đơn vị Dickey-Fuller mở rộng",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Dickey & Fuller (1979, 1981); Said & Dickey (1984)",
-      "tier": "flagship",
-      "citation": "Dickey & Fuller (1979, 1981); Said & Dickey (1984)"
-    },
-    {
       "term": "Outliers, Leverage, and Influential Cases Diagnostics",
       "slug": "diem-di-biet-anh-huong-outliers-influential-cases",
       "vietnamese": "Chẩn đoán điểm dị biệt, điểm đòn bẩy và điểm có ảnh hưởng lớn",
@@ -4730,15 +4523,6 @@
       "citation": "Pearl, J. (1995). Causal diagrams for empirical research. Biometrika, 82(4), 669-688."
     },
     {
-      "term": "Double-Barreled Items",
-      "slug": "double-barreled-items",
-      "vietnamese": "Câu hỏi phức lồng ghép (Mục hỏi hai nòng)",
-      "domain": "Measurement & Psychometrics",
-      "source": "Churchill, G. A., Jr. (1979). A paradigm for developing better measures of marketing constructs. Journal of Marketing Research, 16(1), 64-73.",
-      "tier": "flagship",
-      "citation": "Churchill, G. A., Jr. (1979). A paradigm for developing better measures of marketing constructs. Journal of Marketing Research, 16(1), 64-73."
-    },
-    {
       "term": "Double-Barreled Question",
       "slug": "double-barreled-question",
       "vietnamese": "Câu hỏi kép hai ý",
@@ -4854,15 +4638,6 @@
       "source": "Durbin (1954); Wu (1973); Hausman (1978) — Wooldridge, J. M. (2010). Econometric analysis of cross section and panel data (2nd ed.). MIT Press.",
       "tier": "flagship",
       "citation": "Durbin (1954); Wu (1973); Hausman (1978) — Wooldridge, J. M. (2010). Econometric analysis of cross section and panel data (2nd ed.). MIT Press."
-    },
-    {
-      "term": "Duval and Tweedie Trim and Fill Method",
-      "slug": "duval-and-tweedie-trim-and-fill-method",
-      "vietnamese": "Phương pháp Cắt và Điền Duval & Tweedie",
-      "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Duval, S., & Tweedie, R. (2000). Trim and fill: A simple funnel-plot-based method of testing and adjusting for publication bias in meta-analysis. Biometrics, 56(2), 455-463.",
-      "tier": "flagship",
-      "citation": "Duval, S., & Tweedie, R. (2000). Trim and fill: A simple funnel-plot-based method of testing and adjusting for publication bias in meta-analysis. Biometrics, 56(2), 455-463."
     },
     {
       "term": "Durbin-Wu-Hausman Endogeneity Test (DWH)",
@@ -5160,15 +4935,6 @@
       "source": "Weick, K. E. (1979). The social psychology of organizing (2nd ed.). McGraw-Hill.",
       "tier": "flagship",
       "citation": "Weick, K. E. (1979). The social psychology of organizing (2nd ed.). McGraw-Hill."
-    },
-    {
-      "term": "Endogeneity Bias",
-      "slug": "endogeneity-bias",
-      "vietnamese": "Thiên lệch nội sinh",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Antonakis et al. (2010); Wooldridge (2010) — Antonakis, J., Bendahan, S., Jacquart, P., & Lalive, R. (2010). On making causal claims: A review and recommendations. The Leadership Quarterly, 21(6), 1086–1120. https://doi.org/10.1016/j.leaqua.2010.10.010",
-      "tier": "flagship",
-      "citation": "Antonakis et al. (2010); Wooldridge (2010) — Antonakis, J., Bendahan, S., Jacquart, P., & Lalive, R. (2010). On making causal claims: A review and recommendations. The Leadership Quarterly, 21(6), 1086–1120. https://doi.org/10.1016/j.leaqua.2010.10.010"
     },
     {
       "term": "Endowment Effect (Richard Thaler)",
@@ -5531,15 +5297,6 @@
       "citation": "Thurstone, L. L. (1947). Multiple factor analysis. University of Chicago Press; Fabrigar, L. R., Wegener, D. T., MacCallum, R. C., & Strahan, E. J. (1999). Evaluating the use of exploratory factor analysis in psychological research. Psychological Methods, 4(3), 272–299. https://doi.org/10.1037/1082-989X.4.3.272"
     },
     {
-      "term": "Exploratory Sequential Mixed Methods",
-      "slug": "exploratory-sequential-mixed-methods",
-      "vietnamese": "Thiết kế phương pháp hỗn hợp tuần tự khám phá",
-      "domain": "Mixed Methods Research",
-      "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications."
-    },
-    {
       "term": "Exponential Random Graph Models (ERGM)",
       "slug": "exponential-random-graph-models-ergm",
       "vietnamese": "Mô hình đồ thị ngẫu nhiên hàm mũ (ERGM)",
@@ -5736,15 +5493,6 @@
       "source": "Storey (2002); Harvey, Liu, & Zhu (2016) — Harvey, C. R., Liu, Y., & Zhu, H. (2016). … and the cross-section of expected returns. The Review of Financial Studies, 29(1), 5–68. https://doi.org/10.1093/rfs/hhv059",
       "tier": "flagship",
       "citation": "Storey (2002); Harvey, Liu, & Zhu (2016) — Harvey, C. R., Liu, Y., & Zhu, H. (2016). … and the cross-section of expected returns. The Review of Financial Studies, 29(1), 5–68. https://doi.org/10.1093/rfs/hhv059"
-    },
-    {
-      "term": "Fixed Effects (FE)",
-      "slug": "fe",
-      "vietnamese": "Mô hình hiệu ứng cố định (FE)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Wooldridge, J. M. (2010). Econometric analysis of cross section and panel data (2nd ed.). MIT Press.",
-      "tier": "flagship",
-      "citation": "Wooldridge, J. M. (2010). Econometric analysis of cross section and panel data (2nd ed.). MIT Press."
     },
     {
       "term": "Feasible Generalized Least Squares (FGLS)",
@@ -6053,15 +5801,6 @@
       "citation": "Hahn, J., Todd, P., & van der Klaauw, W. (2001). Identification and estimation of treatment effects with a regression-discontinuity design. Econometrica, 69(1), 201-209."
     },
     {
-      "term": "Fuzzy Regression Discontinuity",
-      "slug": "fuzzy-regression-discontinuity",
-      "vietnamese": "Thiết kế Hồi quy Gián đoạn Mờ (Fuzzy RDD)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Imbens, G. W., & Lemieux, T. (2008). Regression discontinuity designs: A guide to practice. Journal of Econometrics, 142(2), 615–635. https://doi.org/10.1016/j.jeconom.2007.05.001; Lee, D. S., & Lemieux, T. (2010). Regression discontinuity designs in economics. Journal of Economic Literature, 48(2), 281–355.",
-      "tier": "flagship",
-      "citation": "Imbens, G. W., & Lemieux, T. (2008). Regression discontinuity designs: A guide to practice. Journal of Econometrics, 142(2), 615–635. https://doi.org/10.1016/j.jeconom.2007.05.001; Lee, D. S., & Lemieux, T. (2010). Regression discontinuity designs in economics. Journal of Economic Literature, 48(2), 281–355."
-    },
-    {
       "term": "Fuzzy-Set Qualitative Comparative Analysis (fsQCA)",
       "slug": "fuzzy-set-qca-fsqca",
       "vietnamese": "Phân tích so sánh định tính tập mờ (fsQCA)",
@@ -6123,15 +5862,6 @@
       "source": "Bollerslev (1986); Engle (1982) — Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. Journal of Econometrics, 31(3), 307–327. https://doi.org/10.1016/0304-4076(86)90063-1",
       "tier": "flagship",
       "citation": "Bollerslev (1986); Engle (1982) — Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. Journal of Econometrics, 31(3), 307–327. https://doi.org/10.1016/0304-4076(86)90063-1"
-    },
-    {
-      "term": "GARCH (Generalized Autoregressive Conditional Heteroskedasticity)",
-      "slug": "garch-generalized-arch",
-      "vietnamese": "Mô hình GARCH (Tự hồi quy có điều kiện phương sai thay đổi tổng quát)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. Journal of Econometrics, 31(3), 307-327.",
-      "tier": "flagship",
-      "citation": "Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. Journal of Econometrics, 31(3), 307-327."
     },
     {
       "term": "Gatekeeper",
@@ -6321,15 +6051,6 @@
       "source": "Gioia, D. A., Corley, K. G., & Hamilton, A. L. (2013). Seeking qualitative rigor in inductive research: Notes on the Gioia methodology. Organizational Research Methods, 16(1), 15-31.",
       "tier": "flagship",
       "citation": "Gioia, D. A., Corley, K. G., & Hamilton, A. L. (2013). Seeking qualitative rigor in inductive research: Notes on the Gioia methodology. Organizational Research Methods, 16(1), 15-31."
-    },
-    {
-      "term": "GLS (Generalized Least Squares)",
-      "slug": "gls",
-      "vietnamese": "Phương pháp GLS (Bình phương bé nhất tổng quát)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Greene, W. H. (2018). Econometric analysis (8th ed.). Pearson.",
-      "tier": "flagship",
-      "citation": "Greene, W. H. (2018). Econometric analysis (8th ed.). Pearson."
     },
     {
       "term": "Goodness of Fit (GoF in PLS-SEM)",
@@ -6629,15 +6350,6 @@
       "citation": "McMichael, A. J. (1976). Standardized mortality ratios and the \"healthy worker effect\": Scratching beneath the surface. Journal of Occupational Medicine, 18(3), 165–168. https://doi.org/10.1097/00043764-197603000-00009"
     },
     {
-      "term": "Heckman Two-Step Selection Model",
-      "slug": "heckman-two-step-selection-model",
-      "vietnamese": "Mô hình lựa chọn mẫu hai bước Heckman",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Heckman (1979) — Heckman, J. J. (1979). Sample selection bias as a specification error. Econometrica, 47(1), 153–161. https://doi.org/10.2307/1912352",
-      "tier": "flagship",
-      "citation": "Heckman (1979) — Heckman, J. J. (1979). Sample selection bias as a specification error. Econometrica, 47(1), 153–161. https://doi.org/10.2307/1912352"
-    },
-    {
       "term": "Hedges' g (Corrected Standardized Mean Difference)",
       "slug": "hedges-g",
       "vietnamese": "Hệ số kích thước hiệu ứng Hedges' g",
@@ -6902,15 +6614,6 @@
       "term": "HTMT.90 Criterion (Discriminant Validity)",
       "slug": "htmt-90-criterion",
       "vietnamese": "Tiêu chuẩn HTMT.90 (Giá trị phân biệt trong PLS-SEM)",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115-135.",
-      "tier": "flagship",
-      "citation": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115-135."
-    },
-    {
-      "term": "HTMT Statistical Inference (Bootstrapped Confidence Intervals)",
-      "slug": "htmt-text-inference",
-      "vietnamese": "Suy diễn thống kê HTMT (Khoảng tin cậy Bootstrap)",
       "domain": "SEM & Multivariate Analysis",
       "source": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115-135.",
       "tier": "flagship",
@@ -7203,15 +6906,6 @@
       "source": "Shadish, W. R., Cook, T. D., & Campbell, D. T. (2002). Experimental and quasi-experimental designs for generalized causal inference. Houghton Mifflin.",
       "tier": "flagship",
       "citation": "Shadish, W. R., Cook, T. D., & Campbell, D. T. (2002). Experimental and quasi-experimental designs for generalized causal inference. Houghton Mifflin."
-    },
-    {
-      "term": "Index of Moderated Mediation Testing Protocol",
-      "slug": "index-of-moderated-mediation-hayes-2015",
-      "vietnamese": "Giao thức kiểm định chỉ số trung gian bị điều tiết Hayes 2015",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Hayes (2015, 2018) — Hayes, A. F. (2015). An index and test of linear moderated mediation. Multivariate Behavioral Research, 50(1), 1–22. https://doi.org/10.1080/00273171.2014.962683",
-      "tier": "flagship",
-      "citation": "Hayes (2015, 2018) — Hayes, A. F. (2015). An index and test of linear moderated mediation. Multivariate Behavioral Research, 50(1), 1–22. https://doi.org/10.1080/00273171.2014.962683"
     },
     {
       "term": "Indication of Research Process (Methodological Transparency)",
@@ -7547,15 +7241,6 @@
       "citation": "Ragin, C. C. (2008). Redesigning social inquiry: Fuzzy sets and beyond. University of Chicago Press."
     },
     {
-      "term": "Internal Validity Threats (History, Maturation, Testing, Selection)",
-      "slug": "internal-validity-threats",
-      "vietnamese": "Các mối đe dọa độ giá trị bên trong (Lịch sử, Trưởng thành, Kiểm tra, Tuyển chọn)",
-      "domain": "Measurement & Psychometrics",
-      "source": "Campbell, D. T., & Stanley, J. C. (1963). Experimental and quasi-experimental designs for research. Rand McNally.",
-      "tier": "flagship",
-      "citation": "Campbell, D. T., & Stanley, J. C. (1963). Experimental and quasi-experimental designs for research. Rand McNally."
-    },
-    {
       "term": "PROSPERO (International Prospective Register of Systematic Reviews)",
       "slug": "international-prospective-register-of-systematic-reviews",
       "vietnamese": "Cơ sở dữ liệu đăng ký trước đề cương tổng quan hệ thống quốc tế (PROSPERO)",
@@ -7644,15 +7329,6 @@
       "source": "Campbell & Stanley (1963); Shadish, Cook, & Campbell (2002)",
       "tier": "flagship",
       "citation": "Campbell & Stanley (1963); Shadish, Cook, & Campbell (2002)"
-    },
-    {
-      "term": "Interrupted Time-Series Design",
-      "slug": "interrupted-time-series-design",
-      "vietnamese": "Thiết kế chuỗi thời gian gián đoạn",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Campbell, D. T., & Stanley, J. C. (1963). Experimental and quasi-experimental designs for research. Rand McNally.",
-      "tier": "flagship",
-      "citation": "Campbell, D. T., & Stanley, J. C. (1963). Experimental and quasi-experimental designs for research. Rand McNally."
     },
     {
       "term": "Intersubjective Comprehensibility",
@@ -7763,15 +7439,6 @@
       "citation": "Stewart, L. A., & Parmar, M. K. (1993). Meta-analysis of the literature or of individual patient data: Is there a difference?. The Lancet, 341(8842), 418-422."
     },
     {
-      "term": "Inverse Probability of Treatment Weighting (IPTW / IPW)",
-      "slug": "ipw",
-      "vietnamese": "Gán trọng số nghịch đảo xác suất điều trị (IPTW)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Robins, J. M., Hernán, M. Á., & Brumback, B. (2000). Marginal structural models and causal inference in epidemiology. Epidemiology, 11(5), 550-560.",
-      "tier": "flagship",
-      "citation": "Robins, J. M., Hernán, M. Á., & Brumback, B. (2000). Marginal structural models and causal inference in epidemiology. Epidemiology, 11(5), 550-560."
-    },
-    {
       "term": "Item Characteristic Curve (ICC in IRT)",
       "slug": "item-characteristic-curve",
       "vietnamese": "Đường đặc trưng câu hỏi (Đường cong ICC trong IRT)",
@@ -7806,15 +7473,6 @@
       "source": "Lord, F. M. (1980). Applications of Item Response Theory to Practical Testing Problems. Lawrence Erlbaum Associates; Embretson, S. E., & Reise, S. P. (2000). Item Response Theory for Psychologists. Lawrence Erlbaum Associates.",
       "tier": "flagship",
       "citation": "Lord, F. M. (1980). Applications of Item Response Theory to Practical Testing Problems. Lawrence Erlbaum Associates; Embretson, S. E., & Reise, S. P. (2000). Item Response Theory for Psychologists. Lawrence Erlbaum Associates."
-    },
-    {
-      "term": "Interrupted Time Series (ITS Quasi-Experimental Design)",
-      "slug": "its",
-      "vietnamese": "Chuỗi thời gian ngắt quãng (Thiết kế bán thực nghiệm ITS)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Shadish, W. R., Cook, T. D., & Campbell, D. T. (2002). Experimental and quasi-experimental designs for generalized causal inference. Houghton Mifflin.",
-      "tier": "flagship",
-      "citation": "Shadish, W. R., Cook, T. D., & Campbell, D. T. (2002). Experimental and quasi-experimental designs for generalized causal inference. Houghton Mifflin."
     },
     {
       "term": "Jackknife Resampling",
@@ -8040,15 +7698,6 @@
       "source": "Vandenberg, R. J., & Lance, C. E. (2000). A review and synthesis of the measurement invariance literature: Suggestions, practices, and recommendations for organizational research. Organizational Research Methods, 3(1), 4-70.",
       "tier": "flagship",
       "citation": "Vandenberg, R. J., & Lance, C. E. (2000). A review and synthesis of the measurement invariance literature: Suggestions, practices, and recommendations for organizational research. Organizational Research Methods, 3(1), 4-70."
-    },
-    {
-      "term": "HTMT Statistical Inference Test (Bootstrapped Discriminant Validity)",
-      "slug": "kiem-dinh-suy-luan-thong-ke-htmt-inference-test",
-      "vietnamese": "Kiểm định suy luận thống kê HTMT (Độ giá trị phân biệt qua Bootstrap)",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115-135.",
-      "tier": "flagship",
-      "citation": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115-135."
     },
     {
       "term": "Kleibergen-Paap rk LM Statistic (Underidentification Test)",
@@ -8303,15 +7952,6 @@
       "citation": "Seligman, M. E., & Maier, S. F. (1967). Failure to escape traumatic shock. Journal of Experimental Psychology, 74(1), 1-9."
     },
     {
-      "term": "Least Absolute Shrinkage and Selection Operator (LASSO)",
-      "slug": "least-absolute-shrinkage-and-selection-operator",
-      "vietnamese": "Toán tử thu nhỏ và chọn lọc tuyệt đối tối thiểu (LASSO)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. Journal of the Royal Statistical Society: Series B (Methodological), 58(1), 267-288.",
-      "tier": "flagship",
-      "citation": "Tibshirani, R. (1996). Regression shrinkage and selection via the lasso. Journal of the Royal Statistical Society: Series B (Methodological), 58(1), 267-288."
-    },
-    {
       "term": "Leave-One-Out Cross-Validation (LOO-CV)",
       "slug": "leave-one-out-cross-validation-loo-cv",
       "vietnamese": "Kiểm định chéo loại một phần tử",
@@ -8400,15 +8040,6 @@
       "source": "Likert, R. (1932). A technique for the measurement of attitudes. Archives of Psychology, 140, 1-55.",
       "tier": "flagship",
       "citation": "Likert, R. (1932). A technique for the measurement of attitudes. Archives of Psychology, 140, 1-55."
-    },
-    {
-      "term": "Likert-Style Rating Scale (Summated Rating Scale)",
-      "slug": "likert-style-rating-scale",
-      "vietnamese": "Thang đo định mức kiểu Likert (Thang đo cộng dồn)",
-      "domain": "Measurement & Psychometrics",
-      "source": "Likert, R. (1932). A technique for the measurement of attitudes. Archives of Psychology, 22(140), 1-55.",
-      "tier": "flagship",
-      "citation": "Likert, R. (1932). A technique for the measurement of attitudes. Archives of Psychology, 22(140), 1-55."
     },
     {
       "term": "LIME (Local Interpretable Model-agnostic Explanations)",
@@ -8789,24 +8420,6 @@
       "citation": "McCrary, J. (2008). Testing for manipulation of the running variable in the regression discontinuity design. Journal of Econometrics, 142(2), 698–714. https://doi.org/10.1016/j.jeconom.2007.05.005; Cattaneo, M. D., Jansson, M., & Ma, X. (2020). Simple local polynomial density estimators. Journal of the American Statistical Association, 115(531), 1449–1455."
     },
     {
-      "term": "McCrary Density Test for Sorting",
-      "slug": "mccrary-density-test-for-sorting",
-      "vietnamese": "Kiểm định mật độ McCrary chống thao túng ngưỡng (McCrary Sorting Test)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "McCrary, J. (2008). Testing for manipulation of the running variable in the regression discontinuity design: A density test. Journal of Econometrics, 142(2), 698-714.",
-      "tier": "flagship",
-      "citation": "McCrary, J. (2008). Testing for manipulation of the running variable in the regression discontinuity design: A density test. Journal of Econometrics, 142(2), 698-714."
-    },
-    {
-      "term": "McDonald's ω (Omega Hierarchical & Omega Total)",
-      "slug": "mcdonalds-omega-omega-hierarchical-total",
-      "vietnamese": "Hệ số độ tin cậy McDonald's ω (Omega Hierarchical và Omega Total)",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "McDonald (1999); Zinbarg et al. (2005); McNeish (2018)",
-      "tier": "flagship",
-      "citation": "McDonald (1999); Zinbarg et al. (2005); McNeish (2018)"
-    },
-    {
       "term": "McDonald's ω Reliability Framework",
       "slug": "mcdonalds-omega-omega-total-hierarchical",
       "vietnamese": "Khung đo lường độ tin cậy McDonald's ω",
@@ -8823,15 +8436,6 @@
       "source": "McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika, 12(2), 153-157.",
       "tier": "flagship",
       "citation": "McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika, 12(2), 153-157."
-    },
-    {
-      "term": "McNemar's Test",
-      "slug": "mcnemars-test",
-      "vietnamese": "Kiểm định McNemar (Biến thể ghép cặp mở rộng)",
-      "domain": "Sampling & Data Collection",
-      "source": "Bowker, A. H. (1948). A test for symmetry in contingency tables. Journal of the American Statistical Association, 43(244), 572-574.",
-      "tier": "flagship",
-      "citation": "Bowker, A. H. (1948). A test for symmetry in contingency tables. Journal of the American Statistical Association, 43(244), 572-574."
     },
     {
       "term": "Mean Absolute Error (MAE)",
@@ -8958,15 +8562,6 @@
       "source": "Preacher, K. J., & Hayes, A. F. (2008). Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. Behavior Research Methods, 40(3), 879-891.",
       "tier": "flagship",
       "citation": "Preacher, K. J., & Hayes, A. F. (2008). Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. Behavior Research Methods, 40(3), 879-891."
-    },
-    {
-      "term": "Member Validation / Member Checking",
-      "slug": "member-validation",
-      "vietnamese": "Kiểm định thành viên (Member Validation / Member Checking)",
-      "domain": "Qualitative Methodology",
-      "source": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications."
     },
     {
       "term": "Theoretical Memoing in Grounded Theory (Glaser / Charmaz Framework)",
@@ -9183,15 +8778,6 @@
       "source": "Creswell, J. W., & Plano Clark, V. L. (2011/2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
       "tier": "flagship",
       "citation": "Creswell, J. W., & Plano Clark, V. L. (2011/2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications."
-    },
-    {
-      "term": "Mixed Methods Participatory-Social Justice Design",
-      "slug": "mixed-methods-participatory-social-justice-design",
-      "vietnamese": "Thiết kế phương pháp hỗn hợp định hướng công bằng xã hội và có sự tham gia",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Mertens, D. M. (2007). Transformative paradigm: Mixed methods and social justice. Journal of Mixed Methods Research, 1(3), 212-225.",
-      "tier": "flagship",
-      "citation": "Mertens, D. M. (2007). Transformative paradigm: Mixed methods and social justice. Journal of Mixed Methods Research, 1(3), 212-225."
     },
     {
       "term": "Mixed Methods Purpose Statement",
@@ -9716,15 +9302,6 @@
       "citation": "Delbecq, A. L., & Van de Ven, A. H. (1971). A group process model for problem identification and program planning. The Journal of Applied Behavioral Science, 7(4), 466-492."
     },
     {
-      "term": "Conservative HTMT Threshold (HTMT ≤ 0.85)",
-      "slug": "nguong-bao-thu-htmt-085",
-      "vietnamese": "Ngưỡng bảo thủ HTMT (HTMT ≤ 0.85)",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115-135.",
-      "tier": "flagship",
-      "citation": "Henseler, J., Ringle, C. M., & Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. Journal of the Academy of Marketing Science, 43(1), 115-135."
-    },
-    {
       "term": "Liberal HTMT Threshold (HTMT ≤ 0.90)",
       "slug": "nguong-noi-long-htmt-090",
       "vietnamese": "Ngưỡng nới lỏng HTMT (HTMT ≤ 0.90)",
@@ -9795,15 +9372,6 @@
       "source": "Blackwelder, W. C. (1982). \"Proving the null hypothesis\" in clinical trials. Controlled Clinical Trials, 3(4), 345-353.",
       "tier": "flagship",
       "citation": "Blackwelder, W. C. (1982). \"Proving the null hypothesis\" in clinical trials. Controlled Clinical Trials, 3(4), 345-353."
-    },
-    {
-      "term": "Tucker-Lewis Index (TLI / Non-Normed Fit Index)",
-      "slug": "non-normed-fit-index-tucker-lewis-index---tli",
-      "vietnamese": "Chỉ số Tucker-Lewis (Chỉ số Phù hợp Phi Chuẩn hóa TLI / NNFI)",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Tucker, L. R., & Lewis, C. (1973). A reliability coefficient for maximum likelihood factor analysis. Psychometrika, 38(1), 1–10. https://doi.org/10.1007/BF02291170; Bentler, P. M., & Bonett, D. G. (1980). Significance tests and goodness of fit in the analysis of covariance structures. Psychological Bulletin, 88(3), 588–606.",
-      "tier": "flagship",
-      "citation": "Tucker, L. R., & Lewis, C. (1973). A reliability coefficient for maximum likelihood factor analysis. Psychometrika, 38(1), 1–10. https://doi.org/10.1007/BF02291170; Bentler, P. M., & Bonett, D. G. (1980). Significance tests and goodness of fit in the analysis of covariance structures. Psychological Bulletin, 88(3), 588–606."
     },
     {
       "term": "Non-Response Error",
@@ -10211,24 +9779,6 @@
       "citation": "Simonsohn, U., Nelson, L. D., & Simmons, J. P. (2014). P-curve: A key to the open science library. Journal of Experimental Psychology: General, 143(2), 534-547."
     },
     {
-      "term": "P-Curve Diagnostics (Simonsohn, Nelson & Simmons Methodology)",
-      "slug": "p-curve-analysis-simonsohn-nelson-simmons",
-      "vietnamese": "Quy trình chẩn đoán P-Curve chuyên sâu",
-      "domain": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "source": "Simonsohn, U., Nelson, L. D., & Simmons, J. P. (2014). P-curve: A key to the open science library. Journal of Experimental Psychology: General, 143(2), 534-547.",
-      "tier": "flagship",
-      "citation": "Simonsohn, U., Nelson, L. D., & Simmons, J. P. (2014). P-curve: A key to the open science library. Journal of Experimental Psychology: General, 143(2), 534-547."
-    },
-    {
-      "term": "P-Hacking (Data Dredging / Questionable Research Practices)",
-      "slug": "p-hacking-data-dredging-data-fishing",
-      "vietnamese": "Thao túng giá trị p (Nạo vét dữ liệu / Thực hành nghiên cứu nghi vấn)",
-      "domain": "Research Ethics, Open Science & Publishing",
-      "source": "Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. Psychological Science, 22(11), 1359-1366.",
-      "tier": "flagship",
-      "citation": "Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. Psychological Science, 22(11), 1359-1366."
-    },
-    {
       "term": "p-value (Null Hypothesis Significance Testing - NHST)",
       "slug": "p-value",
       "vietnamese": "Trị số p (Mức ý nghĩa thống kê quan sát)",
@@ -10337,15 +9887,6 @@
       "citation": "Preacher & Hayes (2008); Hayes (2018) — Hayes, A. F. (2022). Introduction to mediation, moderation, and conditional process analysis: A regression-based approach (3rd ed.). The Guilford Press."
     },
     {
-      "term": "Parallel Multiple Mediator Model",
-      "slug": "parallel-multiple-mediator-model",
-      "vietnamese": "Mô hình đa trung gian song song",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Preacher, K. J., & Hayes, A. F. (2008). Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. Behavior Research Methods, 40(3), 879-891.",
-      "tier": "flagship",
-      "citation": "Preacher, K. J., & Hayes, A. F. (2008). Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models. Behavior Research Methods, 40(3), 879-891."
-    },
-    {
       "term": "Parallel Tests Assumption (Classical Test Theory)",
       "slug": "parallel-tests-assumption",
       "vietnamese": "Giả định về các bài đo song song (Lý thuyết trắc nghiệm cổ điển)",
@@ -10425,15 +9966,6 @@
       "source": "Zhao, Lynch, & Chen (2010); Hair et al. (2022)",
       "tier": "flagship",
       "citation": "Zhao, Lynch, & Chen (2010); Hair et al. (2022)"
-    },
-    {
-      "term": "Participant Validation (Member Checking)",
-      "slug": "participant-validation",
-      "vietnamese": "Thẩm định từ người tham gia (Kiểm tra chéo thành viên)",
-      "domain": "Qualitative Methodology",
-      "source": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Lincoln, Y. S., & Guba, E. G. (1985). Naturalistic inquiry. SAGE Publications."
     },
     {
       "term": "Participants' Perceptions (Emic Perspective in Qualitative Inquiry)",
@@ -10886,15 +10418,6 @@
       "citation": "Tukey, J. W. (1949). Comparing individual means in the analysis of variance. Biometrics, 5(2), 99-114."
     },
     {
-      "term": "Tukey's Honestly Significant Difference (Tukey's HSD)",
-      "slug": "post-hoc-tests-tukeys-hsd",
-      "vietnamese": "Kiểm định khác biệt thực sự có ý nghĩa Tukey (Tukey's HSD)",
-      "domain": "Statistical Foundations & Data Analysis",
-      "source": "Tukey, J. W. (1949). Comparing individual means in the analysis of variance. Biometrics, 5(2), 99-114.",
-      "tier": "flagship",
-      "citation": "Tukey, J. W. (1949). Comparing individual means in the analysis of variance. Biometrics, 5(2), 99-114."
-    },
-    {
       "term": "Post-Publication Peer Review (PPPR)",
       "slug": "post-publication-peer-review",
       "vietnamese": "Phản biện đồng cấp sau xuất bản",
@@ -11165,15 +10688,6 @@
       "citation": "Hayes, A. F. (2022). Introduction to mediation, moderation, and conditional process analysis: A regression-based approach (3rd ed.). Guilford Press."
     },
     {
-      "term": "PROCESS Macro Computational Tool for SPSS, SAS, and R",
-      "slug": "process-macro-for-spss-sas-r",
-      "vietnamese": "Công cụ tính toán PROCESS Macro trên SPSS, SAS và R",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Hayes, A. F. (2022). Introduction to mediation, moderation, and conditional process analysis: A regression-based approach (3rd ed.). Guilford Press.",
-      "tier": "flagship",
-      "citation": "Hayes, A. F. (2022). Introduction to mediation, moderation, and conditional process analysis: A regression-based approach (3rd ed.). Guilford Press."
-    },
-    {
       "term": "Prolonged Engagement in the Field",
       "slug": "prolonged-engagement",
       "vietnamese": "Tiếp cận Thực địa Kéo dài (Kỹ thuật Tiếp cận Điền dã Chuyên sâu)",
@@ -11325,15 +10839,6 @@
       "source": "Patton, M. Q. (2015). Qualitative research & evaluation methods (4th ed.). SAGE Publications.",
       "tier": "flagship",
       "citation": "Patton, M. Q. (2015). Qualitative research & evaluation methods (4th ed.). SAGE Publications."
-    },
-    {
-      "term": "Quasi-Maximum Likelihood Estimation (QMLE)",
-      "slug": "qmle",
-      "vietnamese": "Ước lượng Hợp lý Cực đại Tựa (QMLE)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "White, H. (1982). Maximum likelihood estimation of misspecified models. Econometrica, 50(1), 1-25.",
-      "tier": "flagship",
-      "citation": "White, H. (1982). Maximum likelihood estimation of misspecified models. Econometrica, 50(1), 1-25."
     },
     {
       "term": "Qualitative Codebook Development",
@@ -11532,15 +11037,6 @@
       "source": "Campbell, D. T., & Stanley, J. C. (1963). Experimental and quasi-experimental designs for research. Rand McNally.",
       "tier": "flagship",
       "citation": "Campbell, D. T., & Stanley, J. C. (1963). Experimental and quasi-experimental designs for research. Rand McNally."
-    },
-    {
-      "term": "Quasi-Experimental Design (Non-Equivalent Groups & Interrupted Time-Series)",
-      "slug": "quasi-experiments",
-      "vietnamese": "Thiết kế bán thực nghiệm (Nhóm so sánh không tương đương & Chuỗi thời gian ngắt quãng)",
-      "domain": "Research Design & Experimental Methods",
-      "source": "Cook, T. D., & Campbell, D. T. (1979). Quasi-Experimentation: Design & Analysis Issues for Field Settings. Rand McNally; Shadish, W. R., Cook, T. D., & Campbell, D. T. (2002). Experimental and Quasi-Experimental Designs for Generalized Causal Inference. Houghton Mifflin.",
-      "tier": "flagship",
-      "citation": "Cook, T. D., & Campbell, D. T. (1979). Quasi-Experimentation: Design & Analysis Issues for Field Settings. Rand McNally; Shadish, W. R., Cook, T. D., & Campbell, D. T. (2002). Experimental and Quasi-Experimental Designs for Generalized Causal Inference. Houghton Mifflin."
     },
     {
       "term": "Quasi-Maximum Likelihood Estimation Properties",
@@ -12029,15 +11525,6 @@
       "citation": "Cook, T. D., & Campbell, D. T. (1979). Quasi-Experimentation: Design & Analysis Issues for Field Settings. Rand McNally; Shadish, W. R., Cook, T. D., & Campbell, D. T. (2002). Experimental and Quasi-Experimental Designs for Generalized Causal Inference. Houghton Mifflin."
     },
     {
-      "term": "Ramsey's RESET Test (Regression Equation Specification Error Test)",
-      "slug": "reset",
-      "vietnamese": "Kiểm định sai số đặc tả phương trình hồi quy Ramsey (Kiểm định RESET)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Ramsey, J. B. (1969). Tests for specification errors in classical linear least-squares regression analysis. Journal of the Royal Statistical Society: Series B (Methodological), 31(2), 350–371. https://doi.org/10.1111/j.2517-6161.1969.tb00796.x",
-      "tier": "flagship",
-      "citation": "Ramsey, J. B. (1969). Tests for specification errors in classical linear least-squares regression analysis. Journal of the Royal Statistical Society: Series B (Methodological), 31(2), 350–371. https://doi.org/10.1111/j.2517-6161.1969.tb00796.x"
-    },
-    {
       "term": "Residual Sum of Squares (RSS)",
       "slug": "residual-∑-of-squares-rss",
       "vietnamese": "Tổng bình phương phần dư (RSS / SSE)",
@@ -12045,15 +11532,6 @@
       "source": "Gauss, C. F. (1809). Theoria Motus Corporum Coelestium in Sectionibus Conicis Solem Ambientium. Perthes et Besser; Wooldridge, J. M. (2020). Introductory Econometrics: A Modern Approach (7th ed.). Cengage Learning.",
       "tier": "flagship",
       "citation": "Gauss, C. F. (1809). Theoria Motus Corporum Coelestium in Sectionibus Conicis Solem Ambientium. Perthes et Besser; Wooldridge, J. M. (2020). Introductory Econometrics: A Modern Approach (7th ed.). Cengage Learning."
-    },
-    {
-      "term": "Resource-Advantage (R-A) Theory",
-      "slug": "resource-advantage-r-a-theory",
-      "vietnamese": "Lý thuyết Lợi thế nguồn lực (Lý thuyết R-A)",
-      "domain": "Research Design & Experimental Methods",
-      "source": "Hunt, S. D., & Morgan, R. M. (1995). The comparative advantage theory of competition. Journal of Marketing, 59(2), 1–15. https://doi.org/10.1177/002224299505900201; Hunt, S. D. (2000). A General Theory of Competition: Resources, Competences, Productivity, Economic Growth. SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Hunt, S. D., & Morgan, R. M. (1995). The comparative advantage theory of competition. Journal of Marketing, 59(2), 1–15. https://doi.org/10.1177/002224299505900201; Hunt, S. D. (2000). A General Theory of Competition: Resources, Competences, Productivity, Economic Growth. SAGE Publications."
     },
     {
       "term": "Resource-Based View of the Firm (RBV)",
@@ -12252,15 +11730,6 @@
       "source": "Chambers, R. (1981). Rapid rural appraisal: Rationale and repertoire. Public Administration and Development, 1(2), 95–106. https://doi.org/10.1002/pad.4230010202; Chambers, R. (1994). The origins and practice of participatory rural appraisal. World Development, 22(7), 953–969.",
       "tier": "flagship",
       "citation": "Chambers, R. (1981). Rapid rural appraisal: Rationale and repertoire. Public Administration and Development, 1(2), 95–106. https://doi.org/10.1002/pad.4230010202; Chambers, R. (1994). The origins and practice of participatory rural appraisal. World Development, 22(7), 953–969."
-    },
-    {
-      "term": "Rubin Causal Model (RCM)",
-      "slug": "rubin-causal-model-rcm",
-      "vietnamese": "Mô hình Nhân quả Rubin (Khung RCM)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Rubin, D. B. (1974). Estimating causal effects of treatments in randomized and nonrandomized studies. Journal of Educational Psychology, 66(5), 688–701. https://doi.org/10.1037/h0037350; Holland, P. W. (1986). Statistics and causal inference. Journal of the American Statistical Association, 81(396), 945–960.",
-      "tier": "flagship",
-      "citation": "Rubin, D. B. (1974). Estimating causal effects of treatments in randomized and nonrandomized studies. Journal of Educational Psychology, 66(5), 688–701. https://doi.org/10.1037/h0037350; Holland, P. W. (1986). Statistics and causal inference. Journal of the American Statistical Association, 81(396), 945–960."
     },
     {
       "term": "Rubin's Potential Outcomes Framework",
@@ -12513,15 +11982,6 @@
       "source": "Burnham, J. F. (2006). Scopus database: A review. Biomedical Digital Libraries, 3(1), 1. https://doi.org/10.1186/1742-5581-3-1; Baas, J., Schotten, M., Plume, A., Côté, G., & Karimi, R. (2020). Scopus as a curated, high-quality bibliometric data source for academic research in quantitative science studies. Quantitative Science Studies, 1(1), 377–386. https://doi.org/10.1162/qss_a_00019",
       "tier": "flagship",
       "citation": "Burnham, J. F. (2006). Scopus database: A review. Biomedical Digital Libraries, 3(1), 1. https://doi.org/10.1186/1742-5581-3-1; Baas, J., Schotten, M., Plume, A., Côté, G., & Karimi, R. (2020). Scopus as a curated, high-quality bibliometric data source for academic research in quantitative science studies. Quantitative Science Studies, 1(1), 377–386. https://doi.org/10.1162/qss_a_00019"
-    },
-    {
-      "term": "Scree Plot Inspection (Cattell's Scree Test)",
-      "slug": "scree-plot-inspection-cattell",
-      "vietnamese": "Kiểm tra biểu đồ dốc sỏi Cattell (trong phân tích nhân tố khám phá EFA)",
-      "domain": "SEM & Multivariate Analysis",
-      "source": "Cattell, R. B. (1966). The scree test for the number of factors. Multivariate Behavioral Research, 1(2), 245–276. https://doi.org/10.1207/s15327906mbr0102_10; Zwick, W. R., & Velicer, W. F. (1986). Comparison of five rules for determining the number of components to retain. Psychological Bulletin, 99(3), 432–442.",
-      "tier": "flagship",
-      "citation": "Cattell, R. B. (1966). The scree test for the number of factors. Multivariate Behavioral Research, 1(2), 245–276. https://doi.org/10.1207/s15327906mbr0102_10; Zwick, W. R., & Velicer, W. F. (1986). Comparison of five rules for determining the number of components to retain. Psychological Bulletin, 99(3), 432–442."
     },
     {
       "term": "Cattell's Scree Test",
@@ -12783,15 +12243,6 @@
       "source": "Thistlethwaite, D. L., & Campbell, D. T. (1960). Regression-discontinuity analysis: An alternative to the ex post facto experiment. Journal of Educational Psychology, 51(6), 309–317. https://doi.org/10.1037/h0044319; Hahn, J., Todd, P., & Van der Klaauw, W. (2001). Identification and estimation of treatment effects with a regression-discontinuity design. Econometrica, 69(1), 201–209. https://doi.org/10.1111/1468-0262.00183; Lee, D. S., & Lemieux, T. (2010). Regression discontinuity designs in economics. Journal of Economic Literature, 48(2), 281–355.",
       "tier": "flagship",
       "citation": "Thistlethwaite, D. L., & Campbell, D. T. (1960). Regression-discontinuity analysis: An alternative to the ex post facto experiment. Journal of Educational Psychology, 51(6), 309–317. https://doi.org/10.1037/h0044319; Hahn, J., Todd, P., & Van der Klaauw, W. (2001). Identification and estimation of treatment effects with a regression-discontinuity design. Econometrica, 69(1), 201–209. https://doi.org/10.1111/1468-0262.00183; Lee, D. S., & Lemieux, T. (2010). Regression discontinuity designs in economics. Journal of Economic Literature, 48(2), 281–355."
-    },
-    {
-      "term": "Sharp Regression Discontinuity",
-      "slug": "sharp-regression-discontinuity",
-      "vietnamese": "Thiết kế Hồi quy Gián đoạn Rõ nét (Sharp RDD)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Thistlethwaite, D. L., & Campbell, D. T. (1960). Regression-discontinuity analysis: An alternative to the ex post facto experiment. Journal of Educational Psychology, 51(6), 309–317; Hahn, J., Todd, P., & Van der Klaauw, W. (2001). Identification and estimation of treatment effects with a regression-discontinuity design. Econometrica, 69(1), 201–209.",
-      "tier": "flagship",
-      "citation": "Thistlethwaite, D. L., & Campbell, D. T. (1960). Regression-discontinuity analysis: An alternative to the ex post facto experiment. Journal of Educational Psychology, 51(6), 309–317; Hahn, J., Todd, P., & Van der Klaauw, W. (2001). Identification and estimation of treatment effects with a regression-discontinuity design. Econometrica, 69(1), 201–209."
     },
     {
       "term": "Side-by-Side Comparison (Joint Display in Mixed Methods)",
@@ -13928,15 +13379,6 @@
       "citation": "Churchill, G. A. (1979). A paradigm for developing better measures of marketing constructs. Journal of Marketing Research, 16(1), 64-73; Gerbing, D. W., & Anderson, J. C. (1988). An updated paradigm for scale development. Journal of Marketing Research, 25(2), 186-192."
     },
     {
-      "term": "Mixed Methods Research Core Designs (Creswell & Plano Clark)",
-      "slug": "the-mixed-methods-design",
-      "vietnamese": "Các Thiết kế Cốt lõi của Phương pháp Nghiên cứu Hỗn hợp (Creswell & Plano Clark)",
-      "domain": "Mixed Methods Research",
-      "source": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and Conducting Mixed Methods Research (3rd ed.). SAGE Publications; Tashakkori, A., Johnson, R. B., & Teddlie, C. (2020). Foundations of Mixed Methods Research (2nd ed.). SAGE Publications.",
-      "tier": "flagship",
-      "citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and Conducting Mixed Methods Research (3rd ed.). SAGE Publications; Tashakkori, A., Johnson, R. B., & Teddlie, C. (2020). Foundations of Mixed Methods Research (2nd ed.). SAGE Publications."
-    },
-    {
       "term": "Theil Index of Entropy Inequality (Henri Theil)",
       "slug": "theil-index-of-entropy-inequality",
       "vietnamese": "Chỉ số Bất bình đẳng Theil (Thước đo Entropy Theil)",
@@ -13980,15 +13422,6 @@
       "source": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Eisenhardt, K. M. (1989). Building theories from case study research. Academy of Management Review, 14(4), 532–550. https://doi.org/10.2307/258557",
       "tier": "flagship",
       "citation": "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods (6th ed.). SAGE Publications; Eisenhardt, K. M. (1989). Building theories from case study research. Academy of Management Review, 14(4), 532–550. https://doi.org/10.2307/258557"
-    },
-    {
-      "term": "Theoretical Sampling in Qualitative Research (Glaser & Strauss)",
-      "slug": "theoretical-sampling-in-qualitative-research",
-      "vietnamese": "Chọn mẫu lý thuyết trong nghiên cứu định tính (Glaser & Strauss)",
-      "domain": "Qualitative Methodology",
-      "source": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Draucker, C. B., Martsolf, D. S., Ross, R., & Rusk, T. B. (2007). Theoretical sampling and category development in grounded theory. Qualitative Health Research, 17(8), 1137–1148. https://doi.org/10.1177/1049732307308450",
-      "tier": "flagship",
-      "citation": "Glaser, B. G., & Strauss, A. L. (1967). The Discovery of Grounded Theory: Strategies for Qualitative Research. Aldine Publishing; Draucker, C. B., Martsolf, D. S., Ross, R., & Rusk, T. B. (2007). Theoretical sampling and category development in grounded theory. Qualitative Health Research, 17(8), 1137–1148. https://doi.org/10.1177/1049732307308450"
     },
     {
       "term": "Theoretical Sampling Strategy (Tactical Execution & Negative Cases)",
@@ -14144,15 +13577,6 @@
       "citation": "Zellner & Theil (1962) — Zellner, A., & Theil, H. (1962). Three-stage least-squares: Simultaneous estimation of simultaneous equations. Econometrica, 30(1), 54–78. https://doi.org/10.2307/1911287"
     },
     {
-      "term": "Three-Stage Least Squares Specification & Efficiency",
-      "slug": "three-stage-least-squares-3sls",
-      "vietnamese": "Đặc tả và hiệu quả của bình phương tối thiểu ba giai đoạn (3SLS)",
-      "domain": "Econometrics & Causal Inference",
-      "source": "Zellner & Theil (1962); Greene (2018) — Greene, W. H. (2018). Econometric analysis (8th ed.). Pearson.",
-      "tier": "flagship",
-      "citation": "Zellner & Theil (1962); Greene (2018) — Greene, W. H. (2018). Econometric analysis (8th ed.). Pearson."
-    },
-    {
       "term": "Thurstone Scaling (Equal-Appearing Intervals)",
       "slug": "thurstone-scaling",
       "vietnamese": "Thang đo Thurstone (Phương pháp khoảng cách biểu kiến bằng nhau)",
@@ -14214,15 +13638,6 @@
       "source": "Dillman, Smyth, & Christian (2014); Tourangeau, Couper, & Conrad (2004)",
       "tier": "flagship",
       "citation": "Dillman, Smyth, & Christian (2014); Tourangeau, Couper, & Conrad (2004)"
-    },
-    {
-      "term": "Measurement Error in Top-labeled vs Fully Labeled Grids",
-      "slug": "top-labeled-grid-vs-fully-labeled-grid-2617",
-      "vietnamese": "Sai số đo lường trong lưới nhãn đỉnh và lưới nhãn toàn bộ",
-      "domain": "Measurement & Psychometrics",
-      "source": "Couper, Tourangeau, Conrad, & Crawford (2004); Revilla, Saris, & Krosnick (2014)",
-      "tier": "flagship",
-      "citation": "Couper, Tourangeau, Conrad, & Crawford (2004); Revilla, Saris, & Krosnick (2014)"
     },
     {
       "term": "Topical Scope in Research Proposals",
@@ -14828,15 +14243,6 @@
       "citation": "Belsley, Kuh, & Welsch (1980) — Belsley, D. A., Kuh, E., & Welsch, R. E. (1980). Regression diagnostics: Identifying influential data and sources of collinearity. John Wiley & Sons. https://doi.org/10.1002/0471725153"
     },
     {
-      "term": "Visual Analogue Scale (VAS)",
-      "slug": "vas",
-      "vietnamese": "Thang đo tương tự thị giác (VAS)",
-      "domain": "Measurement & Psychometrics",
-      "source": "Hayes, M. H. S., & Patterson, D. G. (1921). Experimental development of the graphic rating method. Psychological Bulletin, 18(1), 98-99.",
-      "tier": "flagship",
-      "citation": "Hayes, M. H. S., & Patterson, D. G. (1921). Experimental development of the graphic rating method. Psychological Bulletin, 18(1), 98-99."
-    },
-    {
       "term": "Vector Autoregression (VAR)",
       "slug": "vector-autoregression-var",
       "vietnamese": "Mô hình Tự hồi quy Vectơ (Mô hình VAR Sims)",
@@ -15044,15 +14450,6 @@
       "citation": "Wharton Research Data Services (1997); Core, Guay, & Larcker (2003)"
     },
     {
-      "term": "White's Heteroskedasticity Test",
-      "slug": "whites-heteroskedasticity-test",
-      "vietnamese": "Kiểm định Phương sai Thay đổi Phi tham số White",
-      "domain": "Statistical Foundations & Data Analysis",
-      "source": "White, H. (1980). A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity. Econometrica, 48(4), 817–838. https://doi.org/10.2307/1912934",
-      "tier": "flagship",
-      "citation": "White, H. (1980). A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity. Econometrica, 48(4), 817–838. https://doi.org/10.2307/1912934"
-    },
-    {
       "term": "White's Test for Heteroskedasticity",
       "slug": "whites-test",
       "vietnamese": "Kiểm định Phương sai Thay đổi của White",
@@ -15168,15 +14565,6 @@
       "source": "Kuhn (1962); Guba & Lincoln (1994); Creswell & Creswell (2018)",
       "tier": "flagship",
       "citation": "Kuhn (1962); Guba & Lincoln (1994); Creswell & Creswell (2018)"
-    },
-    {
-      "term": "Explainable Artificial Intelligence in Research",
-      "slug": "xai",
-      "vietnamese": "Trí tuệ Nhân tạo Có thể Giải thích được trong Nghiên cứu (XAI)",
-      "domain": "Computational, Bayesian & AI Methods",
-      "source": "Lundberg & Lee (2017); Ribeiro, Singh, & Guestrin (2016); Molnar (2020)",
-      "tier": "flagship",
-      "citation": "Lundberg & Lee (2017); Ribeiro, Singh, & Guestrin (2016); Molnar (2020)"
     },
     {
       "term": "Extreme Gradient Boosting",

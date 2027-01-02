@@ -436,7 +436,7 @@ export const AI_ARTICLES_PART_1: AiResearchArticle[] = [
     ],
     dictionarySlugs: [
       "ai-disclosure-statement",
-      "authorship-contributorship-matrix-credit",
+      "contributor-roles-taxonomy",
       "cope-flowcharts-committee-on-publication-ethics",
       "prisma-2020-statement",
       "asreview",

@@ -336,7 +336,7 @@ export const RESEARCH_METHODS: ResearchMethodItem[] = [
       "Do not overclaim causality from cross-sectional SEM—run Gaussian Copula endogeneity checks and calibrate causal wording.",
     ],
     relatedDictTerms: [
-      { id: "discriminant-validity-htmt", label: "HTMT Ratio" },
+      { id: "heterotrait-monotrait-ratio-of-correlations-htmt", label: "HTMT Ratio" },
       { id: "reflective-vs-formative", label: "Reflective vs. Formative" },
     ],
     relatedAiRoute: {
@@ -1848,7 +1848,7 @@ export const RESEARCH_METHODS: ResearchMethodItem[] = [
       "Choosing arbitrary calibration anchors without theoretical or empirical justification.",
       "Skipping asymmetric negation tests (~Outcome) and predictive validity checks.",
     ],
-    relatedDictTerms: [{ id: "discriminant-validity-htmt", label: "HTMT Ratio" }],
+    relatedDictTerms: [{ id: "heterotrait-monotrait-ratio-of-correlations-htmt", label: "HTMT Ratio" }],
     relatedAiRoute: {
       href: "/ai-nghien-cuu/prompt",
       labelVi: "Prompt viết code R fsQCA",

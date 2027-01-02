@@ -146,7 +146,7 @@ export default function PanelTimeSeriesAiStudio({
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <GlossaryLink slug="nickell-bias-dynamic-panel" label="Nickell Bias ↗" compact />
-            <GlossaryLink slug="blundell-bond-system-gmm" label="System GMM ↗" compact />
+            <GlossaryLink slug="system-gmm" label="System GMM ↗" compact />
             <GlossaryLink slug="driscoll-kraay-standard-errors" label="Driscoll-Kraay ↗" compact />
             <GlossaryLink slug="rolling-expanding-window-validation" label="Expanding Window ↗" compact />
           </div>

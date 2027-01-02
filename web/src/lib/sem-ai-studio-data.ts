@@ -293,7 +293,7 @@ export function auditSemOutputs(m: SemMetricInput): SemAuditItem[] {
           : m.maxHtmt < 0.9
             ? "邻近概念下可接受，但须确保 95% CI 上限 < 0.90。"
             : "不达标：判别效度受破坏，须检查交叉载荷或合并重叠构念。",
-      dictSlug: "discriminant-validity-htmt",
+      dictSlug: "heterotrait-monotrait-ratio-of-correlations-htmt",
     },
     {
       id: "vif",
@@ -409,7 +409,7 @@ export const SEM_ROBUSTNESS_ITEMS: SemRobustnessItem[] = [
     whyVi: "Chứng minh giả định đường dẫn tuyến tính là phù hợp hoặc phát hiện hiệu ứng giảm dần biên (diminishing returns).",
     whyEn: "Confirms linearity of structural paths or uncovers diminishing-return quadratic effects.",
     whyZh: "检验结构路径线性假设是否成立，或揭示边际递减效应。",
-    dictSlug: "partial-least-squares-sem-pls-sem",
+    dictSlug: "sem-pls",
   },
   {
     id: "rob-fimix",

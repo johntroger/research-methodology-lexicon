@@ -2189,7 +2189,7 @@ export const AI_ARTICLES_PART_2: AiResearchArticle[] = [
       "rebuttal-response-to-reviewers",
       "openreviewer",
       "control-variable",
-      "authorship-contributorship-matrix-credit",
+      "contributor-roles-taxonomy",
       "cope-flowcharts-committee-on-publication-ethics",
       "gamer-checklist",
       "confounder"

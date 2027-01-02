@@ -513,7 +513,7 @@ export default function CausalDagLabView({
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <GlossaryLink slug="directed-acyclic-graphs-dags" label="DAG ↗" compact />
-            <GlossaryLink slug="backdoor-criterion-pearl" label="Backdoor ↗" compact />
+            <GlossaryLink slug="back-door-criterion" label="Backdoor ↗" compact />
             <GlossaryLink slug="bad-controls-causal-inference" label="Bad Controls ↗" compact />
             <GlossaryLink slug="m-bias" label="M-Bias ↗" compact />
             <GlossaryLink slug="d-separation" label="d-Separation ↗" compact />

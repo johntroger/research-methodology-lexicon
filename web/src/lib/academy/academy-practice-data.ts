@@ -193,7 +193,7 @@ export const PRACTICE_MCQ_BANK: PracticeMcqItem[] = [
       en: "Hair et al. (2019, 2022) specify that CR values >= 0.95 are undesirable because they indicate semantically redundant indicators paraphrasing identical content rather than capturing the full breadth of the construct domain.",
       zh: "Hair 等（2019, 2022）明确指出，CR 理想区间为 0.70–0.90（上限 0.95）；超过 0.95 表明题项存在严重的同义反复冗余，反而削弱了构念的内容效度。",
     },
-    dictionarySlug: "partial-least-squares-sem-pls-sem",
+    dictionarySlug: "sem-pls",
     relatedLabHref: "/phuong-phap-nghien-cuu/cb-sem-pls-sem",
   },
   {
@@ -233,7 +233,7 @@ export const PRACTICE_MCQ_BANK: PracticeMcqItem[] = [
       en: "Henseler et al. (2015, JAMS) demonstrated via Monte Carlo simulation that Fornell-Larcker and cross-loadings fail to detect lack of discriminant validity in typical empirical settings, whereas HTMT (< 0.85 strict / < 0.90) achieves > 97% sensitivity.",
       zh: "Henseler 等（2015, JAMS）通过蒙特卡洛模拟证实，在常规载荷区间内 Fornell-Larcker 与交叉载荷极易漏检构念重叠，而 HTMT（< 0.85 或 < 0.90）的检出敏感性高达 97% 以上。",
     },
-    dictionarySlug: "discriminant-validity-htmt",
+    dictionarySlug: "heterotrait-monotrait-ratio-of-correlations-htmt",
     relatedLabHref: "/phuong-phap-nghien-cuu/cb-sem-pls-sem",
   },
   {
@@ -473,7 +473,7 @@ export const PRACTICE_MCQ_BANK: PracticeMcqItem[] = [
       en: "Roodman (2009) warns that implausibly high Hansen p-values approaching 1.000 signal instrument proliferation (instrument count >= N), which overfits endogenous regressors and weakens overidentification power. Always report instrument count < N and collapse lag matrices.",
       zh: "Roodman（2009）在经典指南中警示，Hansen J 的 p 值异常趋近 1.000 说明工具变量数量随时间维度膨胀并逼近甚至超过截面个体数 N，导致检验彻底失效。必须使用 collapse 限制滞后阶数，确保工具变量总数严格小于 N。",
     },
-    dictionarySlug: "blundell-bond-system-gmm",
+    dictionarySlug: "system-gmm",
     relatedLabHref: "/phuong-phap-nghien-cuu/panel-time-series",
   },
   {
@@ -1290,7 +1290,7 @@ export const METHODOLOGY_FLASHCARDS: MethodologyFlashcard[] = [
       en: "Reporting only Fornell-Larcker while omitting HTMT in modern PLS-SEM manuscripts.",
       zh: "在现代 PLS-SEM 投稿中仅报告传统 Fornell-Larcker 表而遗漏 HTMT。",
     },
-    dictionarySlug: "discriminant-validity-htmt",
+    dictionarySlug: "heterotrait-monotrait-ratio-of-correlations-htmt",
   },
   {
     id: "fc-04",
@@ -1315,7 +1315,7 @@ export const METHODOLOGY_FLASHCARDS: MethodologyFlashcard[] = [
       en: "Aggressively deleting > 20-30% of scale items just to inflate AVE at the expense of content validity.",
       zh: "为凑够 AVE >= 0.50 而盲目删去大量核心题项，导致构念内容效度受损。",
     },
-    dictionarySlug: "partial-least-squares-sem-pls-sem",
+    dictionarySlug: "sem-pls",
   },
   {
     id: "fc-05",
@@ -1415,7 +1415,7 @@ export const METHODOLOGY_FLASHCARDS: MethodologyFlashcard[] = [
       en: "Including descendants of X (mediators or colliders) inside the adjustment set Z.",
       zh: "误将 X 的后代节点（中介变量或对撞变量）塞进控制变量集合 Z。",
     },
-    dictionarySlug: "backdoor-criterion-pearl",
+    dictionarySlug: "back-door-criterion",
   },
   {
     id: "fc-09",
