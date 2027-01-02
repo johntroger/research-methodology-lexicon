@@ -46,17 +46,6 @@ export default function AcademyArticlesView({
   >("all");
   const [levelFilter, setLevelFilter] = useState<"all" | AcademyLevel>("all");
 
-  if (initialArticle) {
-    const activeArticle = initialArticle;
-    return (
-      <AiArticleReaderView
-        article={activeArticle}
-        isRead={readArticleIds.includes(activeArticle.id)}
-        onToggleRead={onToggleReadArticle}
-      />
-    );
-  }
-
   const countsByCategory = useMemo(() => {
     const map: Record<string, number> = { all: AI_RESEARCH_ARTICLES.length };
     for (const a of AI_RESEARCH_ARTICLES) {
@@ -93,6 +82,17 @@ export default function AcademyArticlesView({
       return true;
     });
   }, [query, activeCategory, levelFilter, lang]);
+
+  if (initialArticle) {
+    const activeArticle = initialArticle;
+    return (
+      <AiArticleReaderView
+        article={activeArticle}
+        isRead={readArticleIds.includes(activeArticle.id)}
+        onToggleRead={onToggleReadArticle}
+      />
+    );
+  }
 
   return (
     <div className="space-y-6">
