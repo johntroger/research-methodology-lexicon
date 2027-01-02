@@ -427,59 +427,6 @@ export default function AcademyBooksView({
   ) : null;
 
   // =========================================================================
-  // DEDICATED BOOK DETAIL ROUTE (/hoc-vien/sach/[slug])
-  // =========================================================================
-  if (initialBookSlug) {
-    const activeBook = getAcademyBookBySlug(initialBookSlug);
-    if (!activeBook) {
-      return (
-        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
-          <div className="text-sm font-bold text-slate-800 dark:text-slate-200">
-            {tx({
-              vi: "Không tìm thấy đầu sách yêu cầu.",
-              en: "Requested book not found.",
-              zh: "未找到所请求的学术专著。",
-            })}
-          </div>
-          <Link
-            href={localizePath("/hoc-vien/sach")}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"
-          >
-            {tx({
-              vi: "Quay lại Thư viện Sách",
-              en: "Back to Book Library",
-              zh: "返回方法学书库",
-            })}
-          </Link>
-        </div>
-      );
-    }
-
-    return (
-      <>
-        {toast && (
-          <div className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700">
-            {toast}
-          </div>
-        )}
-        <AcademyBookDetailView
-          book={activeBook}
-          shelfEntries={shelfEntries}
-          bookNotes={bookNotes}
-          citationCart={citationCart}
-          onOpenCartDrawer={() => setCartOpen(true)}
-          onSaveToShelf={handleSaveCatalogBook}
-          onLogProgress={handleLogReadingSession}
-          onToggleCart={handleToggleCitationCart}
-          onAddNote={handleAddReadingNote}
-          onDeleteNote={handleDeleteNote}
-        />
-        {cartDrawerJsx}
-      </>
-    );
-  }
-
-  // =========================================================================
   // CATALOG FILTERING & SORTING
   // =========================================================================
   const paradigmCounts = useMemo(() => {
@@ -580,6 +527,59 @@ export default function AcademyBooksView({
     (quests.checkinDone ? 1 : 0) +
     (quests.readSessions >= 1 ? 1 : 0) +
     (quests.notesWritten >= 1 ? 1 : 0);
+
+  // =========================================================================
+  // DEDICATED BOOK DETAIL ROUTE (/hoc-vien/sach/[slug])
+  // =========================================================================
+  if (initialBookSlug) {
+    const activeBook = getAcademyBookBySlug(initialBookSlug);
+    if (!activeBook) {
+      return (
+        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+          <div className="text-sm font-bold text-slate-800 dark:text-slate-200">
+            {tx({
+              vi: "Không tìm thấy đầu sách yêu cầu.",
+              en: "Requested book not found.",
+              zh: "未找到所请求的学术专著。",
+            })}
+          </div>
+          <Link
+            href={localizePath("/hoc-vien/sach")}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"
+          >
+            {tx({
+              vi: "Quay lại Thư viện Sách",
+              en: "Back to Book Library",
+              zh: "返回方法学书库",
+            })}
+          </Link>
+        </div>
+      );
+    }
+
+    return (
+      <>
+        {toast && (
+          <div className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700">
+            {toast}
+          </div>
+        )}
+        <AcademyBookDetailView
+          book={activeBook}
+          shelfEntries={shelfEntries}
+          bookNotes={bookNotes}
+          citationCart={citationCart}
+          onOpenCartDrawer={() => setCartOpen(true)}
+          onSaveToShelf={handleSaveCatalogBook}
+          onLogProgress={handleLogReadingSession}
+          onToggleCart={handleToggleCitationCart}
+          onAddNote={handleAddReadingNote}
+          onDeleteNote={handleDeleteNote}
+        />
+        {cartDrawerJsx}
+      </>
+    );
+  }
 
   return (
     <div className="space-y-6">
