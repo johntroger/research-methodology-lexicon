@@ -1030,7 +1030,7 @@
     "ARDL": {
       "full_name": "Autoregressive Distributed Lag",
       "vietnamese": "Mô hình Tự hồi quy Phân phối Trễ (Pesaran et al., 2001)",
-      "purpose": "Kiểm định đồng liên kết (Bounds Test) khi các biến số có bậc tích hợp hỗn hợp gồm cả I(0) và I(1), nhưng tuyệt đối không được chứa biến I(2).",
+      "purpose": "Kiểm định đồng liên kết (Bounds Test) khi các biến số có bậc tích hợp hỗn hợp gồm cả I(0) và I(1), nhưng không được chứa biến I(2).",
       "benchmark": "F-statistic trong Bounds Test vượt qua giá trị tới hạn Upper Bound I(1) ở mức ý nghĩa 5%: Kết luận có quan hệ đồng liên kết dài hạn vững chắc.",
       "domain": "Time Series Econometrics",
       "expert_status": "verified",
