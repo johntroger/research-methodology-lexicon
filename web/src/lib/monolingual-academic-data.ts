@@ -50,6 +50,7 @@ export const UI_I18N = {
     sec_benchmarks: "Ngưỡng Thực nghiệm & Tiêu chuẩn Phán quyết (Empirical Benchmarks)",
     sec_pitfalls: "Cạm bẫy Phương pháp luận & Điểm Đỏ Phản biện (Methodological Pitfalls)",
     sec_debates: "Tranh luận Học thuật & Trường phái",
+    sec_example: "Ví dụ",
     sec_literature: "Nguồn Trích Dẫn Học Thuật Uy Tín",
     sec_variants: "Các Thành tố Trực thuộc & Biến thể Đo lường",
     sec_related_terms: "Thuật ngữ Liên quan & Xem thêm (Related Concepts)",
@@ -141,6 +142,7 @@ export const UI_I18N = {
     sec_benchmarks: "Empirical Benchmarks & Decision Thresholds",
     sec_pitfalls: "Methodological Pitfalls & Reviewer Red Flags",
     sec_debates: "Paradigm Debates & Epistemological Stance",
+    sec_example: "Example",
     sec_literature: "Seminal Literature & APA 7th References",
     sec_variants: "Sub-dimensions & Measurement Variants",
     sec_related_terms: "Related Methodology Concepts & Cross-References",
@@ -232,6 +234,7 @@ export const UI_I18N = {
     sec_benchmarks: "实证检验阈值与判定标准",
     sec_pitfalls: "方法论陷阱与审稿红线",
     sec_debates: "范式争鸣与认识论立场",
+    sec_example: "示例",
     sec_literature: "经典奠基文献与 APA 7th 参考文献",
     sec_variants: "下属子维度与测量变体",
     sec_related_terms: "相关方法论术语与延伸阅读",
@@ -1395,6 +1398,14 @@ export function getTermBenchmarks(term: MethodologyTerm, lang: LexiconLang): str
 /**
  * Lấy cạm bẫy phương pháp theo ngôn ngữ
  */
+export function getTermExample(term: MethodologyTerm, lang: LexiconLang): string | undefined {
+  const usable = (text?: string) =>
+    text?.trim() && !containsVietnameseChars(text) ? text.trim() : undefined;
+  if (lang === "zh") return usable(term.example_zh) ?? usable(term.example_en);
+  if (lang === "en") return usable(term.example_en);
+  return term.example?.trim() || undefined;
+}
+
 export function getTermPitfalls(term: MethodologyTerm, lang: LexiconLang): string | undefined {
   if (lang === "zh") {
     if (

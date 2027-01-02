@@ -52,9 +52,11 @@ export interface MethodologyTerm {
     pitfalls?: boolean;
     needs_edit?: boolean;
   };
+  example?: string;                          // Ví dụ minh họa ngắn (số liệu giả định)
   // Các trường tiếng Anh cho phiên bản Anh - Anh thuần túy (Monolingual English)
   core_definition_en?: string;
   operational_mechanism_en?: string;
+  example_en?: string;
   paradigm_debates_en?: string;
   benchmarks_en?: string;
   pitfalls_en?: string;
@@ -63,6 +65,7 @@ export interface MethodologyTerm {
   term_zh?: string;
   core_definition_zh?: string;
   operational_mechanism_zh?: string;
+  example_zh?: string;
   paradigm_debates_zh?: string;
   benchmarks_zh?: string;
   pitfalls_zh?: string;
