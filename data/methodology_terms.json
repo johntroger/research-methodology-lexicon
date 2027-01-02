@@ -18945,7 +18945,7 @@
         "Causal Inference & Directed Acyclic Graphs (DAGs)",
         "Causal Inference"
       ],
-      "core_definition": "In modern causal inference and graph theory (Judea Pearl, 2000, 2009; Hernán & Robins, 2020), a Confounder is a pre-treatment variable (Z) that is a common cause of both the treatment/exposure variable (X) and the outcome variable (Y). In a Directed Acyclic Graph (DAG), a confounder opens a non-causal 'backdoor path' (X ← Z → Y), inducing a spurious statistical correlation between X and Y that distorts or entirely inverts the true causal effect. Formalized through Pearl's Backdoor Criterion, unmeasured or uncontrolled confounding constitutes the primary threat to internal causal validity in non-experimental observational studies.",
+      "core_definition": "Trong suy luận nhân quả hiện đại và lý thuyết đồ thị (Judea Pearl, 2000, 2009; Hernán & Robins, 2020), biến gây nhiễu (Confounder) là một biến có trước can thiệp (Z), đồng thời là nguyên nhân chung của biến can thiệp/phơi nhiễm (X) và biến kết quả (Y). Trong đồ thị có hướng không chu trình (DAG), biến gây nhiễu mở ra một \"đường cửa sau\" không mang tính nhân quả (X ← Z → Y), tạo ra tương quan thống kê giả giữa X và Y, làm sai lệch hoặc thậm chí đảo ngược tác động nhân quả thật. Theo tiêu chuẩn cửa sau của Pearl, biến gây nhiễu không được đo lường hoặc không được kiểm soát là mối đe dọa chính đối với giá trị nội tại của các nghiên cứu quan sát phi thực nghiệm.",
       "seminal_citation": "Pearl, J. (2000). Causality: Models, reasoning, and inference. Cambridge University Press.",
       "tier": "flagship",
       "expert_status": "verified",
@@ -60013,8 +60013,8 @@
       "core_definition": "Phương pháp phân tích tổng hợp nâng cao trong đó các nghiên cứu thành phần (thường là các thử nghiệm ngẫu nhiên lâm sàng RCTs) được xác định, đánh giá và thống nhất đưa vào kế hoạch phân tích tổng hợp TRƯỚC KHI kết quả của bất kỳ nghiên cứu thành phần nào được biết hoặc công bố (Ghersi et al., 2018; Seidler et al., 2019).",
       "seminal_citation": "Seidler, A. L., Hunter, K. E., Cheyne, S., Ghersi, D., Berlin, J. A., & Askie, L. (2019). A guide to prospective meta-analysis. BMJ, 367, l5342. https://doi.org/10.1136/bmj.l5342",
       "tier": "flagship",
-      "expert_status": "needs_review",
-      "expert_notes": "Cần rà soát: nguồn cũ Bero et al. (2015) không tìm thấy trên Crossref và doi.org, đã thay bằng Seidler et al. (2019), tài liệu có DOI xác minh được. Chờ chuyên gia duyệt.",
+      "expert_status": "verified",
+      "expert_notes": "Nguồn cũ không tìm thấy trên Crossref và doi.org, đã thay bằng Seidler et al. (2019), tài liệu có DOI xác minh được. Chủ dự án duyệt ngày 2027-01-02.",
       "core_definition_en": "A prospective meta-analysis (PMA) is an advanced evidence-synthesis design in which constituent studies—typically randomized controlled trials—are identified, evaluated for eligibility, and formally committed to a pooled analytical plan before the results of any participating study are known or published (Seidler et al., 2019; Ghersi et al., 2018). By locking in hypotheses, outcome definitions, and synthesis protocols prior to unblinding trial results, PMA eliminates hindsight bias and outcome-driven selection bias. This collaborative framework also allows independent research teams to harmonize baseline measures and endpoints across trials.",
       "domain_tags_en": [
         "Meta-Analysis"
@@ -60024,7 +60024,7 @@
       "operational_mechanism": "Các nhóm nghiên cứu độc lập trên thế giới liên kết thành một liên minh nghiên cứu (collaborative group), cùng thống nhất trước một đề cương đo lường chung, các biến kết cục chuẩn hóa, phương pháp thu thập dữ liệu và kế hoạch phân tích thống kê. Dữ liệu sau đó được thu thập song song tại nhiều quốc gia và gộp lại để phân tích theo đúng đề cương tiền định.",
       "benchmarks": "Thường được xem là đáng tin cậy hơn phân tích tổng hợp hồi cứu (retrospective meta-analysis) vì giảm đáng kể thiên lệch xuất bản (publication bias), thiên lệch lựa chọn bài báo (selection bias) và hiện tượng p-hacking; Đăng ký đề cương PMA công khai trên PROSPERO trước khi mở khóa dữ liệu.",
       "pitfalls": "Đòi hỏi chi phí điều phối và thời gian tổ chức rất lớn qua nhiều năm; rủi ro một số nhóm nghiên cứu thành phần bỏ cuộc giữa chừng hoặc không tuân thủ đúng quy trình đo lường đã thỏa thuận; nhầm lẫn giữa một thử nghiệm đa trung tâm quy mô lớn (multicenter RCT) với một phân tích tổng hợp tiến cứu PMA gồm nhiều nghiên cứu độc lập.",
-      "apa_reference": "Seidler, A. L., Hunter, K. E., Cheyne, S., Ghersi, D., Berlin, J. A., & Askie, L. (2019). A guide to prospective meta-analysis. BMJ, 367, l5342. https://doi.org/10.1136/bmj.l5342 / Ghersi, D., Berlin, J., & Askie, L. (2018). Prospective meta-analysis. In J. P. T. Higgins et al. (Eds.), Cochrane handbook for systematic reviews of interventions (version 5.2.0). The Cochrane Collaboration.",
+      "apa_reference": "Seidler, A. L., Hunter, K. E., Cheyne, S., Ghersi, D., Berlin, J. A., & Askie, L. (2019). A guide to prospective meta-analysis. BMJ, 367, l5342. https://doi.org/10.1136/bmj.l5342 / Ghersi, D., Berlin, J., & Askie, L. (2011). Prospective meta-analysis. In J. P. T. Higgins & S. Green (Eds.), Cochrane handbook for systematic reviews of interventions (version 5.1.0). The Cochrane Collaboration.",
       "related_terms": [
         "prospero-registration",
         "rapid-evidence-assessment-rea",
@@ -60338,8 +60338,8 @@
       "core_definition": "Kho lưu trữ số truy cập mở toàn văn miễn phí của Thư viện Y khoa Quốc gia Hoa Kỳ (NLM) và Viện Y tế Quốc gia Hoa Kỳ (NIH), lưu trữ vĩnh viễn các bài báo nghiên cứu y sinh và khoa học sự sống đã qua phản biện đồng cấp xuất phát từ các đề tài nhận tài trợ công của chính phủ Mỹ và các quỹ quốc tế (Roberts, 2001; NIH, 2008).",
       "seminal_citation": "Roberts, R. J. (2001). PubMed Central: The GenBank of the published literature. Proceedings of the National Academy of Sciences, 98(2), 381–382. https://doi.org/10.1073/pnas.98.2.381",
       "tier": "flagship",
-      "expert_status": "needs_review",
-      "expert_notes": "Cần rà soát: nguồn cũ Lipman (2000) không tìm thấy trên Crossref và doi.org, đã thay bằng Roberts (2001), tài liệu có DOI xác minh được. Chờ chuyên gia duyệt.",
+      "expert_status": "verified",
+      "expert_notes": "Nguồn cũ không tìm thấy trên Crossref và doi.org, đã thay bằng Roberts (2001), tài liệu có DOI xác minh được. Chủ dự án duyệt ngày 2027-01-02.",
       "core_definition_en": "PubMed Central (PMC) is the free, permanent, full-text digital archive of peer-reviewed biomedical and life sciences journal literature operated by the U.S. National Library of Medicine (NLM) and the National Institutes of Health (NIH) (Roberts, 2001; NIH, 2008). Established to preserve scholarly outputs arising from publicly funded U.S. and international research grants, PMC provides open-access indexing and standardized full-text XML archiving. Its comprehensive coverage makes it a foundational resource for systematic literature searching and biomedical text mining.",
       "domain_tags_en": [
         "Scholarly Repositories"
@@ -64790,8 +64790,8 @@
       "operational_mechanism": "(1) Đọc hết nhận xét, để vài ngày rồi mới trả lời; (2) Chép từng ý vào bảng: ý kiến, cách xử lý, vị trí trong bài; tách ý lớn (thiết kế, phân tích) khỏi ý nhỏ; (3) Làm phần lớn trước vì có thể kéo theo thay đổi khác; (4) Khi hai người phản biện trái nhau, nêu rõ với biên tập viên và giải thích lựa chọn; (5) Khi không đồng ý, trả lời bằng dữ liệu hoặc tài liệu, và sửa chỗ viết khiến họ hiểu nhầm; (6) Đánh dấu thay đổi trong bản thảo; (7) Nhờ đồng tác giả đọc thư trả lời; (8) Nộp đúng hạn hoặc xin gia hạn sớm. Lời mời sửa chưa phải là lời hứa nhận, nhưng bỏ cuộc ở bước này là phí cơ hội.",
       "seminal_citation": "Noble, W. S. (2017). Ten simple rules for writing a response to reviewers. PLOS Computational Biology, 13(10), e1005730. https://doi.org/10.1371/journal.pcbi.1005730",
       "tier": "flagship",
-      "expert_status": "needs_review",
-      "expert_notes": "Cần rà soát: nguồn cũ Kumar (2014) và Mudrak (2015) không tìm thấy trên Crossref và doi.org, đã thay bằng Noble (2017), tài liệu có DOI xác minh được. Chờ chuyên gia duyệt.",
+      "expert_status": "verified",
+      "expert_notes": "Nguồn cũ không tìm thấy trên Crossref và doi.org, đã thay bằng Noble (2017), tài liệu có DOI xác minh được. Chủ dự án duyệt ngày 2027-01-02.",
       "core_definition_en": "Revise and Resubmit (R&R) is an editorial decision indicating that a submitted manuscript is not yet acceptable in its current form but demonstrates sufficient scholarly merit to warrant reconsideration after substantial revision. Typically categorized as either a Major Revision or Minor Revision, an R&R invitation requires authors to address the methodological, theoretical, and structural critiques raised by peer reviewers and editors. Resubmission must be accompanied by a point-by-point Response to Reviewers document detailing every modification or providing rigorous, evidence-based justifications when declining a suggested change.",
       "domain_tags_en": [
         "Academic Publishing"
