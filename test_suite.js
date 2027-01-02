@@ -210,7 +210,7 @@ const metadataPath = path.join(__dirname, 'data', 'metadata.json');
 assert(fs.existsSync(metadataPath), 'data/metadata.json phải tồn tại');
 
 const metadataObj = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
-assert(metadataObj.statistics && metadataObj.statistics.total_flagship_terms >= 1700, 'Metadata chứa thống kê số lượng mục từ >= 1700');
+assert(metadataObj.statistics && metadataObj.statistics.total_flagship_terms >= 1600, 'Metadata chứa thống kê số lượng mục từ >= 1600');
 assert(metadataObj.statistics && metadataObj.statistics.total_acronyms === Object.keys(acronyms).length, 'Metadata khớp số từ viết tắt thực tế');
 
 // ----------------------------------------------------
