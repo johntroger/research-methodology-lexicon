@@ -1143,6 +1143,11 @@ test("vneconomics-lms-v2.2 (/hoc-vien/khoa-hoc): 12 open courses, rich parser, g
   }
 });
 
+test("Term ids are plain ASCII (other ids make the term page return 404)", () => {
+  const { terms } = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, "public/data/methodology_terms.json"), "utf8"));
+  assert.deepEqual(terms.map((t) => t.id).filter((id) => !/^[A-Za-z0-9._-]+$/.test(id)), []);
+});
+
 test("Merged terms: old ids are gone and point to a term that exists", () => {
   const merged = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, "src/data/merged-terms.json"), "utf8"));
   const { terms } = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, "public/data/methodology_terms.json"), "utf8"));

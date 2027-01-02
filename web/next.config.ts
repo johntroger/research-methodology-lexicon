@@ -2,10 +2,11 @@ import type { NextConfig } from "next";
 import path from "path";
 import mergedTerms from "./src/data/merged-terms.json";
 
-// Duplicate dictionary terms that were merged: old address -> the page that was kept.
+// Dictionary terms that were merged or renamed: old address -> current page.
+// encodeURI: requests for non-ASCII ids arrive percent-encoded, so the rule must match that form.
 const mergedTermRedirects = Object.entries(mergedTerms).flatMap(([from, to]) =>
   ["", "/en", "/zh"].map((prefix) => ({
-    source: `${prefix}/tra-cuu-tu-dien/${from}`,
+    source: encodeURI(`${prefix}/tra-cuu-tu-dien/${from}`),
     destination: `${prefix}/tra-cuu-tu-dien/${to}`,
     permanent: true,
   }))

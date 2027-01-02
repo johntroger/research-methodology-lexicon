@@ -61,7 +61,7 @@ export const SIMULATION_GLOSSARY: Record<string, GlossaryRef> = {
   likert: { slug: "likert-scale" },
   "pilot-test": { slug: "pilot-test" },
   "informed-consent": { slug: "informed-consent" },
-  saturation: { slug: "saturation" },
+  saturation: { slug: "data-saturation" },
   "verbatim-transcription": { slug: "verbatim-transcription" },
   "skewness-kurtosis": { slug: "skewness-and-kurtosis" },
   "missing-data": { slug: "missing-data" },

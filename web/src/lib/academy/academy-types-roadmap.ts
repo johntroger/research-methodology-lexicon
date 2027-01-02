@@ -684,7 +684,7 @@ export const LEARNING_PATHS: LearningPathTrack[] = [
           en: "Successfully defended PhD dissertation & 1–2 under-review SSCI/Scopus papers",
           zh: "通过答辩的博士学位论文及 1–2 篇在审 SSCI/Scopus 论文",
         },
-        dictionarySlugs: ["falsificationism", "rebuttal-response-to-reviewers"],
+        dictionarySlugs: ["popper-s-falsifiability-criterion", "rebuttal-response-to-reviewers"],
         academyActionHref: "/hoc-vien/giai-phau-q1",
         academyActionLabel: {
           vi: "Soi Giải phẫu Bài báo Q1",
@@ -1063,7 +1063,7 @@ export const ACADEMY_COURSES: AcademyCourse[] = [
           },
         ],
         goldenRule: "Philosophy -> Approach -> Strategy -> Time Horizon -> Estimation",
-        dictionarySlugs: ["research-onion", "falsificationism", "positivism"],
+        dictionarySlugs: ["research-onion", "popper-s-falsifiability-criterion", "positivism"],
         practiceLabHref: "/mo-phong",
         practiceLabLabel: {
           vi: "Thực hành Thiết kế tại Lab Mô phỏng",

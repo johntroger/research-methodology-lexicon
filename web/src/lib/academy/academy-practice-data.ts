@@ -73,7 +73,7 @@ export const PRACTICE_MCQ_BANK: PracticeMcqItem[] = [
       en: "Option B specifies a directional relationship between measurable constructs that empirical data could refute if XAI shows zero or negative effect on trust. Option A is an unfalsifiable tautology, C is a normative slogan, and D is an exploratory aim.",
       zh: "选项 B 明确界定了可测量构念间的方向性关系，一旦实证数据显示无效应或负效应即可将其证伪。选项 A 属于同义反复（永真命题），C 为价值口号，D 为探索性目的而非假设。",
     },
-    dictionarySlug: "falsificationism",
+    dictionarySlug: "popper-s-falsifiability-criterion",
     relatedLabHref: "/mo-phong",
   },
   {

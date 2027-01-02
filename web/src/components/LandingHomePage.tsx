@@ -351,7 +351,7 @@ const DOMAIN_ATLAS: DomainAtlasItem[] = [
     descZh: "涵盖后实证主义、批判实在论（Bhaskar）、可证伪性（Popper）、析因设计与开放科学。",
     terms: [
       { id: "critical-realism", label: "Critical Realism" },
-      { id: "falsificationism", label: "Falsificationism" },
+      { id: "popper-s-falsifiability-criterion", label: "Falsificationism" },
       { id: "factorial-design", label: "Factorial Design" },
       { id: "preregistration", label: "Preregistration & IPA" },
     ],
@@ -377,9 +377,9 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
 
   const [stats, setStats] = useState(
     initialStats || {
-      termsCount: 1755,
+      termsCount: 1744,
       acronymsCount: 148,
-      totalCount: 1903,
+      totalCount: 1892,
     },
   );
 
@@ -403,7 +403,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
       fetch("/data/metadata.json")
         .then((res) => (res.ok ? res.json() : null))
         .then((meta) => {
-          const termsLen = Number(meta?.counts?.terms ?? meta?.total_terms) || 1755;
+          const termsLen = Number(meta?.counts?.terms ?? meta?.total_terms) || 1744;
           const acronymsLen = Number(meta?.counts?.acronyms ?? meta?.total_acronyms) || 148;
           setStats({
             termsCount: termsLen,
@@ -412,7 +412,7 @@ export default function LandingHomePage({ initialStats }: LandingHomePageProps) 
           });
         })
         .catch(() => {
-          setStats({ termsCount: 1755, acronymsCount: 148, totalCount: 1903 });
+          setStats({ termsCount: 1744, acronymsCount: 148, totalCount: 1892 });
         });
     }
   }, [initialStats]);
