@@ -1142,3 +1142,14 @@ test("vneconomics-lms-v2.2 (/hoc-vien/khoa-hoc): 12 open courses, rich parser, g
     }
   }
 });
+
+test("Merged terms: old ids are gone and point to a term that exists", () => {
+  const merged = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, "src/data/merged-terms.json"), "utf8"));
+  const { terms } = JSON.parse(fs.readFileSync(path.join(WEB_ROOT, "public/data/methodology_terms.json"), "utf8"));
+  const ids = new Set(terms.map((t) => t.id));
+  for (const [from, to] of Object.entries(merged)) {
+    assert.ok(!ids.has(from), `${from} was merged but is still in the dictionary`);
+    assert.ok(ids.has(to), `${from} redirects to ${to}, which does not exist`);
+    assert.ok(!terms.some((t) => (t.related_terms || []).includes(from)), `a related term still points to ${from}`);
+  }
+});

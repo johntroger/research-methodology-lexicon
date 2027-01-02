@@ -1315,7 +1315,19 @@
       "vietnamese_variants": [
         "Triết học thực dụng luận",
         "Chủ nghĩa thực dụng",
-        "Pragmatic Philosophical Worldview"
+        "Pragmatic Philosophical Worldview",
+        "Góc nhìn thực dụng trong phương pháp luận",
+        "Pragmatic Perspective in Methodology",
+        "Quan điểm thực dụng luận",
+        "Pragmatic perspective",
+        "Tiếp cận thực dụng phương pháp luận",
+        "Phương pháp luận thực dụng",
+        "Thế giới quan thực dụng (Hệ hình phương pháp hỗn hợp theo Creswell)",
+        "Pragmatic Worldview (Creswell's Mixed Methods Paradigm)",
+        "Thế giới quan thực dụng",
+        "Pragmatic worldview",
+        "Hệ hình thực dụng luận Creswell",
+        "Thế giới quan hỗn hợp"
       ],
       "domain_tags": [
         "Mixed Methods",
@@ -1323,13 +1335,13 @@
         "Triết học Khoa học",
         "Giải quyết Vấn đề"
       ],
-      "core_definition": "Hệ hình triết học đặt trọng tâm vào \"cái gì giải quyết được vấn đề thực tiễn\" (what works) và hệ quả hành động của tri thức (Peirce, James, Dewey; Morgan, 2007). Trong nghiên cứu phương pháp hỗn hợp (Mixed Methods), bên cạnh Chủ nghĩa thực tiễn là nền tảng phổ biến nhất, các nhà nghiên cứu còn sử dụng hệ hình Chuyển đổi (Transformative), Hiện thực phê phán (Critical Realism) hoặc Đa nguyên biện chứng (Dialectical Pluralism) (Tashakkori & Teddlie, 2010; Creswell & Plano Clark, 2018).",
+      "core_definition": "Hệ hình triết học đặt trọng tâm vào \"cái gì giải quyết được vấn đề thực tiễn\" (what works) và hệ quả hành động của tri thức (Peirce, James, Dewey; Morgan, 2007). Trong nghiên cứu phương pháp hỗn hợp (Mixed Methods), bên cạnh Chủ nghĩa thực tiễn là nền tảng phổ biến nhất, các nhà nghiên cứu còn sử dụng hệ hình Chuyển đổi (Transformative), Hiện thực phê phán (Critical Realism) hoặc Đa nguyên biện chứng (Dialectical Pluralism) (Tashakkori & Teddlie, 2010; Creswell & Plano Clark, 2018). Creswell & Creswell (2018) xếp thực dụng luận (pragmatic worldview) là một trong bốn thế giới quan nghiên cứu. Truyền thống triết học gốc của Peirce, James và Dewey được trình bày ở mục riêng.",
       "paradigm_debates": "Là nền tảng triết học chính thức của Phương pháp Nghiên cứu Hỗn hợp (Mixed Methods Research). Cho phép tự do kết hợp cả số liệu định lượng và câu chuyện định tính trong cùng một công trình.",
       "benchmarks": "• Biện minh nhận thức luận rõ ràng: Phải dành một mục trong Chương 3 để giải thích tại sao Thực dụng luận giải phóng nghiên cứu viên khỏi 'cuộc chiến mô thức' (Paradigm Wars).\n• Định hướng giải quyết vấn đề thực tiễn: Nghiên cứu phải hướng đến việc tạo ra các giải pháp khả thi, có thể hành động được (actionable insights).\n• Nguyên tắc đa nguyên phương pháp luận (Methodological Pluralism): Tự do kết hợp các kỹ thuật đo lường đa dạng miễn là chúng cùng phục vụ làm sáng tỏ câu hỏi trung tâm.",
       "pitfalls": "• Hiểu nhầm thành sự dễ dãi, vô nguyên tắc ('Anything goes'): Lợi dụng danh nghĩa thực dụng luận để thu thập dữ liệu cẩu thả, không tuân thủ các quy chuẩn nghiêm ngặt của từng phương pháp thành phần.\n• Chủ nghĩa thực dụng mù quáng (naive pragmatism): Chỉ quan tâm đến kết quả trước mắt mà không suy ngẫm về các giả định bản thể học và đạo đức của nghiên cứu.\n• Bỏ qua sự đối thoại triết học: Viết báo cáo thực dụng luận như một tuyên bố khẩu hiệu một câu mà không giải thích được cơ chế suy luận giả định (abduction) đã vận hành ra sao.",
       "seminal_citation": "Johnson, R. B., & Onwuegbuzie, A. J. (2004). Mixed methods research: A research paradigm whose time has come. Educational Researcher, 33(7), 14-26; Morgan, D. L. (2014). Pragmatism as a Paradigm for Social Research. Qualitative Inquiry, 20(8), 1045-1053.",
       "apa_intext": "(Creswell & Creswell, 2023, p. 11)",
-      "apa_reference": "Morgan, D. L. (2007). Paradigms lost and pragmatism regained: Methodological implications of combining qualitative and quantitative methods. Journal of Mixed Methods Research, 1(1), 48–76. https://doi.org/10.1177/2345678906292462 / Tashakkori, A., & Teddlie, C. (Eds.). (2010). SAGE handbook of mixed methods in social & behavioral research (2nd ed.). SAGE Publications.",
+      "apa_reference": "Morgan, D. L. (2007). Paradigms lost and pragmatism regained: Methodological implications of combining qualitative and quantitative methods. Journal of Mixed Methods Research, 1(1), 48–76. https://doi.org/10.1177/2345678906292462 / Tashakkori, A., & Teddlie, C. (Eds.). (2010). SAGE handbook of mixed methods in social & behavioral research (2nd ed.). SAGE Publications. / Creswell, J. W., & Creswell, J. D. (2018). Research design: Qualitative, quantitative, and mixed methods approaches (5th ed.). SAGE Publications.",
       "corpus_variants": [],
       "stt": 11,
       "tier": "flagship",
@@ -1354,9 +1366,12 @@
         "exploratory-sequential-design",
         "transformative-mixed-methods-design",
         "mixed-methods-research",
-        "embedded-mixed-methods-design"
+        "embedded-mixed-methods-design",
+        "participatory-social-justice-design",
+        "quantitizing-qualitative-data",
+        "paradigmatic-mixing-legitimation"
       ],
-      "core_definition_en": "A philosophical paradigm focused on 'what works' in practice to address research problems, viewing truth as provisional and valuing consequences of inquiry over metaphysical commitments.",
+      "core_definition_en": "A philosophical paradigm focused on 'what works' in practice to address research problems, viewing truth as provisional and valuing consequences of inquiry over metaphysical commitments. Creswell & Creswell (2018) list it, as the pragmatic worldview, among four research worldviews. The original philosophical tradition of Peirce, James and Dewey has its own entry.",
       "benchmarks_en": "Foundational philosophical backbone for mixed methods research (Teddlie & Tashakkori, 2009; Creswell, 2023), integrating quantitative and qualitative strands iteratively.",
       "pitfalls_en": "Using pragmatism as an excuse for methodological sloppiness or haphazard combinations of incompatible data collection techniques without philosophical coherence.",
       "paradigm_debates_en": "Pragmatism bridges the paradigm wars between postpositivists and constructivists by legitimizing dialectical pluralism.",
@@ -1366,7 +1381,7 @@
         "Pragmatism"
       ],
       "term_zh": "实用主义",
-      "core_definition_zh": "一种聚焦于“在实践中行之有效”以解决实际研究问题的哲学范式，将真理视为暂定性与情境性的产物，强调探究活动的实践后果而非形而上学的先验承诺。",
+      "core_definition_zh": "一种聚焦于“在实践中行之有效”以解决实际研究问题的哲学范式，将真理视为暂定性与情境性的产物，强调探究活动的实践后果而非形而上学的先验承诺。Creswell 与 Creswell（2018）将其（pragmatic worldview）列为四种研究世界观之一。Peirce、James 与 Dewey 的原初哲学传统另有专门词条。",
       "operational_mechanism_zh": "实用主义在研究方法论中的核心运作原则包括：（1）研究问题至上（Research Question Primacy），以研究问题而非对单一方法的教条式崇拜作为研究设计的核心导向；（2）溯因推理（Abductive Reasoning），将归纳与演绎有机结合，在实证观察与理论模型之间灵活往返；（3）承认主体间性（Intersubjectivity），将量化数据的客观性与人类体验的深度主观性加以整合；（4）基于实践情境相似性的可迁移性（Transferability），而非单纯追求脱离语境的普遍律则。",
       "benchmarks_zh": "作为混合方法研究的基础性哲学支柱（Teddlie & Tashakkori, 2009; Creswell, 2023），支持研究者以迭代方式整合量化与质性研究脉络。",
       "pitfalls_zh": "将实用主义当作方法论草率的借口，在缺乏哲学一致性与整合逻辑的情况下，随意拼凑互不兼容的数据收集技术。",
@@ -1449,7 +1464,11 @@
       "vietnamese_variants": [
         "Thiết kế tuần tự giải thích",
         "Mô hình giải thích định lượng bằng định tính",
-        "Two-Phase Explanatory Design"
+        "Two-Phase Explanatory Design",
+        "Thiết kế phương pháp hỗn hợp tuần tự giải thích",
+        "Explanatory Sequential Mixed Methods",
+        "Thiết kế hai giai đoạn QUAN → qual",
+        "Phương pháp hỗn hợp giải thích tiếp nối"
       ],
       "domain_tags": [
         "Mixed Methods",
@@ -1459,11 +1478,11 @@
       ],
       "core_definition": "Explanatory Sequential Mixed Methods Design là thiết kế hai giai đoạn có trọng số nghiêng về định lượng (QUAN → qual), do Creswell & Plano Clark (2018) và Ivankova et al. (2006) chuẩn hóa. Nghiên cứu bắt đầu bằng việc thu thập và phân tích dữ liệu định lượng ưu tiên (giai đoạn 1). Dựa trên các kết quả thống kê quan trọng, bất thường, ngoại lai (outliers) hoặc các nhóm đối tượng có phản ứng phân hóa, nhà nghiên cứu thiết kế giai đoạn định tính tiếp theo (giai đoạn 2) nhằm đào sâu, mổ xẻ và giải thích cơ chế tiềm ẩn đằng sau các phát hiện số học đó.",
       "paradigm_debates": "Trọng số chính (Priority) thường đặt ở giai đoạn Định lượng. Khâu kết nối (Connecting) là mấu chốt: Các phát hiện định lượng ở pha 1 sẽ quyết định việc chọn ai để phỏng vấn ở pha 2.",
-      "benchmarks": "• Tính phụ thuộc tuần tự nghiêm ngặt (Sequential Dependency): Đề cương phỏng vấn định tính ở giai đoạn 2 KHÔNG ĐƯỢC viết sẵn từ trước; nó bắt buộc phải được kiến tạo dựa trên kết quả thống kê của giai đoạn 1.\n• Chọn mẫu có mục đích lồng ghép (Nested Purposive Sampling): Những người tham gia phỏng vấn định tính ở giai đoạn 2 phải được tuyển chọn từ chính những người đã hoàn thành bảng khảo sát định lượng ở giai đoạn 1.\n• Báo cáo rõ ràng điểm kết nối (Point of Interface): Phải có mục riêng giải thích chính xác kết quả định lượng nào đã thúc đẩy câu hỏi nghiên cứu định tính.",
+      "benchmarks": "• Tính phụ thuộc tuần tự nghiêm ngặt (Sequential Dependency): Đề cương phỏng vấn định tính ở giai đoạn 2 KHÔNG ĐƯỢC viết sẵn từ trước; nó bắt buộc phải được kiến tạo dựa trên kết quả thống kê của giai đoạn 1.\n• Chọn mẫu có mục đích lồng ghép (Nested Purposive Sampling): Những người tham gia phỏng vấn định tính ở giai đoạn 2 phải được tuyển chọn từ chính những người đã hoàn thành bảng khảo sát định lượng ở giai đoạn 1.\n• Báo cáo rõ ràng điểm kết nối (Point of Interface): Phải có mục riêng giải thích chính xác kết quả định lượng nào đã thúc đẩy câu hỏi nghiên cứu định tính.\n• Sơ đồ quy trình (visual procedural diagram): Nên có sơ đồ thể hiện hai giai đoạn và điểm kết nối giữa chúng.",
       "pitfalls": "• Tiến hành thu thập cả hai giai đoạn cùng một lúc: Thu thập dữ liệu phỏng vấn trước khi có kết quả phân tích định lượng, phá vỡ logic giải thích tuần tự.\n• Lặp lại nội dung khảo sát: Sử dụng phỏng vấn định tính chỉ để hỏi lại những gì đã hỏi trong bảng hỏi định lượng thay vì đào sâu vào lý do và cơ chế.\n• Chọn mẫu định tính từ một quần thể hoàn toàn xa lạ: Phỏng vấn những người chưa từng tham gia khảo sát định lượng giai đoạn 1, làm mất tính liên kết giải thích trực tiếp.",
       "seminal_citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and Conducting Mixed Methods Research (3rd ed.). SAGE Publications; Ivankova, N. V., Creswell, J. W., & Stick, S. L. (2006). Using mixed-methods sequential explanatory design: From theory to practice. Field Methods, 18(1), 3-20.",
       "apa_intext": "(Creswell & Creswell, 2023, p. 242)",
-      "apa_reference": "Ivankova, N. V., Creswell, J. W., & Stick, S. L. (2006). Using mixed-methods sequential explanatory design: From theory to practice. Field Methods, 18(1), 3-20. https://doi.org/10.1177/1525822X05282260",
+      "apa_reference": "Ivankova, N. V., Creswell, J. W., & Stick, S. L. (2006). Using mixed-methods sequential explanatory design: From theory to practice. Field Methods, 18(1), 3-20. https://doi.org/10.1177/1525822X05282260 / Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
       "corpus_variants": [],
       "stt": 13,
       "tier": "flagship",
@@ -1478,20 +1497,23 @@
       },
       "category": "Mixed Methods Research",
       "subcategory": "Designs",
-      "operational_mechanism": "Cơ chế kết nối hai giai đoạn (Connecting mechanism): (1) Giai đoạn 1: Thu thập và chạy mô hình định lượng (SEM, Hồi quy đa biến); (2) Nhận diện các điểm mấu chốt cần giải thích (ví dụ: một mối quan hệ không có ý nghĩa thống kê trái ngược giả thuyết, các biến điều tiết phức tạp, hoặc các phân khúc khách hàng cực đoan); (3) Xây dựng đề cương phỏng vấn định tính và tiêu chí chọn mẫu trực tiếp từ các phát hiện định lượng; (4) Giai đoạn 2: Thu thập dữ liệu định tính chuyên sâu; (5) Tích hợp hai giai đoạn bằng cách dùng dữ liệu định tính giải thích rõ 'tại sao' kết quả thống kê lại xuất hiện như vậy.",
+      "operational_mechanism": "Cơ chế kết nối hai giai đoạn (Connecting mechanism): (1) Giai đoạn 1: Thu thập và chạy mô hình định lượng (SEM, Hồi quy đa biến); (2) Nhận diện các điểm mấu chốt cần giải thích (ví dụ: một mối quan hệ không có ý nghĩa thống kê trái ngược giả thuyết, các biến điều tiết phức tạp, hoặc các phân khúc khách hàng cực đoan); (3) Xây dựng đề cương phỏng vấn định tính và tiêu chí chọn mẫu trực tiếp từ các phát hiện định lượng; (4) Giai đoạn 2: Thu thập dữ liệu định tính chuyên sâu; (5) Tích hợp hai giai đoạn bằng cách dùng dữ liệu định tính giải thích rõ 'tại sao' kết quả thống kê lại xuất hiện như vậy. Kết quả tích hợp thường được trình bày bằng bảng đối chiếu (Joint Display), đặt số liệu định lượng cạnh trích dẫn định tính.",
       "is_flagship": true,
       "quality_tier": "flagship",
       "deep_upgraded": true,
       "last_updated": "2026-10-26",
       "related_terms": [
-        "explanatory-sequential-mixed-methods",
         "explanatory-design",
         "exploratory-sequential-design",
         "pragmatism",
-        "convergent-parallel-design"
+        "convergent-parallel-design",
+        "exploratory-sequential-mixed-methods",
+        "convergent-design-565",
+        "two-phase-sequential-design",
+        "methodological-triangulation-strategy"
       ],
       "core_definition_en": "A two-phase mixed methods design in which quantitative data collection and analysis are conducted first, followed by qualitative data collection to explain or elaborate upon significant statistical mechanisms or outlier cases.",
-      "benchmarks_en": "Phase 1: Quantitative survey / experiment -> Selection of specific participants/cases -> Phase 2: In-depth qualitative interviews examining quantitative relationships.",
+      "benchmarks_en": "Phase 1: Quantitative survey / experiment -> Selection of specific participants/cases -> Phase 2: In-depth qualitative interviews examining quantitative relationships.\nA visual procedural diagram should show the two phases and the point where they connect.",
       "pitfalls_en": "Failing to explicitly link the qualitative sampling strategy directly to the quantitative statistical findings (e.g., sampling from extreme outliers or non-linear residuals).",
       "paradigm_debates_en": "Ensures quantitative rigor while securing rich phenomenological explanations of unexpected regression coefficients.",
       "domain_tags_en": [
@@ -1501,8 +1523,8 @@
       ],
       "term_zh": "解释性序列混合方法设计",
       "core_definition_zh": "一种两阶段的混合方法研究设计：首先开展量化数据的收集与分析，随后进行质性数据的收集与分析，以深入解释或阐明关键统计机制、反常结果或极端案例。",
-      "operational_mechanism_zh": "两阶段连接机制（Connecting mechanism）的运作流程包括：（1）第一阶段：收集量化数据并运行统计模型（如SEM、多元回归）；（2）识别亟待解释的关键发现（例如与假设相悖的非显著路径、复杂的调节变量效应或极端客户细分群体）；（3）直接基于量化发现构建质性访谈提纲与抽样标准；（4）第二阶段：收集深度质性数据；（5）实现两阶段整合，运用质性证据清晰阐释统计结果“为何”呈现如此模式。",
-      "benchmarks_zh": "第一阶段：量化问卷调查或实验 -> 筛选特定参与者或案例 -> 第二阶段：开展深度质性访谈以剖析量化变量间的内在关系。",
+      "operational_mechanism_zh": "两阶段连接机制（Connecting mechanism）的运作流程包括：（1）第一阶段：收集量化数据并运行统计模型（如SEM、多元回归）；（2）识别亟待解释的关键发现（例如与假设相悖的非显著路径、复杂的调节变量效应或极端客户细分群体）；（3）直接基于量化发现构建质性访谈提纲与抽样标准；（4）第二阶段：收集深度质性数据；（5）实现两阶段整合，运用质性证据清晰阐释统计结果“为何”呈现如此模式。整合结果通常以联合展示表（Joint Display）呈现，将量化结果与质性引文并列。",
+      "benchmarks_zh": "第一阶段：量化问卷调查或实验 -> 筛选特定参与者或案例 -> 第二阶段：开展深度质性访谈以剖析量化变量间的内在关系。\n应提供流程图（visual procedural diagram），展示两个阶段及其连接点。",
       "pitfalls_zh": "未能将质性抽样策略直接锚定于量化统计发现（例如未针对极端异常值或非线性残差案例进行有针对性的抽样）。",
       "paradigm_debates_zh": "在保障量化推断严谨性的同时，能够为出人意料的回归系数提供丰富而深入的现象学解释。",
       "domain_tags_zh": [
@@ -1510,7 +1532,7 @@
         "序列设计",
         "研究策略"
       ],
-      "operational_mechanism_en": "Connecting the two phases (Connecting mechanism): (1) Phase 1: Collect the quantitative data and run the model (SEM, Multiple regression); (2) Identify the key points that need explaining (for example, a non-significant relationship that contradicts a hypothesis, complex moderators, or extreme customer segments); (3) Build the qualitative interview guide and sampling criteria directly from the quantitative findings; (4) Phase 2: Collect in-depth qualitative data; (5) Integrate the two phases by using the qualitative data to explain 'why' the statistical results occurred."
+      "operational_mechanism_en": "Connecting the two phases (Connecting mechanism): (1) Phase 1: Collect the quantitative data and run the model (SEM, Multiple regression); (2) Identify the key points that need explaining (for example, a non-significant relationship that contradicts a hypothesis, complex moderators, or extreme customer segments); (3) Build the qualitative interview guide and sampling criteria directly from the quantitative findings; (4) Phase 2: Collect in-depth qualitative data; (5) Integrate the two phases by using the qualitative data to explain 'why' the statistical results occurred. Integrated results are often shown in a Joint Display that places quantitative results beside qualitative quotations."
     },
     {
       "id": "exploratory-sequential-design",
@@ -4458,7 +4480,7 @@
       "is_flagship": true,
       "related_terms": [
         "direct-realism",
-        "falsification-principle-karl-popper",
+        "popper-s-falsifiability-criterion",
         "demarcation-problem",
         "duhem-quine-thesis",
         "theory-laden-observation"
@@ -6402,7 +6424,6 @@
         "robins-i",
         "scoping-review",
         "dependent-variable",
-        "robins-i-tool",
         "missing-not-at-random-mnar"
       ],
       "core_definition_en": "The standardized Cochrane Risk of Bias tool (RoB 2) for assessing internal validity and methodological quality in randomized trials across five specific domains.",
@@ -11130,7 +11151,7 @@
         "bridge-laws-correspondence-rules",
         "accidental-generalizations",
         "parsimony-occams-razor",
-        "falsification-principle-karl-popper",
+        "popper-s-falsifiability-criterion",
         "demarcation-problem"
       ],
       "is_flagship": true,
@@ -17287,9 +17308,7 @@
       "deep_upgraded": true,
       "last_updated": "2026-10-26",
       "related_terms": [
-        "risk-of-bias-in-non-randomized-studies---of-interventions",
         "robins-i",
-        "robins-i-tool",
         "randomized-controlled-trial",
         "common-method-variance"
       ],
@@ -18223,7 +18242,7 @@
       "related_terms": [
         "m-bias",
         "atomistic-fallacy-individualistic-fallacy",
-        "summary-receiver-operating-characteristic",
+        "sroc",
         "rubin-s-potential-outcomes-model",
         "collider-bias"
       ],
@@ -25947,7 +25966,7 @@
       "related_terms": [
         "epistemology",
         "demarcation-problem",
-        "falsification-principle-karl-popper",
+        "popper-s-falsifiability-criterion",
         "hypothetico-deductive-method",
         "operationalization"
       ],
@@ -26758,7 +26777,6 @@
       "is_flagship": true,
       "related_terms": [
         "popper-s-falsifiability-criterion",
-        "falsification-principle-karl-popper",
         "deductive-reasoning",
         "degenerating-vs-progressive-research-programme",
         "verificationism"
@@ -27434,7 +27452,6 @@
         "sroc",
         "area-under-the-curve-auc-c-statistic",
         "heterogeneity-statistic-i-metric",
-        "summary-receiver-operating-characteristic",
         "evidence-gap-map-egm",
         "standard-error-of-measurement-sem",
         "randomized-controlled-trial"
@@ -29036,7 +29053,7 @@
       "is_flagship": true,
       "related_terms": [
         "underdetermination-of-theory-by-data",
-        "falsification-principle-karl-popper",
+        "popper-s-falsifiability-criterion",
         "epistemological-anarchism",
         "degenerating-vs-progressive-research-programme",
         "demarcation-problem"
@@ -31300,7 +31317,7 @@
       "apa_reference": "Feyerabend, P. (1975). Against method: Outline of an anarchistic theory of knowledge. New Left Books.",
       "is_flagship": true,
       "related_terms": [
-        "falsification-principle-karl-popper",
+        "popper-s-falsifiability-criterion",
         "duhem-quine-thesis",
         "social-justice-theory",
         "epistemological-relativism",
@@ -32009,7 +32026,7 @@
         "rapid-evidence-assessment-rea",
         "randomized-controlled-trial",
         "diagnostic-odds-ratio",
-        "summary-receiver-operating-characteristic",
+        "sroc",
         "sucra"
       ],
       "term_zh": "证据缺口图谱",
@@ -32593,54 +32610,6 @@
       "pitfalls_en": "Claiming that a study gives a causal explanation when it uses only single-wave cross-sectional survey data without any causal identification strategy; the fallacy 'after this, therefore because of this' (post hoc ergo propter hoc)."
     },
     {
-      "id": "explanatory-sequential-mixed-methods",
-      "term": "Explanatory Sequential Mixed Methods",
-      "vietnamese": "Thiết kế phương pháp hỗn hợp tuần tự giải thích",
-      "vietnamese_variants": [
-        "Thiết kế hai giai đoạn QUAN → qual",
-        "Phương pháp hỗn hợp giải thích tiếp nối"
-      ],
-      "domain_tags": [
-        "Mixed Methods Research (MMR)",
-        "Research Design"
-      ],
-      "core_definition": "Explanatory Sequential Mixed Methods là một thiết kế nghiên cứu phương pháp hỗn hợp hai giai đoạn kinh điển (Creswell & Plano Clark, 2018), trong đó nhà nghiên cứu tiến hành thu thập và phân tích dữ liệu định lượng trước với trọng số ưu tiên chính (QUAN), sau đó sử dụng dữ liệu định tính ở giai đoạn hai (qual) để đi sâu giải thích, làm sáng tỏ các kết quả định lượng bất thường, ngoại lai hoặc các cơ chế phức tạp chưa rõ.",
-      "seminal_citation": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
-      "tier": "flagship",
-      "expert_status": "verified",
-      "expert_notes": "Đã thẩm định học thuật và chuẩn hóa nguồn gốc trích dẫn theo tài liệu gốc (Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.).",
-      "core_definition_en": "Explanatory sequential mixed methods is a classic two-phase mixed-methods design formalized by Creswell and Plano Clark (2018), in which the researcher first collects and analyzes quantitative data as the prioritized primary strand (QUAN). In the second phase, qualitative data (qual) are gathered to explain, contextualize, and illuminate anomalous quantitative findings, outliers, or complex mechanisms left unresolved by statistical analysis.",
-      "domain_tags_en": [
-        "Methodology",
-        "Research Design"
-      ],
-      "category": "Mixed Methods Research",
-      "operational_mechanism": "Ký hiệu chuẩn tắc: [QUAN → qual]. Quy trình 4 bước tuần tự: (1) Giai đoạn 1 (Định lượng): Khảo sát diện rộng, phân tích thống kê suy luận; (2) Điểm kết nối phương pháp (Point of Interface): Dựa trên kết quả định lượng (ví dụ: phát hiện một nhóm đối tượng có hành vi lệch chuẩn hoặc một biến điều tiết có tác động bất ngờ) để thiết kế câu hỏi phỏng vấn định tính và lựa chọn có chủ đích mẫu người tham gia giai đoạn 2; (3) Giai đoạn 2 (Định tính): Phỏng vấn sâu các ca điển hình; (4) Tích hợp (Integration): Báo cáo ma trận tích hợp (Joint Display) đối chiếu số liệu định lượng với các trích dẫn định tính.",
-      "benchmarks": "Chuẩn mực bài báo MMR quốc tế (JMMR): (1) Trình bày sơ đồ quy trình trực quan (visual procedural diagram) thể hiện rõ điểm kết nối giữa hai pha; (2) Mẫu định tính phải được rút ra trực tiếp từ chính mẫu định lượng giai đoạn 1 (connected sample); (3) Pha định tính không được đặt câu hỏi lại từ đầu mà phải tập trung trực diện vào việc 'giải thích kết quả của pha 1'.",
-      "pitfalls": "Tiến hành hai pha hoàn toàn độc lập mà không có điểm kết nối phương pháp; sử dụng pha định tính chỉ để lặp lại những gì pha định lượng đã nói thay vì đào sâu giải thích 'tại sao' con số lại như vậy.",
-      "apa_reference": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications.",
-      "is_flagship": true,
-      "related_terms": [
-        "explanatory-sequential-design",
-        "exploratory-sequential-mixed-methods",
-        "convergent-design-565",
-        "two-phase-sequential-design",
-        "methodological-triangulation-strategy"
-      ],
-      "term_zh": "解释性顺序混合方法设计",
-      "core_definition_zh": "解释性顺序混合方法是由 Creswell 与 Plano Clark（2018）规范化的经典两阶段混合方法设计：研究者首先将定量数据（QUAN）作为优先主导阶段进行收集与分析；随后在第二阶段收集质性数据（qual），用以解释、情境化并阐明第一阶段统计分析中出现的异常发现、离群点或复杂作用机制。",
-      "operational_mechanism_zh": "标准符号表示为：[QUAN → qual]。顺序执行四步流程：(1) 第一阶段（定量）：开展大样本调查并执行推断统计分析；(2) 方法整合接口（Point of Interface）：依据定量结果（如发现某类群体的异常行为或出乎意料的调节效应），设计质性访谈提纲并有目的地抽取第二阶段参与者；(3) 第二阶段（定性）：对典型案例开展深度访谈；(4) 整合（Integration）：呈现联合展示矩阵（Joint Display），将定量统计数据与质性引文并置对照。",
-      "benchmarks_zh": "国际混合方法研究顶刊（JMMR）规范：(1) 绘制可视化流程图（visual procedural diagram），清晰标示两阶段的连接接口；(2) 定性样本必须直接抽自第一阶段的定量样本（connected sample）；(3) 定性阶段不应重新提出全新问题，而应聚焦于直接“解释第一阶段的结果”。",
-      "pitfalls_zh": "两个阶段完全独立开展，缺乏实质性的方法连接点；定性阶段仅机械重复定量阶段已得出的结论，未能深入阐明数字背后“为何如此”。",
-      "domain_tags_zh": [
-        "方法论",
-        "研究设计"
-      ],
-      "operational_mechanism_en": "Standard notation: [QUAN → qual]. A 4-step sequential procedure: (1) Phase 1 (Quantitative): A large survey and inferential statistics; (2) Point of Interface: Use the quantitative results (for example, a group with deviant behaviour or a moderator with an unexpected effect) to design the qualitative interview questions and purposively select participants for phase 2; (3) Phase 2 (Qualitative): In-depth interviews with typical cases; (4) Integration: Report a Joint Display that sets the quantitative figures against qualitative quotations.",
-      "benchmarks_en": "Standards for international MMR papers (JMMR): (1) Present a visual procedural diagram that shows the point of connection between the two phases; (2) Draw the qualitative sample directly from the phase 1 quantitative sample (connected sample); (3) The qualitative phase must not start the questioning again from the beginning but must focus directly on 'explaining the results of phase 1'.",
-      "pitfalls_en": "Running the two phases completely independently without a point of interface; using the qualitative phase only to repeat what the quantitative phase has already said instead of explaining 'why' the numbers are as they are."
-    },
-    {
       "id": "explanatory-trial",
       "term": "Explanatory Trial",
       "vietnamese": "Thử nghiệm giải thích hiệu lực (Thử nghiệm chuẩn tắc)",
@@ -32859,9 +32828,8 @@
       "related_terms": [
         "exploratory-sequential-design",
         "instrument-development-design",
-        "explanatory-sequential-mixed-methods",
-        "core-designs",
-        "explanatory-sequential-design"
+        "explanatory-sequential-design",
+        "core-designs"
       ],
       "term_zh": "探索性顺序混合方法设计",
       "core_definition_zh": "探索性顺序混合方法是由 Creswell 与 Plano Clark（2018）规范化的三阶段顺序设计：研究首先收集并分析占主导地位的质性数据（QUAL）以探索尚未被充分研究的现象；随后将这些质性洞见转化为具体的定量工具（如测量量表、调查问卷或实验干预方案）；最后在定量阶段（quan）通过更大样本对所开发工具进行检验与推广。",
@@ -33651,52 +33619,6 @@
       "operational_mechanism_en": "Calculated from the Confusion Matrix: FPR = (FP)/(FP + TN) = FP / N_actual_negative = 1 - Specificity (where FP is the number of false positives, TN is the number of true negatives, and Specificity is the true negative rate). In the receiver operating characteristic curve (ROC Curve), the vertical axis is Sensitivity (True Positive Rate - TPR) and the horizontal axis is the False Positive Rate (FPR). A perfect instrument has FPR = 0 and TPR = 1.",
       "benchmarks_en": "Use in diagnostic medicine and machine learning: (1) The classic trade-off between FPR and FNR: Lowering the detection threshold so as not to miss patients (raising Sensitivity) inevitably raises the false positive rate (higher FPR); (2) Report the Area Under the ROC Curve (AUC-ROC); (3) When prevalence in the population is very low, a test with an FPR of only 1% can still mean that most people with a positive result are actually healthy.",
       "pitfalls_en": "Confusing the FPR (P(Test+ | No disease)) with the False Discovery Rate FDR (P(No disease | Test+)); ignoring the psychological consequences and heavy financial costs of unnecessary invasive procedures caused by false positives."
-    },
-    {
-      "id": "falsification-principle-karl-popper",
-      "term": "Falsification Principle (Karl Popper)",
-      "vietnamese": "Nguyên lý khả phản nghiệm của Karl Popper (Falsification Principle)",
-      "vietnamese_variants": [
-        "Thuyết khả phản nghiệm",
-        "Nguyên lý khả bác bỏ"
-      ],
-      "domain_tags": [
-        "Philosophy of Science & Epistemology",
-        "Research Methodology"
-      ],
-      "core_definition": "Falsification Principle (Nguyên tắc khả phản nghiệm) là hòn đá tảng trong triết học khoa học của Karl Popper (1959), khẳng định rằng một lý thuyết hay mệnh đề chỉ được coi là có tính khoa học thực nghiệm nếu nó có khả năng bị bác bỏ, bị chứng minh là sai bởi một quan sát hoặc thử nghiệm thực tế có thể hình dung được.",
-      "seminal_citation": "Popper, K. (1959). The logic of scientific discovery. Hutchinson & Co.",
-      "tier": "flagship",
-      "expert_status": "verified",
-      "expert_notes": "Đã thẩm định học thuật và chuẩn hóa nguồn gốc trích dẫn theo tài liệu gốc (Popper, K. (1959). The logic of scientific discovery. Hutchinson & Co.).",
-      "core_definition_en": "The falsification principle is the cornerstone of Karl Popper's (1959) philosophy of science, establishing the demarcation criterion for empirical scientific inquiry. It asserts that a theory or proposition qualifies as empirically scientific only if it is capable of being refuted or proven false by a conceivable observation or empirical test.",
-      "domain_tags_en": [
-        "Philosophy of Science"
-      ],
-      "category": "Philosophy of Science & Theory Building",
-      "operational_mechanism": "Popper dựa trên tính bất đối xứng logic tuyệt đối giữa việc Xác minh (Verification) và Phản nghiệm (Falsification): Dù ta có quan sát được hàng triệu con thiên nga màu trắng, ta vẫn không bao giờ có thể chứng minh một cách logic rằng 'Mọi con thiên nga đều màu trắng' (vấn đề quy nạp của Hume); nhưng chỉ cần quan sát được duy nhất một con thiên nga màu đen, mệnh đề phổ quát trên lập tức bị bác bỏ hoàn toàn về mặt logic (Modus Tollens: T ⇒ O, ¬O ⊢ ¬T). Khoa học không tiến bộ bằng cách tích lũy chân lý vĩnh cửu, mà tiến bộ thông qua việc liên tục đưa ra các phỏng đoán táo bạo (conjectures) và nỗ lực phản nghiệm tàn nhẫn chúng (refutations).",
-      "benchmarks": "Chuẩn mực xây dựng giả thuyết nghiên cứu tiến sĩ: (1) Mọi giả thuyết khoa học phải được phát biểu sao cho nó chấp nhận rủi ro bị bác bỏ bởi dữ liệu; (2) Loại bỏ các mệnh đề tautology (nói kiểu gì cũng đúng) hoặc các lý thuyết có thể tự thanh minh cho mọi kết quả đối lập; (3) Cung cấp tiêu chí kiểm định thực nghiệm rõ ràng.",
-      "pitfalls": "Đồng nhất giữa việc 'chưa bị phản nghiệm' với 'chân lý tuyệt đối' (Popper khẳng định một lý thuyết vượt qua nhiều kiểm định chỉ được coi là tạm thời được củng cố - corroborated chứ không bao giờ được chứng minh); bỏ qua phê phán của Duhem-Quine về vai trò của các giả thuyết phụ trợ.",
-      "apa_reference": "Popper, K. (1959). The logic of scientific discovery. Hutchinson & Co.",
-      "is_flagship": true,
-      "related_terms": [
-        "demarcation-problem",
-        "deductive-reasoning",
-        "duhem-quine-thesis",
-        "epistemological-anarchism",
-        "popper-s-falsifiability-criterion"
-      ],
-      "term_zh": "证伪原则（Karl Popper）",
-      "core_definition_zh": "证伪原则（可证伪性原则）是Karl Popper（1959）科学哲学的基石，为经验科学探究确立了划界标准。它断言：一项理论或命题唯有能够被某种可设想的观察或实证检验所反驳或证明为假时，才具备经验科学的资格。",
-      "operational_mechanism_zh": "Popper立足于证实（Verification）与证伪（Falsification）之间的绝对逻辑不对称性：即便观察到一百万只白天鹅，也永远无法在逻辑上证明“所有天鹅都是白的”（Hume归纳问题）；但只需观察到唯一一只黑天鹅，上述全称命题便在逻辑上被彻底推翻（否定后件式Modus Tollens：T ⇒ O, ¬O ⊢ ¬T）。科学并非通过积累永恒真理而进步，而是通过不断提出大胆猜想（conjectures）并对其进行无情反驳（refutations）而向前发展。",
-      "benchmarks_zh": "博士研究假设构建规范：（1）所有科学假设的表述都必须愿意承担被数据推翻的风险；（2）剔除同义反复（tautology）命题或能为任何相反结果自圆其说的理论；（3）提供清晰的实证检验标准。",
-      "pitfalls_zh": "将“尚未被证伪”等同于“绝对真理”（Popper明确指出，通过多次检验的理论仅是暂时获得确认——corroborated，而绝非被最终证明）；忽视Duhem-Quine论题对辅助性假设作用的批评。",
-      "domain_tags_zh": [
-        "科学哲学"
-      ],
-      "operational_mechanism_en": "Popper relied on the logical asymmetry between Verification and Falsification: Even after observing millions of white swans, we can never logically prove that 'All swans are white' (Hume's problem of induction); but a single black swan is enough to refute this universal statement logically (Modus Tollens: T ⇒ O, ¬O ⊢ ¬T). Science does not progress by accumulating eternal truths but by constantly proposing bold conjectures and trying severely to refute them (refutations).",
-      "benchmarks_en": "Standards for building doctoral research hypotheses: (1) Every scientific hypothesis must be stated so that it runs the risk of being refuted by data; (2) Remove tautologies (true whatever happens) and theories that can explain away every contrary result; (3) Provide clear criteria for empirical testing.",
-      "pitfalls_en": "Equating 'not yet falsified' with 'absolute truth' (Popper held that a theory that passes many tests is only provisionally corroborated and never proved); ignoring the Duhem-Quine critique about the role of auxiliary hypotheses."
     },
     {
       "id": "fama-french-five-factor-model",
@@ -59501,8 +59423,7 @@
       "pitfalls": "Vướng vào luận điểm bất khả tương hợp (incompatibility thesis) do kết hợp cơ học các kỹ thuật thu thập dữ liệu mà không giải quyết mâu thuẫn triết học nền tảng; coi định tính là phần bổ trợ thứ cấp chỉ để trích dẫn minh họa cho định lượng mà không tôn trọng tính tự chủ của hệ hình diễn giải; thiếu sự minh bạch trong quy chuẩn đánh giá độ tin cậy giữa hai luồng dữ liệu.",
       "apa_reference": "Greene, J. C. (2007). Mixed methods in social inquiry. Jossey-Bass. / Onwuegbuzie, A. J., & Johnson, R. B. (2006). The validity issue in mixed research. Research in the Schools, 13(1), 48-63.",
       "related_terms": [
-        "pragmatic-worldview",
-        "pragmatic-perspective",
+        "pragmatism",
         "epistemology",
         "ontology",
         "quantitizing-qualitative-data"
@@ -59599,7 +59520,7 @@
       "apa_reference": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications. / Fetters, M. D., Curry, L. A., & Creswell, J. W. (2013). Achieving integration in mixed methods designs—principles and practices. Health Services Research, 48(6pt2), 2134-2156. https://doi.org/10.1111/1475-6773.12117",
       "related_terms": [
         "convergent-design",
-        "pragmatic-worldview",
+        "pragmatism",
         "qualitative-sub-questions",
         "quantitative-research-questions",
         "purpose-statement"
@@ -60459,9 +60380,8 @@
       "pitfalls": "Chỉ gắn nhãn 'công bằng xã hội' ở phần mở đầu và kết luận như một khẩu hiệu trang trí mà các khâu phân tích định lượng và định tính bên trong hoàn toàn theo lối mòn truyền thống; sử dụng các công cụ đo lường chuẩn hóa chứa đựng thiên lệch văn hóa giai tầng; không đem kết quả nghiên cứu quay trở lại phục vụ cộng đồng sau khi hoàn thành công bố.",
       "apa_reference": "Creswell, J. W., & Plano Clark, V. L. (2018). Designing and conducting mixed methods research (3rd ed.). SAGE Publications. / Mertens, D. M. (2007). Transformative paradigm: Mixed methods and social justice. Journal of Mixed Methods Research, 1(3), 212-225. https://doi.org/10.1177/1558689807302811",
       "related_terms": [
-        "pragmatic-perspective",
+        "pragmatism",
         "quantitizing-qualitative-data",
-        "pragmatic-worldview",
         "qualitizing-quantitative-data",
         "paradigmatic-mixing-legitimation"
       ],
@@ -60563,7 +60483,7 @@
         "philosophical-assumptions",
         "punctuated-equilibrium-theory",
         "quantitative-purpose-statements",
-        "pragmatic-perspective"
+        "pragmatism"
       ],
       "term_zh": "组织路径依赖",
       "core_definition_zh": "组织理论与制度经济学中的路径依赖（Path Dependence）阐释了早期的历史决策——哪怕是细微或偶然的事件——如何通过自我强化机制塑造长期的组织与制度演进轨迹。随着时间推移，正反馈循环会逐步收窄决策者可行的战略选择空间。这一累积过程最终导致组织锁定（lock-in），使企业或制度陷入僵化的发展轨道，即便该轨道已被证明缺乏效率也极难逆转（Arthur, 1989; Sydow, Schreyogg, & Koch, 2009）。",
@@ -62349,7 +62269,11 @@
         "Nguyên tắc kiểm chứng sai của Popper",
         "Tính khả phản nghiệm",
         "Falsifiability criterion",
-        "Tiêu chuẩn phân định khoa học của Popper"
+        "Tiêu chuẩn phân định khoa học của Popper",
+        "Nguyên lý khả phản nghiệm của Karl Popper (Falsification Principle)",
+        "Falsification Principle (Karl Popper)",
+        "Thuyết khả phản nghiệm",
+        "Nguyên lý khả bác bỏ"
       ],
       "domain_tags": [
         "research-design",
@@ -62369,29 +62293,32 @@
       ],
       "category": "Philosophy of Science & Theory Building",
       "is_flagship": true,
-      "operational_mechanism": "Phê phán phương pháp quy nạp ngây thơ (chứng kiến hàng triệu con thiên nga trắng không thể chứng minh định đề 'mọi con thiên nga đều màu trắng', nhưng chỉ cần nhìn thấy một con thiên nga đen là đủ để bác bỏ định đề đó). Khoa học tiến bộ không phải bằng cách tích lũy các minh chứng xác nhận (verification), mà thông qua quá trình thử sai liên tục (conjectures and refutations): đề xuất các giả thuyết táo bạo và nỗ lực kiểm chứng để bác bỏ chúng.",
+      "operational_mechanism": "Popper dựa trên tính bất đối xứng logic giữa việc Xác minh (Verification) và Phản nghiệm (Falsification): Dù ta có quan sát được hàng triệu con thiên nga màu trắng, ta vẫn không bao giờ có thể chứng minh một cách logic rằng 'Mọi con thiên nga đều màu trắng' (vấn đề quy nạp của Hume); nhưng chỉ cần quan sát được duy nhất một con thiên nga màu đen, mệnh đề phổ quát trên lập tức bị bác bỏ hoàn toàn về mặt logic (Modus Tollens: T ⇒ O, ¬O ⊢ ¬T). Khoa học không tiến bộ bằng cách tích lũy chân lý vĩnh cửu, mà tiến bộ thông qua việc liên tục đưa ra các phỏng đoán táo bạo (conjectures) và nỗ lực bác bỏ chúng một cách nghiêm khắc (refutations).",
       "benchmarks": "Giả thuyết khoa học phải đưa ra các dự báo rủi ro (risky predictions) cụ thể, đo lường được và có nguy cơ bị thực nghiệm bác bỏ; Bác bỏ các giả thuyết miễn nhiễm (immunized hypotheses) - các lý thuyết giải thích được mọi khả năng xảy ra và không thể bị bác bỏ (như phân tâm học cổ điển hay thuyết định mệnh); Không đồng nhất với kiểm định giả thuyết không (NHST): NHST bác bỏ H0, còn Popper yêu cầu thử bác bỏ chính lý thuyết mà nhà nghiên cứu đưa ra.",
-      "pitfalls": "Đưa ra các giả thuyết theo kiểu nước đôi hoặc ngụy tạo các giả định phụ trợ đặc biệt (ad hoc hypotheses) để bảo vệ lý thuyết khi thực nghiệm mâu thuẫn; nhầm lẫn giữa tính khả bác (khả năng về mặt logic có thể bị kiểm chứng sai) với việc một lý thuyết đã bị chứng minh là sai lầm; coi việc không tìm thấy bằng chứng bác bỏ là lý thuyết đã được chứng minh đúng tuyệt đối (lý thuyết chỉ tạm thời đứng vững).",
+      "pitfalls": "Đưa ra các giả thuyết theo kiểu nước đôi hoặc ngụy tạo các giả định phụ trợ đặc biệt (ad hoc hypotheses) để bảo vệ lý thuyết khi thực nghiệm mâu thuẫn; nhầm lẫn giữa tính khả bác (khả năng về mặt logic có thể bị kiểm chứng sai) với việc một lý thuyết đã bị chứng minh là sai lầm; coi việc không tìm thấy bằng chứng bác bỏ là lý thuyết đã được chứng minh đúng tuyệt đối (lý thuyết chỉ tạm thời đứng vững). Ngoài ra, cần tính đến phê phán của Duhem-Quine: khi dữ liệu trái với dự đoán, sai lầm có thể nằm ở một giả thuyết phụ trợ chứ không phải ở lý thuyết chính.",
       "apa_reference": "Popper, K. R. (1959). The logic of scientific discovery. Hutchinson. / Popper, K. R. (1963). Conjectures and refutations: The growth of scientific knowledge. Routledge and Kegan Paul.",
       "related_terms": [
         "demarcation-problem",
         "parsimony-occams-razor",
         "positivism-post-positivism",
         "participatory-worldview",
-        "postpositivist-perspective"
+        "postpositivist-perspective",
+        "deductive-reasoning",
+        "duhem-quine-thesis",
+        "epistemological-anarchism"
       ],
       "term_zh": "波普尔可证伪性标准",
       "core_definition_zh": "波普尔可证伪性标准（Popper's falsifiability criterion）是科学哲学家卡尔·波普尔提出的基础性认识论划界原则，用于区分真正的经验科学与伪科学。根据该原则，一项理论或假说只有能够推导出在逻辑上可能被可设想的经验观察所反驳的可检验预测时，才具备科学资格。科学进步并非依靠寻找证实性实例，而是通过大胆的猜想与严格的经验反驳不断推进（Popper, 1959, 1963）。",
-      "operational_mechanism_zh": "该标准批判朴素归纳法（观察到数百万只白天鹅无法证明“所有天鹅都是白的”，但只需发现一只黑天鹅即可证伪该命题）。科学的进步并非通过累积证实性证据（verification），而是通过持续的试错过程（猜想与反驳）：提出大胆的假说并竭力通过经验检验尝试反驳它们。",
+      "operational_mechanism_zh": "Popper立足于证实（Verification）与证伪（Falsification）之间的逻辑不对称性：即便观察到一百万只白天鹅，也永远无法在逻辑上证明“所有天鹅都是白的”（Hume归纳问题）；但只需观察到唯一一只黑天鹅，上述全称命题便在逻辑上被彻底推翻（否定后件式Modus Tollens：T ⇒ O, ¬O ⊢ ¬T）。科学并非通过积累永恒真理而进步，而是通过不断提出大胆猜想（conjectures）并对其进行严格反驳（refutations）而向前发展。",
       "benchmarks_zh": "科学假说必须提出具体、可测量且存在被经验反驳风险的“风险性预测”（risky predictions）；排斥能够解释所有可能结果且不可证伪的“免疫假说”（如经典精神分析或宿命论）；不等同于零假设显著性检验（NHST）：NHST 检验的是原假设，而波普尔要求尝试反驳研究者自己提出的理论。",
-      "pitfalls_zh": "提出模棱两可的假说，或在经验数据出现矛盾时编造特设性辅助假说（ad hoc hypotheses）来保护原理论；将“可证伪性”（逻辑上可被检验为假的特性）与“已被证伪”（已被证实错误）相混淆；将未能找到反驳证据等同于理论已被绝对证实（理论只是暂时经受住了检验）。",
+      "pitfalls_zh": "提出模棱两可的假说，或在经验数据出现矛盾时编造特设性辅助假说（ad hoc hypotheses）来保护原理论；将“可证伪性”（逻辑上可被检验为假的特性）与“已被证伪”（已被证实错误）相混淆；将未能找到反驳证据等同于理论已被绝对证实（理论只是暂时经受住了检验）。此外，还应考虑 Duhem-Quine 的批评：当数据与预测相悖时，错误可能出在辅助假设，而非主要理论。",
       "domain_tags_zh": [
         "方法论",
         "研究设计"
       ],
-      "operational_mechanism_en": "A critique of naive induction (seeing millions of white swans cannot prove that 'all swans are white', but seeing a single black swan is enough to refute it). Science does not progress by accumulating confirming evidence (verification) but through constant trial and error (conjectures and refutations): proposing bold hypotheses and trying to refute them.",
+      "operational_mechanism_en": "Popper relied on the logical asymmetry between Verification and Falsification: Even after observing millions of white swans, we can never logically prove that 'All swans are white' (Hume's problem of induction); but a single black swan is enough to refute this universal statement logically (Modus Tollens: T ⇒ O, ¬O ⊢ ¬T). Science does not progress by accumulating eternal truths but by constantly proposing bold conjectures and trying severely to refute them (refutations).",
       "benchmarks_en": "A scientific hypothesis must make specific, measurable risky predictions that experiments could refute; Reject immunized hypotheses - theories that explain every possible outcome and cannot be refuted (such as classical psychoanalysis, in Popper's view, or fatalism); Apply rigorous hypothesis testing (Null Hypothesis Significance Testing is a related but different procedure).",
-      "pitfalls_en": "Proposing ambiguous hypotheses or inventing ad hoc hypotheses to protect the theory when experiments contradict it; confusing falsifiability (the logical possibility of being shown wrong) with a theory that has been shown to be false; treating the absence of refuting evidence as absolute proof of a theory (the theory only stands provisionally)."
+      "pitfalls_en": "Proposing ambiguous hypotheses or inventing ad hoc hypotheses to protect the theory when experiments contradict it; confusing falsifiability (the logical possibility of being shown wrong) with a theory that has been shown to be false; treating the absence of refuting evidence as absolute proof of a theory (the theory only stands provisionally). Also consider the Duhem-Quine critique: when data contradict a prediction, the fault may lie in an auxiliary hypothesis rather than in the main theory."
     },
     {
       "id": "population-intervention-comparison-outcome",
@@ -63034,7 +62961,7 @@
       "pitfalls": "Áp dụng thế giới quan hậu thực chứng nhưng sử dụng phương pháp phỏng vấn định tính tự do quy nạp mà không có cấu trúc kiểm định; coi thường các giá trị diễn giải văn hóa bản địa; không nhận thức được rằng thế giới quan của mình chỉ là một trong nhiều cách tiếp cận hiện thực xã hội.",
       "apa_reference": "Creswell, J. W., & Creswell, J. D. (2018). Research design: Qualitative, quantitative, and mixed methods approaches (5th ed.). SAGE Publications. / Phillips, D. C., & Burbules, N. C. (2000). Postpositivism and educational research. Rowman & Littlefield.",
       "related_terms": [
-        "pragmatic-worldview",
+        "pragmatism",
         "purpose-statement",
         "quantitative-purpose-statements",
         "quantitative-research-questions",
@@ -63155,108 +63082,6 @@
       "pitfalls_en": "Poor adherence or a high crossover rate under real-world clinical conditions, which lowers statistical power; believing that being pragmatic means relaxing the ethical standards of clinical research (GCP); not controlling adequately for heterogeneity across the participating centres."
     },
     {
-      "id": "pragmatic-perspective",
-      "term": "Pragmatic Perspective in Methodology",
-      "vietnamese": "Góc nhìn thực dụng trong phương pháp luận",
-      "vietnamese_variants": [
-        "Quan điểm thực dụng luận",
-        "Pragmatic perspective",
-        "Tiếp cận thực dụng phương pháp luận",
-        "Phương pháp luận thực dụng"
-      ],
-      "domain_tags": [
-        "research-design",
-        "philosophy-of-science",
-        "mixed-methods",
-        "methodological-pluralism"
-      ],
-      "core_definition": "Quan điểm phương pháp luận lấy mục đích giải quyết vấn đề thực tiễn làm trọng tâm tối thượng, khẳng định rằng giá trị của một phương pháp nghiên cứu hay một chân lý học thuật không nằm ở sự trừu tượng của hệ hình lý thuyết, mà nằm ở hiệu quả thực tế và hệ quả hành động (practical consequences) mà nó mang lại cho câu hỏi nghiên cứu cụ thể (Dewey, 1938; Morgan, 2007; Tashakkori & Teddlie, 2010).",
-      "seminal_citation": "Morgan, D. L. (2007). Paradigms lost and pragmatism regained: Methodological implications of combining qualitative and quantitative methods. Journal of Mixed Methods Research, 1(1), 48-76.",
-      "tier": "flagship",
-      "expert_status": "verified",
-      "expert_notes": "Đã thẩm định học thuật và chuẩn hóa nguồn gốc trích dẫn theo tài liệu gốc (Morgan, D. L. (2007). Paradigms lost and pragmatism regained: Methodological implications of combining qualitative and quantitative methods. Journal of Mixed Methods Research, 1(1), 48-76.).",
-      "core_definition_en": "The pragmatic perspective in research methodology prioritizes practical problem-solving as the ultimate criterion of inquiry, rejecting rigid adherence to abstract metaphysical debates over ontology and epistemology. Grounded in the philosophical insights of Dewey (1938) and contemporary methodologists (Morgan, 2007; Tashakkori & Teddlie, 2010), it evaluates the merit of a research method or scholarly truth claim by its practical consequences and utility for a specific research question. Consequently, researchers are licensed to select and combine analytical procedures based on actionable consequences rather than paradigmatic purity.",
-      "domain_tags_en": [
-        "Methodology",
-        "Research Design"
-      ],
-      "category": "Philosophy of Science & Theory Building",
-      "is_flagship": true,
-      "operational_mechanism": "Bác bỏ cuộc chiến hệ hình (paradigm wars) giữa định lượng và định tính. Cho phép nhà nghiên cứu tự do lựa chọn kết hợp linh hoạt bất kỳ công cụ thu thập và phân tích dữ liệu nào (đa phương pháp, phương pháp hỗn hợp) miễn là chúng phục vụ tối ưu nhất việc trả lời câu hỏi nghiên cứu, chuyển động qua lại giữa tư duy quy nạp (induction), diễn dịch (deduction) và suy diễn giả định khả dĩ nhất (abduction).",
-      "benchmarks": "Đóng vai trò là nền tảng triết học chủ đạo cho nghiên cứu phương pháp hỗn hợp (Mixed Methods Research); Xây dựng câu hỏi nghiên cứu xuất phát từ bài toán thực tế của xã hội hoặc tổ chức; Minh chứng tính hữu ích thực tiễn (utility) và khả năng ứng dụng của kết quả nghiên cứu.",
-      "pitfalls": "Trở thành tấm bình phong để biện minh cho việc làm ẩu hoặc thiếu kỷ luật phương pháp luận ('làm bất cứ cái gì tiện lợi mà không cần cơ sở lý thuyết'); nhầm lẫn chủ nghĩa thực dụng triết học sâu sắc với chủ nghĩa cơ hội tùy tiện (crude opportunism); bỏ qua việc kiểm chứng tính tương thích logic giữa các kỹ thuật được pha trộn.",
-      "apa_reference": "Dewey, J. (1938). Logic: The theory of inquiry. Henry Holt and Company. / Morgan, D. L. (2007). Paradigms lost and pragmatism regained: Methodological implications of combining qualitative and quantitative methods. Journal of Mixed Methods Research, 1(1), 48-76. https://doi.org/10.1177/2345678906292462",
-      "related_terms": [
-        "participatory-social-justice-design",
-        "quantitizing-qualitative-data",
-        "pragmatic-worldview",
-        "paradigmatic-mixing-legitimation",
-        "qualitizing-quantitative-data"
-      ],
-      "term_zh": "方法论中的实用主义视角",
-      "core_definition_zh": "研究方法论中的实用主义视角（pragmatic perspective）将解决实际问题置于探究的最高准则地位，拒绝拘泥于关于本体论与认识论的抽象形而上学争论。该视角植根于杜威（1938）的哲学洞见及当代方法论学者（Morgan, 2007; Tashakkori & Teddlie, 2010）的论述，依据研究方法或学术主张在特定研究问题上的实践后果与效用评判其价值。因此，研究者可以基于可行后果而非范式纯粹性来选择和组合分析程序。",
-      "operational_mechanism_zh": "摒弃定量与质性之间的“范式战争”（paradigm wars）。允许研究者灵活组合任何有助于最优解答研究问题的数据收集与分析工具（多方法或混合方法），并在归纳（induction）、演绎（deduction）与溯因推理（abduction）之间自由往返。",
-      "benchmarks_zh": "构成混合方法研究（Mixed Methods Research）的主导哲学基础；围绕现实社会或组织问题提出研究问题；充分论证研究结论的实践效用（utility）与可应用性。",
-      "pitfalls_zh": "沦为替粗糙操作或缺乏方法论纪律辩护的借口（“怎么方便怎么做而无须理论支撑”）；将深厚的实用主义哲学混淆为粗俗的机会主义；忽视检验被混合的不同研究技术之间的逻辑兼容性。",
-      "domain_tags_zh": [
-        "方法论",
-        "研究设计"
-      ],
-      "operational_mechanism_en": "Rejects the paradigm wars between quantitative and qualitative research. It lets researchers combine any data collection and analysis tools flexibly (multiple methods, mixed methods) as long as they best serve the research question, and moves back and forth between induction, deduction and abduction (inference to the most plausible explanation).",
-      "benchmarks_en": "Serves as a leading philosophical foundation for Mixed Methods Research; Develop research questions from real problems in society or organisations; Show the practical utility and applicability of the results.",
-      "pitfalls_en": "Becoming a screen for careless or undisciplined methodology ('do whatever is convenient without a theoretical basis'); confusing deep philosophical pragmatism with crude opportunism; not checking the logical compatibility of the techniques that are mixed."
-    },
-    {
-      "id": "pragmatic-worldview",
-      "term": "Pragmatic Worldview (Creswell's Mixed Methods Paradigm)",
-      "vietnamese": "Thế giới quan thực dụng (Hệ hình phương pháp hỗn hợp theo Creswell)",
-      "vietnamese_variants": [
-        "Thế giới quan thực dụng",
-        "Pragmatic worldview",
-        "Hệ hình thực dụng luận Creswell",
-        "Thế giới quan hỗn hợp"
-      ],
-      "domain_tags": [
-        "research-design",
-        "mixed-methods",
-        "philosophy-of-science",
-        "pragmatism"
-      ],
-      "core_definition": "Một trong 4 thế giới quan nghiên cứu cốt lõi được John W. Creswell chuẩn hóa, cung cấp nền tảng triết học chủ đạo cho nghiên cứu phương pháp hỗn hợp (mixed methods research), tập trung vào câu hỏi nghiên cứu và hậu quả thực tế của ứng dụng thay vì tranh cãi về bản chất trừu tượng của thực tại (Creswell & Creswell, 2018; Tashakkori & Teddlie, 2010).",
-      "seminal_citation": "Creswell, J. W., & Creswell, J. D. (2018). Research design: Qualitative, quantitative, and mixed methods approaches (5th ed.). SAGE Publications.",
-      "tier": "flagship",
-      "expert_status": "verified",
-      "expert_notes": "Đã thẩm định học thuật và chuẩn hóa nguồn gốc trích dẫn theo tài liệu gốc (Creswell, J. W., & Creswell, J. D. (2018). Research design: Qualitative, quantitative, and mixed methods approaches (5th ed.). SAGE Publications.).",
-      "core_definition_en": "Standardized by John W. Creswell as one of four foundational research paradigms, the pragmatic worldview serves as the primary philosophical anchor for mixed methods research. Rather than engaging in abstract disputes over the ultimate nature of reality, it centers inquiry on the research problem itself and the real-world consequences of applying diverse methodological approaches (Creswell & Creswell, 2018; Tashakkori & Teddlie, 2010). This pluralistic stance legitimizes the integration of quantitative and qualitative methods to achieve a comprehensive, practically actionable understanding of complex phenomena.",
-      "domain_tags_en": [
-        "Research Design (Creswell)"
-      ],
-      "category": "Mixed Methods Research",
-      "is_flagship": true,
-      "operational_mechanism": "Nhà nghiên cứu tự do sử dụng đa dạng các kỹ thuật thu thập và phân tích dữ liệu cả định lượng lẫn định tính; coi trọng cả dữ liệu khách quan lẫn trải nghiệm chủ quan; áp dụng tư duy suy diễn giả định khả dĩ nhất (abductive reasoning) để di chuyển linh hoạt giữa quy nạp và diễn dịch nhằm tìm ra giải pháp tối ưu cho vấn đề thực tiễn.",
-      "benchmarks": "Được viện dẫn chính thức trong đề cương nghiên cứu phương pháp hỗn hợp để hợp thức hóa việc pha trộn hai hệ hình; Thể hiện rõ tiêu chí 'hướng tới hậu quả' (consequences of action) và 'lấy vấn đề làm trung tâm' (problem-centered approach); Minh chứng tính bổ trợ thực chất giữa hai luồng dữ liệu.",
-      "pitfalls": "Lạm dụng thế giới quan thực dụng như một cái cớ để né tránh việc giải thích phương pháp luận hoặc che giấu việc thu thập dữ liệu cẩu thả; hiểu sai thành chủ nghĩa cơ hội thuần túy không có nguyên tắc học thuật; bỏ qua việc tích hợp sâu sắc giữa định lượng và định tính ở khâu thảo luận.",
-      "apa_reference": "Creswell, J. W., & Creswell, J. D. (2018). Research design: Qualitative, quantitative, and mixed methods approaches (5th ed.). SAGE Publications. / Tashakkori, A., & Teddlie, C. (Eds.). (2010). SAGE handbook of mixed methods in social & behavioral research (2nd ed.). SAGE Publications.",
-      "related_terms": [
-        "postpositivist-worldview",
-        "parallel-mixed-methods",
-        "pragmatic-perspective",
-        "paradigmatic-mixing-legitimation",
-        "qualitative-sub-questions"
-      ],
-      "term_zh": "实用主义世界观（Creswell 混合方法范式）",
-      "core_definition_zh": "由约翰·W·克雷斯威尔（John W. Creswell）标准化为四大基础研究范式之一的实用主义世界观（pragmatic worldview），是混合方法研究的核心哲学锚点。它不纠结于关于现实终极本质的抽象争论，而是将研究聚焦于问题本身以及应用多元方法所产生的现实后果（Creswell & Creswell, 2018; Tashakkori & Teddlie, 2010）。这种多元立场为整合定量与质性方法提供了合法性，以实现对复杂现象的全面且具可操作性的理解。",
-      "operational_mechanism_zh": "研究者自由运用定量与质性两类数据收集和分析技术；同时重视客观数据与主观经验；运用溯因推理（abductive reasoning）在归纳与演绎之间灵活转换，以寻找解决实际问题的最优方案。",
-      "benchmarks_zh": "在混合方法研究计划书中正式援引以论证两种范式整合的合法性；明确体现“行动后果导向”和“问题中心”特征；充分证明两股数据流之间的实质性互补。",
-      "pitfalls_zh": "将实用主义世界观滥用为回避方法论论证或掩饰草率数据收集的挡箭牌；将其误解为缺乏学术原则的机会主义；在讨论阶段忽略定量与质性发现的深度整合。",
-      "domain_tags_zh": [
-        "研究设计（Creswell）"
-      ],
-      "operational_mechanism_en": "The researcher is free to use a wide range of quantitative and qualitative data collection and analysis techniques; values both objective data and subjective experience; and uses abductive reasoning (inference to the most plausible explanation) to move flexibly between induction and deduction in search of the best solution to a practical problem.",
-      "benchmarks_en": "Cited formally in a mixed methods proposal to legitimise the mixing of two paradigms; Shows clearly a focus on the consequences of action and a problem-centered approach; Demonstrates real complementarity between the two data strands.",
-      "pitfalls_en": "Misusing the pragmatic worldview as an excuse to avoid explaining the methodology or to hide careless data collection; misreading it as pure opportunism without scholarly principles; neglecting deep integration of quantitative and qualitative findings in the discussion."
-    },
-    {
       "id": "pragmatism-peirce-james-dewey",
       "term": "Classical Pragmatism (Peirce, James, Dewey Tradition)",
       "vietnamese": "Chủ nghĩa thực dụng cổ điển (Truyền thống Peirce, James và Dewey)",
@@ -63291,7 +63116,7 @@
         "positivism-post-positivism",
         "positivism",
         "participatory-worldview",
-        "pragmatic-worldview",
+        "pragmatism",
         "postpositivist-perspective"
       ],
       "term_zh": "古典实用主义（皮尔士、詹姆斯与杜威传统）",
@@ -65762,7 +65587,7 @@
         "purpose-statement",
         "quantitative-research-questions",
         "qualitative-sub-questions",
-        "pragmatic-worldview"
+        "pragmatism"
       ],
       "term_zh": "定性研究目的陈述",
       "core_definition_zh": "定性研究目的陈述是研究计划书或学术论文中一个关键的独立段落，用以传达研究者针对中心现象的总体探索意图（Creswell & Creswell, 2018）。它明确指明所采用的定性研究传统——如现象学、扎根理论、民族志或案例研究——并同步交代目标参与者群体与实证田野场域。清晰表述上述要素能够为后续的研究问题、抽样决策与分析策略奠定锚点。",
@@ -65912,7 +65737,7 @@
         "quantitative-purpose-statements",
         "qualitative-purpose-statements",
         "parallel-mixed-methods",
-        "pragmatic-worldview"
+        "pragmatism"
       ],
       "term_zh": "定性研究子问题构建",
       "core_definition_zh": "定性研究子问题是一组通常由三至五个聚焦问题构成的次级追问，用于将核心中心研究问题拆解为具体的主题面向或推进阶段（Creswell & Creswell, 2018）。它们为访谈提纲设计与初始编码框架组织提供具体结构指引，同时避免过早束缚研究的探索开放性。设计精良的子问题能够在分析聚焦与接纳田野涌现洞见的灵活性之间取得平衡（Miles, Huberman, & Saldana, 2020）。",
@@ -66011,9 +65836,8 @@
       "related_terms": [
         "quantitizing-qualitative-data",
         "parallel-mixed-methods",
-        "pragmatic-worldview",
-        "participatory-social-justice-design",
-        "pragmatic-perspective"
+        "pragmatism",
+        "participatory-social-justice-design"
       ],
       "term_zh": "混合研究中的定量数据定性化",
       "core_definition_zh": "定性化（Qualitizing）是混合方法研究中的一种数据转换程序，它将定量统计结果、测量得分或连续变量转化为叙事性描述、参与者画像或定性类型学（Tashakkori & Teddlie, 1998, 2010）。这种转换使定量模式能够在统一的解释框架内与定性文本或观察数据进行整合与联合分析。通过将数值特征转化为富有细节的描述性构型，研究者能够跨越不同方法路径获得更具情境深度的洞见（Onwuegbuzie & Teddlie, 2003）。",
@@ -66354,7 +66178,7 @@
       "apa_reference": "Sandelowski, M., Voils, C. I., & Knafl, G. (2009). On quantitizing. Journal of Mixed Methods Research, 3(3), 208-222. https://doi.org/10.1177/1558689809334210 / Tashakkori, A., & Teddlie, C. (1998). Mixed methodology: Combining qualitative and quantitative approaches. SAGE Publications.",
       "related_terms": [
         "qualitizing-quantitative-data",
-        "pragmatic-perspective",
+        "pragmatism",
         "participatory-social-justice-design",
         "effect-size",
         "paradigmatic-mixing-legitimation"
@@ -67737,7 +67561,7 @@
       "related_terms": [
         "purpose-statement",
         "postpositivist-worldview",
-        "pragmatic-perspective",
+        "pragmatism",
         "qualitative-purpose-statements",
         "paradigmatic-mixing-legitimation"
       ],
@@ -67788,7 +67612,7 @@
         "random-intercept-model",
         "random-slope-model",
         "realist-review-realist-synthesis",
-        "pragmatic-worldview",
+        "pragmatism",
         "reciprocal-translation-analysis"
       ],
       "term_zh": "现实主义综合过程（溯因证据综合）",
@@ -69940,57 +69764,6 @@
       "pitfalls_en": "Critical academic trap: Dropping right-censored observations from the analysis and then running ordinary OLS regression, which causes serious bias (selection/survivorship bias); not examining the non-informative censoring assumption when the dropout rate is high."
     },
     {
-      "id": "risk-of-bias-in-non-randomized-studies---of-interventions",
-      "term": "ROBINS-I Tool (Risk of Bias in Non-Randomized Studies of Interventions)",
-      "vietnamese": "Công cụ đánh giá nguy cơ sai lệch trong nghiên cứu không ngẫu nhiên ROBINS-I",
-      "vietnamese_variants": [
-        "Bộ công cụ ROBINS-I",
-        "Thẩm định nghiên cứu quan sát can thiệp",
-        "Cochrane ROBINS-I"
-      ],
-      "domain_tags": [
-        "Quantitative Methods",
-        "Evidence-Based Research"
-      ],
-      "core_definition": "ROBINS-I (Risk of Bias in Non-randomized Studies of Interventions) là bộ công cụ thẩm định phương pháp luận mang tính đột phá do nhóm tác giả Jonathan Sterne và các học giả Cochrane phát triển năm 2016. ROBINS-I được thiết kế chuyên biệt để đánh giá nguy cơ sai lệch trong các nghiên cứu can thiệp quan sát (không ngẫu nhiên hóa - như nghiên cứu đoàn hệ, bệnh chứng, bán thực nghiệm). Điểm cách mạng của ROBINS-I là nó lấy một 'Thử nghiệm ngẫu nhiên giả định lý tưởng' (Target Trial) làm chuẩn so sánh để đánh giá mức độ sai lệch.",
-      "seminal_citation": "Sterne, J. A., Hernán, M. A., Reeves, B. C., et al. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919.",
-      "tier": "flagship",
-      "expert_status": "verified",
-      "expert_notes": "Đã thẩm định học thuật và chuẩn hóa nguồn gốc trích dẫn theo tài liệu gốc (Sterne, J. A., Hernán, M. A., Reeves, B. C., et al. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919.).",
-      "core_definition_en": "The ROBINS-I (Risk of Bias in Non-randomized Studies of Interventions) tool, developed by Jonathan Sterne and colleagues within Cochrane (2016), is a methodological assessment framework designed to evaluate internal validity in observational intervention studies such as cohort, case-control, and quasi-experimental designs. Its defining innovation is benchmarking each non-randomized study against a hypothetical ideal 'target randomized trial' that would have addressed the same causal question without bias. By structuring judgments across pre-intervention, at-intervention, and post-intervention bias domains, ROBINS-I provides rigorous transparency for evidence synthesis.",
-      "domain_tags_en": [
-        "Evidence-Based Research"
-      ],
-      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "subcategory": "Quality Appraisal",
-      "operational_mechanism": "Bảy miền đánh giá nguy cơ sai lệch chia theo dòng thời gian: (1) Trước can thiệp: Miền 1 - Sai lệch do yếu tố gây nhiễu (Confounding); Miền 2 - Sai lệch do việc chọn đối tượng vào nghiên cứu (Selection bias); (2) Trong can thiệp: Miền 3 - Sai lệch trong việc phân loại can thiệp (Classification of interventions); (3) Sau can thiệp: Miền 4 - Sai lệch do chệch hướng can thiệp; Miền 5 - Sai lệch do thiếu dữ liệu; Miền 6 - Sai lệch đo lường kết quả; Miền 7 - Sai lệch trong lựa chọn báo cáo kết quả. Bốn mức đánh giá: Low risk, Moderate risk, Serious risk, và Critical risk.",
-      "benchmarks": "• Khái niệm Thử nghiệm đích (Target Trial): Bắt buộc phải mô tả rõ thử nghiệm RCT lý tưởng mà nghiên cứu quan sát này đang cố gắng bắt chước.\n• Xác định danh sách các biến gây nhiễu quan trọng (Confounders) và biến đồng thời (Co-interventions) tiên nghiệm.\n• Quy tắc loại trừ nghiêm ngặt: Một nghiên cứu bị đánh giá 'Critical risk of bias' ở bất kỳ miền nào sẽ bị coi là quá sai lệch và bắt buộc phải bị loại khỏi tổng hợp Meta-analysis.",
-      "pitfalls": "• Chấm điểm quá dễ dãi: Nghiên cứu quan sát hầu như không bao giờ đạt 'Low risk' ở Miền Gây nhiễu (Confounding), kể cả khi đã hiệu chỉnh thống kê cẩn thận.\n• Đánh giá ROBINS-I mà không phác thảo Target Trial.\n• Nhầm lẫn giữa ROBINS-I (dành cho nghiên cứu can thiệp không ngẫu nhiên) với Newcastle-Ottawa Scale (dành cho nghiên cứu dịch tễ học quan sát thông thường).",
-      "apa_reference": "Sterne, J. A., Hernán, M. A., Reeves, B. C., et al. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919. https://doi.org/10.1136/bmj.i4919",
-      "is_flagship": true,
-      "quality_tier": "flagship",
-      "deep_upgraded": true,
-      "last_updated": "2026-10-26",
-      "related_terms": [
-        "cochrane-risk-of-bias-tool-for-randomized-trials-version-2",
-        "robins-i",
-        "randomized-controlled-trial",
-        "common-method-variance",
-        "marginal-structural-models-msm"
-      ],
-      "term_zh": "ROBINS-I工具（非随机干预研究偏倚风险评估工具）",
-      "core_definition_zh": "ROBINS-I（非随机干预研究偏倚风险评估工具）是由Jonathan Sterne及其Cochrane团队（2016）开发的方法论评估框架，旨在评价队列研究、病例对照研究和准实验设计等观察性干预研究的内部效度。其标志性创新在于将每一项非随机研究与一项假想的理想“目标随机试验”（target randomized trial）进行基准对比——即在无偏倚条件下回答同一因果问题的随机对照试验。该工具通过在干预前、干预中和干预后各偏倚领域进行结构化判断，为证据综合提供严谨的透明度。",
-      "operational_mechanism_zh": "按时间线划分的七个偏倚风险评估领域：(1) 干预前：领域1——混杂偏倚（Confounding）；领域2——研究对象选择偏倚（Selection bias）；(2) 干预中：领域3——干预分类偏倚（Classification of interventions）；(3) 干预后：领域4——偏离预期干预导致的偏倚；领域5——数据缺失偏倚；领域6——结局测量偏倚；领域7——选择性报告结果偏倚。四个评估等级：低风险（Low risk）、中风险（Moderate risk）、严重风险（Serious risk）和极高风险（Critical risk）。",
-      "benchmarks_zh": "• 目标试验（Target Trial）概念：必须清晰描述该观察性研究试图模拟的理想随机对照试验（RCT）。\n• 事前确定关键混杂变量（Confounders）和伴随干预（Co-interventions）清单。\n• 严格排除规则：若某项研究在任一领域被评定为“极高偏倚风险”（Critical risk of bias），则被视为偏倚过大，必须从Meta分析合并中予以排除。",
-      "pitfalls_zh": "• 评分过于宽松：若未采用极为严谨的计量经济学识别策略，观察性研究在混杂偏倚领域几乎不可能达到“低风险”（Low risk）。\n• 在未勾勒目标试验（Target Trial）的情况下直接开展ROBINS-I评估。\n• 将ROBINS-I（适用于非随机干预研究）与Newcastle-Ottawa量表（适用于常规观察性流行病学研究）混为一谈。",
-      "domain_tags_zh": [
-        "循证研究"
-      ],
-      "operational_mechanism_en": "Seven domains of bias in time order: (1) Before the intervention: Domain 1 - Bias due to Confounding; Domain 2 - Bias in the selection of participants into the study (Selection bias); (2) At the intervention: Domain 3 - Bias in the Classification of interventions; (3) After the intervention: Domain 4 - Bias due to deviations from intended interventions; Domain 5 - Bias due to missing data; Domain 6 - Bias in measurement of outcomes; Domain 7 - Bias in selection of the reported result. Four rating levels: Low risk, Moderate risk, Serious risk, and Critical risk.",
-      "benchmarks_en": "• The Target Trial concept: Always describe the ideal RCT that this observational study is trying to emulate.\n• List the important Confounders and Co-interventions in advance.\n• Exclusion rule: A study rated 'Critical risk of bias' in any domain is considered too problematic and should be excluded from the Meta-analysis.",
-      "pitfalls_en": "• Rating too leniently: An observational study almost never reaches 'Low risk' in the Confounding domain, even with rigorous econometric techniques.\n• Applying ROBINS-I without specifying a Target Trial.\n• Confusing ROBINS-I (for non-randomised studies of interventions) with the Newcastle-Ottawa Scale (for general observational epidemiological studies)."
-    },
-    {
       "id": "rmr",
       "term": "Root Mean Square Residual (RMR)",
       "vietnamese": "Căn bậc hai trung bình bình phương phần dư (Chỉ số RMR)",
@@ -70045,7 +69818,16 @@
       "vietnamese": "Công cụ đánh giá nguy cơ sai lệch trong các nghiên cứu can thiệp không ngẫu nhiên (ROBINS-I)",
       "vietnamese_variants": [
         "Thang đo rủi ro thiên lệch ROBINS-I",
-        "Tiêu chuẩn Cochrane đánh giá nghiên cứu phi ngẫu nhiên"
+        "Tiêu chuẩn Cochrane đánh giá nghiên cứu phi ngẫu nhiên",
+        "Công cụ đánh giá nguy cơ sai lệch trong nghiên cứu không ngẫu nhiên ROBINS-I",
+        "ROBINS-I Tool (Risk of Bias in Non-Randomized Studies of Interventions)",
+        "Bộ công cụ ROBINS-I",
+        "Thẩm định nghiên cứu quan sát can thiệp",
+        "Cochrane ROBINS-I",
+        "Quy trình triển khai công cụ ROBINS-I trong tổng quan hệ thống",
+        "ROBINS-I Tool Implementation",
+        "Thực hành áp dụng công cụ ROBINS-I",
+        "Quy trình chấm điểm nguy cơ sai lệch ROBINS-I"
       ],
       "domain_tags": [
         "Phân tích Tổng hợp (Meta-Analysis)",
@@ -70053,7 +69835,7 @@
         "Thiết kế Bán thực nghiệm"
       ],
       "core_definition": "Công cụ đánh giá nguy cơ sai lệch (Risk of Bias) chuẩn vàng quốc tế do tổ chức Cochrane và nhóm Sterne et al. phát triển năm 2016, chuyên dùng để thẩm định chất lượng phương pháp luận của các nghiên cứu can thiệp phi ngẫu nhiên (Non-randomized Studies of Interventions - NRSI) như nghiên cứu thuần tập (cohort), bệnh-chứng (case-control), hoặc nghiên cứu bán thực nghiệm.",
-      "operational_mechanism": "Ý tưởng cốt lõi: xem nghiên cứu quan sát như một nỗ lực bắt chước thử nghiệm ngẫu nhiên lý tưởng, rồi hỏi nó lệch khỏi đó ở đâu. Bảy miền theo thời gian: trước can thiệp (nhiễu, chọn người), lúc can thiệp (phân loại), sau can thiệp (lệch khỏi can thiệp, thiếu dữ liệu, đo kết quả, chọn kết quả để báo cáo). Mỗi miền nhận mức thấp, trung bình, nghiêm trọng, rất nghiêm trọng hoặc không đủ thông tin; mức chung thường bằng miền tệ nhất. Thấp có nghĩa là ngang một thử nghiệm ngẫu nhiên tốt nên rất hiếm vì nhiễu. Cách dùng kết quả: loại bài ở mức rất nghiêm trọng khỏi phép gộp, phân tích riêng theo mức, và đưa vào GRADE. Khác thang Newcastle-Ottawa, công cụ không cộng điểm, vì cộng điểm giả định các lỗi bù được cho nhau.",
+      "operational_mechanism": "Ý tưởng cốt lõi: xem nghiên cứu quan sát như một nỗ lực bắt chước thử nghiệm ngẫu nhiên lý tưởng, rồi hỏi nó lệch khỏi đó ở đâu. Bảy miền theo thời gian: trước can thiệp (nhiễu, chọn người), lúc can thiệp (phân loại), sau can thiệp (lệch khỏi can thiệp, thiếu dữ liệu, đo kết quả, chọn kết quả để báo cáo). Mỗi miền nhận mức thấp, trung bình, nghiêm trọng, rất nghiêm trọng hoặc không đủ thông tin; mức chung thường bằng miền tệ nhất. Thấp có nghĩa là ngang một thử nghiệm ngẫu nhiên tốt nên rất hiếm vì nhiễu. Cách dùng kết quả: loại bài ở mức rất nghiêm trọng khỏi phép gộp, phân tích riêng theo mức, và đưa vào GRADE. Khác thang Newcastle-Ottawa, công cụ không cộng điểm, vì cộng điểm giả định các lỗi bù được cho nhau.\n\nQuy trình triển khai trong tổng quan hệ thống: (1) Trong đề cương, mô tả thử nghiệm đích: ai, can thiệp gì, so với gì, kết quả nào, tác động của việc được phân hay của việc tuân thủ; (2) Nhờ chuyên gia liệt kê yếu tố gây nhiễu quan trọng và can thiệp đi kèm trước khi đọc bài; (3) Chấm thử 3 đến 5 bài, thống nhất cách hiểu; (4) Hai người trả lời câu hỏi tín hiệu (có, có lẽ có, có lẽ không, không) cho từng kết quả chứ không phải từng bài, chép trích dẫn làm bằng chứng; (5) Suy ra mức từng miền, rồi mức chung; (6) Thảo luận chỗ khác nhau; (7) Trình bày bằng biểu đồ đèn giao thông. Một bài mất khoảng vài giờ ở những lần đầu. Tín hiệu đáng nghi: bài chỉ điều chỉnh tuổi, giới và bỏ qua mức nặng của bệnh thường ở mức nghiêm trọng. Kiểm tra phiên bản công cụ hiện hành trước khi bắt đầu.",
       "seminal_citation": "Sterne, J. A., Hernán, M. A., Reeves, B. C., Savović, J., Berkman, N. D., Viswanathan, M., ... & Higgins, J. P. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919. https://doi.org/10.1136/bmj.i4919",
       "tier": "flagship",
       "expert_status": "verified",
@@ -70062,76 +69844,31 @@
       "domain_tags_en": [
         "Evidence-Based Research"
       ],
-      "operational_mechanism_en": "The core idea is to see an observational study as an attempt to imitate an ideal randomized trial and ask where it departs from it. Seven domains follow time: before the intervention (confounding, selection), at it (classification) and after it (deviations, missing data, outcome measurement, selective reporting). Each is rated low, moderate, serious, critical or no information, and the overall rating usually equals the worst domain. Low means comparable to a good randomized trial and is rare because of confounding. Use the results by excluding critical studies from pooling, analyzing by rating, and feeding GRADE. Unlike the Newcastle-Ottawa scale, it gives no total score, because adding points assumes that flaws offset one another.",
-      "benchmarks": "7 miền sai lệch (Domains): (1) Sai lệch do yếu tố gây nhiễu (Confounding), (2) Chọn lựa đối tượng (Selection of participants), (3) Phân loại can thiệp (Classification of interventions), (4) Sai lệch khỏi can thiệp dự kiến (Deviations from intended interventions), (5) Dữ liệu bị thiếu (Missing data), (6) Đo lường kết quả (Measurement of outcomes), và (7) Lựa chọn kết quả báo cáo (Selection of reported result). Mỗi miền được phân hạng: Low, Moderate, Serious, Critical risk of bias.",
-      "pitfalls": "Lỗi thường gặp: Đánh giá một nghiên cứu phi ngẫu nhiên có nguy cơ sai lệch 'Low' khi chưa kiểm soát toàn diện các yếu tố gây nhiễu chính (trong ROBINS-I, một nghiên cứu NRSI hiếm khi đạt 'Low' ở mọi miền so với thử nghiệm ngẫu nhiên lý tưởng); gộp chung các nghiên cứu có nguy cơ 'Critical' vào phân tích meta-analysis làm sai lệch toàn bộ kết luận tổng hợp.",
+      "operational_mechanism_en": "The core idea is to see an observational study as an attempt to imitate an ideal randomized trial and ask where it departs from it. Seven domains follow time: before the intervention (confounding, selection), at it (classification) and after it (deviations, missing data, outcome measurement, selective reporting). Each is rated low, moderate, serious, critical or no information, and the overall rating usually equals the worst domain. Low means comparable to a good randomized trial and is rare because of confounding. Use the results by excluding critical studies from pooling, analyzing by rating, and feeding GRADE. Unlike the Newcastle-Ottawa scale, it gives no total score, because adding points assumes that flaws offset one another.\n\nSteps for using the tool in a systematic review: (1) In the protocol describe the target trial: who, which intervention against what, which outcome, and whether the effect is of assignment or adherence; (2) ask experts to list important confounders and co-interventions before reading papers; (3) try 3 to 5 papers and agree on interpretation; (4) two people answer signalling questions (yes, probably yes, probably no, no) for each result rather than each paper, copying quotations as evidence; (5) derive domain ratings and the overall rating; (6) discuss differences; (7) present a traffic light plot. A paper takes a few hours at first. A paper that adjusts only for age and sex and ignores disease severity is usually rated serious. Check the current version of the tool before starting.",
+      "benchmarks": "7 miền sai lệch (Domains): (1) Sai lệch do yếu tố gây nhiễu (Confounding), (2) Chọn lựa đối tượng (Selection of participants), (3) Phân loại can thiệp (Classification of interventions), (4) Sai lệch khỏi can thiệp dự kiến (Deviations from intended interventions), (5) Dữ liệu bị thiếu (Missing data), (6) Đo lường kết quả (Measurement of outcomes), và (7) Lựa chọn kết quả báo cáo (Selection of reported result). Mỗi miền được phân hạng: Low, Moderate, Serious, Critical risk of bias.\n\nĐảm bảo độ tin cậy liên thẩm định: Bắt buộc tối thiểu 2 nhà nghiên cứu độc lập thực hiện chấm điểm ROBINS-I cho từng bài báo; tính toán chỉ số đồng thuận Cohen's Kappa hoặc giải quyết bất đồng thông qua trọng tài thứ ba (consensus arbiter); vẽ biểu đồ trực quan hóa rủi ro sai lệch (traffic-light plot và summary plot bằng công cụ robvis).",
+      "pitfalls": "Lỗi thường gặp: Đánh giá một nghiên cứu phi ngẫu nhiên có nguy cơ sai lệch 'Low' khi chưa kiểm soát toàn diện các yếu tố gây nhiễu chính (trong ROBINS-I, một nghiên cứu NRSI hiếm khi đạt 'Low' ở mọi miền so với thử nghiệm ngẫu nhiên lý tưởng); gộp chung các nghiên cứu có nguy cơ 'Critical' vào phân tích meta-analysis làm sai lệch toàn bộ kết luận tổng hợp.\n\nChỉ có một người tự đánh giá rủi ro sai lệch mà không có thẩm định chéo độc lập; bỏ qua bước xác định trước danh mục biến gây nhiễu (confounders) quan trọng trong đề cương (protocol) đã đăng ký PROSPERO.",
       "apa_reference": "Sterne, J. A., Hernán, M. A., Reeves, B. C., Savović, J., Berkman, N. D., Viswanathan, M., ... & Higgins, J. P. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919.",
       "is_flagship": true,
       "related_terms": [
-        "robins-i-tool",
-        "risk-of-bias-in-non-randomized-studies---of-interventions",
         "cochrane-risk-of-bias-tool-for-randomized-trials-version-2",
         "risk-of-bias-2",
-        "subgroup-meta-analysis-and-meta-regression"
+        "subgroup-meta-analysis-and-meta-regression",
+        "randomized-controlled-trial",
+        "common-method-variance",
+        "marginal-structural-models-msm",
+        "multiphase-mixed-methods-design"
       ],
       "category": "Systematic Review, Meta-Analysis & Bibliometrics",
       "term_zh": "ROBINS-I（非随机干预研究偏倚风险评估）",
       "core_definition_zh": "ROBINS-I是由Cochrane与Sterne等（2016）制定的国际金标准偏倚风险评估工具，用于评价非随机干预研究（NRSI）的方法论质量，涵盖队列研究、病例对照研究以及准实验评估。它系统性地评估七个不同的潜在偏倚领域，包括混杂因素、受试者选择、干预分类、偏离预期干预、缺失数据、结局测量和选择性报告。每项研究相对于理想随机试验基准，按从低风险到极高风险的结构化梯度进行评级。",
-      "operational_mechanism_zh": "核心思想：把观察性研究看作对理想随机试验的模仿，再问它在何处偏离。七个领域依时间排列：干预前（混杂、选择），干预时（分类），干预后（偏离干预、数据缺失、结局测量、选择性报告）。每个领域评为低、中、严重、极严重或信息不足，总体评级通常等于最差领域。低意味着与良好随机试验相当，由于混杂的存在而极为少见。结果的使用：将极严重的研究排除在合并之外，按评级分别分析，并纳入GRADE。与Newcastle-Ottawa量表不同，它不计总分，因为相加意味着假设缺陷可以相互抵消。",
-      "benchmarks_zh": "七个偏倚领域（Domains）：(1) 混杂因素偏倚（Confounding），(2) 研究对象选择偏倚（Selection of participants），(3) 干预分类偏倚（Classification of interventions），(4) 偏离预期干预偏倚（Deviations from intended interventions），(5) 缺失数据偏倚（Missing data），(6) 结局测量偏倚（Measurement of outcomes），以及(7) 选择性报告结果偏倚（Selection of reported result）。每个领域分为：Low、Moderate、Serious、Critical四个偏倚风险等级。",
-      "pitfalls_zh": "学术常见误区：在尚未全面控制核心混杂因素的情况下，将非随机研究的偏倚风险评为“Low”（在ROBINS-I标准下，相对于理想随机试验，非随机干预研究在所有领域均达到“Low”极为罕见）；将评为“Critical”风险的研究一并纳入Meta分析合并，从而扭曲全部综合结论。",
+      "operational_mechanism_zh": "核心思想：把观察性研究看作对理想随机试验的模仿，再问它在何处偏离。七个领域依时间排列：干预前（混杂、选择），干预时（分类），干预后（偏离干预、数据缺失、结局测量、选择性报告）。每个领域评为低、中、严重、极严重或信息不足，总体评级通常等于最差领域。低意味着与良好随机试验相当，由于混杂的存在而极为少见。结果的使用：将极严重的研究排除在合并之外，按评级分别分析，并纳入GRADE。与Newcastle-Ottawa量表不同，它不计总分，因为相加意味着假设缺陷可以相互抵消。\n\n在系统综述中的使用步骤：(1) 在方案中描述目标试验：对象、干预与对照、结局，以及关注的是分配效应还是依从效应；(2) 阅读论文前请专家列出重要混杂因素与伴随干预；(3) 先试评3至5篇，统一理解；(4) 两人针对每个结果而非每篇论文回答信号问题（是、可能是、可能否、否），并摘录原文作为证据；(5) 推导各领域评级与总体评级；(6) 讨论分歧；(7) 以交通灯图呈现。起初每篇需要数小时。若论文只调整年龄与性别而忽略疾病严重程度，通常评为严重。开始前应核对工具的现行版本。",
+      "benchmarks_zh": "七个偏倚领域（Domains）：(1) 混杂因素偏倚（Confounding），(2) 研究对象选择偏倚（Selection of participants），(3) 干预分类偏倚（Classification of interventions），(4) 偏离预期干预偏倚（Deviations from intended interventions），(5) 缺失数据偏倚（Missing data），(6) 结局测量偏倚（Measurement of outcomes），以及(7) 选择性报告结果偏倚（Selection of reported result）。每个领域分为：Low、Moderate、Serious、Critical四个偏倚风险等级。\n\n保证评定者间信度：至少须由2名独立研究者对每篇文献分别进行ROBINS-I评分；计算Cohen's Kappa一致性系数，或通过第三位仲裁者（consensus arbiter）解决分歧；使用robvis等工具绘制偏倚风险可视化图表（红黄绿灯图traffic-light plot与汇总图summary plot）。",
+      "pitfalls_zh": "学术常见误区：在尚未全面控制核心混杂因素的情况下，将非随机研究的偏倚风险评为“Low”（在ROBINS-I标准下，相对于理想随机试验，非随机干预研究在所有领域均达到“Low”极为罕见）；将评为“Critical”风险的研究一并纳入Meta分析合并，从而扭曲全部综合结论。\n\n仅由单一研究者独立评估偏倚风险而缺乏交叉核验；在PROSPERO注册的研究方案（protocol）中遗漏事前界定关键混杂变量清单的步骤。",
       "domain_tags_zh": [
         "循证研究"
       ],
-      "benchmarks_en": "7 domains of bias (Domains): (1) Confounding, (2) Selection of participants, (3) Classification of interventions, (4) Deviations from intended interventions, (5) Missing data, (6) Measurement of outcomes, and (7) Selection of the reported result. Each domain is rated: Low, Moderate, Serious or Critical risk of bias.",
-      "pitfalls_en": "Critical academic trap: Rating a non-randomised study as 'Low' risk of bias when the main confounders have not been fully controlled (in ROBINS-I, an NRSI rarely reaches 'Low' in every domain, because this means it is comparable to a well-performed randomised trial); pooling studies at 'Critical' risk in a meta-analysis, which distorts the whole conclusion."
-    },
-    {
-      "id": "robins-i-tool",
-      "term": "ROBINS-I Tool Implementation",
-      "vietnamese": "Quy trình triển khai công cụ ROBINS-I trong tổng quan hệ thống",
-      "vietnamese_variants": [
-        "Thực hành áp dụng công cụ ROBINS-I",
-        "Quy trình chấm điểm nguy cơ sai lệch ROBINS-I"
-      ],
-      "domain_tags": [
-        "Phân tích Tổng hợp (Meta-Analysis)",
-        "Tổng quan Hệ thống (Systematic Review)",
-        "Thẩm định Y văn"
-      ],
-      "core_definition": "Quy trình tác nghiệp chuẩn hóa nhiều bước để vận hành công cụ ROBINS-I trong các tổng quan hệ thống. Quy trình bắt đầu bằng việc xác định 'nghiên cứu thử nghiệm ngẫu nhiên lý tưởng giả định' (target randomized trial), xác định danh mục các biến gây nhiễu tiềm tàng và các đồng can thiệp (co-interventions), trả lời các câu hỏi chỉ dẫn (signaling questions) theo thuật toán định trước để đưa ra phán quyết rủi ro cho từng miền.",
-      "operational_mechanism": "(1) Trong đề cương, mô tả thử nghiệm đích: ai, can thiệp gì, so với gì, kết quả nào, tác động của việc được phân hay của việc tuân thủ; (2) Nhờ chuyên gia liệt kê yếu tố gây nhiễu quan trọng và can thiệp đi kèm trước khi đọc bài; (3) Chấm thử 3 đến 5 bài, thống nhất cách hiểu; (4) Hai người trả lời câu hỏi tín hiệu (có, có lẽ có, có lẽ không, không) cho từng kết quả chứ không phải từng bài, chép trích dẫn làm bằng chứng; (5) Suy ra mức từng miền, rồi mức chung; (6) Thảo luận chỗ khác nhau; (7) Trình bày bằng biểu đồ đèn giao thông. Một bài mất khoảng vài giờ ở những lần đầu. Tín hiệu đáng nghi: bài chỉ điều chỉnh tuổi, giới và bỏ qua mức nặng của bệnh thường ở mức nghiêm trọng. Kiểm tra phiên bản công cụ hiện hành trước khi bắt đầu.",
-      "seminal_citation": "Sterne, J. A., Hernán, M. A., Reeves, B. C., Savović, J., Berkman, N. D., Viswanathan, M., ... & Higgins, J. P. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919. https://doi.org/10.1136/bmj.i4919; McGuinness, L. A., & Higgins, J. P. (2021). Risk-of-bias VISualization (robvis): An R package and SE Shiny web app for visualizing risk-of-bias assessments. Research Synthesis Methods, 12(1), 55–61.",
-      "tier": "flagship",
-      "expert_status": "verified",
-      "expert_notes": "Đã thẩm định học thuật và chuẩn hóa nguồn gốc trích dẫn theo tài liệu gốc (Sterne, J. A., Hernán, M. A., Reeves, B. C., Savović, J., Berkman, N. D., Viswanathan, M., ... & Higgins, J. P. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919. https:).",
-      "core_definition_en": "Implementing the ROBINS-I tool in a systematic review follows a standardized, multi-step protocol anchored around specifying an idealized target randomized trial for each included non-randomized study. Reviewers first catalog potential baseline confounders and co-interventions a priori, then evaluate structured signaling questions across seven bias domains according to prespecified decision algorithms. These domain-level assessments are subsequently synthesized into an overall study-level risk-of-bias judgment that informs sensitivity analyses and certainty-of-evidence grading.",
-      "domain_tags_en": [
-        "Evidence Appraisal"
-      ],
-      "operational_mechanism_en": "(1) In the protocol describe the target trial: who, which intervention against what, which outcome, and whether the effect is of assignment or adherence; (2) ask experts to list important confounders and co-interventions before reading papers; (3) try 3 to 5 papers and agree on interpretation; (4) two people answer signalling questions (yes, probably yes, probably no, no) for each result rather than each paper, copying quotations as evidence; (5) derive domain ratings and the overall rating; (6) discuss differences; (7) present a traffic light plot. A paper takes a few hours at first. A paper that adjusts only for age and sex and ignores disease severity is usually rated serious. Check the current version of the tool before starting.",
-      "benchmarks": "Đảm bảo độ tin cậy liên thẩm định: Bắt buộc tối thiểu 2 nhà nghiên cứu độc lập thực hiện chấm điểm ROBINS-I cho từng bài báo; tính toán chỉ số đồng thuận Cohen's Kappa hoặc giải quyết bất đồng thông qua trọng tài thứ ba (consensus arbiter); vẽ biểu đồ trực quan hóa rủi ro sai lệch (traffic-light plot và summary plot bằng công cụ robvis).",
-      "pitfalls": "Lỗi thường gặp: Chỉ có một người tự đánh giá rủi ro sai lệch mà không có thẩm định chéo độc lập; bỏ qua bước xác định trước danh mục biến gây nhiễu (confounders) quan trọng trong đề cương (protocol) đã đăng ký PROSPERO.",
-      "apa_reference": "Sterne, J. A., Hernán, M. A., Reeves, B. C., Savović, J., Berkman, N. D., Viswanathan, M., ... & Higgins, J. P. (2016). ROBINS-I: A tool for assessing risk of bias in non-randomised studies of interventions. BMJ, 355, i4919.",
-      "is_flagship": true,
-      "related_terms": [
-        "robins-i",
-        "cochrane-risk-of-bias-tool-for-randomized-trials-version-2",
-        "risk-of-bias-in-non-randomized-studies---of-interventions",
-        "risk-of-bias-2",
-        "multiphase-mixed-methods-design"
-      ],
-      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "term_zh": "ROBINS-I工具实施流程",
-      "core_definition_zh": "在系统评价中实施ROBINS-I工具需遵循一套标准化的多步骤规程，其核心是为每项纳入的非随机研究设定一个理想化的目标随机试验基准。评审者首先事前列明潜在的基线混杂因素与伴随干预，随后依据预设的决策算法在七个偏倚领域中逐一评估结构化的信号问题（signaling questions）。这些领域层面的评估随后被综合为研究层面的总体偏倚风险判断，进而为敏感性分析与证据确定性分级提供依据。",
-      "operational_mechanism_zh": "(1) 在方案中描述目标试验：对象、干预与对照、结局，以及关注的是分配效应还是依从效应；(2) 阅读论文前请专家列出重要混杂因素与伴随干预；(3) 先试评3至5篇，统一理解；(4) 两人针对每个结果而非每篇论文回答信号问题（是、可能是、可能否、否），并摘录原文作为证据；(5) 推导各领域评级与总体评级；(6) 讨论分歧；(7) 以交通灯图呈现。起初每篇需要数小时。若论文只调整年龄与性别而忽略疾病严重程度，通常评为严重。开始前应核对工具的现行版本。",
-      "benchmarks_zh": "保证评定者间信度：至少须由2名独立研究者对每篇文献分别进行ROBINS-I评分；计算Cohen's Kappa一致性系数，或通过第三位仲裁者（consensus arbiter）解决分歧；使用robvis等工具绘制偏倚风险可视化图表（红黄绿灯图traffic-light plot与汇总图summary plot）。",
-      "pitfalls_zh": "学术常见误区：仅由单一研究者独立评估偏倚风险而缺乏交叉核验；在PROSPERO注册的研究方案（protocol）中遗漏事前界定关键混杂变量清单的步骤。",
-      "domain_tags_zh": [
-        "证据评价"
-      ],
-      "benchmarks_en": "Ensure inter-rater reliability: At least 2 independent researchers must complete ROBINS-I for each paper; compute Cohen's Kappa or resolve disagreements through a third person (consensus arbiter); draw risk of bias charts (a traffic-light plot and a summary plot with the robvis tool).",
-      "pitfalls_en": "Critical academic trap: Having only one person assess the risk of bias without an independent cross-check; not listing the important confounders in advance in the protocol registered on PROSPERO."
+      "benchmarks_en": "7 domains of bias (Domains): (1) Confounding, (2) Selection of participants, (3) Classification of interventions, (4) Deviations from intended interventions, (5) Missing data, (6) Measurement of outcomes, and (7) Selection of the reported result. Each domain is rated: Low, Moderate, Serious or Critical risk of bias.\n\nEnsure inter-rater reliability: At least 2 independent researchers must complete ROBINS-I for each paper; compute Cohen's Kappa or resolve disagreements through a third person (consensus arbiter); draw risk of bias charts (a traffic-light plot and a summary plot with the robvis tool).",
+      "pitfalls_en": "Critical academic trap: Rating a non-randomised study as 'Low' risk of bias when the main confounders have not been fully controlled (in ROBINS-I, an NRSI rarely reaches 'Low' in every domain, because this means it is comparable to a well-performed randomised trial); pooling studies at 'Critical' risk in a meta-analysis, which distorts the whole conclusion.\n\nHaving only one person assess the risk of bias without an independent cross-check; not listing the important confounders in advance in the protocol registered on PROSPERO."
     },
     {
       "id": "robustness-check-results",
@@ -71725,7 +71462,11 @@
       "vietnamese": "Chỉ số xếp hạng tạp chí SCImago (Chỉ số SJR)",
       "vietnamese_variants": [
         "Thước đo uy tín tạp chí SJR",
-        "Chỉ số ảnh hưởng dựa trên mạng lưới trích dẫn SJR"
+        "Chỉ số ảnh hưởng dựa trên mạng lưới trích dẫn SJR",
+        "Chỉ số ảnh hưởng uy tín tạp chí SJR (SCImago)",
+        "SCImago Journal Rank Indicator (SJR Metric)",
+        "Chỉ số SJR Scopus",
+        "Thước đo chất lượng trích dẫn mạng lưới SJR"
       ],
       "domain_tags": [
         "Trắc lượng Khoa học (Scientometrics)",
@@ -71733,7 +71474,7 @@
         "Scopus & Scimago"
       ],
       "core_definition": "Chỉ số trắc lượng khoa học đo lường tầm ảnh hưởng và uy tín khoa học của các tạp chí học thuật được chỉ mục trong cơ sở dữ liệu Scopus của Elsevier, do nhóm nghiên cứu SCImago (Đại học Granada, Tây Ban Nha) phát triển. Khác với Impact Factor (vốn đếm thô số trích dẫn), SJR áp dụng thuật toán PageRank của Google trên mạng lưới trích dẫn học thuật: một trích dẫn đến từ một tạp chí danh giá hàng đầu (SJR cao) sẽ có trọng số giá trị lớn hơn nhiều so với một trích dẫn đến từ một tạp chí ít tên tuổi.",
-      "operational_mechanism": "Hãy nghĩ mỗi tạp chí có một lượng uy tín và chia nó cho các tạp chí mà nó trích dẫn. (1) Cho mọi tạp chí uy tín bằng nhau; (2) Mỗi tạp chí chuyển uy tín theo tỷ lệ trích dẫn, trích dẫn từ tạp chí có chủ đề gần được tính nặng hơn; (3) Giới hạn phần tự trích dẫn; (4) Cộng một phần nhỏ theo số bài để mạng không bị kẹt; (5) Lặp lại đến khi ổn định; (6) Chia uy tín cho số bài của tạp chí. Hệ quả: hai tạp chí cùng 4 trích dẫn mỗi bài có thể có SJR khác nhau gấp mấy lần, nếu một bên được tạp chí hàng đầu trích. SJR thường nhỏ hơn JIF và hai số không quy đổi được. Dùng để so các tạp chí cùng lĩnh vực; không dùng để đánh giá một bài hay một người.",
+      "operational_mechanism": "Hãy nghĩ mỗi tạp chí có một lượng uy tín và chia nó cho các tạp chí mà nó trích dẫn. (1) Cho mọi tạp chí uy tín bằng nhau; (2) Mỗi tạp chí chuyển uy tín theo tỷ lệ trích dẫn, trích dẫn từ tạp chí có chủ đề gần được tính nặng hơn; (3) Giới hạn phần tự trích dẫn; (4) Cộng một phần nhỏ theo số bài để mạng không bị kẹt; (5) Lặp lại đến khi ổn định; (6) Chia uy tín cho số bài của tạp chí. Hệ quả: hai tạp chí cùng 4 trích dẫn mỗi bài có thể có SJR khác nhau gấp mấy lần, nếu một bên được tạp chí hàng đầu trích. SJR thường nhỏ hơn JIF và hai số không quy đổi được. Dùng để so các tạp chí cùng lĩnh vực; không dùng để đánh giá một bài hay một người.\n\nSo ba chỉ số để hiểu SJR: JIF = trích dẫn năm nay cho bài 2 năm trước / số bài, mọi trích dẫn như nhau, dữ liệu Web of Science. CiteScore = trích dẫn trong 4 năm / số tài liệu trong 4 năm đó, dữ liệu Scopus. SJR: cửa sổ 3 năm, dữ liệu Scopus, mỗi trích dẫn có trọng số khác nhau, tự trích dẫn bị giới hạn 33%. Ví dụ tạp chí X được 100 trích dẫn từ tạp chí hàng đầu, Y được 100 từ tạp chí ít ai đọc: JIF như nhau, SJR của X cao hơn hẳn. Trung bình toàn hệ thống được đặt gần 1, nên SJR 2,0 là khoảng gấp đôi mức trung bình; phân bố rất lệch, đa số tạp chí dưới 1. Cửa sổ 3 năm vẫn ngắn với ngành nhân văn, nơi bài được trích chậm. Muốn so giữa các ngành khác nhau, xem phân vị hoặc SNIP.",
       "seminal_citation": "González-Pereira, B., Guerrero-Bote, V. P., & Moya-Anegón, F. (2010). A new approach to the metric of journals’ scientific prestige: The SJR indicator. Journal of Informetrics, 4(3), 379–391. https://doi.org/10.1016/j.joi.2010.03.002; Guerrero-Bote, V. P., & Moya-Anegón, F. (2012). A further step forward in measuring journals' scientific prestige: The SJR2 indicator. Journal of Informetrics, 6(4), 674–688.",
       "tier": "flagship",
       "expert_status": "verified",
@@ -71743,20 +71484,19 @@
         "Scientometrics",
         "Scopus Indexing"
       ],
-      "operational_mechanism_en": "Imagine each journal holding an amount of prestige that it shares among the journals it cites. (1) Give all journals equal prestige; (2) each passes prestige in proportion to its citations, with citations from thematically close journals counting more; (3) cap the share from self-citation; (4) add a small part based on number of papers so that the network does not get stuck; (5) repeat until stable; (6) divide prestige by the journal's papers. As a result two journals with 4 citations per paper may have SJRs several times apart if one is cited by leading journals. SJR is usually smaller than the JIF and the two cannot be converted. Use it to compare journals in one field, not to judge a paper or a person.",
+      "operational_mechanism_en": "Imagine each journal holding an amount of prestige that it shares among the journals it cites. (1) Give all journals equal prestige; (2) each passes prestige in proportion to its citations, with citations from thematically close journals counting more; (3) cap the share from self-citation; (4) add a small part based on number of papers so that the network does not get stuck; (5) repeat until stable; (6) divide prestige by the journal's papers. As a result two journals with 4 citations per paper may have SJRs several times apart if one is cited by leading journals. SJR is usually smaller than the JIF and the two cannot be converted. Use it to compare journals in one field, not to judge a paper or a person.\n\nComparing three indicators clarifies SJR. JIF = this year's citations to papers of the previous 2 years / number of papers, with all citations equal, from Web of Science. CiteScore = citations over 4 years / documents in those 4 years, from Scopus. SJR uses a 3-year window and Scopus data, weights each citation and caps self-citation at 33%. If journal X gets 100 citations from leading journals and Y 100 from little-read ones, their JIFs are equal but X's SJR is far higher. The system-wide average is set near 1, so an SJR of 2.0 is about twice the average; the distribution is highly skewed and most journals are below 1. Three years is still short for the humanities, where citations come slowly. Across fields, look at quartiles or SNIP.",
       "benchmarks": "Đặc tính tính toán: SJR là số trích dẫn có trọng số trung bình mà các bài tạp chí đăng trong 3 năm trước đó nhận được trong năm đang xét, có điều chỉnh theo uy tín của nguồn trích dẫn và chuẩn hóa theo lĩnh vực chuyên môn. Thang đo SJR là thước đo tương đối; giá trị SJR = 1.00 đại diện cho mức uy tín trung bình của tạp chí trong cơ sở dữ liệu Scopus.",
       "pitfalls": "Lỗi thường gặp: Đồng nhất SJR của tạp chí với chất lượng của từng bài báo cá nhân đăng trong tạp chí đó; so sánh trực tiếp chỉ số SJR thô giữa hai lĩnh vực hoàn toàn khác nhau (ví dụ: Khoa học máy tính so với Y học) mà không quy đổi về phân vị (Quartiles).",
       "apa_reference": "González-Pereira, B., Guerrero-Bote, V. P., & Moya-Anegón, F. (2010). A new approach to the metric of journals’ scientific prestige: The SJR indicator. Journal of Informetrics, 4(3), 379–391.",
       "is_flagship": true,
       "related_terms": [
-        "sjr",
         "source-normalized-impact-per-paper",
         "scimago-journal-rank-sjr"
       ],
       "category": "Systematic Review, Meta-Analysis & Bibliometrics",
       "term_zh": "SCImago 期刊排名指标（SJR）",
       "core_definition_zh": "由格拉纳达大学 SCImago 研究团队开发的科学计量学指标，用于衡量爱思唯尔 Scopus 数据库所收录期刊的学术影响力与声望。与原始引文计数或期刊影响因子不同，SJR 对学术引文网络应用了基于 PageRank 的算法，使得来自高声望期刊的引文比来自低影响力渠道的引文拥有显著更高的权重。这种网络加权标准化处理支持更为公平的学科内与跨学科期刊地位比较。",
-      "operational_mechanism_zh": "设想每种期刊拥有一定声望，并将其分配给所引用的期刊。(1) 令所有期刊声望相等；(2) 各期刊按引用比例传递声望，主题相近期刊的引用权重更高；(3) 限制自引所占份额；(4) 加入按论文数计算的一小部分，以免网络陷入停滞；(5) 迭代至稳定；(6) 以声望除以期刊论文数。结果是：两种期刊每篇均有4次引用，若其中一种为顶尖期刊所引，SJR可能相差数倍。SJR通常小于JIF，两者不能换算。适用于比较同领域期刊，不适用于评价单篇论文或个人。",
+      "operational_mechanism_zh": "设想每种期刊拥有一定声望，并将其分配给所引用的期刊。(1) 令所有期刊声望相等；(2) 各期刊按引用比例传递声望，主题相近期刊的引用权重更高；(3) 限制自引所占份额；(4) 加入按论文数计算的一小部分，以免网络陷入停滞；(5) 迭代至稳定；(6) 以声望除以期刊论文数。结果是：两种期刊每篇均有4次引用，若其中一种为顶尖期刊所引，SJR可能相差数倍。SJR通常小于JIF，两者不能换算。适用于比较同领域期刊，不适用于评价单篇论文或个人。\n\n比较三个指标有助于理解SJR。JIF = 当年对前2年论文的引用 / 论文数，所有引用等同，数据来自Web of Science。CiteScore = 4年内的引用 / 该4年的文献数，数据来自Scopus。SJR采用3年窗口与Scopus数据，每次引用权重不同，自引上限为33%。例如期刊X获得顶尖期刊100次引用，Y获得少有人读的期刊100次引用：两者JIF相同，而X的SJR高得多。全系统平均值设在1附近，因此SJR为2.0约为平均的两倍；分布极为偏斜，多数期刊低于1。对引用较慢的人文学科而言，3年窗口仍偏短。跨学科比较应看分区或SNIP。",
       "benchmarks_zh": "计算特征：SJR 为期刊前 3 年所发表论文在统计当年获得的平均加权引文数，同时根据引用来源期刊的声望进行加权调整并按学科领域标准化。SJR 为相对度量指标，SJR = 1.00 代表 Scopus 数据库中期刊的平均声望水平。",
       "pitfalls_zh": "学术致命陷阱：将期刊的 SJR 得分直接等同于该刊所发每一篇单篇论文的质量；在不换算为分区（Quartiles）的情况下，跨完全不同的学科（例如计算机科学与医学）直接比较 SJR 原始数值。",
       "domain_tags_zh": [
@@ -71796,7 +71536,6 @@
       "is_flagship": true,
       "related_terms": [
         "scimago-journal-rank",
-        "sjr",
         "scopus-database-elsevier",
         "thematic-map-callons-centrality-density",
         "source-normalized-impact-per-paper"
@@ -73881,53 +73620,6 @@
       "pitfalls_en": "Critical academic trap: Mechanically turning interview questions into themes (topic summaries instead of analytical themes); calculating inter-rater reliability with Cohen's Kappa in Reflexive TA (Braun & Clarke regard this as a fundamental misunderstanding of the interpretive philosophy of qualitative research)."
     },
     {
-      "id": "sjr",
-      "term": "SCImago Journal Rank Indicator (SJR Metric)",
-      "vietnamese": "Chỉ số ảnh hưởng uy tín tạp chí SJR (SCImago)",
-      "vietnamese_variants": [
-        "Chỉ số SJR Scopus",
-        "Thước đo chất lượng trích dẫn mạng lưới SJR"
-      ],
-      "domain_tags": [
-        "Trắc lượng Khoa học (Scientometrics)",
-        "Scopus & Scimago",
-        "Đánh giá Tạp chí Khoa học"
-      ],
-      "core_definition": "Thuật toán trắc lượng khoa học tinh vi đo lường vị thế và uy tín khoa học của tạp chí học thuật dựa trên cơ sở dữ liệu Scopus. Lấy cảm hứng từ thuật toán PageRank của Google, SJR không chỉ đơn thuần đếm số lượng trích dẫn nhận được, mà gán trọng số cho từng trích dẫn dựa trên uy tín của tạp chí phát ra trích dẫn đó: một trích dẫn từ một bài báo trên Nature hay The Lancet có trọng số ảnh hưởng lớn gấp nhiều lần so với hàng chục trích dẫn từ các tạp chí ít tên tuổi.",
-      "operational_mechanism": "So ba chỉ số để hiểu SJR: JIF = trích dẫn năm nay cho bài 2 năm trước / số bài, mọi trích dẫn như nhau, dữ liệu Web of Science. CiteScore = trích dẫn trong 4 năm / số tài liệu trong 4 năm đó, dữ liệu Scopus. SJR: cửa sổ 3 năm, dữ liệu Scopus, mỗi trích dẫn có trọng số khác nhau, tự trích dẫn bị giới hạn 33%. Ví dụ tạp chí X được 100 trích dẫn từ tạp chí hàng đầu, Y được 100 từ tạp chí ít ai đọc: JIF như nhau, SJR của X cao hơn hẳn. Trung bình toàn hệ thống được đặt gần 1, nên SJR 2,0 là khoảng gấp đôi mức trung bình; phân bố rất lệch, đa số tạp chí dưới 1. Cửa sổ 3 năm vẫn ngắn với ngành nhân văn, nơi bài được trích chậm. Muốn so giữa các ngành khác nhau, xem phân vị hoặc SNIP.",
-      "seminal_citation": "González-Pereira, B., Guerrero-Bote, V. P., & Moya-Anegón, F. (2010). A new approach to the metric of journals’ scientific prestige: The SJR indicator. Journal of Informetrics, 4(3), 379–391. https://doi.org/10.1016/j.joi.2010.03.002",
-      "tier": "flagship",
-      "expert_status": "verified",
-      "expert_notes": "Đã thẩm định học thuật và chuẩn hóa nguồn gốc trích dẫn theo tài liệu gốc (González-Pereira, B., Guerrero-Bote, V. P., & Moya-Anegón, F. (2010). A new approach to the metric of journals’ scientific prestige: The SJR indicator. Journal of Informetrics, 4(3), 379–391. https:).",
-      "core_definition_en": "A sophisticated scientometric indicator that evaluates the scholarly prestige and influence of academic journals indexed in the Scopus database. Inspired by Google's PageRank algorithm, SJR goes beyond raw citation counts by weighting each received citation according to the prestige of the citing journal. Consequently, a single citation from a top-tier outlet such as Nature or The Lancet carries substantially greater weight than numerous citations from lower-impact journals.",
-      "domain_tags_en": [
-        "Scientometrics",
-        "Scopus Indexing"
-      ],
-      "operational_mechanism_en": "Comparing three indicators clarifies SJR. JIF = this year's citations to papers of the previous 2 years / number of papers, with all citations equal, from Web of Science. CiteScore = citations over 4 years / documents in those 4 years, from Scopus. SJR uses a 3-year window and Scopus data, weights each citation and caps self-citation at 33%. If journal X gets 100 citations from leading journals and Y 100 from little-read ones, their JIFs are equal but X's SJR is far higher. The system-wide average is set near 1, so an SJR of 2.0 is about twice the average; the distribution is highly skewed and most journals are below 1. Three years is still short for the humanities, where citations come slowly. Across fields, look at quartiles or SNIP.",
-      "benchmarks": "Công thức và cửa sổ thời gian: SJR tính toán trích dẫn nhận được trong năm khảo sát đối với các bài báo xuất bản trong 3 năm trước đó (cửa sổ 3 năm, rộng hơn cửa sổ 2 năm của JIF truyền thống), giúp phản ánh chân thực hơn chu kỳ trích dẫn của các ngành khoa học xã hội và nhân văn. Giá trị SJR trung bình toàn cầu chuẩn hóa bằng 1.00.",
-      "pitfalls": "Lỗi thường gặp: Đánh giá một bài báo cá nhân là xuất sắc chỉ vì nó được đăng trên tạp chí có SJR cao; so sánh giá trị SJR tuyệt đối giữa các ngành có tập quán trích dẫn khác nhau mà không dựa trên phân vị chuyên ngành (Subject Category Quartiles).",
-      "apa_reference": "González-Pereira, B., Guerrero-Bote, V. P., & Moya-Anegón, F. (2010). A new approach to the metric of journals’ scientific prestige: The SJR indicator. Journal of Informetrics, 4(3), 379–391.",
-      "is_flagship": true,
-      "related_terms": [
-        "scimago-journal-rank",
-        "source-normalized-impact-per-paper",
-        "scimago-journal-rank-sjr"
-      ],
-      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "term_zh": "SCImago期刊排名指标（SJR）",
-      "core_definition_zh": "一种用于评估 Scopus 数据库收录学术期刊声望与影响力的先进科学计量学指标。受 Google PageRank 算法启发，SJR 超越了简单的原始被引频次统计，根据施引期刊的声望对每一次被引进行加权。因此，来自 Nature 或 The Lancet 等顶级期刊的单次引用，其权重远高于来自低影响力期刊的多次引用。",
-      "operational_mechanism_zh": "比较三个指标有助于理解SJR。JIF = 当年对前2年论文的引用 / 论文数，所有引用等同，数据来自Web of Science。CiteScore = 4年内的引用 / 该4年的文献数，数据来自Scopus。SJR采用3年窗口与Scopus数据，每次引用权重不同，自引上限为33%。例如期刊X获得顶尖期刊100次引用，Y获得少有人读的期刊100次引用：两者JIF相同，而X的SJR高得多。全系统平均值设在1附近，因此SJR为2.0约为平均的两倍；分布极为偏斜，多数期刊低于1。对引用较慢的人文学科而言，3年窗口仍偏短。跨学科比较应看分区或SNIP。",
-      "benchmarks_zh": "计算公式与时间窗口：SJR 计算考察年份对前3年发表论文的被引情况（3年窗口期，宽于传统 JIF 的2年窗口期），更能真实反映社会科学与人文学科的引用周期。全球标准化 SJR 均值设定为 1.00。",
-      "pitfalls_zh": "常见学术陷阱：仅因某篇论文发表在高 SJR 期刊上就判定该单篇论文必然优秀；不依赖学科分类分区（Subject Category Quartiles），而直接在不同引用习惯的学科之间比较 SJR 绝对值。",
-      "domain_tags_zh": [
-        "科学计量学",
-        "Scopus收录"
-      ],
-      "benchmarks_en": "Formula and time window: SJR counts the citations received in the survey year by papers published in the previous 3 years (a 3-year window, wider than the 2-year window of the traditional JIF), which reflects the citation cycle of the social sciences and humanities more fairly. The scale is normalised so that a value of about 1.00 represents the global average.",
-      "pitfalls_en": "Critical academic trap: Judging an individual paper as excellent only because it appears in a journal with a high SJR; comparing absolute SJR values between fields with different citation habits instead of using Subject Category Quartiles."
-    },
-    {
       "id": "sklars-theorem-in-probability",
       "term": "Sklar's Theorem in Copula Modeling",
       "vietnamese": "Định lý Sklar trong mô hình hàm Copula",
@@ -74405,7 +74097,7 @@
         "statistical-generalization-tong-quat-hoa-thong-ke",
         "transformative-mixed-methods-design",
         "participatory-social-justice-design",
-        "pragmatic-perspective"
+        "pragmatism"
       ],
       "category": "SEM & Multivariate Analysis",
       "term_zh": "研究中的社会公正视角（变革性范式）",
@@ -74698,7 +74390,6 @@
       "is_flagship": true,
       "related_terms": [
         "scimago-journal-rank",
-        "sjr",
         "thematic-map-callons-centrality-density",
         "vosviewer-software",
         "wald-test-in-econometrics"
@@ -75448,7 +75139,11 @@
       "vietnamese": "Đường cong ROC tổng hợp (Đường cong SROC trong phân tích tổng hợp chẩn đoán)",
       "vietnamese_variants": [
         "Mô hình SROC Moses-Littenberg",
-        "Đường cong tổng hợp độ nhạy và độ đặc hiệu"
+        "Đường cong tổng hợp độ nhạy và độ đặc hiệu",
+        "Đường cong đặc trưng hoạt động bộ thu tổng hợp (Đường cong SROC Bivariate)",
+        "Summary Receiver Operating Characteristic Curve (SROC Bivariate Paradigm)",
+        "Đường cong SROC hai biến ngẫu nhiên",
+        "Mô hình tổng hợp chẩn đoán HSROC"
       ],
       "domain_tags": [
         "Phân tích Tổng hợp (Meta-Analysis)",
@@ -75456,7 +75151,7 @@
         "Thống kê Y sinh"
       ],
       "core_definition": "Kỹ thuật thống kê chuyên sâu trong phân tích tổng hợp độ chính xác xét nghiệm chẩn đoán (Diagnostic Test Accuracy - DTA Meta-Analysis), do Moses, Shapiro và Littenberg phát triển, sau đó được nâng cấp lên mô hình hai biến (Bivariate Model của van Houwelingen et al.) và mô hình Hierarchical SROC (HSROC của Rutter & Gatsonis). Đường cong SROC tổng hợp đồng thời cả Độ nhạy (Sensitivity) và Độ đặc hiệu (Specificity) của các nghiên cứu đưa vào, tính đến sự biến thiên của ngưỡng chẩn đoán (threshold effect) giữa các phòng thí nghiệm.",
-      "operational_mechanism": "Mỗi nghiên cứu cho một điểm (1 - độ đặc hiệu, độ nhạy). Nếu các nơi dùng ngưỡng khác nhau, các điểm không tụ lại mà trải dọc một đường cong: ngưỡng thấp cho nhạy cao, đặc hiệu thấp. Gộp riêng từng số sẽ cho một điểm nằm dưới đường cong, tức đánh giá thấp xét nghiệm. Cách cổ điển của Moses và Littenberg: (1) D = logit(TPR) - logit(FPR), chính là log tỷ số chênh chẩn đoán; (2) S = logit(TPR) + logit(FPR), đại diện cho ngưỡng; (3) Hồi quy D = a + bS; (4) Đổi ngược lại thành đường cong. Nếu b ≈ 0, độ chính xác không phụ thuộc ngưỡng và exp(a) là tỷ số chênh chung. Cách này dễ tính nhưng bỏ qua sai số trong S và khác biệt giữa các nghiên cứu, nên nay chỉ dùng để khám phá; kết quả chính lấy từ mô hình phân cấp.",
+      "operational_mechanism": "Mỗi nghiên cứu cho một điểm (1 - độ đặc hiệu, độ nhạy). Nếu các nơi dùng ngưỡng khác nhau, các điểm không tụ lại mà trải dọc một đường cong: ngưỡng thấp cho nhạy cao, đặc hiệu thấp. Gộp riêng từng số sẽ cho một điểm nằm dưới đường cong, tức đánh giá thấp xét nghiệm. Cách cổ điển của Moses và Littenberg: (1) D = logit(TPR) - logit(FPR), chính là log tỷ số chênh chẩn đoán; (2) S = logit(TPR) + logit(FPR), đại diện cho ngưỡng; (3) Hồi quy D = a + bS; (4) Đổi ngược lại thành đường cong. Nếu b ≈ 0, độ chính xác không phụ thuộc ngưỡng và exp(a) là tỷ số chênh chung. Cách này dễ tính nhưng bỏ qua sai số trong S và khác biệt giữa các nghiên cứu, nên nay chỉ dùng để khám phá; kết quả chính lấy từ mô hình phân cấp.\n\nMô hình hai biến (bivariate), thường dùng cho kết quả chính: Hai tầng. Trong từng nghiên cứu: số dương thật theo phân phối nhị thức với độ nhạy của nghiên cứu đó, số âm thật tương tự. Giữa các nghiên cứu: cặp (logit độ nhạy, logit độ đặc hiệu) theo phân phối chuẩn hai chiều với hai trung bình, hai phương sai và một tương quan. (1) Lập bảng 2 × 2 cho mỗi nghiên cứu; (2) Ước lượng năm tham số, ví dụ bằng reitsma trong gói mada của R hoặc metandi trong Stata; (3) Đổi ngược trung bình thành độ nhạy, độ đặc hiệu chung; (4) Vẽ vùng tin cậy và vùng dự đoán; (5) Thêm biến giải thích như loại máy. Cách đọc: vùng tin cậy hẹp mà vùng dự đoán rộng nghĩa là trung bình rõ nhưng kết quả ở nơi mới khó đoán. Khi các nghiên cứu dùng chung ngưỡng, báo cáo điểm tóm tắt; khi ngưỡng khác nhau, báo cáo đường cong. Ít nghiên cứu thì mô hình dễ không hội tụ.",
       "seminal_citation": "Moses, L. E., Shapiro, D., & Littenberg, B. (1993). Combining independent studies of a diagnostic test. Statistics in Medicine, 12(14), 1293–1316. https://doi.org/10.1002/sim.4780121403; Rutter, C. M., & Gatsonis, C. A. (2001). A hierarchical regression approach to meta-analysis of diagnostic test accuracy evaluations. Statistics in Medicine, 20(19), 2865–2882.",
       "tier": "flagship",
       "expert_status": "verified",
@@ -75465,29 +75160,31 @@
       "domain_tags_en": [
         "Diagnostic Meta-Analysis"
       ],
-      "operational_mechanism_en": "Each study gives a point (1 - specificity, sensitivity). If sites use different cutoffs, the points do not cluster but spread along a curve: a low cutoff gives high sensitivity and low specificity. Pooling each figure separately yields a point below the curve, underrating the test. The classic approach of Moses and Littenberg: (1) D = logit(TPR) - logit(FPR), the log diagnostic odds ratio; (2) S = logit(TPR) + logit(FPR), a proxy for the cutoff; (3) regress D = a + bS; (4) transform back into a curve. If b ≈ 0, accuracy does not depend on the cutoff and exp(a) is the common odds ratio. It is easy to compute but ignores error in S and differences between studies, so it now serves for exploration only; main results come from hierarchical models.",
-      "benchmarks": "Chỉ số đánh giá: Diện tích dưới đường cong SROC (AUC) và Điểm Q^* (điểm trên đường cong nơi Sensitivity = Specificity). Trong các nghiên cứu chuẩn Cochrane DTA hiện đại, mô hình HSROC hoặc Bivariate random-effects model là bắt buộc để ước lượng hàm hợp lý và khoảng tin cậy/dự báo hai chiều.",
-      "pitfalls": "Lỗi thường gặp: Tính trung bình cộng độc lập Độ nhạy và Độ đặc hiệu thô qua các nghiên cứu — làm như vậy bỏ qua hoàn toàn mối tương quan âm ngầm cố hữu giữa Sensitivity và Specificity do hiệu ứng ngưỡng cắt; lạm dụng mô hình Moses-Littenberg tuyến tính cổ điển vốn đã bị Cochrane coi là lỗi thời.",
-      "apa_reference": "Rutter, C. M., & Gatsonis, C. A. (2001). A hierarchical regression approach to meta-analysis of diagnostic test accuracy evaluations. Statistics in Medicine, 20(19), 2865–2882.",
+      "operational_mechanism_en": "Each study gives a point (1 - specificity, sensitivity). If sites use different cutoffs, the points do not cluster but spread along a curve: a low cutoff gives high sensitivity and low specificity. Pooling each figure separately yields a point below the curve, underrating the test. The classic approach of Moses and Littenberg: (1) D = logit(TPR) - logit(FPR), the log diagnostic odds ratio; (2) S = logit(TPR) + logit(FPR), a proxy for the cutoff; (3) regress D = a + bS; (4) transform back into a curve. If b ≈ 0, accuracy does not depend on the cutoff and exp(a) is the common odds ratio. It is easy to compute but ignores error in S and differences between studies, so it now serves for exploration only; main results come from hierarchical models.\n\nThe bivariate model, usually used for the main result: There are two levels. Within each study the number of true positives is binomial with that study's sensitivity, and true negatives likewise. Between studies the pair (logit sensitivity, logit specificity) is bivariate normal with two means, two variances and a correlation. (1) Build the 2 × 2 table of each study; (2) estimate the five parameters, for example with reitsma in the R package mada or metandi in Stata; (3) transform the means back to summary sensitivity and specificity; (4) draw the confidence and prediction regions; (5) add explanatory variables such as device type. Reading: a narrow confidence region with a wide prediction region means that the average is clear but results in a new setting are hard to foresee. Report the summary point when studies share a cutoff and the curve when cutoffs differ. With few studies the model often fails to converge.",
+      "benchmarks": "Chỉ số đánh giá: Diện tích dưới đường cong SROC (AUC) và Điểm Q^* (điểm trên đường cong nơi Sensitivity = Specificity). Trong các nghiên cứu chuẩn Cochrane DTA hiện đại, mô hình HSROC hoặc Bivariate random-effects model là bắt buộc để ước lượng hàm hợp lý và khoảng tin cậy/dự báo hai chiều.\n\nĐầu ra chuẩn mực Cochrane DTA: Đồ thị SROC hiển thị: Điểm ước lượng tổng hợp trung tâm (Summary Sensitivity & Specificity point), Vùng tin cậy 95% (Confidence Region hình elip phản ánh độ chính xác của ước lượng trung bình), và Vùng dự báo 95% (Prediction Region elip lớn hơn phản ánh độ dị biệt kỳ vọng trong nghiên cứu tương lai).",
+      "pitfalls": "Lỗi thường gặp: Tính trung bình cộng độc lập Độ nhạy và Độ đặc hiệu thô qua các nghiên cứu — làm như vậy bỏ qua hoàn toàn mối tương quan âm ngầm cố hữu giữa Sensitivity và Specificity do hiệu ứng ngưỡng cắt; lạm dụng mô hình Moses-Littenberg tuyến tính cổ điển vốn đã bị Cochrane coi là lỗi thời.\n\nChỉ báo cáo một đường cong SROC duy nhất mà không hiển thị vùng tin cậy và vùng dự báo elip; áp dụng mô hình hiệu ứng cố định (Fixed-effects) khi mức độ dị biệt lâm sàng và phương pháp giữa các nghiên cứu rất lớn.",
+      "apa_reference": "Rutter, C. M., & Gatsonis, C. A. (2001). A hierarchical regression approach to meta-analysis of diagnostic test accuracy evaluations. Statistics in Medicine, 20(19), 2865–2882. / Reitsma, J. B., Glas, A. S., Rutjes, A. W., Scholten, R. J., Bossuyt, P. M., & Zwinderman, A. H. (2005). Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. Journal of Clinical Epidemiology, 58(10), 982–990.",
       "is_flagship": true,
       "related_terms": [
-        "summary-receiver-operating-characteristic",
         "diagnostic-odds-ratio",
         "balance-diagnostics-love-plot",
         "i-squared-statistic",
-        "network-meta-analysis"
+        "network-meta-analysis",
+        "sucra",
+        "standard-error-of-measurement-sem",
+        "stard-2015-statement"
       ],
       "category": "Systematic Review, Meta-Analysis & Bibliometrics",
       "term_zh": "综合受试者工作特征曲线（SROC曲线）",
       "core_definition_zh": "诊断试验准确性（DTA）元分析中的专门统计综合方法，最初由 Moses、Shapiro 与 Littenberg 提出，随后发展为双变量模型（van Houwelingen et al.）及分层 SROC 模型（HSROC；Rutter & Gatsonis）。SROC 曲线能够同时综合各原始研究的灵敏度与特异度，并显式考虑不同实验室或临床环境下的诊断阈值效应。",
-      "operational_mechanism_zh": "每项研究给出一个点（1 - 特异度，灵敏度）。若各处使用不同阈值，这些点不会聚拢，而是沿一条曲线分布：阈值低则灵敏度高、特异度低。分别合并两个指标所得的点位于曲线之下，会低估检测。Moses与Littenberg的经典方法：(1) D = logit(TPR) - logit(FPR)，即诊断比值比的对数；(2) S = logit(TPR) + logit(FPR)，代表阈值；(3) 回归 D = a + bS；(4) 反变换为曲线。若 b ≈ 0，准确性与阈值无关，exp(a)为共同比值比。该法计算简便，但忽略了S的误差与研究间差异，因此现仅用于探索，主要结果应取自分层模型。",
-      "benchmarks_zh": "评价指标：SROC 曲线下面积（AUC）与 Q* 点（曲线上 Sensitivity = Specificity 之处）。在现代 Cochrane DTA 标准研究中，必须采用 HSROC 或双变量随机效应模型来估计似然函数及二维置信/预测区域。",
-      "pitfalls_zh": "常见学术陷阱：跨研究分别计算原始灵敏度与特异度的算术平均值——此举完全忽略了阈值效应所导致的灵敏度与特异度之间固有的隐性负相关；滥用已被 Cochrane 视为过时的经典 Moses-Littenberg 线性模型。",
+      "operational_mechanism_zh": "每项研究给出一个点（1 - 特异度，灵敏度）。若各处使用不同阈值，这些点不会聚拢，而是沿一条曲线分布：阈值低则灵敏度高、特异度低。分别合并两个指标所得的点位于曲线之下，会低估检测。Moses与Littenberg的经典方法：(1) D = logit(TPR) - logit(FPR)，即诊断比值比的对数；(2) S = logit(TPR) + logit(FPR)，代表阈值；(3) 回归 D = a + bS；(4) 反变换为曲线。若 b ≈ 0，准确性与阈值无关，exp(a)为共同比值比。该法计算简便，但忽略了S的误差与研究间差异，因此现仅用于探索，主要结果应取自分层模型。\n\n双变量模型（bivariate），通常用于主要结果：模型分两层。研究内：真阳性数服从以该研究灵敏度为参数的二项分布，真阴性数同理。研究间：（logit灵敏度，logit特异度）服从二元正态分布，含两个均值、两个方差与一个相关系数。(1) 为每项研究列出2 × 2表；(2) 估计五个参数，如用R的mada包中的reitsma或Stata的metandi；(3) 将均值反变换为合并灵敏度与特异度；(4) 绘制置信区域与预测区域；(5) 加入解释变量，如设备类型。解读：置信区域窄而预测区域宽，说明平均值清楚，但新情境下的结果难以预料。各研究使用相同阈值时报告汇总点，阈值不同时报告曲线。研究较少时模型常不收敛。",
+      "benchmarks_zh": "评价指标：SROC 曲线下面积（AUC）与 Q* 点（曲线上 Sensitivity = Specificity 之处）。在现代 Cochrane DTA 标准研究中，必须采用 HSROC 或双变量随机效应模型来估计似然函数及二维置信/预测区域。\n\nCochrane DTA 标准输出：SROC 图需展示合并灵敏度与特异度的中心点估计值（Summary point）、反映均值估计精度的 95% 置信椭圆区域（Confidence Region），以及反映未来研究预期异质性的更大范围的 95% 预测椭圆区域（Prediction Region）。",
+      "pitfalls_zh": "常见学术陷阱：跨研究分别计算原始灵敏度与特异度的算术平均值——此举完全忽略了阈值效应所导致的灵敏度与特异度之间固有的隐性负相关；滥用已被 Cochrane 视为过时的经典 Moses-Littenberg 线性模型。\n\n仅报告单一 SROC 曲线而未呈现椭圆置信区域与预测区域；在研究间临床及方法学异质性极大时仍误用固定效应模型（Fixed-effects）。",
       "domain_tags_zh": [
         "诊断元分析"
       ],
-      "benchmarks_en": "Evaluation indices: The area under the SROC curve (AUC) and the Q^* point (the point on the curve where Sensitivity = Specificity). In modern reviews that follow Cochrane DTA guidance, the HSROC model or the Bivariate random-effects model should be used to estimate the likelihood and the bivariate confidence/prediction regions.",
-      "pitfalls_en": "Critical academic trap: Averaging raw Sensitivity and Specificity separately across studies: this ignores the inherent negative correlation between Sensitivity and Specificity caused by the threshold effect; overusing the classic linear Moses-Littenberg model, which Cochrane no longer recommends for statistical inference."
+      "benchmarks_en": "Evaluation indices: The area under the SROC curve (AUC) and the Q^* point (the point on the curve where Sensitivity = Specificity). In modern reviews that follow Cochrane DTA guidance, the HSROC model or the Bivariate random-effects model should be used to estimate the likelihood and the bivariate confidence/prediction regions.\n\nStandard Cochrane DTA output: An SROC plot that shows: the central pooled estimate (Summary Sensitivity & Specificity point), the 95% Confidence Region (an ellipse that reflects the precision of the average estimate), and the 95% Prediction Region (a larger ellipse that reflects the heterogeneity expected in future studies).",
+      "pitfalls_en": "Critical academic trap: Averaging raw Sensitivity and Specificity separately across studies: this ignores the inherent negative correlation between Sensitivity and Specificity caused by the threshold effect; overusing the classic linear Moses-Littenberg model, which Cochrane no longer recommends for statistical inference.\n\nReporting only a single SROC curve without the elliptical confidence and prediction regions; applying a Fixed-effects model when clinical and methodological heterogeneity between studies is very large."
     },
     {
       "id": "srqr",
@@ -75716,7 +75413,7 @@
       "apa_reference": "Weir, J. P. (2005). Quantifying test-retest reliability using the intraclass correlation coefficient and the SEM. The Journal of Strength & Conditioning Research, 19(1), 231–240.",
       "is_flagship": true,
       "related_terms": [
-        "summary-receiver-operating-characteristic",
+        "sroc",
         "sucra",
         "randomized-controlled-trial",
         "diagnostic-odds-ratio",
@@ -76104,10 +75801,9 @@
       "apa_reference": "Bossuyt, P. M., Reitsma, J. B., Bruns, D. E., Gatsonis, C. A., Glasziou, P. P., ... & STARD Group. (2015). STARD 2015: An updated list of essential items for reporting diagnostic accuracy studies. BMJ, 351, h5527.",
       "is_flagship": true,
       "related_terms": [
-        "summary-receiver-operating-characteristic",
+        "sroc",
         "diagnostic-odds-ratio",
-        "systematic-literature-review",
-        "sroc"
+        "systematic-literature-review"
       ],
       "category": "Statistical Foundations & Data Analysis",
       "term_zh": "STARD 2015 声明（诊断准确性研究报告规范）",
@@ -78064,7 +77760,7 @@
         "network-meta-analysis-nma",
         "network-meta-analysis",
         "standard-error-of-measurement-sem",
-        "summary-receiver-operating-characteristic",
+        "sroc",
         "random-sampling"
       ],
       "category": "Systematic Review, Meta-Analysis & Bibliometrics",
@@ -78078,53 +77774,6 @@
       ],
       "benchmarks_en": "Mathematical formula: SUCRA_j = ∑_b=1^(m-1) Cum_j,b / (m - 1), where m is the total number of interventions compared and Cum_j,b is the cumulative probability that intervention j ranks b or better. Results are usually shown in a SUCRA ranking table; the P-score is its counterpart in the Frequentist model.",
       "pitfalls_en": "Critical academic trap: Concluding that one intervention is better than another from a small difference in SUCRA (for example, 82% versus 78%) while ignoring the actual effect size and the confidence interval of the difference (if that interval includes no effect, there is no clear evidence that the two interventions differ)."
-    },
-    {
-      "id": "summary-receiver-operating-characteristic",
-      "term": "Summary Receiver Operating Characteristic Curve (SROC Bivariate Paradigm)",
-      "vietnamese": "Đường cong đặc trưng hoạt động bộ thu tổng hợp (Đường cong SROC Bivariate)",
-      "vietnamese_variants": [
-        "Đường cong SROC hai biến ngẫu nhiên",
-        "Mô hình tổng hợp chẩn đoán HSROC"
-      ],
-      "domain_tags": [
-        "Phân tích Tổng hợp (Meta-Analysis)",
-        "Đánh giá Xét nghiệm Chẩn đoán (DTA)",
-        "Thống kê Y học"
-      ],
-      "core_definition": "Mô hình thống kê tổng hợp chuẩn vàng quốc tế trong phân tích tổng hợp độ chính xác xét nghiệm chẩn đoán (DTA). Khắc phục sự cứng nhắc của các mô hình gộp thô, mô hình SROC Bivariate (Chu & Cole, 2006; Reitsma et al., 2005) mô hình hóa đồng thời Độ nhạy logit-transformed và Độ đặc hiệu logit-transformed thông qua phân phối chuẩn hai biến ngẫu nhiên (Bivariate Normal Distribution), tính đến sự tương quan âm cố hữu giữa chúng cũng như sự dị biệt phương sai giữa các nghiên cứu.",
-      "operational_mechanism": "Hai tầng. Trong từng nghiên cứu: số dương thật theo phân phối nhị thức với độ nhạy của nghiên cứu đó, số âm thật tương tự. Giữa các nghiên cứu: cặp (logit độ nhạy, logit độ đặc hiệu) theo phân phối chuẩn hai chiều với hai trung bình, hai phương sai và một tương quan. (1) Lập bảng 2 × 2 cho mỗi nghiên cứu; (2) Ước lượng năm tham số, ví dụ bằng reitsma trong gói mada của R hoặc metandi trong Stata; (3) Đổi ngược trung bình thành độ nhạy, độ đặc hiệu chung; (4) Vẽ vùng tin cậy và vùng dự đoán; (5) Thêm biến giải thích như loại máy. Cách đọc: vùng tin cậy hẹp mà vùng dự đoán rộng nghĩa là trung bình rõ nhưng kết quả ở nơi mới khó đoán. Khi các nghiên cứu dùng chung ngưỡng, báo cáo điểm tóm tắt; khi ngưỡng khác nhau, báo cáo đường cong. Ít nghiên cứu thì mô hình dễ không hội tụ.",
-      "seminal_citation": "Reitsma, J. B., Glas, A. S., Rutjes, A. W., Scholten, R. J., Bossuyt, P. M., & Zwinderman, A. H. (2005). Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. Journal of Clinical Epidemiology, 58(10), 982–990. https://doi.org/10.1016/j.jclinepi.2005.02.022; Chu, H., & Cole, S. R. (2006). Bivariate meta-analysis of sensitivity and specificity with sparse data: A synthesis of methodologic approaches. Annals of Internal Medicine, 144(7), 541.",
-      "tier": "flagship",
-      "expert_status": "verified",
-      "expert_notes": "Đã thẩm định học thuật và chuẩn hóa nguồn gốc trích dẫn theo tài liệu gốc (Reitsma, J. B., Glas, A. S., Rutjes, A. W., Scholten, R. J., Bossuyt, P. M., & Zwinderman, A. H. (2005). Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. Journal of Clinical Epidemiology, 58(10), 982–990. https:).",
-      "core_definition_en": "The bivariate Summary Receiver Operating Characteristic (SROC) model represents the international methodological standard for meta-analyzing diagnostic test accuracy (DTA) studies (Reitsma et al., 2005; Chu & Cole, 2006). Overcoming the rigidity of naive univariate pooling, this approach jointly models logit-transformed sensitivity and specificity using a bivariate normal distribution. In doing so, it explicitly accounts for the inherent negative threshold correlation between sensitivity and specificity as well as between-study heterogeneity in variance.",
-      "domain_tags_en": [
-        "Diagnostic Meta-Analysis"
-      ],
-      "operational_mechanism_en": "There are two levels. Within each study the number of true positives is binomial with that study's sensitivity, and true negatives likewise. Between studies the pair (logit sensitivity, logit specificity) is bivariate normal with two means, two variances and a correlation. (1) Build the 2 × 2 table of each study; (2) estimate the five parameters, for example with reitsma in the R package mada or metandi in Stata; (3) transform the means back to summary sensitivity and specificity; (4) draw the confidence and prediction regions; (5) add explanatory variables such as device type. Reading: a narrow confidence region with a wide prediction region means that the average is clear but results in a new setting are hard to foresee. Report the summary point when studies share a cutoff and the curve when cutoffs differ. With few studies the model often fails to converge.",
-      "benchmarks": "Đầu ra chuẩn mực Cochrane DTA: Đồ thị SROC hiển thị: Điểm ước lượng tổng hợp trung tâm (Summary Sensitivity & Specificity point), Vùng tin cậy 95% (Confidence Region hình elip phản ánh độ chính xác của ước lượng trung bình), và Vùng dự báo 95% (Prediction Region elip lớn hơn phản ánh độ dị biệt kỳ vọng trong nghiên cứu tương lai).",
-      "pitfalls": "Lỗi thường gặp: Chỉ báo cáo một đường cong SROC duy nhất mà không hiển thị vùng tin cậy và vùng dự báo elip; áp dụng mô hình hiệu ứng cố định (Fixed-effects) khi mức độ dị biệt lâm sàng và phương pháp giữa các nghiên cứu rất lớn.",
-      "apa_reference": "Reitsma, J. B., Glas, A. S., Rutjes, A. W., Scholten, R. J., Bossuyt, P. M., & Zwinderman, A. H. (2005). Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. Journal of Clinical Epidemiology, 58(10), 982–990.",
-      "is_flagship": true,
-      "related_terms": [
-        "sroc",
-        "diagnostic-odds-ratio",
-        "sucra",
-        "standard-error-of-measurement-sem",
-        "stard-2015-statement"
-      ],
-      "category": "Systematic Review, Meta-Analysis & Bibliometrics",
-      "term_zh": "综合受试者工作特征曲线（双变量 SROC）",
-      "core_definition_zh": "双变量综合受试者工作特征曲线（SROC）模型是诊断试验准确性（DTA）Meta 分析的国际方法学标准（Reitsma et al., 2005; Chu & Cole, 2006）。该模型克服了简单单变量合并的局限性，采用双变量正态分布联合建模经过 logit 转换的灵敏度与特异度。如此一来，它能够显式捕捉灵敏度与特异度之间固有的负向阈值相关性以及研究间方差异质性。",
-      "operational_mechanism_zh": "模型分两层。研究内：真阳性数服从以该研究灵敏度为参数的二项分布，真阴性数同理。研究间：（logit灵敏度，logit特异度）服从二元正态分布，含两个均值、两个方差与一个相关系数。(1) 为每项研究列出2 × 2表；(2) 估计五个参数，如用R的mada包中的reitsma或Stata的metandi；(3) 将均值反变换为合并灵敏度与特异度；(4) 绘制置信区域与预测区域；(5) 加入解释变量，如设备类型。解读：置信区域窄而预测区域宽，说明平均值清楚，但新情境下的结果难以预料。各研究使用相同阈值时报告汇总点，阈值不同时报告曲线。研究较少时模型常不收敛。",
-      "benchmarks_zh": "Cochrane DTA 标准输出：SROC 图需展示合并灵敏度与特异度的中心点估计值（Summary point）、反映均值估计精度的 95% 置信椭圆区域（Confidence Region），以及反映未来研究预期异质性的更大范围的 95% 预测椭圆区域（Prediction Region）。",
-      "pitfalls_zh": "学术常见误区：仅报告单一 SROC 曲线而未呈现椭圆置信区域与预测区域；在研究间临床及方法学异质性极大时仍误用固定效应模型（Fixed-effects）。",
-      "domain_tags_zh": [
-        "诊断性 Meta 分析"
-      ],
-      "benchmarks_en": "Standard Cochrane DTA output: An SROC plot that shows: the central pooled estimate (Summary Sensitivity & Specificity point), the 95% Confidence Region (an ellipse that reflects the precision of the average estimate), and the 95% Prediction Region (a larger ellipse that reflects the heterogeneity expected in future studies).",
-      "pitfalls_en": "Critical academic trap: Reporting only a single SROC curve without the elliptical confidence and prediction regions; applying a Fixed-effects model when clinical and methodological heterogeneity between studies is very large."
     },
     {
       "id": "sunk-cost-fallacy",
@@ -78587,7 +78236,7 @@
         "strengthening-the-reporting-of-observational-studies-in-epidemiology",
         "strobe-statement",
         "systematic-literature-review",
-        "robins-i-tool"
+        "robins-i"
       ],
       "category": "Systematic Review, Meta-Analysis & Bibliometrics",
       "term_zh": "无 Meta 分析证据综合指南（SWiM）",
@@ -92847,6 +92496,6 @@
   ],
   "last_updated": "2026-12-30",
   "version": "11.6-academy-lexicon",
-  "count": 1834,
-  "total_terms": 1834
+  "count": 1826,
+  "total_terms": 1826
 }

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef, useDeferredValue, useCallb
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { initDocumentTheme, applyDocumentTheme } from "@/lib/theme-helper";
+import { resolveTermId } from "@/lib/merged-terms";
 import BuyMeCoffeeButton from "@/components/BuyMeCoffeeButton";
 import SiteHeader from "@/components/SiteHeader";
 import { useLanguage, type SupportedLanguage } from "@/lib/i18n";
@@ -432,7 +433,8 @@ export default function DictionaryApp({
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
-      const termParam = params.get("term");
+      const requestedTerm = params.get("term");
+      const termParam = requestedTerm ? resolveTermId(requestedTerm) : null;
       const qParam = params.get("q");
       const langParam = params.get("lang");
 
